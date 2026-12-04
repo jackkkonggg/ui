@@ -1,0 +1,51 @@
+"use client"
+
+import * as React from "react"
+
+import {
+  HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
+} from "@/styles/ui-sdk-vega/ui/hover-card"
+import { Label } from "@/styles/ui-sdk-vega/ui/label"
+import { Slider } from "@/styles/ui-sdk-vega/ui/slider"
+
+interface MaxLengthSelectorProps {
+  defaultValue: React.ComponentProps<typeof Slider>["defaultValue"]
+}
+
+export function MaxLengthSelector({ defaultValue }: MaxLengthSelectorProps) {
+  const [value, setValue] = React.useState(defaultValue)
+
+  return (
+    <div className="grid gap-2 pt-2">
+      <HoverCard delay={200}>
+        <HoverCardTrigger render={<div className="grid gap-4" />}>
+          <div className="flex items-center justify-between">
+            <Label htmlFor="maxlength">Maximum Length</Label>
+            <span className="w-12 rounded-md border border-transparent px-2 py-0.5 text-right text-sm text-muted-foreground hover:border-border">
+              {value}
+            </span>
+          </div>
+          <Slider
+            id="maxlength"
+            max={4000}
+            defaultValue={value}
+            step={10}
+            onValueChange={setValue}
+            aria-label="Maximum Length"
+          />
+        </HoverCardTrigger>
+        <HoverCardContent
+          align="start"
+          className="w-[260px] text-sm"
+          side="left"
+        >
+          The maximum number of tokens to generate. Requests can use up to 2,048
+          or 4,000 tokens, shared between prompt and completion. The exact limit
+          varies by model.
+        </HoverCardContent>
+      </HoverCard>
+    </div>
+  )
+}

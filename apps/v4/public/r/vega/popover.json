@@ -1,29 +1,25 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "popover",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-variants"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/popover.css",
-      "target": "@ui/vega/recipes/popover.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  :is([data-slot=\"popover-content\"], [data-slot=\"hover-card-content\"]) {\n    gap: 0.75rem;\n    padding: 1.25rem;\n  }\n\n  [data-slot=\"popover-title\"] {\n    font-size: var(--vega-text-body-size);\n  }\n}\n"
-    },
-    {
-      "path": "ui/popover.ts",
-      "target": "@ui/popover.ts",
+      "path": "ui/popover.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  PopoverContent as PopoverContentPrimitive,\n  PopoverDescription as PopoverDescriptionPrimitive,\n  Popover as PopoverPrimitive,\n  PopoverTitle as PopoverTitlePrimitive,\n  PopoverTrigger as PopoverTriggerPrimitive,\n} from \"@ui-sdk/react/popover\"\nimport { cn } from \"cn\"\n\nfunction Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive>) {\n  return <PopoverPrimitive {...props} />\n}\n\nfunction PopoverTrigger({\n  ...props\n}: React.ComponentProps<typeof PopoverTriggerPrimitive>) {\n  return <PopoverTriggerPrimitive {...props} />\n}\n\nfunction PopoverContent({\n  className,\n  align = \"center\",\n  alignOffset = 0,\n  side = \"bottom\",\n  sideOffset = 4,\n  ...props\n}: React.ComponentProps<typeof PopoverContentPrimitive>) {\n  return (\n    <PopoverContentPrimitive\n      align={align}\n      alignOffset={alignOffset}\n      side={side}\n      sideOffset={sideOffset}\n      className={cn(\n        \"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-border flex flex-col gap-4 rounded-md p-4 text-sm shadow-md ring-1 duration-100 w-72 origin-(--transform-origin) outline-hidden\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"popover-header\"\n      className={cn(\"flex flex-col gap-1 text-sm\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof PopoverTitlePrimitive>) {\n  return (\n    <PopoverTitlePrimitive\n      className={cn(\"font-medium\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction PopoverDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof PopoverDescriptionPrimitive>) {\n  return (\n    <PopoverDescriptionPrimitive\n      className={cn(\"text-muted-foreground\", className)}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Popover,\n  PopoverContent,\n  PopoverDescription,\n  PopoverHeader,\n  PopoverTitle,\n  PopoverTrigger,\n}\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/popover.css\";\nexport * from \"@ui-sdk/react/popover\";\nexport { PopoverClose, PopoverTrigger, type PopoverCloseProps, type PopoverTriggerProps } from \"./vega/parts/popover\";\n"
-    },
-    {
-      "path": "ui/vega/parts/popover.tsx",
-      "target": "@ui/vega/parts/popover.tsx",
-      "type": "registry:file",
-      "content": "import { PopoverTrigger as SdkPopoverTrigger, PopoverClose as SdkPopoverClose } from \"@ui-sdk/react/popover\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\nexport type PopoverTriggerProps = ComponentProps<typeof SdkPopoverTrigger> & ButtonLookProps;\nexport type PopoverCloseProps = ComponentProps<typeof SdkPopoverClose> & ButtonLookProps;\n\n/**\n * The button that opens the popover, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function PopoverTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: PopoverTriggerProps) {\n  return <SdkPopoverTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n\n/**\n * A button that closes the popover, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function PopoverClose({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: PopoverCloseProps) {\n  return <SdkPopoverClose {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n"
+      "target": "@ui/popover.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/popover"
+    }
+  },
+  "type": "registry:ui"
 }

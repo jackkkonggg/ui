@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-with-button",
+  "registryDependencies": [
+    "@vega/input",
+    "@vega/button",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/input-with-button.tsx",
+      "content": "import { Button } from \"@/components/ui/button\"\nimport { Input } from \"@/components/ui/input\"\n\nexport default function InputWithButton() {\n  return (\n    <div className=\"flex w-full max-w-sm items-center gap-2\">\n      <Input type=\"email\" placeholder=\"Email\" />\n      <Button type=\"submit\" variant=\"outline\">\n        Subscribe\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/input-with-button.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,145 @@
+---
+title: Calendar
+description: Select a date or date range from a month grid.
+base: ui-sdk
+component: true
+links:
+  doc: https://ui-sdk.dev/docs/react/components/calendar
+---
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-demo"
+  previewClassName="h-96"
+/>
+
+## Installation
+
+[Configure the Vega registry](/docs/installation#vega-registry), then add the component.
+
+```bash
+npx shadcn@latest add @vega/calendar
+```
+
+## Usage
+
+The single-date calendar uses an ISO date string. For an uncontrolled calendar, set `defaultValue`.
+
+```tsx
+import { Calendar } from "@/components/ui/calendar"
+
+export function BookingCalendar() {
+  return <Calendar defaultValue="2026-10-16" className="rounded-lg border" />
+}
+```
+
+To control the selection, pass `value` and `onValueChange`. A range contains two ISO dates. The `months` prop sets how many month grids appear together.
+
+```tsx
+<Calendar mode="range" defaultValue={["2026-10-12", "2026-10-16"]} months={2} />
+```
+
+<ComponentSource name="calendar" title="components/ui/calendar.tsx" styleName="ui-sdk-vega" />
+
+## Basic
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-basic"
+  previewClassName="h-96"
+/>
+
+## Month and year selectors
+
+Use `captionLayout="dropdown"` to select a month and year from the heading.
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-caption"
+  previewClassName="h-96"
+/>
+
+## DayPicker examples
+
+The following upstream examples use React DayPicker for its date objects, range modifiers, week numbers and calendar systems. Install its Vega entry to use their source.
+
+```bash
+npx shadcn@latest add @vega/calendar-day-picker
+```
+
+```tsx
+import { Calendar } from "@/components/ui/calendar-day-picker"
+```
+
+### Range selection
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-range"
+  previewClassName="h-[36rem] md:h-96"
+/>
+
+### Presets
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-presets"
+  previewClassName="h-[650px]"
+/>
+
+### Date and time
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-time"
+  previewClassName="h-[600px]"
+/>
+
+### Booked dates
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-booked-dates"
+  previewClassName="h-96"
+/>
+
+### Custom cells
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-custom-days"
+  title="Custom Cell Size"
+  description="A calendar with custom cell size that's responsive."
+  className="**:[.preview]:h-[560px]"
+/>
+
+### Week numbers
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-week-numbers"
+  previewClassName="h-96"
+/>
+
+### Persian calendar
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-hijri"
+  title="Persian / Hijri / Jalali Calendar"
+  description="A Persian calendar."
+  previewClassName="h-[400px]"
+/>
+
+### Right-to-left layout
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="calendar-rtl"
+  direction="rtl"
+  previewClassName="h-96"
+/>
+
+## API reference
+
+See the [UI SDK Calendar API](https://ui-sdk.dev/docs/react/components/calendar#api-reference) for the Vega calendar and the [React DayPicker docs](https://daypicker.dev/) for its DayPicker counterpart.

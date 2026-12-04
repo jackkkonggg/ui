@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-file",
+  "registryDependencies": [
+    "@vega/input",
+    "@vega/theme",
+    "@vega/label"
+  ],
+  "files": [
+    {
+      "path": "examples/input-file.tsx",
+      "content": "import { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\nexport default function InputFile() {\n  return (\n    <div className=\"grid w-full max-w-sm items-center gap-3\">\n      <Label htmlFor=\"picture\">Picture</Label>\n      <Input id=\"picture\" type=\"file\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/input-file.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

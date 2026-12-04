@@ -1,22 +1,27 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carousel",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23",
+    "@phosphor-icons/react@^2.1.10"
+  ],
   "registryDependencies": [
-    "@vega/foundation"
+    "@vega/button",
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/carousel.css",
-      "target": "@ui/vega/recipes/carousel.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"carousel\"] {\n    max-width: 34rem;\n  }\n\n  [data-slot=\"carousel-indicator-group\"] {\n    gap: 0.375rem;\n  }\n\n  [data-slot=\"carousel-indicator\"] {\n    width: 0.375rem;\n    height: 0.375rem;\n    border: 0;\n    border-radius: 0;\n    background: oklch(1 0 0 / 0.3);\n    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover {\n      background: oklch(1 0 0 / 0.55);\n    }\n\n    &[data-selected] {\n      width: 1.5rem;\n      background: var(--vega-color-foreground);\n    }\n  }\n\n  :is([data-slot=\"carousel-previous\"], [data-slot=\"carousel-next\"]) {\n    width: var(--vega-button-md-height);\n    height: var(--vega-button-md-height);\n    padding: 0;\n    border: 1px solid oklch(1 0 0 / var(--vega-button-secondary-border-opacity));\n    background: oklch(1 0 0 / var(--vega-button-secondary-fill-opacity));\n    color: var(--vega-color-foreground);\n    transition:\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      scale var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover:not([data-disabled]) {\n      border-color: oklch(1 0 0 / var(--vega-button-secondary-hover-border-opacity));\n      background: oklch(1 0 0 / var(--vega-button-secondary-hover-fill-opacity));\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"carousel-indicator\"] {\n      transition:\n        background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        width var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n    }\n\n    :is([data-slot=\"carousel-previous\"], [data-slot=\"carousel-next\"]):active:not([data-disabled]) {\n      scale: var(--vega-motion-press-scale);\n    }\n  }\n}\n"
-    },
-    {
-      "path": "ui/carousel.ts",
-      "target": "@ui/carousel.ts",
+      "path": "ui/carousel.tsx",
+      "content": "\"use client\"\n\nimport { CaretLeftIcon, CaretRightIcon } from \"@phosphor-icons/react/ssr\"\nimport * as React from \"react\"\nimport * as CarouselPrimitive from \"@ui-sdk/react/carousel\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\n\nfunction Carousel({\n  orientation = \"horizontal\",\n  className,\n  ...props\n}: React.ComponentProps<typeof CarouselPrimitive.Carousel>) {\n  return (\n    <CarouselPrimitive.Carousel\n      orientation={orientation}\n      className={cn(\"group/carousel relative\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction CarouselContent({\n  className,\n  ...props\n}: React.ComponentProps<typeof CarouselPrimitive.CarouselContent>) {\n  return (\n    <CarouselPrimitive.CarouselViewport className=\"overflow-hidden outline-none\">\n      <CarouselPrimitive.CarouselContent\n        className={cn(\n          \"flex group-data-horizontal/carousel:-ml-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col\",\n          className\n        )}\n        {...props}\n      />\n    </CarouselPrimitive.CarouselViewport>\n  )\n}\n\nfunction CarouselItem({\n  className,\n  ...props\n}: React.ComponentProps<typeof CarouselPrimitive.CarouselItem>) {\n  return (\n    <CarouselPrimitive.CarouselItem\n      className={cn(\n        \"min-w-0 shrink-0 grow-0 basis-full group-data-horizontal/carousel:pl-4 group-data-vertical/carousel:pt-4\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction CarouselPrevious({\n  className,\n  variant = \"outline\",\n  size = \"icon-sm\",\n  ...props\n}: React.ComponentProps<typeof CarouselPrimitive.CarouselPrevious> &\n  Pick<React.ComponentProps<typeof Button>, \"variant\" | \"size\">) {\n  return (\n    <CarouselPrimitive.CarouselPrevious\n      render={<Button variant={variant} size={size} />}\n      className={cn(\n        \"rounded-full absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-left-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-top-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    >\n      <CaretLeftIcon className=\"cn-rtl-flip\" />\n      <span className=\"sr-only\">Previous slide</span>\n    </CarouselPrimitive.CarouselPrevious>\n  )\n}\n\nfunction CarouselNext({\n  className,\n  variant = \"outline\",\n  size = \"icon-sm\",\n  ...props\n}: React.ComponentProps<typeof CarouselPrimitive.CarouselNext> &\n  Pick<React.ComponentProps<typeof Button>, \"variant\" | \"size\">) {\n  return (\n    <CarouselPrimitive.CarouselNext\n      render={<Button variant={variant} size={size} />}\n      className={cn(\n        \"rounded-full absolute touch-manipulation group-data-horizontal/carousel:inset-y-0 group-data-horizontal/carousel:-right-12 group-data-horizontal/carousel:my-auto group-data-vertical/carousel:-bottom-12 group-data-vertical/carousel:left-1/2 group-data-vertical/carousel:-translate-x-1/2 group-data-vertical/carousel:rotate-90 data-disabled:pointer-events-none data-disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    >\n      <CaretRightIcon className=\"cn-rtl-flip\" />\n      <span className=\"sr-only\">Next slide</span>\n    </CarouselPrimitive.CarouselNext>\n  )\n}\n\nconst createCarouselController = CarouselPrimitive.createCarouselController\n\nexport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselPrevious,\n  CarouselNext,\n  createCarouselController,\n}\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/carousel.css\";\nexport * from \"@ui-sdk/react/carousel\";\n"
+      "target": "@ui/carousel.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/carousel"
+    }
+  },
+  "type": "registry:ui"
 }

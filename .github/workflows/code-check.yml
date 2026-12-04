@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version-file: .nvmrc
-      - run: npm install --global pnpm@12.16.1
+      - run: npm install --global pnpm@10.33.4
       - run: pnpm install --frozen-lockfile
       - run: pnpm registry:build
       - run: git diff --exit-code -- apps/v4/public/r/vega

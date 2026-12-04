@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "badge-outline",
+  "registryDependencies": [
+    "@vega/badge",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/badge-outline.tsx",
+      "content": "import { Badge } from \"@/components/ui/badge\"\n\nexport default function BadgeOutline() {\n  return <Badge variant=\"outline\">Outline</Badge>\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/badge-outline.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

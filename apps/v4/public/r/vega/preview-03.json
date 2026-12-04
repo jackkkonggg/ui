@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "preview-03",
+  "title": "Preview 03",
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "blocks/preview-03/index.tsx",
+      "content": "export default function Preview03() {\n  return <div>Preview 03</div>\n}\n",
+      "type": "registry:block",
+      "target": "@components/blocks/preview-03/index.tsx"
+    }
+  ],
+  "type": "registry:block"
+}

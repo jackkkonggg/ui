@@ -1,22 +1,24 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "textarea",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2"
+  ],
   "registryDependencies": [
-    "@vega/foundation"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/textarea.css",
-      "target": "@ui/vega/recipes/textarea.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"textarea\"] {\n    min-height: 6rem;\n    max-height: 16rem;\n    padding-block: 0.625rem;\n    line-height: var(--vega-text-body-sm-line-height);\n  }\n}\n"
-    },
-    {
-      "path": "ui/textarea.ts",
-      "target": "@ui/textarea.ts",
+      "path": "ui/textarea.tsx",
+      "content": "import * as React from \"react\"\nimport { cn } from \"cn\"\n\nfunction Textarea({ className, ...props }: React.ComponentProps<\"textarea\">) {\n  return (\n    <textarea\n      data-slot=\"textarea\"\n      className={cn(\n        \"border-input dark:bg-foreground/[0.07] focus-visible:border-ring dark:focus-visible:bg-foreground/10 focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border bg-transparent px-4 py-2 text-base transition-[color,box-shadow] focus-visible:ring-2 aria-invalid:ring-2 md:text-sm flex field-sizing-content min-h-16 w-full outline-none placeholder:text-muted-foreground disabled:cursor-not-allowed disabled:opacity-50\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Textarea }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/textarea.css\";\nexport * from \"@ui-sdk/react/textarea\";\n"
+      "target": "@ui/textarea.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui.shadcn.com/docs/components/base/textarea"
+    }
+  },
+  "type": "registry:ui"
 }

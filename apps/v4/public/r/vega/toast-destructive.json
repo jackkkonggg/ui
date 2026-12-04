@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-destructive",
+  "registryDependencies": [
+    "@vega/theme",
+    "@vega/button",
+    "@vega/toast"
+  ],
+  "files": [
+    {
+      "path": "examples/toast-destructive.tsx",
+      "content": "\"use client\"\n\nimport { toast } from \"@/components/ui/toast\"\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ToastDestructive() {\n  return (\n    <Button\n      variant=\"outline\"\n      onClick={() => {\n        toast({\n          type: \"error\",\n          title: \"Uh oh! Something went wrong.\",\n          description: \"There was a problem with your request.\",\n          action: { label: \"Try again\", dismiss: true },\n        })\n      }}\n    >\n      Show Toast\n    </Button>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/toast-destructive.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

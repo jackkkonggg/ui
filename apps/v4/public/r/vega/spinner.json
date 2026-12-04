@@ -1,23 +1,25 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "spinner",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@phosphor-icons/react@^2.1.10"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-parts"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/spinner.css",
-      "target": "@ui/vega/recipes/spinner.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  @keyframes vega-spinner-turn {\n    to {\n      rotate: 1turn;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"spinner\"] {\n      animation: vega-spinner-turn 0.8s linear infinite;\n    }\n  }\n}\n"
-    },
-    {
-      "path": "ui/spinner.ts",
-      "target": "@ui/spinner.ts",
+      "path": "ui/spinner.tsx",
+      "content": "import { SpinnerIcon } from \"@phosphor-icons/react/ssr\"\nimport { cn } from \"cn\"\n\nfunction Spinner({ className, ...props }: React.ComponentProps<\"svg\">) {\n  return (\n    <SpinnerIcon\n      data-slot=\"spinner\"\n      role=\"status\"\n      aria-label=\"Loading\"\n      className={cn(\"size-4 animate-spin\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Spinner }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/spinner.css\";\nexport { Spinner } from \"./vega/parts/parts\";\n"
+      "target": "@ui/spinner.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui.shadcn.com/docs/components/base/spinner"
+    }
+  },
+  "type": "registry:ui"
 }

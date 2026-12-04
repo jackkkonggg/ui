@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast-example",
+  "title": "Toast",
+  "registryDependencies": [
+    "@vega/button",
+    "@vega/toast",
+    "@vega/example",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/toast-example.tsx",
+      "content": "\"use client\"\n\nimport {\n  Example,\n  ExampleWrapper,\n} from \"@/components/example\"\nimport { Button } from \"@/components/ui/button\"\nimport { toast } from \"@/components/ui/toast\"\n\nexport default function ToastExample() {\n  return (\n    <ExampleWrapper>\n      <ToastBasic />\n      <ToastWithAction />\n      <ToastPromise />\n    </ExampleWrapper>\n  )\n}\n\nfunction ToastBasic() {\n  return (\n    <Example title=\"Basic\" className=\"items-center justify-center\">\n      <Button\n        variant=\"outline\"\n        className=\"w-fit\"\n        onClick={() =>\n          toast({\n            title: \"Event created\",\n            description: \"Sunday, December 3 at 9:00 AM\",\n          })\n        }\n      >\n        Show Toast\n      </Button>\n    </Example>\n  )\n}\n\nfunction ToastWithAction() {\n  function showToast() {\n    toast({\n      title: \"Event created\",\n      description: \"You can undo this action.\",\n      action: {\n        label: \"Undo\",\n        dismiss: true,\n        onAction() {\n          toast({\n            description: \"Event creation undone.\",\n          })\n        },\n      },\n    })\n  }\n\n  return (\n    <Example title=\"With Action\" className=\"items-center justify-center\">\n      <Button variant=\"outline\" className=\"w-fit\" onClick={showToast}>\n        Show Toast\n      </Button>\n    </Example>\n  )\n}\n\nfunction ToastPromise() {\n  function showToast() {\n    toast.promise(\n      new Promise<{ name: string }>((resolve) => {\n        window.setTimeout(() => resolve({ name: \"Event\" }), 2000)\n      }),\n      {\n        loading: \"Creating event…\",\n        success: (data) => `${data.name} created.`,\n        error: \"Could not create event.\",\n      }\n    )\n  }\n\n  return (\n    <Example title=\"Promise\" className=\"items-center justify-center\">\n      <Button variant=\"outline\" className=\"w-fit\" onClick={showToast}>\n        Create Event\n      </Button>\n    </Example>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/toast-example.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

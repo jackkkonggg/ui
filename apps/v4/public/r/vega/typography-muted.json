@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography-muted",
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/typography-muted.tsx",
+      "content": "export default function TypographyMuted() {\n  return (\n    <p className=\"text-sm text-muted-foreground\">Enter your email address.</p>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/typography-muted.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

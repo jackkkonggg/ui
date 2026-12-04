@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography-small",
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/typography-small.tsx",
+      "content": "export default function TypographySmall() {\n  return (\n    <small className=\"text-sm leading-none font-medium\">Email address</small>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/typography-small.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-with-text",
+  "registryDependencies": [
+    "@vega/input",
+    "@vega/button",
+    "@vega/label",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/input-with-text.tsx",
+      "content": "import { Input } from \"@/components/ui/input\"\nimport { Label } from \"@/components/ui/label\"\n\nexport default function InputWithText() {\n  return (\n    <div className=\"grid w-full max-w-sm items-center gap-3\">\n      <Label htmlFor=\"email-2\">Email</Label>\n      <Input type=\"email\" id=\"email-2\" placeholder=\"Email\" />\n      <p className=\"text-sm text-muted-foreground\">Enter your email address.</p>\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/input-with-text.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-oxanium",
+  "title": "Oxanium (Heading)",
+  "files": [],
+  "type": "registry:font",
+  "font": {
+    "family": "'Oxanium Variable', sans-serif",
+    "provider": "google",
+    "import": "Oxanium",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/oxanium"
+  }
+}

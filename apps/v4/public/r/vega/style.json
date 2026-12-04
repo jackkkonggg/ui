@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "style",
+  "dependencies": [
+    "class-variance-authority@^0.7.1",
+    "cn@^0.2.2",
+    "@phosphor-icons/react@^2.1.10",
+    "@ui-sdk/react@0.1.0-beta.23",
+    "@ui-sdk/core@0.1.0-beta.23"
+  ],
+  "devDependencies": [
+    "tw-animate-css",
+    "shadcn"
+  ],
+  "registryDependencies": [
+    "@vega/utils",
+    "@vega/theme"
+  ],
+  "files": [],
+  "cssVars": {},
+  "css": {
+    "@layer ui-sdk": {},
+    "@import \"tw-animate-css\"": {},
+    "@import \"shadcn/tailwind.css\"": {},
+    "@layer base": {
+      "*": {
+        "@apply border-border outline-ring/50": {}
+      },
+      "body": {
+        "@apply bg-background text-foreground": {}
+      }
+    }
+  },
+  "type": "registry:style"
+}

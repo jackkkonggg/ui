@@ -1,0 +1,86 @@
+import { describe, expect, it, vi } from "vitest"
+
+import { DEFAULT_CONFIG } from "@/registry/config"
+import { buildV0Payload } from "@/app/(app)/(create)/lib/v0"
+
+vi.mock("@/lib/read-file", async () => {
+  const { readFile } = await import("node:fs/promises")
+  return {
+    readFileFromRoot: (relativePath: string) =>
+      readFile(
+        new URL(`../../../../${relativePath}`, import.meta.url),
+        "utf-8"
+      ),
+  }
+})
+
+vi.mock("@/registry/__index__", () => ({
+  Index: { "ui-sdk-vega": { card: { name: "card", type: "registry:ui" } } },
+}))
+
+vi.mock("@/app/(app)/(create)/lib/api", () => ({
+  getItemsForBase: vi.fn(async () => [
+    { name: "preview-02", type: "registry:block" },
+  ]),
+}))
+
+describe("buildV0Payload", () => {
+  it("rewrites cn-font-heading to font-heading when heading inherits the body font", async () => {
+    const payload = await buildV0Payload({
+      ...DEFAULT_CONFIG,
+      item: undefined,
+      fontHeading: "inherit",
+    })
+
+    const cardFile = payload.files?.find(
+      (file) => file.target === "components/ui/card.tsx"
+    )
+
+    expect(cardFile?.content).toContain("font-heading")
+    expect(cardFile?.content).not.toContain("cn-font-heading")
+  })
+
+  it("rewrites cn-font-heading to font-heading when a distinct heading font is selected", async () => {
+    const payload = await buildV0Payload({
+      ...DEFAULT_CONFIG,
+      item: undefined,
+      fontHeading: "playfair-display",
+    })
+
+    const cardFile = payload.files?.find(
+      (file) => file.target === "components/ui/card.tsx"
+    )
+
+    expect(cardFile?.content).toContain("font-heading")
+    expect(cardFile?.content).not.toContain("cn-font-heading")
+  })
+
+  it("rejects an item that is not in the base's allowed set", async () => {
+    await expect(
+      buildV0Payload({
+        ...DEFAULT_CONFIG,
+        item: "../../evil",
+      })
+    ).rejects.toThrow(/Unknown item/)
+  })
+
+  it("includes the files and dependencies of a multi-file block", async () => {
+    const payload = await buildV0Payload({
+      ...DEFAULT_CONFIG,
+      item: "preview-02",
+    })
+    expect(
+      payload.files?.some((file) => file.target?.includes("preview-02/cards/"))
+    ).toBe(true)
+    expect(payload.dependencies).toContainEqual(
+      expect.stringMatching(/^react-qr-code@/)
+    )
+    expect(payload.dependencies).toContain("@ui-sdk/react@0.1.0-beta.23")
+    const manifest = payload.files?.find(
+      (file) => file.target === "package.json"
+    )
+    expect(JSON.parse(manifest!.content!).dependencies["@ui-sdk/react"]).toBe(
+      "0.1.0-beta.23"
+    )
+  })
+})

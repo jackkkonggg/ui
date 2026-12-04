@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-demo",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/button",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/button-demo.tsx",
+      "content": "import { ArrowUpIcon } from \"@phosphor-icons/react/ssr\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ButtonDemo() {\n  return (\n    <div className=\"flex flex-wrap items-center gap-2 md:flex-row\">\n      <Button variant=\"outline\">Button</Button>\n      <Button variant=\"outline\" size=\"icon\" aria-label=\"Submit\">\n        <ArrowUpIcon />\n      </Button>\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/button-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

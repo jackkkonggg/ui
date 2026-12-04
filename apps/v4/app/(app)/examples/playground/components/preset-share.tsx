@@ -1,0 +1,49 @@
+import { CopyIcon as Copy } from "@phosphor-icons/react/ssr"
+
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
+import { Input } from "@/styles/ui-sdk-vega/ui/input"
+import { Label } from "@/styles/ui-sdk-vega/ui/label"
+import {
+  Popover,
+  PopoverContent,
+  PopoverTrigger,
+} from "@/styles/ui-sdk-vega/ui/popover"
+
+export function PresetShare() {
+  return (
+    <Popover>
+      <PopoverTrigger render={<Button variant="secondary" />}>
+        Share
+      </PopoverTrigger>
+      <PopoverContent align="end" className="flex w-[520px] flex-col gap-4">
+        <div className="flex flex-col gap-1 text-center sm:text-left">
+          <h3 className="text-lg font-semibold">Share preset</h3>
+          <p className="text-sm text-muted-foreground">
+            Anyone who has this link and an OpenAI account will be able to view
+            this.
+          </p>
+        </div>
+        <div className="relative flex-1">
+          <Label htmlFor="link" className="sr-only">
+            Link
+          </Label>
+          <Input
+            id="link"
+            defaultValue="https://platform.openai.com/playground/p/7bbKYQvsVkNmVb8NGcdUOLae?model=text-davinci-003"
+            readOnly
+            className="h-9 pr-10"
+          />
+          <Button
+            type="submit"
+            size="icon"
+            variant="ghost"
+            className="absolute top-1 right-1 size-7"
+          >
+            <span className="sr-only">Copy</span>
+            <Copy className="size-3.5" />
+          </Button>
+        </div>
+      </PopoverContent>
+    </Popover>
+  )
+}

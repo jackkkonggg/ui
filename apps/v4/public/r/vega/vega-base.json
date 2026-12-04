@@ -1,17 +1,23 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "vega-base",
-  "type": "registry:base",
   "extends": "none",
-  "description": "Vega v2 with ui-sdk and Phosphor.",
+  "name": "vega-base",
+  "description": "Vega with ui-sdk and Phosphor icons.",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.23",
+    "@ui-sdk/react@0.1.0-beta.23",
+    "@phosphor-icons/react"
+  ],
+  "registryDependencies": [
+    "@vega/theme",
+    "@vega/utils"
+  ],
+  "type": "registry:base",
   "config": {
-    "style": "vega",
+    "style": "ui-sdk-vega",
     "iconLibrary": "phosphor",
     "registries": {
       "@vega": "https://raw.githubusercontent.com/jackkkonggg/ui/main/apps/v4/public/r/vega/{name}.json"
     }
-  },
-  "registryDependencies": [
-    "@vega/foundation"
-  ]
+  }
 }

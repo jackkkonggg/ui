@@ -1,8 +1,0 @@
-@layer vega {
-  [data-slot="textarea"] {
-    min-height: 6rem;
-    max-height: 16rem;
-    padding-block: 0.625rem;
-    line-height: var(--vega-text-body-sm-line-height);
-  }
-}

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-demo",
+  "dependencies": [
+    "date-fns@^4.1.0",
+    "cn@^0.2.2",
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/button",
+    "@vega/calendar",
+    "@vega/popover",
+    "@vega/theme",
+    "@vega/calendar-day-picker"
+  ],
+  "files": [
+    {
+      "path": "examples/date-picker-demo.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CalendarBlankIcon as CalendarIcon } from \"@phosphor-icons/react/ssr\"\nimport { cn } from \"cn\"\nimport { format } from \"date-fns\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar-day-picker\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\n\nexport default function DatePickerDemo() {\n  const [date, setDate] = React.useState<Date>()\n\n  return (\n    <Popover>\n      <PopoverTrigger\n        render={\n          <Button\n            variant={\"outline\"}\n            className={cn(\n              \"w-[240px] justify-start text-left font-normal\",\n              !date && \"text-muted-foreground\"\n            )}\n          />\n        }\n      >\n        <CalendarIcon />\n        {date ? format(date, \"PPP\") : <span>Pick a date</span>}\n      </PopoverTrigger>\n      <PopoverContent className=\"w-auto p-0\" align=\"start\">\n        <Calendar\n          mode=\"single\"\n          selected={date}\n          onSelect={setDate}\n          initialFocus\n        />\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/date-picker-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-otp",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23",
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "ui/input-otp.tsx",
+      "content": "\"use client\"\n\nimport { MinusIcon } from \"@phosphor-icons/react/ssr\"\nimport * as React from \"react\"\nimport * as OTPInputPrimitive from \"@ui-sdk/react/otp-input\"\nimport { cn } from \"cn\"\n\nconst REGEXP_ONLY_DIGITS = /^\\d+$/\nconst REGEXP_ONLY_CHARS = /^[a-zA-Z]+$/\nconst REGEXP_ONLY_DIGITS_AND_CHARS = /^[a-zA-Z0-9]+$/\n\nfunction InputOTP({\n  className,\n  containerClassName,\n  ...props\n}: React.ComponentProps<typeof OTPInputPrimitive.OTPInput> & {\n  containerClassName?: string\n}) {\n  return (\n    <OTPInputPrimitive.OTPInput\n      className={cn(\n        \"gap-2 flex items-center has-disabled:opacity-50 data-disabled:cursor-not-allowed data-disabled:opacity-50\",\n        containerClassName,\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction InputOTPGroup({\n  className,\n  ...props\n}: React.ComponentProps<typeof OTPInputPrimitive.OTPInputGroup>) {\n  return (\n    <OTPInputPrimitive.OTPInputGroup\n      className={cn(\"has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive rounded-md has-aria-invalid:ring-2 flex items-center\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction InputOTPSlot({\n  className,\n  ...props\n}: React.ComponentProps<typeof OTPInputPrimitive.OTPInputSlot>) {\n  return (\n    <OTPInputPrimitive.OTPInputSlot\n      className={cn(\n        \"dark:bg-foreground/[0.07] border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9 border-y border-r text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:ring-2 relative flex items-center justify-center data-[active=true]:z-10\",\n        className\n      )}\n      render={(slotProps, state) => (\n        <div {...slotProps} data-active={state.active ? \"true\" : undefined} />\n      )}\n      {...props}\n    >\n      {(state) => (\n        <>\n          {state.char}\n          {state.hasFakeCaret && (\n            <div className=\"pointer-events-none absolute inset-0 flex items-center justify-center\">\n              <div className=\"animate-caret-blink bg-foreground h-4 w-px duration-1000\" />\n            </div>\n          )}\n        </>\n      )}\n    </OTPInputPrimitive.OTPInputSlot>\n  )\n}\n\nfunction InputOTPSeparator({\n  ...props\n}: React.ComponentProps<typeof OTPInputPrimitive.OTPInputSeparator>) {\n  return (\n    <OTPInputPrimitive.OTPInputSeparator\n      className=\"[&_svg:not([class*='size-'])]:size-4 flex items-center\"\n      {...props}\n    >\n      <MinusIcon />\n    </OTPInputPrimitive.OTPInputSeparator>\n  )\n}\n\nexport {\n  InputOTP,\n  InputOTPGroup,\n  InputOTPSlot,\n  InputOTPSeparator,\n  REGEXP_ONLY_CHARS,\n  REGEXP_ONLY_DIGITS,\n  REGEXP_ONLY_DIGITS_AND_CHARS,\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/input-otp.tsx"
+    }
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/otp-input"
+    }
+  },
+  "type": "registry:ui"
+}

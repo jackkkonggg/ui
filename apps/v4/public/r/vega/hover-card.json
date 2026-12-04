@@ -1,22 +1,25 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "hover-card",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
   "registryDependencies": [
-    "@vega/foundation"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/hover-card.css",
-      "target": "@ui/vega/recipes/hover-card.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n}\n"
-    },
-    {
-      "path": "ui/hover-card.ts",
-      "target": "@ui/hover-card.ts",
+      "path": "ui/hover-card.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  HoverCardContent as HoverCardContentPrimitive,\n  HoverCard as HoverCardPrimitive,\n  HoverCardTrigger as HoverCardTriggerPrimitive,\n} from \"@ui-sdk/react/hover-card\"\nimport { cn } from \"cn\"\n\nfunction HoverCard({\n  ...props\n}: React.ComponentProps<typeof HoverCardPrimitive>) {\n  return <HoverCardPrimitive {...props} />\n}\n\nfunction HoverCardTrigger({\n  ...props\n}: React.ComponentProps<typeof HoverCardTriggerPrimitive>) {\n  return <HoverCardTriggerPrimitive {...props} />\n}\n\nfunction HoverCardContent({\n  className,\n  side = \"bottom\",\n  sideOffset = 4,\n  align = \"center\",\n  alignOffset = 4,\n  ...props\n}: React.ComponentProps<typeof HoverCardContentPrimitive>) {\n  return (\n    <HoverCardContentPrimitive\n      align={align}\n      alignOffset={alignOffset}\n      side={side}\n      sideOffset={sideOffset}\n      className={cn(\n        \"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 ring-border bg-popover text-popover-foreground w-64 rounded-lg p-4 text-sm shadow-md ring-1 duration-100 origin-(--transform-origin) outline-hidden\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { HoverCard, HoverCardTrigger, HoverCardContent }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/hover-card.css\";\nexport * from \"@ui-sdk/react/hover-card\";\n"
+      "target": "@ui/hover-card.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/hover-card"
+    }
+  },
+  "type": "registry:ui"
 }

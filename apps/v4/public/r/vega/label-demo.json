@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label-demo",
+  "registryDependencies": [
+    "@vega/label",
+    "@vega/theme",
+    "@vega/checkbox"
+  ],
+  "files": [
+    {
+      "path": "examples/label-demo.tsx",
+      "content": "import { Checkbox } from \"@/components/ui/checkbox\"\nimport { Label } from \"@/components/ui/label\"\n\nexport default function LabelDemo() {\n  return (\n    <div>\n      <div className=\"flex items-center space-x-2\">\n        <Checkbox id=\"terms\" />\n        <Label htmlFor=\"terms\">Accept terms and conditions</Label>\n      </div>\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/label-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

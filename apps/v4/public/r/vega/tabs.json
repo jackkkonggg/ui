@@ -1,29 +1,27 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tabs",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "class-variance-authority@^0.7.1",
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-variants"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/tabs.css",
-      "target": "@ui/vega/recipes/tabs.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  /* Tab sizes are their own scale, not the row controls' 32/38/44. */\n  [data-slot=\"tabs-list\"] {\n    --vega-tabs-height: var(--vega-tabs-md-height);\n    --vega-tabs-padding-x: var(--vega-tabs-md-padding-x);\n    --vega-tabs-gap: var(--vega-tabs-md-gap);\n\n    &[data-size=\"sm\"] {\n      --vega-tabs-height: var(--vega-tabs-sm-height);\n      --vega-tabs-padding-x: var(--vega-tabs-sm-padding-x);\n      --vega-tabs-gap: var(--vega-tabs-sm-gap);\n    }\n\n    &[data-size=\"lg\"] {\n      --vega-tabs-height: var(--vega-tabs-lg-height);\n      --vega-tabs-padding-x: var(--vega-tabs-lg-padding-x);\n      --vega-tabs-gap: var(--vega-tabs-lg-gap);\n\n      & [data-slot=\"tabs-tab\"] {\n        font-size: var(--vega-tabs-lg-font);\n      }\n    }\n\n    & [data-slot=\"tabs-tab\"] {\n      height: var(--vega-tabs-height);\n      padding-inline: var(--vega-tabs-padding-x);\n      gap: var(--vega-tabs-gap);\n    }\n  }\n\n  [data-slot=\"tabs-list\"]:has(> [data-slot=\"tabs-indicator\"]) {\n    position: relative;\n\n    & > [data-slot=\"tabs-tab\"][data-selected] {\n      border-color: transparent;\n    }\n  }\n\n  [data-slot=\"tabs-tab\"] {\n    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n  }\n\n  [data-slot=\"tabs-indicator\"] {\n    position: absolute;\n    left: var(--active-tab-left);\n    top: calc(var(--active-tab-top) + var(--active-tab-height) - 2px);\n    width: var(--active-tab-width);\n    height: 2px;\n    background: var(--vega-color-foreground);\n    pointer-events: none;\n\n    &[data-orientation=\"vertical\"] {\n      left: auto;\n      right: 0;\n      top: var(--active-tab-top);\n      width: 2px;\n      height: var(--active-tab-height);\n    }\n  }\n\n  /* Only the incoming panel animates; the outgoing one unmounts at once, so the\n     two never stack and push the layout around. */\n  [data-slot=\"tabs-panel\"] {\n    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);\n\n    &[data-starting-style] {\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"tabs-indicator\"] {\n      transition-property: left, top, width, height;\n      transition-duration: var(--motion-ui-transition-ui-spring-duration);\n      transition-timing-function: var(--motion-ui-transition-ui-spring);\n    }\n\n    [data-slot=\"tabs-panel\"] {\n      transition:\n        opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui),\n        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &[data-starting-style][data-activation-direction=\"right\"] {\n        translate: var(--motion-ui-travel-rise) 0;\n      }\n\n      &[data-starting-style][data-activation-direction=\"left\"] {\n        translate: calc(-1 * var(--motion-ui-travel-rise)) 0;\n      }\n\n      &[data-starting-style][data-activation-direction=\"down\"] {\n        translate: 0 var(--motion-ui-travel-rise);\n      }\n\n      &[data-starting-style][data-activation-direction=\"up\"] {\n        translate: 0 calc(-1 * var(--motion-ui-travel-rise));\n      }\n    }\n  }\n}\n"
-    },
-    {
-      "path": "ui/tabs.ts",
-      "target": "@ui/tabs.ts",
+      "path": "ui/tabs.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as TabsPrimitive from \"@ui-sdk/react/tabs\"\nimport { cva, type VariantProps } from \"class-variance-authority\"\nimport { cn } from \"cn\"\n\nfunction Tabs({\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: React.ComponentProps<typeof TabsPrimitive.Tabs>) {\n  return (\n    <TabsPrimitive.Tabs\n      orientation={orientation}\n      className={cn(\n        \"gap-2 group/tabs flex data-horizontal:flex-col\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nconst tabsListVariants = cva(\n  \"rounded-lg p-[3px] group-data-horizontal/tabs:h-9 data-[variant=line]:rounded-none group/tabs-list inline-flex w-fit items-center justify-center text-muted-foreground group-data-vertical/tabs:h-fit group-data-vertical/tabs:flex-col\",\n  {\n    variants: {\n      variant: {\n        default: \"bg-muted\",\n        line: \"gap-1 bg-transparent\",\n      },\n    },\n    defaultVariants: {\n      variant: \"default\",\n    },\n  }\n)\n\nfunction TabsList({\n  className,\n  variant = \"default\",\n  ...props\n}: React.ComponentProps<typeof TabsPrimitive.TabsList> &\n  VariantProps<typeof tabsListVariants>) {\n  return (\n    <TabsPrimitive.TabsList\n      data-variant={variant}\n      className={cn(tabsListVariants({ variant }), className)}\n      {...props}\n    />\n  )\n}\n\nfunction TabsTrigger({\n  className,\n  ...props\n}: React.ComponentProps<typeof TabsPrimitive.TabsTab>) {\n  return (\n    <TabsPrimitive.TabsTab\n      className={cn(\n        \"gap-1.5 rounded-md border border-transparent px-2 py-1 text-sm font-medium group-data-[variant=default]/tabs-list:data-active:shadow-sm group-data-[variant=line]/tabs-list:data-active:shadow-none [&_svg:not([class*='size-'])]:size-4 has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 relative inline-flex h-[calc(100%-1px)] flex-1 items-center justify-center whitespace-nowrap text-foreground/60 transition-all group-data-vertical/tabs:w-full group-data-vertical/tabs:justify-start hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0\",\n        \"group-data-[variant=line]/tabs-list:bg-transparent group-data-[variant=line]/tabs-list:data-[selected]:bg-transparent dark:group-data-[variant=line]/tabs-list:data-[selected]:border-transparent dark:group-data-[variant=line]/tabs-list:data-[selected]:bg-transparent\",\n        \"data-[selected]:bg-background data-[selected]:text-foreground dark:data-[selected]:border-input dark:data-[selected]:bg-input/30 dark:data-[selected]:text-foreground\",\n        \"after:absolute after:bg-foreground after:opacity-0 after:transition-opacity group-data-horizontal/tabs:after:inset-x-0 group-data-horizontal/tabs:after:bottom-[-5px] group-data-horizontal/tabs:after:h-0.5 group-data-vertical/tabs:after:inset-y-0 group-data-vertical/tabs:after:-right-1 group-data-vertical/tabs:after:w-0.5 group-data-[variant=line]/tabs-list:data-[selected]:after:opacity-100\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction TabsContent({\n  className,\n  ...props\n}: React.ComponentProps<typeof TabsPrimitive.TabsPanel>) {\n  return (\n    <TabsPrimitive.TabsPanel\n      className={cn(\"text-sm flex-1 outline-none\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Tabs, TabsList, TabsTrigger, TabsContent, tabsListVariants }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/tabs.css\";\nexport * from \"@ui-sdk/react/tabs\";\nexport { TabsList, type TabsListProps } from \"./vega/parts/tabs\";\n"
-    },
-    {
-      "path": "ui/vega/parts/tabs.tsx",
-      "target": "@ui/vega/parts/tabs.tsx",
-      "type": "registry:file",
-      "content": "import { TabsList as SdkTabsList } from \"@ui-sdk/react/tabs\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type TabsListProps = ComponentProps<typeof SdkTabsList> & {\n  /**\n   * Tab height on the tabs' own scale: 28, 32 (default \"md\") and 40px, set by\n   * `--vega-tabs-{sm,md,lg}-height`. It doesn't match the row controls' 32/38/44.\n   */\n  size?: ControlSize;\n};\n\n/** ui-sdk's tab list, with a typed `size` that writes `data-size`. A raw `data-size` wins. */\nexport function TabsList({ size, ...props }: TabsListProps) {\n  return <SdkTabsList {...lookAttrs({ size })} {...props} />;\n}\n"
+      "target": "@ui/tabs.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/tabs",
+      "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx"
+    }
+  },
+  "type": "registry:ui"
 }

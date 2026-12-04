@@ -1,0 +1,21 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-orientation",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/button-group",
+    "@vega/theme",
+    "@vega/button"
+  ],
+  "files": [
+    {
+      "path": "examples/button-group-orientation.tsx",
+      "content": "import { MinusIcon, PlusIcon } from \"@phosphor-icons/react/ssr\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\nexport default function ButtonGroupOrientation() {\n  return (\n    <ButtonGroup\n      orientation=\"vertical\"\n      aria-label=\"Media controls\"\n      className=\"h-fit\"\n    >\n      <Button variant=\"outline\" size=\"icon\">\n        <PlusIcon />\n      </Button>\n      <Button variant=\"outline\" size=\"icon\">\n        <MinusIcon />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/button-group-orientation.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

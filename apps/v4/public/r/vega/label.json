@@ -1,22 +1,24 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "label",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2"
+  ],
   "registryDependencies": [
-    "@vega/foundation"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/label.css",
-      "target": "@ui/vega/recipes/label.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"label\"] {\n    color: var(--vega-color-foreground);\n    font-size: var(--vega-text-body-sm-size);\n    font-weight: 500;\n  }\n}\n"
-    },
-    {
-      "path": "ui/label.ts",
-      "target": "@ui/label.ts",
+      "path": "ui/label.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { cn } from \"cn\"\n\nfunction Label({ className, ...props }: React.ComponentProps<\"label\">) {\n  return (\n    <label\n      data-slot=\"label\"\n      className={cn(\n        \"gap-2 text-sm leading-none font-medium group-data-[disabled=true]:opacity-50 peer-disabled:opacity-50 flex items-center select-none group-data-[disabled=true]:pointer-events-none peer-disabled:cursor-not-allowed\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Label }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/label.css\";\nexport * from \"@ui-sdk/react/label\";\n"
+      "target": "@ui/label.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui.shadcn.com/docs/components/base/label"
+    }
+  },
+  "type": "registry:ui"
 }

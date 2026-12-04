@@ -1,29 +1,25 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "avatar",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-variants"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/avatar.css",
-      "target": "@ui/vega/recipes/avatar.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"avatar\"] {\n    --vega-avatar-size: var(--vega-avatar-md-size);\n    --vega-avatar-font: var(--vega-avatar-md-font);\n\n    width: var(--vega-avatar-size);\n    height: var(--vega-avatar-size);\n    padding: 0;\n    border: 0;\n    background: var(--vega-color-surface);\n    color: var(--vega-color-foreground);\n    font: inherit;\n    font-family: var(--vega-text-mono-label-family);\n    font-size: var(--vega-avatar-font);\n    letter-spacing: var(--vega-text-mono-label-tracking);\n\n    &[data-size=\"sm\"] {\n      --vega-avatar-size: var(--vega-avatar-sm-size);\n      --vega-avatar-font: var(--vega-avatar-sm-font);\n    }\n\n    &[data-size=\"lg\"] {\n      --vega-avatar-size: var(--vega-avatar-lg-size);\n      --vega-avatar-font: var(--vega-avatar-lg-font);\n    }\n  }\n\n  /* The photo fades in once it has loaded, instead of popping in. The initials, which\n     render from the server, don't animate, so nothing fades on page load but the photo. */\n  [data-slot=\"avatar-image\"] {\n    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);\n\n    @starting-style {\n      opacity: 0;\n    }\n  }\n\n  /* Watch-party stack from the docs example: avatars overlap, each ringed in the page\n     colour so the edges stay readable. */\n  [data-avatar-stack] {\n    display: flex;\n\n    & > [data-slot=\"avatar\"] {\n      box-shadow: 0 0 0 2px var(--vega-color-background);\n      cursor: pointer;\n\n      &:not(:first-child) {\n        margin-inline-start: -0.5rem;\n      }\n\n      &:is(:hover, :focus-visible) {\n        z-index: 1;\n      }\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-avatar-stack] > [data-slot=\"avatar\"] {\n      transition: translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &:is(:hover, :focus-visible) {\n        translate: 0 calc(-1 * var(--motion-ui-travel-hover));\n      }\n\n      &:active {\n        translate: 0 0;\n      }\n    }\n  }\n}\n"
-    },
-    {
-      "path": "ui/avatar.ts",
-      "target": "@ui/avatar.ts",
+      "path": "ui/avatar.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  AvatarFallback as AvatarFallbackPrimitive,\n  AvatarImage as AvatarImagePrimitive,\n  Avatar as AvatarRoot,\n} from \"@ui-sdk/react/avatar\"\nimport { cn } from \"cn\"\n\nfunction Avatar({\n  className,\n  size = \"default\",\n  ...props\n}: React.ComponentProps<typeof AvatarRoot> & {\n  size?: \"default\" | \"sm\" | \"lg\"\n}) {\n  return (\n    <AvatarRoot\n      data-size={size}\n      className={cn(\n        \"size-8 rounded-full after:rounded-full data-[size=lg]:size-10 data-[size=sm]:size-6 group/avatar relative flex shrink-0 select-none after:absolute after:inset-0 after:border after:border-border after:mix-blend-darken dark:after:mix-blend-lighten\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarImage({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarImagePrimitive>) {\n  return (\n    <AvatarImagePrimitive\n      className={cn(\n        \"rounded-full aspect-square size-full object-cover\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarFallback({\n  className,\n  ...props\n}: React.ComponentProps<typeof AvatarFallbackPrimitive>) {\n  return (\n    <AvatarFallbackPrimitive\n      className={cn(\n        \"bg-muted text-muted-foreground rounded-full flex size-full items-center justify-center text-sm group-data-[size=sm]/avatar:text-xs\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarBadge({ className, ...props }: React.ComponentProps<\"span\">) {\n  return (\n    <span\n      data-slot=\"avatar-badge\"\n      className={cn(\n        \"bg-primary text-primary-foreground ring-background absolute right-0 bottom-0 z-10 inline-flex items-center justify-center rounded-full bg-blend-color ring-2 select-none\",\n        \"group-data-[size=sm]/avatar:size-2 group-data-[size=sm]/avatar:[&>svg]:hidden\",\n        \"group-data-[size=default]/avatar:size-2.5 group-data-[size=default]/avatar:[&>svg]:size-2\",\n        \"group-data-[size=lg]/avatar:size-3 group-data-[size=lg]/avatar:[&>svg]:size-2\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"avatar-group\"\n      className={cn(\n        \"group/avatar-group flex -space-x-2 *:data-[slot=avatar]:ring-2 *:data-[slot=avatar]:ring-background\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction AvatarGroupCount({\n  className,\n  ...props\n}: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"avatar-group-count\"\n      className={cn(\"bg-muted text-muted-foreground size-8 rounded-full text-sm group-has-data-[size=lg]/avatar-group:size-10 group-has-data-[size=sm]/avatar-group:size-6 [&>svg]:size-4 group-has-data-[size=lg]/avatar-group:[&>svg]:size-5 group-has-data-[size=sm]/avatar-group:[&>svg]:size-3 relative flex shrink-0 items-center justify-center ring-2 ring-background\", className)}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Avatar,\n  AvatarImage,\n  AvatarFallback,\n  AvatarGroup,\n  AvatarGroupCount,\n  AvatarBadge,\n}\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/avatar.css\";\nexport * from \"@ui-sdk/react/avatar\";\nexport { Avatar, type AvatarProps } from \"./vega/parts/avatar\";\n"
-    },
-    {
-      "path": "ui/vega/parts/avatar.tsx",
-      "target": "@ui/vega/parts/avatar.tsx",
-      "type": "registry:file",
-      "content": "import { Avatar as SdkAvatar } from \"@ui-sdk/react/avatar\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type AvatarProps = ComponentProps<typeof SdkAvatar> & {\n  /** Default \"md\": 40px. \"sm\" is 32px and \"lg\" 48px, on the avatar's own scale (`--vega-avatar-{sm,md,lg}-size`). */\n  size?: ControlSize;\n};\n\n/** ui-sdk's Avatar, with a typed `size` that writes `data-size`. */\nexport function Avatar({ size, ...props }: AvatarProps) {\n  return <SdkAvatar {...lookAttrs({ size })} {...props} />;\n}\n"
+      "target": "@ui/avatar.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/avatar"
+    }
+  },
+  "type": "registry:ui"
 }

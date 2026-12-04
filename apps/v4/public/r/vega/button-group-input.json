@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-group-input",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/button-group",
+    "@vega/theme",
+    "@vega/input",
+    "@vega/button"
+  ],
+  "files": [
+    {
+      "path": "examples/button-group-input.tsx",
+      "content": "import { MagnifyingGlassIcon as SearchIcon } from \"@phosphor-icons/react/ssr\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\nimport { Input } from \"@/components/ui/input\"\n\nexport default function ButtonGroupInput() {\n  return (\n    <ButtonGroup>\n      <Input placeholder=\"Search...\" />\n      <Button variant=\"outline\" aria-label=\"Search\">\n        <SearchIcon />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/button-group-input.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

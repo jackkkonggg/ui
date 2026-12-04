@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-disabled",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/toggle",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/toggle-disabled.tsx",
+      "content": "import { TextUnderlineIcon as Underline } from \"@phosphor-icons/react/ssr\"\n\nimport { Toggle } from \"@/components/ui/toggle\"\n\nexport default function ToggleDisabled() {\n  return (\n    <Toggle aria-label=\"Toggle italic\" disabled>\n      <Underline className=\"h-4 w-4\" />\n    </Toggle>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/toggle-disabled.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

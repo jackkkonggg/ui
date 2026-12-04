@@ -1,22 +1,25 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "separator",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
   "registryDependencies": [
-    "@vega/foundation"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/separator.css",
-      "target": "@ui/vega/recipes/separator.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"separator\"] {\n    background: var(--vega-color-hairline);\n  }\n}\n"
-    },
-    {
-      "path": "ui/separator.ts",
-      "target": "@ui/separator.ts",
+      "path": "ui/separator.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { Separator as SeparatorPrimitive } from \"@ui-sdk/react/separator\"\nimport { cn } from \"cn\"\n\nfunction Separator({\n  className,\n  orientation = \"horizontal\",\n  ...props\n}: React.ComponentProps<typeof SeparatorPrimitive>) {\n  return (\n    <SeparatorPrimitive\n      orientation={orientation}\n      className={cn(\n        \"shrink-0 bg-border data-horizontal:h-px data-horizontal:w-full data-vertical:w-px data-vertical:self-stretch\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nexport { Separator }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/separator.css\";\nexport * from \"@ui-sdk/react/separator\";\n"
+      "target": "@ui/separator.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/separator"
+    }
+  },
+  "type": "registry:ui"
 }

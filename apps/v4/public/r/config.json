@@ -1,0 +1,24 @@
+{
+  "presets": [
+    {
+      "base": "ui-sdk",
+      "style": "vega",
+      "baseColor": "neutral",
+      "theme": "neutral",
+      "chartColor": "neutral",
+      "iconLibrary": "phosphor",
+      "font": "dm-sans",
+      "fontHeading": "inherit",
+      "item": "Item",
+      "rtl": false,
+      "pointer": false,
+      "menuAccent": "subtle",
+      "menuColor": "default",
+      "radius": "default",
+      "template": "next",
+      "name": "ui-sdk-vega",
+      "title": "Vega",
+      "description": "Vega with Phosphor icons"
+    }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-with-label",
+  "registryDependencies": [
+    "@vega/textarea",
+    "@vega/label",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/textarea-with-label.tsx",
+      "content": "import { Label } from \"@/components/ui/label\"\nimport { Textarea } from \"@/components/ui/textarea\"\n\nexport default function TextareaWithLabel() {\n  return (\n    <div className=\"grid w-full gap-3\">\n      <Label htmlFor=\"message\">Your message</Label>\n      <Textarea placeholder=\"Type your message here.\" id=\"message\" />\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/textarea-with-label.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

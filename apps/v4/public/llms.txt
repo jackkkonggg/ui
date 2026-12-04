@@ -1,0 +1,167 @@
+# Vega UI
+
+> A shadcn/ui fork using the Vega recipes, Phosphor icons and ui-sdk primitives. Install components, charts and multi-file blocks with the shadcn CLI and the @vega registry.
+
+- [Installation](/docs/installation)
+- [Components](/docs/components)
+- [Chart gallery](/charts/area)
+- [Application blocks](/blocks)
+- [Repository](https://github.com/jackkkonggg/ui)
+
+## Overview
+
+- [Introduction](/docs): Core principles—Open Code, Composition, Distribution, Beautiful Defaults, and AI-Ready design.
+- [CLI](/docs/cli): Command-line tool for installing and managing components.
+- [components.json](/docs/components-json): Configuration file for customizing the CLI and component installation.
+- [Theming](/docs/theming): Guide to customizing colors, typography, and design tokens.
+- [Typeset](/docs/typeset): Typography for rendered markdown, from blog posts to streaming chat. One CSS file that scales from its container and reads your theme.
+- [Changelog](/docs/changelog): Release notes and version history.
+- [Skills](/docs/skills): Deep shadcn/ui knowledge for AI assistants like Claude Code.
+- [Directory](/docs/directory): Community registries built into the CLI.
+
+## Installation
+
+- [Next.js](/docs/installation/next): Install shadcn/ui in a Next.js project.
+- [Vite](/docs/installation/vite): Install shadcn/ui in a Vite project.
+- [Remix](/docs/installation/remix): Install shadcn/ui in a Remix project.
+- [Astro](/docs/installation/astro): Install shadcn/ui in an Astro project.
+- [Laravel](/docs/installation/laravel): Install shadcn/ui in a Laravel project.
+- [Gatsby](/docs/installation/gatsby): Install shadcn/ui in a Gatsby project.
+- [React Router](/docs/installation/react-router): Install shadcn/ui in a React Router project.
+- [TanStack Router](/docs/installation/tanstack-router): Install shadcn/ui in a TanStack Router project.
+- [TanStack Start](/docs/installation/tanstack): Install shadcn/ui in a TanStack Start project.
+- [Manual Installation](/docs/installation/manual): Manually install shadcn/ui without the CLI.
+
+## Components
+
+### Form & Input
+
+- [Field](/docs/components/field): Field component for form inputs with labels and error messages.
+- [Button](/docs/components/button): Button component with multiple variants.
+- [Button Group](/docs/components/button-group): Group multiple buttons together.
+- [Input](/docs/components/input): Text input component.
+- [Input Group](/docs/components/input-group): Input component with prefix and suffix addons.
+- [Input OTP](/docs/components/input-otp): One-time password input component.
+- [Textarea](/docs/components/textarea): Multi-line text input component.
+- [Checkbox](/docs/components/checkbox): Checkbox input component.
+- [Radio Group](/docs/components/radio-group): Radio button group component.
+- [Select](/docs/components/select): Select dropdown component.
+- [Native Select](/docs/components/native-select): Styled native HTML select element.
+- [Switch](/docs/components/switch): Toggle switch component.
+- [Slider](/docs/components/slider): Slider input component.
+- [Calendar](/docs/components/calendar): Calendar component for date selection.
+- [Date Picker](/docs/components/date-picker): Date picker component combining input and calendar.
+- [Combobox](/docs/components/combobox): Searchable select component with autocomplete.
+- [Label](/docs/components/label): Form label component.
+
+### Layout & Navigation
+
+- [Accordion](/docs/components/accordion): Collapsible accordion component.
+- [Breadcrumb](/docs/components/breadcrumb): Breadcrumb navigation component.
+- [Navigation Menu](/docs/components/navigation-menu): Accessible navigation menu with dropdowns.
+- [Sidebar](/docs/components/sidebar): Collapsible sidebar component for app layouts.
+- [Tabs](/docs/components/tabs): Tabbed interface component.
+- [Separator](/docs/components/separator): Visual divider between content sections.
+- [Scroll Area](/docs/components/scroll-area): Custom scrollable area with styled scrollbars.
+- [Resizable](/docs/components/resizable): Resizable panel layout component.
+
+### Overlays & Dialogs
+
+- [Dialog](/docs/components/dialog): Modal dialog component.
+- [Alert Dialog](/docs/components/alert-dialog): Alert dialog for confirmation prompts.
+- [Sheet](/docs/components/sheet): Slide-out panel component (drawer).
+- [Drawer](/docs/components/drawer): Mobile-friendly drawer component using Vaul.
+- [Popover](/docs/components/popover): Floating popover component.
+- [Tooltip](/docs/components/tooltip): Tooltip component for additional context.
+- [Hover Card](/docs/components/hover-card): Card that appears on hover.
+- [Context Menu](/docs/components/context-menu): Right-click context menu.
+- [Dropdown Menu](/docs/components/dropdown-menu): Dropdown menu component.
+- [Menubar](/docs/components/menubar): Horizontal menubar component.
+- [Command](/docs/components/command): Command palette component (cmdk).
+
+### Feedback & Status
+
+- [Alert](/docs/components/alert): Alert component for messages and notifications.
+- [Toast](/docs/components/toast): Toast notification component using Sonner.
+- [Sonner](/docs/components/sonner): Opinionated toast component for React.
+- [Progress](/docs/components/progress): Progress bar component.
+- [Spinner](/docs/components/spinner): Loading spinner component.
+- [Skeleton](/docs/components/skeleton): Skeleton loading placeholder.
+- [Badge](/docs/components/badge): Badge component for labels and status indicators.
+- [Empty](/docs/components/empty): Empty state component for no data scenarios.
+
+### Display & Media
+
+- [Avatar](/docs/components/avatar): Avatar component for user profiles.
+- [Card](/docs/components/card): Card container component.
+- [Table](/docs/components/table): Table component for displaying data.
+- [Data Table](/docs/components/data-table): Advanced data table with sorting, filtering, and pagination.
+- [Chart](/docs/components/chart): Chart components using Recharts.
+- [Carousel](/docs/components/carousel): Carousel component using Embla Carousel.
+- [Aspect Ratio](/docs/components/aspect-ratio): Container that maintains aspect ratio.
+- [Typography](/docs/components/typography): Typography styles and components.
+- [Item](/docs/components/item): Generic item component for lists and menus.
+- [Kbd](/docs/components/kbd): Keyboard shortcut display component.
+
+### Misc
+
+- [Collapsible](/docs/components/collapsible): Collapsible container component.
+- [Toggle](/docs/components/toggle): Toggle button component.
+- [Toggle Group](/docs/components/toggle-group): Group of toggle buttons.
+- [Pagination](/docs/components/pagination): Pagination component for lists and tables.
+- [Direction](/docs/components/direction): Text direction provider for RTL support.
+
+## Dark Mode
+
+- [Dark Mode](/docs/dark-mode): Overview of dark mode implementation.
+- [Dark Mode - Next.js](/docs/dark-mode/next): Dark mode setup for Next.js.
+- [Dark Mode - Vite](/docs/dark-mode/vite): Dark mode setup for Vite.
+- [Dark Mode - Astro](/docs/dark-mode/astro): Dark mode setup for Astro.
+- [Dark Mode - Remix](/docs/dark-mode/remix): Dark mode setup for Remix.
+
+## RTL
+
+- [RTL](/docs/rtl): Overview of right-to-left language support.
+- [RTL - Next.js](/docs/rtl/next): RTL setup for Next.js.
+- [RTL - Vite](/docs/rtl/vite): RTL setup for Vite.
+- [RTL - TanStack Start](/docs/rtl/start): RTL setup for TanStack Start.
+
+## Forms
+
+- [Forms Overview](/docs/forms): Guide to building forms with shadcn/ui.
+- [React Hook Form](/docs/forms/react-hook-form): Using shadcn/ui with React Hook Form.
+- [TanStack Form](/docs/forms/tanstack-form): Using shadcn/ui with TanStack Form.
+- [Formisch](/docs/forms/formisch): Using shadcn/ui with Formisch.
+- [Forms - Next.js](/docs/forms/next): Building forms in Next.js with Server Actions.
+
+## Advanced
+
+- [Monorepo](/docs/monorepo): Using shadcn/ui in a monorepo setup.
+- [React 19](/docs/react-19): React 19 support and migration guide.
+- [Tailwind CSS v4](/docs/tailwind-v4): Tailwind CSS v4 support and setup.
+- [JavaScript](/docs/javascript): Using shadcn/ui with JavaScript (no TypeScript).
+- [Figma](/docs/figma): Figma design resources.
+- [v0](/docs/v0): Generating UI with v0 by Vercel.
+
+## MCP Server
+
+- [MCP Server](/docs/mcp): Model Context Protocol server for AI integrations. Allows AI assistants to browse, search, and install components from registries using natural language. Works with Claude Code, Cursor, VS Code (GitHub Copilot), Codex and more.
+
+## Registry
+
+- [Registry Overview](/docs/registry): Creating and publishing your own component registry.
+- [Getting Started](/docs/registry/getting-started): Set up your own registry.
+- [Examples](/docs/registry/examples): Example registries.
+- [FAQ](/docs/registry/faq): Common questions about registries.
+- [Authentication](/docs/registry/authentication): Adding authentication to your registry.
+- [Registry MCP](/docs/registry/mcp): MCP integration for registries.
+- [Namespaces](/docs/registry/namespace): Using multiple registries with namespace support.
+- [Add a Registry](/docs/registry/registry-index): Open source registry index and how to submit yours.
+- [Open in v0](/docs/registry/open-in-v0): Integrating your registry with Open in v0.
+- [registry.json](/docs/registry/registry-json): `registry.json` schema for your own registry.
+- [registry-item.json](/docs/registry/registry-item-json): `registry-item.json` specification for registry items.
+
+### Registry Schemas
+
+- [Registry Schema](https://ui.shadcn.com/schema/registry.json): JSON Schema for registry index files. Defines the structure for a collection of components, hooks, pages, etc. Requires name, homepage, and items array.
+- [Registry Item Schema](https://ui.shadcn.com/schema/registry-item.json): JSON Schema for individual registry items. Defines components, hooks, themes, and other distributable code with properties for dependencies, files, Tailwind config, CSS variables, and more.

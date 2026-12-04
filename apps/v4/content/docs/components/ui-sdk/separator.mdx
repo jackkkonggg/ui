@@ -1,0 +1,91 @@
+---
+title: Separator
+description: Visually or semantically separates content.
+base: ui-sdk
+component: true
+links:
+  doc: https://ui-sdk.dev/docs/components/separator
+  api: https://ui-sdk.dev/docs/components/separator
+---
+
+<ComponentPreview styleName="ui-sdk-vega" name="separator-demo" />
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vega/separator
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install @ui-sdk/react @ui-sdk/core
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  name="separator"
+  title="components/ui/separator.tsx"
+  styleName="ui-sdk-vega"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import { Separator } from "@/components/ui/separator"
+```
+
+```tsx showLineNumbers
+<Separator />
+```
+
+## Vertical
+
+Use `orientation="vertical"` for a vertical separator.
+
+<ComponentPreview styleName="ui-sdk-vega" name="separator-vertical" />
+
+## Menu
+
+Vertical separators between menu items with descriptions.
+
+<ComponentPreview styleName="ui-sdk-vega" name="separator-menu" />
+
+## List
+
+Horizontal separators between list items.
+
+<ComponentPreview styleName="ui-sdk-vega" name="separator-list" />
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview styleName="ui-sdk-vega" name="separator-rtl" direction="rtl" />
+
+## API Reference
+
+See the [ui-sdk Separator](https://ui-sdk.dev/docs/components/separator) documentation.

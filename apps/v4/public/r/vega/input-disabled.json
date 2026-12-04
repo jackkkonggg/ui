@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "input-disabled",
+  "registryDependencies": [
+    "@vega/input",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/input-disabled.tsx",
+      "content": "import { Input } from \"@/components/ui/input\"\n\nexport default function InputDisabled() {\n  return <Input disabled type=\"email\" placeholder=\"Email\" />\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/input-disabled.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

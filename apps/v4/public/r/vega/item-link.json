@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "item-link",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/item",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/item-link.tsx",
+      "content": "import {\n  CaretRightIcon as ChevronRightIcon,\n  ArrowSquareOutIcon as ExternalLinkIcon,\n} from \"@phosphor-icons/react/ssr\"\n\nimport {\n  Item,\n  ItemActions,\n  ItemContent,\n  ItemDescription,\n  ItemTitle,\n} from \"@/components/ui/item\"\n\nexport default function ItemLink() {\n  return (\n    <div className=\"flex w-full max-w-md flex-col gap-4\">\n      <Item render={<a href=\"#\" />}>\n        <ItemContent>\n          <ItemTitle>Visit our documentation</ItemTitle>\n          <ItemDescription>\n            Learn how to get started with our components.\n          </ItemDescription>\n        </ItemContent>\n        <ItemActions>\n          <ChevronRightIcon className=\"size-4\" />\n        </ItemActions>\n      </Item>\n      <Item\n        variant=\"outline\"\n        render={<a href=\"#\" target=\"_blank\" rel=\"noopener noreferrer\" />}\n      >\n        <ItemContent>\n          <ItemTitle>External resource</ItemTitle>\n          <ItemDescription>\n            Opens in a new tab with security attributes.\n          </ItemDescription>\n        </ItemContent>\n        <ItemActions>\n          <ExternalLinkIcon className=\"size-4\" />\n        </ItemActions>\n      </Item>\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/item-link.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

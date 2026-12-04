@@ -1,0 +1,51 @@
+---
+title: Form
+description: Connect a React Hook Form controller to a labeled control with descriptions and validation messages.
+base: ui-sdk
+component: true
+---
+
+## Installation
+
+[Configure the Vega registry](/docs/installation#vega-registry), then add the form helpers and the input for this example.
+
+```bash
+npx shadcn@latest add @vega/form @vega/input
+```
+
+## Usage
+
+`Form` shares the React Hook Form instance with its fields. `FormControl` connects the input to its label, description and validation message.
+
+```tsx
+"use client"
+
+import { useForm } from "react-hook-form"
+import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form"
+import { Input } from "@/components/ui/input"
+
+export function NameField() {
+  const form = useForm({ mode: "onBlur", defaultValues: { name: "" } })
+
+  return (
+    <Form {...form}>
+      <FormField
+        control={form.control}
+        name="name"
+        rules={{ required: "Enter your name." }}
+        render={({ field }) => (
+          <FormItem>
+            <FormLabel>Name</FormLabel>
+            <FormControl><Input {...field} /></FormControl>
+            <FormMessage />
+          </FormItem>
+        )}
+      />
+    </Form>
+  )
+}
+```
+
+<ComponentSource name="form" title="components/ui/form.tsx" styleName="ui-sdk-vega" />
+
+See the [React Hook Form guide](/docs/forms/react-hook-form) for complete forms using the Field component.

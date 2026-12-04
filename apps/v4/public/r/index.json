@@ -1,0 +1,8014 @@
+[
+  {
+    "name": "index",
+    "dependencies": [
+      "class-variance-authority@^0.7.1",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.23"
+    ],
+    "devDependencies": [
+      "tw-animate-css",
+      "shadcn"
+    ],
+    "registryDependencies": [
+      "@vega/utils",
+      "@vega/theme"
+    ],
+    "cssVars": {},
+    "css": {
+      "@layer ui-sdk": {},
+      "@import \"tw-animate-css\"": {},
+      "@import \"shadcn/tailwind.css\"": {},
+      "@layer base": {
+        "*": {
+          "@apply border-border outline-ring/50": {}
+        },
+        "body": {
+          "@apply bg-background text-foreground": {}
+        }
+      }
+    },
+    "type": "registry:style"
+  },
+  {
+    "name": "style",
+    "dependencies": [
+      "class-variance-authority@^0.7.1",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.23"
+    ],
+    "devDependencies": [
+      "tw-animate-css",
+      "shadcn"
+    ],
+    "registryDependencies": [
+      "@vega/utils",
+      "@vega/theme"
+    ],
+    "cssVars": {},
+    "css": {
+      "@layer ui-sdk": {},
+      "@import \"tw-animate-css\"": {},
+      "@import \"shadcn/tailwind.css\"": {},
+      "@layer base": {
+        "*": {
+          "@apply border-border outline-ring/50": {}
+        },
+        "body": {
+          "@apply bg-background text-foreground": {}
+        }
+      }
+    },
+    "type": "registry:style"
+  },
+  {
+    "name": "accordion",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/accordion"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "alert",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/alert"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "alert-dialog",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/alert-dialog"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "aspect-ratio",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/aspect-ratio"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "avatar",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/avatar"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "badge",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/badge"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "breadcrumb",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/breadcrumb"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "button",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/button",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/button-example.tsx"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "button-group",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/separator",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/button-group"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "calendar",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/calendar"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "card",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/card"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "carousel",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/carousel"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "chart",
+    "dependencies": [
+      "recharts@3.8.0",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/chart"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "checkbox",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/checkbox"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "collapsible",
+    "dependencies": [
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/collapsible"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "combobox",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input-group",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/combobox"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "command",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/dialog",
+      "@vega/input-group",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/command"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "context-menu",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/menu"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "dialog",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/dialog",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "drawer",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/drawer"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "dropdown-menu",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/menu",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dropdown-menu-example.tsx"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "empty",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/empty"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "field",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1"
+    ],
+    "registryDependencies": [
+      "@vega/label",
+      "@vega/separator",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/field"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "hover-card",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/hover-card"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "input",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/input"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "input-group",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input",
+      "@vega/textarea",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/input-group"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "input-otp",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/otp-input"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "item",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/separator",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/item"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "label",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/label"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "menubar",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/dropdown-menu",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/menubar"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "navigation-menu",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/navigation-menu"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "pagination",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/pagination"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "popover",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/popover"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "progress",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/progress"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "radio-group",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/radio"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "resizable",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/resizable"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "scroll-area",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/scroll-area"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "select",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/select",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/select-example.tsx"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "separator",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/separator"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "sheet",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/dialog"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "sidebar",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input",
+      "@vega/separator",
+      "@vega/sheet",
+      "@vega/skeleton",
+      "@vega/tooltip",
+      "@vega/use-mobile",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/sidebar"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "skeleton",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/skeleton"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "slider",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/slider"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "spinner",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/spinner"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "switch",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/switch"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "table",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/table"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "tabs",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/tabs",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tabs-example.tsx"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "textarea",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/textarea"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "toast",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/toast"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "toggle",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/toggle"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "toggle-group",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/toggle"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "tooltip",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui-sdk.dev/docs/react/components/tooltip",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "kbd",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/kbd"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "native-select",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/native-select"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "attachment",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "bubble",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "message-scroller",
+    "dependencies": [
+      "@shadcn/react",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "questionnaire",
+    "dependencies": [
+      "@shadcn/react",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/questionnaire"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "marker",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "trace",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/collapsible",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/trace"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "code-block",
+    "dependencies": [
+      "cn@^0.2.2",
+      "class-variance-authority@^0.7.1",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/use-highlighted-code",
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/code-block"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "message",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "sonner",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "next-themes@0.4.6",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/sonner",
+        "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/base/examples/sonner-example.tsx",
+        "api": "https://sonner.emilkowal.ski"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "direction",
+    "dependencies": [
+      "@base-ui/react@1.6.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "meta": {
+      "links": {
+        "docs": "https://ui.shadcn.com/docs/components/base/direction",
+        "api": "https://base-ui.com/react/utils/direction-provider.md"
+      }
+    },
+    "type": "registry:ui"
+  },
+  {
+    "name": "form",
+    "dependencies": [
+      "radix-ui@^1.4.3",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "react-hook-form@^7.62.0",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "calendar-day-picker",
+    "dependencies": [
+      "react-day-picker@^9.7.0",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "carousel-embla",
+    "dependencies": [
+      "embla-carousel-react@8.5.2",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:ui"
+  },
+  {
+    "name": "button-example",
+    "title": "Button",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dialog-example",
+    "title": "Dialog",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/select",
+      "@vega/tabs",
+      "@vega/tooltip",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dropdown-menu-example",
+    "title": "Dropdown Menu",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/dropdown-menu",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "select-example",
+    "title": "Select",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/select",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "tabs-example",
+    "title": "Tabs",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dropdown-menu",
+      "@vega/tabs",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "tooltip-example",
+    "title": "Tooltip",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/tooltip",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "accordion-example",
+    "title": "Accordion",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/accordion",
+      "@vega/button",
+      "@vega/card",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "alert-example",
+    "title": "Alert",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/alert",
+      "@vega/badge",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "alert-dialog-example",
+    "title": "Alert Dialog",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/alert-dialog",
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "aspect-ratio-example",
+    "title": "Aspect Ratio",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/aspect-ratio",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "avatar-example",
+    "title": "Avatar",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/avatar",
+      "@vega/button",
+      "@vega/empty",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "badge-example",
+    "title": "Badge",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/spinner",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-example",
+    "title": "Breadcrumb",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/dropdown-menu",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-example",
+    "title": "Button Group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/button-group",
+      "@vega/dropdown-menu",
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/label",
+      "@vega/popover",
+      "@vega/select",
+      "@vega/tooltip",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "calendar-example",
+    "title": "Calendar",
+    "dependencies": [
+      "react-day-picker@^9.7.0",
+      "date-fns@^4.1.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/calendar",
+      "@vega/card",
+      "@vega/field",
+      "@vega/input",
+      "@vega/label",
+      "@vega/popover",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/input-group",
+      "@vega/calendar-day-picker"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "card-example",
+    "title": "Card",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/avatar",
+      "@vega/button",
+      "@vega/card",
+      "@vega/field",
+      "@vega/input",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/toggle-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-example",
+    "title": "Carousel",
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/carousel",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/carousel-embla"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-example",
+    "title": "Chart",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/chart",
+      "@vega/card",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "checkbox-example",
+    "title": "Checkbox",
+    "registryDependencies": [
+      "@vega/checkbox",
+      "@vega/field",
+      "@vega/table",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "collapsible-example",
+    "title": "Collapsible",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/collapsible",
+      "@vega/field",
+      "@vega/input",
+      "@vega/tabs",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "combobox-example",
+    "title": "Combobox",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/combobox",
+      "@vega/dialog",
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/item",
+      "@vega/select",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/toast"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "command-example",
+    "title": "Command",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/command",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "context-menu-example",
+    "title": "Context Menu",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/context-menu",
+      "@vega/dialog",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "drawer-example",
+    "title": "Drawer",
+    "registryDependencies": [
+      "@vega/drawer",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-example",
+    "title": "Empty",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/empty",
+      "@vega/input-group",
+      "@vega/kbd",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-example",
+    "title": "Field",
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/checkbox",
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-otp",
+      "@vega/native-select",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/slider",
+      "@vega/switch",
+      "@vega/textarea",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "hover-card-example",
+    "title": "Hover Card",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/hover-card",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-example",
+    "title": "Input",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/field",
+      "@vega/input",
+      "@vega/native-select",
+      "@vega/select",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-example",
+    "title": "Input Group",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/button-group",
+      "@vega/card",
+      "@vega/dropdown-menu",
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/kbd",
+      "@vega/popover",
+      "@vega/spinner",
+      "@vega/textarea",
+      "@vega/tooltip",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-otp-example",
+    "title": "Input OTP",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/field",
+      "@vega/input-otp",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-example",
+    "title": "Item",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/item",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "kbd-example",
+    "title": "Kbd",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input-group",
+      "@vega/kbd",
+      "@vega/tooltip",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "label-example",
+    "title": "Label",
+    "registryDependencies": [
+      "@vega/checkbox",
+      "@vega/field",
+      "@vega/input",
+      "@vega/label",
+      "@vega/textarea",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "menubar-example",
+    "title": "Menubar",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/menubar",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "native-select-example",
+    "title": "Native Select",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/native-select",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "navigation-menu-example",
+    "title": "Navigation Menu",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/navigation-menu",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "pagination-example",
+    "title": "Pagination",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/pagination",
+      "@vega/select",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "popover-example",
+    "title": "Popover",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/field",
+      "@vega/input",
+      "@vega/popover",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "progress-example",
+    "title": "Progress",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/item",
+      "@vega/progress",
+      "@vega/slider",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "radio-group-example",
+    "title": "Radio Group",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/radio-group",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "resizable-example",
+    "title": "Resizable",
+    "registryDependencies": [
+      "@vega/resizable",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "scroll-area-example",
+    "title": "Scroll Area",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/scroll-area",
+      "@vega/separator",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "separator-example",
+    "title": "Separator",
+    "registryDependencies": [
+      "@vega/separator",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sheet-example",
+    "title": "Sheet",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/field",
+      "@vega/input",
+      "@vega/sheet",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sidebar-example",
+    "title": "Sidebar",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dropdown-menu",
+      "@vega/item",
+      "@vega/label",
+      "@vega/sidebar",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sidebar-icon-example",
+    "title": "Sidebar (Icon)",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/avatar",
+      "@vega/button",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/item",
+      "@vega/sidebar",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sidebar-inset-example",
+    "title": "Sidebar (Inset)",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/collapsible",
+      "@vega/sidebar",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sidebar-floating-example",
+    "title": "Sidebar (Floating)",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/dropdown-menu",
+      "@vega/field",
+      "@vega/item",
+      "@vega/sidebar",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "skeleton-example",
+    "title": "Skeleton",
+    "registryDependencies": [
+      "@vega/skeleton",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "slider-example",
+    "title": "Slider",
+    "registryDependencies": [
+      "@vega/label",
+      "@vega/slider",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sonner-example",
+    "title": "Sonner",
+    "dependencies": [
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/sonner",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-example",
+    "title": "Spinner",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/button",
+      "@vega/empty",
+      "@vega/field",
+      "@vega/input-group",
+      "@vega/spinner",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "switch-example",
+    "title": "Switch",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/label",
+      "@vega/switch",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "table-example",
+    "title": "Table",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/dropdown-menu",
+      "@vega/input",
+      "@vega/select",
+      "@vega/table",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "textarea-example",
+    "title": "Textarea",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/textarea",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toast-example",
+    "title": "Toast",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/toast",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-example",
+    "title": "Toggle",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-example",
+    "title": "Toggle Group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/select",
+      "@vega/toggle-group",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/field"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "demo",
+    "title": "Demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/alert-dialog",
+      "@vega/badge",
+      "@vega/button",
+      "@vega/button-group",
+      "@vega/card",
+      "@vega/checkbox",
+      "@vega/dropdown-menu",
+      "@vega/field",
+      "@vega/input-group",
+      "@vega/item",
+      "@vega/radio-group",
+      "@vega/slider",
+      "@vega/switch",
+      "@vega/textarea",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "component-example",
+    "title": "Example",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/alert-dialog",
+      "@vega/badge",
+      "@vega/button",
+      "@vega/card",
+      "@vega/combobox",
+      "@vega/dropdown-menu",
+      "@vega/field",
+      "@vega/input",
+      "@vega/select",
+      "@vega/textarea",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "attachment-example",
+    "title": "Attachment",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/attachment",
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/example",
+      "@vega/spinner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "bubble-example",
+    "title": "Bubble",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/bubble",
+      "@vega/button",
+      "@vega/collapsible",
+      "@vega/example",
+      "@vega/marker",
+      "@vega/sonner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "message-scroller-example",
+    "title": "Message Scroller",
+    "dependencies": [
+      "@shadcn/helpers",
+      "@phosphor-icons/react@^2.1.10",
+      "@ai-sdk/react@4.0.0-canary.162"
+    ],
+    "registryDependencies": [
+      "@vega/attachment",
+      "@vega/bubble",
+      "@vega/button",
+      "@vega/card",
+      "@vega/example",
+      "@vega/input-group",
+      "@vega/marker",
+      "@vega/message",
+      "@vega/message-scroller",
+      "@vega/spinner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "questionnaire-example",
+    "title": "Questionnaire",
+    "dependencies": [
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/dialog",
+      "@vega/example",
+      "@vega/questionnaire",
+      "@vega/sonner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "marker-example",
+    "title": "Marker",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/marker",
+      "@vega/button",
+      "@vega/accordion",
+      "@vega/drawer",
+      "@vega/spinner",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "trace-example",
+    "title": "Trace",
+    "dependencies": [
+      "ai@7.0.0-canary.159",
+      "@shadcn/helpers",
+      "@phosphor-icons/react@^2.1.10",
+      "@ai-sdk/react@4.0.0-canary.162"
+    ],
+    "registryDependencies": [
+      "@vega/trace",
+      "@vega/code-block",
+      "@vega/badge",
+      "@vega/bubble",
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/item",
+      "@vega/message",
+      "@vega/sheet",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "code-block-example",
+    "title": "Code Block",
+    "dependencies": [
+      "streamdown@^2.5.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/code-block",
+      "@vega/use-highlighted-code",
+      "@vega/bubble",
+      "@vega/button",
+      "@vega/card",
+      "@vega/dialog",
+      "@vega/message",
+      "@vega/tabs",
+      "@vega/trace",
+      "@vega/example",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "message-example",
+    "title": "Message",
+    "dependencies": [
+      "ai@7.0.0-canary.159",
+      "@shadcn/helpers",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/bubble",
+      "@vega/message",
+      "@vega/button",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/spinner",
+      "@vega/marker",
+      "@vega/avatar",
+      "@vega/attachment"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "accordion-demo",
+    "registryDependencies": [
+      "@vega/accordion",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "alert-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/alert",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "alert-destructive",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/alert",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "alert-dialog-demo",
+    "registryDependencies": [
+      "@vega/alert-dialog",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "aspect-ratio-demo",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/aspect-ratio",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "avatar-demo",
+    "registryDependencies": [
+      "@vega/avatar",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "badge-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "badge-destructive",
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "badge-outline",
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "badge-secondary",
+    "registryDependencies": [
+      "@vega/badge",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-demo",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/theme",
+      "@vega/dropdown-menu"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-separator",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-dropdown",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/theme",
+      "@vega/dropdown-menu"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-ellipsis",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-link",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "breadcrumb-responsive",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/breadcrumb",
+      "@vega/theme",
+      "@vega/dropdown-menu",
+      "@vega/drawer",
+      "@vega/button",
+      "@vega/use-media-query"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-default",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-secondary",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-destructive",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-outline",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-ghost",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-link",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-with-icon",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-loading",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme",
+      "@vega/spinner"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-icon",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-as-child",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-rounded",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-size",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/dropdown-menu",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-nested",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-size",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-separator",
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-split",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-input",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-dropdown",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/dropdown-menu",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-select",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/select",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-popover",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/textarea",
+      "@vega/separator",
+      "@vega/popover",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-input-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/tooltip",
+      "@vega/input-group",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "button-group-orientation",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "calendar-demo",
+    "registryDependencies": [
+      "@vega/calendar",
+      "@vega/theme",
+      "@vega/calendar-day-picker"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "card-demo",
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/button",
+      "@vega/switch",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "card-with-form",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-demo",
+    "registryDependencies": [
+      "@vega/carousel",
+      "@vega/theme",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-size",
+    "registryDependencies": [
+      "@vega/carousel",
+      "@vega/theme",
+      "@vega/carousel-embla",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-spacing",
+    "registryDependencies": [
+      "@vega/carousel",
+      "@vega/theme",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-orientation",
+    "registryDependencies": [
+      "@vega/carousel",
+      "@vega/theme",
+      "@vega/carousel-embla",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-api",
+    "registryDependencies": [
+      "@vega/carousel",
+      "@vega/theme",
+      "@vega/carousel-embla",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "carousel-plugin",
+    "dependencies": [
+      "embla-carousel-autoplay@8.5.2"
+    ],
+    "registryDependencies": [
+      "@vega/carousel",
+      "@vega/theme",
+      "@vega/carousel-embla",
+      "@vega/card"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "checkbox-demo",
+    "registryDependencies": [
+      "@vega/checkbox",
+      "@vega/theme",
+      "@vega/label"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "checkbox-disabled",
+    "registryDependencies": [
+      "@vega/checkbox",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "checkbox-with-text",
+    "registryDependencies": [
+      "@vega/checkbox",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "collapsible-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/collapsible",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "combobox-demo",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/command",
+      "@vega/theme",
+      "@vega/popover",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "combobox-dropdown-menu",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/command",
+      "@vega/dropdown-menu",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "combobox-popover",
+    "registryDependencies": [
+      "@vega/combobox",
+      "@vega/popover",
+      "@vega/theme",
+      "@vega/command",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "combobox-responsive",
+    "registryDependencies": [
+      "@vega/combobox",
+      "@vega/popover",
+      "@vega/drawer",
+      "@vega/theme",
+      "@vega/command",
+      "@vega/button",
+      "@vega/use-media-query"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "command-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/command",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "command-dialog",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/command",
+      "@vega/dialog",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "context-menu-demo",
+    "registryDependencies": [
+      "@vega/context-menu",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "data-table-demo",
+    "dependencies": [
+      "@tanstack/react-table@^9.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/table",
+      "@vega/theme",
+      "@vega/input",
+      "@vega/dropdown-menu",
+      "@vega/checkbox",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "date-picker-demo",
+    "dependencies": [
+      "date-fns@^4.1.0",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/calendar",
+      "@vega/popover",
+      "@vega/theme",
+      "@vega/calendar-day-picker"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "date-picker-with-presets",
+    "dependencies": [
+      "date-fns@^4.1.0",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/calendar",
+      "@vega/popover",
+      "@vega/select",
+      "@vega/theme",
+      "@vega/calendar-day-picker"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "date-picker-with-range",
+    "dependencies": [
+      "date-fns@^4.1.0",
+      "react-day-picker@^9.7.0",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/calendar",
+      "@vega/popover",
+      "@vega/theme",
+      "@vega/calendar-day-picker"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dialog-demo",
+    "registryDependencies": [
+      "@vega/dialog",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dialog-close-button",
+    "registryDependencies": [
+      "@vega/dialog",
+      "@vega/button",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "drawer-demo",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/drawer",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-icon",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-avatar",
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/button",
+      "@vega/avatar",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-avatar-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/button",
+      "@vega/avatar",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-input-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/button",
+      "@vega/input",
+      "@vega/theme",
+      "@vega/kbd",
+      "@vega/input-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-outline",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "empty-background",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/empty",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-demo",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/textarea",
+      "@vega/select",
+      "@vega/input",
+      "@vega/checkbox",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-input",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/input"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-textarea",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/textarea"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-fieldset",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/input"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-radio",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/radio-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-checkbox",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/checkbox"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-switch",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/switch"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-slider",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/slider"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-select",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/select"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-choice-card",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/radio-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-group",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/checkbox"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "field-responsive",
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/theme",
+      "@vega/textarea",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-next-demo",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "next",
+      "zod@^3.25.76"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/textarea",
+      "@vega/button",
+      "@vega/card",
+      "@vega/spinner",
+      "@vega/theme",
+      "@vega/input-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-next-complex",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "next",
+      "zod@^3.25.76"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/textarea",
+      "@vega/button",
+      "@vega/card",
+      "@vega/spinner",
+      "@vega/checkbox",
+      "@vega/dialog",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/switch",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-demo",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-input",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-select",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/select",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-checkbox",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/checkbox",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-switch",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/switch",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-textarea",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/textarea",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-radiogroup",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/radio-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-array",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-complex",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/button",
+      "@vega/card",
+      "@vega/checkbox",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/switch",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-rhf-password",
+    "dependencies": [
+      "react-hook-form@^7.62.0",
+      "@hookform/resolvers@^3.10.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input-group",
+      "@vega/progress",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-demo",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-input",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-textarea",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/textarea",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-select",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/select",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-checkbox",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/checkbox",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-switch",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/switch",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-radiogroup",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/radio-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-array",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-tanstack-complex",
+    "dependencies": [
+      "@tanstack/react-form@^1.20.0",
+      "zod@^3.25.76",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/button",
+      "@vega/card",
+      "@vega/checkbox",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/switch",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-demo",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-input",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-textarea",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/textarea",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-select",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/select",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-checkbox",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/checkbox",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-radiogroup",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/radio-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-switch",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/switch",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-array",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/button",
+      "@vega/card",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "form-formisch-complex",
+    "dependencies": [
+      "@formisch/react@^0.4.4",
+      "valibot@^1.4.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/field",
+      "@vega/button",
+      "@vega/card",
+      "@vega/checkbox",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/switch",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "drawer-dialog",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/drawer",
+      "@vega/dialog",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input",
+      "@vega/button",
+      "@vega/use-media-query"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dropdown-menu-demo",
+    "registryDependencies": [
+      "@vega/dropdown-menu",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dropdown-menu-checkboxes",
+    "registryDependencies": [
+      "@vega/dropdown-menu",
+      "@vega/checkbox",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dropdown-menu-radio-group",
+    "registryDependencies": [
+      "@vega/dropdown-menu",
+      "@vega/radio-group",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "dropdown-menu-dialog",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/dropdown-menu",
+      "@vega/dialog",
+      "@vega/button",
+      "@vega/input",
+      "@vega/label",
+      "@vega/theme",
+      "@vega/textarea",
+      "@vega/field"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "hover-card-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/hover-card",
+      "@vega/theme",
+      "@vega/button",
+      "@vega/avatar"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-demo",
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-disabled",
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-file",
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/theme",
+      "@vega/label"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-with-button",
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-with-label",
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/button",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-with-text",
+    "registryDependencies": [
+      "@vega/input",
+      "@vega/button",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/theme",
+      "@vega/tooltip",
+      "@vega/separator",
+      "@vega/dropdown-menu"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-label",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/label",
+      "@vega/theme",
+      "@vega/tooltip"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-text",
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-tooltip",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/tooltip",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-button",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/theme",
+      "@vega/popover",
+      "@vega/use-copy-to-clipboard"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-button-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/button-group",
+      "@vega/theme",
+      "@vega/label"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-dropdown",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/dropdown-menu",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-spinner",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/spinner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-textarea",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/textarea",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-icon",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-group-custom",
+    "dependencies": [
+      "react-textarea-autosize@^8.5.9"
+    ],
+    "registryDependencies": [
+      "@vega/input-group",
+      "@vega/badge",
+      "@vega/progress",
+      "@vega/dropdown-menu",
+      "@vega/tooltip",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-otp-demo",
+    "registryDependencies": [
+      "@vega/input-otp",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-otp-pattern",
+    "registryDependencies": [
+      "@vega/input-otp",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-otp-separator",
+    "registryDependencies": [
+      "@vega/input-otp",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "input-otp-controlled",
+    "registryDependencies": [
+      "@vega/input-otp",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-size",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-variant",
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-icon",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-image",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-avatar",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/button",
+      "@vega/avatar"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/button",
+      "@vega/avatar"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-header",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-dropdown",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme",
+      "@vega/dropdown-menu",
+      "@vega/button",
+      "@vega/avatar"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "item-link",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/item",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "kbd-demo",
+    "registryDependencies": [
+      "@vega/kbd",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "kbd-tooltip",
+    "registryDependencies": [
+      "@vega/kbd",
+      "@vega/tooltip",
+      "@vega/button",
+      "@vega/theme",
+      "@vega/button-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "kbd-input-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/kbd",
+      "@vega/input",
+      "@vega/button",
+      "@vega/label",
+      "@vega/theme",
+      "@vega/input-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "kbd-button",
+    "registryDependencies": [
+      "@vega/kbd",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "kbd-group",
+    "registryDependencies": [
+      "@vega/kbd",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "label-demo",
+    "registryDependencies": [
+      "@vega/label",
+      "@vega/theme",
+      "@vega/checkbox"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "menubar-demo",
+    "registryDependencies": [
+      "@vega/menubar",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "navigation-menu-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/navigation-menu",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "native-select-demo",
+    "registryDependencies": [
+      "@vega/native-select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "native-select-groups",
+    "registryDependencies": [
+      "@vega/native-select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "native-select-disabled",
+    "registryDependencies": [
+      "@vega/native-select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "native-select-invalid",
+    "registryDependencies": [
+      "@vega/native-select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "pagination-demo",
+    "registryDependencies": [
+      "@vega/pagination",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "popover-demo",
+    "registryDependencies": [
+      "@vega/popover",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "progress-demo",
+    "registryDependencies": [
+      "@vega/progress",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "radio-group-demo",
+    "registryDependencies": [
+      "@vega/radio-group",
+      "@vega/theme",
+      "@vega/label"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "resizable-demo",
+    "registryDependencies": [
+      "@vega/resizable",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "resizable-demo-with-handle",
+    "registryDependencies": [
+      "@vega/resizable",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "resizable-vertical",
+    "registryDependencies": [
+      "@vega/resizable",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "resizable-handle",
+    "registryDependencies": [
+      "@vega/resizable",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "scroll-area-demo",
+    "registryDependencies": [
+      "@vega/scroll-area",
+      "@vega/theme",
+      "@vega/separator"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "scroll-area-horizontal-demo",
+    "dependencies": [
+      "next"
+    ],
+    "registryDependencies": [
+      "@vega/scroll-area",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "select-demo",
+    "registryDependencies": [
+      "@vega/select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "select-scrollable",
+    "registryDependencies": [
+      "@vega/select",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "separator-demo",
+    "registryDependencies": [
+      "@vega/separator",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sheet-demo",
+    "registryDependencies": [
+      "@vega/sheet",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sheet-side",
+    "registryDependencies": [
+      "@vega/sheet",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "skeleton-demo",
+    "registryDependencies": [
+      "@vega/skeleton",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "skeleton-card",
+    "registryDependencies": [
+      "@vega/skeleton",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "slider-demo",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/slider",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sonner-demo",
+    "dependencies": [
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/sonner",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "sonner-types",
+    "dependencies": [
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/sonner",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-demo",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/theme",
+      "@vega/item"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-basic",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-button",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-badge",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/badge",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-input-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/button",
+      "@vega/input",
+      "@vega/theme",
+      "@vega/input-group"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-empty",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/theme",
+      "@vega/empty",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-color",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-custom",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-size",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "spinner-item",
+    "registryDependencies": [
+      "@vega/spinner",
+      "@vega/theme",
+      "@vega/progress",
+      "@vega/item",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "switch-demo",
+    "registryDependencies": [
+      "@vega/switch",
+      "@vega/theme",
+      "@vega/label"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "table-demo",
+    "registryDependencies": [
+      "@vega/table",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "tabs-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/tabs",
+      "@vega/theme",
+      "@vega/label",
+      "@vega/input",
+      "@vega/card",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "textarea-demo",
+    "registryDependencies": [
+      "@vega/textarea",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "textarea-disabled",
+    "registryDependencies": [
+      "@vega/textarea",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "textarea-with-button",
+    "registryDependencies": [
+      "@vega/textarea",
+      "@vega/button",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "textarea-with-label",
+    "registryDependencies": [
+      "@vega/textarea",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "textarea-with-text",
+    "registryDependencies": [
+      "@vega/textarea",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-disabled",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-lg",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-outline",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-sm",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-single",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-group-spacing",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-disabled",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-lg",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-outline",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-sm",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toggle-with-text",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/toggle",
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "tooltip-demo",
+    "registryDependencies": [
+      "@vega/tooltip",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-blockquote",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-demo",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-h1",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-h2",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-h3",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-h4",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-inline-code",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-large",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-lead",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-list",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-muted",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-p",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-small",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "typography-table",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "mode-toggle",
+    "dependencies": [
+      "next-themes@0.4.6",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/dropdown-menu",
+      "@vega/button"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-bar-demo",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/chart"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-bar-demo-grid",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/chart"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-bar-demo-axis",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/chart"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-bar-demo-tooltip",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/chart"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-bar-demo-legend",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/chart"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "chart-tooltip-demo",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "calendar-hijri",
+    "description": "A Persian calendar.",
+    "dependencies": [
+      "react-day-picker@^9.7.0",
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10",
+      "@fontsource-variable/vazirmatn@5.3.0"
+    ],
+    "registryDependencies": [
+      "@vega/calendar",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "meta": {
+      "iframeHeight": "600px",
+      "container": "w-full bg-surface min-h-svh flex px-4 py-12 items-start md:py-20 justify-center min-w-0",
+      "mobile": "component"
+    },
+    "categories": [
+      "calendar",
+      "date"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toast-demo",
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button",
+      "@vega/toast"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toast-destructive",
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button",
+      "@vega/toast"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toast-simple",
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button",
+      "@vega/toast"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toast-with-action",
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button",
+      "@vega/toast"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "toast-with-title",
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/button",
+      "@vega/toast"
+    ],
+    "type": "registry:example"
+  },
+  {
+    "name": "utils",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:lib"
+  },
+  {
+    "name": "example",
+    "title": "Example",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:component"
+  },
+  {
+    "name": "chart-area-axes",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-default",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-gradient",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-icons",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-interactive",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/select",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-legend",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-linear",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-stacked-expand",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-stacked",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-area-step",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-area"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-active",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-default",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-horizontal",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-interactive",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-label-custom",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-label",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-mixed",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-multiple",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-negative",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-bar-stacked",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-bar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-default",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-dots-colors",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-dots-custom",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-dots",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-interactive",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-label-custom",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-label",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-linear",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-multiple",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-line-step",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-line"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-donut-active",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-donut-text",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-donut",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-interactive",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme",
+      "@vega/select"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-label-custom",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-label-list",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-label",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-legend",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-separator-none",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-simple",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-pie-stacked",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-pie"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-default",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-dots",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-grid-circle-fill",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-grid-circle-no-lines",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-grid-circle",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-grid-custom",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-grid-fill",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-grid-none",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-icons",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-label-custom",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-legend",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-lines-only",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-multiple",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radar-radius",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radar"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radial-grid",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radial"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radial-label",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radial"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radial-shape",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radial"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radial-simple",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radial"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radial-stacked",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radial"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-radial-text",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-radial"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-default",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-indicator-line",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-indicator-none",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-label-none",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-label-custom",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-label-formatter",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-formatter",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-icons",
+    "dependencies": [
+      "recharts@3.8.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "chart-tooltip-advanced",
+    "dependencies": [
+      "recharts@3.8.0"
+    ],
+    "registryDependencies": [
+      "@vega/card",
+      "@vega/chart",
+      "@vega/theme"
+    ],
+    "categories": [
+      "charts",
+      "charts-tooltip"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "preview",
+    "title": "Preview",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "recharts@3.8.0",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/alert-dialog",
+      "@vega/avatar",
+      "@vega/badge",
+      "@vega/button",
+      "@vega/button-group",
+      "@vega/card",
+      "@vega/chart",
+      "@vega/checkbox",
+      "@vega/combobox",
+      "@vega/dropdown-menu",
+      "@vega/empty",
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/item",
+      "@vega/label",
+      "@vega/popover",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/separator",
+      "@vega/sheet",
+      "@vega/slider",
+      "@vega/spinner",
+      "@vega/switch",
+      "@vega/textarea",
+      "@vega/tooltip",
+      "@vega/example",
+      "@vega/theme",
+      "@vega/alert",
+      "@vega/toggle-group",
+      "@vega/tabs",
+      "@vega/native-select",
+      "@vega/table",
+      "@vega/kbd",
+      "@vega/progress",
+      "@vega/skeleton",
+      "@vega/dialog"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "preview-02",
+    "title": "Preview 02",
+    "dependencies": [
+      "react-qr-code@^2.0.18",
+      "@phosphor-icons/react@^2.1.10",
+      "recharts@3.8.0",
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/accordion",
+      "@vega/badge",
+      "@vega/breadcrumb",
+      "@vega/button",
+      "@vega/calendar",
+      "@vega/card",
+      "@vega/chart",
+      "@vega/checkbox",
+      "@vega/combobox",
+      "@vega/dropdown-menu",
+      "@vega/empty",
+      "@vega/field",
+      "@vega/input",
+      "@vega/input-group",
+      "@vega/item",
+      "@vega/label",
+      "@vega/native-select",
+      "@vega/progress",
+      "@vega/radio-group",
+      "@vega/select",
+      "@vega/separator",
+      "@vega/sidebar",
+      "@vega/skeleton",
+      "@vega/slider",
+      "@vega/spinner",
+      "@vega/switch",
+      "@vega/table",
+      "@vega/tabs",
+      "@vega/textarea",
+      "@vega/toggle-group",
+      "@vega/theme"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "preview-03",
+    "title": "Preview 03",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "login-01",
+    "title": "Login 01",
+    "description": "A simple login form.",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "login"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "login-02",
+    "title": "Login 02",
+    "description": "A two column login page with a cover image.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "login"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "login-03",
+    "title": "Login 03",
+    "description": "A login page with a muted background color.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "login"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "login-04",
+    "title": "Login 04",
+    "description": "A login page with form and image.",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "login"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "login-05",
+    "title": "Login 05",
+    "description": "A simple email-only login page.",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "login"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "signup-01",
+    "title": "Signup 01",
+    "description": "A simple signup form.",
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/theme",
+      "@vega/field"
+    ],
+    "categories": [
+      "authentication",
+      "signup"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "signup-02",
+    "title": "Signup 02",
+    "description": "A two column signup page with a cover image.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "signup"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "signup-03",
+    "title": "Signup 03",
+    "description": "A signup page with a muted background color.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10",
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "signup"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "signup-04",
+    "title": "Signup 04",
+    "description": "A signup page with form and image.",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/input",
+      "@vega/label",
+      "@vega/field",
+      "@vega/theme"
+    ],
+    "categories": [
+      "authentication",
+      "signup"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "signup-05",
+    "title": "Signup 05",
+    "description": "A simple signup form with social providers.",
+    "dependencies": [
+      "cn@^0.2.2",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/input",
+      "@vega/label",
+      "@vega/theme",
+      "@vega/field"
+    ],
+    "categories": [
+      "authentication",
+      "signup"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "dashboard-01",
+    "title": "Dashboard 01",
+    "description": "A dashboard with sidebar, charts and data table.",
+    "dependencies": [
+      "@dnd-kit/core@^6.3.1",
+      "@dnd-kit/modifiers@^9.0.0",
+      "@dnd-kit/sortable@^10.0.0",
+      "@dnd-kit/utilities@^3.2.2",
+      "@tanstack/react-table@^9.0.0",
+      "zod@^3.25.76",
+      "@phosphor-icons/react@^2.1.10",
+      "recharts@3.8.0",
+      "sonner@^2.0.0"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/label",
+      "@vega/chart",
+      "@vega/card",
+      "@vega/select",
+      "@vega/tabs",
+      "@vega/table",
+      "@vega/toggle-group",
+      "@vega/badge",
+      "@vega/button",
+      "@vega/checkbox",
+      "@vega/dropdown-menu",
+      "@vega/drawer",
+      "@vega/input",
+      "@vega/avatar",
+      "@vega/sheet",
+      "@vega/sonner",
+      "@vega/theme",
+      "@vega/use-mobile"
+    ],
+    "meta": {
+      "iframeHeight": "1000px"
+    },
+    "categories": [
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-01",
+    "title": "Sidebar 01",
+    "description": "A simple sidebar with navigation grouped by section.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/label",
+      "@vega/dropdown-menu",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-02",
+    "title": "Sidebar 02",
+    "description": "A sidebar with collapsible sections.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/label",
+      "@vega/dropdown-menu",
+      "@vega/theme",
+      "@vega/collapsible"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-03",
+    "title": "Sidebar 03",
+    "description": "A sidebar with submenus.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/theme",
+      "@vega/separator"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-04",
+    "title": "Sidebar 04",
+    "description": "A floating sidebar with submenus.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-05",
+    "title": "Sidebar 05",
+    "description": "A sidebar with collapsible submenus.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/label",
+      "@vega/collapsible",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-06",
+    "title": "Sidebar 06",
+    "description": "A sidebar with submenus as dropdowns.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/card",
+      "@vega/dropdown-menu",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-07",
+    "title": "Sidebar 07",
+    "description": "A sidebar that collapses to icons.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/avatar",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-08",
+    "title": "Sidebar 08",
+    "description": "An inset sidebar with secondary navigation.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/avatar",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-09",
+    "title": "Sidebar 09",
+    "description": "Collapsible nested sidebars.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/avatar",
+      "@vega/switch",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-10",
+    "title": "Sidebar 10",
+    "description": "A sidebar in a popover.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/popover",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/theme",
+      "@vega/button"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-11",
+    "title": "Sidebar 11",
+    "description": "A sidebar with a collapsible file tree.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/collapsible",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-12",
+    "title": "Sidebar 12",
+    "description": "A sidebar with a calendar.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/collapsible",
+      "@vega/calendar",
+      "@vega/dropdown-menu",
+      "@vega/avatar",
+      "@vega/theme",
+      "@vega/calendar-day-picker"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-13",
+    "title": "Sidebar 13",
+    "description": "A sidebar in a dialog.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/button",
+      "@vega/dialog",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-14",
+    "title": "Sidebar 14",
+    "description": "A sidebar on the right.",
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-15",
+    "title": "Sidebar 15",
+    "description": "A left and right sidebar.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/popover",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/calendar",
+      "@vega/avatar",
+      "@vega/theme",
+      "@vega/calendar-day-picker"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "sidebar-16",
+    "title": "Sidebar 16",
+    "description": "A sidebar with a sticky site header.",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/sidebar",
+      "@vega/breadcrumb",
+      "@vega/separator",
+      "@vega/collapsible",
+      "@vega/dropdown-menu",
+      "@vega/avatar",
+      "@vega/button",
+      "@vega/label",
+      "@vega/theme"
+    ],
+    "categories": [
+      "sidebar",
+      "dashboard"
+    ],
+    "type": "registry:block"
+  },
+  {
+    "name": "use-mobile",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:hook"
+  },
+  {
+    "name": "use-highlighted-code",
+    "dependencies": [
+      "shiki@^3.23.0"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:hook"
+  },
+  {
+    "name": "use-copy-to-clipboard",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:hook"
+  },
+  {
+    "name": "use-media-query",
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:hook"
+  },
+  {
+    "name": "sidebar-demo",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-header",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar",
+      "@vega/dropdown-menu"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-footer",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar",
+      "@vega/dropdown-menu"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-group",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-group-collapsible",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar",
+      "@vega/collapsible"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-group-action",
+    "dependencies": [
+      "sonner@^2.0.0",
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-menu",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-menu-action",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar",
+      "@vega/dropdown-menu"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-menu-sub",
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-menu-collapsible",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar",
+      "@vega/collapsible"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-menu-badge",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-rsc",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "sidebar-controlled",
+    "dependencies": [
+      "@phosphor-icons/react@^2.1.10"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/sidebar",
+      "@vega/button"
+    ],
+    "type": "registry:internal"
+  },
+  {
+    "name": "font-geist",
+    "title": "Geist",
+    "type": "registry:font",
+    "font": {
+      "family": "'Geist Variable', sans-serif",
+      "provider": "google",
+      "import": "Geist",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/geist"
+    }
+  },
+  {
+    "name": "font-inter",
+    "title": "Inter",
+    "type": "registry:font",
+    "font": {
+      "family": "'Inter Variable', sans-serif",
+      "provider": "google",
+      "import": "Inter",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/inter"
+    }
+  },
+  {
+    "name": "font-noto-sans",
+    "title": "Noto Sans",
+    "type": "registry:font",
+    "font": {
+      "family": "'Noto Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Noto_Sans",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/noto-sans"
+    }
+  },
+  {
+    "name": "font-nunito-sans",
+    "title": "Nunito Sans",
+    "type": "registry:font",
+    "font": {
+      "family": "'Nunito Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Nunito_Sans",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/nunito-sans"
+    }
+  },
+  {
+    "name": "font-figtree",
+    "title": "Figtree",
+    "type": "registry:font",
+    "font": {
+      "family": "'Figtree Variable', sans-serif",
+      "provider": "google",
+      "import": "Figtree",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/figtree"
+    }
+  },
+  {
+    "name": "font-roboto",
+    "title": "Roboto",
+    "type": "registry:font",
+    "font": {
+      "family": "'Roboto Variable', sans-serif",
+      "provider": "google",
+      "import": "Roboto",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/roboto"
+    }
+  },
+  {
+    "name": "font-raleway",
+    "title": "Raleway",
+    "type": "registry:font",
+    "font": {
+      "family": "'Raleway Variable', sans-serif",
+      "provider": "google",
+      "import": "Raleway",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/raleway"
+    }
+  },
+  {
+    "name": "font-dm-sans",
+    "title": "DM Sans",
+    "type": "registry:font",
+    "font": {
+      "family": "'DM Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "DM_Sans",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/dm-sans"
+    }
+  },
+  {
+    "name": "font-public-sans",
+    "title": "Public Sans",
+    "type": "registry:font",
+    "font": {
+      "family": "'Public Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Public_Sans",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/public-sans"
+    }
+  },
+  {
+    "name": "font-outfit",
+    "title": "Outfit",
+    "type": "registry:font",
+    "font": {
+      "family": "'Outfit Variable', sans-serif",
+      "provider": "google",
+      "import": "Outfit",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/outfit"
+    }
+  },
+  {
+    "name": "font-oxanium",
+    "title": "Oxanium",
+    "type": "registry:font",
+    "font": {
+      "family": "'Oxanium Variable', sans-serif",
+      "provider": "google",
+      "import": "Oxanium",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/oxanium"
+    }
+  },
+  {
+    "name": "font-manrope",
+    "title": "Manrope",
+    "type": "registry:font",
+    "font": {
+      "family": "'Manrope Variable', sans-serif",
+      "provider": "google",
+      "import": "Manrope",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/manrope"
+    }
+  },
+  {
+    "name": "font-space-grotesk",
+    "title": "Space Grotesk",
+    "type": "registry:font",
+    "font": {
+      "family": "'Space Grotesk Variable', sans-serif",
+      "provider": "google",
+      "import": "Space_Grotesk",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/space-grotesk"
+    }
+  },
+  {
+    "name": "font-montserrat",
+    "title": "Montserrat",
+    "type": "registry:font",
+    "font": {
+      "family": "'Montserrat Variable', sans-serif",
+      "provider": "google",
+      "import": "Montserrat",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/montserrat"
+    }
+  },
+  {
+    "name": "font-ibm-plex-sans",
+    "title": "IBM Plex Sans",
+    "type": "registry:font",
+    "font": {
+      "family": "'IBM Plex Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "IBM_Plex_Sans",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/ibm-plex-sans"
+    }
+  },
+  {
+    "name": "font-source-sans-3",
+    "title": "Source Sans 3",
+    "type": "registry:font",
+    "font": {
+      "family": "'Source Sans 3 Variable', sans-serif",
+      "provider": "google",
+      "import": "Source_Sans_3",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/source-sans-3"
+    }
+  },
+  {
+    "name": "font-instrument-sans",
+    "title": "Instrument Sans",
+    "type": "registry:font",
+    "font": {
+      "family": "'Instrument Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Instrument_Sans",
+      "variable": "--font-sans",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/instrument-sans"
+    }
+  },
+  {
+    "name": "font-jetbrains-mono",
+    "title": "JetBrains Mono",
+    "type": "registry:font",
+    "font": {
+      "family": "'JetBrains Mono Variable', monospace",
+      "provider": "google",
+      "import": "JetBrains_Mono",
+      "variable": "--font-mono",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/jetbrains-mono"
+    }
+  },
+  {
+    "name": "font-geist-mono",
+    "title": "Geist Mono",
+    "type": "registry:font",
+    "font": {
+      "family": "'Geist Mono Variable', monospace",
+      "provider": "google",
+      "import": "Geist_Mono",
+      "variable": "--font-mono",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/geist-mono"
+    }
+  },
+  {
+    "name": "font-noto-serif",
+    "title": "Noto Serif",
+    "type": "registry:font",
+    "font": {
+      "family": "'Noto Serif Variable', serif",
+      "provider": "google",
+      "import": "Noto_Serif",
+      "variable": "--font-serif",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/noto-serif"
+    }
+  },
+  {
+    "name": "font-roboto-slab",
+    "title": "Roboto Slab",
+    "type": "registry:font",
+    "font": {
+      "family": "'Roboto Slab Variable', serif",
+      "provider": "google",
+      "import": "Roboto_Slab",
+      "variable": "--font-serif",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/roboto-slab"
+    }
+  },
+  {
+    "name": "font-merriweather",
+    "title": "Merriweather",
+    "type": "registry:font",
+    "font": {
+      "family": "'Merriweather Variable', serif",
+      "provider": "google",
+      "import": "Merriweather",
+      "variable": "--font-serif",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/merriweather"
+    }
+  },
+  {
+    "name": "font-lora",
+    "title": "Lora",
+    "type": "registry:font",
+    "font": {
+      "family": "'Lora Variable', serif",
+      "provider": "google",
+      "import": "Lora",
+      "variable": "--font-serif",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/lora"
+    }
+  },
+  {
+    "name": "font-playfair-display",
+    "title": "Playfair Display",
+    "type": "registry:font",
+    "font": {
+      "family": "'Playfair Display Variable', serif",
+      "provider": "google",
+      "import": "Playfair_Display",
+      "variable": "--font-serif",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/playfair-display"
+    }
+  },
+  {
+    "name": "font-eb-garamond",
+    "title": "EB Garamond",
+    "type": "registry:font",
+    "font": {
+      "family": "'EB Garamond Variable', serif",
+      "provider": "google",
+      "import": "EB_Garamond",
+      "variable": "--font-serif",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/eb-garamond"
+    }
+  },
+  {
+    "name": "font-instrument-serif",
+    "title": "Instrument Serif",
+    "type": "registry:font",
+    "font": {
+      "family": "'Instrument Serif', serif",
+      "provider": "google",
+      "import": "Instrument_Serif",
+      "variable": "--font-serif",
+      "weight": [
+        "400"
+      ],
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource/instrument-serif"
+    }
+  },
+  {
+    "name": "font-heading-geist",
+    "title": "Geist (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Geist Variable', sans-serif",
+      "provider": "google",
+      "import": "Geist",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/geist"
+    }
+  },
+  {
+    "name": "font-heading-inter",
+    "title": "Inter (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Inter Variable', sans-serif",
+      "provider": "google",
+      "import": "Inter",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/inter"
+    }
+  },
+  {
+    "name": "font-heading-noto-sans",
+    "title": "Noto Sans (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Noto Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Noto_Sans",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/noto-sans"
+    }
+  },
+  {
+    "name": "font-heading-nunito-sans",
+    "title": "Nunito Sans (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Nunito Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Nunito_Sans",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/nunito-sans"
+    }
+  },
+  {
+    "name": "font-heading-figtree",
+    "title": "Figtree (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Figtree Variable', sans-serif",
+      "provider": "google",
+      "import": "Figtree",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/figtree"
+    }
+  },
+  {
+    "name": "font-heading-roboto",
+    "title": "Roboto (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Roboto Variable', sans-serif",
+      "provider": "google",
+      "import": "Roboto",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/roboto"
+    }
+  },
+  {
+    "name": "font-heading-raleway",
+    "title": "Raleway (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Raleway Variable', sans-serif",
+      "provider": "google",
+      "import": "Raleway",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/raleway"
+    }
+  },
+  {
+    "name": "font-heading-dm-sans",
+    "title": "DM Sans (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'DM Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "DM_Sans",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/dm-sans"
+    }
+  },
+  {
+    "name": "font-heading-public-sans",
+    "title": "Public Sans (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Public Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Public_Sans",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/public-sans"
+    }
+  },
+  {
+    "name": "font-heading-outfit",
+    "title": "Outfit (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Outfit Variable', sans-serif",
+      "provider": "google",
+      "import": "Outfit",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/outfit"
+    }
+  },
+  {
+    "name": "font-heading-oxanium",
+    "title": "Oxanium (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Oxanium Variable', sans-serif",
+      "provider": "google",
+      "import": "Oxanium",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/oxanium"
+    }
+  },
+  {
+    "name": "font-heading-manrope",
+    "title": "Manrope (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Manrope Variable', sans-serif",
+      "provider": "google",
+      "import": "Manrope",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/manrope"
+    }
+  },
+  {
+    "name": "font-heading-space-grotesk",
+    "title": "Space Grotesk (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Space Grotesk Variable', sans-serif",
+      "provider": "google",
+      "import": "Space_Grotesk",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/space-grotesk"
+    }
+  },
+  {
+    "name": "font-heading-montserrat",
+    "title": "Montserrat (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Montserrat Variable', sans-serif",
+      "provider": "google",
+      "import": "Montserrat",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/montserrat"
+    }
+  },
+  {
+    "name": "font-heading-ibm-plex-sans",
+    "title": "IBM Plex Sans (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'IBM Plex Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "IBM_Plex_Sans",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/ibm-plex-sans"
+    }
+  },
+  {
+    "name": "font-heading-source-sans-3",
+    "title": "Source Sans 3 (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Source Sans 3 Variable', sans-serif",
+      "provider": "google",
+      "import": "Source_Sans_3",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/source-sans-3"
+    }
+  },
+  {
+    "name": "font-heading-instrument-sans",
+    "title": "Instrument Sans (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Instrument Sans Variable', sans-serif",
+      "provider": "google",
+      "import": "Instrument_Sans",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/instrument-sans"
+    }
+  },
+  {
+    "name": "font-heading-jetbrains-mono",
+    "title": "JetBrains Mono (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'JetBrains Mono Variable', monospace",
+      "provider": "google",
+      "import": "JetBrains_Mono",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/jetbrains-mono"
+    }
+  },
+  {
+    "name": "font-heading-geist-mono",
+    "title": "Geist Mono (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Geist Mono Variable', monospace",
+      "provider": "google",
+      "import": "Geist_Mono",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/geist-mono"
+    }
+  },
+  {
+    "name": "font-heading-noto-serif",
+    "title": "Noto Serif (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Noto Serif Variable', serif",
+      "provider": "google",
+      "import": "Noto_Serif",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/noto-serif"
+    }
+  },
+  {
+    "name": "font-heading-roboto-slab",
+    "title": "Roboto Slab (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Roboto Slab Variable', serif",
+      "provider": "google",
+      "import": "Roboto_Slab",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/roboto-slab"
+    }
+  },
+  {
+    "name": "font-heading-merriweather",
+    "title": "Merriweather (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Merriweather Variable', serif",
+      "provider": "google",
+      "import": "Merriweather",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/merriweather"
+    }
+  },
+  {
+    "name": "font-heading-lora",
+    "title": "Lora (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Lora Variable', serif",
+      "provider": "google",
+      "import": "Lora",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/lora"
+    }
+  },
+  {
+    "name": "font-heading-playfair-display",
+    "title": "Playfair Display (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Playfair Display Variable', serif",
+      "provider": "google",
+      "import": "Playfair_Display",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/playfair-display"
+    }
+  },
+  {
+    "name": "font-heading-eb-garamond",
+    "title": "EB Garamond (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'EB Garamond Variable', serif",
+      "provider": "google",
+      "import": "EB_Garamond",
+      "variable": "--font-heading",
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource-variable/eb-garamond"
+    }
+  },
+  {
+    "name": "font-heading-instrument-serif",
+    "title": "Instrument Serif (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'Instrument Serif', serif",
+      "provider": "google",
+      "import": "Instrument_Serif",
+      "variable": "--font-heading",
+      "weight": [
+        "400"
+      ],
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource/instrument-serif"
+    }
+  },
+  {
+    "name": "theme",
+    "dependencies": [
+      "@fontsource-variable/dm-sans",
+      "tw-animate-css",
+      "shadcn"
+    ],
+    "cssVars": {
+      "theme": {
+        "color-background": "var(--background)",
+        "color-foreground": "var(--foreground)",
+        "color-card": "var(--card)",
+        "color-card-foreground": "var(--card-foreground)",
+        "color-popover": "var(--popover)",
+        "color-popover-foreground": "var(--popover-foreground)",
+        "color-primary": "var(--primary)",
+        "color-primary-foreground": "var(--primary-foreground)",
+        "color-secondary": "var(--secondary)",
+        "color-secondary-foreground": "var(--secondary-foreground)",
+        "color-muted": "var(--muted)",
+        "color-muted-foreground": "var(--muted-foreground)",
+        "color-accent": "var(--accent)",
+        "color-accent-foreground": "var(--accent-foreground)",
+        "color-destructive": "var(--destructive)",
+        "color-destructive-foreground": "var(--destructive-foreground)",
+        "color-border": "var(--border)",
+        "color-input": "var(--input)",
+        "color-ring": "var(--ring)",
+        "color-chart-1": "var(--chart-1)",
+        "color-chart-2": "var(--chart-2)",
+        "color-chart-3": "var(--chart-3)",
+        "color-chart-4": "var(--chart-4)",
+        "color-chart-5": "var(--chart-5)",
+        "color-sidebar": "var(--sidebar)",
+        "color-sidebar-foreground": "var(--sidebar-foreground)",
+        "color-sidebar-primary": "var(--sidebar-primary)",
+        "color-sidebar-primary-foreground": "var(--sidebar-primary-foreground)",
+        "color-sidebar-accent": "var(--sidebar-accent)",
+        "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
+        "color-sidebar-border": "var(--sidebar-border)",
+        "color-sidebar-ring": "var(--sidebar-ring)",
+        "radius-xs": "calc(var(--radius) * 0.4)",
+        "radius-sm": "calc(var(--radius) * 0.6)",
+        "radius-md": "calc(var(--radius) * 0.8)",
+        "radius-lg": "var(--radius)",
+        "radius-xl": "calc(var(--radius) * 1.4)",
+        "radius-2xl": "calc(var(--radius) * 1.8)",
+        "radius-3xl": "calc(var(--radius) * 2.2)",
+        "radius-4xl": "calc(var(--radius) * 2.6)",
+        "font-sans": "\"DM Sans Variable\", ui-sans-serif, system-ui, sans-serif"
+      },
+      "light": {
+        "radius": "6px",
+        "background": "oklch(0.985 0.002 285)",
+        "foreground": "oklch(0.19 0.006 286)",
+        "card": "white",
+        "card-foreground": "var(--foreground)",
+        "popover": "white",
+        "popover-foreground": "var(--foreground)",
+        "primary": "var(--foreground)",
+        "primary-foreground": "var(--background)",
+        "secondary": "oklch(0.945 0.004 286)",
+        "secondary-foreground": "var(--foreground)",
+        "muted": "oklch(0.952 0.003 286)",
+        "muted-foreground": "oklch(0.445 0.008 286)",
+        "accent": "oklch(0.92 0.005 286)",
+        "accent-foreground": "var(--foreground)",
+        "destructive": "oklch(0.52 0.155 25)",
+        "destructive-foreground": "oklch(0.98 0.006 25)",
+        "border": "oklch(0.19 0.006 286 / 14%)",
+        "input": "oklch(0.19 0.006 286 / 22%)",
+        "ring": "oklch(0.44 0.012 286)",
+        "chart-1": "oklch(0.52 0.2 264)",
+        "chart-2": "oklch(0.5 0.12 165)",
+        "chart-3": "oklch(0.57 0.135 65)",
+        "chart-4": "oklch(0.53 0.18 303)",
+        "chart-5": "oklch(0.53 0.19 18)",
+        "sidebar": "var(--card)",
+        "sidebar-foreground": "var(--foreground)",
+        "sidebar-primary": "var(--primary)",
+        "sidebar-primary-foreground": "var(--primary-foreground)",
+        "sidebar-accent": "var(--accent)",
+        "sidebar-accent-foreground": "var(--accent-foreground)",
+        "sidebar-border": "var(--border)",
+        "sidebar-ring": "var(--ring)"
+      },
+      "dark": {
+        "background": "oklch(0.151 0.004 285.878)",
+        "foreground": "oklch(0.967 0.003 106.449)",
+        "card": "oklch(0.188 0.006 285.806)",
+        "card-foreground": "var(--foreground)",
+        "popover": "oklch(0.224 0.01 285.597)",
+        "popover-foreground": "var(--foreground)",
+        "primary": "var(--foreground)",
+        "primary-foreground": "var(--background)",
+        "secondary": "oklch(0.224 0.01 285.597)",
+        "secondary-foreground": "var(--foreground)",
+        "muted": "oklch(0.224 0.01 285.597)",
+        "muted-foreground": "oklch(0.967 0.003 106.449 / 65%)",
+        "accent": "oklch(0.967 0.003 106.449 / 10%)",
+        "accent-foreground": "var(--foreground)",
+        "destructive": "oklch(0.72 0.14 25)",
+        "destructive-foreground": "oklch(0.18 0.035 25)",
+        "border": "oklch(1 0 0 / 9%)",
+        "input": "oklch(1 0 0 / 14%)",
+        "ring": "oklch(1 0 0 / 50%)",
+        "chart-1": "oklch(0.685 0.175 264)",
+        "chart-2": "oklch(0.77 0.13 165)",
+        "chart-3": "oklch(0.795 0.145 70)",
+        "chart-4": "oklch(0.705 0.17 303)",
+        "chart-5": "oklch(0.715 0.175 18)",
+        "sidebar": "var(--card)",
+        "sidebar-foreground": "var(--foreground)",
+        "sidebar-primary": "var(--primary)",
+        "sidebar-primary-foreground": "var(--primary-foreground)",
+        "sidebar-accent": "var(--accent)",
+        "sidebar-accent-foreground": "var(--accent-foreground)",
+        "sidebar-border": "var(--border)",
+        "sidebar-ring": "var(--ring)"
+      }
+    },
+    "css": {
+      "@layer ui-sdk": {},
+      "@import \"@fontsource-variable/dm-sans\"": {},
+      "@import \"tw-animate-css\"": {},
+      "@import \"shadcn/tailwind.css\"": {},
+      "@layer base": {
+        "*": {
+          "@apply border-border outline-ring/50": {}
+        },
+        "body": {
+          "@apply bg-background text-foreground font-sans": {}
+        }
+      }
+    },
+    "type": "registry:theme"
+  },
+  {
+    "extends": "none",
+    "name": "vega-base",
+    "description": "Vega with ui-sdk and Phosphor icons.",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.23",
+      "@phosphor-icons/react"
+    ],
+    "registryDependencies": [
+      "@vega/theme",
+      "@vega/utils"
+    ],
+    "type": "registry:base",
+    "config": {
+      "style": "ui-sdk-vega",
+      "iconLibrary": "phosphor",
+      "registries": {
+        "@vega": "https://raw.githubusercontent.com/jackkkonggg/ui/main/apps/v4/public/r/vega/{name}.json"
+      }
+    }
+  }
+]

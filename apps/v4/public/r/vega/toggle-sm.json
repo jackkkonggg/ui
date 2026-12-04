@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-sm",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/toggle",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/toggle-sm.tsx",
+      "content": "import { TextItalicIcon as Italic } from \"@phosphor-icons/react/ssr\"\n\nimport { Toggle } from \"@/components/ui/toggle\"\n\nexport default function ToggleSm() {\n  return (\n    <Toggle size=\"sm\" aria-label=\"Toggle italic\">\n      <Italic />\n    </Toggle>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/toggle-sm.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

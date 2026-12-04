@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "use-copy-to-clipboard",
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "hooks/use-copy-to-clipboard.ts",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\n\nfunction legacyCopyToClipboard(value: string) {\n  const textArea = document.createElement(\"textarea\")\n  textArea.value = value\n  textArea.setAttribute(\"readonly\", \"\")\n  textArea.style.position = \"fixed\"\n  textArea.style.opacity = \"0\"\n  textArea.style.pointerEvents = \"none\"\n\n  document.body.appendChild(textArea)\n  textArea.focus()\n  textArea.select()\n  textArea.setSelectionRange(0, value.length)\n\n  let hasCopied = false\n  try {\n    hasCopied = document.execCommand(\"copy\")\n  } catch {\n    hasCopied = false\n  }\n\n  document.body.removeChild(textArea)\n  return hasCopied\n}\n\nexport function useCopyToClipboard({\n  timeout = 2000,\n  onCopy,\n}: {\n  timeout?: number\n  onCopy?: () => void\n} = {}) {\n  const [isCopied, setIsCopied] = React.useState(false)\n\n  const copyToClipboard = async (value: string) => {\n    if (typeof window === \"undefined\") {\n      return false\n    }\n\n    if (!value) {\n      return false\n    }\n\n    let hasCopied = false\n\n    if (navigator.clipboard?.writeText) {\n      try {\n        await navigator.clipboard.writeText(value)\n        hasCopied = true\n      } catch {\n        hasCopied = legacyCopyToClipboard(value)\n      }\n    } else {\n      hasCopied = legacyCopyToClipboard(value)\n    }\n\n    if (!hasCopied) {\n      return false\n    }\n\n    setIsCopied(true)\n\n    if (onCopy) {\n      onCopy()\n    }\n\n    if (timeout !== 0) {\n      setTimeout(() => {\n        setIsCopied(false)\n      }, timeout)\n    }\n\n    return true\n  }\n\n  return { isCopied, copyToClipboard }\n}\n",
+      "type": "registry:hook",
+      "target": "@hooks/use-copy-to-clipboard.ts"
+    }
+  ],
+  "type": "registry:hook"
+}

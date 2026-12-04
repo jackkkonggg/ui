@@ -1,0 +1,526 @@
+import {
+  iconLibraries as upstreamIconLibraries,
+  type IconLibrary,
+  type IconLibraryName as UpstreamIconLibraryName,
+} from "shadcn/icons"
+import { registryItemSchema, type RegistryItem } from "shadcn/schema"
+import { z } from "zod"
+
+import { BASE_COLORS, type BaseColor } from "@/registry/base-colors"
+import { BASES, type Base } from "@/registry/bases"
+import { bodyFonts, fonts, headingFonts } from "@/registry/fonts"
+import { STYLES, type Style } from "@/registry/styles"
+import { THEMES, type Theme } from "@/registry/themes"
+import vegaTheme from "@/registry/vega-theme.json"
+
+type IconLibraryName = Extract<UpstreamIconLibraryName, "phosphor">
+const iconLibraries = { phosphor: upstreamIconLibraries.phosphor }
+export const VEGA_REGISTRIES = {
+  "@vega":
+    "https://raw.githubusercontent.com/jackkkonggg/ui/main/apps/v4/public/r/vega/{name}.json",
+}
+const SHADCN_VERSION = "latest"
+const DEFAULT_RADIUS_VALUE = "6px"
+
+export { BASES, type Base }
+export { STYLES, type Style }
+export { THEMES, type Theme }
+export { BASE_COLORS, type BaseColor }
+export { bodyFonts, headingFonts, fonts }
+export { iconLibraries, type IconLibrary, type IconLibraryName }
+
+export type BaseName = Base["name"]
+export type StyleName = Style["name"]
+export type ThemeName = Theme["name"]
+export type BaseColorName = BaseColor["name"]
+export type ChartColorName = Theme["name"]
+export const REGISTRY_BASE_PARTS = ["theme", "font"] as const
+export type RegistryBasePart = (typeof REGISTRY_BASE_PARTS)[number]
+export const POINTER_CURSOR_SELECTOR =
+  'button:not(:disabled), [role="button"]:not(:disabled)'
+
+// Derive font values from registry fonts (e.g., "font-inter" -> "inter").
+const fontValues = bodyFonts.map((f) => f.name.replace("font-", "")) as [
+  string,
+  ...string[],
+]
+const fontHeadingValues = ["inherit", ...fontValues] as const
+
+export type FontValue = (typeof fontValues)[number]
+export type FontHeadingValue = (typeof fontHeadingValues)[number]
+
+export function getBodyFont(font: FontValue) {
+  return bodyFonts.find((item) => item.name === `font-${font}`)
+}
+
+export function getHeadingFont(
+  fontHeading: Exclude<FontHeadingValue, "inherit">
+) {
+  return headingFonts.find(
+    (item) => item.name === `font-heading-${fontHeading}`
+  )
+}
+
+export function getInheritedHeadingFontValue(font: FontValue) {
+  return `var(${getBodyFont(font)?.font.variable ?? "--font-sans"})`
+}
+
+export const MENU_ACCENTS = [
+  { value: "subtle", label: "Subtle" },
+  { value: "bold", label: "Bold" },
+] as const
+
+export type MenuAccent = (typeof MENU_ACCENTS)[number]
+export type MenuAccentValue = MenuAccent["value"]
+
+export const MENU_COLORS = [
+  { value: "default", label: "Default" },
+  { value: "inverted", label: "Inverted" },
+  { value: "default-translucent", label: "Default Translucent" },
+  { value: "inverted-translucent", label: "Inverted Translucent" },
+] as const
+
+export type MenuColor = (typeof MENU_COLORS)[number]
+
+export type MenuColorValue = MenuColor["value"]
+
+export const RADII = [
+  { name: "default", label: "Default", value: "" },
+  { name: "none", label: "None", value: "0" },
+  { name: "small", label: "Small", value: "0.45rem" },
+  { name: "medium", label: "Medium", value: "0.625rem" },
+  { name: "large", label: "Large", value: "0.875rem" },
+] as const
+
+export type Radius = (typeof RADII)[number]
+
+export type RadiusValue = Radius["name"]
+
+export const designSystemConfigSchema = z
+  .object({
+    base: z.enum(BASES.map((b) => b.name) as [BaseName, ...BaseName[]]),
+    style: z.enum(STYLES.map((s) => s.name) as [StyleName, ...StyleName[]]),
+    iconLibrary: z.enum(
+      Object.keys(iconLibraries) as [IconLibraryName, ...IconLibraryName[]]
+    ),
+    baseColor: z
+      .enum(
+        BASE_COLORS.map((c) => c.name) as [BaseColorName, ...BaseColorName[]]
+      )
+      .default("neutral"),
+    theme: z.enum(THEMES.map((t) => t.name) as [ThemeName, ...ThemeName[]]),
+    chartColor: z
+      .enum(THEMES.map((t) => t.name) as [ChartColorName, ...ChartColorName[]])
+      .optional(),
+    font: z.enum(fontValues).default("dm-sans"),
+    fontHeading: z.enum(fontHeadingValues).default("inherit"),
+    item: z.string().optional(),
+    rtl: z.boolean().default(false),
+    pointer: z.boolean().default(false),
+    menuAccent: z
+      .enum(
+        MENU_ACCENTS.map((a) => a.value) as [
+          MenuAccentValue,
+          ...MenuAccentValue[],
+        ]
+      )
+      .default("subtle"),
+    menuColor: z
+      .enum(
+        MENU_COLORS.map((m) => m.value) as [MenuColorValue, ...MenuColorValue[]]
+      )
+      .default("default"),
+    radius: z
+      .enum(RADII.map((r) => r.name) as [RadiusValue, ...RadiusValue[]])
+      .default("default"),
+    template: z
+      .enum([
+        "next",
+        "next-monorepo",
+        "start",
+        "react-router",
+        "vite",
+        "vite-monorepo",
+        "react-router-monorepo",
+        "start-monorepo",
+        "astro",
+        "astro-monorepo",
+        "laravel",
+      ])
+      .default("next")
+      .optional(),
+  })
+  .transform((data) => ({
+    ...data,
+    chartColor: data.chartColor ?? data.theme,
+  }))
+  .refine(
+    (data) => {
+      const availableThemes = getThemesForBaseColor(data.baseColor)
+      return availableThemes.some((t) => t.name === data.theme)
+    },
+    (data) => ({
+      message: `Theme "${data.theme}" is not available for base color "${data.baseColor}"`,
+      path: ["theme"],
+    })
+  )
+  .refine(
+    (data) => {
+      const availableThemes = getThemesForBaseColor(data.baseColor)
+      return availableThemes.some((t) => t.name === data.chartColor)
+    },
+    (data) => ({
+      message: `Chart color "${data.chartColor}" is not available for base color "${data.baseColor}"`,
+      path: ["chartColor"],
+    })
+  )
+
+export type DesignSystemConfig = z.infer<typeof designSystemConfigSchema>
+
+export const DEFAULT_CONFIG: DesignSystemConfig = {
+  base: "ui-sdk",
+  style: "vega",
+  baseColor: "neutral",
+  theme: "neutral",
+  chartColor: "neutral",
+  iconLibrary: "phosphor",
+  font: "dm-sans",
+  fontHeading: "inherit",
+  item: "Item",
+  rtl: false,
+  pointer: false,
+  menuAccent: "subtle",
+  menuColor: "default",
+  radius: "default",
+  template: "next",
+}
+
+export type Preset = {
+  name: string
+  title: string
+  description: string
+} & Omit<DesignSystemConfig, "pointer">
+
+export const PRESETS: Preset[] = [
+  {
+    ...DEFAULT_CONFIG,
+    name: "ui-sdk-vega",
+    title: "Vega",
+    description: "Vega with Phosphor icons",
+  },
+]
+
+export function getThemesForBaseColor(baseColorName: string) {
+  const baseColorNames = BASE_COLORS.map((bc) => bc.name)
+
+  return THEMES.filter((theme) => {
+    if (theme.name === baseColorName) {
+      return true
+    }
+    return !baseColorNames.includes(theme.name)
+  })
+}
+
+export function getBase(name: BaseName) {
+  return BASES.find((base) => base.name === name)
+}
+
+export function getStyle(name: StyleName) {
+  return STYLES.find((style) => style.name === name)
+}
+
+export function getTheme(name: ThemeName) {
+  return THEMES.find((theme) => theme.name === name)
+}
+
+export function getBaseColor(name: BaseColorName) {
+  return BASE_COLORS.find((color) => color.name === name)
+}
+
+export function getIconLibrary(name: IconLibraryName) {
+  return iconLibraries[name]
+}
+
+export function parseRegistryBaseParts(value: string | null) {
+  if (value === null) {
+    return { success: true as const, parts: undefined }
+  }
+
+  const aliases: Record<string, RegistryBasePart> = {
+    theme: "theme",
+    font: "font",
+    fonts: "font",
+  }
+  const rawParts = value
+    .split(",")
+    .map((part) => part.trim().toLowerCase())
+    .filter(Boolean)
+  const invalid = rawParts.filter((part) => !aliases[part])
+
+  if (!rawParts.length || invalid.length) {
+    return {
+      success: false as const,
+      error: `Invalid only value. Use one or more of: ${REGISTRY_BASE_PARTS.join(", ")}`,
+    }
+  }
+
+  return {
+    success: true as const,
+    parts: Array.from(new Set(rawParts.map((part) => aliases[part]))),
+  }
+}
+
+// Builds a registry:theme item from a design system config.
+export function buildRegistryTheme(config: DesignSystemConfig) {
+  const baseColor = getBaseColor(config.baseColor)
+  const theme = getTheme(config.theme)
+
+  if (!baseColor || !theme) {
+    throw new Error(
+      `Base color "${config.baseColor}" or theme "${config.theme}" not found`
+    )
+  }
+
+  // Merge base color and theme CSS vars.
+  const lightVars: Record<string, string> = {
+    ...(baseColor.cssVars?.light as Record<string, string>),
+    ...(theme.cssVars?.light as Record<string, string>),
+  }
+  const darkVars: Record<string, string> = {
+    ...(baseColor.cssVars?.dark as Record<string, string>),
+    ...(theme.cssVars?.dark as Record<string, string>),
+  }
+  const themeVars: Record<string, string> = {}
+
+  if (config.baseColor === "neutral" && config.theme === "neutral") {
+    Object.assign(lightVars, vegaTheme.light)
+    Object.assign(darkVars, vegaTheme.dark)
+  }
+
+  // Apply chart color override.
+  const chartTheme = getTheme(config.chartColor)
+  if (chartTheme && config.chartColor !== config.theme) {
+    const chartLight = chartTheme.cssVars?.light as Record<string, string>
+    const chartDark = chartTheme.cssVars?.dark as Record<string, string>
+    for (let i = 1; i <= 5; i++) {
+      const key = `chart-${i}`
+      if (chartLight?.[key]) lightVars[key] = chartLight[key]
+      if (chartDark?.[key]) darkVars[key] = chartDark[key]
+    }
+  }
+
+  // Apply menu accent transformation.
+  if (config.menuAccent === "bold") {
+    lightVars.accent = lightVars.primary
+    lightVars["accent-foreground"] = lightVars["primary-foreground"]
+    darkVars.accent = darkVars.primary
+    darkVars["accent-foreground"] = darkVars["primary-foreground"]
+    // lightVars["sidebar-accent"] = lightVars.primary
+    // lightVars["sidebar-accent-foreground"] = lightVars["primary-foreground"]
+    // darkVars["sidebar-accent"] = darkVars.primary
+    // darkVars["sidebar-accent-foreground"] = darkVars["primary-foreground"]
+  }
+
+  // Apply radius transformation.
+  if (config.radius && config.radius !== "default") {
+    const radius = RADII.find((r) => r.name === config.radius)
+    if (radius && radius.value) {
+      lightVars.radius = radius.value
+    }
+  }
+
+  return {
+    name: `${config.baseColor}-${config.theme}`,
+    type: "registry:theme" as const,
+    cssVars: {
+      theme: Object.keys(themeVars).length > 0 ? themeVars : undefined,
+      light: lightVars,
+      dark: darkVars,
+    },
+  }
+}
+
+export function buildThemeForPreset(config: DesignSystemConfig) {
+  const registryTheme = buildRegistryTheme(config)
+  const radius = RADII.find((r) => r.name === config.radius)
+  const radiusValue =
+    config.radius === "default"
+      ? (registryTheme.cssVars?.light?.radius ?? DEFAULT_RADIUS_VALUE)
+      : (radius?.value ?? registryTheme.cssVars?.light?.radius)
+
+  return registryItemSchema.parse({
+    $schema: "https://ui.shadcn.com/schema/registry-item.json",
+    name: registryTheme.name,
+    type: "registry:theme",
+    cssVars: {
+      ...registryTheme.cssVars,
+      light: {
+        ...registryTheme.cssVars.light,
+        ...(radiusValue && { radius: radiusValue }),
+      },
+    },
+  })
+}
+
+// Bodiless @layer statements in a registry css object, such as
+// "@layer ui-sdk;". They declare layer order, so they go before any import.
+export function getCssLayerStatements(css: RegistryItem["css"]) {
+  return Object.entries(css ?? {})
+    .filter(
+      ([selector, value]) =>
+        selector.startsWith("@layer ") &&
+        typeof value === "object" &&
+        value !== null &&
+        Object.keys(value).length === 0
+    )
+    .map(([selector]) => `${selector};`)
+}
+
+// Builds a registry:base item from a design system config.
+export function buildRegistryBase(config: DesignSystemConfig) {
+  const baseItem = getBase(config.base)
+  const iconLibraryItem = getIconLibrary(config.iconLibrary)
+  const normalizedFontHeading =
+    config.fontHeading === config.font ? "inherit" : config.fontHeading
+
+  if (!baseItem || !iconLibraryItem) {
+    throw new Error(
+      `Base "${config.base}" or icon library "${config.iconLibrary}" not found`
+    )
+  }
+
+  const registryTheme = buildRegistryTheme(config)
+
+  // Build dependencies.
+  const dependencies = [
+    `shadcn@${SHADCN_VERSION}`,
+    "class-variance-authority",
+    "cn",
+    "tw-animate-css",
+    ...(baseItem.dependencies ?? []),
+    ...iconLibraryItem.packages,
+  ]
+
+  const registryDependencies = ["@vega/theme", "@vega/utils"]
+  const themeVars = {
+    ...(registryTheme.cssVars?.theme ?? {}),
+    ...(normalizedFontHeading === "inherit"
+      ? { "--font-heading": getInheritedHeadingFontValue(config.font) }
+      : {}),
+  }
+
+  if (config.font) {
+    registryDependencies.push(`@vega/font-${config.font}`)
+  }
+
+  if (normalizedFontHeading !== "inherit") {
+    registryDependencies.push(`@vega/font-heading-${normalizedFontHeading}`)
+  }
+
+  return {
+    name: `${config.base}-${config.style}`,
+    extends: "none",
+    type: "registry:base" as const,
+    config: {
+      style: `${config.base}-${config.style}`,
+      iconLibrary: iconLibraryItem.name,
+      registries: VEGA_REGISTRIES,
+      rtl: config.rtl,
+      menuColor: config.menuColor,
+      menuAccent: config.menuAccent,
+      tailwind: {
+        baseColor: config.baseColor,
+      },
+    },
+    dependencies,
+    registryDependencies,
+    cssVars: {
+      ...registryTheme.cssVars,
+      theme: Object.keys(themeVars).length > 0 ? themeVars : undefined,
+    },
+    css: {
+      ...(baseItem.css ?? {}),
+      '@import "tw-animate-css"': {},
+      '@import "shadcn/tailwind.css"': {},
+      "@layer base": {
+        "*": { "@apply border-border outline-ring/50": {} },
+        body: { "@apply bg-background text-foreground": {} },
+        ...(config.pointer && {
+          [POINTER_CURSOR_SELECTOR]: {
+            cursor: "pointer",
+          },
+        }),
+      },
+    },
+    ...(config.rtl && {
+      docs: `To learn how to set up the RTL provider and fonts for your app, see https://ui.shadcn.com/docs/rtl/${config.template === "next-monorepo" ? "next" : (config.template ?? "next")}`,
+    }),
+  }
+}
+
+export function buildPartialRegistryBase(
+  config: DesignSystemConfig,
+  parts: RegistryBasePart[]
+) {
+  const uniqueParts = Array.from(new Set(parts))
+  const normalizedFontHeading =
+    config.fontHeading === config.font ? "inherit" : config.fontHeading
+  const partialConfig: {
+    registries?: typeof VEGA_REGISTRIES
+    menuColor?: DesignSystemConfig["menuColor"]
+    menuAccent?: DesignSystemConfig["menuAccent"]
+    tailwind?: {
+      baseColor?: string
+    }
+  } = {}
+  const registryDependencies: string[] = []
+  const cssVars: NonNullable<RegistryItem["cssVars"]> = {}
+
+  if (uniqueParts.includes("theme")) {
+    const registryTheme = buildRegistryTheme(config)
+
+    partialConfig.menuColor = config.menuColor
+    partialConfig.menuAccent = config.menuAccent
+    partialConfig.tailwind = {
+      baseColor: config.baseColor,
+    }
+
+    if (registryTheme.cssVars.theme) {
+      cssVars.theme = {
+        ...(cssVars.theme ?? {}),
+        ...registryTheme.cssVars.theme,
+      }
+    }
+    cssVars.light = {
+      ...(cssVars.light ?? {}),
+      ...registryTheme.cssVars.light,
+    }
+    cssVars.dark = {
+      ...(cssVars.dark ?? {}),
+      ...registryTheme.cssVars.dark,
+    }
+  }
+
+  if (uniqueParts.includes("font")) {
+    partialConfig.registries = VEGA_REGISTRIES
+    registryDependencies.push(`@vega/font-${config.font}`)
+
+    if (normalizedFontHeading !== "inherit") {
+      registryDependencies.push(`@vega/font-heading-${normalizedFontHeading}`)
+    } else {
+      cssVars.theme = {
+        ...(cssVars.theme ?? {}),
+        "--font-heading": getInheritedHeadingFontValue(config.font),
+      }
+    }
+  }
+
+  return {
+    name: `${config.base}-${config.style}-${uniqueParts.join("-")}`,
+    extends: "none",
+    type: "registry:base" as const,
+    ...(Object.keys(partialConfig).length > 0 && { config: partialConfig }),
+    ...(registryDependencies.length > 0 && { registryDependencies }),
+    ...(Object.keys(cssVars).length > 0 && { cssVars }),
+  } satisfies RegistryItem
+}

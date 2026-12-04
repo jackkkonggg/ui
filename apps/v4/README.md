@@ -1,5 +1,5 @@
-# Vega documentation app
+# Vega docs and registry
 
-The App Router renders the introduction, installation and theming guides, component catalog, and monitoring workspace. The site uses the registry items directly. Edit a component in `vega/ui`, and update its page metadata and example in `vega/catalog.json` and `vega/examples`.
+This Next.js app serves the component documentation, charts, blocks, and working examples. See the [workspace README](../../README.md) for setup and CLI installation.
 
-See the [repository README](../../README.md) to run and verify the app and the [registry guide](vega/README.md) to install components.
+The editable registry lives in `registry/bases/ui-sdk/`. Run `pnpm registry:build` from the workspace root after editing the registry or style recipes. The docs render the resulting `styles/ui-sdk-vega/` sources. Consumers install the generated files under `public/r/vega/`.

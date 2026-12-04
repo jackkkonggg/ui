@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-demo",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/theme",
+    "@vega/sidebar"
+  ],
+  "files": [
+    {
+      "path": "internal/sidebar-demo.tsx",
+      "content": "\"use client\"\n\nimport {\n  CalendarBlankIcon as CalendarIcon,\n  HouseIcon as HomeIcon,\n  TrayIcon as InboxIcon,\n  MagnifyingGlassIcon as SearchIcon,\n  GearIcon as SettingsIcon,\n} from \"@phosphor-icons/react/ssr\"\n\nimport {\n  Sidebar,\n  SidebarContent,\n  SidebarGroup,\n  SidebarGroupContent,\n  SidebarGroupLabel,\n  SidebarInset,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n  SidebarTrigger,\n} from \"@/components/ui/sidebar\"\n\n// Menu items.\nconst items = [\n  {\n    title: \"Home\",\n    url: \"#\",\n    icon: HomeIcon,\n  },\n  {\n    title: \"Inbox\",\n    url: \"#\",\n    icon: InboxIcon,\n  },\n  {\n    title: \"Calendar\",\n    url: \"#\",\n    icon: CalendarIcon,\n  },\n  {\n    title: \"Search\",\n    url: \"#\",\n    icon: SearchIcon,\n  },\n  {\n    title: \"Settings\",\n    url: \"#\",\n    icon: SettingsIcon,\n  },\n]\n\nexport default function AppSidebar() {\n  return (\n    <SidebarProvider>\n      <Sidebar>\n        <SidebarContent>\n          <SidebarGroup>\n            <SidebarGroupLabel>Application</SidebarGroupLabel>\n            <SidebarGroupContent>\n              <SidebarMenu>\n                {items.map((item) => (\n                  <SidebarMenuItem key={item.title}>\n                    <SidebarMenuButton render={<a href={item.url} />}>\n                      <item.icon />\n                      <span>{item.title}</span>\n                    </SidebarMenuButton>\n                  </SidebarMenuItem>\n                ))}\n              </SidebarMenu>\n            </SidebarGroupContent>\n          </SidebarGroup>\n        </SidebarContent>\n      </Sidebar>\n      <SidebarInset>\n        <header className=\"flex h-12 items-center justify-between px-4\">\n          <SidebarTrigger />\n        </header>\n      </SidebarInset>\n    </SidebarProvider>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/internal/sidebar-demo.tsx"
+    }
+  ],
+  "type": "registry:internal"
+}

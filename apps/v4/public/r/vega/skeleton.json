@@ -1,23 +1,24 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "skeleton",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-parts"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/skeleton.css",
-      "target": "@ui/vega/recipes/skeleton.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"skeleton\"] {\n    border-radius: var(--ui-radius);\n    background: var(--vega-color-muted);\n  }\n}\n"
-    },
-    {
-      "path": "ui/skeleton.ts",
-      "target": "@ui/skeleton.ts",
+      "path": "ui/skeleton.tsx",
+      "content": "import { cn } from \"cn\"\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"bg-muted rounded-md animate-pulse\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/skeleton.css\";\nexport { Skeleton } from \"./vega/parts/parts\";\n"
+      "target": "@ui/skeleton.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui.shadcn.com/docs/components/base/skeleton"
+    }
+  },
+  "type": "registry:ui"
 }

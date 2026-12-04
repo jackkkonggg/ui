@@ -1,18 +1,19 @@
 {
   "$schema": "https://ui.shadcn.com/schema.json",
-  "style": "vega",
+  "style": "ui-sdk-vega",
   "rsc": true,
   "tsx": true,
   "tailwind": {
     "config": "",
     "css": "app/globals.css",
     "baseColor": "neutral",
-    "cssVariables": true
+    "cssVariables": true,
+    "prefix": ""
   },
   "aliases": {
     "components": "@/components",
     "utils": "@/lib/utils",
-    "ui": "@/vega/ui",
+    "ui": "@/styles/ui-sdk-vega/ui",
     "lib": "@/lib",
     "hooks": "@/hooks"
   },

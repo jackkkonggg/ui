@@ -1,0 +1,25 @@
+---
+title: Introduction
+description: Vega components, charts and blocks for React projects using the shadcn registry.
+---
+
+Vega UI is a fork of shadcn/ui. Its components combine the shadcn Vega recipes with Vega’s color, typography and radius tokens. Interface icons come from Phosphor.
+
+## Start a project
+
+[Configure the Vega registry](/docs/installation#vega-registry) in `components.json`, then install the pieces you need.
+
+```bash
+npx shadcn@latest add @vega/button @vega/chart-area-default @vega/dashboard-01
+```
+
+The CLI copies the component source into your project and installs its dependencies. Components share the same Vega theme, so changing the root `--radius` affects their corners throughout the interface.
+
+## Explore the catalog
+
+- [Components](/docs/components) covers individual controls, installation and API examples.
+- [Charts](/charts/area) includes chart variants with a live preview and source.
+- [Blocks](/blocks) includes ready-to-use dashboards, sign-in forms, sidebars and calendars.
+- [Examples](/examples/dashboard) shows the components working together in complete screens.
+
+The fork follows the [shadcn/ui open-code model](https://ui.shadcn.com/docs). You own the code the CLI adds to your project.

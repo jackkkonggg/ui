@@ -1,8 +1,0 @@
-@layer ui-sdk, vega, vega-v2;
-@import "@ui-sdk/core/web.css";
-@import "./vega-tokens.css";
-@import "./vega-motion.css";
-@import "./vega-theme.css";
-@import "./vega-icons.css";
-@import "./motion.css";
-@import "./v2.css";

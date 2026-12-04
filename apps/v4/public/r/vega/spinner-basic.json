@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner-basic",
+  "registryDependencies": [
+    "@vega/spinner",
+    "@vega/button",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/spinner-basic.tsx",
+      "content": "import { Spinner } from \"@/components/ui/spinner\"\n\nexport default function SpinnerBasic() {\n  return (\n    <div className=\"flex flex-col items-center justify-center gap-8\">\n      <Spinner />\n    </div>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/spinner-basic.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "textarea-demo",
+  "registryDependencies": [
+    "@vega/textarea",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/textarea-demo.tsx",
+      "content": "import { Textarea } from \"@/components/ui/textarea\"\n\nexport default function TextareaDemo() {\n  return <Textarea placeholder=\"Type your message here.\" />\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/textarea-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

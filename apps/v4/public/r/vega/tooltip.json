@@ -1,29 +1,26 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "tooltip",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-variants"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/tooltip.css",
-      "target": "@ui/vega/recipes/tooltip.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"tooltip-content\"] {\n    max-width: min(16rem, var(--available-width));\n    padding: 0.3125rem 0.5rem;\n    font-size: var(--vega-text-caption-size);\n    font-weight: 500;\n\n    /* The next tooltip in a group opens at once; it should follow, not re-animate. */\n    &[data-instant] {\n      transition: none;\n    }\n  }\n\n  [data-slot=\"tooltip-shortcut\"] {\n    margin-inline-start: 0.5rem;\n  }\n}\n"
-    },
-    {
-      "path": "ui/tooltip.ts",
-      "target": "@ui/tooltip.ts",
+      "path": "ui/tooltip.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport * as TooltipPrimitive from \"@ui-sdk/react/tooltip\"\nimport { cn } from \"cn\"\n\nfunction Tooltip({\n  delay = 0,\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.Tooltip>) {\n  return <TooltipPrimitive.Tooltip delay={delay} {...props} />\n}\n\nfunction TooltipTrigger({\n  ...props\n}: React.ComponentProps<typeof TooltipPrimitive.TooltipTrigger>) {\n  return <TooltipPrimitive.TooltipTrigger {...props} />\n}\n\nfunction TooltipContent({\n  className,\n  side = \"top\",\n  sideOffset = 4,\n  align = \"center\",\n  alignOffset = 0,\n  children,\n  ...props\n}: Omit<\n  React.ComponentProps<typeof TooltipPrimitive.TooltipContent>,\n  \"children\"\n> & {\n  children?: React.ReactNode\n}) {\n  return (\n    <TooltipPrimitive.TooltipContent\n      side={side}\n      sideOffset={sideOffset}\n      align={align}\n      alignOffset={alignOffset}\n      className={cn(\n        \"data-open:animate-in data-open:fade-in-0 data-open:zoom-in-95 data-[state=delayed-open]:animate-in data-[state=delayed-open]:fade-in-0 data-[state=delayed-open]:zoom-in-95 data-closed:animate-out data-closed:fade-out-0 data-closed:zoom-out-95 data-[side=bottom]:slide-in-from-top-2 data-[side=left]:slide-in-from-right-2 data-[side=right]:slide-in-from-left-2 data-[side=top]:slide-in-from-bottom-2 inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm w-fit max-w-xs origin-(--transform-origin) bg-foreground text-background\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      <TooltipPrimitive.TooltipArrow className=\"size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-[2px] bg-foreground fill-foreground data-[side=bottom]:top-1 data-[side=left]:top-1/2! data-[side=left]:-right-1 data-[side=left]:-translate-y-1/2 data-[side=right]:top-1/2! data-[side=right]:-left-1 data-[side=right]:-translate-y-1/2 data-[side=top]:-bottom-2.5\" />\n    </TooltipPrimitive.TooltipContent>\n  )\n}\n\nexport { Tooltip, TooltipContent, TooltipTrigger }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/tooltip.css\";\nexport * from \"@ui-sdk/react/tooltip\";\nexport { TooltipTrigger, type TooltipTriggerProps } from \"./vega/parts/tooltip\";\n"
-    },
-    {
-      "path": "ui/vega/parts/tooltip.tsx",
-      "target": "@ui/vega/parts/tooltip.tsx",
-      "type": "registry:file",
-      "content": "import { TooltipTrigger as SdkTooltipTrigger } from \"@ui-sdk/react/tooltip\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\nexport type TooltipTriggerProps = ComponentProps<typeof SdkTooltipTrigger> & ButtonLookProps;\n\n/**\n * The element the tooltip names or describes, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing, so a trigger rendered as another element keeps\n * that element's look. A raw `data-*` you pass wins.\n */\nexport function TooltipTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: TooltipTriggerProps) {\n  return <SdkTooltipTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n"
+      "target": "@ui/tooltip.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/tooltip",
+      "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/tooltip-example.tsx"
+    }
+  },
+  "type": "registry:ui"
 }

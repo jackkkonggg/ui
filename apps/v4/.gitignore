@@ -40,3 +40,15 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+
+# generated content
+.contentlayer
+.content-collections
+.source
+.devtools
+
+# The JSON registry is published from this repository. Compiled preview
+# sources are regenerated locally by pnpm registry:build.
+/styles/*
+!/styles/README.md

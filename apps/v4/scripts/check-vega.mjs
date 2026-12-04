@@ -1,0 +1,91 @@
+import assert from "node:assert/strict"
+import { readdir, readFile } from "node:fs/promises"
+
+const app = new URL("../", import.meta.url)
+const registry = new URL("public/r/vega/", app)
+const items = new Map()
+for (const name of await readdir(registry)) {
+  if (!name.endsWith(".json")) continue
+  const item = JSON.parse(await readFile(new URL(name, registry), "utf8"))
+  if (typeof item.name === "string" && item.type) items.set(item.name, item)
+}
+
+function requireItem(name) {
+  assert.ok(items.has(name), `Missing registry item: ${name}`)
+  return items.get(name)
+}
+
+const upstreamCounts = {
+  area: 10,
+  bar: 10,
+  line: 10,
+  pie: 11,
+  radar: 14,
+  radial: 6,
+  tooltip: 9,
+}
+const gallery = await readFile(
+  new URL("app/(app)/charts/charts.tsx", app),
+  "utf8"
+)
+for (const [family, count] of Object.entries(upstreamCounts)) {
+  const charts = [...items.values()].filter(
+    (item) =>
+      item.name.startsWith(`chart-${family}-`) &&
+      item.files?.some((file) => file.path.startsWith("charts/"))
+  )
+  assert.equal(charts.length, count, `Unexpected ${family} chart count`)
+  for (const { name } of charts) {
+    assert.ok(gallery.includes(`"${name}"`), `Missing gallery chart: ${name}`)
+  }
+}
+
+for (const [prefix, count] of [
+  ["sidebar", 16],
+  ["login", 5],
+  ["signup", 5],
+  ["dashboard", 1],
+]) {
+  for (let n = 1; n <= count; n++) {
+    const name = `${prefix}-${String(n).padStart(2, "0")}`
+    const item = requireItem(name)
+    assert.ok(
+      item.files?.some((file) => file.type === "registry:page" && file.target),
+      `${name} lacks an installable page`
+    )
+  }
+}
+
+const alternateIcon =
+  /(?:lucide-react|@tabler\/icons-react|@hugeicons\/|@remixicon\/react|@radix-ui\/react-icons)/
+for (const item of items.values()) {
+  assert.doesNotMatch(
+    (item.dependencies ?? []).join(" "),
+    alternateIcon,
+    item.name
+  )
+  for (const dep of item.registryDependencies ?? []) {
+    if (dep.startsWith("@vega/")) requireItem(dep.slice(6))
+  }
+  for (const file of item.files ?? []) {
+    if (!file.content) continue
+    assert.doesNotMatch(
+      file.content,
+      /from ["'](?:lucide-react|@tabler\/icons-react|@hugeicons\/|@remixicon\/react|@radix-ui\/react-icons)/,
+      `${item.name}: ${file.path}`
+    )
+  }
+}
+
+const button = requireItem("button")
+assert.ok(
+  button.files.some((file) => file.content?.includes("@ui-sdk/react/button")),
+  "Button must retain the upstream ui-sdk implementation"
+)
+const demos = (await readdir(new URL("examples/ui-sdk/", app))).filter((name) =>
+  name.endsWith(".tsx")
+)
+assert.ok(demos.length >= 604, "Incomplete upstream documentation demos")
+console.log(
+  `Verified ${items.size} registry items and ${demos.length} documentation demos.`
+)

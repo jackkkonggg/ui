@@ -1,29 +1,28 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "dialog",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2",
+    "@ui-sdk/react@0.1.0-beta.23",
+    "@phosphor-icons/react@^2.1.10"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-variants"
+    "@vega/button",
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/dialog.css",
-      "target": "@ui/vega/recipes/dialog.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  :is([data-slot=\"dialog-content\"], [data-slot=\"alert-dialog-content\"]) {\n    padding: var(--vega-dimension-panel-inset);\n\n    & > [data-slot$=\"-close\"][aria-label]:last-child {\n      position: absolute;\n      inset-block-start: 0.75rem;\n      inset-inline-end: 0.75rem;\n    }\n\n    /* A footer of actions sits apart from the body above it. */\n    & > :not([data-slot=\"stack\"]):has(> [data-slot$=\"-close\"]) {\n      margin-top: 0.5rem;\n    }\n\n    /* The layer beneath a nested dialog steps back, so the open one reads as the active layer. */\n    &[data-nested-open] {\n      translate: 0 -12px;\n      scale: 0.97;\n    }\n  }\n}\n"
-    },
-    {
       "path": "ui/dialog.tsx",
-      "target": "@ui/dialog.tsx",
+      "content": "\"use client\"\n\nimport { XIcon } from \"@phosphor-icons/react/ssr\"\nimport * as React from \"react\"\nimport * as DialogPrimitive from \"@ui-sdk/react/dialog\"\nimport { cn } from \"cn\"\n\nimport { Button } from \"@/components/ui/button\"\n\nfunction Dialog({\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.Dialog>) {\n  return <DialogPrimitive.Dialog {...props} />\n}\n\nfunction DialogTrigger({\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.DialogTrigger>) {\n  return <DialogPrimitive.DialogTrigger {...props} />\n}\n\nfunction DialogClose({\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.DialogClose>) {\n  return <DialogPrimitive.DialogClose {...props} />\n}\n\nfunction DialogOverlay({\n  className,\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.DialogBackdrop>) {\n  return (\n    <DialogPrimitive.DialogBackdrop\n      className={cn(\"data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 bg-black/55 duration-100 supports-backdrop-filter:backdrop-blur-xs fixed inset-0\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction DialogContent({\n  className,\n  children,\n  showCloseButton = true,\n  ...props\n}: Omit<\n  React.ComponentProps<typeof DialogPrimitive.DialogContent>,\n  \"children\"\n> & {\n  children?: React.ReactNode\n  showCloseButton?: boolean\n}) {\n  return (\n    <>\n      <DialogOverlay />\n      <DialogPrimitive.DialogContent\n        className={cn(\n          \"bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:fade-out-0 data-open:fade-in-0 data-closed:zoom-out-95 data-open:zoom-in-95 ring-border grid max-w-[calc(100%-2rem)] gap-6 rounded-xl p-6 text-sm ring-1 duration-100 sm:max-w-md fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none\",\n          className\n        )}\n        {...props}\n      >\n        {children}\n        {showCloseButton && (\n          <DialogPrimitive.DialogClose\n            render={\n              <Button\n                variant=\"ghost\"\n                className=\"absolute top-4 right-4\"\n                size=\"icon-sm\"\n              />\n            }\n          >\n            <XIcon />\n            <span className=\"sr-only\">Close</span>\n          </DialogPrimitive.DialogClose>\n        )}\n      </DialogPrimitive.DialogContent>\n    </>\n  )\n}\n\nfunction DialogHeader({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"dialog-header\"\n      className={cn(\"gap-2 flex flex-col\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction DialogFooter({\n  className,\n  showCloseButton = false,\n  children,\n  ...props\n}: React.ComponentProps<\"div\"> & {\n  showCloseButton?: boolean\n}) {\n  return (\n    <div\n      data-slot=\"dialog-footer\"\n      className={cn(\n        \"flex flex-col-reverse gap-2 sm:flex-row sm:justify-end\",\n        className\n      )}\n      {...props}\n    >\n      {children}\n      {showCloseButton && (\n        <DialogPrimitive.DialogClose render={<Button variant=\"outline\" />}>\n          Close\n        </DialogPrimitive.DialogClose>\n      )}\n    </div>\n  )\n}\n\nfunction DialogTitle({\n  className,\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.DialogTitle>) {\n  return (\n    <DialogPrimitive.DialogTitle\n      className={cn(\"text-lg font-semibold tracking-tight cn-font-heading\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction DialogDescription({\n  className,\n  ...props\n}: React.ComponentProps<typeof DialogPrimitive.DialogDescription>) {\n  return (\n    <DialogPrimitive.DialogDescription\n      className={cn(\"text-muted-foreground *:[a]:hover:text-foreground text-sm *:[a]:underline *:[a]:underline-offset-3\", className)}\n      {...props}\n    />\n  )\n}\n\nexport {\n  Dialog,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogFooter,\n  DialogHeader,\n  DialogOverlay,\n  DialogTitle,\n  DialogTrigger,\n}\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/dialog.css\";\nimport { renderElement, type PartProps } from \"@ui-sdk/react/primitive\";\n\nexport * from \"@ui-sdk/react/dialog\";\nexport { DialogBackdrop as DialogOverlay } from \"@ui-sdk/react/dialog\";\nexport {\n  DialogClose,\n  DialogTrigger,\n  type DialogCloseProps,\n  type DialogTriggerProps,\n} from \"./vega/parts/dialog\";\n\nexport function DialogHeader({ render, ...props }: PartProps<\"div\">) {\n  return renderElement(\"div\", { \"data-slot\": \"dialog-header\", ...props }, render);\n}\n\nexport function DialogFooter({ render, ...props }: PartProps<\"div\">) {\n  return renderElement(\"div\", { \"data-slot\": \"dialog-footer\", ...props }, render);\n}\n"
-    },
-    {
-      "path": "ui/vega/parts/dialog.tsx",
-      "target": "@ui/vega/parts/dialog.tsx",
-      "type": "registry:file",
-      "content": "import { DialogTrigger as SdkDialogTrigger, DialogClose as SdkDialogClose } from \"@ui-sdk/react/dialog\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\nexport type DialogTriggerProps = ComponentProps<typeof SdkDialogTrigger> & ButtonLookProps;\nexport type DialogCloseProps = ComponentProps<typeof SdkDialogClose> & ButtonLookProps;\n\n/**\n * The button that opens the dialog, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function DialogTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: DialogTriggerProps) {\n  return <SdkDialogTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n\n/**\n * A button that closes the dialog, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function DialogClose({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: DialogCloseProps) {\n  return <SdkDialogClose {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n"
+      "target": "@ui/dialog.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui-sdk.dev/docs/react/components/dialog",
+      "examples": "https://ui.shadcn.com/code/apps/v4/registry/bases/ui-sdk/examples/dialog-example.tsx"
+    }
+  },
+  "type": "registry:ui"
 }

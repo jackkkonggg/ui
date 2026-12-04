@@ -1,0 +1,6 @@
+@layer base {
+  .preview {
+    contain-intrinsic-size: auto 900px;
+    content-visibility: auto;
+  }
+}

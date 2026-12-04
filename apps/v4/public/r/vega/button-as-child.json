@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button-as-child",
+  "dependencies": [
+    "next"
+  ],
+  "registryDependencies": [
+    "@vega/button",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/button-as-child.tsx",
+      "content": "import Link from \"next/link\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ButtonAsChild() {\n  return <Button render={<Link href=\"/login\" />}>Login</Button>\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/button-as-child.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

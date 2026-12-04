@@ -1,0 +1,35 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sidebar-13",
+  "title": "Sidebar 13",
+  "description": "A sidebar in a dialog.",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/sidebar",
+    "@vega/breadcrumb",
+    "@vega/button",
+    "@vega/dialog",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "blocks/sidebar-13/page.tsx",
+      "content": "import { SettingsDialog } from \"@/components/blocks/sidebar-13/components/settings-dialog\"\n\nexport default function Page() {\n  return (\n    <div className=\"flex h-svh items-center justify-center\">\n      <SettingsDialog />\n    </div>\n  )\n}\n",
+      "type": "registry:page",
+      "target": "app/dashboard/page.tsx"
+    },
+    {
+      "path": "blocks/sidebar-13/components/settings-dialog.tsx",
+      "content": "\"use client\"\n\nimport {\n  BellIcon,\n  ChatCircleIcon,\n  CheckIcon,\n  GearIcon,\n  GlobeIcon,\n  HouseIcon,\n  KeyboardIcon,\n  LinkIcon,\n  ListIcon,\n  LockIcon,\n  PaletteIcon,\n  VideoIcon,\n} from \"@phosphor-icons/react/ssr\"\nimport * as React from \"react\"\n\nimport {\n  Breadcrumb,\n  BreadcrumbItem,\n  BreadcrumbLink,\n  BreadcrumbList,\n  BreadcrumbPage,\n  BreadcrumbSeparator,\n} from \"@/components/ui/breadcrumb\"\nimport { Button } from \"@/components/ui/button\"\nimport {\n  Dialog,\n  DialogContent,\n  DialogDescription,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\nimport {\n  Sidebar,\n  SidebarContent,\n  SidebarGroup,\n  SidebarGroupContent,\n  SidebarMenu,\n  SidebarMenuButton,\n  SidebarMenuItem,\n  SidebarProvider,\n} from \"@/components/ui/sidebar\"\n\nconst data = {\n  nav: [\n    {\n      name: \"Notifications\",\n      icon: <BellIcon />,\n    },\n    {\n      name: \"Navigation\",\n      icon: <ListIcon />,\n    },\n    {\n      name: \"Home\",\n      icon: <HouseIcon />,\n    },\n    {\n      name: \"Appearance\",\n      icon: <PaletteIcon />,\n    },\n    {\n      name: \"Messages & media\",\n      icon: <ChatCircleIcon />,\n    },\n    {\n      name: \"Language & region\",\n      icon: <GlobeIcon />,\n    },\n    {\n      name: \"Accessibility\",\n      icon: <KeyboardIcon />,\n    },\n    {\n      name: \"Mark as read\",\n      icon: <CheckIcon />,\n    },\n    {\n      name: \"Audio & video\",\n      icon: <VideoIcon />,\n    },\n    {\n      name: \"Connected accounts\",\n      icon: <LinkIcon />,\n    },\n    {\n      name: \"Privacy & visibility\",\n      icon: <LockIcon />,\n    },\n    {\n      name: \"Advanced\",\n      icon: <GearIcon />,\n    },\n  ],\n}\n\nexport function SettingsDialog() {\n  const [open, setOpen] = React.useState(true)\n  return (\n    <Dialog open={open} onOpenChange={setOpen}>\n      <DialogTrigger render={<Button size=\"sm\" />}>Open Dialog</DialogTrigger>\n      <DialogContent className=\"overflow-hidden p-0 md:max-h-[500px] md:max-w-[700px] lg:max-w-[800px]\">\n        <DialogTitle className=\"sr-only\">Settings</DialogTitle>\n        <DialogDescription className=\"sr-only\">\n          Customize your settings here.\n        </DialogDescription>\n        <SidebarProvider className=\"items-start\">\n          <Sidebar collapsible=\"none\" className=\"hidden md:flex\">\n            <SidebarContent>\n              <SidebarGroup>\n                <SidebarGroupContent>\n                  <SidebarMenu>\n                    {data.nav.map((item) => (\n                      <SidebarMenuItem key={item.name}>\n                        <SidebarMenuButton\n                          isActive={item.name === \"Messages & media\"}\n                          render={<a href=\"#\" />}\n                        >\n                          {item.icon}\n                          <span>{item.name}</span>\n                        </SidebarMenuButton>\n                      </SidebarMenuItem>\n                    ))}\n                  </SidebarMenu>\n                </SidebarGroupContent>\n              </SidebarGroup>\n            </SidebarContent>\n          </Sidebar>\n          <main className=\"flex h-[480px] flex-1 flex-col overflow-hidden\">\n            <header className=\"flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12\">\n              <div className=\"flex items-center gap-2 px-4\">\n                <Breadcrumb>\n                  <BreadcrumbList>\n                    <BreadcrumbItem className=\"hidden md:block\">\n                      <BreadcrumbLink href=\"#\">Settings</BreadcrumbLink>\n                    </BreadcrumbItem>\n                    <BreadcrumbSeparator className=\"hidden md:block\" />\n                    <BreadcrumbItem>\n                      <BreadcrumbPage>Messages & media</BreadcrumbPage>\n                    </BreadcrumbItem>\n                  </BreadcrumbList>\n                </Breadcrumb>\n              </div>\n            </header>\n            <div className=\"flex flex-1 flex-col gap-4 overflow-y-auto p-4 pt-0\">\n              {Array.from({\n                length: 10,\n              }).map((_, i) => (\n                <div\n                  key={i}\n                  className=\"aspect-video max-w-3xl rounded-xl bg-muted/50\"\n                />\n              ))}\n            </div>\n          </main>\n        </SidebarProvider>\n      </DialogContent>\n    </Dialog>\n  )\n}\n",
+      "type": "registry:component",
+      "target": "@components/blocks/sidebar-13/components/settings-dialog.tsx"
+    }
+  ],
+  "categories": [
+    "sidebar",
+    "dashboard"
+  ],
+  "type": "registry:block"
+}

@@ -1,0 +1,20 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle-demo",
+  "dependencies": [
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/toggle",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "examples/toggle-demo.tsx",
+      "content": "import { BookmarkIcon } from \"@phosphor-icons/react/ssr\"\n\nimport { Toggle } from \"@/components/ui/toggle\"\n\nexport default function ToggleDemo() {\n  return (\n    <Toggle\n      aria-label=\"Toggle bookmark\"\n      size=\"sm\"\n      variant=\"outline\"\n      className=\"data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500\"\n    >\n      <BookmarkIcon />\n      Bookmark\n    </Toggle>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/toggle-demo.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

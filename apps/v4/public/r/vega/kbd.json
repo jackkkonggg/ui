@@ -1,23 +1,24 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "kbd",
-  "type": "registry:ui",
+  "dependencies": [
+    "cn@^0.2.2"
+  ],
   "registryDependencies": [
-    "@vega/foundation",
-    "@vega/shared-parts"
+    "@vega/theme"
   ],
   "files": [
     {
-      "path": "ui/vega/recipes/kbd.css",
-      "target": "@ui/vega/recipes/kbd.css",
-      "type": "registry:file",
-      "content": "@layer vega {\n  [data-slot=\"kbd\"] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    gap: 0.25rem;\n    box-sizing: border-box;\n    min-width: 1.25rem;\n    height: 1.25rem;\n    padding-inline: 0.25rem;\n    border: 1px solid var(--vega-color-input);\n    border-radius: var(--ui-radius);\n    background: oklch(1 0 0 / 0.04);\n    color: var(--vega-color-muted-foreground);\n    font-family: inherit;\n    font-size: var(--vega-text-caption-size);\n    font-weight: 500;\n    line-height: 1;\n    pointer-events: none;\n    user-select: none;\n\n    & > svg {\n      width: 0.75rem;\n      height: 0.75rem;\n    }\n\n    &[data-variant=\"quiet\"] {\n      min-width: 0;\n      height: auto;\n      padding: 0;\n      border: 0;\n      background: none;\n      color: var(--vega-color-subtle-foreground);\n      font-family: var(--vega-font-code);\n      font-size: 0.6875rem;\n      font-weight: 400;\n      font-variant-numeric: tabular-nums;\n    }\n  }\n\n  /* A kbd too, so it drops the key look web.css gives every kbd. */\n  [data-slot=\"kbd-group\"] {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.25rem;\n    padding: 0;\n    border: 0;\n    font-size: inherit;\n  }\n}\n"
-    },
-    {
-      "path": "ui/kbd.ts",
-      "target": "@ui/kbd.ts",
+      "path": "ui/kbd.tsx",
+      "content": "import { cn } from \"cn\"\n\nfunction Kbd({ className, ...props }: React.ComponentProps<\"kbd\">) {\n  return (\n    <kbd\n      data-slot=\"kbd\"\n      className={cn(\n        \"bg-muted text-muted-foreground in-data-[slot=tooltip-content]:bg-background/20 in-data-[slot=tooltip-content]:text-background dark:in-data-[slot=tooltip-content]:bg-background/10 h-5 w-fit min-w-5 gap-1 rounded-sm px-1 font-sans text-xs font-medium [&_svg:not([class*='size-'])]:size-3 pointer-events-none inline-flex items-center justify-center select-none\",\n        className\n      )}\n      {...props}\n    />\n  )\n}\n\nfunction KbdGroup({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <kbd\n      data-slot=\"kbd-group\"\n      className={cn(\"gap-1 inline-flex items-center\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Kbd, KbdGroup }\n",
       "type": "registry:ui",
-      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/kbd.css\";\nexport { Kbd, KbdGroup } from \"./vega/parts/parts\";\n"
+      "target": "@ui/kbd.tsx"
     }
-  ]
+  ],
+  "meta": {
+    "links": {
+      "docs": "https://ui.shadcn.com/docs/components/base/kbd"
+    }
+  },
+  "type": "registry:ui"
 }

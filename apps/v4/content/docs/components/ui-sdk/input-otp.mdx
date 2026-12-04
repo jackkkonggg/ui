@@ -1,0 +1,172 @@
+---
+title: Input OTP
+description: Accessible one-time password component with copy-paste functionality.
+base: ui-sdk
+component: true
+links:
+  doc: https://ui-sdk.dev/docs/react/components/otp-input
+---
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-demo" />
+
+## About
+
+The OTP input splits a single code across visual slots while keeping one input for typing, pasting and autofill.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vega/input-otp
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install cn@^0.2.2 @ui-sdk/react@0.1.0-beta.23 @phosphor-icons/react@^2.1.10
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  name="input-otp"
+  title="components/ui/input-otp.tsx"
+  styleName="ui-sdk-vega"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSeparator,
+  InputOTPSlot,
+} from "@/components/ui/input-otp"
+```
+
+```tsx showLineNumbers
+<InputOTP maxLength={6} aria-label="Verification code">
+  <InputOTPGroup>
+    <InputOTPSlot index={0} />
+    <InputOTPSlot index={1} />
+    <InputOTPSlot index={2} />
+  </InputOTPGroup>
+  <InputOTPSeparator />
+  <InputOTPGroup>
+    <InputOTPSlot index={3} />
+    <InputOTPSlot index={4} />
+    <InputOTPSlot index={5} />
+  </InputOTPGroup>
+</InputOTP>
+```
+
+## Composition
+
+Use the following composition to build an `InputOTP`:
+
+```text
+InputOTP
+├── InputOTPGroup
+│   ├── InputOTPSlot
+│   ├── InputOTPSlot
+│   └── InputOTPSlot
+├── InputOTPSeparator
+├── InputOTPGroup
+│   ├── InputOTPSlot
+│   ├── InputOTPSlot
+│   └── InputOTPSlot
+├── InputOTPSeparator
+└── InputOTPGroup
+    ├── InputOTPSlot
+    └── InputOTPSlot
+```
+
+## Pattern
+
+Use the `pattern` prop to define a custom pattern for the OTP input.
+
+```tsx showLineNumbers {1,5}
+import { REGEXP_ONLY_DIGITS_AND_CHARS } from "@/components/ui/input-otp"
+
+;<InputOTP maxLength={6} pattern={REGEXP_ONLY_DIGITS_AND_CHARS}>
+  ...
+</InputOTP>
+```
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-pattern" />
+
+## Separator
+
+Use the `<InputOTPSeparator />` component to add a separator between input groups.
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-separator" />
+
+## Disabled
+
+Use the `disabled` prop to disable the input.
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-disabled" />
+
+## Controlled
+
+Use the `value` and `onValueChange` props to control the input value.
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-controlled" />
+
+## Invalid
+
+Use `aria-invalid` on the slots to show an error state.
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-invalid" />
+
+## Four Digits
+
+A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` prop.
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-four-digits" />
+
+## Alphanumeric
+
+Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-alphanumeric" />
+
+## Form
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="input-otp-form"
+  previewClassName="h-[30rem]"
+/>
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview styleName="ui-sdk-vega" name="input-otp-rtl" direction="rtl" />
+
+## API Reference
+
+See the [ui-sdk otp-input documentation](https://ui-sdk.dev/docs/react/components/otp-input) for supported props and behavior.

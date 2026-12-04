@@ -1,0 +1,26 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "date-picker-with-presets",
+  "dependencies": [
+    "date-fns@^4.1.0",
+    "cn@^0.2.2",
+    "@phosphor-icons/react@^2.1.10"
+  ],
+  "registryDependencies": [
+    "@vega/button",
+    "@vega/calendar",
+    "@vega/popover",
+    "@vega/select",
+    "@vega/theme",
+    "@vega/calendar-day-picker"
+  ],
+  "files": [
+    {
+      "path": "examples/date-picker-with-presets.tsx",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport { CalendarBlankIcon as CalendarIcon } from \"@phosphor-icons/react/ssr\"\nimport { cn } from \"cn\"\nimport { addDays, format } from \"date-fns\"\n\nimport { Button } from \"@/components/ui/button\"\nimport { Calendar } from \"@/components/ui/calendar-day-picker\"\nimport {\n  Popover,\n  PopoverContent,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\nimport {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectTrigger,\n  SelectValue,\n} from \"@/components/ui/select\"\n\nexport default function DatePickerWithPresets() {\n  const [date, setDate] = React.useState<Date>()\n\n  return (\n    <Popover>\n      <PopoverTrigger\n        render={\n          <Button\n            variant={\"outline\"}\n            className={cn(\n              \"w-[240px] justify-start text-left font-normal\",\n              !date && \"text-muted-foreground\"\n            )}\n          />\n        }\n      >\n        <CalendarIcon />\n        {date ? format(date, \"PPP\") : <span>Pick a date</span>}\n      </PopoverTrigger>\n      <PopoverContent\n        align=\"start\"\n        className=\"flex w-auto flex-col space-y-2 p-2\"\n      >\n        <Select\n          onValueChange={(value) =>\n            value !== null && setDate(addDays(new Date(), Number(value)))\n          }\n        >\n          <SelectTrigger>\n            <SelectValue placeholder=\"Select\" />\n          </SelectTrigger>\n          <SelectContent alignItemWithTrigger={false}>\n            <SelectItem value=\"0\">Today</SelectItem>\n            <SelectItem value=\"1\">Tomorrow</SelectItem>\n            <SelectItem value=\"3\">In 3 days</SelectItem>\n            <SelectItem value=\"7\">In a week</SelectItem>\n          </SelectContent>\n        </Select>\n        <div className=\"rounded-md border\">\n          <Calendar mode=\"single\" selected={date} onSelect={setDate} />\n        </div>\n      </PopoverContent>\n    </Popover>\n  )\n}\n",
+      "type": "registry:example",
+      "target": "@components/examples/date-picker-with-presets.tsx"
+    }
+  ],
+  "type": "registry:example"
+}

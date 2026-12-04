@@ -1,0 +1,112 @@
+---
+title: Resizable
+description: Accessible resizable panel groups and layouts with keyboard support.
+base: ui-sdk
+component: true
+links:
+  doc: https://ui-sdk.dev/docs/react/components/resizable
+  api: https://ui-sdk.dev/docs/react/components/resizable
+---
+
+<ComponentPreview
+  styleName="ui-sdk-vega"
+  name="resizable-demo"
+  previewClassName="h-80"
+/>
+
+## About
+
+Users can drag a handle or focus it and use the arrow keys to resize adjacent panels.
+
+## Installation
+
+<CodeTabs>
+
+<TabsList>
+  <TabsTrigger value="cli">Command</TabsTrigger>
+  <TabsTrigger value="manual">Manual</TabsTrigger>
+</TabsList>
+<TabsContent value="cli">
+
+```bash
+npx shadcn@latest add @vega/resizable
+```
+
+</TabsContent>
+
+<TabsContent value="manual">
+
+<Steps className="mb-0 pt-2">
+
+<Step>Install the following dependencies:</Step>
+
+```bash
+npm install cn@^0.2.2 @ui-sdk/react@0.1.0-beta.23
+```
+
+<Step>Copy and paste the following code into your project.</Step>
+
+<ComponentSource
+  name="resizable"
+  title="components/ui/resizable.tsx"
+  styleName="ui-sdk-vega"
+/>
+
+<Step>Update the import paths to match your project setup.</Step>
+
+</Steps>
+
+</TabsContent>
+
+</CodeTabs>
+
+## Usage
+
+```tsx showLineNumbers
+import {
+  ResizableHandle,
+  ResizablePanel,
+  ResizablePanelGroup,
+} from "@/components/ui/resizable"
+```
+
+```tsx showLineNumbers
+<ResizablePanelGroup orientation="horizontal">
+  <ResizablePanel defaultSize={50}>One</ResizablePanel>
+  <ResizableHandle />
+  <ResizablePanel defaultSize={50}>Two</ResizablePanel>
+</ResizablePanelGroup>
+```
+
+## Composition
+
+Use the following composition to build a `ResizablePanelGroup`:
+
+```text
+ResizablePanelGroup
+├── ResizablePanel
+├── ResizableHandle
+└── ResizablePanel
+```
+
+## Vertical
+
+Use `orientation="vertical"` for vertical resizing.
+
+<ComponentPreview styleName="ui-sdk-vega" name="resizable-vertical" />
+
+## Handle
+
+Use the `withHandle` prop on `ResizableHandle` to show a visible handle.
+
+<ComponentPreview styleName="ui-sdk-vega" name="resizable-handle" />
+
+## RTL
+
+To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
+
+<ComponentPreview styleName="ui-sdk-vega" name="resizable-rtl" direction="rtl" />
+
+## API Reference
+
+See the [ui-sdk resizable documentation](https://ui-sdk.dev/docs/react/components/resizable) for supported props and behavior.
