@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "carousel",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/carousel.css",
+      "target": "@ui/vega/recipes/carousel.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"carousel\"] {\n    max-width: 34rem;\n  }\n\n  [data-slot=\"carousel-indicator-group\"] {\n    gap: 0.375rem;\n  }\n\n  [data-slot=\"carousel-indicator\"] {\n    width: 0.375rem;\n    height: 0.375rem;\n    border: 0;\n    border-radius: 0;\n    background: oklch(1 0 0 / 0.3);\n    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover {\n      background: oklch(1 0 0 / 0.55);\n    }\n\n    &[data-selected] {\n      width: 1.5rem;\n      background: var(--vega-color-foreground);\n    }\n  }\n\n  :is([data-slot=\"carousel-previous\"], [data-slot=\"carousel-next\"]) {\n    width: var(--vega-button-md-height);\n    height: var(--vega-button-md-height);\n    padding: 0;\n    border: 1px solid oklch(1 0 0 / var(--vega-button-secondary-border-opacity));\n    background: oklch(1 0 0 / var(--vega-button-secondary-fill-opacity));\n    color: var(--vega-color-foreground);\n    transition:\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      scale var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover:not([data-disabled]) {\n      border-color: oklch(1 0 0 / var(--vega-button-secondary-hover-border-opacity));\n      background: oklch(1 0 0 / var(--vega-button-secondary-hover-fill-opacity));\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"carousel-indicator\"] {\n      transition:\n        background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        width var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n    }\n\n    :is([data-slot=\"carousel-previous\"], [data-slot=\"carousel-next\"]):active:not([data-disabled]) {\n      scale: var(--vega-motion-press-scale);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/carousel.ts",
+      "target": "@ui/carousel.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/carousel.css\";\nexport * from \"@ui-sdk/react/carousel\";\n"
+    }
+  ]
+}

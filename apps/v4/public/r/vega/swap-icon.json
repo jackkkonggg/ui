@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "swap-icon",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/swap-icon.ts",
+      "target": "@ui/swap-icon.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nexport { SwapIcon } from \"./vega/parts/swap-icon\";\n"
+    },
+    {
+      "path": "ui/vega/parts/swap-icon.tsx",
+      "target": "@ui/vega/parts/swap-icon.tsx",
+      "type": "registry:file",
+      "content": "import { cloneElement, type ReactElement, type SVGProps } from \"react\";\n\ntype IconElement = ReactElement<SVGProps<SVGSVGElement> & { \"data-icon\"?: string }>;\n\n/**\n * Two icons stacked in one cell that crossfade when `active` changes, so both the\n * outgoing and incoming icon animate (see motion.css). Inside a pending ui-sdk Button\n * the swap follows `data-pending` instead, with no prop.\n */\nexport function SwapIcon({ active, icon, activeIcon }: { active?: boolean; icon: IconElement; activeIcon: IconElement }) {\n  return (\n    <span data-slot=\"swap-icon\" data-active={active ? \"\" : undefined} aria-hidden=\"true\">\n      {cloneElement(icon, { \"data-icon\": \"idle\", \"aria-hidden\": true })}\n      {cloneElement(activeIcon, { \"data-icon\": \"active\", \"aria-hidden\": true })}\n    </span>\n  );\n}\n"
+    }
+  ]
+}

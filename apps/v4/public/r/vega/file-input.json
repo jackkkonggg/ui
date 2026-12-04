@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "file-input",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/file-input.css",
+      "target": "@ui/vega/recipes/file-input.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"file-input-dropzone\"] {\n    padding: 2rem 1.5rem;\n    border-color: oklch(1 0 0 / 0.2);\n    background: oklch(1 0 0 / 0.03);\n    transition:\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    & > svg {\n      color: var(--vega-color-foreground);\n      transition: translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n    }\n\n    &[data-dragging] {\n      border-color: var(--vega-color-foreground);\n      background: oklch(1 0 0 / 0.07);\n    }\n\n    &[data-drag-reject] {\n      border-color: var(--vega-color-destructive);\n      color: var(--vega-color-destructive);\n    }\n  }\n\n  [data-slot=\"file-input\"] [data-slot=\"hint\"] {\n    color: var(--vega-color-muted-foreground);\n    font-size: var(--vega-text-caption-size);\n  }\n\n  [data-slot=\"file-input-trigger\"] {\n    height: var(--vega-button-sm-height);\n    padding-inline: var(--vega-button-sm-padding-x);\n    border-color: oklch(1 0 0 / var(--vega-button-secondary-border-opacity));\n    background: oklch(1 0 0 / var(--vega-button-secondary-fill-opacity));\n    color: var(--vega-color-foreground);\n    transition: var(--vega-transition-press);\n\n    &:hover:not([data-disabled]) {\n      border-color: oklch(1 0 0 / var(--vega-button-secondary-hover-border-opacity));\n      background: oklch(1 0 0 / var(--vega-button-secondary-hover-fill-opacity));\n    }\n  }\n\n  [data-slot=\"file-input-list\"] {\n    border-color: var(--vega-color-hairline);\n    background: var(--vega-color-surface);\n  }\n\n  [data-slot=\"file-input-item\"] {\n    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);\n\n    @starting-style {\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"file-input-dropzone\"][data-dragging] > svg {\n      translate: 0 calc(-1 * var(--motion-ui-travel-hover));\n    }\n\n    [data-slot=\"file-input-trigger\"]:active:not([data-disabled]) {\n      scale: var(--vega-motion-press-scale);\n    }\n\n    [data-slot=\"file-input-item\"] {\n      transition:\n        opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui),\n        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      @starting-style {\n        opacity: 0;\n        translate: 0 var(--motion-ui-travel-hover);\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/file-input.ts",
+      "target": "@ui/file-input.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/file-input.css\";\nexport * from \"@ui-sdk/react/file-input\";\n"
+    }
+  ]
+}

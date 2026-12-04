@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "alert",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-parts"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/alert.css",
+      "target": "@ui/vega/recipes/alert.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* An optional leading icon gets its own column; without one the column collapses. */\n  [data-slot=\"alert\"] {\n    display: grid;\n    grid-template-columns: 0 minmax(0, 1fr);\n    row-gap: 0.125rem;\n    align-items: start;\n    padding: 0.75rem 1rem;\n    border: 1px solid var(--vega-color-hairline);\n    border-radius: var(--ui-radius);\n    background: var(--vega-color-card);\n    color: var(--vega-color-card-foreground);\n    font-size: var(--vega-text-body-sm-size);\n    line-height: var(--vega-text-body-sm-line-height);\n\n    &:has(> svg) {\n      grid-template-columns: 1rem minmax(0, 1fr);\n      column-gap: 0.75rem;\n    }\n\n    & > svg {\n      grid-row: 1 / span 2;\n      width: 1rem;\n      height: 1rem;\n      translate: 0 0.1875rem;\n    }\n\n    &[data-variant=\"destructive\"] {\n      border-color: color-mix(in oklch, var(--vega-color-destructive) 45%, transparent);\n      color: color-mix(in oklch, var(--vega-color-destructive), white 30%);\n\n      & > [data-slot=\"alert-description\"] {\n        color: inherit;\n      }\n    }\n  }\n\n  [data-slot=\"alert-title\"] {\n    grid-column: 2;\n    font-weight: 500;\n  }\n\n  [data-slot=\"alert-description\"] {\n    display: grid;\n    grid-column: 2;\n    justify-items: start;\n    gap: 0.25rem;\n    color: var(--vega-color-muted-foreground);\n\n    & p {\n      margin: 0;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/alert.ts",
+      "target": "@ui/alert.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/alert.css\";\nexport { Alert, AlertDescription, AlertTitle } from \"./vega/parts/parts\";\n"
+    }
+  ]
+}

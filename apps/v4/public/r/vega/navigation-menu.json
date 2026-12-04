@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "navigation-menu",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/navigation-menu.css",
+      "target": "@ui/vega/recipes/navigation-menu.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  :is(\n    [data-slot=\"navigation-menu-trigger\"],\n    [data-slot=\"navigation-menu-link\"]:not([data-slot=\"navigation-menu-content\"] *)\n  ) {\n    height: var(--vega-button-md-height);\n    color: color-mix(in oklab, var(--vega-color-foreground) 75%, transparent);\n    transition:\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:is(:hover, [data-open], [data-current]) {\n      color: var(--vega-color-foreground);\n    }\n\n    & > svg {\n      transition: rotate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n    }\n\n    &[data-open] > svg {\n      rotate: 180deg;\n    }\n\n    &[data-disabled]::after {\n      display: none;\n    }\n  }\n\n  [data-slot=\"navigation-menu-list\"][data-orientation=\"vertical\"] [data-slot=\"navigation-menu-trigger\"] {\n    justify-content: space-between;\n    width: 100%;\n  }\n\n  [data-slot=\"navigation-menu-viewport\"] {\n    --ui-background: var(--vega-color-popover);\n    border-color: var(--vega-color-input);\n    box-shadow: var(--vega-shadow-elevation-popover);\n    transform-origin: var(--transform-origin, top center);\n    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:is([data-starting-style], [data-ending-style]) {\n      opacity: 0;\n    }\n  }\n\n  [data-slot=\"navigation-menu-content\"] {\n    padding: 0.375rem;\n    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:is([data-starting-style], [data-ending-style]) {\n      opacity: 0;\n    }\n\n    & ul[data-columns=\"2\"] {\n      display: grid;\n      grid-template-columns: repeat(2, 14rem);\n      width: auto;\n    }\n\n    & [data-slot=\"navigation-menu-link\"] {\n      display: flex;\n      flex-direction: row;\n      align-items: center;\n      gap: 0.5rem;\n      padding: 0.625rem 0.75rem;\n      transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n    }\n  }\n\n  [data-slot=\"navigation-menu-link-icon\"] {\n    display: flex;\n    flex-shrink: 0;\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"navigation-menu-viewport\"] {\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        scale var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring),\n        width var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring),\n        height var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring),\n        left var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring),\n        top var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &:is([data-starting-style], [data-ending-style]) {\n        scale: var(--vega-motion-popup-scale);\n      }\n    }\n\n    [data-slot=\"navigation-menu-content\"] {\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &[data-motion=\"from-end\"][data-starting-style],\n      &[data-motion=\"to-end\"][data-ending-style] {\n        translate: var(--motion-ui-travel-enter) 0;\n      }\n\n      &[data-motion=\"from-start\"][data-starting-style],\n      &[data-motion=\"to-start\"][data-ending-style] {\n        translate: calc(-1 * var(--motion-ui-travel-enter)) 0;\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/navigation-menu.ts",
+      "target": "@ui/navigation-menu.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/navigation-menu.css\";\nexport * from \"@ui-sdk/react/navigation-menu\";\n"
+    }
+  ]
+}

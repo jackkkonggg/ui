@@ -1,0 +1,7 @@
+@layer vega {
+  [data-slot="label"] {
+    color: var(--vega-color-foreground);
+    font-size: var(--vega-text-body-sm-size);
+    font-weight: 500;
+  }
+}

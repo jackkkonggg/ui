@@ -1,0 +1,1024 @@
+/*
+  Vega theme for ui-sdk.
+
+  ui-sdk's web.css draws every component from `--ui-*` tokens inside `@layer ui-sdk`.
+  This file does two things:
+
+  1. Rebinds those tokens to Vega's (vega-tokens.css) in an unlayered :root rule,
+     which beats anything inside a layer.
+  2. Restyles parts whose Vega recipe differs from ui-sdk's defaults (buttons,
+     fields, popups) in `@layer vega`, ordered after `ui-sdk` so it wins regardless
+     of specificity while unlayered app CSS still wins over both.
+
+  Vega is a dark-only "stage", so the color scheme is pinned to dark and every
+  color token gets a plain value; ui-sdk's light-dark() pairs never apply.
+*/
+
+@layer ui-sdk, vega;
+
+:root {
+  color-scheme: dark;
+
+  /* Surfaces and text */
+  --ui-background: var(--vega-color-background);
+  --ui-foreground: var(--vega-color-foreground);
+  /* ui-sdk uses muted for hover, highlighted items and tracks. Vega's opaque
+     `muted` equals its popover surface, so a highlight inside a menu would vanish;
+     Vega's own components highlight with the translucent `fill-soft` step instead. */
+  --ui-muted: oklch(1 0 0 / 0.07);
+  --ui-muted-foreground: var(--vega-color-muted-foreground);
+  --ui-border: var(--vega-color-border);
+  --ui-input: var(--vega-color-input);
+  --ui-primary: var(--vega-color-primary);
+  --ui-primary-foreground: var(--vega-color-primary-foreground);
+  --ui-destructive: var(--vega-color-destructive);
+
+  /* Focus and overlays */
+  /* The keyboard focus ring everywhere: 2px (see Focus below) at half of Vega's 30% ring
+     colour, so it reads as a quiet halo rather than a frame. */
+  --ui-ring: oklch(1 0 0 / 0.15);
+  --ui-ring-border: oklch(1 0 0 / 0.45);
+  --ui-overlay: var(--vega-color-loading-backdrop);
+  --ui-shadow: var(--vega-shadow-elevation-popover);
+
+  /* Geometry and type */
+  --ui-radius: var(--vega-dimension-radius);
+  --ui-font-size: var(--vega-text-body-sm-size);
+  --ui-font-sans: var(--font-sans), ui-sans-serif, system-ui, sans-serif;
+  /* One face for now: Vega's mono tokens and ui-sdk's mono text use the sans. */
+  --font-mono: var(--font-sans);
+  --ui-font-mono: var(--ui-font-sans);
+  /* Code needs a real monospace, which Vega doesn't pick: set --font-code to choose one. */
+  --vega-font-code: var(--font-code, ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace);
+
+  /* Console tokens. The tone aliases default to Vega's signal colours; a consumer
+     recolours every status part by redefining one alias. */
+  --vega-color-subtle-foreground: oklch(0.967 0.003 106.449 / 0.44);
+  --vega-color-track: oklch(1 0 0 / 0.08);
+  --vega-color-tone-ready: var(--vega-color-signal-ready);
+  --vega-color-tone-warning: var(--vega-color-signal-degraded);
+  --vega-color-tone-critical: var(--vega-color-signal-unavailable);
+  /* Row controls (buttons, fields, selects, toggles, segmented controls) share one size scale.
+     Change a step here and every row control at that step follows. */
+  --vega-control-sm-height: var(--vega-button-sm-height);
+  --vega-control-md-height: var(--vega-dimension-control-compact);
+  --vega-control-lg-height: var(--vega-dimension-control);
+  --vega-control-sm-padding-x: var(--vega-button-sm-padding-x);
+  --vega-control-md-padding-x: var(--vega-button-md-padding-x);
+  --vega-control-lg-padding-x: var(--vega-button-lg-padding-x);
+  --vega-control-sm-gap: var(--vega-button-sm-gap);
+  --vega-control-md-gap: var(--vega-button-md-gap);
+  --vega-control-lg-gap: var(--vega-button-lg-gap);
+  --vega-control-sm-glyph: var(--vega-button-sm-glyph);
+  --vega-control-md-glyph: var(--vega-button-md-glyph);
+  --vega-control-lg-glyph: var(--vega-button-lg-glyph);
+  /* Text keeps about the same share of the height at each step: 12/32, 14/38, 16/44. */
+  --vega-control-sm-font-size: 0.75rem;
+  --vega-control-md-font-size: 0.875rem;
+  --vega-control-lg-font-size: 1rem;
+  --vega-field-sm-padding-x: 0.75rem;
+  --vega-field-md-padding-x: 1rem;
+  --vega-field-lg-padding-x: 1.25rem;
+  /* Every field and the buttons inside it read this height; data-size on the field redefines it. */
+  --vega-field-height: var(--vega-control-md-height);
+
+  /* Components off the row scale keep their own steps; md is each one's default. */
+  --vega-otp-sm-size: 2.25rem;
+  --vega-otp-md-size: var(--vega-dimension-control);
+  --vega-otp-lg-size: 3.25rem;
+  --vega-otp-sm-font: var(--vega-text-body-size);
+  --vega-otp-md-font: var(--vega-text-body-lg-size);
+  --vega-otp-lg-font: 1.25rem;
+  --vega-tabs-sm-height: 1.75rem;
+  --vega-tabs-md-height: 2rem;
+  --vega-tabs-lg-height: 2.5rem;
+  --vega-tabs-sm-padding-x: 0.625rem;
+  --vega-tabs-md-padding-x: 0.75rem;
+  --vega-tabs-lg-padding-x: 1rem;
+  --vega-tabs-sm-gap: 0.375rem;
+  --vega-tabs-md-gap: 0.375rem;
+  --vega-tabs-lg-gap: 0.5rem;
+  --vega-tabs-lg-font: var(--vega-text-body-size);
+  --vega-toolbar-sm-item-height: 28px;
+  --vega-toolbar-md-item-height: var(--vega-hud-icon-small-height);
+  --vega-toolbar-lg-item-height: 40px;
+  --vega-toolbar-sm-item-width: 32px;
+  --vega-toolbar-md-item-width: var(--vega-hud-icon-small-width);
+  --vega-toolbar-lg-item-width: 44px;
+  --vega-toolbar-sm-glyph: var(--vega-hud-icon-small-glyph);
+  --vega-toolbar-md-glyph: var(--vega-hud-glyph);
+  --vega-toolbar-lg-glyph: 18px;
+  --vega-menubar-sm-trigger-height: 1.625rem;
+  --vega-menubar-md-trigger-height: 2rem;
+  --vega-menubar-lg-trigger-height: 2.375rem;
+  --vega-menubar-sm-padding-x: 0.625rem;
+  --vega-menubar-md-padding-x: 0.75rem;
+  --vega-menubar-lg-padding-x: 1rem;
+  --vega-menubar-lg-font: var(--vega-text-body-size);
+  --vega-avatar-sm-size: 2rem;
+  --vega-avatar-md-size: 2.5rem;
+  --vega-avatar-lg-size: 3rem;
+  --vega-avatar-sm-font: 0.625rem;
+  --vega-avatar-md-font: 0.75rem;
+  --vega-avatar-lg-font: 0.875rem;
+  --vega-checkbox-sm-size: 1rem;
+  --vega-checkbox-md-size: 1.125rem;
+  --vega-checkbox-lg-size: 1.25rem;
+  --vega-checkbox-sm-mark: 0.6875rem;
+  --vega-checkbox-md-mark: 0.8125rem;
+  --vega-checkbox-lg-mark: 0.9375rem;
+  --vega-radio-sm-size: 1rem;
+  --vega-radio-md-size: 1.125rem;
+  --vega-radio-lg-size: 1.25rem;
+  --vega-radio-sm-dot: 0.375rem;
+  --vega-radio-md-dot: 0.5rem;
+  --vega-radio-lg-dot: 0.625rem;
+  --vega-switch-sm-width: 1.75rem;
+  --vega-switch-md-width: 2rem;
+  --vega-switch-lg-width: 2.25rem;
+  --vega-switch-sm-thumb: 0.5rem;
+  --vega-switch-md-thumb: 0.625rem;
+  --vega-switch-lg-thumb: 0.75rem;
+}
+
+@layer vega {
+  html {
+    font-synthesis: none;
+  }
+
+  body {
+    margin: 0;
+    background: var(--vega-color-background);
+    color: var(--vega-color-foreground);
+    font-family: var(--ui-font-sans);
+    font-size: var(--vega-text-body-size);
+    line-height: var(--vega-text-body-line-height);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  ::selection {
+    background: var(--vega-color-primary);
+    color: var(--vega-color-primary-foreground);
+  }
+
+  /* ui-sdk's examples use this slot for screen-reader-only text, but web.css doesn't define it. */
+  [data-slot="visually-hidden"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* web.css leaves icon parts unstyled, so an inline SVG sat on the text baseline. */
+  [data-slot$="-icon"] {
+    display: inline-flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    & > :is(svg, [data-slot="swap-icon"]) {
+      width: var(--ui-icon-size, 1rem);
+      height: var(--ui-icon-size, 1rem);
+    }
+  }
+
+  /* ---- Buttons ------------------------------------------------------------
+     Vega's page button: square, three heights, six looks.
+       default or secondary     -> Vega "secondary" (translucent plate)
+       data-variant=solid       -> Vega "primary" (one per view)
+       data-variant=ghost       -> toolbars, close, dismiss
+       data-variant=outline     -> a border without the plate
+       data-variant=link        -> an inline text action
+       data-variant=destructive -> Vega "danger"
+     Sizes: data-size="sm" (32px), default md (38px), data-size="lg" (44px), from the
+     --vega-control-* scale. A size only redefines the --vega-button-* variables. A button or
+     toggle group passes its size and look to the children that don't set their own. */
+  :is(
+    [data-slot="button"],
+    [data-slot="toggle"],
+    [data-slot="dialog-trigger"],
+    [data-slot="dialog-close"],
+    [data-slot="alert-dialog-trigger"],
+    [data-slot="alert-dialog-close"],
+    [data-slot="drawer-trigger"],
+    [data-slot="drawer-close"],
+    [data-slot="tooltip-trigger"],
+    [data-slot="popover-trigger"],
+    [data-slot="popover-close"],
+    [data-slot="menu-trigger"],
+    [data-slot="image-cropper-rotate"],
+    [data-slot="image-cropper-flip"],
+    [data-slot="carousel-play-toggle"],
+    [data-slot="sidebar-trigger"],
+    [data-slot="code-block-copy-button"]
+  ):not(
+    /* Submenu, menubar and toolbar triggers keep ui-sdk's compact in-container styles. */
+    :is([data-slot="menu-content"], [data-slot="menubar"], [data-slot="toolbar"]) *
+  ) {
+    --vega-button-height: var(--vega-control-md-height);
+    --vega-button-gap: var(--vega-control-md-gap);
+    --vega-button-padding-x: var(--vega-control-md-padding-x);
+    --vega-button-glyph: var(--vega-control-md-glyph);
+    --vega-button-font-size: var(--vega-control-md-font-size);
+    --vega-button-font-weight: 500;
+
+    height: var(--vega-button-height);
+    gap: var(--vega-button-gap);
+    padding-inline: var(--vega-button-padding-x);
+    border: 1px solid oklch(1 0 0 / var(--vega-button-secondary-border-opacity));
+    border-radius: var(--ui-radius);
+    background: oklch(1 0 0 / var(--vega-button-secondary-fill-opacity));
+    color: color-mix(
+      in oklab,
+      var(--vega-color-foreground) var(--vega-button-secondary-foreground-opacity),
+      transparent
+    );
+    font-size: var(--vega-button-font-size);
+    font-weight: var(--vega-button-font-weight);
+
+    &:hover:not([data-disabled]) {
+      border-color: oklch(1 0 0 / var(--vega-button-secondary-hover-border-opacity));
+      background: oklch(1 0 0 / var(--vega-button-secondary-hover-fill-opacity));
+      color: var(--vega-color-foreground);
+    }
+
+    /* A toggle that is on only brightens; an open popup trigger inverts. aria-expanded alone
+       (a disclosure, a sidebar toggle) isn't a popup, so it keeps the button's own look. */
+    &:is([aria-pressed="true"], [data-pressed]) {
+      border-color: oklch(1 0 0 / var(--vega-button-secondary-pressed-border-opacity));
+      color: var(--vega-color-foreground);
+    }
+
+    &:is(:where([aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])), [aria-current]:not([aria-current="false"])),
+    &:is(:where([aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])), [aria-current]:not([aria-current="false"])):hover:not([data-disabled]) {
+      border-color: var(--vega-color-foreground);
+      background: var(--vega-color-foreground);
+      color: var(--vega-color-background);
+    }
+
+    /* Solid has no pressed state, so a group's solid look skips its toggles. */
+    &[data-variant="solid"],
+    :where([data-slot="button-group"][data-variant="solid"]) > &:not([data-variant], [data-slot="toggle"]) {
+      border-color: transparent;
+      background: var(--vega-color-primary);
+      color: var(--vega-color-primary-foreground);
+
+      &:hover:not([data-disabled]) {
+        border-color: transparent;
+        background: color-mix(
+          in oklab,
+          var(--vega-color-primary) var(--vega-button-primary-hover-opacity),
+          transparent
+        );
+        color: var(--vega-color-primary-foreground);
+      }
+    }
+
+    &[data-variant="ghost"],
+    :where([data-slot="button-group"][data-variant="ghost"], [data-slot="toggle-group"][data-variant="ghost"]) > &:not([data-variant]) {
+      border-color: transparent;
+      background: transparent;
+      color: color-mix(
+        in oklab,
+        var(--vega-color-foreground) var(--vega-button-ghost-foreground-opacity),
+        transparent
+      );
+
+      &:hover:not([data-disabled]),
+      &:is(:where([aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])), [aria-pressed="true"], [data-pressed]),
+      &[aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"]):hover:not([data-disabled]) {
+        border-color: transparent;
+        background: oklch(1 0 0 / var(--vega-button-ghost-fill-opacity));
+        color: var(--vega-color-foreground);
+      }
+    }
+
+    &[data-variant="outline"],
+    :where([data-slot="button-group"][data-variant="outline"], [data-slot="toggle-group"][data-variant="outline"]) > &:not([data-variant]) {
+      border-color: var(--vega-color-input);
+      background: transparent;
+
+      &:hover:not([data-disabled]) {
+        border-color: oklch(1 0 0 / var(--vega-button-secondary-hover-border-opacity));
+        background: oklch(1 0 0 / var(--vega-button-ghost-fill-opacity));
+        color: var(--vega-color-foreground);
+      }
+
+      &:is([aria-pressed="true"], [data-pressed]) {
+        border-color: oklch(1 0 0 / var(--vega-button-secondary-pressed-border-opacity));
+        background: oklch(1 0 0 / var(--vega-button-ghost-fill-opacity));
+        color: var(--vega-color-foreground);
+      }
+    }
+
+    /* Restates the open and current selectors so a link never inverts. */
+    &[data-variant="link"] {
+      width: auto;
+      padding-inline: 0;
+      border-color: transparent;
+      background: transparent;
+      text-decoration: none;
+      text-underline-offset: 0.25em;
+
+      &:hover:not([data-disabled]),
+      &:is([aria-pressed="true"], [data-pressed]),
+      &:is(:where([aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])), [aria-current]:not([aria-current="false"])),
+      &:is(:where([aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])), [aria-current]:not([aria-current="false"])):hover:not([data-disabled]) {
+        border-color: transparent;
+        background: transparent;
+        color: var(--vega-color-foreground);
+      }
+
+      &:is([aria-pressed="true"], [data-pressed]),
+      &:is(:where([aria-expanded="true"][aria-haspopup]:not([aria-haspopup="false"])), [aria-current]:not([aria-current="false"])) {
+        text-decoration: underline;
+      }
+    }
+
+    &[data-variant="destructive"] {
+      border-color: transparent;
+
+      &:focus-visible {
+        border-color: color-mix(in oklab, var(--vega-color-destructive) 40%, transparent);
+      }
+
+      background: color-mix(
+        in oklab,
+        var(--vega-color-destructive) var(--vega-button-danger-fill-opacity),
+        transparent
+      );
+      color: color-mix(in oklab, var(--vega-color-destructive) 70%, var(--vega-color-foreground));
+
+      &:hover:not([data-disabled]) {
+        border-color: transparent;
+        background: color-mix(
+          in oklab,
+          var(--vega-color-destructive) var(--vega-button-danger-hover-fill-opacity),
+          transparent
+        );
+        color: color-mix(in oklab, var(--vega-color-destructive) 70%, var(--vega-color-foreground));
+      }
+    }
+
+    &[data-size="sm"],
+    :where([data-slot="button-group"][data-size="sm"], [data-slot="toggle-group"][data-size="sm"]) > &:not([data-size]) {
+      --vega-button-height: var(--vega-control-sm-height);
+      --vega-button-gap: var(--vega-control-sm-gap);
+      --vega-button-padding-x: var(--vega-control-sm-padding-x);
+      --vega-button-glyph: var(--vega-control-sm-glyph);
+      --vega-button-font-size: var(--vega-control-sm-font-size);
+    }
+
+    &[data-size="lg"],
+    :where([data-slot="button-group"][data-size="lg"], [data-slot="toggle-group"][data-size="lg"]) > &:not([data-size]) {
+      --vega-button-height: var(--vega-control-lg-height);
+      --vega-button-gap: var(--vega-control-lg-gap);
+      --vega-button-padding-x: var(--vega-control-lg-padding-x);
+      --vega-button-glyph: var(--vega-control-lg-glyph);
+      --vega-button-font-size: var(--vega-control-lg-font-size);
+      --vega-button-font-weight: 600;
+    }
+
+    & > :is(svg, [data-slot="swap-icon"]) {
+      width: var(--vega-button-glyph);
+      height: var(--vega-button-glyph);
+    }
+
+    /* Icon only, marked or detected: exactly as wide as the size is tall. */
+    &:is([data-icon-only], [aria-label]:has(> svg:only-child, > [data-slot$="-icon"]:only-child)):not([data-variant="link"]) {
+      width: var(--vega-button-height);
+      padding: 0;
+    }
+
+    &[data-disabled] {
+      opacity: var(--vega-button-disabled-opacity);
+    }
+  }
+
+  /* ---- Attached buttons ---------------------------------------------------
+     Toggles in a group and the controls in a button group overlap by 1px, so a translucent
+     border draws twice where two meet and looks brighter. Opaque colours matching each state's
+     composited look avoid that: 12% border over 7% fill at rest, 45% over 10% on hover. */
+  :is(
+    [data-slot="toggle-group"] > [data-slot="toggle"],
+    [data-slot="button-group"] > :is([data-slot="button"], [data-slot="toggle"], [data-slot$="-trigger"])
+  ) {
+    border-color: color-mix(in srgb, white 18%, var(--vega-color-background));
+
+    &:hover:not([data-disabled]) {
+      z-index: 1;
+      border-color: color-mix(in srgb, white 50.5%, var(--vega-color-background));
+    }
+
+    /* Outline: 14% border with no fill at rest, 45% over a 7% fill on hover. */
+    &[data-variant="outline"],
+    :where([data-slot="button-group"][data-variant="outline"], [data-slot="toggle-group"][data-variant="outline"]) > &:not([data-variant]) {
+      border-color: color-mix(in srgb, white 14%, var(--vega-color-background));
+
+      &:hover:not([data-disabled]) {
+        z-index: 1;
+        border-color: color-mix(in srgb, white 48.9%, var(--vega-color-background));
+      }
+    }
+  }
+
+  /* ---- Fields --------------------------------------------------------------
+     Vega's input: a translucent fill that brightens on focus, at control height
+     (a textarea keeps its own height). The transition is in Focus below. */
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="combobox-input"],
+    [data-slot="autocomplete-input"],
+    [data-slot="trigger-menu-input"],
+    [data-slot="select-trigger"]
+  ) {
+    padding-inline: var(--vega-field-md-padding-x);
+    background: oklch(1 0 0 / 0.07);
+
+    &:not(:where([data-slot="textarea"])) {
+      height: var(--vega-field-height);
+    }
+
+    &:focus-visible {
+      background: oklch(1 0 0 / 0.1);
+    }
+  }
+
+  /* The outermost field resolves the md step on itself rather than inheriting :root's, so a
+     --vega-control-md-height set on an ancestor reaches fields as it reaches buttons. Parts
+     inside a field inherit the field's height. */
+  :where(
+    [data-slot="input"],
+    [data-slot="combobox-input"],
+    [data-slot="autocomplete-input"],
+    [data-slot="trigger-menu-input"],
+    [data-slot="select-trigger"],
+    [data-slot="input-group"],
+    [data-slot="combobox-chips"],
+    [data-slot="combobox-trigger"],
+    [data-slot="combobox-clear"],
+    [data-slot="autocomplete-trigger"],
+    [data-slot="autocomplete-clear"],
+    [data-slot="password-input"],
+    [data-slot="number-input"],
+    [data-slot="date-input"],
+    [data-slot="time-input"],
+    [data-slot="date-picker"]
+  ):not(:where(
+    [data-slot="input"],
+    [data-slot="combobox-input"],
+    [data-slot="autocomplete-input"],
+    [data-slot="trigger-menu-input"],
+    [data-slot="select-trigger"],
+    [data-slot="input-group"],
+    [data-slot="combobox-chips"],
+    [data-slot="combobox-trigger"],
+    [data-slot="combobox-clear"],
+    [data-slot="autocomplete-trigger"],
+    [data-slot="autocomplete-clear"],
+    [data-slot="password-input"],
+    [data-slot="number-input"],
+    [data-slot="date-input"],
+    [data-slot="time-input"],
+    [data-slot="date-picker"]
+  ) *) {
+    --vega-field-height: var(--vega-control-md-height);
+  }
+
+  /* A size goes on the field itself, never on an ancestor: cards, items and code blocks carry
+     data-size too. A button group is the one parent that passes its size down. */
+  :is(
+    [data-slot="input"],
+    [data-slot="combobox-input"],
+    [data-slot="autocomplete-input"],
+    [data-slot="trigger-menu-input"],
+    [data-slot="select-trigger"],
+    [data-slot="input-group"]
+  ) {
+    &[data-size="sm"],
+    :where([data-slot="button-group"][data-size="sm"]) > &:not([data-size]) {
+      --vega-field-height: var(--vega-control-sm-height);
+      height: var(--vega-field-height);
+      padding-inline: var(--vega-field-sm-padding-x);
+      font-size: var(--vega-control-sm-font-size);
+    }
+
+    &[data-size="lg"],
+    :where([data-slot="button-group"][data-size="lg"]) > &:not([data-size]) {
+      --vega-field-height: var(--vega-control-lg-height);
+      height: var(--vega-field-height);
+      padding-inline: var(--vega-field-lg-padding-x);
+      font-size: var(--vega-control-lg-font-size);
+    }
+  }
+
+  /* Text inside a small or large composite field (the input in a group, date and time segments, the
+     number and password controls) follows the field's font size. */
+  :is(
+    [data-slot="input-group"],
+    [data-slot="password-input"],
+    [data-slot="number-input"],
+    [data-slot="date-input"],
+    [data-slot="time-input"],
+    [data-slot="date-picker"]
+  ) {
+    &[data-size="sm"],
+    :where([data-slot="button-group"][data-size="sm"]) > &:not([data-size]) {
+      --ui-font-size: var(--vega-control-sm-font-size);
+      font-size: var(--vega-control-sm-font-size);
+    }
+
+    &[data-size="lg"],
+    :where([data-slot="button-group"][data-size="lg"]) > &:not([data-size]) {
+      --ui-font-size: var(--vega-control-lg-font-size);
+      font-size: var(--vega-control-lg-font-size);
+    }
+  }
+
+  /* ---- Focus --------------------------------------------------------------
+     ui-sdk draws a 4px ring in --ui-ring at each of these places; Vega's is 2px. */
+  :is(a, summary, [data-slot]):focus-visible,
+  [data-slot="slider-thumb"]:has(:focus-visible),
+  [data-slot="otp-input-slot"][data-active],
+  [data-slot="tree-item"]:focus-visible > [data-slot="tree-label"],
+  [data-slot="tree-item"]:focus-visible > :not([data-slot]) > [data-slot="tree-label"],
+  [data-slot="image-cropper-handle"]:focus-visible::after {
+    outline-width: 2px;
+  }
+
+  [data-slot="resizable-handle"]:focus-visible {
+    box-shadow: 0 0 0 2px var(--ui-ring);
+  }
+
+  /* The ring takes the control's state. Every ring reads --ui-ring, so redefining it on a
+     destructive button or an invalid field (and everything inside it) recolours just that
+     ring. Vega uses destructive at 40% for both (`ring-destructive/40`). */
+  :is([data-variant="destructive"], [data-invalid], [aria-invalid="true"]) {
+    --ui-ring: color-mix(in oklab, var(--vega-color-destructive) 40%, transparent);
+  }
+
+  /* A focused field brightens its border to --ui-ring-border; an invalid one stays red. */
+  :is([data-invalid], [aria-invalid="true"]) {
+    --ui-ring-border: var(--vega-color-destructive);
+  }
+
+  /* Focus on a field: the border brightens to --ui-ring-border, the fill lifts, and a quiet
+     2px ring (half the strength of ui-sdk's 4px one) fades in around it. A transparent
+     outline at rest lets the ring fade instead of popping in. Single controls take the ring
+     when focused; composite fields take it while any part inside them is. */
+  :is(
+    [data-slot="input"],
+    [data-slot="textarea"],
+    [data-slot="select-trigger"],
+    [data-slot="combobox-input"],
+    [data-slot="autocomplete-input"],
+    [data-slot="trigger-menu-input"],
+    [data-slot="number-input-control"],
+    [data-slot="token-input-editor"],
+    [data-slot="date-picker-input"],
+    [data-slot="color-picker-input"],
+    [data-slot="input-group"],
+    [data-slot="password-input"],
+    [data-slot="date-input"],
+    [data-slot="time-input"],
+    [data-slot="combobox-chips"]
+  ) {
+    outline: 2px solid transparent;
+    outline-offset: 0;
+    transition:
+      border-color var(--vega-duration-press) var(--vega-ease-out),
+      background-color var(--vega-duration-press) var(--vega-ease-out),
+      outline-color var(--vega-duration-press) var(--vega-ease-out);
+
+    &:focus-visible,
+    &:where(
+        [data-slot="input-group"],
+        [data-slot="password-input"],
+        [data-slot="date-input"],
+        [data-slot="time-input"],
+        [data-slot="combobox-chips"]
+      ):has(:focus-visible) {
+      outline: 2px solid var(--ui-ring);
+      border-color: var(--ui-ring-border);
+    }
+  }
+
+  /* Inside a composite field the container draws the ring, not the inner control. */
+  :is(
+    [data-slot="password-input-control"],
+    [data-slot="input-group"] [data-slot="input"],
+    [data-slot="date-input-segment"],
+    [data-slot="time-input-segment"],
+    [data-slot="combobox-chips"] [data-slot="combobox-input"]
+  ):focus-visible {
+    outline: none;
+  }
+
+  /* ui-sdk tucks a combobox trigger inside its input's end; resize that to the
+     Vega control height, since the padding above replaces ui-sdk's end inset. */
+  :not([data-slot="field"]):has(> [data-slot="combobox-input"] + [data-slot="combobox-trigger"]) {
+    & [data-slot="combobox-input"] {
+      padding-inline-end: var(--vega-field-height);
+    }
+
+    & [data-slot="combobox-trigger"] {
+      width: var(--vega-field-height);
+      height: var(--vega-field-height);
+      margin-inline-start: calc(-1 * var(--vega-field-height));
+    }
+  }
+
+  /* The buttons beside a sized field are its siblings, so each takes the size from the field
+     before it rather than from the shared parent, which may hold default fields too. */
+  :not([data-slot="field"])
+    > :is([data-slot="combobox-input"], [data-slot="autocomplete-input"], [data-slot="combobox-chips"]) {
+    &[data-size="sm"] + :is(
+        [data-slot="combobox-trigger"],
+        [data-slot="combobox-clear"],
+        [data-slot="autocomplete-trigger"],
+        [data-slot="autocomplete-clear"]
+      ),
+    &[data-size="sm"]
+      + :is([data-slot="combobox-clear"], [data-slot="autocomplete-clear"])
+      + :is([data-slot="combobox-trigger"], [data-slot="autocomplete-trigger"]) {
+      --vega-field-height: var(--vega-control-sm-height);
+    }
+
+    &[data-size="lg"] + :is(
+        [data-slot="combobox-trigger"],
+        [data-slot="combobox-clear"],
+        [data-slot="autocomplete-trigger"],
+        [data-slot="autocomplete-clear"]
+      ),
+    &[data-size="lg"]
+      + :is([data-slot="combobox-clear"], [data-slot="autocomplete-clear"])
+      + :is([data-slot="combobox-trigger"], [data-slot="autocomplete-trigger"]) {
+      --vega-field-height: var(--vega-control-lg-height);
+    }
+  }
+
+  /* ---- Popups --------------------------------------------------------------
+     Anchored popups and panels sit on Vega's elevated popover surface. Rebinding
+     --ui-background here also keeps buttons and inputs inside them on-surface. */
+  :is(
+    [data-slot="menu-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"],
+    [data-slot="trigger-menu-content"],
+    [data-slot="popover-content"],
+    [data-slot="hover-card-content"],
+    [data-slot="navigation-menu-viewport"],
+    [data-slot="date-picker-content"],
+    [data-slot="toast"]
+  ) {
+    --ui-background: var(--vega-color-popover);
+    border-color: var(--vega-color-input);
+    box-shadow: var(--vega-shadow-elevation-popover);
+  }
+
+  /* ui-sdk positions arrows but draws none: a square turned 45deg, in its popup's fill and border,
+     with the border only on the two edges facing away from the trigger. */
+  :has(> :is(
+      [data-slot="popover-arrow"],
+      [data-slot="hover-card-arrow"],
+      [data-slot="tooltip-arrow"],
+      [data-slot="select-arrow"],
+      [data-slot="combobox-arrow"],
+      [data-slot="autocomplete-arrow"]
+    )) {
+    max-height: none;
+    overflow: visible;
+  }
+
+  :is(
+    [data-slot="popover-arrow"],
+    [data-slot="hover-card-arrow"],
+    [data-slot="tooltip-arrow"],
+    [data-slot="select-arrow"],
+    [data-slot="combobox-arrow"],
+    [data-slot="autocomplete-arrow"]
+  ) {
+    box-sizing: border-box;
+    width: 10px;
+    height: 10px;
+    border: 0 solid;
+    border-color: inherit;
+    background: inherit;
+    rotate: 45deg;
+
+    &[data-side="bottom"] {
+      top: -6px;
+      border-top-width: 1px;
+      border-left-width: 1px;
+    }
+
+    &[data-side="top"] {
+      bottom: -6px;
+      border-right-width: 1px;
+      border-bottom-width: 1px;
+    }
+
+    &[data-side="left"] {
+      right: -6px;
+      border-top-width: 1px;
+      border-right-width: 1px;
+    }
+
+    &[data-side="right"] {
+      left: -6px;
+      border-bottom-width: 1px;
+      border-left-width: 1px;
+    }
+  }
+
+  /* ---- Option lists -------------------------------------------------------
+     Every list of choices follows Vega's season select: a square near-black panel with
+     edge-to-edge rows, semibold at 75% white, a 4% fill under the highlight and a 6% fill
+     with full white on the chosen row. Rows you can choose take the pointer cursor. */
+  :is(
+    [data-slot="menu-content"],
+    [data-slot="select-content"],
+    [data-slot="combobox-content"],
+    [data-slot="autocomplete-content"],
+    [data-slot="trigger-menu-content"]
+  ) {
+    --ui-background: var(--vega-color-player-panel);
+    padding: 0;
+    border-color: oklch(1 0 0 / 0.14);
+    box-shadow: var(--vega-shadow-elevation-menu);
+  }
+
+  [data-slot="listbox"] {
+    --ui-background: var(--vega-color-player-panel);
+    padding: 0;
+    border-color: oklch(1 0 0 / 0.14);
+  }
+
+  [data-slot="command-list"] {
+    padding: 0;
+  }
+
+  :is(
+    [data-slot="menu-item"],
+    [data-slot="menu-checkbox-item"],
+    [data-slot="menu-radio-item"],
+    :where([data-slot="menu-content"]) [data-slot="menu-trigger"],
+    [data-slot="select-item"],
+    [data-slot="combobox-item"],
+    [data-slot="autocomplete-item"],
+    [data-slot="command-item"],
+    [data-slot="listbox-item"],
+    [data-slot="trigger-menu-item"]
+  ) {
+    gap: 0.75rem;
+    min-height: 3rem;
+    padding-block: 0.875rem;
+    padding-inline: 1.25rem;
+    border-radius: 0;
+    color: oklch(1 0 0 / 0.75);
+    font-size: 0.875rem;
+    font-weight: 600;
+    cursor: pointer;
+
+    &:is([data-highlighted], [data-open]) {
+      background: oklch(1 0 0 / 0.04);
+    }
+
+    &:is([data-selected], [data-checked]) {
+      background: oklch(1 0 0 / 0.06);
+      color: var(--vega-color-foreground);
+    }
+
+    &[data-disabled] {
+      cursor: default;
+    }
+  }
+
+  /* Checkable menu rows keep their check at the start, inside the wider row padding. */
+  :is([data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"]) {
+    padding-inline-start: calc(1.25rem + var(--ui-icon-size, 1rem) + 0.75rem);
+  }
+
+  [data-slot="menu-item-indicator"] {
+    inset-inline-start: 1.25rem;
+  }
+
+  :is(
+      [data-slot="menu-content"],
+      [data-slot="select-content"],
+      [data-slot="combobox-content"],
+      [data-slot="autocomplete-content"],
+      [data-slot="listbox"]
+    )[data-size="sm"] {
+    & :is(
+        [data-slot="menu-item"],
+        [data-slot="menu-checkbox-item"],
+        [data-slot="menu-radio-item"],
+        [data-slot="menu-trigger"],
+        [data-slot="select-item"],
+        [data-slot="combobox-item"],
+        [data-slot="autocomplete-item"],
+        [data-slot="listbox-item"]
+      ) {
+      min-height: 2.25rem;
+      padding-block: 0.5rem;
+      line-height: 1.25rem;
+      padding-inline: 0.75rem;
+      font-weight: 500;
+
+      /* Hand touch screens back web.css's 2.75rem minimum. */
+      @media (pointer: coarse) {
+        min-height: revert-layer;
+      }
+    }
+
+    & :is([data-slot="menu-checkbox-item"], [data-slot="menu-radio-item"]) {
+      padding-inline-start: calc(0.75rem + var(--ui-icon-size, 1rem) + 0.75rem);
+    }
+
+    & [data-slot="menu-item-indicator"] {
+      inset-inline-start: 0.75rem;
+    }
+
+    & :is(
+        [data-slot="menu-group-label"],
+        [data-slot="select-group-label"],
+        [data-slot="combobox-group-label"],
+        [data-slot="autocomplete-group-label"],
+        [data-slot="listbox-group-label"]
+      ) {
+      padding-inline: 0.75rem;
+    }
+  }
+
+  :is(
+    [data-slot="menu-group-label"],
+    [data-slot="select-group-label"],
+    [data-slot="combobox-group-label"],
+    [data-slot="autocomplete-group-label"],
+    [data-slot="command-group-label"],
+    [data-slot="listbox-group-label"],
+    [data-slot="trigger-menu-group-label"]
+  ) {
+    padding: 0.875rem 1.25rem 0.25rem;
+    color: var(--vega-color-muted-foreground);
+    font-size: var(--vega-text-caption-size);
+    font-weight: 400;
+  }
+
+  :is(
+    [data-slot="menu-separator"],
+    [data-slot="select-separator"],
+    [data-slot="combobox-separator"],
+    [data-slot="autocomplete-separator"],
+    [data-slot="command-separator"]
+  ) {
+    margin: 0;
+  }
+
+  :is(
+    [data-slot="combobox-empty"],
+    [data-slot="autocomplete-empty"],
+    [data-slot="command-empty"],
+    [data-slot="trigger-menu-empty"],
+    [data-slot="select-empty"]
+  ):not(:empty) {
+    padding: 0.875rem 1.25rem;
+  }
+
+  :is([data-slot="menu-shortcut"], [data-slot="command-shortcut"]) {
+    font-weight: 400;
+  }
+
+  :is(
+    [data-slot="dialog-content"],
+    [data-slot="alert-dialog-content"],
+    [data-slot="drawer-content"]
+  ) {
+    --ui-background: var(--vega-color-elevated);
+    border-color: var(--vega-color-input);
+    box-shadow: var(--vega-shadow-elevation-panel);
+  }
+
+  :is([data-slot="dialog-title"], [data-slot="alert-dialog-title"], [data-slot="drawer-title"]) {
+    font-size: var(--vega-text-panel-title-size);
+    font-weight: var(--vega-text-panel-title-weight);
+    letter-spacing: var(--vega-text-panel-title-tracking);
+    line-height: var(--vega-text-panel-title-line-height);
+  }
+}
+
+/* ---- Type roles ------------------------------------------------------------
+   Vega's named type scale as classes. Layered so app CSS can still override. */
+@layer vega {
+  .type-display {
+    font-family: var(--vega-text-display-family);
+    font-size: var(--vega-text-display-size);
+    font-weight: var(--vega-text-display-weight);
+    letter-spacing: var(--vega-text-display-tracking);
+    line-height: var(--vega-text-display-line-height);
+  }
+
+  .type-page-title {
+    font-family: var(--vega-text-page-title-family);
+    font-size: var(--vega-text-page-title-size);
+    font-weight: var(--vega-text-page-title-weight);
+    letter-spacing: var(--vega-text-page-title-tracking);
+    line-height: var(--vega-text-page-title-line-height);
+  }
+
+  .type-section-title {
+    font-family: var(--vega-text-section-title-family);
+    font-size: var(--vega-text-section-title-size);
+    font-weight: var(--vega-text-section-title-weight);
+    letter-spacing: var(--vega-text-section-title-tracking);
+    line-height: var(--vega-text-section-title-line-height);
+  }
+
+  .type-heading {
+    font-family: var(--vega-text-heading-family);
+    font-size: var(--vega-text-heading-size);
+    font-weight: var(--vega-text-heading-weight);
+    letter-spacing: var(--vega-text-heading-tracking);
+    line-height: var(--vega-text-heading-line-height);
+  }
+
+  .type-panel-title {
+    font-family: var(--vega-text-panel-title-family);
+    font-size: var(--vega-text-panel-title-size);
+    font-weight: var(--vega-text-panel-title-weight);
+    letter-spacing: var(--vega-text-panel-title-tracking);
+    line-height: var(--vega-text-panel-title-line-height);
+  }
+
+  .type-stat {
+    font-family: var(--vega-text-stat-family);
+    font-size: var(--vega-text-stat-size);
+    font-weight: var(--vega-text-stat-weight);
+    letter-spacing: var(--vega-text-stat-tracking);
+    line-height: var(--vega-text-stat-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .type-body-lg {
+    font-size: var(--vega-text-body-lg-size);
+    line-height: var(--vega-text-body-lg-line-height);
+  }
+
+  .type-body {
+    font-size: var(--vega-text-body-size);
+    line-height: var(--vega-text-body-line-height);
+  }
+
+  .type-body-sm {
+    font-size: var(--vega-text-body-sm-size);
+    line-height: var(--vega-text-body-sm-line-height);
+  }
+
+  .type-label {
+    font-size: var(--vega-text-label-size);
+    font-weight: var(--vega-text-label-weight);
+    line-height: var(--vega-text-label-line-height);
+  }
+
+  .type-caption {
+    color: var(--vega-color-muted-foreground);
+    font-size: var(--vega-text-caption-size);
+    line-height: var(--vega-text-caption-line-height);
+  }
+
+  .type-mono-label {
+    font-family: var(--vega-text-mono-label-family);
+    font-size: var(--vega-text-mono-label-size);
+    font-weight: var(--vega-text-mono-label-weight);
+    letter-spacing: var(--vega-text-mono-label-tracking);
+    line-height: var(--vega-text-mono-label-line-height);
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 640px) {
+    .type-display {
+      font-size: var(--vega-text-display-sm-size);
+    }
+
+    .type-page-title {
+      font-size: var(--vega-text-page-title-sm-size);
+    }
+
+    .type-section-title {
+      font-size: var(--vega-text-section-title-sm-size);
+    }
+
+    .type-panel-title {
+      font-size: var(--vega-text-panel-title-sm-size);
+    }
+
+    .type-stat {
+      font-size: var(--vega-text-stat-sm-size);
+    }
+  }
+}

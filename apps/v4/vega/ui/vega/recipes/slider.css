@@ -1,0 +1,72 @@
+@layer vega {
+  [data-slot="slider"] > :has(> [data-slot="slider-value"]) {
+    justify-content: space-between;
+  }
+
+  [data-slot="slider"][data-orientation="vertical"] {
+    min-width: 0;
+  }
+
+  [data-slot="slider-control"] {
+    height: 1.5rem;
+
+    &[data-orientation="vertical"] {
+      width: 1.5rem;
+      height: 10rem;
+    }
+  }
+
+  [data-slot="slider-track"] {
+    height: var(--vega-progress-track-height);
+    background: oklch(1 0 0 / 0.18);
+
+    &[data-orientation="vertical"] {
+      width: var(--vega-progress-track-height);
+      height: 100%;
+    }
+  }
+
+  [data-slot="slider-indicator"] {
+    background: var(--vega-color-primary);
+
+    &[data-disabled] {
+      opacity: 0.5;
+    }
+  }
+
+  [data-slot="slider-thumb"] {
+    width: 1rem;
+    height: 1rem;
+    border: 1px solid var(--vega-color-primary);
+    background: var(--vega-color-background);
+  }
+
+  [data-slot="slider-value"] {
+    font-family: var(--ui-font-mono);
+    font-size: var(--vega-text-mono-size);
+  }
+
+  /* Keyboard steps glide; a drag (data-dragging) follows the pointer exactly. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="slider"]:not([data-dragging]) {
+      & [data-slot="slider-thumb"] {
+        transition:
+          inset-inline var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),
+          inset-block var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),
+          scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);
+      }
+
+      & [data-slot="slider-indicator"] {
+        transition:
+          width var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),
+          height var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),
+          inset-inline-start var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),
+          inset-block-end var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);
+      }
+    }
+
+    [data-slot="slider-thumb"]:is(:hover, :has(:focus-visible), [data-dragging]) {
+      scale: var(--vega-progress-emphasis-scale);
+    }
+  }
+}

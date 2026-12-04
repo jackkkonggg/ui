@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "breadcrumb",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/breadcrumb.css",
+      "target": "@ui/vega/recipes/breadcrumb.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"breadcrumb-list\"] {\n    display: flex;\n    flex-wrap: wrap;\n    align-items: center;\n    gap: 0.375rem;\n    margin: 0;\n    padding: 0;\n    color: var(--vega-color-muted-foreground);\n    font-size: var(--vega-text-body-sm-size);\n    line-height: var(--vega-text-body-sm-line-height);\n    list-style: none;\n    overflow-wrap: anywhere;\n  }\n\n  [data-slot=\"breadcrumb-item\"] {\n    display: inline-flex;\n    align-items: center;\n    gap: 0.25rem;\n  }\n\n  [data-slot=\"breadcrumb-link\"] {\n    color: inherit;\n    text-decoration: none;\n    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover {\n      color: var(--vega-color-foreground);\n    }\n  }\n\n  [data-slot=\"breadcrumb-page\"] {\n    color: var(--vega-color-foreground);\n  }\n\n  [data-slot=\"breadcrumb-separator\"] {\n    display: inline-flex;\n\n    & > svg {\n      width: 0.875rem;\n      height: 0.875rem;\n    }\n\n    /* The default caret: the chevron icon turned to point along the trail. */\n    &:empty::before {\n      content: \"\";\n      width: 0.75rem;\n      height: 0.75rem;\n      background: currentColor;\n      mask: var(--ui-icon-chevron) center / contain no-repeat;\n      rotate: -90deg;\n    }\n\n    &:empty:dir(rtl)::before {\n      rotate: 90deg;\n    }\n  }\n\n  /* The ellipsis's menu trigger, as small as the trail around it. */\n  [data-slot=\"breadcrumb-item\"] > [data-slot=\"menu-trigger\"]:has(> [data-slot=\"breadcrumb-ellipsis\"]) {\n    --vega-button-height: 1.5rem;\n\n    width: 1.5rem;\n    padding: 0;\n  }\n\n  [data-slot=\"breadcrumb-ellipsis\"] {\n    display: inline-flex;\n    align-items: center;\n    justify-content: center;\n    width: 1.25rem;\n    height: 1.25rem;\n\n    &:empty::before {\n      content: \"\";\n      width: 1rem;\n      height: 1rem;\n      background: currentColor;\n      mask: var(--vega-icon-dots) center / contain no-repeat;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/breadcrumb.ts",
+      "target": "@ui/breadcrumb.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/breadcrumb.css\";\nexport * from \"./vega/parts/breadcrumb\";\n"
+    },
+    {
+      "path": "ui/vega/parts/breadcrumb.tsx",
+      "target": "@ui/vega/parts/breadcrumb.tsx",
+      "type": "registry:file",
+      "content": "import { mergeProps, renderElement, type PartProps } from \"@ui-sdk/react/primitive\";\n\nexport function Breadcrumb({ render, ...props }: PartProps<\"nav\">) {\n  return renderElement(\"nav\", mergeProps({ \"data-slot\": \"breadcrumb\", \"aria-label\": \"Breadcrumb\" }, props), render);\n}\n\nexport function BreadcrumbList({ render, ...props }: PartProps<\"ol\">) {\n  return renderElement(\"ol\", { \"data-slot\": \"breadcrumb-list\", ...props }, render);\n}\n\nexport function BreadcrumbItem({ render, ...props }: PartProps<\"li\">) {\n  return renderElement(\"li\", { \"data-slot\": \"breadcrumb-item\", ...props }, render);\n}\n\n/** A link to a page above this one. Pass your router's link with `render`. */\nexport function BreadcrumbLink({ render, ...props }: PartProps<\"a\">) {\n  return renderElement(\"a\", { \"data-slot\": \"breadcrumb-link\", ...props }, render);\n}\n\n/** The page you're on: plain text, marked as the current page. */\nexport function BreadcrumbPage({ render, ...props }: PartProps<\"span\">) {\n  return renderElement(\"span\", mergeProps({ \"data-slot\": \"breadcrumb-page\", \"aria-current\": \"page\" }, props), render);\n}\n\n/** Draws a caret between items when it has no children. Screen readers skip it. */\nexport function BreadcrumbSeparator({ render, ...props }: PartProps<\"li\">) {\n  return renderElement(\n    \"li\",\n    mergeProps({ \"data-slot\": \"breadcrumb-separator\", role: \"presentation\", \"aria-hidden\": \"true\" }, props),\n    render,\n  );\n}\n\n/** Three dots standing in for collapsed items. Hidden from screen readers; name the menu trigger it sits in. */\nexport function BreadcrumbEllipsis({ render, ...props }: PartProps<\"span\">) {\n  return renderElement(\"span\", mergeProps({ \"data-slot\": \"breadcrumb-ellipsis\", \"aria-hidden\": \"true\" }, props), render);\n}\n"
+    }
+  ]
+}

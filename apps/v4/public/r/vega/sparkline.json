@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "sparkline",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/sparkline.css",
+      "target": "@ui/vega/recipes/sparkline.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"sparkline\"] {\n    display: block;\n    inline-size: 7.5rem;\n    max-inline-size: 100%;\n    block-size: 1.75rem;\n    color: var(--vega-color-chart-2);\n\n    & path {\n      fill: none;\n      stroke: currentColor;\n      stroke-width: 1.75;\n      stroke-linecap: round;\n      stroke-linejoin: round;\n    }\n\n    & text {\n      fill: var(--vega-color-muted-foreground);\n      font-size: 11px;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/sparkline.ts",
+      "target": "@ui/sparkline.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/sparkline.css\";\nexport * from \"./vega/parts/sparkline\";\n"
+    },
+    {
+      "path": "ui/vega/parts/sparkline.tsx",
+      "target": "@ui/vega/parts/sparkline.tsx",
+      "type": "registry:file",
+      "content": "import { renderElement, type PartProps } from \"@ui-sdk/react/primitive\";\n\nexport type SparklineProps = Omit<PartProps<\"svg\">, \"children\" | \"values\"> & {\n  label: string;\n  values: readonly number[];\n};\n\nexport function Sparkline({ label, values, render, ...props }: SparklineProps) {\n  let min = Infinity;\n  let max = -Infinity;\n  let latest: number | undefined;\n  for (const value of values) {\n    if (!Number.isFinite(value)) continue;\n    min = Math.min(min, value);\n    max = Math.max(max, value);\n    latest = value;\n  }\n  const description = latest === undefined ? \"No samples\" : `Latest ${latest}, minimum ${min}, maximum ${max}`;\n  const points = values.map((value, index) => {\n    if (!Number.isFinite(value)) return \"\";\n    const x = values.length === 1 ? 60 : 2 + (index / (values.length - 1)) * 116;\n    const y = max === min ? 14 : 26 - ((value - min) / (max - min)) * 24;\n    const position = `${x.toFixed(2)},${y.toFixed(2)}`;\n    return Number.isFinite(values[index - 1]) ? `L${position}` : `M${position}l0,0`;\n  });\n\n  return renderElement(\"svg\", {\n    \"data-slot\": \"sparkline\",\n    role: \"img\",\n    \"aria-label\": `${label}. ${description}.`,\n    viewBox: \"0 0 120 28\",\n    preserveAspectRatio: \"none\",\n    ...props,\n    children: <>\n      <title>{`${label}. ${description}.`}</title>\n      {latest === undefined\n        ? <text x=\"60\" y=\"18\" textAnchor=\"middle\">No samples</text>\n        : <path d={points.join(\" \")} vectorEffect=\"non-scaling-stroke\" />}\n    </>,\n  }, render);\n}\n"
+    }
+  ]
+}

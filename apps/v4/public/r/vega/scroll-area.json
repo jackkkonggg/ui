@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "scroll-area",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/scroll-area.css",
+      "target": "@ui/vega/recipes/scroll-area.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"scroll-area\"] {\n    border-color: var(--vega-color-border);\n    background: oklch(1 0 0 / 0.02);\n  }\n\n  [data-slot=\"scroll-area\"] > :is([data-slot=\"top-fade\"], [data-slot=\"bottom-fade\"]) {\n    position: absolute;\n    inset-inline: 0;\n    pointer-events: none;\n    background: linear-gradient(var(--vega-color-background), transparent);\n  }\n\n  /* ui-sdk registers the overflow variables as non-inheriting; the fades pull them from the root. */\n  [data-slot=\"scroll-area\"] > [data-slot=\"top-fade\"] {\n    --scroll-area-overflow-y-start: inherit;\n    top: 0;\n    height: min(2rem, var(--scroll-area-overflow-y-start, 0px));\n  }\n\n  [data-slot=\"scroll-area\"] > [data-slot=\"bottom-fade\"] {\n    --scroll-area-overflow-y-end: inherit;\n    bottom: 0;\n    height: min(2rem, var(--scroll-area-overflow-y-end, 0px));\n    rotate: 180deg;\n  }\n\n  /* web.css shows the scrollbar by toggling visibility; fading it keeps it from blinking.\n     The visibility change waits for the fade-out to finish. */\n  [data-slot=\"scroll-area-scrollbar\"] {\n    opacity: 0;\n    transition:\n      opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui),\n      visibility 0s linear var(--motion-ui-transition-ui-duration);\n\n    &:is([data-visible], [data-hovering], [data-scrolling]) {\n      opacity: 1;\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        visibility 0s;\n    }\n  }\n\n  [data-slot=\"scroll-area-thumb\"] {\n    border-radius: 0;\n    background: oklch(1 0 0 / 0.25);\n    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover,\n    &[data-dragging] {\n      background: oklch(1 0 0 / 0.5);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/scroll-area.ts",
+      "target": "@ui/scroll-area.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/scroll-area.css\";\nexport * from \"@ui-sdk/react/scroll-area\";\n"
+    }
+  ]
+}

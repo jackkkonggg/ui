@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "number-input",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/number-input.css",
+      "target": "@ui/vega/recipes/number-input.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  :is([data-slot=\"number-input-decrement\"], [data-slot=\"number-input-increment\"]) {\n    width: var(--vega-field-height);\n    height: var(--vega-field-height);\n    border-color: var(--ui-input);\n    background: oklch(1 0 0 / 0.07);\n    color: color-mix(in oklab, var(--vega-color-foreground) 80%, transparent);\n    font: inherit;\n    transition: var(--vega-transition-press);\n\n    &:hover:not([data-disabled]) {\n      background: oklch(1 0 0 / 0.1);\n      color: var(--vega-color-foreground);\n    }\n\n    &[data-disabled] {\n      opacity: var(--vega-button-disabled-opacity);\n    }\n  }\n\n  [data-slot=\"number-input-control\"] {\n    width: 4.5rem;\n    height: var(--vega-field-height);\n    padding-inline: 0.5rem;\n    background: oklch(1 0 0 / 0.07);\n    text-align: center;\n    transition:\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:focus-visible {\n      z-index: 1;\n      background: oklch(1 0 0 / 0.1);\n    }\n  }\n\n  [data-slot=\"number-input\"] {\n    &[data-size=\"sm\"],\n    :where([data-slot=\"button-group\"][data-size=\"sm\"]) > &:not([data-size]) {\n      --vega-field-height: var(--vega-control-sm-height);\n\n      & [data-slot=\"number-input-control\"] {\n        width: 4rem;\n      }\n    }\n\n    &[data-size=\"lg\"],\n    :where([data-slot=\"button-group\"][data-size=\"lg\"]) > &:not([data-size]) {\n      --vega-field-height: var(--vega-control-lg-height);\n\n      & [data-slot=\"number-input-control\"] {\n        width: 5rem;\n      }\n    }\n  }\n\n  [data-slot=\"number-input-scrub-area\"] {\n    cursor: ew-resize;\n  }\n\n  [data-slot=\"number-input-scrub-area-cursor\"] {\n    color: var(--vega-color-foreground);\n    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    @starting-style {\n      opacity: 0;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/number-input.ts",
+      "target": "@ui/number-input.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/number-input.css\";\nexport * from \"@ui-sdk/react/number-input\";\nexport { NumberInput, type NumberInputProps } from \"./vega/parts/number-input\";\n"
+    },
+    {
+      "path": "ui/vega/parts/number-input.tsx",
+      "target": "@ui/vega/parts/number-input.tsx",
+      "type": "registry:file",
+      "content": "import { NumberInput as SdkNumberInput } from \"@ui-sdk/react/number-input\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type NumberInputProps = ComponentProps<typeof SdkNumberInput> & { size?: ControlSize };\n\n/**\n * ui-sdk's NumberInput with Vega's sizes.\n *\n * - `size`: `\"sm\"`, `\"md\"` (default) or `\"lg\"`. The control and its steppers are 32, 38 and\n *   44px tall by default, and the steppers stay square. NumberInputControl keeps the native\n *   numeric `size`. Inside a toolbar, the toolbar's heights win.\n *\n * A raw `data-size` wins over the prop.\n */\nexport function NumberInput({ size, ...props }: NumberInputProps) {\n  return <SdkNumberInput {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

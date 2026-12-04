@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "shared-variants",
+  "type": "registry:lib",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/vega/parts/variants.ts",
+      "target": "@ui/vega/parts/variants.ts",
+      "type": "registry:file",
+      "content": "/** A step on a component's size scale. Row controls share one scale: 32, 38 and 44px by default. */\nexport type ControlSize = \"sm\" | \"md\" | \"lg\";\n\nexport type ButtonVariant = \"secondary\" | \"solid\" | \"ghost\" | \"outline\" | \"link\" | \"destructive\";\n\nexport type ToggleVariant = \"secondary\" | \"ghost\" | \"outline\";\n\n/** The looks a group passes to its children. A group of links isn't a control row, and a\n    destructive group would turn every child's focus ring red. */\nexport type GroupVariant = \"secondary\" | \"solid\" | \"ghost\" | \"outline\";\n\n/** Row density of an option list's content. */\nexport type ListDensity = \"sm\" | \"md\";\n\nexport type ButtonLookProps = {\n  /** Default \"secondary\". */\n  variant?: ButtonVariant;\n  /** Default \"md\". */\n  size?: ControlSize;\n  /**\n   * Square, as wide as the size is tall. Give the button an accessible name with aria-label or\n   * aria-labelledby. No effect with variant=\"link\".\n   */\n  iconOnly?: boolean;\n};\n\n/** The data attributes for a look: only the keys whose value is defined, so a default left\n    unset writes nothing and an explicit one (even \"md\") always writes its attribute. */\nexport function lookAttrs(look: { variant?: string; size?: string; iconOnly?: boolean; density?: string }): {\n  \"data-variant\"?: string;\n  \"data-size\"?: string;\n  \"data-icon-only\"?: \"\";\n  \"data-density\"?: string;\n} {\n  const attrs: ReturnType<typeof lookAttrs> = {};\n  if (look.variant !== undefined) attrs[\"data-variant\"] = look.variant;\n  if (look.size !== undefined) attrs[\"data-size\"] = look.size;\n  if (look.iconOnly) attrs[\"data-icon-only\"] = \"\";\n  if (look.density !== undefined) attrs[\"data-density\"] = look.density;\n  return attrs;\n}\n"
+    }
+  ],
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.24",
+    "@ui-sdk/react@0.1.0-beta.24"
+  ]
+}

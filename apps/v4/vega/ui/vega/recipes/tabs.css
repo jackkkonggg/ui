@@ -1,0 +1,100 @@
+@layer vega {
+  /* Tab sizes are their own scale, not the row controls' 32/38/44. */
+  [data-slot="tabs-list"] {
+    --vega-tabs-height: var(--vega-tabs-md-height);
+    --vega-tabs-padding-x: var(--vega-tabs-md-padding-x);
+    --vega-tabs-gap: var(--vega-tabs-md-gap);
+
+    &[data-size="sm"] {
+      --vega-tabs-height: var(--vega-tabs-sm-height);
+      --vega-tabs-padding-x: var(--vega-tabs-sm-padding-x);
+      --vega-tabs-gap: var(--vega-tabs-sm-gap);
+    }
+
+    &[data-size="lg"] {
+      --vega-tabs-height: var(--vega-tabs-lg-height);
+      --vega-tabs-padding-x: var(--vega-tabs-lg-padding-x);
+      --vega-tabs-gap: var(--vega-tabs-lg-gap);
+
+      & [data-slot="tabs-tab"] {
+        font-size: var(--vega-tabs-lg-font);
+      }
+    }
+
+    & [data-slot="tabs-tab"] {
+      height: var(--vega-tabs-height);
+      padding-inline: var(--vega-tabs-padding-x);
+      gap: var(--vega-tabs-gap);
+    }
+  }
+
+  [data-slot="tabs-list"]:has(> [data-slot="tabs-indicator"]) {
+    position: relative;
+
+    & > [data-slot="tabs-tab"][data-selected] {
+      border-color: transparent;
+    }
+  }
+
+  [data-slot="tabs-tab"] {
+    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+  }
+
+  [data-slot="tabs-indicator"] {
+    position: absolute;
+    left: var(--active-tab-left);
+    top: calc(var(--active-tab-top) + var(--active-tab-height) - 2px);
+    width: var(--active-tab-width);
+    height: 2px;
+    background: var(--vega-color-foreground);
+    pointer-events: none;
+
+    &[data-orientation="vertical"] {
+      left: auto;
+      right: 0;
+      top: var(--active-tab-top);
+      width: 2px;
+      height: var(--active-tab-height);
+    }
+  }
+
+  /* Only the incoming panel animates; the outgoing one unmounts at once, so the
+     two never stack and push the layout around. */
+  [data-slot="tabs-panel"] {
+    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);
+
+    &[data-starting-style] {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="tabs-indicator"] {
+      transition-property: left, top, width, height;
+      transition-duration: var(--motion-ui-transition-ui-spring-duration);
+      transition-timing-function: var(--motion-ui-transition-ui-spring);
+    }
+
+    [data-slot="tabs-panel"] {
+      transition:
+        opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui),
+        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+
+      &[data-starting-style][data-activation-direction="right"] {
+        translate: var(--motion-ui-travel-rise) 0;
+      }
+
+      &[data-starting-style][data-activation-direction="left"] {
+        translate: calc(-1 * var(--motion-ui-travel-rise)) 0;
+      }
+
+      &[data-starting-style][data-activation-direction="down"] {
+        translate: 0 var(--motion-ui-travel-rise);
+      }
+
+      &[data-starting-style][data-activation-direction="up"] {
+        translate: 0 calc(-1 * var(--motion-ui-travel-rise));
+      }
+    }
+  }
+}

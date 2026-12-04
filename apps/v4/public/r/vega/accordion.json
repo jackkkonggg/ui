@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "accordion",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/accordion.css",
+      "target": "@ui/vega/recipes/accordion.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"accordion-trigger\"] {\n    min-height: var(--vega-dimension-control);\n    font-size: var(--vega-text-body-size);\n    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:hover {\n      color: color-mix(in oklab, var(--vega-color-foreground) 80%, transparent);\n    }\n  }\n\n  /* The measured --accordion-panel-height leaves out the panel's own padding, so the\n     spacing lives on the content instead of jumping in when the animation ends. */\n  [data-slot=\"accordion-panel\"] {\n    overflow: hidden;\n    padding-block-end: 0;\n    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    & > p {\n      margin: 0;\n      padding-block-end: 1rem;\n    }\n\n    &:is([data-starting-style], [data-ending-style]) {\n      opacity: 0;\n    }\n\n    /* Panels without a paragraph get the same bottom space, so the next trigger doesn't sit on the text. */\n    &:not(:has(> p))::after {\n      display: block;\n      height: 1rem;\n      content: \"\";\n    }\n  }\n\n  /* An icon in the trigger flips like the built-in chevron, which only applies without one. */\n  [data-slot=\"accordion-trigger\"][data-open] > svg {\n    rotate: 180deg;\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"accordion-trigger\"]::after,\n    [data-slot=\"accordion-trigger\"] > svg {\n      transition: rotate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n    }\n\n    [data-slot=\"accordion-panel\"] {\n      height: var(--accordion-panel-height);\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        height var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &:is([data-starting-style], [data-ending-style]) {\n        height: 0;\n      }\n\n      &[data-ending-style] {\n        transition-duration: var(--motion-ui-transition-snap-duration);\n        transition-timing-function: var(--motion-ui-transition-snap);\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/accordion.ts",
+      "target": "@ui/accordion.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/accordion.css\";\nexport * from \"@ui-sdk/react/accordion\";\n"
+    }
+  ]
+}

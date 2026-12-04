@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "gesture",
+  "type": "registry:lib",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/gesture.ts",
+      "target": "@ui/gesture.ts",
+      "type": "registry:lib",
+      "content": "export * from \"@ui-sdk/react/gesture\";\n"
+    }
+  ],
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.24",
+    "@ui-sdk/react@0.1.0-beta.24"
+  ]
+}

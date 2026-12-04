@@ -1,0 +1,96 @@
+@layer vega {
+  [data-slot="table-container"] {
+    position: relative;
+    width: 100%;
+    overflow-x: auto;
+  }
+
+  [data-slot="table"] {
+    width: 100%;
+    border-collapse: collapse;
+    caption-side: bottom;
+    font-size: var(--vega-text-body-sm-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  [data-slot="table-row"] {
+    border-bottom: 1px solid var(--vega-color-hairline);
+    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+  }
+
+  [data-slot="table-body"] > [data-slot="table-row"] {
+    &:last-child {
+      border-bottom: 0;
+    }
+
+    &:hover,
+    &[data-selected] {
+      background: var(--ui-muted);
+    }
+  }
+
+  [data-slot="table-footer"] {
+    border-top: 1px solid var(--vega-color-hairline);
+    font-weight: 500;
+
+    & > [data-slot="table-row"]:last-child {
+      border-bottom: 0;
+    }
+  }
+
+  [data-slot="table-head"] {
+    height: 2.5rem;
+    padding-inline: 0.5rem;
+    color: var(--vega-color-muted-foreground);
+    font-family: var(--vega-text-mono-label-family);
+    font-size: var(--vega-text-mono-label-size);
+    font-weight: var(--vega-text-mono-label-weight);
+    letter-spacing: var(--vega-text-mono-label-tracking);
+    text-align: start;
+    text-transform: uppercase;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  [data-slot="table-cell"] {
+    padding: 0.5rem;
+    vertical-align: middle;
+    white-space: nowrap;
+  }
+
+  :where([data-slot="table-container"][data-size="sm"]) {
+    & [data-slot="table-head"] {
+      height: 2rem;
+      padding-inline: 0.625rem;
+    }
+
+    & [data-slot="table-cell"] {
+      height: 2.375rem;
+      padding-block: 0;
+      padding-inline: 0.625rem;
+    }
+
+    & [data-slot="table-body"] > [data-slot="table-row"] {
+      border-bottom-color: var(--vega-color-hairline-soft);
+
+      &[data-selected] {
+        box-shadow: inset 2px 0 0 var(--vega-color-foreground);
+
+        &:is([dir="rtl"] *) {
+          box-shadow: inset -2px 0 0 var(--vega-color-foreground);
+        }
+      }
+    }
+  }
+
+  :is([data-slot="table-head"], [data-slot="table-cell"]):has(> [data-slot="checkbox"]) {
+    width: 1px;
+    padding-inline-end: 0;
+  }
+
+  [data-slot="table-caption"] {
+    margin-top: 1rem;
+    color: var(--vega-color-muted-foreground);
+    font-size: var(--vega-text-caption-size);
+  }
+}

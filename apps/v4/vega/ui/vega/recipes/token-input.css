@@ -1,0 +1,86 @@
+@layer vega {
+  [data-slot="token-input-editor"] {
+    min-height: 6rem;
+    padding: 0.5rem 0.75rem;
+    background: oklch(1 0 0 / 0.07);
+    line-height: 1.75rem;
+    transition:
+      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &:focus-visible {
+      background: oklch(1 0 0 / 0.1);
+    }
+  }
+
+  [data-slot="token-input-token"] {
+    height: 1.5rem;
+    padding-inline: 0.5rem;
+    border-color: oklch(1 0 0 / 0.14);
+    background: oklch(1 0 0 / 0.1);
+    color: var(--vega-color-foreground);
+    font-weight: 500;
+    transition:
+      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &[data-selected] {
+      border-color: var(--vega-color-foreground);
+      background: oklch(1 0 0 / 0.16);
+    }
+  }
+
+  /* Without renderToken, the host is the token, and ui-sdk leaves it unstyled. */
+  [data-slot="token-input-host"]:not(:has([data-slot="token-input-token"])) {
+    display: inline-flex;
+    align-items: center;
+    box-sizing: border-box;
+    height: 1.5rem;
+    padding-inline: 0.5rem;
+    border: 1px solid oklch(1 0 0 / 0.14);
+    border-radius: var(--ui-radius);
+    background: oklch(1 0 0 / 0.1);
+    color: var(--vega-color-foreground);
+    font-size: calc(var(--ui-font-size) - 0.0625rem);
+    font-weight: 500;
+    line-height: 1;
+    white-space: nowrap;
+    vertical-align: 1px;
+
+    &[data-selected] {
+      border-color: var(--vega-color-foreground);
+      background: oklch(1 0 0 / 0.16);
+    }
+
+    &:is([data-pending], [data-unresolved]) {
+      color: var(--vega-color-muted-foreground);
+    }
+  }
+
+  /* A token inserted while the editor has focus pops in; tokens in the starting value don't. */
+  [data-slot="token-input-editor"]:focus-within [data-slot="token-input-token"] {
+    transition:
+      opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="token-input-editor"]:focus-within [data-slot="token-input-token"] {
+      transition:
+        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+        scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),
+        border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+        background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+      @starting-style {
+        opacity: 0;
+        scale: 0.8;
+      }
+    }
+  }
+}

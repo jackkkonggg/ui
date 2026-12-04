@@ -1,0 +1,53 @@
+@layer vega {
+  [data-slot="drawer-content"] {
+    gap: 1.25rem;
+    padding: var(--vega-dimension-panel-inset);
+    padding-block-start: 0.75rem;
+    transform-origin: 50% 0;
+
+    & > [data-slot="grip"] {
+      align-self: center;
+      width: 2.5rem;
+      height: 4px;
+      background: oklch(1 0 0 / 0.2);
+      transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+    }
+
+    &:hover > [data-slot="grip"] {
+      background: oklch(1 0 0 / 0.35);
+    }
+
+    & label[data-slot="label"]:has(> [data-slot="switch"]) {
+      justify-content: space-between;
+      width: 100%;
+    }
+  }
+
+  [data-slot="drawer-content"][data-snap-point]:not([data-snap-point="content"]) {
+    height: calc(100dvh - 3rem);
+    max-height: none;
+  }
+
+  [data-slot="drawer-handle"]:empty {
+    align-self: center;
+    width: 2.5rem;
+    height: 4px;
+    padding: 0;
+    border: 0;
+    background: oklch(1 0 0 / 0.2);
+    border-radius: var(--ui-radius);
+    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &:hover {
+      background: oklch(1 0 0 / 0.35);
+    }
+  }
+
+  /* ui-sdk owns the sheet's translate and the backdrop's opacity. A sheet that has
+     another opened above it steps back with --drawer-stack, which ui-sdk eases itself. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="drawer-content"] {
+      scale: calc(1 - var(--drawer-stack, 0) * 0.04);
+    }
+  }
+}

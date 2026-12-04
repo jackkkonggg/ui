@@ -1,0 +1,18 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "color",
+  "type": "registry:lib",
+  "registryDependencies": [],
+  "files": [
+    {
+      "path": "ui/color.ts",
+      "target": "@ui/color.ts",
+      "type": "registry:lib",
+      "content": "export * from \"@ui-sdk/react/color\";\n"
+    }
+  ],
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.24",
+    "@ui-sdk/react@0.1.0-beta.24"
+  ]
+}

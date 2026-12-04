@@ -1,0 +1,101 @@
+@layer vega {
+  [data-slot="autocomplete-empty"]:not(:empty) {
+    animation: vega-autocomplete-empty-in var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+  }
+
+  @keyframes vega-autocomplete-empty-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  [data-slot="autocomplete-label"][data-disabled] {
+    color: var(--vega-color-muted-foreground);
+  }
+
+  /* The field's own clear button replaces the search input's native one. */
+  [data-slot="autocomplete-input"]::-webkit-search-cancel-button {
+    display: none;
+  }
+
+  [data-slot="autocomplete-content"] {
+    &:not([data-presentation="sheet"]) {
+      max-height: min(18rem, var(--available-height));
+    }
+
+    &[data-presentation="sheet"] {
+      max-height: 85dvh;
+      padding: calc(var(--ui-spacing) * 2) calc(var(--ui-spacing) * 2)
+        max(env(safe-area-inset-bottom), calc(var(--ui-spacing) * 3));
+    }
+  }
+
+  /* Clear and trigger are ghost buttons that sit at the input's end, not Button's plate. */
+  :is([data-slot="autocomplete-clear"], [data-slot="autocomplete-trigger"]) {
+    display: inline-grid;
+    flex-shrink: 0;
+    place-items: center;
+    box-sizing: border-box;
+    width: var(--vega-field-height);
+    height: var(--vega-field-height);
+    padding: 0;
+    border: 0;
+    border-radius: var(--ui-radius);
+    background: transparent;
+    box-shadow: none;
+    color: var(--vega-color-muted-foreground);
+    font: inherit;
+
+    &:hover:not([data-disabled], :disabled),
+    &[data-open] {
+      color: var(--vega-color-foreground);
+    }
+
+    &:is([data-disabled], :disabled) {
+      opacity: var(--vega-button-disabled-opacity);
+    }
+  }
+
+  /* In a sized button group, the buttons after an input without its own size take the group's. */
+  :where([data-slot="button-group"][data-size="sm"]) > [data-slot="autocomplete-input"]:not([data-size]) {
+    & + :is([data-slot="autocomplete-trigger"], [data-slot="autocomplete-clear"]),
+    & + [data-slot="autocomplete-clear"] + [data-slot="autocomplete-trigger"] {
+      --vega-field-height: var(--vega-control-sm-height);
+    }
+  }
+
+  :where([data-slot="button-group"][data-size="lg"]) > [data-slot="autocomplete-input"]:not([data-size]) {
+    & + :is([data-slot="autocomplete-trigger"], [data-slot="autocomplete-clear"]),
+    & + [data-slot="autocomplete-clear"] + [data-slot="autocomplete-trigger"] {
+      --vega-field-height: var(--vega-control-lg-height);
+    }
+  }
+
+  :not([data-slot="field"]):has(> [data-slot="autocomplete-input"] + :is([data-slot="autocomplete-clear"], [data-slot="autocomplete-trigger"])) {
+    gap: 0;
+
+    & > [data-slot="autocomplete-input"] {
+      flex: 1;
+      min-width: 0;
+      padding-inline-end: var(--vega-field-height);
+    }
+
+    & > :is([data-slot="autocomplete-clear"], [data-slot="autocomplete-trigger"]) {
+      margin-inline-start: calc(-1 * var(--vega-field-height));
+    }
+
+    &:has(> [data-slot="autocomplete-clear"]):has(> [data-slot="autocomplete-trigger"]) {
+      & > [data-slot="autocomplete-input"] {
+        padding-inline-end: calc(2 * var(--vega-field-height));
+      }
+
+      & > [data-slot="autocomplete-clear"] {
+        margin-inline-start: calc(-2 * var(--vega-field-height));
+      }
+
+      & > [data-slot="autocomplete-trigger"] {
+        margin-inline-start: 0;
+      }
+    }
+  }
+}

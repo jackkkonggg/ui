@@ -1,0 +1,30 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-own-content",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/menu.css",
+      "target": "@ui/vega/recipes/menu.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* A kept-mounted check fades instead of blinking; ui-sdk hides it with visibility. */\n  [data-slot=\"menu-item-indicator\"] {\n    transition:\n      opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n\n    &[data-unchecked] {\n      visibility: visible;\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"menu-item-indicator\"][data-unchecked] {\n      scale: 0.5;\n    }\n  }\n\n  [data-slot=\"menu-context-trigger\"] {\n    display: grid;\n    box-sizing: border-box;\n    place-items: center;\n    max-width: 100%;\n    border: 1px dashed var(--vega-color-border);\n    border-radius: var(--ui-radius);\n    background: oklch(1 0 0 / 0.04);\n    color: var(--vega-color-muted-foreground);\n    font-size: var(--vega-text-body-sm-size);\n    text-align: center;\n    user-select: none;\n\n    &[data-open] {\n      border-color: var(--vega-color-foreground);\n      color: var(--vega-color-foreground);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/menu.ts",
+      "target": "@ui/menu.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/menu.css\";\nexport * from \"@ui-sdk/react/menu\";\nexport { Menu, MenuContent, MenuTrigger, type MenuContentProps, type MenuTriggerProps } from \"./vega/parts/menu\";\n"
+    },
+    {
+      "path": "ui/vega/parts/menu.tsx",
+      "target": "@ui/vega/parts/menu.tsx",
+      "type": "registry:file",
+      "content": "import {\n  Menu as SdkMenu,\n  MenuContent as SdkMenuContent,\n  MenuTrigger as SdkMenuTrigger,\n  type MenuProps,\n} from \"@ui-sdk/react/menu\";\nimport type { ComponentProps } from \"react\";\nimport { ownContent } from \"./own-content\";\nimport { lookAttrs, type ButtonLookProps, type ButtonVariant, type ListDensity } from \"./variants\";\n\nexport type MenuTriggerProps = ComponentProps<typeof SdkMenuTrigger> &\n  Omit<ButtonLookProps, \"variant\"> & { variant?: Exclude<ButtonVariant, \"link\"> };\n\nexport type MenuContentProps<Payload = unknown> = ComponentProps<typeof SdkMenuContent<Payload>> & {\n  /** Row density. \"sm\" gives rows of at least 36px; default \"md\". */\n  size?: ListDensity;\n};\n\n/** ui-sdk's Menu. With `items`, it knows a Vega MenuContent among its children as its own. */\nexport function Menu(props: MenuProps) {\n  return (\n    <SdkMenu {...props}>\n      <>\n        {props.children}\n        {ownContent(props.children, MenuContent, SdkMenuContent)}\n      </>\n    </SdkMenu>\n  );\n}\n\n/**\n * The button that opens the menu, with Vega's button look. `variant` (default \"secondary\", no\n * \"link\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins. Inside a menu's\n * content, a menubar or a toolbar the trigger keeps its container's compact look, so leave them\n * unset there: size and iconOnly do nothing, and ui-sdk's web.css still fills a \"solid\" one.\n */\nexport function MenuTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: MenuTriggerProps) {\n  return <SdkMenuTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n\n/**\n * The popup that holds the items. `size=\"sm\"` gives compact rows of at least 36px; the default\n * \"md\" keeps ui-sdk's rows. It writes `data-size` when set. A submenu's content takes a raw\n * `data-size`.\n */\nexport function MenuContent<Payload = unknown>({\n  size,\n  ...props\n}: MenuContentProps<Payload>) {\n  return <SdkMenuContent<Payload> {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

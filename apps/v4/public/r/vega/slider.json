@@ -1,0 +1,31 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "slider",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/slider.css",
+      "target": "@ui/vega/recipes/slider.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"slider\"] > :has(> [data-slot=\"slider-value\"]) {\n    justify-content: space-between;\n  }\n\n  [data-slot=\"slider\"][data-orientation=\"vertical\"] {\n    min-width: 0;\n  }\n\n  [data-slot=\"slider-control\"] {\n    height: 1.5rem;\n\n    &[data-orientation=\"vertical\"] {\n      width: 1.5rem;\n      height: 10rem;\n    }\n  }\n\n  [data-slot=\"slider-track\"] {\n    height: var(--vega-progress-track-height);\n    background: oklch(1 0 0 / 0.18);\n\n    &[data-orientation=\"vertical\"] {\n      width: var(--vega-progress-track-height);\n      height: 100%;\n    }\n  }\n\n  [data-slot=\"slider-indicator\"] {\n    background: var(--vega-color-primary);\n\n    &[data-disabled] {\n      opacity: 0.5;\n    }\n  }\n\n  [data-slot=\"slider-thumb\"] {\n    width: 1rem;\n    height: 1rem;\n    border: 1px solid var(--vega-color-primary);\n    background: var(--vega-color-background);\n  }\n\n  [data-slot=\"slider-value\"] {\n    font-family: var(--ui-font-mono);\n    font-size: var(--vega-text-mono-size);\n  }\n\n  /* Keyboard steps glide; a drag (data-dragging) follows the pointer exactly. */\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"slider\"]:not([data-dragging]) {\n      & [data-slot=\"slider-thumb\"] {\n        transition:\n          inset-inline var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n          inset-block var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n          scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n      }\n\n      & [data-slot=\"slider-indicator\"] {\n        transition:\n          width var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n          height var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n          inset-inline-start var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n          inset-block-end var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n      }\n    }\n\n    [data-slot=\"slider-thumb\"]:is(:hover, :has(:focus-visible), [data-dragging]) {\n      scale: var(--vega-progress-emphasis-scale);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/vega/shadcn-LICENSE.txt",
+      "target": "@ui/vega/shadcn-LICENSE.txt",
+      "type": "registry:file",
+      "content": "MIT License\n\nCopyright (c) 2023 shadcn\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n"
+    },
+    {
+      "path": "ui/slider.tsx",
+      "target": "@ui/slider.tsx",
+      "type": "registry:ui",
+      "content": "\"use client\";\n\nimport \"./vega/foundation.css\";\nimport \"./vega/recipes/slider.css\";\nimport type { ComponentProps } from \"react\";\nimport { Slider as SliderRoot, SliderControl, SliderIndicator, SliderThumb, SliderTrack } from \"@ui-sdk/react/slider\";\n\nexport * from \"@ui-sdk/react/slider\";\n\n// Adapted from shadcn/ui's ui-sdk Slider at 70f5a2d. Explicit children retain Vega's compound API.\nexport function Slider<Value extends number | number[] = number | number[]>({\n  children, ...props\n}: ComponentProps<typeof SliderRoot<Value>>) {\n  const value = props.value ?? props.defaultValue;\n  const count = Array.isArray(value) ? value.length : 1;\n  return (\n    <SliderRoot<Value> {...props}>\n      {children === undefined ? (\n        <SliderControl>\n          <SliderTrack>\n            <SliderIndicator />\n            {Array.from({ length: count }, (_, index) => (\n              <SliderThumb key={index} index={index} aria-label={props[\"aria-label\"]} aria-labelledby={props[\"aria-labelledby\"]} />\n            ))}\n          </SliderTrack>\n        </SliderControl>\n      ) : children}\n    </SliderRoot>\n  );\n}\n"
+    }
+  ],
+  "meta": {
+    "upstream": "https://github.com/shadcn-ui/ui/blob/70f5a2d7de97b6ecaa73e3450cfb16ca67cb39dc/apps/v4/registry/bases/ui-sdk/ui/slider.tsx"
+  }
+}

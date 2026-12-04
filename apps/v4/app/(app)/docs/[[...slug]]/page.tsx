@@ -1,207 +1,64 @@
 import Link from "next/link"
 import { notFound } from "next/navigation"
-import { mdxComponents } from "@/mdx-components"
-import { IconArrowLeft, IconArrowRight } from "@tabler/icons-react"
-import { findNeighbour } from "fumadocs-core/page-tree"
-
-import { replaceComponentsList } from "@/lib/llm"
-import { source } from "@/lib/source"
-import { absoluteUrl } from "@/lib/utils"
-import { DocsBaseSwitcher } from "@/components/docs-base-switcher"
+import { ArrowLeft } from "@phosphor-icons/react/dist/ssr/ArrowLeft"
+import { ArrowRight } from "@phosphor-icons/react/dist/ssr/ArrowRight"
+import { CaretRight } from "@phosphor-icons/react/dist/ssr/CaretRight"
 import { DocsCopyPage } from "@/components/docs-copy-page"
+import { getDocsContent } from "@/components/docs-content"
 import { DocsTableOfContents } from "@/components/docs-toc"
-import { OpenInV0Cta } from "@/components/open-in-v0-cta"
-import { Button } from "@/registry/new-york-v4/ui/button"
+import { docsPages, docUrl, getDocPage, getHeadings, sectionId } from "@/lib/vega-docs"
+import "@/components/docs-content.css"
 
 export const revalidate = false
 export const dynamic = "force-static"
 export const dynamicParams = false
 
+type PageProps = { params: Promise<{ slug?: string[] }> }
+
 export function generateStaticParams() {
-  return source.generateParams()
+  return docsPages.map(({ path }) => ({ slug: path ? path.split("/") : [] }))
 }
 
-export async function generateMetadata(props: {
-  params: Promise<{ slug: string[] }>
-}) {
-  const params = await props.params
-  const page = source.getPage(params.slug)
-
-  if (!page) {
-    notFound()
-  }
-
-  const doc = page.data
-
-  if (!doc.title || !doc.description) {
-    notFound()
-  }
-
-  return {
-    title: doc.title,
-    description: doc.description,
-    alternates: {
-      canonical: page.url,
-    },
-    openGraph: {
-      title: doc.title,
-      description: doc.description,
-      type: "article",
-      url: absoluteUrl(page.url),
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            doc.title
-          )}&description=${encodeURIComponent(doc.description)}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: doc.title,
-      description: doc.description,
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            doc.title
-          )}&description=${encodeURIComponent(doc.description)}`,
-        },
-      ],
-      creator: "@shadcn",
-    },
-  }
+export async function generateMetadata({ params }: PageProps) {
+  const doc = getDocPage((await params).slug)
+  if (!doc) notFound()
+  return { title: doc.title, description: doc.description }
 }
 
-export default async function Page(props: {
-  params: Promise<{ slug: string[] }>
-}) {
-  const params = await props.params
-  const page = source.getPage(params.slug)
-  if (!page) {
-    notFound()
-  }
-
-  const doc = page.data
-  const MDX = doc.body
-  const isChangelog = params.slug?.[0] === "changelog"
-  const neighbours = isChangelog
-    ? { previous: null, next: null }
-    : findNeighbour(source.pageTree, page.url)
-  const raw = replaceComponentsList(await page.data.getText("raw"))
-
+export default async function Page({ params }: PageProps) {
+  const doc = getDocPage((await params).slug)
+  if (!doc) notFound()
+  const { markdown, content } = await getDocsContent(doc.path, doc.component)
+  const toc = getHeadings(doc.path, doc.component).map((title) => ({ title, url: "#" + sectionId(title), depth: 2 }))
   return (
-    <div
-      data-slot="docs"
-      className="flex scroll-mt-24 items-stretch pb-8 text-[1.05rem] sm:text-[15px] xl:w-full"
-    >
-      <div className="flex min-w-0 flex-1 flex-col">
-        <div className="h-(--top-spacing) shrink-0" />
-        <div className="mx-auto flex w-full max-w-160 min-w-0 flex-1 flex-col gap-6 px-4 py-6 text-foreground md:px-0 lg:py-8 dark:text-foreground">
-          <div className="flex flex-col gap-2">
-            <div className="flex flex-col gap-2">
-              <div className="flex items-center justify-between md:items-start">
-                <h1 className="scroll-m-24 text-3xl font-semibold tracking-tight sm:text-3xl">
-                  {doc.title}
-                </h1>
-                <div className="docs-nav flex items-center gap-2">
-                  <div className="hidden sm:block">
-                    <DocsCopyPage page={raw} url={absoluteUrl(page.url)} />
-                  </div>
-                  <div className="ml-auto flex gap-2">
-                    {neighbours.previous && (
-                      <Button
-                        variant="secondary"
-                        size="icon"
-                        className="extend-touch-target size-8 shadow-none md:size-7"
-                        asChild
-                      >
-                        <Link href={neighbours.previous.url}>
-                          <IconArrowLeft />
-                          <span className="sr-only">Previous</span>
-                        </Link>
-                      </Button>
-                    )}
-                    {neighbours.next && (
-                      <Button
-                        variant="secondary"
-                        size="icon"
-                        className="extend-touch-target size-8 shadow-none md:size-7"
-                        asChild
-                      >
-                        <Link href={neighbours.next.url}>
-                          <span className="sr-only">Next</span>
-                          <IconArrowRight />
-                        </Link>
-                      </Button>
-                    )}
-                  </div>
-                </div>
+    <div data-slot="docs" className="docs-page">
+      <div className="docs-page-column">
+        <article className="docs-page-inner">
+          <nav className="docs-breadcrumb" aria-label="Breadcrumb">
+            <Link href="/docs">Docs</Link>
+            <CaretRight aria-hidden />
+            {doc.component && <><Link href="/docs/components">Components</Link><CaretRight aria-hidden /></>}
+            <span aria-current="page">{doc.title}</span>
+          </nav>
+          <header className="docs-article-header">
+            <div className="docs-title-row">
+              <h1>{doc.title}</h1>
+              <div className="docs-nav">
+                <DocsCopyPage page={`# ${doc.title}\n\n${doc.description}\n\n${markdown}`} />
+                {doc.previous && <Link href={docUrl(doc.previous.path)} className="docs-arrow" aria-label={`Previous: ${doc.previous.title}`} title={doc.previous.title}><ArrowLeft aria-hidden /></Link>}
+                {doc.next && <Link href={docUrl(doc.next.path)} className="docs-arrow" aria-label={`Next: ${doc.next.title}`} title={doc.next.title}><ArrowRight aria-hidden /></Link>}
               </div>
-              {doc.description && (
-                <p className="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
-                  {doc.description}
-                </p>
-              )}
             </div>
-          </div>
-          <div className="typeset w-full flex-1 pb-16 *:data-[slot=alert]:first:mt-0 sm:pb-0">
-            {params.slug &&
-              (params.slug[0] === "components" ||
-                params.slug[0] === "ai-elements") &&
-              params.slug[1] &&
-              params.slug[2] && (
-                <DocsBaseSwitcher
-                  base={params.slug[1]}
-                  component={params.slug[2]}
-                  section={
-                    params.slug[0] === "ai-elements"
-                      ? "ai-elements"
-                      : "components"
-                  }
-                  className="mb-4"
-                />
-              )}
-            <MDX components={mdxComponents} />
-          </div>
-          <div className="hidden h-16 w-full items-center gap-2 px-4 sm:flex sm:px-0">
-            {neighbours.previous && (
-              <Button
-                variant="secondary"
-                size="sm"
-                asChild
-                className="shadow-none"
-              >
-                <Link href={neighbours.previous.url}>
-                  <IconArrowLeft /> {neighbours.previous.name}
-                </Link>
-              </Button>
-            )}
-            {neighbours.next && (
-              <Button
-                variant="secondary"
-                size="sm"
-                className="ml-auto shadow-none"
-                asChild
-              >
-                <Link href={neighbours.next.url}>
-                  {neighbours.next.name} <IconArrowRight />
-                </Link>
-              </Button>
-            )}
-          </div>
-        </div>
+            <p className="docs-description">{doc.description}</p>
+          </header>
+          <div className="typeset docs-body">{content}</div>
+          <nav className="docs-neighbours" aria-label="Previous and next pages">
+            {doc.previous && <Link href={docUrl(doc.previous.path)} rel="prev"><ArrowLeft aria-hidden /> {doc.previous.title}</Link>}
+            {doc.next && <Link href={docUrl(doc.next.path)} rel="next">{doc.next.title} <ArrowRight aria-hidden /></Link>}
+          </nav>
+        </article>
       </div>
-      <div className="sticky top-[calc(var(--header-height)+1px)] z-30 ml-auto hidden h-[90svh] w-(--sidebar-width) flex-col gap-4 overflow-hidden overscroll-none pb-8 xl:flex">
-        <div className="h-(--top-spacing) shrink-0"></div>
-        {doc.toc?.length ? (
-          <div className="flex scroll-fade scrollbar-none flex-col gap-8 overflow-y-auto px-8">
-            <DocsTableOfContents toc={doc.toc} />
-          </div>
-        ) : null}
-        <div className="hidden flex-1 flex-col gap-6 px-6 xl:flex">
-          <OpenInV0Cta />
-        </div>
-      </div>
+      <aside className="docs-page-rail"><DocsTableOfContents toc={toc} /></aside>
     </div>
   )
 }

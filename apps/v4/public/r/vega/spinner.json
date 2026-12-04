@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "spinner",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-parts"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/spinner.css",
+      "target": "@ui/vega/recipes/spinner.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  @keyframes vega-spinner-turn {\n    to {\n      rotate: 1turn;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"spinner\"] {\n      animation: vega-spinner-turn 0.8s linear infinite;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/spinner.ts",
+      "target": "@ui/spinner.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/spinner.css\";\nexport { Spinner } from \"./vega/parts/parts\";\n"
+    }
+  ]
+}

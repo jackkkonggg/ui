@@ -1,0 +1,55 @@
+@layer vega {
+  [data-slot="resizable"] {
+    min-height: 14rem;
+    border-color: var(--vega-color-border);
+    background: oklch(1 0 0 / 0.02);
+  }
+
+  [data-slot="resizable-panel"]:not(:has(> [data-slot="resizable"])) {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    color: var(--vega-color-muted-foreground);
+
+    & :is(p, ul) {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: var(--vega-color-foreground);
+    }
+  }
+
+  [data-slot="resizable-handle"] {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+  }
+
+  [data-slot="resizable-handle"] > div {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    width: 0.5rem;
+    height: 1.25rem;
+    border-radius: var(--ui-radius);
+    background: var(--vega-color-background);
+    box-shadow: inset 0 0 0 1px var(--ui-border);
+  }
+
+  [data-slot="resizable-handle"][aria-orientation="horizontal"] > div {
+    width: 1.25rem;
+    height: 0.5rem;
+  }
+
+  [data-slot="resizable-handle"]:is(:hover, [data-hovering], [data-dragging], :focus-visible) > div {
+    box-shadow: inset 0 0 0 1px var(--ui-foreground);
+  }
+
+  /* Keyboard steps glide; a pointer drag must track the pointer, so no transition
+     while the group reports data-dragging. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="resizable"]:not([data-dragging]) > [data-slot="resizable-panel"] {
+      transition: flex-basis var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);
+    }
+  }
+}

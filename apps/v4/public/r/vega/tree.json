@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tree",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/tree.css",
+      "target": "@ui/vega/recipes/tree.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"tree-label\"] {\n    color: color-mix(in oklab, var(--vega-color-foreground) 75%, transparent);\n    &:is([data-selected], [data-current]) {\n      background: oklch(1 0 0 / 0.1);\n      color: var(--vega-color-foreground);\n    }\n  }\n\n  [data-slot=\"tree-group\"] {\n    overflow: clip;\n    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:is([data-starting-style], [data-ending-style]) {\n      opacity: 0;\n    }\n  }\n\n  /* The checkbox recipe of checkbox.css, drawn with a mask because the tree's checkbox part is empty. */\n  [data-slot=\"tree-checkbox\"] {\n    display: inline-grid;\n    flex-shrink: 0;\n    place-items: center;\n    box-sizing: border-box;\n    width: 1.125rem;\n    height: 1.125rem;\n    border: 1px solid oklch(1 0 0 / 0.45);\n    border-radius: var(--ui-radius);\n    color: var(--vega-color-primary-foreground);\n\n    &:is([data-checked], [data-indeterminate]) {\n      border-color: var(--vega-color-primary);\n      background: var(--vega-color-primary);\n\n      &::after {\n        width: 0.8125rem;\n        height: 0.8125rem;\n        background: currentColor;\n        content: \"\";\n        mask: var(--ui-icon-check) center / contain no-repeat;\n      }\n    }\n\n    &[data-indeterminate]::after {\n      mask-image: var(--ui-icon-minus);\n    }\n  }\n\n  /* A loading or failed indicator shows its own icon, so it stays upright whatever the branch's state. */\n  [data-slot=\"tree-indicator\"] {\n    &[data-loading],\n    &[data-failed]:not([data-loading]) {\n      rotate: none;\n    }\n\n    &[data-failed]:not([data-loading]) {\n      color: var(--vega-color-destructive);\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"tree-indicator\"] {\n      transition: rotate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n    }\n\n    [data-slot=\"tree-group\"] {\n      height: var(--tree-group-height);\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        height var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &:is([data-starting-style], [data-ending-style]) {\n        height: 0;\n      }\n\n      &[data-ending-style] {\n        transition-duration: var(--motion-ui-transition-snap-duration);\n        transition-timing-function: var(--motion-ui-transition-snap);\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/tree.ts",
+      "target": "@ui/tree.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/tree.css\";\nexport * from \"@ui-sdk/react/tree\";\n"
+    }
+  ]
+}

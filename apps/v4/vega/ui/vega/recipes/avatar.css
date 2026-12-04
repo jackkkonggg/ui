@@ -1,0 +1,70 @@
+@layer vega {
+  [data-slot="avatar"] {
+    --vega-avatar-size: var(--vega-avatar-md-size);
+    --vega-avatar-font: var(--vega-avatar-md-font);
+
+    width: var(--vega-avatar-size);
+    height: var(--vega-avatar-size);
+    padding: 0;
+    border: 0;
+    background: var(--vega-color-surface);
+    color: var(--vega-color-foreground);
+    font: inherit;
+    font-family: var(--vega-text-mono-label-family);
+    font-size: var(--vega-avatar-font);
+    letter-spacing: var(--vega-text-mono-label-tracking);
+
+    &[data-size="sm"] {
+      --vega-avatar-size: var(--vega-avatar-sm-size);
+      --vega-avatar-font: var(--vega-avatar-sm-font);
+    }
+
+    &[data-size="lg"] {
+      --vega-avatar-size: var(--vega-avatar-lg-size);
+      --vega-avatar-font: var(--vega-avatar-lg-font);
+    }
+  }
+
+  /* The photo fades in once it has loaded, instead of popping in. The initials, which
+     render from the server, don't animate, so nothing fades on page load but the photo. */
+  [data-slot="avatar-image"] {
+    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);
+
+    @starting-style {
+      opacity: 0;
+    }
+  }
+
+  /* Watch-party stack from the docs example: avatars overlap, each ringed in the page
+     colour so the edges stay readable. */
+  [data-avatar-stack] {
+    display: flex;
+
+    & > [data-slot="avatar"] {
+      box-shadow: 0 0 0 2px var(--vega-color-background);
+      cursor: pointer;
+
+      &:not(:first-child) {
+        margin-inline-start: -0.5rem;
+      }
+
+      &:is(:hover, :focus-visible) {
+        z-index: 1;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-avatar-stack] > [data-slot="avatar"] {
+      transition: translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+
+      &:is(:hover, :focus-visible) {
+        translate: 0 calc(-1 * var(--motion-ui-travel-hover));
+      }
+
+      &:active {
+        translate: 0 0;
+      }
+    }
+  }
+}

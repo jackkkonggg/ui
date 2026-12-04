@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tooltip",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/tooltip.css",
+      "target": "@ui/vega/recipes/tooltip.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"tooltip-content\"] {\n    max-width: min(16rem, var(--available-width));\n    padding: 0.3125rem 0.5rem;\n    font-size: var(--vega-text-caption-size);\n    font-weight: 500;\n\n    /* The next tooltip in a group opens at once; it should follow, not re-animate. */\n    &[data-instant] {\n      transition: none;\n    }\n  }\n\n  [data-slot=\"tooltip-shortcut\"] {\n    margin-inline-start: 0.5rem;\n  }\n}\n"
+    },
+    {
+      "path": "ui/tooltip.ts",
+      "target": "@ui/tooltip.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/tooltip.css\";\nexport * from \"@ui-sdk/react/tooltip\";\nexport { TooltipTrigger, type TooltipTriggerProps } from \"./vega/parts/tooltip\";\n"
+    },
+    {
+      "path": "ui/vega/parts/tooltip.tsx",
+      "target": "@ui/vega/parts/tooltip.tsx",
+      "type": "registry:file",
+      "content": "import { TooltipTrigger as SdkTooltipTrigger } from \"@ui-sdk/react/tooltip\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\nexport type TooltipTriggerProps = ComponentProps<typeof SdkTooltipTrigger> & ButtonLookProps;\n\n/**\n * The element the tooltip names or describes, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing, so a trigger rendered as another element keeps\n * that element's look. A raw `data-*` you pass wins.\n */\nexport function TooltipTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: TooltipTriggerProps) {\n  return <SdkTooltipTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n"
+    }
+  ]
+}

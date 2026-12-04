@@ -1,0 +1,602 @@
+[
+  {
+    "slug": "button",
+    "title": "Button",
+    "description": "Run an action, show that it's working, and keep it reachable when disabled.",
+    "group": "Actions",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/swap-icon",
+    "usage": "import { Button } from \"@/components/ui/button\"\n\nexport function Example() {\n  return (\n    <Button href=\"/traces\" variant=\"solid\">View traces</Button>\n  )\n}"
+  },
+  {
+    "slug": "toggle",
+    "title": "Toggle",
+    "description": "Keep a button pressed, or group toggles with a shared value and arrow-key navigation.",
+    "group": "Actions",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/swap-icon",
+    "usage": "import { Toggle, ToggleIcon } from \"@/components/ui/toggle\"\nimport { Star } from \"@phosphor-icons/react/dist/ssr/Star\"\n\nfunction Example() {\n  return (\n    <Toggle aria-label=\"Star\">\n      <ToggleIcon>\n        <Star />\n      </ToggleIcon>\n    </Toggle>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "toolbar",
+    "title": "Toolbar",
+    "description": "Give buttons, toggles, menus and fields one tab stop with arrow-key navigation.",
+    "group": "Actions",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/swap-icon @vega/toggle",
+    "usage": "import { Toolbar, ToolbarButton, ToolbarSeparator } from \"@/components/ui/toolbar\"\n\nfunction Example() {\n  return (\n    <Toolbar aria-label=\"Formatting\">\n      <ToolbarButton>Undo</ToolbarButton>\n      <ToolbarButton>Redo</ToolbarButton>\n      <ToolbarSeparator />\n      <ToolbarButton>Insert Link</ToolbarButton>\n    </Toolbar>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "pagination",
+    "title": "Pagination",
+    "description": "Navigate pages with buttons, links, or your router.",
+    "group": "Actions",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  Pagination,\n  PaginationEllipsis,\n  PaginationItem,\n  PaginationLink,\n  PaginationList,\n  PaginationNext,\n  PaginationPrevious,\n} from \"@/components/ui/pagination\"\n\nfunction PageNavigation() {\n  return (\n    <Pagination aria-label=\"Pagination\" pageCount={10}>\n      <PaginationList>\n        {({ items }) => (\n          <>\n            <PaginationItem>\n              <PaginationPrevious>Previous</PaginationPrevious>\n            </PaginationItem>\n            {items.map((item) => (\n              <PaginationItem key={item}>\n                {typeof item === \"number\" ? (\n                  <PaginationLink page={item} />\n                ) : (\n                  <PaginationEllipsis />\n                )}\n              </PaginationItem>\n            ))}\n            <PaginationItem>\n              <PaginationNext>Next</PaginationNext>\n            </PaginationItem>\n          </>\n        )}\n      </PaginationList>\n    </Pagination>\n  )\n}\n\nexport { PageNavigation }"
+  },
+  {
+    "slug": "button-group",
+    "title": "Button Group",
+    "description": "Buttons, menu triggers and inputs joined into one control, sharing their borders.",
+    "group": "Actions",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button @vega/input @vega/menu",
+    "usage": "import { SkipBack } from \"@phosphor-icons/react/dist/ssr/SkipBack\"\nimport { SkipForward } from \"@phosphor-icons/react/dist/ssr/SkipForward\"\nimport { Button } from \"@/components/ui/button\"\nimport { ButtonGroup } from \"@/components/ui/button-group\"\n\nexport function Example() {\n  return (\n    <ButtonGroup aria-label=\"Episodes\">\n      <Button iconOnly aria-label=\"Previous episode\"><SkipBack /></Button>\n      <Button>Episode 4</Button>\n      <Button iconOnly aria-label=\"Next episode\"><SkipForward /></Button>\n    </ButtonGroup>\n  )\n}"
+  },
+  {
+    "slug": "breadcrumb",
+    "title": "Breadcrumb",
+    "description": "The trail of pages above the one you're on, each a link back up.",
+    "group": "Actions",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/menu",
+    "usage": "import { Breadcrumb, BreadcrumbItem, BreadcrumbLink, BreadcrumbList, BreadcrumbPage, BreadcrumbSeparator } from \"@/components/ui/breadcrumb\"\n\nexport function Example() {\n  return (\n    <Breadcrumb>\n      <BreadcrumbList>\n        <BreadcrumbItem>\n          <BreadcrumbLink href=\"/\">Home</BreadcrumbLink>\n        </BreadcrumbItem>\n        <BreadcrumbSeparator />\n        <BreadcrumbItem>\n          <BreadcrumbPage>Settings</BreadcrumbPage>\n        </BreadcrumbItem>\n      </BreadcrumbList>\n    </Breadcrumb>\n  )\n}"
+  },
+  {
+    "slug": "field",
+    "title": "Field",
+    "description": "Connect a form control to its label, description, and validation errors.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button @vega/input",
+    "usage": "import {\n  Field,\n  FieldDescription,\n  FieldError,\n  FieldLabel,\n} from \"@/components/ui/field\"\nimport { Input } from \"@/components/ui/input\"\n\nfunction UsernameField() {\n  return (\n    <Field name=\"username\">\n      <FieldLabel>Username</FieldLabel>\n      <Input autoComplete=\"username\" required />\n      <FieldDescription>This is your public name.</FieldDescription>\n      <FieldError />\n    </Field>\n  )\n}\n\nexport { UsernameField }"
+  },
+  {
+    "slug": "label",
+    "title": "Label",
+    "description": "Name any control with a label, and let a press on the label reach it.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/checkbox @vega/checkbox-mark @vega/input",
+    "usage": "import { Label } from \"@/components/ui/label\"\nimport { Radio, RadioGroup } from \"@/components/ui/radio\"\n\nfunction Plan() {\n  return (\n    <>\n      <Label htmlFor=\"plan\">Plan</Label>\n      <RadioGroup id=\"plan\" defaultValue=\"pro\">\n        <Radio value=\"free\">Free</Radio>\n        <Radio value=\"pro\">Pro</Radio>\n      </RadioGroup>\n    </>\n  )\n}\n\nexport { Plan }"
+  },
+  {
+    "slug": "input",
+    "title": "Input",
+    "description": "Enter text, add a clear button, and connect the value to your form or state.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { Input, InputClear, InputGroup } from \"@/components/ui/input\"\n\nfunction Example() {\n  return (\n    <InputGroup>\n      <Input type=\"search\" aria-label=\"Search\" />\n      <InputClear aria-label=\"Clear search\" />\n    </InputGroup>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "textarea",
+    "title": "Textarea",
+    "description": "Enter multiple lines of text, grow the field as you type, and connect it to a form.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { Textarea } from \"@/components/ui/textarea\"\n\nfunction Example() {\n  return <Textarea aria-label=\"Message\" placeholder=\"Type your message here…\" />\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "password-input",
+    "title": "Password Input",
+    "description": "Enter a password, show or hide it, and use it in a native form.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field @vega/swap-icon",
+    "usage": "import {\n  PasswordInput,\n  PasswordInputControl,\n  PasswordInputToggle,\n} from \"@/components/ui/password-input\"\n\nfunction Example() {\n  return (\n    <PasswordInput name=\"password\">\n      <PasswordInputControl aria-label=\"Password\" />\n      <PasswordInputToggle aria-label=\"Show password\">Show</PasswordInputToggle>\n    </PasswordInput>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "number-input",
+    "title": "Number Input",
+    "description": "Enter numbers, step through values, and format them for a locale.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import {\n  NumberInput,\n  NumberInputGroup,\n  NumberInputControl,\n  NumberInputDecrement,\n  NumberInputIncrement,\n} from \"@/components/ui/number-input\"\n\nfunction Example() {\n  return (\n    <NumberInput defaultValue={1} min={0}>\n      <NumberInputGroup>\n        <NumberInputDecrement aria-label=\"Decrease\">−</NumberInputDecrement>\n        <NumberInputControl aria-label=\"Quantity\" />\n        <NumberInputIncrement aria-label=\"Increase\">+</NumberInputIncrement>\n      </NumberInputGroup>\n    </NumberInput>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "otp-input",
+    "title": "OTP Input",
+    "description": "Enter a one-time code with support for pasting, autofill, and native form validation.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { OTPInput, OTPInputGroup, OTPInputSlot } from \"@/components/ui/otp-input\"\n\nfunction Example() {\n  return (\n    <OTPInput maxLength={4} aria-label=\"Verification code\">\n      <OTPInputGroup>\n        <OTPInputSlot index={0} />\n        <OTPInputSlot index={1} />\n        <OTPInputSlot index={2} />\n        <OTPInputSlot index={3} />\n      </OTPInputGroup>\n    </OTPInput>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "token-input",
+    "title": "Token Input",
+    "description": "Mix editable text with tokens for files, people, tags, and other references.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field @vega/trigger-menu",
+    "usage": "import {\n  TokenInput,\n  TokenInputEditor,\n  type TokenInputValue,\n} from \"@/components/ui/token-input\"\n\nconst draft: TokenInputValue = [\n  \"Explain \",\n  { type: \"file\", value: \"src/routes.ts\", label: \"routes.ts\" },\n]\n\nfunction Example() {\n  return (\n    <TokenInput defaultValue={draft}>\n      <TokenInputEditor aria-label=\"Prompt\" />\n    </TokenInput>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "file-input",
+    "title": "File Input",
+    "description": "Choose, drop, or paste files, validate them, and submit them with a form.",
+    "group": "Forms",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  FileInput,\n  FileInputDropzone,\n  FileInputItem,\n  FileInputItemRemove,\n  FileInputList,\n  FileInputTrigger,\n  formatFileSize,\n} from \"@/components/ui/file-input\"\nimport { X } from \"@phosphor-icons/react/dist/ssr/X\"\n\nfunction Example() {\n  return (\n    <FileInput name=\"attachments\" multiple>\n      <FileInputDropzone>\n        <p>Drag and drop files here</p>\n        <FileInputTrigger>Browse Files</FileInputTrigger>\n      </FileInputDropzone>\n      <FileInputList aria-label=\"Files\">\n        <FileInputItem>\n          {({ file }) => (\n            <>\n              <span>{file.name}</span>\n              <span>{formatFileSize(file.size)}</span>\n              <FileInputItemRemove>\n                <X aria-hidden=\"true\" />\n              </FileInputItemRemove>\n            </>\n          )}\n        </FileInputItem>\n      </FileInputList>\n    </FileInput>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "checkbox",
+    "title": "Checkbox",
+    "description": "Choose one or more options, individually or as a group.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/checkbox-mark",
+    "usage": "import { Checkbox, CheckboxIndicator } from \"@/components/ui/checkbox\"\n\nfunction Example() {\n  return (\n    <label>\n      <Checkbox>\n        <CheckboxIndicator aria-hidden=\"true\">✓</CheckboxIndicator>\n      </Checkbox>\n      Accept terms and conditions\n    </label>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "radio",
+    "title": "Radio",
+    "description": "Choose one option, move the selection with arrow keys, and submit it with a form.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { Field, FieldLabel } from \"@/components/ui/field\"\nimport { Radio, RadioGroup, RadioIndicator } from \"@/components/ui/radio\"\n\nfunction Example() {\n  return (\n    <Field>\n      <FieldLabel>Shipping speed</FieldLabel>\n      <RadioGroup defaultValue=\"standard\">\n        <label>\n          <Radio value=\"standard\">\n            <RadioIndicator />\n          </Radio>\n          Standard\n        </label>\n        <label>\n          <Radio value=\"express\">\n            <RadioIndicator />\n          </Radio>\n          Express\n        </label>\n      </RadioGroup>\n    </Field>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "switch",
+    "title": "Switch",
+    "description": "Turn a setting on or off.",
+    "group": "Forms",
+    "extraCommands": "",
+    "usage": "import { Switch, SwitchThumb } from \"@/components/ui/switch\"\n\nfunction Example() {\n  return (\n    <label>\n      Airplane mode\n      <Switch>\n        <SwitchThumb />\n      </Switch>\n    </label>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "slider",
+    "title": "Slider",
+    "description": "Adjust a number or a range with draggable thumbs and keyboard controls.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "\"use client\"\n\nimport {\n  Slider,\n  SliderValue,\n  SliderControl,\n  SliderTrack,\n  SliderIndicator,\n  SliderThumb,\n} from \"@/components/ui/slider\"\n\nfunction VolumeSlider() {\n  return (\n    <Slider defaultValue={50}>\n      <SliderValue />\n      <SliderControl>\n        <SliderTrack>\n          <SliderIndicator />\n          <SliderThumb aria-label=\"Volume\" />\n        </SliderTrack>\n      </SliderControl>\n    </Slider>\n  )\n}\n\nexport { VolumeSlider }"
+  },
+  {
+    "slug": "rating",
+    "title": "Rating",
+    "description": "Pick a score from a row of stars, whole or half, with a preview as the pointer moves over them.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { Rating, RatingItem } from \"@/components/ui/rating\"\nimport { Star } from \"@phosphor-icons/react/dist/ssr/Star\"\n\nfunction Example() {\n  return (\n    <Rating aria-label=\"Rating\" defaultValue={3}>\n      <RatingItem>\n        <Star aria-hidden=\"true\" />\n      </RatingItem>\n    </Rating>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "segmented-control",
+    "title": "Segmented Control",
+    "description": "Pick one of a few options from a row of buttons, with an indicator that slides to the choice.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import {\n  SegmentedControl,\n  SegmentedControlIndicator,\n  SegmentedControlItem,\n} from \"@/components/ui/segmented-control\"\n\nfunction Example() {\n  return (\n    <SegmentedControl aria-label=\"View\" defaultValue=\"list\">\n      <SegmentedControlIndicator />\n      <SegmentedControlItem value=\"list\">List</SegmentedControlItem>\n      <SegmentedControlItem value=\"grid\">Grid</SegmentedControlItem>\n    </SegmentedControl>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "color-picker",
+    "title": "Color Picker",
+    "description": "Choose a color by dragging across an area and along sliders, typing any CSS color, or picking a preset.",
+    "group": "Forms",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  ColorPicker,\n  ColorPickerArea,\n  ColorPickerAreaThumb,\n  ColorPickerInput,\n  ColorPickerSlider,\n  ColorPickerSliderThumb,\n} from \"@/components/ui/color-picker\"\n\nfunction BrandColor() {\n  return (\n    <ColorPicker aria-label=\"Brand color\" defaultValue=\"#0ea5e9\">\n      <ColorPickerArea>\n        <ColorPickerAreaThumb />\n      </ColorPickerArea>\n      <ColorPickerSlider channel=\"hue\">\n        <ColorPickerSliderThumb />\n      </ColorPickerSlider>\n      <ColorPickerInput aria-label=\"Hex\" />\n    </ColorPicker>\n  )\n}\n\nexport { BrandColor }"
+  },
+  {
+    "slug": "preferences",
+    "title": "Preferences",
+    "description": "Apply user preferences to data attributes so your styles can follow them.",
+    "group": "Forms",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/segmented-control",
+    "usage": "\"use client\"\n\nimport { Preferences } from \"@/components/ui/preferences\"\nimport { createPreference } from \"@ui-sdk/core\"\n\nconst view = createPreference({\n  values: [\"list\", \"grid\"],\n  defaultValue: \"list\",\n  attribute: \"data-view\",\n})\n\nfunction FileList() {\n  return (\n    <Preferences preferences={[view]}>\n      <style>{`[data-view=\"grid\"] .file-list { display: grid; grid-template-columns: 1fr 1fr; }`}</style>\n      <button type=\"button\" onClick={() => view.set(\"list\")}>List</button>\n      <button type=\"button\" onClick={() => view.set(\"grid\")}>Grid</button>\n      <ul className=\"file-list\">\n        <li>Q3 roadmap.pdf</li>\n        <li>Launch checklist.md</li>\n      </ul>\n    </Preferences>\n  )\n}\n\nexport { FileList }"
+  },
+  {
+    "slug": "calendar",
+    "title": "Calendar",
+    "description": "Choose one date, several dates, or a range from a month grid.",
+    "group": "Dates and times",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  Calendar,\n  CalendarDay,\n  CalendarGrid,\n  CalendarHeading,\n  CalendarNext,\n  CalendarPrevious,\n  CalendarWeekday,\n  CalendarWeekdays,\n  CalendarWeeks,\n} from \"@/components/ui/calendar\"\n\nfunction Example() {\n  return (\n    <Calendar defaultValue=\"2026-10-16\">\n      <CalendarPrevious />\n      <CalendarHeading />\n      <CalendarNext />\n      <CalendarGrid>\n        <CalendarWeekdays>\n          {(index) => <CalendarWeekday index={index} />}\n        </CalendarWeekdays>\n        <CalendarWeeks>\n          {(cell) => <CalendarDay value={cell.date} />}\n        </CalendarWeeks>\n      </CalendarGrid>\n    </Calendar>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "date-input",
+    "title": "Date Input",
+    "description": "Type a date one part at a time, in the order your user's language writes it.",
+    "group": "Dates and times",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { DateInput } from \"@/components/ui/date-input\"\nimport { Field, FieldLabel } from \"@/components/ui/field\"\n\nfunction Example() {\n  return (\n    <Field>\n      <FieldLabel>Start date</FieldLabel>\n      <DateInput defaultValue=\"2026-11-02\" />\n    </Field>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "date-picker",
+    "title": "Date Picker",
+    "description": "Type a date or choose one from a calendar, with support for ranges and forms.",
+    "group": "Dates and times",
+    "extraCommands": "",
+    "usage": "import {\n  DatePicker,\n  DatePickerContent,\n  DatePickerHint,\n  DatePickerInput,\n  DatePickerTrigger,\n} from \"@/components/ui/date-picker\"\n\nfunction Example() {\n  return (\n    <DatePicker defaultValue=\"2026-10-16\">\n      <DatePickerInput aria-label=\"Due date\" />\n      <DatePickerTrigger>Choose date</DatePickerTrigger>\n      <DatePickerHint />\n      <DatePickerContent />\n    </DatePicker>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "time-input",
+    "title": "Time Input",
+    "description": "Type a time one part at a time, on the clock your user's language uses.",
+    "group": "Dates and times",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import { Field, FieldLabel } from \"@/components/ui/field\"\nimport { TimeInput } from \"@/components/ui/time-input\"\n\nfunction Example() {\n  return (\n    <Field>\n      <FieldLabel>Meeting time</FieldLabel>\n      <TimeInput defaultValue=\"09:30\" />\n    </Field>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "select",
+    "title": "Select",
+    "description": "Choose one value or several from a popup list.",
+    "group": "Selection",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import {\n  Select,\n  SelectContent,\n  SelectItem,\n  SelectLabel,\n  SelectTrigger,\n  SelectValue,\n} from \"@/components/ui/select\"\n\nfunction Example() {\n  return (\n    <Select placeholder=\"Select a role\">\n      <SelectLabel>Role</SelectLabel>\n      <SelectTrigger>\n        <SelectValue />\n      </SelectTrigger>\n      <SelectContent>\n        <SelectItem value=\"viewer\">Viewer</SelectItem>\n        <SelectItem value=\"editor\">Editor</SelectItem>\n      </SelectContent>\n    </Select>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "combobox",
+    "title": "Combobox",
+    "description": "Search a list of options and choose one or several values.",
+    "group": "Selection",
+    "extraCommands": "",
+    "usage": "import {\n  Combobox,\n  ComboboxContent,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxLabel,\n  ComboboxList,\n} from \"@/components/ui/combobox\"\n\nfunction Example() {\n  return (\n    <Combobox>\n      <ComboboxLabel>Fruit</ComboboxLabel>\n      <ComboboxInput placeholder=\"Search fruits…\" />\n      <ComboboxContent>\n        <ComboboxList>\n          <ComboboxItem value=\"apple\">Apple</ComboboxItem>\n          <ComboboxItem value=\"banana\">Banana</ComboboxItem>\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "autocomplete",
+    "title": "Autocomplete",
+    "description": "Suggest text while someone types, without limiting what they can enter.",
+    "group": "Selection",
+    "extraCommands": "",
+    "usage": "import {\n  Autocomplete,\n  AutocompleteContent,\n  AutocompleteInput,\n  AutocompleteItem,\n  AutocompleteLabel,\n  AutocompleteList,\n} from \"@/components/ui/autocomplete\"\n\nfunction Example() {\n  return (\n    <Autocomplete>\n      <AutocompleteLabel>Fruit</AutocompleteLabel>\n      <AutocompleteInput placeholder=\"Type a fruit…\" />\n      <AutocompleteContent>\n        <AutocompleteList>\n          <AutocompleteItem value=\"Apple\">Apple</AutocompleteItem>\n          <AutocompleteItem value=\"Banana\">Banana</AutocompleteItem>\n        </AutocompleteList>\n      </AutocompleteContent>\n    </Autocomplete>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "listbox",
+    "title": "Listbox",
+    "description": "Choose one or several options from an always-visible list.",
+    "group": "Selection",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import {\n  Listbox,\n  ListboxItem,\n  ListboxItemIndicator,\n} from \"@/components/ui/listbox\"\n\nfunction Example() {\n  return (\n    <Listbox aria-label=\"Toppings\" defaultValue=\"basil\">\n      <ListboxItem value=\"basil\">\n        Basil\n        <ListboxItemIndicator>✓</ListboxItemIndicator>\n      </ListboxItem>\n      <ListboxItem value=\"olive\">\n        Olive\n        <ListboxItemIndicator>✓</ListboxItemIndicator>\n      </ListboxItem>\n    </Listbox>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "command",
+    "title": "Command",
+    "description": "Search commands, run actions, and open pages of more choices.",
+    "group": "Selection",
+    "extraCommands": "",
+    "usage": "import {\n  Command,\n  CommandEmpty,\n  CommandInput,\n  CommandItem,\n  CommandList,\n} from \"@/components/ui/command\"\n\nfunction Example() {\n  return (\n    <Command>\n      <CommandInput aria-label=\"Search commands\" />\n      <CommandEmpty>No commands found.</CommandEmpty>\n      <CommandList>\n        <CommandItem value=\"new-file\">New file</CommandItem>\n        <CommandItem value=\"new-folder\">New folder</CommandItem>\n      </CommandList>\n    </Command>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "tree",
+    "title": "Tree",
+    "description": "Browse a hierarchy of files, pages, or choices with expandable branches.",
+    "group": "Selection",
+    "extraCommands": "",
+    "usage": "import {\n  Tree,\n  TreeGroup,\n  TreeItem,\n  TreeItemIndicator,\n  TreeItemLabel,\n} from \"@/components/ui/tree\"\n\nfunction Example() {\n  return (\n    <Tree aria-label=\"Project files\">\n      <TreeItem value=\"src\">\n        <TreeItemLabel>\n          <TreeItemIndicator>›</TreeItemIndicator>\n          src\n        </TreeItemLabel>\n        <TreeGroup>\n          <TreeItem value=\"src/index.ts\">\n            <TreeItemLabel>index.ts</TreeItemLabel>\n          </TreeItem>\n        </TreeGroup>\n      </TreeItem>\n      <TreeItem value=\"package.json\">\n        <TreeItemLabel>package.json</TreeItemLabel>\n      </TreeItem>\n    </Tree>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "dialog",
+    "title": "Dialog",
+    "description": "Open a focused task over the page.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field @vega/input",
+    "usage": "import {\n  Dialog,\n  DialogBackdrop,\n  DialogClose,\n  DialogContent,\n  DialogDescription,\n  DialogTitle,\n  DialogTrigger,\n} from \"@/components/ui/dialog\"\n\nfunction Example() {\n  return (\n    <Dialog>\n      <DialogTrigger>Open</DialogTrigger>\n      <DialogBackdrop />\n      <DialogContent>\n        <DialogTitle>Project details</DialogTitle>\n        <DialogDescription>\n          Review the details before continuing.\n        </DialogDescription>\n        <DialogClose>Close</DialogClose>\n      </DialogContent>\n    </Dialog>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "alert-dialog",
+    "title": "Alert Dialog",
+    "description": "Ask someone to confirm an action before you continue.",
+    "group": "Overlays",
+    "extraCommands": "",
+    "usage": "import {\n  AlertDialog,\n  AlertDialogClose,\n  AlertDialogContent,\n  AlertDialogDescription,\n  AlertDialogTitle,\n  AlertDialogTrigger,\n} from \"@/components/ui/alert-dialog\"\n\nfunction Example() {\n  return (\n    <AlertDialog>\n      <AlertDialogTrigger>Delete Project</AlertDialogTrigger>\n      <AlertDialogContent>\n        <AlertDialogTitle>Delete this project?</AlertDialogTitle>\n        <AlertDialogDescription>\n          The project and its files will be deleted for everyone.\n        </AlertDialogDescription>\n        <AlertDialogClose>Cancel</AlertDialogClose>\n        <AlertDialogClose value=\"confirm\">Delete</AlertDialogClose>\n      </AlertDialogContent>\n    </AlertDialog>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "drawer",
+    "title": "Drawer",
+    "description": "A sheet you can open, drag, and resize from an edge of the screen.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/switch",
+    "usage": "import {\n  Drawer,\n  DrawerBackdrop,\n  DrawerClose,\n  DrawerContent,\n  DrawerDescription,\n  DrawerTitle,\n  DrawerTrigger,\n} from \"@/components/ui/drawer\"\n\nfunction Example() {\n  return (\n    <Drawer>\n      <DrawerTrigger>Filters</DrawerTrigger>\n      <DrawerBackdrop />\n      <DrawerContent>\n        <DrawerTitle>Filters</DrawerTitle>\n        <DrawerDescription>Narrow down the results.</DrawerDescription>\n        <DrawerClose>Done</DrawerClose>\n      </DrawerContent>\n    </Drawer>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "popover",
+    "title": "Popover",
+    "description": "Edit or explore something beside its trigger.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field @vega/input",
+    "usage": "import {\n  Popover,\n  PopoverClose,\n  PopoverContent,\n  PopoverDescription,\n  PopoverTitle,\n  PopoverTrigger,\n} from \"@/components/ui/popover\"\n\nfunction Example() {\n  return (\n    <Popover>\n      <PopoverTrigger>Share</PopoverTrigger>\n      <PopoverContent>\n        <PopoverTitle>Share this document</PopoverTitle>\n        <PopoverDescription>\n          Anyone with the link can view it.\n        </PopoverDescription>\n        <PopoverClose>Done</PopoverClose>\n      </PopoverContent>\n    </Popover>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "hover-card",
+    "title": "Hover Card",
+    "description": "Preview a link on hover or keyboard focus while keeping its normal navigation.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/avatar",
+    "usage": "import {\n  HoverCard,\n  HoverCardContent,\n  HoverCardTrigger,\n} from \"@/components/ui/hover-card\"\n\nfunction Example() {\n  return (\n    <HoverCard>\n      <HoverCardTrigger href=\"/people/hollis\">@hollis</HoverCardTrigger>\n      <HoverCardContent>\n        <p>Hollis Grant</p>\n        <p>Design engineer on the payments team.</p>\n      </HoverCardContent>\n    </HoverCard>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "tooltip",
+    "title": "Tooltip",
+    "description": "Name a control or add a short hint on hover and keyboard focus.",
+    "group": "Overlays",
+    "extraCommands": "",
+    "usage": "import { Tooltip, TooltipContent, TooltipTrigger } from \"@/components/ui/tooltip\"\n\nfunction Example() {\n  return (\n    <Tooltip>\n      <TooltipTrigger>Share</TooltipTrigger>\n      <TooltipContent>Anyone with the link can view</TooltipContent>\n    </Tooltip>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "menu",
+    "title": "Menu",
+    "description": "Choose actions and settings from a button or a context menu.",
+    "group": "Overlays",
+    "extraCommands": "",
+    "usage": "import { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/components/ui/menu\"\n\nfunction Example() {\n  return (\n    <Menu>\n      <MenuTrigger>Actions</MenuTrigger>\n      <MenuContent>\n        <MenuItem value=\"rename\">Rename</MenuItem>\n        <MenuItem value=\"duplicate\">Duplicate</MenuItem>\n      </MenuContent>\n    </Menu>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "menubar",
+    "title": "Menubar",
+    "description": "Move between an application’s menus with one tab stop.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/menu",
+    "usage": "import { Menu, MenuContent, MenuItem, MenuTrigger } from \"@/components/ui/menu\"\nimport { Menubar } from \"@/components/ui/menubar\"\n\nfunction Example() {\n  return (\n    <Menubar aria-label=\"Application\">\n      <Menu>\n        <MenuTrigger>File</MenuTrigger>\n        <MenuContent>\n          <MenuItem>New file</MenuItem>\n          <MenuItem>Open file</MenuItem>\n        </MenuContent>\n      </Menu>\n      <Menu>\n        <MenuTrigger>Edit</MenuTrigger>\n        <MenuContent>\n          <MenuItem>Undo</MenuItem>\n          <MenuItem>Redo</MenuItem>\n        </MenuContent>\n      </Menu>\n    </Menubar>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "trigger-menu",
+    "title": "Trigger Menu",
+    "description": "Opens suggestions at the caret when you type a trigger such as @, /, or #.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/field",
+    "usage": "import {\n  TriggerMenu,\n  TriggerMenuContent,\n  TriggerMenuInput,\n  TriggerMenuItem,\n  TriggerMenuList,\n} from \"@/components/ui/trigger-menu\"\n\nfunction Example() {\n  return (\n    <TriggerMenu triggers={[{ char: \"@\" }]}>\n      <TriggerMenuInput\n        aria-label=\"Message\"\n        placeholder=\"Type @ to mention someone…\"\n      />\n      <TriggerMenuContent>\n        <TriggerMenuList>\n          <TriggerMenuItem value=\"hollis\" label=\"Hollis Grant\">\n            Hollis Grant\n          </TriggerMenuItem>\n          <TriggerMenuItem value=\"ines\" label=\"Inès Moreau\">\n            Inès Moreau\n          </TriggerMenuItem>\n        </TriggerMenuList>\n      </TriggerMenuContent>\n    </TriggerMenu>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "navigation-menu",
+    "title": "Navigation Menu",
+    "description": "Groups site links into panels that open from a row of triggers.",
+    "group": "Overlays",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  NavigationMenu,\n  NavigationMenuList,\n  NavigationMenuItem,\n  NavigationMenuTrigger,\n  NavigationMenuContent,\n  NavigationMenuLink,\n  NavigationMenuViewport,\n} from \"@/components/ui/navigation-menu\"\n\nfunction Example() {\n  return (\n    <NavigationMenu aria-label=\"Main\">\n      <NavigationMenuList>\n        <NavigationMenuItem value=\"guides\">\n          <NavigationMenuTrigger>Guides</NavigationMenuTrigger>\n          <NavigationMenuContent>\n            <NavigationMenuLink href=\"/docs\">Introduction</NavigationMenuLink>\n          </NavigationMenuContent>\n        </NavigationMenuItem>\n      </NavigationMenuList>\n      <NavigationMenuViewport />\n    </NavigationMenu>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "toast",
+    "title": "Toast",
+    "description": "Show notifications with actions, timed dismissal, and screen reader announcements.",
+    "group": "Overlays",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "\"use client\"\n\nimport {\n  Toast,\n  ToastDescription,\n  ToastRegion,\n  ToastTitle,\n  toast,\n} from \"@/components/ui/toast\"\n\nfunction Example() {\n  return (\n    <>\n      <button\n        type=\"button\"\n        onClick={() =>\n          toast(\"Event created\", { description: \"Friday at 10:00 AM\" })\n        }\n      >\n        Create Event\n      </button>\n      <ToastRegion>\n        {() => (\n          <Toast>\n            <ToastTitle />\n            <ToastDescription />\n          </Toast>\n        )}\n      </ToastRegion>\n    </>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "accordion",
+    "title": "Accordion",
+    "description": "Show and hide sections of content from their headings.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "import {\n  Accordion,\n  AccordionHeader,\n  AccordionItem,\n  AccordionPanel,\n  AccordionTrigger,\n} from \"@/components/ui/accordion\"\n\nfunction Example() {\n  return (\n    <Accordion>\n      <AccordionItem value=\"shipping\">\n        <AccordionHeader>\n          <AccordionTrigger>Shipping</AccordionTrigger>\n        </AccordionHeader>\n        <AccordionPanel>Orders arrive in five to seven days.</AccordionPanel>\n      </AccordionItem>\n    </Accordion>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "collapsible",
+    "title": "Collapsible",
+    "description": "Show and hide a panel, preserve its contents, and animate its height.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "import {\n  Collapsible,\n  CollapsiblePanel,\n  CollapsibleTrigger,\n} from \"@/components/ui/collapsible\"\n\nfunction Example() {\n  return (\n    <Collapsible>\n      <CollapsibleTrigger>Order details</CollapsibleTrigger>\n      <CollapsiblePanel>2 × Linen shirt</CollapsiblePanel>\n    </Collapsible>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "tabs",
+    "title": "Tabs",
+    "description": "Switch between related panels with one tab selected at a time.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "import { Tabs, TabsList, TabsPanel, TabsTab } from \"@/components/ui/tabs\"\n\nfunction Example() {\n  return (\n    <Tabs defaultValue=\"account\">\n      <TabsList aria-label=\"Settings\">\n        <TabsTab value=\"account\">Account</TabsTab>\n        <TabsTab value=\"password\">Password</TabsTab>\n      </TabsList>\n      <TabsPanel value=\"account\">Manage your profile.</TabsPanel>\n      <TabsPanel value=\"password\">Choose a new password.</TabsPanel>\n    </Tabs>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "carousel",
+    "title": "Carousel",
+    "description": "Page through slides with native scrolling, keyboard controls, and optional rotation.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  Carousel,\n  CarouselViewport,\n  CarouselContent,\n  CarouselItem,\n  CarouselPrevious,\n  CarouselNext,\n} from \"@/components/ui/carousel\"\n\nfunction FeaturedSlides() {\n  return (\n    <Carousel aria-label=\"Featured\">\n      <CarouselViewport>\n        <CarouselContent>\n          <CarouselItem>First slide</CarouselItem>\n          <CarouselItem>Second slide</CarouselItem>\n        </CarouselContent>\n      </CarouselViewport>\n      <CarouselPrevious>Previous</CarouselPrevious>\n      <CarouselNext>Next</CarouselNext>\n    </Carousel>\n  )\n}\n\nexport { FeaturedSlides }"
+  },
+  {
+    "slug": "resizable",
+    "title": "Resizable",
+    "description": "Resize, collapse, and save panel layouts with pointer and keyboard controls.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  Resizable,\n  ResizableHandle,\n  ResizablePanel,\n} from \"@/components/ui/resizable\"\n\nfunction Example() {\n  return (\n    <Resizable>\n      <ResizablePanel defaultSize={30}>Files</ResizablePanel>\n      <ResizableHandle aria-label=\"Resize files\" />\n      <ResizablePanel>Editor</ResizablePanel>\n    </Resizable>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "scroll-area",
+    "title": "Scroll Area",
+    "description": "Add styled scrollbars, edge indicators, and follow-to-end behavior to native scrolling.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  ScrollArea,\n  ScrollAreaViewport,\n  ScrollAreaContent,\n  ScrollAreaScrollbar,\n  ScrollAreaThumb,\n} from \"@/components/ui/scroll-area\"\n\nfunction ReleaseNotes() {\n  return (\n    <ScrollArea>\n      <ScrollAreaViewport role=\"region\" aria-label=\"Release notes\">\n        <ScrollAreaContent>Content to scroll</ScrollAreaContent>\n      </ScrollAreaViewport>\n      <ScrollAreaScrollbar orientation=\"vertical\">\n        <ScrollAreaThumb />\n      </ScrollAreaScrollbar>\n    </ScrollArea>\n  )\n}\n\nexport { ReleaseNotes }"
+  },
+  {
+    "slug": "separator",
+    "title": "Separator",
+    "description": "Divide groups of content with a horizontal or vertical line.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "import { Separator } from \"@/components/ui/separator\"\n\nfunction Profile() {\n  return (\n    <section>\n      <h2>Hollis Grant</h2>\n      <Separator />\n      <p>Designs the billing and onboarding flows.</p>\n    </section>\n  )\n}\n\nexport { Profile }"
+  },
+  {
+    "slug": "card",
+    "title": "Card",
+    "description": "A surface that groups a title, its content and the actions for it.",
+    "group": "Layout and disclosure",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { Button } from \"@/components/ui/button\"\nimport { Card, CardAction, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from \"@/components/ui/card\"\n\nexport function Example() {\n  return (\n    <Card>\n      <CardHeader>\n        <CardTitle>Downloads</CardTitle>\n        <CardDescription>Saved to this device.</CardDescription>\n        <CardAction>\n          <Button size=\"sm\" variant=\"ghost\">Manage</Button>\n        </CardAction>\n      </CardHeader>\n      <CardContent>3 episodes available offline</CardContent>\n      <CardFooter>\n        <Button variant=\"solid\">Find more</Button>\n      </CardFooter>\n    </Card>\n  )\n}"
+  },
+  {
+    "slug": "sidebar",
+    "title": "Sidebar",
+    "description": "An app's main navigation down one side, which collapses to a rail of icons.",
+    "group": "Layout and disclosure",
+    "extraCommands": "",
+    "usage": "import { House } from \"@phosphor-icons/react/dist/ssr/House\"\nimport { SidebarSimple } from \"@phosphor-icons/react/dist/ssr/SidebarSimple\"\nimport { Sidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupLabel, SidebarInset, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarProvider, SidebarTrigger } from \"@/components/ui/sidebar\"\n\nexport function Example() {\n  return (\n    <SidebarProvider>\n      <Sidebar aria-label=\"Main\">\n        <SidebarContent>\n          <SidebarGroup>\n            <SidebarGroupLabel>Library</SidebarGroupLabel>\n            <SidebarMenu>\n              <SidebarMenuItem>\n                <SidebarMenuButton render={<a href=\"/\" />} aria-current=\"page\" active tooltip=\"Home\">\n                  <House aria-hidden=\"true\" />\n                  <span>Home</span>\n                </SidebarMenuButton>\n              </SidebarMenuItem>\n            </SidebarMenu>\n          </SidebarGroup>\n        </SidebarContent>\n        <SidebarFooter>\n          <SidebarTrigger iconOnly>\n            <SidebarSimple aria-hidden=\"true\" />\n          </SidebarTrigger>\n        </SidebarFooter>\n      </Sidebar>\n      <SidebarInset>Recently played</SidebarInset>\n    </SidebarProvider>\n  )\n}"
+  },
+  {
+    "slug": "page-header",
+    "title": "Page Header",
+    "description": "A page title with room for a description and actions.",
+    "group": "Layout and disclosure",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/badge @vega/button",
+    "usage": "import { Button } from \"@/components/ui/button\"\nimport { PageHeader, PageHeaderActions, PageHeaderDescription, PageHeaderTitle } from \"@/components/ui/page-header\"\n\nexport function Example() {\n  return (\n    <PageHeader>\n      <PageHeaderTitle>Overview</PageHeaderTitle>\n      <PageHeaderDescription>4 accounts · updated just now</PageHeaderDescription>\n      <PageHeaderActions>\n        <Button size=\"sm\">Export</Button>\n        <Button size=\"sm\" variant=\"solid\">New key</Button>\n      </PageHeaderActions>\n    </PageHeader>\n  )\n}"
+  },
+  {
+    "slug": "avatar",
+    "title": "Avatar",
+    "description": "Show an image with a fallback while it loads or if it fails.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { Avatar, AvatarImage, AvatarFallback } from \"@/components/ui/avatar\"\n\nexport function Example() {\n  return (\n    <Avatar>\n      <AvatarImage src=\"/ada.png\" alt=\"Ada Lovelace\" />\n      <AvatarFallback>AL</AvatarFallback>\n    </Avatar>\n  )\n}"
+  },
+  {
+    "slug": "progress",
+    "title": "Progress",
+    "description": "Show a task’s progress, or an indeterminate state while its progress is unknown.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { Progress, ProgressLabel, ProgressValue, ProgressTrack, ProgressIndicator } from \"@/components/ui/progress\"\n\nexport function Example() {\n  return (\n    <Progress value={40}>\n      <ProgressLabel />\n      <ProgressValue />\n      <ProgressTrack>\n        <ProgressIndicator />\n      </ProgressTrack>\n    </Progress>\n  )\n}"
+  },
+  {
+    "slug": "meter",
+    "title": "Meter",
+    "description": "Show a measurement within a known range, such as storage used or an account quota.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { Meter, MeterLabel, MeterValue, MeterTrack, MeterIndicator } from \"@/components/ui/meter\"\n\nexport function Example() {\n  return (\n    <Meter value={40}>\n      <MeterLabel />\n      <MeterValue />\n      <MeterTrack>\n        <MeterIndicator />\n      </MeterTrack>\n    </Meter>\n  )\n}"
+  },
+  {
+    "slug": "timeline",
+    "title": "Timeline",
+    "description": "Show dated events in order, like an activity feed, a changelog or an order's progress, with arrow keys between them.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import {\n  Timeline,\n  TimelineConnector,\n  TimelineDescription,\n  TimelineItem,\n  TimelineMarker,\n  TimelineTime,\n  TimelineTitle,\n} from \"@/components/ui/timeline\"\n\nfunction Example() {\n  return (\n    <Timeline aria-label=\"Activity\">\n      <TimelineItem>\n        <TimelineMarker />\n        <TimelineConnector />\n        <TimelineTitle>Deployed to production</TimelineTitle>\n        <TimelineTime dateTime=\"2026-11-10T14:32\">2:32 PM</TimelineTime>\n        <TimelineDescription>Version 2.4.1 is live.</TimelineDescription>\n      </TimelineItem>\n    </Timeline>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "waterfall",
+    "title": "Waterfall",
+    "description": "Show a trace or a page's requests as bars on a shared time axis, with spans that expand to show what they started.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "\"use client\"\n\nimport {\n  Waterfall,\n  WaterfallBar,\n  WaterfallRow,\n  WaterfallRowHeader,\n  type WaterfallData,\n} from \"@/components/ui/waterfall\"\n\nconst requests: WaterfallData = [\n  { value: \"document\", label: \"/\", start: 0, duration: 182 },\n  { value: \"script\", label: \"app.js\", start: 192, duration: 410 },\n]\n\nfunction Example() {\n  return (\n    <Waterfall aria-label=\"Network requests\" items={requests}>\n      {requests.map((request) => (\n        <WaterfallRow key={request.value} value={request.value}>\n          <WaterfallRowHeader>{request.label}</WaterfallRowHeader>\n          <WaterfallBar />\n        </WaterfallRow>\n      ))}\n    </Waterfall>\n  )\n}\n\nexport { Example }"
+  },
+  {
+    "slug": "image-cropper",
+    "title": "Image Cropper",
+    "description": "Choose the part of an image to keep by moving and resizing a selection, or by panning and zooming the image under it.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/segmented-control",
+    "usage": "\"use client\"\n\nimport {\n  ImageCropper,\n  ImageCropperHandle,\n  ImageCropperImage,\n  ImageCropperSelection,\n  ImageCropperViewport,\n} from \"@/components/ui/image-cropper\"\n\nfunction CoverPhoto({ src }: { src: string }) {\n  return (\n    <ImageCropper aria-label=\"Cover photo\" src={src} aspectRatio={3}>\n      <ImageCropperViewport>\n        <ImageCropperImage alt=\"Your cover photo\" />\n        <ImageCropperSelection />\n        <ImageCropperHandle position=\"nw\" />\n        <ImageCropperHandle position=\"se\" />\n      </ImageCropperViewport>\n    </ImageCropper>\n  )\n}\n\nexport { CoverPhoto }"
+  },
+  {
+    "slug": "table",
+    "title": "Table",
+    "description": "A native table with Vega's rows, mono column headings and tabular numbers.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/badge",
+    "usage": "import { Table, TableBody, TableCaption, TableCell, TableHead, TableHeader, TableRow } from \"@/components/ui/table\"\n\nexport function Example() {\n  return (\n    <Table>\n      <TableCaption>Severance, season 2</TableCaption>\n      <TableHeader>\n        <TableRow>\n          <TableHead>Title</TableHead>\n          <TableHead>Runtime</TableHead>\n        </TableRow>\n      </TableHeader>\n      <TableBody>\n        <TableRow>\n          <TableCell>Hello, Ms. Cobel</TableCell>\n          <TableCell>52 min</TableCell>\n        </TableRow>\n      </TableBody>\n    </Table>\n  )\n}"
+  },
+  {
+    "slug": "chart",
+    "title": "Chart",
+    "description": "Vega chart colors, tooltips and legends for rendering data with Recharts.",
+    "group": "Display",
+    "extraCommands": "pnpm add recharts@3.8.0",
+    "usage": "\"use client\"\n\nimport { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis } from \"recharts\"\nimport { ChartContainer, ChartLegendContent, ChartTooltipContent, type ChartConfig } from \"@/components/ui/chart\"\n\nconst week = [{ day: \"Mon\", films: 2, series: 3 }, { day: \"Tue\", films: 4, series: 1 }]\n\nconst config = {\n  films: { label: \"Films\" },\n  series: { label: \"Series\", color: \"var(--vega-color-chart-3)\" },\n} satisfies ChartConfig\n\nexport function Example() {\n  return (\n    <ChartContainer config={config} role=\"img\" aria-label=\"Hours watched this week\">\n      <ResponsiveContainer initialDimension={{ width: 480, height: 270 }}>\n        <BarChart data={week}>\n          <CartesianGrid vertical={false} />\n          <XAxis dataKey=\"day\" tickLine={false} axisLine={false} />\n          <Tooltip content={<ChartTooltipContent />} />\n          <Legend content={<ChartLegendContent />} />\n          <Bar dataKey=\"films\" fill=\"var(--color-films)\" />\n          <Bar dataKey=\"series\" fill=\"var(--color-series)\" />\n        </BarChart>\n      </ResponsiveContainer>\n    </ChartContainer>\n  )\n}"
+  },
+  {
+    "slug": "heatmap",
+    "title": "Heatmap",
+    "description": "Compare counts across two dimensions. For latency, give each time bin a column and each response-time bucket a row.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Heatmap } from \"@/components/ui/heatmap\"\n\nexport function Example() {\n  return (\n    <Heatmap\n      label=\"Request latency per minute\"\n      columns={[\"10:00\", \"10:01\", \"10:02\"]}\n      rows={[\n        { label: \"100+ ms\", values: [2, 8, null] },\n        { label: \"0–100 ms\", values: [51, 46, 49] },\n      ]}\n    />\n  )\n}"
+  },
+  {
+    "slug": "sparkline",
+    "title": "Sparkline",
+    "description": "Show how a single metric changed across evenly spaced samples. Pair the line with a Stat to give its current reading and unit.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/stat",
+    "usage": "import { Sparkline } from \"@/components/ui/sparkline\"\n\nexport function Example() {\n  return (\n    <Sparkline label=\"Requests per second over six minutes\" values={[42, 46, 45, 54, 60, 58]} />\n  )\n}"
+  },
+  {
+    "slug": "state-timeline",
+    "title": "State Timeline",
+    "description": "Show when a service changed state and how long each state lasted. Every row uses the same time window, so related outages line up.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { StateTimeline } from \"@/components/ui/state-timeline\"\n\nexport function Example() {\n  return (\n    <StateTimeline\n      label=\"API service health\"\n      start={0}\n      end={60}\n      formatTime={(minute) => `${minute}m`}\n      rows={[{\n        label: \"API\",\n        intervals: [\n          { start: 0, end: 38, label: \"Healthy\", tone: \"ready\" },\n          { start: 38, end: 46, label: \"Degraded\", tone: \"warning\" },\n          { start: 46, end: 60, label: \"Healthy\", tone: \"ready\" },\n        ],\n      }]}\n    />\n  )\n}"
+  },
+  {
+    "slug": "code-block",
+    "title": "Code Block",
+    "description": "Code, terminal output and diffs, with an optional header, line numbers and a copy button.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/highlight",
+    "usage": "import { CodeBlock, CodeBlockActions, CodeBlockContent, CodeBlockCopyButton, CodeBlockHeader, CodeBlockTitle } from \"@/components/ui/code-block\"\n\nconst output = \"Build completed in 1.4s\"\n\nexport function Example() {\n  return (\n    <CodeBlock>\n      <CodeBlockHeader>\n        <CodeBlockTitle>Terminal</CodeBlockTitle>\n        <CodeBlockActions>\n          <CodeBlockCopyButton value={output} />\n        </CodeBlockActions>\n      </CodeBlockHeader>\n      <CodeBlockContent>{output}</CodeBlockContent>\n    </CodeBlock>\n  )\n}"
+  },
+  {
+    "slug": "item",
+    "title": "Item",
+    "description": "A row of media, a title, a description and actions, for lists of devices, files or settings.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { Television } from \"@phosphor-icons/react/dist/ssr/Television\"\nimport { Button } from \"@/components/ui/button\"\nimport { Item, ItemActions, ItemContent, ItemDescription, ItemMedia, ItemTitle } from \"@/components/ui/item\"\n\nexport function Example() {\n  return (\n    <Item variant=\"outline\">\n      <ItemMedia variant=\"icon\"><Television /></ItemMedia>\n      <ItemContent>\n        <ItemTitle>Living room TV</ItemTitle>\n        <ItemDescription>Signed in since March.</ItemDescription>\n      </ItemContent>\n      <ItemActions>\n        <Button size=\"sm\">Sign out</Button>\n      </ItemActions>\n    </Item>\n  )\n}"
+  },
+  {
+    "slug": "typography",
+    "title": "Typography",
+    "description": "Vega's type roles as classes, and a container that styles plain HTML like rendered Markdown.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Typeset } from \"@/components/ui/typography\"\n\nexport function Example() {\n  return (\n    <Typeset>\n      <h2>Downloads</h2>\n      <p>Downloads play without a connection for 30 days.</p>\n    </Typeset>\n  )\n}"
+  },
+  {
+    "slug": "badge",
+    "title": "Badge",
+    "description": "A short label for a status or an attribute.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Badge } from \"@/components/ui/badge\"\n\nexport function Example() {\n  return (\n    <>\n      <Badge>New episode</Badge>\n      <Badge variant=\"solid\">4K</Badge>\n      <Badge variant=\"outline\">PG-13</Badge>\n      <Badge variant=\"destructive\">Leaving soon</Badge>\n      <Badge tone=\"ready\" dot live>Live</Badge>\n    </>\n  )\n}"
+  },
+  {
+    "slug": "kbd",
+    "title": "Kbd",
+    "description": "A key, or a combination of keys, in a shortcut.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Kbd, KbdGroup } from \"@/components/ui/kbd\"\n\nexport function Example() {\n  return (\n    <KbdGroup>\n      <Kbd>⌘</Kbd>\n      <Kbd>K</Kbd>\n    </KbdGroup>\n  )\n}"
+  },
+  {
+    "slug": "alert",
+    "title": "Alert",
+    "description": "A message about the page or a task that stays in the layout, unlike a toast.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Info } from \"@phosphor-icons/react/dist/ssr/Info\"\nimport { Alert, AlertDescription, AlertTitle } from \"@/components/ui/alert\"\n\nexport function Example() {\n  return (\n    <Alert>\n      <Info aria-hidden=\"true\" />\n      <AlertTitle>New episodes every Friday</AlertTitle>\n      <AlertDescription>Season 2 releases weekly until 21 March.</AlertDescription>\n    </Alert>\n  )\n}"
+  },
+  {
+    "slug": "empty",
+    "title": "Empty",
+    "description": "What a list, table or page shows when there is nothing in it yet, and what to do next.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { DownloadSimple } from \"@phosphor-icons/react/dist/ssr/DownloadSimple\"\nimport { Button } from \"@/components/ui/button\"\nimport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from \"@/components/ui/empty\"\n\nexport function Example() {\n  return (\n    <Empty>\n      <EmptyHeader>\n        <EmptyMedia variant=\"icon\">\n          <DownloadSimple aria-hidden=\"true\" />\n        </EmptyMedia>\n        <EmptyTitle>No downloads yet</EmptyTitle>\n        <EmptyDescription>Download a film to watch it without a connection.</EmptyDescription>\n      </EmptyHeader>\n      <EmptyContent>\n        <Button variant=\"solid\">Browse films</Button>\n      </EmptyContent>\n    </Empty>\n  )\n}"
+  },
+  {
+    "slug": "skeleton",
+    "title": "Skeleton",
+    "description": "A still placeholder in the shape of content that is loading.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Skeleton } from \"@/components/ui/skeleton\"\n\nexport function Example() {\n  return (\n    <div aria-busy=\"true\" aria-label=\"Loading episode\">\n      <Skeleton style={{ aspectRatio: \"16 / 9\" }} />\n      <Skeleton style={{ width: \"60%\", height: \"1.25rem\" }} />\n    </div>\n  )\n}"
+  },
+  {
+    "slug": "spinner",
+    "title": "Spinner",
+    "description": "Phosphor's CircleNotch, turning, for work that takes a moment.",
+    "group": "Display",
+    "extraCommands": "pnpm dlx shadcn@4.23.1 add @vega/button",
+    "usage": "import { Button } from \"@/components/ui/button\"\nimport { Spinner } from \"@/components/ui/spinner\"\n\nexport function Example() {\n  return (\n    <>\n      <Spinner aria-label=\"Loading episodes\" />\n\n      <Button disabled>\n        <Spinner aria-hidden=\"true\" />\n        Saving\n      </Button>\n    </>\n  )\n}"
+  },
+  {
+    "slug": "stat",
+    "title": "Stat",
+    "description": "A dashboard metric with a label, a value, a unit and supporting context.",
+    "group": "Display",
+    "extraCommands": "",
+    "usage": "import { Stat, StatDescription, StatGroup, StatLabel, StatUnit, StatValue } from \"@/components/ui/stat\"\n\nexport function Example() {\n  return (\n    <StatGroup>\n      <Stat>\n        <StatLabel>Routing</StatLabel>\n        <StatValue>4<StatUnit>of 5 accounts</StatUnit></StatValue>\n        <StatDescription>1 paused</StatDescription>\n      </Stat>\n      <Stat>\n        <StatLabel>Tightest window</StatLabel>\n        <StatValue tone=\"warning\">15%<StatUnit>left</StatUnit></StatValue>\n        <StatDescription>Resets in 26m</StatDescription>\n      </Stat>\n    </StatGroup>\n  )\n}"
+  }
+]

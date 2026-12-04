@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "meter",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/meter.css",
+      "target": "@ui/vega/recipes/meter.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"meter\"] {\n    row-gap: 0.625rem;\n  }\n\n  [data-slot=\"meter-value\"] {\n    align-self: center;\n    font-family: var(--vega-text-mono-label-family);\n    font-size: var(--vega-text-mono-label-size);\n    letter-spacing: var(--vega-text-mono-label-tracking);\n  }\n\n  [data-slot=\"meter-track\"] {\n    height: var(--vega-progress-meter-height);\n    border-radius: 0;\n    background: oklch(1 0 0 / 0.14);\n  }\n\n  [data-slot=\"meter\"][data-tone=\"warning\"] [data-slot=\"meter-indicator\"] {\n    background: var(--vega-color-tone-warning);\n  }\n\n  [data-slot=\"meter\"][data-tone=\"critical\"] [data-slot=\"meter-indicator\"] {\n    background: var(--vega-color-tone-critical);\n  }\n\n  [data-slot=\"meter\"][data-tone=\"off\"] [data-slot=\"meter-indicator\"] {\n    background: var(--vega-color-subtle-foreground);\n  }\n\n  /* A bar for a table cell: the reading sits in its own column, so the root drops\n     web.css's 12rem minimum and lets the cell size it. */\n  [data-slot=\"meter\"][data-variant=\"inline\"] {\n    min-width: 0;\n    row-gap: 0;\n\n    & [data-slot=\"meter-track\"] {\n      height: 6px;\n      background: var(--vega-color-track);\n    }\n  }\n\n  /* A reading that changes glides to its new level. The fade curve, not a spring, so the\n     bar never shows a level the meter doesn't hold, or runs past a full track. */\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"meter-indicator\"] {\n      transition: width var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/meter.ts",
+      "target": "@ui/meter.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/meter.css\";\nexport * from \"@ui-sdk/react/meter\";\n"
+    }
+  ]
+}

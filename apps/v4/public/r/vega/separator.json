@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "separator",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/separator.css",
+      "target": "@ui/vega/recipes/separator.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"separator\"] {\n    background: var(--vega-color-hairline);\n  }\n}\n"
+    },
+    {
+      "path": "ui/separator.ts",
+      "target": "@ui/separator.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/separator.css\";\nexport * from \"@ui-sdk/react/separator\";\n"
+    }
+  ]
+}

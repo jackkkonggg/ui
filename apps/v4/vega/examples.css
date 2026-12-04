@@ -1,0 +1,248 @@
+/* Layout and sample content for documentation previews. */
+
+/* The stack and row helpers ui-sdk's own examples use, so demos can follow them. */
+.docs-preview-stage {
+  & [data-slot="stack"] {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  & [data-slot="row"] {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem;
+
+    &:has(> [data-slot="combobox-input"] + [data-slot="combobox-trigger"]) {
+      flex-wrap: nowrap;
+      gap: 0;
+    }
+  }
+}
+
+[data-slot="carousel-item"] > [data-slot="poster"] {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.25rem;
+  aspect-ratio: 16 / 9;
+  padding: 1.25rem;
+  border: 1px solid var(--vega-color-hairline);
+  background:
+    linear-gradient(to top, oklch(0 0 0 / 0.65), transparent 60%),
+    var(--vega-gradient-placeholder);
+}
+
+[data-slot="waterfall"] {
+  width: min(40rem, 100%);
+}
+
+/* Preferences example: Vega's episode list and grid views, keyed on data-episode-view. */
+[data-episode-board] {
+  width: min(36rem, 100%);
+
+  & > [data-slot="row"] {
+    justify-content: space-between;
+  }
+
+  & h3 {
+    margin: 0;
+  }
+
+  & [data-slot="segmented-control-item"] {
+    width: calc(var(--vega-segmented-height) - 6px);
+    padding-inline: 0;
+  }
+}
+
+[data-slot="episodes"] {
+  display: grid;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    display: grid;
+    grid-template-columns: 2rem 7rem minmax(0, 1fr);
+    grid-template-areas: "number still text";
+    gap: 1rem;
+    align-items: center;
+    padding: 0.625rem 0.75rem;
+    border-block-end: 1px solid oklch(1 0 0 / 0.08);
+  }
+}
+
+[data-slot="episode-number"] {
+  grid-area: number;
+  color: oklch(1 0 0 / 0.4);
+  font-family: var(--ui-font-mono);
+  font-size: 1.125rem;
+  font-weight: 700;
+  text-align: center;
+}
+
+[data-slot="episode-still"] {
+  grid-area: still;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--vega-color-hairline-soft);
+  background: var(--vega-gradient-placeholder);
+}
+
+[data-slot="episode-text"] {
+  display: flex;
+  grid-area: text;
+  flex-direction: column;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+[data-slot="episode-title"] {
+  overflow: hidden;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+[data-slot="episode-meta"] {
+  color: var(--vega-color-muted-foreground);
+  font-size: var(--vega-text-body-sm-size);
+}
+
+/* Grid: the number and title sit over the still, as on Vega's episode cards. */
+[data-episode-view="grid"] [data-slot="episodes"] {
+  grid-template-columns: repeat(auto-fill, minmax(min(13rem, 100%), 1fr));
+  gap: 0.75rem;
+
+  & > li {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "still still";
+    align-items: end;
+    padding: 0;
+    border: 0;
+  }
+
+  & [data-slot="episode-still"] {
+    background:
+      linear-gradient(to top, oklch(0 0 0 / 0.7), transparent 65%),
+      var(--vega-gradient-placeholder);
+  }
+
+  & [data-slot="episode-number"] {
+    grid-area: still;
+    z-index: 1;
+    padding: 0 0 0.625rem 0.875rem;
+    color: var(--vega-color-foreground);
+    font-size: 2rem;
+    line-height: 1;
+    letter-spacing: -0.04em;
+    text-align: start;
+  }
+
+  & [data-slot="episode-text"] {
+    grid-area: still;
+    align-items: flex-end;
+    padding: 0 0.875rem 0.625rem 4.5rem;
+    text-align: end;
+  }
+
+  & [data-slot="episode-meta"] {
+    font-size: 0.75rem;
+  }
+}
+
+/* Scroll Area demo: the season's episodes, title and runtime per row. */
+[data-episode-list] {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+
+  & > li {
+    display: flex;
+    justify-content: space-between;
+    padding-block: 0.5rem;
+    border-bottom: 1px solid var(--vega-color-hairline);
+    color: var(--vega-color-foreground);
+
+    & > :last-child {
+      color: var(--vega-color-muted-foreground);
+      font-family: var(--ui-font-mono);
+      font-size: var(--vega-text-caption-size);
+    }
+  }
+}
+
+/* Vega parts demos: a readable width, wider for tables and charts. */
+[data-part-demo] {
+  box-sizing: border-box;
+  width: min(26rem, 100%);
+}
+
+[data-part-demo="wide"],
+[data-part-demo="sidebar"] {
+  width: min(36rem, 100%);
+}
+
+/* Demos that show a few examples, one under another. */
+[data-demo-stack] {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1rem;
+}
+
+/* Wide enough for the stat strip's one-row layout, which starts at 40rem. */
+[data-part-demo="stat"] {
+  width: min(48rem, 100%);
+}
+
+/* A page header is a size container, so it can't shrink to fit the stack. */
+[data-demo-stack] > [data-slot="page-header"] {
+  align-self: stretch;
+}
+
+/* The sidebar demo is a small app frame rather than the whole viewport. */
+[data-part-demo="sidebar"] {
+  height: 18rem;
+  overflow: hidden;
+  border: 1px solid var(--vega-color-hairline);
+
+  & [data-slot="sidebar"] {
+    height: 100%;
+    min-height: 0;
+  }
+
+  & [data-slot="sidebar-panel"] {
+    height: 100%;
+  }
+
+  & [data-slot="sidebar-inset"] {
+    padding: 1rem 1.5rem;
+
+    & h2 {
+      margin: 0;
+    }
+  }
+}
+
+/* Kbd demo: the player's shortcuts, action and keys per row. */
+[data-shortcut-list] {
+  display: grid;
+  gap: 0.75rem;
+  margin: 0;
+
+  & > div {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+  }
+
+  & dt {
+    color: var(--vega-color-muted-foreground);
+  }
+
+  & dd {
+    margin: 0;
+  }
+}

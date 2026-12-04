@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "label",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/label.css",
+      "target": "@ui/vega/recipes/label.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"label\"] {\n    color: var(--vega-color-foreground);\n    font-size: var(--vega-text-body-sm-size);\n    font-weight: 500;\n  }\n}\n"
+    },
+    {
+      "path": "ui/label.ts",
+      "target": "@ui/label.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/label.css\";\nexport * from \"@ui-sdk/react/label\";\n"
+    }
+  ]
+}

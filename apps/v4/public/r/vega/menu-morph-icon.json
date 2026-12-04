@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menu-morph-icon",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/menu-morph-icon.ts",
+      "target": "@ui/menu-morph-icon.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nexport { MenuMorphIcon } from \"./vega/parts/menu-morph-icon\";\n"
+    },
+    {
+      "path": "ui/vega/parts/menu-morph-icon.tsx",
+      "target": "@ui/vega/parts/menu-morph-icon.tsx",
+      "type": "registry:file",
+      "content": "/**\n * Phosphor's List icon drawn as three strokes, so it can morph into Phosphor's X when its\n * parent has `data-open` (see motion.css). Geometry and stroke match the regular weight.\n */\nexport function MenuMorphIcon() {\n  return (\n    <svg\n      data-slot=\"menu-morph-icon\"\n      viewBox=\"0 0 256 256\"\n      width=\"1em\"\n      height=\"1em\"\n      fill=\"none\"\n      stroke=\"currentColor\"\n      strokeWidth={16}\n      strokeLinecap=\"round\"\n      aria-hidden=\"true\"\n    >\n      <line data-line=\"top\" x1={40} y1={64} x2={216} y2={64} />\n      <line data-line=\"middle\" x1={40} y1={128} x2={216} y2={128} />\n      <line data-line=\"bottom\" x1={40} y1={192} x2={216} y2={192} />\n    </svg>\n  );\n}\n"
+    }
+  ]
+}

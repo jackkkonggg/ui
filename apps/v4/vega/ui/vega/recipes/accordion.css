@@ -1,0 +1,63 @@
+@layer vega {
+  [data-slot="accordion-trigger"] {
+    min-height: var(--vega-dimension-control);
+    font-size: var(--vega-text-body-size);
+    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &:hover {
+      color: color-mix(in oklab, var(--vega-color-foreground) 80%, transparent);
+    }
+  }
+
+  /* The measured --accordion-panel-height leaves out the panel's own padding, so the
+     spacing lives on the content instead of jumping in when the animation ends. */
+  [data-slot="accordion-panel"] {
+    overflow: hidden;
+    padding-block-end: 0;
+    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    & > p {
+      margin: 0;
+      padding-block-end: 1rem;
+    }
+
+    &:is([data-starting-style], [data-ending-style]) {
+      opacity: 0;
+    }
+
+    /* Panels without a paragraph get the same bottom space, so the next trigger doesn't sit on the text. */
+    &:not(:has(> p))::after {
+      display: block;
+      height: 1rem;
+      content: "";
+    }
+  }
+
+  /* An icon in the trigger flips like the built-in chevron, which only applies without one. */
+  [data-slot="accordion-trigger"][data-open] > svg {
+    rotate: 180deg;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="accordion-trigger"]::after,
+    [data-slot="accordion-trigger"] > svg {
+      transition: rotate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+    }
+
+    [data-slot="accordion-panel"] {
+      height: var(--accordion-panel-height);
+      transition:
+        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+        height var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+
+      &:is([data-starting-style], [data-ending-style]) {
+        height: 0;
+      }
+
+      &[data-ending-style] {
+        transition-duration: var(--motion-ui-transition-snap-duration);
+        transition-timing-function: var(--motion-ui-transition-snap);
+      }
+    }
+  }
+}

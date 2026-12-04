@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "otp-input",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/otp-input.css",
+      "target": "@ui/vega/recipes/otp-input.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"otp-input\"] {\n    &[data-size=\"sm\"] {\n      --vega-otp-size: var(--vega-otp-sm-size);\n      --vega-otp-font: var(--vega-otp-sm-font);\n    }\n\n    &[data-size=\"lg\"] {\n      --vega-otp-size: var(--vega-otp-lg-size);\n      --vega-otp-font: var(--vega-otp-lg-font);\n    }\n  }\n\n  [data-slot=\"otp-input-slot\"] {\n    width: var(--vega-otp-size, var(--vega-otp-md-size));\n    height: var(--vega-otp-size, var(--vega-otp-md-size));\n    background: oklch(1 0 0 / 0.07);\n    font-family: var(--ui-font-mono);\n    font-size: var(--vega-otp-font, var(--vega-otp-md-font));\n    transition:\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    /* Neighbouring slots overlap by 1px (web.css), so a translucent border would draw twice\n       where they meet and look brighter. These opaque colours match the composited look:\n       14% white over the 7% fill at rest, 45% over 10% when active. */\n    border-color: color-mix(in srgb, white 20%, var(--vega-color-background));\n\n    &[data-active] {\n      border-color: color-mix(in srgb, white 50.5%, var(--vega-color-background));\n      background: oklch(1 0 0 / 0.1);\n    }\n\n    &[data-fake-caret]:empty::after {\n      height: 1.25em;\n    }\n  }\n\n  [data-slot=\"otp-input\"]:has([aria-invalid=\"true\"]) [data-slot=\"otp-input-slot\"] {\n    border-color: var(--vega-color-destructive);\n  }\n\n  @keyframes vega-otp-fill {\n    from {\n      scale: 0.88;\n    }\n  }\n\n  @keyframes vega-caret-blink {\n    50% {\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"otp-input-slot\"][data-filled] {\n      animation: vega-otp-fill var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n    }\n\n    [data-slot=\"otp-input-slot\"][data-fake-caret]:empty::after {\n      animation: vega-caret-blink 1s steps(1) infinite;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/otp-input.ts",
+      "target": "@ui/otp-input.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/otp-input.css\";\nexport * from \"@ui-sdk/react/otp-input\";\nexport { OTPInput, type OTPInputProps } from \"./vega/parts/otp-input\";\n"
+    },
+    {
+      "path": "ui/vega/parts/otp-input.tsx",
+      "target": "@ui/vega/parts/otp-input.tsx",
+      "type": "registry:file",
+      "content": "import { OTPInput as SdkOTPInput } from \"@ui-sdk/react/otp-input\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type OTPInputProps = ComponentProps<typeof SdkOTPInput> & {\n  /** Default \"md\": 44px slots. \"sm\" is 36px and \"lg\" 52px, on the OTP input's own scale (`--vega-otp-{sm,md,lg}-size`). */\n  size?: ControlSize;\n};\n\n/** ui-sdk's OTPInput, with a typed `size` that writes `data-size` on the root. */\nexport function OTPInput({ size, ...props }: OTPInputProps) {\n  return <SdkOTPInput {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,50 @@
+@layer vega {
+  [data-slot="meter"] {
+    row-gap: 0.625rem;
+  }
+
+  [data-slot="meter-value"] {
+    align-self: center;
+    font-family: var(--vega-text-mono-label-family);
+    font-size: var(--vega-text-mono-label-size);
+    letter-spacing: var(--vega-text-mono-label-tracking);
+  }
+
+  [data-slot="meter-track"] {
+    height: var(--vega-progress-meter-height);
+    border-radius: 0;
+    background: oklch(1 0 0 / 0.14);
+  }
+
+  [data-slot="meter"][data-tone="warning"] [data-slot="meter-indicator"] {
+    background: var(--vega-color-tone-warning);
+  }
+
+  [data-slot="meter"][data-tone="critical"] [data-slot="meter-indicator"] {
+    background: var(--vega-color-tone-critical);
+  }
+
+  [data-slot="meter"][data-tone="off"] [data-slot="meter-indicator"] {
+    background: var(--vega-color-subtle-foreground);
+  }
+
+  /* A bar for a table cell: the reading sits in its own column, so the root drops
+     web.css's 12rem minimum and lets the cell size it. */
+  [data-slot="meter"][data-variant="inline"] {
+    min-width: 0;
+    row-gap: 0;
+
+    & [data-slot="meter-track"] {
+      height: 6px;
+      background: var(--vega-color-track);
+    }
+  }
+
+  /* A reading that changes glides to its new level. The fade curve, not a spring, so the
+     bar never shows a level the meter doesn't hold, or runs past a full track. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="meter-indicator"] {
+      transition: width var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);
+    }
+  }
+}

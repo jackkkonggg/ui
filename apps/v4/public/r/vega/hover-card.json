@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "hover-card",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/hover-card.css",
+      "target": "@ui/vega/recipes/hover-card.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n}\n"
+    },
+    {
+      "path": "ui/hover-card.ts",
+      "target": "@ui/hover-card.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/hover-card.css\";\nexport * from \"@ui-sdk/react/hover-card\";\n"
+    }
+  ]
+}

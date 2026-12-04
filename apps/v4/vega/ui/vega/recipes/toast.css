@@ -1,0 +1,106 @@
+@layer vega {
+  /* A stack in the corner, after the recipe in ui-sdk's Toast docs: the newest toast
+     in front, older ones peeking behind it, fanned out while the stack is expanded. */
+  [data-slot="toast-region"] {
+    --vega-toast-peek: var(--motion-ui-travel-float);
+    width: min(22rem, calc(100vw - 2rem));
+    height: var(--toast-front-height);
+    transition: height var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+
+    &[data-expanded] {
+      height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * var(--vega-toast-peek));
+    }
+  }
+
+  [data-slot="toast"] {
+    --y: calc(var(--toast-index) * -1 * var(--vega-toast-peek));
+    position: absolute;
+    inset-inline: 0;
+    bottom: 0;
+    z-index: calc(100 - var(--toast-index));
+    overflow: hidden;
+    height: var(--toast-height);
+    padding: 1rem 1.125rem;
+    border-color: var(--vega-color-input);
+    background: var(--vega-color-elevated);
+    box-shadow: var(--vega-shadow-elevation-toast);
+    translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));
+    scale: calc(1 - var(--toast-index) * 0.05);
+    user-select: none;
+    transition-property: translate, scale, opacity, height;
+    transition-duration: var(--motion-ui-transition-ui-spring-duration);
+    transition-timing-function: var(--motion-ui-transition-ui-spring);
+
+    &:not([data-front], [data-expanded]) {
+      height: var(--toast-front-height);
+    }
+
+    &[data-expanded] {
+      --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * var(--vega-toast-peek)));
+      scale: 1;
+    }
+
+    &[data-starting-style] {
+      transition: none;
+    }
+
+    &[data-starting-style][data-front] {
+      --y: 100%;
+    }
+
+    &:is([data-starting-style]:not([data-front]), [data-ending-style]) {
+      opacity: 0;
+    }
+
+    &[data-ending-style] {
+      transition-duration: var(--motion-ui-transition-snap-duration);
+      transition-timing-function: var(--motion-ui-transition-snap);
+    }
+
+    &[data-swiping] {
+      transition: none;
+    }
+
+    & [data-slot="stack"] {
+      display: flex;
+      flex: 1 1 0;
+      flex-direction: column;
+      gap: 0.125rem;
+      min-width: 0;
+    }
+  }
+
+  [data-slot="toast-region"][data-side="top"] [data-slot="toast"] {
+    top: 0;
+    bottom: auto;
+    --y: calc(var(--toast-index) * var(--vega-toast-peek));
+
+    &[data-expanded] {
+      --y: calc(var(--toast-offset) + var(--toast-index) * var(--vega-toast-peek));
+    }
+
+    &[data-starting-style][data-front] {
+      --y: -100%;
+    }
+  }
+
+  /* A text close ("Dismiss") is a text button; ui-sdk's icon button and its X mask are for icon-only closes. */
+  [data-slot="toast-close"]:not(:has(svg)) {
+    width: auto;
+    padding-inline: 0.5rem;
+
+    &::before {
+      content: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-slot="toast-region"] {
+      transition: none;
+    }
+
+    [data-slot="toast"] {
+      transition-property: opacity;
+    }
+  }
+}

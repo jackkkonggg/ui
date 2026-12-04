@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "rating",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/rating.css",
+      "target": "@ui/vega/recipes/rating.css",
+      "type": "registry:file",
+      "content": "/* Registered so the star fill and colour interpolate; unregistered custom properties\n   swap in one frame. ui-sdk writes --rating-fill as a number from 0 to 1. */\n@property --rating-fill {\n  syntax: \"<number>\";\n  inherits: true;\n  initial-value: 0;\n}\n\n@property --ui-rating-color {\n  syntax: \"<color>\";\n  inherits: true;\n  initial-value: transparent;\n}\n\n@layer vega {\n  [data-slot=\"rating\"] {\n    gap: 0.25rem;\n  }\n\n  [data-slot=\"rating-item\"] {\n    --ui-rating-color: var(--vega-color-primary);\n    width: 1.5rem;\n    height: 1.5rem;\n    transition:\n      --rating-fill var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      --ui-rating-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &[data-highlighted] {\n      --ui-rating-color: color-mix(in oklab, var(--vega-color-primary) 70%, transparent);\n    }\n\n    &::before {\n      background: linear-gradient(\n        var(--ui-rating-direction),\n        var(--ui-rating-color) calc(var(--rating-fill, 0) * 100%),\n        oklch(1 0 0 / 0.22) 0\n      );\n    }\n  }\n\n  [data-slot=\"rating\"][data-readonly] [data-slot=\"rating-item\"] {\n    width: 1rem;\n    height: 1rem;\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"rating-item\"] {\n      transition:\n        --rating-fill var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        --ui-rating-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n    }\n\n    [data-slot=\"rating\"]:not([data-readonly], [data-disabled]) [data-slot=\"rating-item\"]:active {\n      scale: 0.85;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/rating.ts",
+      "target": "@ui/rating.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/rating.css\";\nexport * from \"@ui-sdk/react/rating\";\n"
+    }
+  ]
+}

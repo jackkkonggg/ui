@@ -1,0 +1,28 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "typography",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/typography.css",
+      "target": "@ui/vega/recipes/typography.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* Plain HTML inside a typeset, like rendered Markdown, in Vega's type roles. The scope stops\n     at any component inside it, so a card, a table or a code block keeps its own look. */\n  [data-slot=\"typeset\"] {\n    --vega-typeset-flow: 1rem;\n\n    color: var(--vega-color-foreground);\n    font-size: var(--vega-text-body-size);\n    line-height: var(--vega-text-body-line-height);\n    overflow-wrap: break-word;\n\n    & > :first-child {\n      margin-block-start: 0;\n    }\n\n    & > :last-child {\n      margin-block-end: 0;\n    }\n  }\n\n  @scope ([data-slot=\"typeset\"]) to ([data-slot]:not([data-slot=\"typeset\"])) {\n    :where(p, ul, ol, blockquote, table, pre, figure, hr) {\n      margin-block: var(--vega-typeset-flow);\n    }\n\n    :where(h1, h2, h3, h4) {\n      margin-block: calc(var(--vega-typeset-flow) * 2) var(--vega-typeset-flow);\n      font-family: var(--vega-text-heading-family);\n      text-wrap: balance;\n    }\n\n    :where(h1) {\n      font-size: var(--vega-text-page-title-size);\n      font-weight: var(--vega-text-page-title-weight);\n      letter-spacing: var(--vega-text-page-title-tracking);\n      line-height: var(--vega-text-page-title-line-height);\n    }\n\n    :where(h2) {\n      padding-block-end: 0.5rem;\n      border-block-end: 1px solid var(--vega-color-hairline);\n      font-size: var(--vega-text-panel-title-size);\n      font-weight: var(--vega-text-panel-title-weight);\n      letter-spacing: var(--vega-text-panel-title-tracking);\n      line-height: var(--vega-text-panel-title-line-height);\n    }\n\n    :where(h3) {\n      font-size: var(--vega-text-heading-size);\n      font-weight: var(--vega-text-heading-weight);\n      letter-spacing: var(--vega-text-heading-tracking);\n      line-height: var(--vega-text-heading-line-height);\n    }\n\n    :where(h4) {\n      font-size: var(--vega-text-body-lg-size);\n      font-weight: 600;\n      line-height: var(--vega-text-body-lg-line-height);\n    }\n\n    :where(h1, h2, h3, h4) + :where(*) {\n      margin-block-start: 0;\n    }\n\n    :where(ul, ol) {\n      padding-inline-start: 1.5rem;\n    }\n\n    :where(li) + :where(li),\n    :where(li) > :where(ul, ol) {\n      margin-block-start: 0.5rem;\n    }\n\n    :where(li)::marker {\n      color: var(--vega-color-muted-foreground);\n    }\n\n    :where(blockquote) {\n      margin-inline: 0;\n      padding-inline-start: 1.25rem;\n      border-inline-start: 2px solid var(--vega-color-input);\n      color: var(--vega-color-muted-foreground);\n    }\n\n    :where(strong, b) {\n      font-weight: 600;\n    }\n\n    :where(code) {\n      font-family: var(--vega-font-code);\n      font-size: 0.875em;\n    }\n\n    :where(pre) {\n      overflow-x: auto;\n      padding: 1rem;\n      border: 1px solid var(--vega-color-hairline);\n      border-radius: var(--ui-radius);\n      background: var(--vega-color-nested);\n      font-family: var(--vega-font-code);\n      font-size: var(--vega-text-body-sm-size);\n      line-height: 1.7;\n\n      & :where(code) {\n        padding: 0;\n        background: none;\n        font-size: inherit;\n      }\n    }\n\n    :where(table) {\n      display: block;\n      width: max-content;\n      max-width: 100%;\n      overflow-x: auto;\n      border-collapse: collapse;\n      font-size: var(--vega-text-body-sm-size);\n    }\n\n    :where(th, td) {\n      padding: 0.5rem 1rem;\n      border: 1px solid var(--vega-color-hairline);\n      text-align: start;\n    }\n\n    :where(th) {\n      font-weight: 600;\n    }\n\n    :where(img, video) {\n      max-width: 100%;\n      height: auto;\n    }\n\n    :where(hr) {\n      margin-block: calc(var(--vega-typeset-flow) * 2);\n      background: var(--vega-color-hairline);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/typography.ts",
+      "target": "@ui/typography.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/typography.css\";\nexport * from \"./vega/parts/typography\";\n"
+    },
+    {
+      "path": "ui/vega/parts/typography.tsx",
+      "target": "@ui/vega/parts/typography.tsx",
+      "type": "registry:file",
+      "content": "import { renderElement, type PartProps } from \"@ui-sdk/react/primitive\";\n\n/**\n * Styles the plain HTML inside it, like rendered Markdown: headings, paragraphs, lists, quotes,\n * tables and inline code, in Vega's type roles. Components inside it keep their own look.\n */\nexport function Typeset({ render, ...props }: PartProps<\"div\">) {\n  return renderElement(\"div\", { \"data-slot\": \"typeset\", ...props }, render);\n}\n"
+    }
+  ]
+}

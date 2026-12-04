@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "menubar",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/menubar.css",
+      "target": "@ui/vega/recipes/menubar.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* Menubar sizes name the plate (34/40/46) on their own scale, not the row controls'. */\n  [data-slot=\"menubar\"] {\n    --vega-menubar-trigger-height: var(--vega-menubar-md-trigger-height);\n    --vega-menubar-padding-x: var(--vega-menubar-md-padding-x);\n\n    gap: 0;\n    padding: 0.1875rem;\n    border-color: var(--vega-color-border);\n    background: transparent;\n\n    & [data-slot=\"menu-trigger\"]:not([data-slot=\"menu-content\"] *) {\n      height: var(--vega-menubar-trigger-height);\n      padding-inline: var(--vega-menubar-padding-x);\n      background: transparent;\n      color: color-mix(in oklab, var(--vega-color-foreground) 75%, transparent);\n\n      &:hover {\n        background: oklch(1 0 0 / var(--vega-hud-hover-opacity));\n      }\n\n      &:hover,\n      &[data-open] {\n        color: var(--vega-color-foreground);\n      }\n\n      &[data-open] {\n        background: oklch(1 0 0 / 0.1);\n      }\n    }\n  }\n\n  [data-slot=\"menubar\"][data-size=\"sm\"] {\n    --vega-menubar-trigger-height: var(--vega-menubar-sm-trigger-height);\n    --vega-menubar-padding-x: var(--vega-menubar-sm-padding-x);\n  }\n\n  [data-slot=\"menubar\"][data-size=\"lg\"] {\n    --vega-menubar-trigger-height: var(--vega-menubar-lg-trigger-height);\n    --vega-menubar-padding-x: var(--vega-menubar-lg-padding-x);\n\n    & [data-slot=\"menu-trigger\"]:not([data-slot=\"menu-content\"] *) {\n      font-size: var(--vega-menubar-lg-font);\n    }\n  }\n\n  [data-slot=\"menubar\"][data-orientation=\"vertical\"] {\n    flex-direction: column;\n    align-items: stretch;\n\n    & [data-slot=\"menu-trigger\"]:not([data-slot=\"menu-content\"] *) {\n      justify-content: flex-start;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/menubar.ts",
+      "target": "@ui/menubar.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/menubar.css\";\nexport * from \"@ui-sdk/react/menubar\";\nexport { Menubar, type MenubarProps } from \"./vega/parts/menubar\";\n"
+    },
+    {
+      "path": "ui/vega/parts/menubar.tsx",
+      "target": "@ui/vega/parts/menubar.tsx",
+      "type": "registry:file",
+      "content": "import { Menubar as SdkMenubar } from \"@ui-sdk/react/menubar\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type MenubarProps = ComponentProps<typeof SdkMenubar> & {\n  /**\n   * The plate's step on the menubar's own scale: plates 34, 40 (default \"md\") and 46px, with\n   * triggers 26, 32 and 38px, set by `--vega-menubar-{sm,md,lg}-*`. It lines up with a toolbar\n   * of the same size, not with the row controls' 32/38/44. A trigger's own `size` and `variant`\n   * do nothing here.\n   */\n  size?: ControlSize;\n};\n\n/** ui-sdk's menubar, with a typed `size` that writes `data-size`. A raw `data-size` wins. */\nexport function Menubar({ size, ...props }: MenubarProps) {\n  return <SdkMenubar {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

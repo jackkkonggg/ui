@@ -1,0 +1,47 @@
+@layer vega {
+  [data-slot="date-input"] {
+    height: var(--vega-field-height);
+    padding-inline: 0.75rem;
+    background: oklch(1 0 0 / 0.07);
+    transition:
+      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      outline-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &:has(:focus-visible) {
+      background: oklch(1 0 0 / 0.1);
+    }
+
+    &[data-size="sm"],
+    :where([data-slot="button-group"][data-size="sm"]) > &:not([data-size]) {
+      --vega-field-height: var(--vega-control-sm-height);
+      padding-inline: 0.625rem;
+    }
+
+    &[data-size="lg"],
+    :where([data-slot="button-group"][data-size="lg"]) > &:not([data-size]) {
+      --vega-field-height: var(--vega-control-lg-height);
+      padding-inline: 1rem;
+    }
+  }
+
+  [data-slot="date-input-segment"]:not([data-type="literal"]) {
+    transition:
+      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+  }
+
+  /* The focused segment's fill settles in as focus steps between segments, so the
+     eye can follow it. It runs only on focus, never when the page loads. */
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="date-input-segment"]:not([data-type="literal"]):focus {
+      animation: vega-date-input-segment-focus var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);
+    }
+  }
+
+  @keyframes vega-date-input-segment-focus {
+    from {
+      scale: 0.85;
+    }
+  }
+}

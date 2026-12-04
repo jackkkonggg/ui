@@ -1,0 +1,10 @@
+@layer vega {
+  :is([data-slot="popover-content"], [data-slot="hover-card-content"]) {
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+
+  [data-slot="popover-title"] {
+    font-size: var(--vega-text-body-size);
+  }
+}

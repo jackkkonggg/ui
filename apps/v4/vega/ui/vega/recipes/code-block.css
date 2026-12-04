@@ -1,0 +1,230 @@
+@layer vega {
+  [data-slot="code-block"] {
+    --vega-code-block-padding: 1rem;
+
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--vega-color-hairline);
+    border-radius: var(--ui-radius);
+    background: var(--vega-color-nested);
+    color: var(--vega-color-foreground);
+    font-size: var(--vega-text-body-sm-size);
+
+    &:is([data-density="sm"], [data-size="sm"]) {
+      --vega-code-block-padding: 0.75rem;
+
+      font-size: var(--vega-text-caption-size);
+    }
+
+    &[data-variant="destructive"] {
+      border-color: color-mix(in oklab, var(--vega-color-destructive) 40%, transparent);
+      color: color-mix(in oklab, var(--vega-color-destructive) 70%, var(--vega-color-foreground));
+    }
+
+    /* The code takes focus to scroll; ring the whole block instead of the clipped pre. */
+    &:has(> [data-slot="code-block-content"]:focus-visible) {
+      border-color: var(--ui-ring-border);
+      outline: 2px solid var(--ui-ring);
+    }
+  }
+
+  :is([data-slot="code-block-header"], [data-slot="code-block-footer"]) {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.5rem;
+    min-width: 0;
+    padding-inline: var(--vega-code-block-padding);
+    color: var(--vega-color-muted-foreground);
+  }
+
+  [data-slot="code-block-header"] {
+    min-height: 2.75rem;
+    border-block-end: 1px solid var(--vega-color-hairline);
+
+    [data-slot="code-block"]:is([data-density="sm"], [data-size="sm"]) > & {
+      min-height: 2.25rem;
+    }
+
+    [data-slot="code-block"][data-variant="destructive"] > & {
+      border-color: color-mix(in oklab, var(--vega-color-destructive) 25%, transparent);
+      color: inherit;
+    }
+  }
+
+  [data-slot="code-block-footer"] {
+    padding-block: 0.5rem;
+  }
+
+  [data-slot="code-block-title"] {
+    min-width: 0;
+    overflow: hidden;
+    color: var(--vega-color-foreground);
+    font-size: var(--vega-text-body-sm-size);
+    font-weight: 500;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+
+    [data-slot="code-block"]:is([data-density="sm"], [data-size="sm"]) & {
+      font-size: var(--vega-text-caption-size);
+    }
+
+    [data-slot="code-block"][data-variant="destructive"] & {
+      color: inherit;
+    }
+
+    & > svg {
+      width: 0.875rem;
+      height: 0.875rem;
+      margin-inline-end: 0.375rem;
+      vertical-align: -0.125em;
+    }
+  }
+
+  [data-slot="code-block-actions"] {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    gap: 0.25rem;
+    margin-inline: auto calc(var(--vega-code-block-padding) * -0.5);
+
+    /* Without a header, the actions float over the code and show on hover or focus. */
+    [data-slot="code-block"] > & {
+      position: absolute;
+      z-index: 1;
+      inset-block-start: 0.375rem;
+      inset-inline-end: 0.375rem;
+      margin: 0;
+      opacity: 0;
+      transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+      & > [data-slot="code-block-copy-button"] {
+        background: var(--vega-color-elevated);
+      }
+    }
+
+    [data-slot="code-block"]:is(:hover, :focus-within) > & {
+      opacity: 1;
+    }
+
+    @media (pointer: coarse) {
+      [data-slot="code-block"] > & {
+        opacity: 1;
+      }
+    }
+  }
+
+  /* The button recipe squares it (data-icon-only); this draws its icon. */
+  [data-slot="code-block-copy-button"][aria-label]:empty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    &::before {
+      content: "";
+      width: var(--vega-button-sm-glyph);
+      height: var(--vega-button-sm-glyph);
+      background: currentColor;
+      mask: var(--vega-icon-copy) center / contain no-repeat;
+    }
+
+    &[data-copied]::before {
+      mask-image: var(--ui-icon-check);
+    }
+  }
+
+  [data-slot="code-block-content"] {
+    min-width: 0;
+    min-height: 0;
+    margin: 0;
+    overflow: auto;
+    padding: var(--vega-code-block-padding);
+    font-family: var(--vega-font-code);
+    font-size: inherit;
+    line-height: 1.7;
+    text-align: start;
+    tab-size: 2;
+    outline: none;
+    scrollbar-width: thin;
+
+    &[data-wrap] {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+    }
+  }
+
+  [data-slot="code-block-code"] {
+    display: grid;
+    align-content: start;
+    min-width: max-content;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    font-family: inherit;
+    font-size: inherit;
+
+    [data-slot="code-block-content"][data-numbered] > & {
+      grid-template-columns: auto 1fr;
+    }
+
+    [data-slot="code-block-content"][data-wrap] > & {
+      min-width: 0;
+    }
+  }
+
+  [data-slot="code-block-line"] {
+    position: relative;
+    display: block;
+    margin-inline: calc(var(--vega-code-block-padding) * -1);
+    padding-inline: var(--vega-code-block-padding);
+
+    [data-numbered] & {
+      display: grid;
+      grid-column: span 2;
+      grid-template-columns: subgrid;
+      column-gap: 1rem;
+      counter-increment: line;
+
+      &::before {
+        content: counter(line) / "";
+        min-width: 1.5rem;
+        color: var(--vega-color-muted-foreground);
+        text-align: end;
+        user-select: none;
+      }
+    }
+
+    &:is([data-variant="added"], [data-variant="removed"])::after {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0.25rem;
+      color: var(--vega-color-muted-foreground);
+      user-select: none;
+    }
+
+    &[data-variant="highlighted"],
+    &[data-variant="added"] {
+      background: oklch(1 0 0 / 0.06);
+    }
+
+    &[data-variant="added"]::after {
+      content: "+" / "";
+    }
+
+    &[data-variant="removed"] {
+      background: color-mix(in oklab, var(--vega-color-destructive) 14%, transparent);
+
+      &::after {
+        content: "−" / "";
+        color: color-mix(in oklab, var(--vega-color-destructive) 70%, var(--vega-color-foreground));
+      }
+    }
+  }
+
+  [data-slot="code-block-line-content"] {
+    min-width: 0;
+  }
+}

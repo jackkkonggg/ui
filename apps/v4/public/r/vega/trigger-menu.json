@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "trigger-menu",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/menu"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/trigger-menu.css",
+      "target": "@ui/vega/recipes/trigger-menu.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* Items keep no highlight fade: the highlight has to land where the pointer or arrow keys are. */\n\n  [data-slot=\"trigger-menu-item\"] {\n    & > [data-slot=\"trigger-menu-item-icon\"],\n    & > [data-slot=\"badge\"] {\n      color: var(--vega-color-muted-foreground);\n    }\n\n    & > :is([data-slot=\"badge\"], [data-slot=\"hint\"]) {\n      margin-inline-start: auto;\n    }\n\n    &[data-highlighted] > [data-slot=\"trigger-menu-item-icon\"] {\n      color: inherit;\n    }\n  }\n\n  [data-slot=\"trigger-menu-item-icon\"] {\n    display: flex;\n\n    & svg {\n      width: 14px;\n      height: 14px;\n    }\n  }\n\n  [data-slot=\"trigger-menu-content\"][data-trigger=\"/\"] [data-slot=\"trigger-menu-item\"] {\n    font-family: var(--ui-font-mono);\n  }\n\n  /* A status line above the rows lines up with their labels. */\n  [data-slot=\"trigger-menu-content\"] > [data-slot=\"trigger-menu-status\"] {\n    padding: 0.375rem 1.25rem;\n    color: var(--vega-color-muted-foreground);\n    font-size: var(--vega-text-body-sm-size);\n\n    &:empty {\n      display: none;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/trigger-menu.ts",
+      "target": "@ui/trigger-menu.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/menu.css\";\nimport \"./vega/recipes/trigger-menu.css\";\nexport * from \"@ui-sdk/react/trigger-menu\";\n"
+    }
+  ]
+}

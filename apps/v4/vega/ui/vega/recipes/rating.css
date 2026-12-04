@@ -1,0 +1,58 @@
+/* Registered so the star fill and colour interpolate; unregistered custom properties
+   swap in one frame. ui-sdk writes --rating-fill as a number from 0 to 1. */
+@property --rating-fill {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --ui-rating-color {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
+@layer vega {
+  [data-slot="rating"] {
+    gap: 0.25rem;
+  }
+
+  [data-slot="rating-item"] {
+    --ui-rating-color: var(--vega-color-primary);
+    width: 1.5rem;
+    height: 1.5rem;
+    transition:
+      --rating-fill var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      --ui-rating-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &[data-highlighted] {
+      --ui-rating-color: color-mix(in oklab, var(--vega-color-primary) 70%, transparent);
+    }
+
+    &::before {
+      background: linear-gradient(
+        var(--ui-rating-direction),
+        var(--ui-rating-color) calc(var(--rating-fill, 0) * 100%),
+        oklch(1 0 0 / 0.22) 0
+      );
+    }
+  }
+
+  [data-slot="rating"][data-readonly] [data-slot="rating-item"] {
+    width: 1rem;
+    height: 1rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="rating-item"] {
+      transition:
+        --rating-fill var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+        --ui-rating-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+        scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);
+    }
+
+    [data-slot="rating"]:not([data-readonly], [data-disabled]) [data-slot="rating-item"]:active {
+      scale: 0.85;
+    }
+  }
+}

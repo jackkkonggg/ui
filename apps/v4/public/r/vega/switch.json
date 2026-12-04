@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "switch",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/switch.css",
+      "target": "@ui/vega/recipes/switch.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"switch\"] {\n    --vega-switch-width: var(--vega-switch-md-width);\n    --vega-switch-thumb: var(--vega-switch-md-thumb);\n    --vega-switch-inset: 3px;\n    --vega-switch-travel: calc(var(--vega-switch-width) - 2px - 2 * var(--vega-switch-inset) - var(--vega-switch-thumb));\n\n    width: var(--vega-switch-width);\n    height: calc(var(--vega-switch-thumb) + 2px + 2 * var(--vega-switch-inset));\n    padding: var(--vega-switch-inset);\n    border-color: var(--vega-color-input);\n    background: oklch(1 0 0 / 0.04);\n    transition:\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &[data-checked] {\n      border-color: var(--vega-color-muted-foreground);\n      background: oklch(1 0 0 / 0.16);\n    }\n\n    &[data-disabled] {\n      opacity: 0.4;\n    }\n  }\n\n  [data-slot=\"switch\"][data-size=\"sm\"] {\n    --vega-switch-width: var(--vega-switch-sm-width);\n    --vega-switch-thumb: var(--vega-switch-sm-thumb);\n  }\n\n  [data-slot=\"switch\"][data-size=\"lg\"] {\n    --vega-switch-width: var(--vega-switch-lg-width);\n    --vega-switch-thumb: var(--vega-switch-lg-thumb);\n  }\n\n  :is(label, [data-slot=\"label\"]) > [data-slot=\"switch\"] {\n    margin-block-start: calc((1lh - (var(--vega-switch-thumb) + 2px + 2 * var(--vega-switch-inset))) / 2);\n  }\n\n  /* web.css parks the checked thumb with margin-inline-start: auto, which can't animate. */\n  [data-slot=\"switch-thumb\"] {\n    width: var(--vega-switch-thumb);\n    height: var(--vega-switch-thumb);\n    background: var(--vega-color-muted-foreground);\n    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &[data-checked] {\n      margin-inline-start: 0;\n      background: var(--vega-color-foreground);\n      translate: var(--vega-switch-travel) 0;\n    }\n\n    &[data-checked]:is([dir=\"rtl\"] *) {\n      translate: calc(-1 * var(--vega-switch-travel)) 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"switch-thumb\"] {\n      transition:\n        background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/switch.ts",
+      "target": "@ui/switch.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/switch.css\";\nexport * from \"@ui-sdk/react/switch\";\nexport { Switch, type SwitchProps } from \"./vega/parts/switch\";\n"
+    },
+    {
+      "path": "ui/vega/parts/switch.tsx",
+      "target": "@ui/vega/parts/switch.tsx",
+      "type": "registry:file",
+      "content": "import { Switch as SdkSwitch } from \"@ui-sdk/react/switch\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type SwitchProps = ComponentProps<typeof SdkSwitch> & {\n  /** The track: 28x16, 32x18 (default \"md\") or 36x20px, on the switch's own scale. */\n  size?: ControlSize;\n};\n\n/** ui-sdk's switch with a typed `size`. */\nexport function Switch({ size, ...props }: SwitchProps) {\n  return <SdkSwitch {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

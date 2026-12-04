@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "pagination",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/pagination.css",
+      "target": "@ui/vega/recipes/pagination.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"pagination-list\"] {\n    gap: 2px;\n  }\n\n  :is([data-slot=\"pagination-link\"], [data-slot=\"pagination-previous\"], [data-slot=\"pagination-next\"]) {\n    min-width: var(--vega-button-md-height);\n    height: var(--vega-button-md-height);\n    padding-inline: 0.625rem;\n    border-color: transparent;\n    background: transparent;\n    color: color-mix(in oklab, var(--vega-color-foreground) var(--vega-button-ghost-foreground-opacity), transparent);\n    transition: var(--vega-transition-press);\n\n    &:hover:not([data-disabled]) {\n      background: oklch(1 0 0 / var(--vega-button-ghost-fill-opacity));\n      color: var(--vega-color-foreground);\n    }\n\n    /* The current page inverts, like Vega's current secondary button. */\n    &:is([aria-current=\"page\"], [data-current]),\n    &:is([aria-current=\"page\"], [data-current]):hover {\n      border-color: var(--vega-color-foreground);\n      background: var(--vega-color-foreground);\n      color: var(--vega-color-background);\n    }\n\n    &[data-disabled] {\n      opacity: var(--vega-button-disabled-opacity);\n    }\n  }\n\n  :is([data-slot=\"pagination-previous\"], [data-slot=\"pagination-next\"]):not(\n      :has(:not(svg, [data-slot=\"visually-hidden\"]))\n    ) {\n    width: var(--vega-button-md-height);\n    padding: 0;\n  }\n\n  [data-slot=\"pagination-ellipsis\"] {\n    width: var(--vega-button-md-height);\n    height: var(--vega-button-md-height);\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    :is([data-slot=\"pagination-link\"], [data-slot=\"pagination-previous\"], [data-slot=\"pagination-next\"]):active:not(\n        [data-disabled]\n      ) {\n      scale: var(--vega-motion-press-scale);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/pagination.ts",
+      "target": "@ui/pagination.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/pagination.css\";\nexport * from \"@ui-sdk/react/pagination\";\n"
+    }
+  ]
+}

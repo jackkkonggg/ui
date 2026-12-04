@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "empty",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-parts"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/empty.css",
+      "target": "@ui/vega/recipes/empty.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"empty\"] {\n    display: flex;\n    flex: 1;\n    flex-direction: column;\n    align-items: center;\n    justify-content: center;\n    gap: 1.5rem;\n    box-sizing: border-box;\n    min-width: 0;\n    padding: 3rem 1.5rem;\n    text-align: center;\n    text-wrap: balance;\n  }\n\n  [data-slot=\"empty-header\"] {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 0.5rem;\n    max-width: 24rem;\n  }\n\n  [data-slot=\"empty-media\"] {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    margin-bottom: 0.5rem;\n\n    &[data-variant=\"icon\"] {\n      width: 2.5rem;\n      height: 2.5rem;\n      border: 1px solid var(--vega-color-hairline);\n      border-radius: var(--ui-radius);\n      background: oklch(1 0 0 / 0.06);\n      color: var(--vega-color-foreground);\n\n      & > svg {\n        width: 1.25rem;\n        height: 1.25rem;\n      }\n    }\n  }\n\n  [data-slot=\"empty-title\"] {\n    font-size: var(--vega-text-body-size);\n    font-weight: 600;\n    line-height: var(--vega-text-body-line-height);\n  }\n\n  [data-slot=\"empty-description\"] {\n    margin: 0;\n    color: var(--vega-color-muted-foreground);\n    font-size: var(--vega-text-body-sm-size);\n    line-height: var(--vega-text-body-sm-line-height);\n\n    & a {\n      color: inherit;\n      text-underline-offset: 0.2em;\n\n      &:hover {\n        color: var(--vega-color-foreground);\n      }\n    }\n  }\n\n  [data-slot=\"empty-content\"] {\n    display: flex;\n    flex-direction: column;\n    align-items: center;\n    gap: 1rem;\n    width: 100%;\n    max-width: 24rem;\n    font-size: var(--vega-text-body-sm-size);\n  }\n}\n"
+    },
+    {
+      "path": "ui/empty.ts",
+      "target": "@ui/empty.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/empty.css\";\nexport { Empty, EmptyContent, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from \"./vega/parts/parts\";\n"
+    }
+  ]
+}

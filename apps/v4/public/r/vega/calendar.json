@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "calendar",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/calendar.css",
+      "target": "@ui/vega/recipes/calendar.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"calendar\"] {\n    border-color: var(--vega-color-hairline);\n    background: var(--vega-color-surface);\n  }\n\n  /* A week with no days still holds its row, so fixed-week months keep their height. */\n  [data-slot=\"calendar-week\"] {\n    height: calc(var(--ui-spacing) * 8.5);\n  }\n\n  /* Month and year selects, or a select of its own, replace the heading; it stays for screen readers. */\n  [data-slot=\"calendar-heading\"]:has(\n      ~ [data-slot=\"select-trigger\"],\n      ~ * :is([data-slot=\"calendar-month-select\"], [data-slot=\"calendar-year-select\"])\n    ) {\n    position: absolute;\n    width: 1px;\n    height: 1px;\n    overflow: hidden;\n    clip-path: inset(50%);\n    white-space: nowrap;\n  }\n\n  [data-slot=\"calendar\"] [data-slot=\"select-trigger\"] {\n    flex: 1;\n    width: auto;\n    min-width: 0;\n  }\n\n  [data-slot=\"calendar-heading\"] {\n    font-family: var(--vega-text-mono-label-family);\n    font-size: var(--vega-text-mono-label-size);\n    font-weight: var(--vega-text-mono-label-weight);\n    letter-spacing: var(--vega-text-mono-label-tracking);\n    text-transform: uppercase;\n  }\n\n  [data-slot=\"calendar-weekday\"] {\n    font-size: 0.6875rem;\n    letter-spacing: 0.06em;\n    text-transform: uppercase;\n  }\n\n  [data-slot=\"calendar-day\"] {\n    /* The range being picked, from its start to the day under the pointer or focus. */\n    &[data-preview]:not([data-range-start], [data-range-end]) {\n      background: oklch(1 0 0 / 0.1);\n    }\n  }\n\n  /* Days answer a press. A selection pop was left out: it would also replay whenever the\n     pointer or focus landed on an already selected day. */\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"calendar-day\"] {\n      transition:\n        scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n        filter 0s linear 0.3s;\n\n      &:active:not([data-outside], [data-disabled], [data-unavailable]) {\n        scale: var(--vega-motion-press-scale);\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/calendar.ts",
+      "target": "@ui/calendar.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/calendar.css\";\nexport * from \"@ui-sdk/react/calendar\";\n"
+    }
+  ]
+}

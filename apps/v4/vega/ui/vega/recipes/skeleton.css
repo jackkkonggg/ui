@@ -1,0 +1,6 @@
+@layer vega {
+  [data-slot="skeleton"] {
+    border-radius: var(--ui-radius);
+    background: var(--vega-color-muted);
+  }
+}

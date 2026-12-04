@@ -1,126 +1,74 @@
 "use client"
 
 import * as React from "react"
-import { IconMenu3 } from "@tabler/icons-react"
-import { cn } from "cn"
 
-import { Button } from "@/registry/new-york-v4/ui/button"
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from "@/registry/new-york-v4/ui/dropdown-menu"
+type TocItem = { title: string; url: string; depth: number }
 
-function useActiveItem(itemIds: string[]) {
+function useActiveItem(itemIds: string[], ref: React.RefObject<HTMLElement | null>) {
   const [activeId, setActiveId] = React.useState<string | null>(null)
 
   React.useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            setActiveId(entry.target.id)
-          }
-        }
-      },
-      { rootMargin: "0% 0% -80% 0%" }
-    )
-
-    for (const id of itemIds ?? []) {
-      const element = document.getElementById(id)
-      if (element) {
-        observer.observe(element)
+    const nav = ref.current
+    if (!nav || !itemIds.length) return
+    if (CSS.supports("scroll-target-group: auto") && CSS.supports("selector(:target-current)")) {
+      let frame = 0
+      function syncActive() {
+        cancelAnimationFrame(frame)
+        // The native marker updates after layout in the frame that scrolls.
+        frame = requestAnimationFrame(() => {
+          frame = requestAnimationFrame(() => {
+            const link = nav?.querySelector<HTMLAnchorElement>("a:target-current")
+            setActiveId(link?.hash.slice(1) ?? itemIds[0])
+          })
+        })
+      }
+      syncActive()
+      document.addEventListener("scrollend", syncActive)
+      window.addEventListener("hashchange", syncActive)
+      window.addEventListener("resize", syncActive)
+      return () => {
+        cancelAnimationFrame(frame)
+        document.removeEventListener("scrollend", syncActive)
+        window.removeEventListener("hashchange", syncActive)
+        window.removeEventListener("resize", syncActive)
       }
     }
 
-    return () => {
-      for (const id of itemIds ?? []) {
-        const element = document.getElementById(id)
-        if (element) {
-          observer.unobserve(element)
-        }
+    const headings = itemIds.map((id) => document.getElementById(id)).filter((node) => node !== null)
+    const syncActive = () => {
+      let active = headings[0]
+      for (const heading of headings) {
+        if (heading.getBoundingClientRect().top > window.innerHeight * 0.22) break
+        active = heading
       }
+      setActiveId(active?.id ?? null)
     }
-  }, [itemIds])
-
+    const observer = new IntersectionObserver(syncActive, { rootMargin: "0px 0px -78% 0px" })
+    headings.forEach((heading) => observer.observe(heading))
+    syncActive()
+    return () => observer.disconnect()
+  }, [itemIds, ref])
   return activeId
 }
 
-export function DocsTableOfContents({
-  toc,
-  variant = "list",
-  className,
-}: {
-  toc: {
-    title?: React.ReactNode
-    url: string
-    depth: number
-  }[]
-  variant?: "dropdown" | "list"
-  className?: string
-}) {
-  const [open, setOpen] = React.useState(false)
-  const itemIds = React.useMemo(
-    () => toc.map((item) => item.url.replace("#", "")),
-    [toc]
-  )
-  const activeHeading = useActiveItem(itemIds)
-
-  if (!toc?.length) {
-    return null
-  }
-
-  if (variant === "dropdown") {
-    return (
-      <DropdownMenu open={open} onOpenChange={setOpen}>
-        <DropdownMenuTrigger asChild>
-          <Button
-            variant="outline"
-            size="sm"
-            className={cn("h-8 md:h-7", className)}
-          >
-            <IconMenu3 /> On This Page
-          </Button>
-        </DropdownMenuTrigger>
-        <DropdownMenuContent
-          align="start"
-          className="no-scrollbar max-h-[70svh]"
-        >
-          {toc.map((item) => (
-            <DropdownMenuItem
-              key={item.url}
-              asChild
-              onClick={() => {
-                setOpen(false)
-              }}
-              data-depth={item.depth}
-              className="data-[depth=3]:pl-6 data-[depth=4]:pl-8"
-            >
-              <a href={item.url}>{item.title}</a>
-            </DropdownMenuItem>
-          ))}
-        </DropdownMenuContent>
-      </DropdownMenu>
-    )
-  }
+export function DocsTableOfContents({ toc }: { toc: TocItem[] }) {
+  const ref = React.useRef<HTMLElement>(null)
+  const ids = React.useMemo(() => toc.map((item) => item.url.slice(1)), [toc])
+  const active = useActiveItem(ids, ref)
 
   return (
-    <div className={cn("flex flex-col gap-2 p-4 pt-0 text-sm", className)}>
-      <p className="h-6 bg-background text-xs font-medium text-muted-foreground">
-        On This Page
-      </p>
+    <nav aria-label="On this page" className="docs-toc" ref={ref}>
+      <h2>On this page</h2>
       {toc.map((item) => (
         <a
-          key={item.url}
           href={item.url}
-          className="text-[0.8rem] text-muted-foreground no-underline transition-colors hover:text-foreground data-[active=true]:font-medium data-[active=true]:text-foreground data-[depth=3]:pl-4 data-[depth=4]:pl-6"
-          data-active={item.url === `#${activeHeading}`}
+          key={item.url}
+          aria-current={item.url === `#${active}` ? "location" : undefined}
           data-depth={item.depth}
         >
           {item.title}
         </a>
       ))}
-    </div>
+    </nav>
   )
 }

@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toggle",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-toggle"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/toggle.css",
+      "target": "@ui/vega/recipes/toggle.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* In a group the pressed toggle is the selection, so it needs a fill, not just brighter text. */\n  [data-slot=\"toggle-group\"] > [data-slot=\"toggle\"]:is([data-pressed], [data-pressed]:hover:not([data-disabled])) {\n    border-color: oklch(1 0 0 / 0.45);\n    background: oklch(1 0 0 / 0.14);\n    color: var(--vega-color-foreground);\n  }\n\n  /* Pressed, opaque for the same reason as the other attached buttons (vega-theme.css):\n     45% border over 14% fill. */\n  [data-slot=\"toggle-group\"] > [data-slot=\"toggle\"]:is([data-pressed], [data-pressed]:hover:not([data-disabled])) {\n    border-color: color-mix(in srgb, white 52.7%, var(--vega-color-background));\n  }\n\n  /* ToggleIcon sizes its glyph from --ui-icon-size, so it follows the toggle's size step. */\n  [data-slot=\"toggle\"]:not(:is([data-slot=\"menu-content\"], [data-slot=\"menubar\"], [data-slot=\"toolbar\"]) *) > [data-slot=\"toggle-icon\"] {\n    --ui-icon-size: var(--vega-button-glyph);\n  }\n}\n"
+    },
+    {
+      "path": "ui/toggle.ts",
+      "target": "@ui/toggle.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/toggle.css\";\nexport * from \"@ui-sdk/react/toggle\";\nexport { Toggle, ToggleGroup, type ToggleProps, type ToggleGroupProps } from \"./vega/parts/toggle\";\n"
+    }
+  ]
+}

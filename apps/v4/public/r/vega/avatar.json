@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "avatar",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/avatar.css",
+      "target": "@ui/vega/recipes/avatar.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"avatar\"] {\n    --vega-avatar-size: var(--vega-avatar-md-size);\n    --vega-avatar-font: var(--vega-avatar-md-font);\n\n    width: var(--vega-avatar-size);\n    height: var(--vega-avatar-size);\n    padding: 0;\n    border: 0;\n    background: var(--vega-color-surface);\n    color: var(--vega-color-foreground);\n    font: inherit;\n    font-family: var(--vega-text-mono-label-family);\n    font-size: var(--vega-avatar-font);\n    letter-spacing: var(--vega-text-mono-label-tracking);\n\n    &[data-size=\"sm\"] {\n      --vega-avatar-size: var(--vega-avatar-sm-size);\n      --vega-avatar-font: var(--vega-avatar-sm-font);\n    }\n\n    &[data-size=\"lg\"] {\n      --vega-avatar-size: var(--vega-avatar-lg-size);\n      --vega-avatar-font: var(--vega-avatar-lg-font);\n    }\n  }\n\n  /* The photo fades in once it has loaded, instead of popping in. The initials, which\n     render from the server, don't animate, so nothing fades on page load but the photo. */\n  [data-slot=\"avatar-image\"] {\n    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);\n\n    @starting-style {\n      opacity: 0;\n    }\n  }\n\n  /* Watch-party stack from the docs example: avatars overlap, each ringed in the page\n     colour so the edges stay readable. */\n  [data-avatar-stack] {\n    display: flex;\n\n    & > [data-slot=\"avatar\"] {\n      box-shadow: 0 0 0 2px var(--vega-color-background);\n      cursor: pointer;\n\n      &:not(:first-child) {\n        margin-inline-start: -0.5rem;\n      }\n\n      &:is(:hover, :focus-visible) {\n        z-index: 1;\n      }\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-avatar-stack] > [data-slot=\"avatar\"] {\n      transition: translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &:is(:hover, :focus-visible) {\n        translate: 0 calc(-1 * var(--motion-ui-travel-hover));\n      }\n\n      &:active {\n        translate: 0 0;\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/avatar.ts",
+      "target": "@ui/avatar.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/avatar.css\";\nexport * from \"@ui-sdk/react/avatar\";\nexport { Avatar, type AvatarProps } from \"./vega/parts/avatar\";\n"
+    },
+    {
+      "path": "ui/vega/parts/avatar.tsx",
+      "target": "@ui/vega/parts/avatar.tsx",
+      "type": "registry:file",
+      "content": "import { Avatar as SdkAvatar } from \"@ui-sdk/react/avatar\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type AvatarProps = ComponentProps<typeof SdkAvatar> & {\n  /** Default \"md\": 40px. \"sm\" is 32px and \"lg\" 48px, on the avatar's own scale (`--vega-avatar-{sm,md,lg}-size`). */\n  size?: ControlSize;\n};\n\n/** ui-sdk's Avatar, with a typed `size` that writes `data-size`. */\nexport function Avatar({ size, ...props }: AvatarProps) {\n  return <SdkAvatar {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

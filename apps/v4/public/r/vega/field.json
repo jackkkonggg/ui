@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "field",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/field.css",
+      "target": "@ui/vega/recipes/field.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"field-label\"] {\n    font-size: var(--vega-text-body-sm-size);\n    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n  }\n\n  [data-slot=\"field-label\"][data-disabled] {\n    color: var(--vega-color-muted-foreground);\n  }\n\n  [data-slot=\"field-label\"][data-invalid] {\n    color: var(--vega-color-destructive);\n  }\n\n  [data-slot=\"field-description\"],\n  [data-slot=\"field-error\"] {\n    font-size: var(--vega-text-caption-size);\n    line-height: var(--vega-text-caption-line-height);\n  }\n\n  [data-slot=\"field-error\"] {\n    transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    @starting-style {\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"field-error\"] {\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        translate var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n\n      @starting-style {\n        opacity: 0;\n        translate: 0 calc(-1 * var(--motion-ui-travel-hover));\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/field.ts",
+      "target": "@ui/field.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/field.css\";\nexport * from \"@ui-sdk/react/field\";\n"
+    }
+  ]
+}

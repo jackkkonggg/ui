@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "resizable",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/resizable.css",
+      "target": "@ui/vega/recipes/resizable.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"resizable\"] {\n    min-height: 14rem;\n    border-color: var(--vega-color-border);\n    background: oklch(1 0 0 / 0.02);\n  }\n\n  [data-slot=\"resizable-panel\"]:not(:has(> [data-slot=\"resizable\"])) {\n    display: flex;\n    flex-direction: column;\n    gap: 0.5rem;\n    color: var(--vega-color-muted-foreground);\n\n    & :is(p, ul) {\n      margin: 0;\n      padding: 0;\n      list-style: none;\n      color: var(--vega-color-foreground);\n    }\n  }\n\n  [data-slot=\"resizable-handle\"] {\n    display: flex;\n    align-items: center;\n    justify-content: center;\n    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n  }\n\n  [data-slot=\"resizable-handle\"] > div {\n    flex-shrink: 0;\n    box-sizing: border-box;\n    width: 0.5rem;\n    height: 1.25rem;\n    border-radius: var(--ui-radius);\n    background: var(--vega-color-background);\n    box-shadow: inset 0 0 0 1px var(--ui-border);\n  }\n\n  [data-slot=\"resizable-handle\"][aria-orientation=\"horizontal\"] > div {\n    width: 1.25rem;\n    height: 0.5rem;\n  }\n\n  [data-slot=\"resizable-handle\"]:is(:hover, [data-hovering], [data-dragging], :focus-visible) > div {\n    box-shadow: inset 0 0 0 1px var(--ui-foreground);\n  }\n\n  /* Keyboard steps glide; a pointer drag must track the pointer, so no transition\n     while the group reports data-dragging. */\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"resizable\"]:not([data-dragging]) > [data-slot=\"resizable-panel\"] {\n      transition: flex-basis var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/resizable.ts",
+      "target": "@ui/resizable.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/resizable.css\";\nexport * from \"@ui-sdk/react/resizable\";\n"
+    }
+  ]
+}

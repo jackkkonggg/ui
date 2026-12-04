@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "button",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/button.css",
+      "target": "@ui/vega/recipes/button.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  a:where([data-slot=\"button\"]) {\n    text-decoration: none;\n\n    &:hover {\n      /* An app's unlayered a:hover rule would otherwise underline the button label. */\n      text-decoration-line: none !important;\n    }\n  }\n\n  [data-slot=\"button\"][data-pending] {\n    cursor: progress;\n  }\n}\n"
+    },
+    {
+      "path": "ui/button.ts",
+      "target": "@ui/button.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/button.css\";\nexport * from \"@ui-sdk/react/button\";\nexport { Button, type ButtonProps } from \"./vega/parts/button\";\n"
+    },
+    {
+      "path": "ui/vega/parts/button.tsx",
+      "target": "@ui/vega/parts/button.tsx",
+      "type": "registry:file",
+      "content": "import { Button as SdkButton, type ButtonActionDetails, type ButtonOptions, type ButtonState } from \"@ui-sdk/react/button\";\nimport type { PartProps } from \"@ui-sdk/react/primitive\";\nimport type { ComponentProps, MouseEvent } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\ntype SdkButtonProps = ComponentProps<typeof SdkButton>;\ntype AnchorButtonProps = Omit<PartProps<\"a\", ButtonState>, \"render\" | \"onClick\"> &\n  Omit<ButtonOptions, \"type\"> & {\n    href: string;\n    render?: never;\n    onClick?: (event: MouseEvent<HTMLAnchorElement>, details: ButtonActionDetails) => unknown;\n  };\n\nexport type ButtonProps<Element extends \"button\" | \"a\" = \"button\"> = ButtonLookProps &\n  (Element extends \"a\" ? AnchorButtonProps : SdkButtonProps & { href?: never });\n\n/**\n * ui-sdk's Button with Vega's looks.\n *\n * - `href`: render a native link. Use either `href` or `render`.\n * - `variant`: `\"secondary\"` (default), `\"solid\"`, `\"ghost\"`, `\"outline\"`, `\"link\"` or\n *   `\"destructive\"`.\n * - `size`: `\"sm\"`, `\"md\"` (default) or `\"lg\"`, 32, 38 and 44px tall by default.\n * - `iconOnly`: a square as wide as the size is tall. Name the button with `aria-label` or\n *   `aria-labelledby`. No effect with `variant=\"link\"`.\n *\n * Inside a menu, menubar or toolbar the container's own look applies, and these props do\n * nothing. A raw `data-variant` or `data-size` wins over the prop.\n */\nexport function Button(props: ButtonProps<\"button\" | \"a\">): ReturnType<typeof SdkButton>;\n// React's ComponentProps reads the last overload. Existing wrappers expect native button props.\nexport function Button(props: ButtonProps): ReturnType<typeof SdkButton>;\nexport function Button({ variant, size, iconOnly, ...props }: ButtonProps<\"button\" | \"a\">) {\n  const look = lookAttrs({ variant, size, iconOnly });\n  if (props.href === undefined) return <SdkButton {...look} {...props} />;\n  const { href, render, type, ...linkProps } = props;\n  if (render !== undefined) throw new TypeError(\"Button accepts either href or render. Choose one.\");\n\n  // ui-sdk types refs and event targets as its default element even when render supplies an anchor.\n  const anchorButton = { ...look, ...linkProps, render: <a href={href} type={type} /> };\n  return <SdkButton {...(anchorButton as SdkButtonProps)} />;\n}\n"
+    }
+  ]
+}

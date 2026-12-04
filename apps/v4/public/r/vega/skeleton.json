@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "skeleton",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-parts"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/skeleton.css",
+      "target": "@ui/vega/recipes/skeleton.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"skeleton\"] {\n    border-radius: var(--ui-radius);\n    background: var(--vega-color-muted);\n  }\n}\n"
+    },
+    {
+      "path": "ui/skeleton.ts",
+      "target": "@ui/skeleton.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/skeleton.css\";\nexport { Skeleton } from \"./vega/parts/parts\";\n"
+    }
+  ]
+}

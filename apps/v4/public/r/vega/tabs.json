@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "tabs",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/tabs.css",
+      "target": "@ui/vega/recipes/tabs.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* Tab sizes are their own scale, not the row controls' 32/38/44. */\n  [data-slot=\"tabs-list\"] {\n    --vega-tabs-height: var(--vega-tabs-md-height);\n    --vega-tabs-padding-x: var(--vega-tabs-md-padding-x);\n    --vega-tabs-gap: var(--vega-tabs-md-gap);\n\n    &[data-size=\"sm\"] {\n      --vega-tabs-height: var(--vega-tabs-sm-height);\n      --vega-tabs-padding-x: var(--vega-tabs-sm-padding-x);\n      --vega-tabs-gap: var(--vega-tabs-sm-gap);\n    }\n\n    &[data-size=\"lg\"] {\n      --vega-tabs-height: var(--vega-tabs-lg-height);\n      --vega-tabs-padding-x: var(--vega-tabs-lg-padding-x);\n      --vega-tabs-gap: var(--vega-tabs-lg-gap);\n\n      & [data-slot=\"tabs-tab\"] {\n        font-size: var(--vega-tabs-lg-font);\n      }\n    }\n\n    & [data-slot=\"tabs-tab\"] {\n      height: var(--vega-tabs-height);\n      padding-inline: var(--vega-tabs-padding-x);\n      gap: var(--vega-tabs-gap);\n    }\n  }\n\n  [data-slot=\"tabs-list\"]:has(> [data-slot=\"tabs-indicator\"]) {\n    position: relative;\n\n    & > [data-slot=\"tabs-tab\"][data-selected] {\n      border-color: transparent;\n    }\n  }\n\n  [data-slot=\"tabs-tab\"] {\n    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n  }\n\n  [data-slot=\"tabs-indicator\"] {\n    position: absolute;\n    left: var(--active-tab-left);\n    top: calc(var(--active-tab-top) + var(--active-tab-height) - 2px);\n    width: var(--active-tab-width);\n    height: 2px;\n    background: var(--vega-color-foreground);\n    pointer-events: none;\n\n    &[data-orientation=\"vertical\"] {\n      left: auto;\n      right: 0;\n      top: var(--active-tab-top);\n      width: 2px;\n      height: var(--active-tab-height);\n    }\n  }\n\n  /* Only the incoming panel animates; the outgoing one unmounts at once, so the\n     two never stack and push the layout around. */\n  [data-slot=\"tabs-panel\"] {\n    transition: opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);\n\n    &[data-starting-style] {\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"tabs-indicator\"] {\n      transition-property: left, top, width, height;\n      transition-duration: var(--motion-ui-transition-ui-spring-duration);\n      transition-timing-function: var(--motion-ui-transition-ui-spring);\n    }\n\n    [data-slot=\"tabs-panel\"] {\n      transition:\n        opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui),\n        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n      &[data-starting-style][data-activation-direction=\"right\"] {\n        translate: var(--motion-ui-travel-rise) 0;\n      }\n\n      &[data-starting-style][data-activation-direction=\"left\"] {\n        translate: calc(-1 * var(--motion-ui-travel-rise)) 0;\n      }\n\n      &[data-starting-style][data-activation-direction=\"down\"] {\n        translate: 0 var(--motion-ui-travel-rise);\n      }\n\n      &[data-starting-style][data-activation-direction=\"up\"] {\n        translate: 0 calc(-1 * var(--motion-ui-travel-rise));\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/tabs.ts",
+      "target": "@ui/tabs.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/tabs.css\";\nexport * from \"@ui-sdk/react/tabs\";\nexport { TabsList, type TabsListProps } from \"./vega/parts/tabs\";\n"
+    },
+    {
+      "path": "ui/vega/parts/tabs.tsx",
+      "target": "@ui/vega/parts/tabs.tsx",
+      "type": "registry:file",
+      "content": "import { TabsList as SdkTabsList } from \"@ui-sdk/react/tabs\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ControlSize } from \"./variants\";\n\nexport type TabsListProps = ComponentProps<typeof SdkTabsList> & {\n  /**\n   * Tab height on the tabs' own scale: 28, 32 (default \"md\") and 40px, set by\n   * `--vega-tabs-{sm,md,lg}-height`. It doesn't match the row controls' 32/38/44.\n   */\n  size?: ControlSize;\n};\n\n/** ui-sdk's tab list, with a typed `size` that writes `data-size`. A raw `data-size` wins. */\nexport function TabsList({ size, ...props }: TabsListProps) {\n  return <SdkTabsList {...lookAttrs({ size })} {...props} />;\n}\n"
+    }
+  ]
+}

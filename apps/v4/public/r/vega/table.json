@@ -1,0 +1,23 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "table",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-parts"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/table.css",
+      "target": "@ui/vega/recipes/table.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"table-container\"] {\n    position: relative;\n    width: 100%;\n    overflow-x: auto;\n  }\n\n  [data-slot=\"table\"] {\n    width: 100%;\n    border-collapse: collapse;\n    caption-side: bottom;\n    font-size: var(--vega-text-body-sm-size);\n    font-variant-numeric: tabular-nums;\n  }\n\n  [data-slot=\"table-row\"] {\n    border-bottom: 1px solid var(--vega-color-hairline);\n    transition: background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n  }\n\n  [data-slot=\"table-body\"] > [data-slot=\"table-row\"] {\n    &:last-child {\n      border-bottom: 0;\n    }\n\n    &:hover,\n    &[data-selected] {\n      background: var(--ui-muted);\n    }\n  }\n\n  [data-slot=\"table-footer\"] {\n    border-top: 1px solid var(--vega-color-hairline);\n    font-weight: 500;\n\n    & > [data-slot=\"table-row\"]:last-child {\n      border-bottom: 0;\n    }\n  }\n\n  [data-slot=\"table-head\"] {\n    height: 2.5rem;\n    padding-inline: 0.5rem;\n    color: var(--vega-color-muted-foreground);\n    font-family: var(--vega-text-mono-label-family);\n    font-size: var(--vega-text-mono-label-size);\n    font-weight: var(--vega-text-mono-label-weight);\n    letter-spacing: var(--vega-text-mono-label-tracking);\n    text-align: start;\n    text-transform: uppercase;\n    vertical-align: middle;\n    white-space: nowrap;\n  }\n\n  [data-slot=\"table-cell\"] {\n    padding: 0.5rem;\n    vertical-align: middle;\n    white-space: nowrap;\n  }\n\n  :where([data-slot=\"table-container\"][data-size=\"sm\"]) {\n    & [data-slot=\"table-head\"] {\n      height: 2rem;\n      padding-inline: 0.625rem;\n    }\n\n    & [data-slot=\"table-cell\"] {\n      height: 2.375rem;\n      padding-block: 0;\n      padding-inline: 0.625rem;\n    }\n\n    & [data-slot=\"table-body\"] > [data-slot=\"table-row\"] {\n      border-bottom-color: var(--vega-color-hairline-soft);\n\n      &[data-selected] {\n        box-shadow: inset 2px 0 0 var(--vega-color-foreground);\n\n        &:is([dir=\"rtl\"] *) {\n          box-shadow: inset -2px 0 0 var(--vega-color-foreground);\n        }\n      }\n    }\n  }\n\n  :is([data-slot=\"table-head\"], [data-slot=\"table-cell\"]):has(> [data-slot=\"checkbox\"]) {\n    width: 1px;\n    padding-inline-end: 0;\n  }\n\n  [data-slot=\"table-caption\"] {\n    margin-top: 1rem;\n    color: var(--vega-color-muted-foreground);\n    font-size: var(--vega-text-caption-size);\n  }\n}\n"
+    },
+    {
+      "path": "ui/table.ts",
+      "target": "@ui/table.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/table.css\";\nexport { Table, TableBody, TableCaption, TableCell, TableFooter, TableHead, TableHeader, TableRow } from \"./vega/parts/parts\";\n"
+    }
+  ]
+}

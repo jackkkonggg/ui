@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "token-input",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/token-input.css",
+      "target": "@ui/vega/recipes/token-input.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  [data-slot=\"token-input-editor\"] {\n    min-height: 6rem;\n    padding: 0.5rem 0.75rem;\n    background: oklch(1 0 0 / 0.07);\n    line-height: 1.75rem;\n    transition:\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &:focus-visible {\n      background: oklch(1 0 0 / 0.1);\n    }\n  }\n\n  [data-slot=\"token-input-token\"] {\n    height: 1.5rem;\n    padding-inline: 0.5rem;\n    border-color: oklch(1 0 0 / 0.14);\n    background: oklch(1 0 0 / 0.1);\n    color: var(--vega-color-foreground);\n    font-weight: 500;\n    transition:\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    &[data-selected] {\n      border-color: var(--vega-color-foreground);\n      background: oklch(1 0 0 / 0.16);\n    }\n  }\n\n  /* Without renderToken, the host is the token, and ui-sdk leaves it unstyled. */\n  [data-slot=\"token-input-host\"]:not(:has([data-slot=\"token-input-token\"])) {\n    display: inline-flex;\n    align-items: center;\n    box-sizing: border-box;\n    height: 1.5rem;\n    padding-inline: 0.5rem;\n    border: 1px solid oklch(1 0 0 / 0.14);\n    border-radius: var(--ui-radius);\n    background: oklch(1 0 0 / 0.1);\n    color: var(--vega-color-foreground);\n    font-size: calc(var(--ui-font-size) - 0.0625rem);\n    font-weight: 500;\n    line-height: 1;\n    white-space: nowrap;\n    vertical-align: 1px;\n\n    &[data-selected] {\n      border-color: var(--vega-color-foreground);\n      background: oklch(1 0 0 / 0.16);\n    }\n\n    &:is([data-pending], [data-unresolved]) {\n      color: var(--vega-color-muted-foreground);\n    }\n  }\n\n  /* A token inserted while the editor has focus pops in; tokens in the starting value don't. */\n  [data-slot=\"token-input-editor\"]:focus-within [data-slot=\"token-input-token\"] {\n    transition:\n      opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n    @starting-style {\n      opacity: 0;\n    }\n  }\n\n  @media (prefers-reduced-motion: no-preference) {\n    [data-slot=\"token-input-editor\"]:focus-within [data-slot=\"token-input-token\"] {\n      transition:\n        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring),\n        border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),\n        background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);\n\n      @starting-style {\n        opacity: 0;\n        scale: 0.8;\n      }\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/token-input.ts",
+      "target": "@ui/token-input.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/token-input.css\";\nexport * from \"@ui-sdk/react/token-input\";\n"
+    }
+  ]
+}

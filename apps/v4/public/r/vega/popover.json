@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "popover",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/popover.css",
+      "target": "@ui/vega/recipes/popover.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  :is([data-slot=\"popover-content\"], [data-slot=\"hover-card-content\"]) {\n    gap: 0.75rem;\n    padding: 1.25rem;\n  }\n\n  [data-slot=\"popover-title\"] {\n    font-size: var(--vega-text-body-size);\n  }\n}\n"
+    },
+    {
+      "path": "ui/popover.ts",
+      "target": "@ui/popover.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/popover.css\";\nexport * from \"@ui-sdk/react/popover\";\nexport { PopoverClose, PopoverTrigger, type PopoverCloseProps, type PopoverTriggerProps } from \"./vega/parts/popover\";\n"
+    },
+    {
+      "path": "ui/vega/parts/popover.tsx",
+      "target": "@ui/vega/parts/popover.tsx",
+      "type": "registry:file",
+      "content": "import { PopoverTrigger as SdkPopoverTrigger, PopoverClose as SdkPopoverClose } from \"@ui-sdk/react/popover\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\nexport type PopoverTriggerProps = ComponentProps<typeof SdkPopoverTrigger> & ButtonLookProps;\nexport type PopoverCloseProps = ComponentProps<typeof SdkPopoverClose> & ButtonLookProps;\n\n/**\n * The button that opens the popover, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function PopoverTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: PopoverTriggerProps) {\n  return <SdkPopoverTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n\n/**\n * A button that closes the popover, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function PopoverClose({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: PopoverCloseProps) {\n  return <SdkPopoverClose {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n"
+    }
+  ]
+}

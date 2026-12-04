@@ -1,0 +1,198 @@
+@layer vega {
+  [data-slot="timeline"] {
+    display: flex;
+    flex-direction: column;
+
+    &[data-busy] {
+      opacity: 0.6;
+    }
+  }
+
+  [data-slot="timeline-item"] {
+    --marker: 1.25rem;
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--marker) 1fr auto;
+    column-gap: 0.875rem;
+    row-gap: 0.125rem;
+    padding-block-end: 1.5rem;
+    outline-offset: 4px;
+
+    &:last-child {
+      padding-block-end: 0;
+    }
+  }
+
+  [data-slot="timeline-marker"] {
+    grid-row: 1 / span 2;
+    display: grid;
+    place-items: center;
+    width: var(--marker);
+    height: var(--marker);
+    border: 1px solid oklch(1 0 0 / 0.24);
+    border-radius: var(--ui-radius);
+    background: var(--vega-color-background);
+    color: var(--vega-color-background);
+    transition:
+      background-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      border-color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+      box-shadow var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui);
+
+    & svg {
+      width: 0.75rem;
+      height: 0.75rem;
+      opacity: 0;
+      transition: opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+    }
+
+    &[data-complete] {
+      border-color: var(--vega-color-foreground);
+      background: var(--vega-color-foreground);
+
+      & svg {
+        opacity: 1;
+      }
+    }
+
+    &[data-current] {
+      border-color: var(--vega-color-foreground);
+      box-shadow: 0 0 0 4px oklch(1 0 0 / 0.1);
+    }
+  }
+
+  /* The track is the hairline; ::after is the fill that grows down it once an event completes. */
+  [data-slot="timeline-connector"] {
+    position: absolute;
+    top: calc(var(--marker) + 0.25rem);
+    bottom: 0.25rem;
+    left: calc(var(--marker) / 2 - 0.5px);
+    width: 1px;
+    background: var(--vega-color-hairline);
+
+    &::after {
+      position: absolute;
+      inset: 0;
+      background: var(--vega-color-foreground);
+      transform-origin: top;
+      scale: 1 0;
+      content: "";
+    }
+
+    &[data-complete]::after {
+      scale: 1 1;
+    }
+
+    [data-slot="timeline-item"]:last-child > & {
+      display: none;
+    }
+  }
+
+  [data-slot="timeline-title"] {
+    grid-column: 2;
+    color: var(--vega-color-foreground);
+    font-weight: 500;
+    transition: color var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap);
+
+    &[data-upcoming] {
+      color: var(--vega-color-muted-foreground);
+    }
+  }
+
+  [data-slot="timeline-time"] {
+    grid-column: 3;
+    grid-row: 1;
+    color: var(--vega-color-muted-foreground);
+    font-family: var(--ui-font-mono);
+    font-size: var(--vega-text-caption-size);
+  }
+
+  [data-slot="timeline-description"] {
+    grid-column: 2 / span 2;
+    margin: 0;
+    color: var(--vega-color-muted-foreground);
+    font-size: var(--vega-text-body-sm-size);
+  }
+
+  [data-slot="timeline-item"] > :not([data-slot^="timeline-"]) {
+    grid-column: 2;
+  }
+
+  [data-slot="timeline"][data-orientation="horizontal"] {
+    flex-direction: row;
+
+    & > [data-slot="timeline-item"] {
+      grid-template-columns: 1fr;
+      row-gap: 0.5rem;
+      width: 8rem;
+      padding-block-end: 0;
+      padding-inline-end: 1rem;
+
+      & > * {
+        grid-column: 1;
+      }
+
+      & > [data-slot="timeline-marker"] {
+        grid-row: 1;
+      }
+
+      & > [data-slot="timeline-title"] {
+        grid-row: 2;
+      }
+
+      & > [data-slot="timeline-time"] {
+        grid-row: auto;
+      }
+    }
+
+    & > [data-slot="timeline-item"] > [data-slot="timeline-connector"] {
+      top: calc(var(--marker) / 2 - 0.5px);
+      bottom: auto;
+      inset-inline-start: calc(var(--marker) + 0.25rem);
+      inset-inline-end: 0.25rem;
+      width: auto;
+      height: 1px;
+
+      &::after {
+        transform-origin: left;
+        scale: 0 1;
+      }
+
+      &:dir(rtl)::after {
+        transform-origin: right;
+      }
+
+      &[data-complete]::after {
+        scale: 1 1;
+      }
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    [data-slot="timeline-marker"] svg {
+      scale: 0.5;
+      transition:
+        opacity var(--motion-ui-transition-snap-duration) var(--motion-ui-transition-snap),
+        scale var(--motion-ui-transition-snap-spring-duration) var(--motion-ui-transition-snap-spring);
+    }
+
+    [data-slot="timeline-marker"][data-complete] svg {
+      scale: 1;
+    }
+
+    [data-slot="timeline-connector"]::after {
+      transition: scale var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+    }
+
+    [data-slot="timeline-item"] {
+      transition:
+        opacity var(--motion-ui-transition-ui-duration) var(--motion-ui-transition-ui),
+        translate var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);
+      transition-delay: calc(var(--timeline-index, 0) * var(--motion-ui-stagger-tight));
+
+      @starting-style {
+        opacity: 0;
+        translate: 0 var(--motion-ui-travel-rise);
+      }
+    }
+  }
+}

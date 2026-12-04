@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "toast",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/toast.css",
+      "target": "@ui/vega/recipes/toast.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  /* A stack in the corner, after the recipe in ui-sdk's Toast docs: the newest toast\n     in front, older ones peeking behind it, fanned out while the stack is expanded. */\n  [data-slot=\"toast-region\"] {\n    --vega-toast-peek: var(--motion-ui-travel-float);\n    width: min(22rem, calc(100vw - 2rem));\n    height: var(--toast-front-height);\n    transition: height var(--motion-ui-transition-ui-spring-duration) var(--motion-ui-transition-ui-spring);\n\n    &[data-expanded] {\n      height: calc(var(--toast-stack-height) + (var(--toast-count) - 1) * var(--vega-toast-peek));\n    }\n  }\n\n  [data-slot=\"toast\"] {\n    --y: calc(var(--toast-index) * -1 * var(--vega-toast-peek));\n    position: absolute;\n    inset-inline: 0;\n    bottom: 0;\n    z-index: calc(100 - var(--toast-index));\n    overflow: hidden;\n    height: var(--toast-height);\n    padding: 1rem 1.125rem;\n    border-color: var(--vega-color-input);\n    background: var(--vega-color-elevated);\n    box-shadow: var(--vega-shadow-elevation-toast);\n    translate: var(--toast-swipe-x, 0px) calc(var(--y) + var(--toast-swipe-y, 0px));\n    scale: calc(1 - var(--toast-index) * 0.05);\n    user-select: none;\n    transition-property: translate, scale, opacity, height;\n    transition-duration: var(--motion-ui-transition-ui-spring-duration);\n    transition-timing-function: var(--motion-ui-transition-ui-spring);\n\n    &:not([data-front], [data-expanded]) {\n      height: var(--toast-front-height);\n    }\n\n    &[data-expanded] {\n      --y: calc(-1 * (var(--toast-offset) + var(--toast-index) * var(--vega-toast-peek)));\n      scale: 1;\n    }\n\n    &[data-starting-style] {\n      transition: none;\n    }\n\n    &[data-starting-style][data-front] {\n      --y: 100%;\n    }\n\n    &:is([data-starting-style]:not([data-front]), [data-ending-style]) {\n      opacity: 0;\n    }\n\n    &[data-ending-style] {\n      transition-duration: var(--motion-ui-transition-snap-duration);\n      transition-timing-function: var(--motion-ui-transition-snap);\n    }\n\n    &[data-swiping] {\n      transition: none;\n    }\n\n    & [data-slot=\"stack\"] {\n      display: flex;\n      flex: 1 1 0;\n      flex-direction: column;\n      gap: 0.125rem;\n      min-width: 0;\n    }\n  }\n\n  [data-slot=\"toast-region\"][data-side=\"top\"] [data-slot=\"toast\"] {\n    top: 0;\n    bottom: auto;\n    --y: calc(var(--toast-index) * var(--vega-toast-peek));\n\n    &[data-expanded] {\n      --y: calc(var(--toast-offset) + var(--toast-index) * var(--vega-toast-peek));\n    }\n\n    &[data-starting-style][data-front] {\n      --y: -100%;\n    }\n  }\n\n  /* A text close (\"Dismiss\") is a text button; ui-sdk's icon button and its X mask are for icon-only closes. */\n  [data-slot=\"toast-close\"]:not(:has(svg)) {\n    width: auto;\n    padding-inline: 0.5rem;\n\n    &::before {\n      content: none;\n    }\n  }\n\n  @media (prefers-reduced-motion: reduce) {\n    [data-slot=\"toast-region\"] {\n      transition: none;\n    }\n\n    [data-slot=\"toast\"] {\n      transition-property: opacity;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/toast.ts",
+      "target": "@ui/toast.ts",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/toast.css\";\nexport * from \"@ui-sdk/react/toast\";\n"
+    }
+  ]
+}

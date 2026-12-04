@@ -1,0 +1,29 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "dialog",
+  "type": "registry:ui",
+  "registryDependencies": [
+    "@vega/foundation",
+    "@vega/shared-variants"
+  ],
+  "files": [
+    {
+      "path": "ui/vega/recipes/dialog.css",
+      "target": "@ui/vega/recipes/dialog.css",
+      "type": "registry:file",
+      "content": "@layer vega {\n  :is([data-slot=\"dialog-content\"], [data-slot=\"alert-dialog-content\"]) {\n    padding: var(--vega-dimension-panel-inset);\n\n    & > [data-slot$=\"-close\"][aria-label]:last-child {\n      position: absolute;\n      inset-block-start: 0.75rem;\n      inset-inline-end: 0.75rem;\n    }\n\n    /* A footer of actions sits apart from the body above it. */\n    & > :not([data-slot=\"stack\"]):has(> [data-slot$=\"-close\"]) {\n      margin-top: 0.5rem;\n    }\n\n    /* The layer beneath a nested dialog steps back, so the open one reads as the active layer. */\n    &[data-nested-open] {\n      translate: 0 -12px;\n      scale: 0.97;\n    }\n  }\n}\n"
+    },
+    {
+      "path": "ui/dialog.tsx",
+      "target": "@ui/dialog.tsx",
+      "type": "registry:ui",
+      "content": "import \"./vega/foundation.css\";\nimport \"./vega/recipes/dialog.css\";\nimport { renderElement, type PartProps } from \"@ui-sdk/react/primitive\";\n\nexport * from \"@ui-sdk/react/dialog\";\nexport { DialogBackdrop as DialogOverlay } from \"@ui-sdk/react/dialog\";\nexport {\n  DialogClose,\n  DialogTrigger,\n  type DialogCloseProps,\n  type DialogTriggerProps,\n} from \"./vega/parts/dialog\";\n\nexport function DialogHeader({ render, ...props }: PartProps<\"div\">) {\n  return renderElement(\"div\", { \"data-slot\": \"dialog-header\", ...props }, render);\n}\n\nexport function DialogFooter({ render, ...props }: PartProps<\"div\">) {\n  return renderElement(\"div\", { \"data-slot\": \"dialog-footer\", ...props }, render);\n}\n"
+    },
+    {
+      "path": "ui/vega/parts/dialog.tsx",
+      "target": "@ui/vega/parts/dialog.tsx",
+      "type": "registry:file",
+      "content": "import { DialogTrigger as SdkDialogTrigger, DialogClose as SdkDialogClose } from \"@ui-sdk/react/dialog\";\nimport type { ComponentProps } from \"react\";\nimport { lookAttrs, type ButtonLookProps } from \"./variants\";\n\nexport type DialogTriggerProps = ComponentProps<typeof SdkDialogTrigger> & ButtonLookProps;\nexport type DialogCloseProps = ComponentProps<typeof SdkDialogClose> & ButtonLookProps;\n\n/**\n * The button that opens the dialog, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function DialogTrigger({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: DialogTriggerProps) {\n  return <SdkDialogTrigger {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n\n/**\n * A button that closes the dialog, with Vega's button look. `variant` (default\n * \"secondary\"), `size` (default \"md\") and `iconOnly` write `data-variant`, `data-size` and\n * `data-icon-only`; left unset they write nothing. A raw `data-*` you pass wins.\n */\nexport function DialogClose({\n  variant,\n  size,\n  iconOnly,\n  ...props\n}: DialogCloseProps) {\n  return <SdkDialogClose {...lookAttrs({ variant, size, iconOnly })} {...props} />;\n}\n"
+    }
+  ]
+}

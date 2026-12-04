@@ -1,0 +1,5 @@
+@layer vega {
+  [data-slot="separator"] {
+    background: var(--vega-color-hairline);
+  }
+}
