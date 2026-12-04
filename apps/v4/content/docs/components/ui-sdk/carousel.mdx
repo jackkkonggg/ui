@@ -22,7 +22,11 @@ links:
 npx shadcn@latest add @vega/carousel
 ```
 
-<ComponentSource name="carousel" title="components/ui/carousel.tsx" styleName="ui-sdk-vega" />
+<ComponentSource
+  name="carousel"
+  title="components/ui/carousel.tsx"
+  styleName="ui-sdk-vega"
+/>
 
 ## Usage
 
@@ -125,9 +129,9 @@ Use the `orientation` prop to set the orientation of the carousel.
   previewClassName="h-[32rem]"
 />
 
-```tsx showLineNumbers /vertical | horizontal/
-<Carousel orientation="vertical | horizontal">
-  <CarouselContent>
+```tsx showLineNumbers
+<Carousel aria-label="Photos" orientation="vertical">
+  <CarouselContent className="h-64">
     <CarouselItem>...</CarouselItem>
     <CarouselItem>...</CarouselItem>
     <CarouselItem>...</CarouselItem>
@@ -154,36 +158,7 @@ return (
 )
 ```
 
-## Embla examples
-
-Install the Embla entry for the following options, event and plugin examples. It exposes the upstream Embla API.
-
-```bash
-npx shadcn@latest add @vega/carousel-embla
-```
-
-### Options
-
-You can pass options to the carousel using the `opts` prop. See the [Embla Carousel docs](https://www.embla-carousel.com/api/options/) for more information.
-
-```tsx showLineNumbers {2-5}
-<Carousel
-  opts={{
-    align: "start",
-    loop: true,
-  }}
->
-  <CarouselContent>
-    <CarouselItem>...</CarouselItem>
-    <CarouselItem>...</CarouselItem>
-    <CarouselItem>...</CarouselItem>
-  </CarouselContent>
-</Carousel>
-```
-
-### Accessing the Embla API
-
-Use a state and the `setApi` prop to get an instance of the carousel API.
+The slide counter reads the same `page` value as the carousel.
 
 <ComponentPreview
   styleName="ui-sdk-vega"
@@ -191,94 +166,31 @@ Use a state and the `setApi` prop to get an instance of the carousel API.
   previewClassName="sm:h-[32rem]"
 />
 
-```tsx showLineNumbers {1,4,22}
-import { type CarouselApi } from "@/components/ui/carousel-embla"
+## Controller
 
-export function Example() {
-  const [api, setApi] = React.useState<CarouselApi>()
-  const [current, setCurrent] = React.useState(0)
-  const [count, setCount] = React.useState(0)
+Create a controller once when another part of the page needs to change slides.
 
-  React.useEffect(() => {
-    if (!api) {
-      return
-    }
+```tsx
+const [controller] = React.useState(createCarouselController)
 
-    setCount(api.scrollSnapList().length)
-    setCurrent(api.selectedScrollSnap() + 1)
-
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap() + 1)
-    })
-  }, [api])
-
-  return (
-    <Carousel setApi={setApi}>
+return (
+  <>
+    <Button onClick={() => controller.next()}>Next photo</Button>
+    <Carousel aria-label="Photos" controller={controller}>
       <CarouselContent>
-        <CarouselItem>...</CarouselItem>
-        <CarouselItem>...</CarouselItem>
-        <CarouselItem>...</CarouselItem>
+        <CarouselItem>First photo</CarouselItem>
+        <CarouselItem>Second photo</CarouselItem>
       </CarouselContent>
     </Carousel>
-  )
-}
+  </>
+)
 ```
 
-### Events
+Import `createCarouselController` from `@/components/ui/carousel` and `Button` from `@/components/ui/button`.
 
-You can listen to events using the api instance from `setApi`.
+## Autoplay
 
-```tsx showLineNumbers {1,4-14,16}
-import { type CarouselApi } from "@/components/ui/carousel-embla"
-
-export function Example() {
-  const [api, setApi] = React.useState<CarouselApi>()
-
-  React.useEffect(() => {
-    if (!api) {
-      return
-    }
-
-    api.on("select", () => {
-      // Do something on select.
-    })
-  }, [api])
-
-  return (
-    <Carousel setApi={setApi}>
-      <CarouselContent>
-        <CarouselItem>...</CarouselItem>
-        <CarouselItem>...</CarouselItem>
-        <CarouselItem>...</CarouselItem>
-      </CarouselContent>
-    </Carousel>
-  )
-}
-```
-
-See the [Embla Carousel docs](https://www.embla-carousel.com/api/events/) for more information on using events.
-
-### Plugins
-
-You can use the `plugins` prop to add plugins to the carousel.
-
-```ts showLineNumbers {1,6-10}
-import Autoplay from "embla-carousel-autoplay"
-
-export function Example() {
-  return (
-    <Carousel
-      plugins={[
-        Autoplay({
-          delay: 2000,
-        }),
-      ]}
-    >
-      // ...
-    </Carousel>
-  )
-}
-```
+Set `defaultPlaying` to start rotation and `interval` to set the delay in milliseconds. Put a `CarouselPlayToggle` before the slides so keyboard users can control rotation. Hover pauses it, keyboard navigation stops it, and visitors who prefer reduced motion can start it manually.
 
 <ComponentPreview
   styleName="ui-sdk-vega"
@@ -297,27 +209,8 @@ To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl)
   previewClassName="h-80 sm:h-[32rem]"
 />
 
-When localizing the carousel for RTL languages, you need to set the `direction` option in the `opts` prop to match the text direction. This ensures the carousel scrolls in the correct direction.
-
-```tsx showLineNumbers {2-5}
-<Carousel
-  dir={dir}
-  opts={{
-    direction: dir,
-  }}
->
-  <CarouselContent>
-    <CarouselItem>...</CarouselItem>
-    <CarouselItem>...</CarouselItem>
-    <CarouselItem>...</CarouselItem>
-  </CarouselContent>
-  <CarouselPrevious className="rtl:rotate-180" />
-  <CarouselNext className="rtl:rotate-180" />
-</Carousel>
-```
-
-The `direction` option accepts `"ltr"` or `"rtl"` and should match the `dir` prop value. You may also want to rotate the navigation buttons using the `rtl:rotate-180` class to ensure they point in the correct direction.
+The carousel reads the text direction from the page. To change direction locally, set `dir="rtl"` on `Carousel`.
 
 ## API reference
 
-See the [UI SDK Carousel API](https://ui-sdk.dev/docs/react/components/carousel#api-reference) for the Vega carousel and the [Embla API](https://www.embla-carousel.com/api/) for the Embla entry.
+See the [ui-sdk Carousel API](https://ui-sdk.dev/docs/react/components/carousel#api-reference) for options, state, and controller methods.

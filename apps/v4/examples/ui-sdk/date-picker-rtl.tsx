@@ -2,19 +2,14 @@
 
 import * as React from "react"
 import { CaretDownIcon as ChevronDownIcon } from "@phosphor-icons/react/dist/ssr"
-import { format } from "date-fns"
-import { arSA, he } from "date-fns/locale"
-import {
-  arSA as arSADayPicker,
-  he as heDayPicker,
-} from "react-day-picker/locale"
+import { formatDate } from "@ui-sdk/core/date"
 
 import {
   useTranslation,
   type Translations,
 } from "@/components/language-selector"
 import { Button } from "@/styles/ui-sdk-vega/ui-rtl/button"
-import { Calendar } from "@/styles/ui-sdk-vega/ui-rtl/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui-rtl/calendar"
 import {
   Popover,
   PopoverContent,
@@ -42,28 +37,9 @@ const translations: Translations = {
   },
 }
 
-const dayPickerLocales = {
-  ar: arSADayPicker,
-  he: heDayPicker,
-} as const
-
-const dateFnsLocales = {
-  ar: arSA,
-  he: he,
-} as const
-
 export function DatePickerRtl() {
   const { dir, t, language } = useTranslation(translations, "ar")
-  const [date, setDate] = React.useState<Date>()
-
-  const dateFnsLocale =
-    dir === "rtl"
-      ? dateFnsLocales[language as keyof typeof dateFnsLocales]
-      : undefined
-  const dayPickerLocale =
-    dir === "rtl"
-      ? dayPickerLocales[language as keyof typeof dayPickerLocales]
-      : undefined
+  const [date, setDate] = React.useState<string | null>(null)
 
   return (
     <Popover>
@@ -78,7 +54,7 @@ export function DatePickerRtl() {
         }
       >
         {date ? (
-          format(date, "PPP", { locale: dateFnsLocale })
+          formatDate(date, language, { dateStyle: "long" })
         ) : (
           <span>{t.placeholder}</span>
         )}
@@ -87,11 +63,13 @@ export function DatePickerRtl() {
       <PopoverContent className="w-auto p-0" align="start" dir={dir}>
         <Calendar
           mode="single"
-          selected={date}
-          onSelect={setDate}
-          defaultMonth={date}
+          deselectable
+          value={date}
+          onValueChange={(value) =>
+            setDate(typeof value === "string" ? value : null)
+          }
           dir={dir}
-          locale={dayPickerLocale}
+          locale={language}
         />
       </PopoverContent>
     </Popover>

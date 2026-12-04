@@ -13,7 +13,7 @@ export default function CarouselSize() {
   return (
     <Carousel
       aria-label="Numbered slides"
-      className="w-full max-w-[12rem] sm:max-w-xs md:max-w-sm"
+      className="mx-auto w-[calc(100%-6rem)] max-w-[12rem] sm:max-w-xs md:max-w-sm"
     >
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (

@@ -7,16 +7,15 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/registry/bases/ui-sdk/ui/carousel-embla"
+} from "@/registry/bases/ui-sdk/ui/carousel"
 
 export default function CarouselOrientation() {
   return (
     <Carousel
-      opts={{
-        align: "start",
-      }}
+      aria-label="Numbered slides"
+      align="start"
       orientation="vertical"
-      className="w-full max-w-xs"
+      className="mx-auto my-12 w-full max-w-xs"
     >
       <CarouselContent className="-mt-1 h-[200px]">
         {Array.from({ length: 5 }).map((_, index) => (

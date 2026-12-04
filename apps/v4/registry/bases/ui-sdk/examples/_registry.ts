@@ -3742,8 +3742,8 @@ export const examples: RegistryItem[] = [
   },
   {
     name: "calendar-hijri",
-    description: "A Persian calendar.",
-    registryDependencies: ["calendar"],
+    description: "A Persian (Solar Hijri) calendar using React DayPicker.",
+    registryDependencies: ["button"],
     files: [
       {
         path: "examples/calendar-hijri.tsx",

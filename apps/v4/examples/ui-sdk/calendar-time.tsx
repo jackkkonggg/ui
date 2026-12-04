@@ -1,9 +1,9 @@
 "use client"
 
-import * as React from "react"
 import { ClockIcon as Clock2Icon } from "@phosphor-icons/react/dist/ssr"
+import { todayDate } from "@ui-sdk/core/date"
 
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Card, CardContent, CardFooter } from "@/styles/ui-sdk-vega/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
@@ -13,17 +13,13 @@ import {
 } from "@/styles/ui-sdk-vega/ui/input-group"
 
 export function CalendarWithTime() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), new Date().getMonth(), 12)
-  )
-
   return (
     <Card size="sm" className="mx-auto w-fit">
       <CardContent>
         <Calendar
           mode="single"
-          selected={date}
-          onSelect={setDate}
+          deselectable
+          defaultValue={todayDate().slice(0, 7) + "-12"}
           className="p-0"
         />
       </CardContent>

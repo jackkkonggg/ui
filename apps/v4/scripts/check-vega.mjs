@@ -77,6 +77,35 @@ for (const item of items.values()) {
   }
 }
 
+for (const name of ["calendar", "carousel"]) {
+  assert.ok(
+    requireItem(name).files.some((file) =>
+      file.content?.includes(`from "@ui-sdk/react/${name}"`)
+    ),
+    `${name} must ship the ui-sdk component`
+  )
+}
+for (const item of items.values()) {
+  const dependencies = [
+    ...(item.dependencies ?? []),
+    ...(item.registryDependencies ?? []),
+  ]
+  for (const dependency of dependencies) {
+    assert.doesNotMatch(
+      dependency,
+      /embla-carousel|@vega\/carousel-embla/,
+      item.name
+    )
+    if (item.name !== "calendar-hijri") {
+      assert.doesNotMatch(
+        dependency,
+        /react-day-picker|@vega\/calendar-day-picker/,
+        item.name
+      )
+    }
+  }
+}
+
 const button = requireItem("button")
 assert.ok(
   button.files.some((file) => file.content?.includes("@ui-sdk/react/button")),

@@ -9,13 +9,12 @@ component: true
 
 ## Installation
 
-These examples combine a popover and the DayPicker version of the Vega calendar. The trigger displays the selected date.
+These examples combine the ui-sdk popover and calendar with our Vega theme. The trigger displays the selected date.
 
 After [configuring the Vega registry](/docs/installation#vega-registry), install the components for this example.
 
 ```bash
-npx shadcn@latest add @vega/button @vega/popover @vega/calendar-day-picker
-npm install date-fns
+npx shadcn@latest add @vega/button @vega/popover @vega/calendar
 ```
 
 ## Usage
@@ -24,11 +23,11 @@ npm install date-fns
 "use client"
 
 import * as React from "react"
-import { format } from "date-fns"
+import { formatDate } from "@ui-sdk/core/date"
 import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/ssr"
 
 import { Button } from "@/components/ui/button"
-import { Calendar } from "@/components/ui/calendar-day-picker"
+import { Calendar } from "@/components/ui/calendar"
 import {
   Popover,
   PopoverContent,
@@ -36,7 +35,7 @@ import {
 } from "@/components/ui/popover"
 
 export function DatePickerDemo() {
-  const [date, setDate] = React.useState<Date>()
+  const [date, setDate] = React.useState<string | null>(null)
 
   return (
     <Popover>
@@ -50,10 +49,13 @@ export function DatePickerDemo() {
         }
       >
         <CalendarIcon />
-        {date ? format(date, "PPP") : <span>Pick a date</span>}
+        {date ? formatDate(date, "en-US", { dateStyle: "long" }) : <span>Pick a date</span>}
       </PopoverTrigger>
       <PopoverContent className="w-auto p-0">
-        <Calendar mode="single" selected={date} onSelect={setDate} />
+        <Calendar
+          value={date}
+          onValueChange={(value) => setDate(typeof value === "string" ? value : null)}
+        />
       </PopoverContent>
     </Popover>
   )

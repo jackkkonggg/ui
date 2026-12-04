@@ -1539,46 +1539,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "type": "registry:ui"
     },
-    "calendar-day-picker": {
-      "name": "calendar-day-picker",
-      "dependencies": [
-        "react-day-picker@^9.7.0",
-        "cn@^0.2.2",
-        "@phosphor-icons/react@^2.1.10"
-      ],
-      "registryDependencies": [
-        "@vega/theme",
-        "@vega/button"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/ui/calendar-day-picker.tsx",
-          "type": "registry:ui",
-          "target": "@ui/calendar-day-picker.tsx"
-        }
-      ],
-      "type": "registry:ui"
-    },
-    "carousel-embla": {
-      "name": "carousel-embla",
-      "dependencies": [
-        "embla-carousel-react@8.5.2",
-        "cn@^0.2.2",
-        "@phosphor-icons/react@^2.1.10"
-      ],
-      "registryDependencies": [
-        "@vega/theme",
-        "@vega/button"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/ui/carousel-embla.tsx",
-          "type": "registry:ui",
-          "target": "@ui/carousel-embla.tsx"
-        }
-      ],
-      "type": "registry:ui"
-    },
     "button-example": {
       "name": "button-example",
       "title": "Button",
@@ -1891,8 +1851,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "calendar-example",
       "title": "Calendar",
       "dependencies": [
-        "react-day-picker@^9.7.0",
         "date-fns@^4.1.0",
+        "@ui-sdk/core@0.1.0-beta.23",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -1905,8 +1865,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/popover",
         "@vega/example",
         "@vega/theme",
-        "@vega/input-group",
-        "@vega/calendar-day-picker"
+        "@vega/input-group"
       ],
       "files": [
         {
@@ -1949,8 +1908,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/card",
         "@vega/carousel",
         "@vega/example",
-        "@vega/theme",
-        "@vega/carousel-embla"
+        "@vega/theme"
       ],
       "files": [
         {
@@ -3835,10 +3793,12 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "calendar-demo": {
       "name": "calendar-demo",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.23"
+      ],
       "registryDependencies": [
         "@vega/calendar",
-        "@vega/theme",
-        "@vega/calendar-day-picker"
+        "@vega/theme"
       ],
       "files": [
         {
@@ -3908,7 +3868,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/carousel",
         "@vega/theme",
-        "@vega/carousel-embla",
         "@vega/card"
       ],
       "files": [
@@ -3941,7 +3900,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/carousel",
         "@vega/theme",
-        "@vega/carousel-embla",
         "@vega/card"
       ],
       "files": [
@@ -3958,7 +3916,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/carousel",
         "@vega/theme",
-        "@vega/carousel-embla",
         "@vega/card"
       ],
       "files": [
@@ -3972,13 +3929,9 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "carousel-plugin": {
       "name": "carousel-plugin",
-      "dependencies": [
-        "embla-carousel-autoplay@8.5.2"
-      ],
       "registryDependencies": [
         "@vega/carousel",
         "@vega/theme",
-        "@vega/carousel-embla",
         "@vega/card"
       ],
       "files": [
@@ -4214,14 +4167,14 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "date-fns@^4.1.0",
         "cn@^0.2.2",
+        "@ui-sdk/core@0.1.0-beta.23",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
         "@vega/button",
         "@vega/calendar",
         "@vega/popover",
-        "@vega/theme",
-        "@vega/calendar-day-picker"
+        "@vega/theme"
       ],
       "files": [
         {
@@ -4237,6 +4190,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "date-fns@^4.1.0",
         "cn@^0.2.2",
+        "@ui-sdk/core@0.1.0-beta.23",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -4244,8 +4198,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/calendar",
         "@vega/popover",
         "@vega/select",
-        "@vega/theme",
-        "@vega/calendar-day-picker"
+        "@vega/theme"
       ],
       "files": [
         {
@@ -4260,16 +4213,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "date-picker-with-range",
       "dependencies": [
         "date-fns@^4.1.0",
-        "react-day-picker@^9.7.0",
         "cn@^0.2.2",
+        "@ui-sdk/core@0.1.0-beta.23",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
         "@vega/button",
         "@vega/calendar",
         "@vega/popover",
-        "@vega/theme",
-        "@vega/calendar-day-picker"
+        "@vega/theme"
       ],
       "files": [
         {
@@ -7488,7 +7440,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "calendar-hijri": {
       "name": "calendar-hijri",
-      "description": "A Persian calendar.",
+      "description": "A Persian (Solar Hijri) calendar using React DayPicker.",
       "dependencies": [
         "react-day-picker@^9.7.0",
         "cn@^0.2.2",
@@ -7496,9 +7448,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@fontsource-variable/vazirmatn@5.3.0"
       ],
       "registryDependencies": [
-        "@vega/calendar",
-        "@vega/theme",
-        "@vega/button"
+        "@vega/button",
+        "@vega/theme"
       ],
       "files": [
         {
@@ -10700,7 +10651,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "title": "Sidebar 12",
       "description": "A sidebar with a calendar.",
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@phosphor-icons/react@^2.1.10",
+        "@ui-sdk/core@0.1.0-beta.23"
       ],
       "registryDependencies": [
         "@vega/sidebar",
@@ -10710,8 +10662,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/calendar",
         "@vega/dropdown-menu",
         "@vega/avatar",
-        "@vega/theme",
-        "@vega/calendar-day-picker"
+        "@vega/theme"
       ],
       "files": [
         {
@@ -10810,7 +10761,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "title": "Sidebar 15",
       "description": "A left and right sidebar.",
       "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
+        "@phosphor-icons/react@^2.1.10",
+        "@ui-sdk/core@0.1.0-beta.23"
       ],
       "registryDependencies": [
         "@vega/sidebar",
@@ -10821,8 +10773,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/dropdown-menu",
         "@vega/calendar",
         "@vega/avatar",
-        "@vega/theme",
-        "@vega/calendar-day-picker"
+        "@vega/theme"
       ],
       "files": [
         {

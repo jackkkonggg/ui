@@ -1,29 +1,26 @@
 "use client"
 
-import * as React from "react"
-import Autoplay from "embla-carousel-autoplay"
-
 import { Card, CardContent } from "@/registry/bases/ui-sdk/ui/card"
 import {
   Carousel,
   CarouselContent,
   CarouselItem,
   CarouselNext,
+  CarouselPlayToggle,
   CarouselPrevious,
-} from "@/registry/bases/ui-sdk/ui/carousel-embla"
+} from "@/registry/bases/ui-sdk/ui/carousel"
 
-export default function CarouselPlugin() {
-  const plugin = React.useRef(
-    Autoplay({ delay: 2000, stopOnInteraction: true })
-  )
-
+export default function CarouselAutoplay() {
   return (
     <Carousel
-      plugins={[plugin.current]}
-      className="w-full max-w-xs"
-      onMouseEnter={plugin.current.stop}
-      onMouseLeave={plugin.current.reset}
+      aria-label="Numbered slides"
+      defaultPlaying
+      interval={2000}
+      className="mx-auto w-[calc(100%-6rem)] max-w-xs"
     >
+      <CarouselPlayToggle className="absolute top-full left-1/2 mt-2 -translate-x-1/2">
+        {({ playing }) => (playing ? "Pause rotation" : "Play slides")}
+      </CarouselPlayToggle>
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index}>

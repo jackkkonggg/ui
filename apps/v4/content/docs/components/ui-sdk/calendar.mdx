@@ -59,17 +59,7 @@ Use `captionLayout="dropdown"` to select a month and year from the heading.
   previewClassName="h-96"
 />
 
-## DayPicker examples
-
-The following upstream examples use React DayPicker for its date objects, range modifiers, week numbers and calendar systems. Install its Vega entry to use their source.
-
-```bash
-npx shadcn@latest add @vega/calendar-day-picker
-```
-
-```tsx
-import { Calendar } from "@/components/ui/calendar-day-picker"
-```
+## Examples
 
 ### Range selection
 
@@ -123,10 +113,16 @@ import { Calendar } from "@/components/ui/calendar-day-picker"
 
 ### Persian calendar
 
+This example uses React DayPicker for Solar Hijri month lengths, leap years and year boundaries. The ui-sdk Calendar uses Gregorian dates. Install the standalone example when you need the Persian calendar.
+
+```bash
+npx shadcn@latest add @vega/calendar-hijri
+```
+
 <ComponentPreview
   styleName="ui-sdk-vega"
   name="calendar-hijri"
-  title="Persian / Hijri / Jalali Calendar"
+  title="Persian / Solar Hijri Calendar"
   description="A Persian calendar."
   previewClassName="h-[400px]"
 />
@@ -142,4 +138,4 @@ import { Calendar } from "@/components/ui/calendar-day-picker"
 
 ## API reference
 
-See the [UI SDK Calendar API](https://ui-sdk.dev/docs/react/components/calendar#api-reference) for the Vega calendar and the [React DayPicker docs](https://daypicker.dev/) for its DayPicker counterpart.
+The [ui-sdk Calendar API](https://ui-sdk.dev/docs/react/components/calendar#api-reference) defines date values, keyboard navigation and selection. Use `renderDay` to customize a day’s contents or `renderWeekNumber` to add a row header using the week’s first ISO date.

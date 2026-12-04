@@ -6,19 +6,21 @@ import {
   CaretDownIcon,
   ClockIcon,
 } from "@phosphor-icons/react/ssr"
-import { addDays, format } from "date-fns"
-import { type DateRange } from "react-day-picker"
-import { es } from "react-day-picker/locale"
+import {
+  addDays,
+  formatDate,
+  formatDateRange,
+  todayDate,
+  weekday,
+} from "@ui-sdk/core/date"
+import { getWeek, parseISO } from "date-fns"
 
 import {
   Example,
   ExampleWrapper,
 } from "@/registry/bases/ui-sdk/components/example"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
-import {
-  Calendar,
-  CalendarDayButton,
-} from "@/registry/bases/ui-sdk/ui/calendar-day-picker"
+import { Calendar } from "@/registry/bases/ui-sdk/ui/calendar"
 import { Card, CardContent, CardFooter } from "@/registry/bases/ui-sdk/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/registry/bases/ui-sdk/ui/field"
 import {
@@ -58,7 +60,7 @@ function CalendarInCard() {
     <Example title="In Card">
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
-          <Calendar mode="single" />
+          <Calendar mode="single" deselectable />
         </CardContent>
       </Card>
     </Example>
@@ -76,7 +78,7 @@ function CalendarInPopover() {
           Open Calendar
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
-          <Calendar mode="single" />
+          <Calendar mode="single" deselectable />
         </PopoverContent>
       </Popover>
     </Example>
@@ -84,17 +86,14 @@ function CalendarInPopover() {
 }
 
 function CalendarSingle() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), new Date().getMonth(), 12)
-  )
   return (
     <Example title="Single">
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar
             mode="single"
-            selected={date}
-            onSelect={setDate}
+            deselectable
+            defaultValue={todayDate().slice(0, 7) + "-12"}
             captionLayout="dropdown"
           />
         </CardContent>
@@ -116,10 +115,7 @@ function CalendarMultiple() {
 }
 
 function CalendarRange() {
-  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 0, 12),
-    to: addDays(new Date(new Date().getFullYear(), 0, 12), 30),
-  })
+  const start = `${todayDate().slice(0, 4)}-01-12`
 
   return (
     <Example
@@ -131,13 +127,10 @@ function CalendarRange() {
         <CardContent className="p-0">
           <Calendar
             mode="range"
-            defaultMonth={dateRange?.from}
-            selected={dateRange}
-            onSelect={setDateRange}
-            numberOfMonths={2}
-            disabled={(date) =>
-              date > new Date() || date < new Date("1900-01-01")
-            }
+            defaultValue={[start, addDays(start, 30)]}
+            months={2}
+            min="1900-01-01"
+            max={todayDate()}
           />
         </CardContent>
       </Card>
@@ -146,10 +139,7 @@ function CalendarRange() {
 }
 
 function CalendarRangeMultipleMonths() {
-  const [range, setRange] = React.useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 3, 12),
-    to: addDays(new Date(new Date().getFullYear(), 3, 12), 60),
-  })
+  const start = `${todayDate().slice(0, 4)}-04-12`
 
   return (
     <Example
@@ -161,11 +151,9 @@ function CalendarRangeMultipleMonths() {
         <CardContent className="p-0">
           <Calendar
             mode="range"
-            defaultMonth={range?.from}
-            selected={range}
-            onSelect={setRange}
-            numberOfMonths={3}
-            locale={es}
+            defaultValue={[start, addDays(start, 60)]}
+            months={3}
+            locale="es"
             fixedWeeks
           />
         </CardContent>
@@ -175,13 +163,10 @@ function CalendarRangeMultipleMonths() {
 }
 
 function CalendarBookedDates() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), 1, 3)
-  )
-  const bookedDates = Array.from(
-    { length: 15 },
-    (_, i) => new Date(new Date().getFullYear(), 1, 12 + i)
-  )
+  const bookedDates = {
+    from: `${todayDate().slice(0, 4)}-02-12`,
+    to: `${todayDate().slice(0, 4)}-02-26`,
+  }
 
   return (
     <Example title="Booked Dates">
@@ -189,16 +174,9 @@ function CalendarBookedDates() {
         <CardContent className="p-0">
           <Calendar
             mode="single"
-            defaultMonth={date}
-            selected={date}
-            onSelect={setDate}
-            disabled={bookedDates}
-            modifiers={{
-              booked: bookedDates,
-            }}
-            modifiersClassNames={{
-              booked: "[&>button]:line-through opacity-100",
-            }}
+            deselectable
+            defaultValue={`${todayDate().slice(0, 4)}-02-03`}
+            unavailable={bookedDates}
           />
         </CardContent>
       </Card>
@@ -207,18 +185,14 @@ function CalendarBookedDates() {
 }
 
 function CalendarWithTime() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), new Date().getMonth(), 12)
-  )
-
   return (
     <Example title="With Time">
       <Card size="sm" className="mx-auto w-fit">
         <CardContent>
           <Calendar
             mode="single"
-            selected={date}
-            onSelect={setDate}
+            deselectable
+            defaultValue={todayDate().slice(0, 7) + "-12"}
             className="p-0"
           />
         </CardContent>
@@ -262,10 +236,7 @@ function CalendarWithTime() {
 }
 
 function CalendarCustomDays() {
-  const [range, setRange] = React.useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 11, 8),
-    to: addDays(new Date(new Date().getFullYear(), 11, 8), 10),
-  })
+  const start = `${todayDate().slice(0, 4)}-12-08`
 
   return (
     <Example title="Custom Days">
@@ -273,32 +244,20 @@ function CalendarCustomDays() {
         <CardContent className="p-0">
           <Calendar
             mode="range"
-            defaultMonth={range?.from}
-            selected={range}
-            onSelect={setRange}
-            numberOfMonths={1}
+            defaultValue={[start, addDays(start, 10)]}
+            months={1}
             captionLayout="dropdown"
             className="[--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
-            formatters={{
-              formatMonthDropdown: (date) => {
-                return date.toLocaleString("default", { month: "long" })
-              },
-            }}
-            components={{
-              DayButton: ({ children, modifiers, day, ...props }) => {
-                const isWeekend =
-                  day.date.getDay() === 0 || day.date.getDay() === 6
-
-                return (
-                  <CalendarDayButton day={day} modifiers={modifiers} {...props}>
-                    {children}
-                    {!modifiers.outside && (
-                      <span>{isWeekend ? "$120" : "$100"}</span>
-                    )}
-                  </CalendarDayButton>
-                )
-              },
-            }}
+            renderDay={({ date, label, outside }) => (
+              <>
+                {label}
+                {!outside && (
+                  <span>
+                    {[0, 6].includes(weekday(date)) ? "$120" : "$100"}
+                  </span>
+                )}
+              </>
+            )}
           />
         </CardContent>
       </Card>
@@ -307,11 +266,11 @@ function CalendarCustomDays() {
 }
 
 function CalendarWithPresets() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), 1, 12)
+  const [date, setDate] = React.useState<string | null>(
+    `${todayDate().slice(0, 4)}-02-12`
   )
-  const [currentMonth, setCurrentMonth] = React.useState<Date>(
-    new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+  const [currentMonth, setCurrentMonth] = React.useState(
+    todayDate().slice(0, 7)
   )
 
   return (
@@ -320,8 +279,11 @@ function CalendarWithPresets() {
         <CardContent>
           <Calendar
             mode="single"
-            selected={date}
-            onSelect={setDate}
+            deselectable
+            value={date}
+            onValueChange={(value) =>
+              setDate(typeof value === "string" ? value : null)
+            }
             month={currentMonth}
             onMonthChange={setCurrentMonth}
             fixedWeeks
@@ -342,11 +304,9 @@ function CalendarWithPresets() {
               size="sm"
               className="flex-1"
               onClick={() => {
-                const newDate = addDays(new Date(), preset.value)
+                const newDate = addDays(todayDate(), preset.value)
                 setDate(newDate)
-                setCurrentMonth(
-                  new Date(newDate.getFullYear(), newDate.getMonth(), 1)
-                )
+                setCurrentMonth(newDate.slice(0, 7))
               }}
             >
               {preset.label}
@@ -359,7 +319,7 @@ function CalendarWithPresets() {
 }
 
 function DatePickerSimple() {
-  const [date, setDate] = React.useState<Date>()
+  const [date, setDate] = React.useState<string | null>(null)
 
   return (
     <Example title="Date Picker Simple">
@@ -376,10 +336,21 @@ function DatePickerSimple() {
             }
           >
             <CalendarBlankIcon data-icon="inline-start" />
-            {date ? format(date, "PPP") : <span>Pick a date</span>}
+            {date ? (
+              formatDate(date, "en-US", { dateStyle: "long" })
+            ) : (
+              <span>Pick a date</span>
+            )}
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
-            <Calendar mode="single" selected={date} onSelect={setDate} />
+            <Calendar
+              mode="single"
+              deselectable
+              value={date}
+              onValueChange={(value) =>
+                setDate(typeof value === "string" ? value : null)
+              }
+            />
           </PopoverContent>
         </Popover>
       </Field>
@@ -388,10 +359,11 @@ function DatePickerSimple() {
 }
 
 function DatePickerWithRange() {
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 0, 20),
-    to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
-  })
+  const start = `${todayDate().slice(0, 4)}-01-20`
+  const [date, setDate] = React.useState<string[] | null>([
+    start,
+    addDays(start, 20),
+  ])
 
   return (
     <Example title="Date Picker Range">
@@ -408,15 +380,10 @@ function DatePickerWithRange() {
             }
           >
             <CalendarBlankIcon data-icon="inline-start" />
-            {date?.from ? (
-              date.to ? (
-                <>
-                  {format(date.from, "LLL dd, y")} -{" "}
-                  {format(date.to, "LLL dd, y")}
-                </>
-              ) : (
-                format(date.from, "LLL dd, y")
-              )
+            {date ? (
+              formatDateRange(date[0], date[1], "en-US", {
+                dateStyle: "medium",
+              })
             ) : (
               <span>Pick a date</span>
             )}
@@ -424,10 +391,11 @@ function DatePickerWithRange() {
           <PopoverContent className="w-auto p-0" align="start">
             <Calendar
               mode="range"
-              defaultMonth={date?.from}
-              selected={date}
-              onSelect={setDate}
-              numberOfMonths={2}
+              value={date}
+              onValueChange={(value) =>
+                setDate(Array.isArray(value) ? value : null)
+              }
+              months={2}
             />
           </PopoverContent>
         </Popover>
@@ -437,7 +405,7 @@ function DatePickerWithRange() {
 }
 
 function DataPickerWithDropdowns() {
-  const [date, setDate] = React.useState<Date>()
+  const [date, setDate] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -456,14 +424,21 @@ function DataPickerWithDropdowns() {
               />
             }
           >
-            {date ? format(date, "PPP") : <span>Pick a date</span>}
+            {date ? (
+              formatDate(date, "en-US", { dateStyle: "long" })
+            ) : (
+              <span>Pick a date</span>
+            )}
             <CaretDownIcon data-icon="inline-start" className="ml-auto" />
           </PopoverTrigger>
           <PopoverContent className="w-auto p-0" align="start">
             <Calendar
               mode="single"
-              selected={date}
-              onSelect={setDate}
+              deselectable
+              value={date}
+              onValueChange={(value) =>
+                setDate(typeof value === "string" ? value : null)
+              }
               captionLayout="dropdown"
             />
             <div className="flex gap-2 border-t p-2">
@@ -484,20 +459,16 @@ function DataPickerWithDropdowns() {
 }
 
 function CalendarWeekNumbers() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), 1, 3)
-  )
-
   return (
     <Example title="Week Numbers" className="justify-center">
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
           <Calendar
             mode="single"
-            defaultMonth={date}
-            selected={date}
-            onSelect={setDate}
-            showWeekNumber
+            deselectable
+            defaultValue={`${todayDate().slice(0, 4)}-02-03`}
+            weekStartsOn={0}
+            renderWeekNumber={(start) => getWeek(parseISO(start))}
           />
         </CardContent>
       </Card>

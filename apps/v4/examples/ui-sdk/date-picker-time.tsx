@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import { CaretDownIcon as ChevronDownIcon } from "@phosphor-icons/react/dist/ssr"
-import { format } from "date-fns"
+import { formatDate } from "@ui-sdk/core/date"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Field, FieldGroup, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import {
@@ -16,7 +16,7 @@ import {
 
 export function DatePickerTime() {
   const [open, setOpen] = React.useState(false)
-  const [date, setDate] = React.useState<Date | undefined>(undefined)
+  const [date, setDate] = React.useState<string | null>(null)
 
   return (
     <FieldGroup className="mx-auto max-w-xs flex-row">
@@ -32,16 +32,19 @@ export function DatePickerTime() {
               />
             }
           >
-            {date ? format(date, "PPP") : "Select date"}
+            {date
+              ? formatDate(date, "en-US", { dateStyle: "long" })
+              : "Select date"}
             <ChevronDownIcon data-icon="inline-end" />
           </PopoverTrigger>
           <PopoverContent className="w-auto overflow-hidden p-0" align="start">
             <Calendar
               mode="single"
-              selected={date}
+              deselectable
+              value={date}
               captionLayout="dropdown"
-              defaultMonth={date}
-              onSelect={(date) => {
+              onValueChange={(value) => {
+                const date = typeof value === "string" ? value : null
                 setDate(date)
                 setOpen(false)
               }}

@@ -1,18 +1,18 @@
 "use client"
 
 import * as React from "react"
-import { addDays } from "date-fns"
+import { addDays, todayDate } from "@ui-sdk/core/date"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Card, CardContent, CardFooter } from "@/styles/ui-sdk-vega/ui/card"
 
 export function CalendarWithPresets() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), 1, 12)
+  const [date, setDate] = React.useState<string | null>(
+    `${todayDate().slice(0, 4)}-02-12`
   )
-  const [currentMonth, setCurrentMonth] = React.useState<Date>(
-    new Date(new Date().getFullYear(), new Date().getMonth(), 1)
+  const [currentMonth, setCurrentMonth] = React.useState(
+    todayDate().slice(0, 7)
   )
 
   return (
@@ -20,8 +20,11 @@ export function CalendarWithPresets() {
       <CardContent>
         <Calendar
           mode="single"
-          selected={date}
-          onSelect={setDate}
+          deselectable
+          value={date}
+          onValueChange={(value) =>
+            setDate(typeof value === "string" ? value : null)
+          }
           month={currentMonth}
           onMonthChange={setCurrentMonth}
           fixedWeeks
@@ -42,11 +45,9 @@ export function CalendarWithPresets() {
             size="sm"
             className="flex-1"
             onClick={() => {
-              const newDate = addDays(new Date(), preset.value)
+              const newDate = addDays(todayDate(), preset.value)
               setDate(newDate)
-              setCurrentMonth(
-                new Date(newDate.getFullYear(), newDate.getMonth(), 1)
-              )
+              setCurrentMonth(newDate.slice(0, 7))
             }}
           >
             {preset.label}

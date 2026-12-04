@@ -2,11 +2,10 @@
 
 import * as React from "react"
 import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/dist/ssr"
-import { addDays, format } from "date-fns"
-import { type DateRange } from "react-day-picker"
+import { addDays, formatDateRange, todayDate } from "@ui-sdk/core/date"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Field, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
   Popover,
@@ -15,10 +14,11 @@ import {
 } from "@/styles/ui-sdk-vega/ui/popover"
 
 export function DatePickerWithRange() {
-  const [date, setDate] = React.useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 0, 20),
-    to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
-  })
+  const start = `${todayDate().slice(0, 4)}-01-20`
+  const [date, setDate] = React.useState<string[] | null>([
+    start,
+    addDays(start, 20),
+  ])
 
   return (
     <Field className="mx-auto w-60">
@@ -34,15 +34,8 @@ export function DatePickerWithRange() {
           }
         >
           <CalendarIcon data-icon="inline-start" />
-          {date?.from ? (
-            date.to ? (
-              <>
-                {format(date.from, "LLL dd, y")} -{" "}
-                {format(date.to, "LLL dd, y")}
-              </>
-            ) : (
-              format(date.from, "LLL dd, y")
-            )
+          {date ? (
+            formatDateRange(date[0], date[1], "en-US", { dateStyle: "medium" })
           ) : (
             <span>Pick a date</span>
           )}
@@ -50,10 +43,11 @@ export function DatePickerWithRange() {
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
             mode="range"
-            defaultMonth={date?.from}
-            selected={date}
-            onSelect={setDate}
-            numberOfMonths={2}
+            value={date}
+            onValueChange={(value) =>
+              setDate(Array.isArray(value) ? value : null)
+            }
+            months={2}
           />
         </PopoverContent>
       </Popover>

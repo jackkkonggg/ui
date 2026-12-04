@@ -2,10 +2,10 @@
 
 import * as React from "react"
 import { CaretDownIcon as ChevronDownIcon } from "@phosphor-icons/react/dist/ssr"
-import { format } from "date-fns"
+import { formatDate } from "@ui-sdk/core/date"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Field, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
   Popover,
@@ -14,7 +14,7 @@ import {
 } from "@/styles/ui-sdk-vega/ui/popover"
 
 export function DataPickerWithDropdowns() {
-  const [date, setDate] = React.useState<Date>()
+  const [date, setDate] = React.useState<string | null>(null)
   const [open, setOpen] = React.useState(false)
 
   return (
@@ -33,13 +33,20 @@ export function DataPickerWithDropdowns() {
           }
         >
           <ChevronDownIcon className="ml-auto" />
-          {date ? format(date, "PPP") : <span>Pick a date</span>}
+          {date ? (
+            formatDate(date, "en-US", { dateStyle: "long" })
+          ) : (
+            <span>Pick a date</span>
+          )}
         </PopoverTrigger>
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
             mode="single"
-            selected={date}
-            onSelect={setDate}
+            deselectable
+            value={date}
+            onValueChange={(value) =>
+              setDate(typeof value === "string" ? value : null)
+            }
             captionLayout="dropdown"
           />
           <div className="flex gap-2 border-t p-2">

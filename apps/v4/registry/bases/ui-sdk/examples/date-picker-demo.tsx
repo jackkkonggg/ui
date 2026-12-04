@@ -2,11 +2,11 @@
 
 import * as React from "react"
 import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/ssr"
+import { formatDate } from "@ui-sdk/core/date"
 import { cn } from "cn"
-import { format } from "date-fns"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
-import { Calendar } from "@/registry/bases/ui-sdk/ui/calendar-day-picker"
+import { Calendar } from "@/registry/bases/ui-sdk/ui/calendar"
 import {
   Popover,
   PopoverContent,
@@ -14,7 +14,7 @@ import {
 } from "@/registry/bases/ui-sdk/ui/popover"
 
 export default function DatePickerDemo() {
-  const [date, setDate] = React.useState<Date>()
+  const [date, setDate] = React.useState<string | null>(null)
 
   return (
     <Popover>
@@ -30,14 +30,24 @@ export default function DatePickerDemo() {
         }
       >
         <CalendarIcon />
-        {date ? format(date, "PPP") : <span>Pick a date</span>}
+        {date ? (
+          formatDate(date, "en-US", { dateStyle: "long" })
+        ) : (
+          <span>Pick a date</span>
+        )}
       </PopoverTrigger>
-      <PopoverContent className="w-auto p-0" align="start">
+      <PopoverContent
+        initialFocus='[data-slot="calendar-day"][tabindex="0"]'
+        className="w-auto p-0"
+        align="start"
+      >
         <Calendar
           mode="single"
-          selected={date}
-          onSelect={setDate}
-          initialFocus
+          deselectable
+          value={date}
+          onValueChange={(value) =>
+            setDate(typeof value === "string" ? value : null)
+          }
         />
       </PopoverContent>
     </Popover>

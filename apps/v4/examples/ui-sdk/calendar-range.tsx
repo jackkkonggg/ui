@@ -1,25 +1,17 @@
 "use client"
 
-import * as React from "react"
-import { addDays } from "date-fns"
-import { type DateRange } from "react-day-picker"
+import { addDays, todayDate } from "@ui-sdk/core/date"
 
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
-import { Card, CardContent } from "@/styles/ui-sdk-vega/ui/card"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 
 export function CalendarRange() {
-  const [dateRange, setDateRange] = React.useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 0, 12),
-    to: addDays(new Date(new Date().getFullYear(), 0, 12), 30),
-  })
+  const start = `${todayDate().slice(0, 4)}-01-12`
 
   return (
     <Calendar
       mode="range"
-      defaultMonth={dateRange?.from}
-      selected={dateRange}
-      onSelect={setDateRange}
-      numberOfMonths={2}
+      defaultValue={[start, addDays(start, 30)]}
+      months={2}
       className="rounded-lg border"
     />
   )

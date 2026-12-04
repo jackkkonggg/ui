@@ -50,7 +50,11 @@ export function CarouselRtl() {
   }
 
   return (
-    <Carousel dir={dir} className="w-full max-w-[12rem] sm:max-w-xs">
+    <Carousel
+      aria-label="Numbered slides"
+      dir={dir}
+      className="w-full max-w-[12rem] sm:max-w-xs"
+    >
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index}>

@@ -1,9 +1,10 @@
 "use client"
 
 import * as React from "react"
+import { formatDate, todayDate } from "@ui-sdk/core/date"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Field, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
   Popover,
@@ -13,7 +14,7 @@ import {
 
 export function DatePickerSimple() {
   const [open, setOpen] = React.useState(false)
-  const [date, setDate] = React.useState<Date | undefined>(undefined)
+  const [date, setDate] = React.useState<string | null>(null)
 
   return (
     <Field className="mx-auto w-44">
@@ -28,15 +29,20 @@ export function DatePickerSimple() {
             />
           }
         >
-          {date ? date.toLocaleDateString() : "Select date"}
+          {date
+            ? formatDate(date, undefined, { dateStyle: "short" })
+            : "Select date"}
         </PopoverTrigger>
         <PopoverContent className="w-auto overflow-hidden p-0" align="start">
           <Calendar
             mode="single"
-            selected={date}
-            defaultMonth={date}
+            deselectable
+            value={date}
             captionLayout="dropdown"
-            onSelect={(date) => {
+            min={`${Number(todayDate().slice(0, 4)) - 100}-01-01`}
+            max={todayDate()}
+            onValueChange={(value) => {
+              const date = typeof value === "string" ? value : null
               setDate(date)
               setOpen(false)
             }}

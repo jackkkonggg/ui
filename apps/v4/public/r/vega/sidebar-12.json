@@ -4,7 +4,8 @@
   "title": "Sidebar 12",
   "description": "A sidebar with a calendar.",
   "dependencies": [
-    "@phosphor-icons/react@^2.1.10"
+    "@phosphor-icons/react@^2.1.10",
+    "@ui-sdk/core@0.1.0-beta.23"
   ],
   "registryDependencies": [
     "@vega/sidebar",
@@ -14,8 +15,7 @@
     "@vega/calendar",
     "@vega/dropdown-menu",
     "@vega/avatar",
-    "@vega/theme",
-    "@vega/calendar-day-picker"
+    "@vega/theme"
   ],
   "files": [
     {
@@ -38,7 +38,7 @@
     },
     {
       "path": "blocks/sidebar-12/components/date-picker.tsx",
-      "content": "import * as React from \"react\"\n\nimport { Calendar } from \"@/components/ui/calendar-day-picker\"\nimport {\n  SidebarGroup,\n  SidebarGroupContent,\n} from \"@/components/ui/sidebar\"\n\nexport function DatePicker() {\n  const [date, setDate] = React.useState<Date | undefined>(\n    new Date(new Date().getFullYear(), new Date().getMonth(), 12)\n  )\n  return (\n    <SidebarGroup className=\"px-0\">\n      <SidebarGroupContent>\n        <Calendar\n          mode=\"single\"\n          selected={date}\n          onSelect={setDate}\n          captionLayout=\"dropdown\"\n          className=\"bg-transparent [--cell-size:2.1rem]\"\n        />\n      </SidebarGroupContent>\n    </SidebarGroup>\n  )\n}\n",
+      "content": "import { todayDate } from \"@ui-sdk/core/date\"\n\nimport { Calendar } from \"@/components/ui/calendar\"\nimport {\n  SidebarGroup,\n  SidebarGroupContent,\n} from \"@/components/ui/sidebar\"\n\nexport function DatePicker() {\n  return (\n    <SidebarGroup className=\"px-0\">\n      <SidebarGroupContent>\n        <Calendar\n          mode=\"single\"\n          deselectable\n          defaultValue={todayDate().slice(0, 7) + \"-12\"}\n          captionLayout=\"dropdown\"\n          className=\"bg-transparent [--cell-size:2.1rem]\"\n        />\n      </SidebarGroupContent>\n    </SidebarGroup>\n  )\n}\n",
       "type": "registry:component",
       "target": "@components/blocks/sidebar-12/components/date-picker.tsx"
     },

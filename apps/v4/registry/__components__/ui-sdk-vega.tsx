@@ -65,8 +65,6 @@ export const loaders: Record<string, () => Promise<Record<string, unknown>>> = {
   "sonner": () => import("@/styles/ui-sdk-vega/ui/sonner"),
   "direction": () => import("@/styles/ui-sdk-vega/ui/direction"),
   "form": () => import("@/styles/ui-sdk-vega/ui/form"),
-  "calendar-day-picker": () => import("@/styles/ui-sdk-vega/ui/calendar-day-picker"),
-  "carousel-embla": () => import("@/styles/ui-sdk-vega/ui/carousel-embla"),
   "button-example": () => import("@/styles/ui-sdk-vega/examples/button-example"),
   "dialog-example": () => import("@/styles/ui-sdk-vega/examples/dialog-example"),
   "dropdown-menu-example": () => import("@/styles/ui-sdk-vega/examples/dropdown-menu-example"),

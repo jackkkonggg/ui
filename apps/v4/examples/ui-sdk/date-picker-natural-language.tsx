@@ -2,9 +2,10 @@
 
 import * as React from "react"
 import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/dist/ssr"
+import { formatDate, toISODate } from "@ui-sdk/core/date"
 import { parseDate } from "chrono-node"
 
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Field, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
   InputGroup,
@@ -18,23 +19,21 @@ import {
   PopoverTrigger,
 } from "@/styles/ui-sdk-vega/ui/popover"
 
-function formatDate(date: Date | undefined) {
-  if (!date) {
-    return ""
-  }
-
-  return date.toLocaleDateString("en-US", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  })
+function dateLabel(date: string | null) {
+  return date
+    ? formatDate(date, "en-US", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      })
+    : ""
 }
 
 export function DatePickerNaturalLanguage() {
   const [open, setOpen] = React.useState(false)
   const [value, setValue] = React.useState("In 2 days")
-  const [date, setDate] = React.useState<Date | undefined>(
-    parseDate(value) || undefined
+  const [date, setDate] = React.useState<string | null>(
+    toISODate(parseDate(value)) ?? null
   )
 
   return (
@@ -47,7 +46,7 @@ export function DatePickerNaturalLanguage() {
           placeholder="Tomorrow or next week"
           onChange={(e) => {
             setValue(e.target.value)
-            const date = parseDate(e.target.value)
+            const date = toISODate(parseDate(e.target.value))
             if (date) {
               setDate(date)
             }
@@ -81,12 +80,13 @@ export function DatePickerNaturalLanguage() {
             >
               <Calendar
                 mode="single"
-                selected={date}
+                deselectable
+                value={date}
                 captionLayout="dropdown"
-                defaultMonth={date}
-                onSelect={(date) => {
+                onValueChange={(value) => {
+                  const date = typeof value === "string" ? value : null
                   setDate(date)
-                  setValue(formatDate(date))
+                  setValue(dateLabel(date))
                   setOpen(false)
                 }}
               />
@@ -96,7 +96,7 @@ export function DatePickerNaturalLanguage() {
       </InputGroup>
       <div className="px-1 text-sm text-muted-foreground">
         Your post will be published on{" "}
-        <span className="font-medium">{formatDate(date)}</span>.
+        <span className="font-medium">{dateLabel(date)}</span>.
       </div>
     </Field>
   )

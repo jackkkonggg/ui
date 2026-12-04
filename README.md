@@ -1,6 +1,6 @@
 # Vega UI
 
-Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships one style, Vega, and uses Phosphor icons. The dark palette, DM Sans typography, and 32, 38, and 44px controls come from Vega v1. For interactive primitives the registry uses the upstream ui-sdk implementation where available.
+Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships our Vega theme, a restyle of shadcn’s Vega style using Vega v1’s dark palette, DM Sans typography, and 32, 38, and 44px controls. Phosphor supplies the icons. The separate ui-sdk library supplies interactive behavior for components such as Combobox, Carousel, and Calendar.
 
 ## Run the docs
 

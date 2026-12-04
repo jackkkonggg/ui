@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/ssr"
 import * as CarouselPrimitive from "@ui-sdk/react/carousel"
 import { cn } from "cn"
 
@@ -26,7 +26,7 @@ function CarouselContent({
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselContent>) {
   return (
-    <CarouselPrimitive.CarouselViewport className="overflow-hidden outline-none">
+    <CarouselPrimitive.CarouselViewport className="no-scrollbar overflow-hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">
       <CarouselPrimitive.CarouselContent
         className={cn(
           "flex group-data-horizontal/carousel:-ml-4 group-data-vertical/carousel:-mt-4 group-data-vertical/carousel:flex-col",
@@ -97,6 +97,17 @@ function CarouselNext({
   )
 }
 
+function CarouselPlayToggle(
+  props: React.ComponentProps<typeof CarouselPrimitive.CarouselPlayToggle>
+) {
+  return (
+    <CarouselPrimitive.CarouselPlayToggle
+      render={<Button variant="outline" size="sm" />}
+      {...props}
+    />
+  )
+}
+
 const createCarouselController = CarouselPrimitive.createCarouselController
 
 export {
@@ -105,5 +116,6 @@ export {
   CarouselItem,
   CarouselPrevious,
   CarouselNext,
+  CarouselPlayToggle,
   createCarouselController,
 }

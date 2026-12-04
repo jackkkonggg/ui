@@ -1,19 +1,15 @@
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "carousel-plugin",
-  "dependencies": [
-    "embla-carousel-autoplay@8.5.2"
-  ],
   "registryDependencies": [
     "@vega/carousel",
     "@vega/theme",
-    "@vega/carousel-embla",
     "@vega/card"
   ],
   "files": [
     {
       "path": "examples/carousel-plugin.tsx",
-      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport Autoplay from \"embla-carousel-autoplay\"\n\nimport { Card, CardContent } from \"@/components/ui/card\"\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPrevious,\n} from \"@/components/ui/carousel-embla\"\n\nexport default function CarouselPlugin() {\n  const plugin = React.useRef(\n    Autoplay({ delay: 2000, stopOnInteraction: true })\n  )\n\n  return (\n    <Carousel\n      plugins={[plugin.current]}\n      className=\"w-full max-w-xs\"\n      onMouseEnter={plugin.current.stop}\n      onMouseLeave={plugin.current.reset}\n    >\n      <CarouselContent>\n        {Array.from({ length: 5 }).map((_, index) => (\n          <CarouselItem key={index}>\n            <div className=\"p-1\">\n              <Card>\n                <CardContent className=\"flex aspect-square items-center justify-center p-6\">\n                  <span className=\"text-4xl font-semibold\">{index + 1}</span>\n                </CardContent>\n              </Card>\n            </div>\n          </CarouselItem>\n        ))}\n      </CarouselContent>\n      <CarouselPrevious />\n      <CarouselNext />\n    </Carousel>\n  )\n}\n",
+      "content": "\"use client\"\n\nimport { Card, CardContent } from \"@/components/ui/card\"\nimport {\n  Carousel,\n  CarouselContent,\n  CarouselItem,\n  CarouselNext,\n  CarouselPlayToggle,\n  CarouselPrevious,\n} from \"@/components/ui/carousel\"\n\nexport default function CarouselAutoplay() {\n  return (\n    <Carousel\n      aria-label=\"Numbered slides\"\n      defaultPlaying\n      interval={2000}\n      className=\"mx-auto w-[calc(100%-6rem)] max-w-xs\"\n    >\n      <CarouselPlayToggle className=\"absolute top-full left-1/2 mt-2 -translate-x-1/2\">\n        {({ playing }) => (playing ? \"Pause rotation\" : \"Play slides\")}\n      </CarouselPlayToggle>\n      <CarouselContent>\n        {Array.from({ length: 5 }).map((_, index) => (\n          <CarouselItem key={index}>\n            <div className=\"p-1\">\n              <Card>\n                <CardContent className=\"flex aspect-square items-center justify-center p-6\">\n                  <span className=\"text-4xl font-semibold\">{index + 1}</span>\n                </CardContent>\n              </Card>\n            </div>\n          </CarouselItem>\n        ))}\n      </CarouselContent>\n      <CarouselPrevious />\n      <CarouselNext />\n    </Carousel>\n  )\n}\n",
       "type": "registry:example",
       "target": "@components/examples/carousel-plugin.tsx"
     }

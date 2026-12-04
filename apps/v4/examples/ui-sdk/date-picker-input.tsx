@@ -2,8 +2,9 @@
 
 import * as React from "react"
 import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/dist/ssr"
+import { formatDate, parseDate } from "@ui-sdk/core/date"
 
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Field, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
   InputGroup,
@@ -17,32 +18,21 @@ import {
   PopoverTrigger,
 } from "@/styles/ui-sdk-vega/ui/popover"
 
-function formatDate(date: Date | undefined) {
-  if (!date) {
-    return ""
-  }
-
-  return date.toLocaleDateString("en-US", {
-    day: "2-digit",
-    month: "long",
-    year: "numeric",
-  })
-}
-
-function isValidDate(date: Date | undefined) {
-  if (!date) {
-    return false
-  }
-  return !isNaN(date.getTime())
+function dateLabel(date: string | null) {
+  return date
+    ? formatDate(date, "en-US", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+      })
+    : ""
 }
 
 export function DatePickerInput() {
   const [open, setOpen] = React.useState(false)
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date("2025-06-01")
-  )
-  const [month, setMonth] = React.useState<Date | undefined>(date)
-  const [value, setValue] = React.useState(formatDate(date))
+  const [date, setDate] = React.useState<string | null>("2025-06-01")
+  const [month, setMonth] = React.useState("2025-06")
+  const [value, setValue] = React.useState(dateLabel(date))
 
   return (
     <Field className="mx-auto w-48">
@@ -53,11 +43,11 @@ export function DatePickerInput() {
           value={value}
           placeholder="June 01, 2025"
           onChange={(e) => {
-            const date = new Date(e.target.value)
+            const date = parseDate(e.target.value, "en-US")
             setValue(e.target.value)
-            if (isValidDate(date)) {
+            if (date) {
               setDate(date)
-              setMonth(date)
+              setMonth(date.slice(0, 7))
             }
           }}
           onKeyDown={(e) => {
@@ -90,12 +80,14 @@ export function DatePickerInput() {
             >
               <Calendar
                 mode="single"
-                selected={date}
+                deselectable
+                value={date}
                 month={month}
                 onMonthChange={setMonth}
-                onSelect={(date) => {
+                onValueChange={(value) => {
+                  const date = typeof value === "string" ? value : null
                   setDate(date)
-                  setValue(formatDate(date))
+                  setValue(dateLabel(date))
                   setOpen(false)
                 }}
               />

@@ -53,11 +53,6 @@ export const registry = {
       ...UI_SDK_STYLE,
     },
     ...ui,
-    ...["calendar-day-picker", "carousel-embla"].map((name) => ({
-      name,
-      type: "registry:ui",
-      files: [{ path: `ui/${name}.tsx`, type: "registry:ui" }],
-    })),
     ...examples,
     ...lib,
     ...components,

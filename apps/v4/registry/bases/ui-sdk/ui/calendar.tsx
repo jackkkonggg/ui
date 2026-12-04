@@ -1,15 +1,20 @@
 "use client"
 
+import * as React from "react"
 import {
   CaretDownIcon,
   CaretLeftIcon,
   CaretRightIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 import * as CalendarPrimitive from "@ui-sdk/react/calendar"
 import { cn } from "cn"
 
 import { buttonVariants, type Button } from "@/registry/bases/ui-sdk/ui/button"
+
+type CalendarCells = {
+  renderDay?: (day: CalendarPrimitive.CalendarDayState) => React.ReactNode
+  renderWeekNumber?: (weekStart: string) => React.ReactNode
+}
 
 function Calendar({
   className,
@@ -18,12 +23,15 @@ function Calendar({
   captionLayout = "label",
   buttonVariant = "ghost",
   weekdayFormat,
+  renderDay,
+  renderWeekNumber,
   children,
   ...props
-}: React.ComponentProps<typeof CalendarPrimitive.Calendar> & {
-  captionLayout?: "label" | "dropdown"
-  buttonVariant?: React.ComponentProps<typeof Button>["variant"]
-}) {
+}: React.ComponentProps<typeof CalendarPrimitive.Calendar> &
+  CalendarCells & {
+    captionLayout?: "label" | "dropdown"
+    buttonVariant?: React.ComponentProps<typeof Button>["variant"]
+  }) {
   return (
     <CalendarPrimitive.Calendar
       months={months}
@@ -61,7 +69,8 @@ function Calendar({
               offset={offset}
               months={months}
               captionLayout={captionLayout}
-              shortWeekdays={weekdayFormat === undefined}
+              renderDay={renderDay}
+              renderWeekNumber={renderWeekNumber}
             />
           ))}
         </div>
@@ -74,12 +83,12 @@ function CalendarMonth({
   offset,
   months,
   captionLayout,
-  shortWeekdays,
-}: {
+  renderDay,
+  renderWeekNumber,
+}: CalendarCells & {
   offset: number
   months: number
   captionLayout: "label" | "dropdown"
-  shortWeekdays: boolean
 }) {
   return (
     <CalendarPrimitive.CalendarGrid
@@ -103,7 +112,7 @@ function CalendarMonth({
                   )}
                 />
               ) : null}
-              {months > 1 && captionLayout === "label" && (
+              {months > 1 && (captionLayout === "label" || offset > 0) && (
                 <span
                   aria-hidden="true"
                   className="cn-calendar-caption text-sm font-medium select-none"
@@ -113,19 +122,51 @@ function CalendarMonth({
               )}
             </div>
           </caption>
-          <CalendarPrimitive.CalendarWeekdays className="[&>tr]:flex">
-            {(index) => (
-              <CalendarPrimitive.CalendarWeekday
-                index={index}
-                className="flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none"
+          <thead>
+            <tr className="flex">
+              {renderWeekNumber && (
+                <th
+                  scope="col"
+                  className="w-(--cell-size) text-xs font-normal text-muted-foreground"
+                >
+                  <abbr title="Week number">Wk</abbr>
+                </th>
+              )}
+              {grid.weekdays.map((weekday, index) => (
+                <CalendarPrimitive.CalendarWeekday
+                  key={weekday}
+                  index={index}
+                  className="flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none"
+                />
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {grid.weeks.map((week) => (
+              <tr
+                key={week[0].date}
+                className="mt-2 flex w-full items-center [&>td]:flex-1"
               >
-                {shortWeekdays ? (state) => state.label.slice(0, 2) : undefined}
-              </CalendarPrimitive.CalendarWeekday>
-            )}
-          </CalendarPrimitive.CalendarWeekdays>
-          <CalendarPrimitive.CalendarWeeks className="[&>tr]:mt-2 [&>tr]:flex [&>tr]:w-full [&>tr>td]:flex-1">
-            {(cell) => <CalendarDay value={cell.date} />}
-          </CalendarPrimitive.CalendarWeeks>
+                {renderWeekNumber && (
+                  <th
+                    scope="row"
+                    className="w-(--cell-size) text-xs font-normal text-muted-foreground"
+                  >
+                    {renderWeekNumber(week[0].date)}
+                  </th>
+                )}
+                {week.map((cell) =>
+                  cell.hidden ? (
+                    <td key={cell.date} />
+                  ) : (
+                    <CalendarDay key={cell.date} value={cell.date}>
+                      {renderDay}
+                    </CalendarDay>
+                  )
+                )}
+              </tr>
+            ))}
+          </tbody>
         </>
       )}
     </CalendarPrimitive.CalendarGrid>

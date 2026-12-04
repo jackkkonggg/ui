@@ -9,36 +9,27 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-  type CarouselApi,
-} from "@/styles/ui-sdk-vega/ui/carousel-embla"
+} from "@/styles/ui-sdk-vega/ui/carousel"
 
-export default function CarouselDApiDemo() {
-  const [api, setApi] = React.useState<CarouselApi>()
-  const [current, setCurrent] = React.useState(0)
-  const [count, setCount] = React.useState(0)
+const slides = [1, 2, 3, 4, 5]
 
-  React.useEffect(() => {
-    if (!api) {
-      return
-    }
-
-    setCount(api.scrollSnapList().length)
-    setCurrent(api.selectedScrollSnap() + 1)
-
-    api.on("select", () => {
-      setCurrent(api.selectedScrollSnap() + 1)
-    })
-  }, [api])
+export default function CarouselApiDemo() {
+  const [page, setPage] = React.useState(1)
 
   return (
     <div className="mx-auto max-w-[10rem] sm:max-w-xs">
-      <Carousel setApi={setApi} className="w-full max-w-xs">
+      <Carousel
+        aria-label="Numbered slides"
+        page={page}
+        onPageChange={setPage}
+        className="w-full max-w-xs"
+      >
         <CarouselContent>
-          {Array.from({ length: 5 }).map((_, index) => (
-            <CarouselItem key={index}>
+          {slides.map((slide) => (
+            <CarouselItem key={slide}>
               <Card className="m-px">
                 <CardContent className="flex aspect-square items-center justify-center p-6">
-                  <span className="text-4xl font-semibold">{index + 1}</span>
+                  <span className="text-4xl font-semibold">{slide}</span>
                 </CardContent>
               </Card>
             </CarouselItem>
@@ -48,7 +39,7 @@ export default function CarouselDApiDemo() {
         <CarouselNext />
       </Carousel>
       <div className="py-2 text-center text-sm text-muted-foreground">
-        Slide {current} of {count}
+        Slide {page} of {slides.length}
       </div>
     </div>
   )

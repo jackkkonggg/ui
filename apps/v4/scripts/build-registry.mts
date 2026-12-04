@@ -1,4 +1,4 @@
-import { readdir, readFile, rm, mkdir, writeFile } from "node:fs/promises"
+import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
 import postcss from "postcss"
 import {
@@ -234,6 +234,20 @@ for (const [id] of files) {
       path.join(styleRoot, id.replace(/^ui\//, "ui-rtl/")),
       rtl.replaceAll(styledAlias + "ui/", styledAlias + "ui-rtl/")
     )
+  }
+}
+
+// TypeScript also checks generated modules that the registry no longer imports.
+for (const folder of ["ui", "ui-rtl"]) {
+  const directory = path.join(styleRoot, folder)
+  for (const entry of await readdir(directory, { withFileTypes: true })) {
+    if (
+      entry.isFile() &&
+      entry.name.endsWith(".tsx") &&
+      !files.has(`ui/${entry.name}`)
+    ) {
+      await rm(path.join(directory, entry.name))
+    }
   }
 }
 

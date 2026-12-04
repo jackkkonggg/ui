@@ -1,34 +1,24 @@
 "use client"
 
-import * as React from "react"
+import { todayDate } from "@ui-sdk/core/date"
 
-import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui/calendar"
 import { Card, CardContent } from "@/styles/ui-sdk-vega/ui/card"
 
 export function CalendarBookedDates() {
-  const [date, setDate] = React.useState<Date | undefined>(
-    new Date(new Date().getFullYear(), 0, 6)
-  )
-  const bookedDates = Array.from(
-    { length: 15 },
-    (_, i) => new Date(new Date().getFullYear(), 0, 12 + i)
-  )
+  const bookedDates = {
+    from: `${todayDate().slice(0, 4)}-01-12`,
+    to: `${todayDate().slice(0, 4)}-01-26`,
+  }
 
   return (
     <Card className="mx-auto w-fit p-0">
       <CardContent className="p-0">
         <Calendar
           mode="single"
-          defaultMonth={date}
-          selected={date}
-          onSelect={setDate}
-          disabled={bookedDates}
-          modifiers={{
-            booked: bookedDates,
-          }}
-          modifiersClassNames={{
-            booked: "[&>button]:line-through opacity-100",
-          }}
+          deselectable
+          defaultValue={`${todayDate().slice(0, 4)}-01-06`}
+          unavailable={bookedDates}
         />
       </CardContent>
     </Card>

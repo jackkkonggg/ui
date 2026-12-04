@@ -7,15 +7,14 @@ import {
   CarouselItem,
   CarouselNext,
   CarouselPrevious,
-} from "@/registry/bases/ui-sdk/ui/carousel-embla"
+} from "@/registry/bases/ui-sdk/ui/carousel"
 
 export default function CarouselSize() {
   return (
     <Carousel
-      opts={{
-        align: "start",
-      }}
-      className="w-full max-w-sm"
+      aria-label="Numbered slides"
+      align="start"
+      className="mx-auto w-[calc(100%-6rem)] max-w-sm"
     >
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (

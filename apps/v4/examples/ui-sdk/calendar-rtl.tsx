@@ -1,13 +1,12 @@
 "use client"
 
-import * as React from "react"
-import { arSA, he } from "react-day-picker/locale"
+import { todayDate } from "@ui-sdk/core/date"
 
 import {
   useTranslation,
   type Translations,
 } from "@/components/language-selector"
-import { Calendar } from "@/styles/ui-sdk-vega/ui-rtl/calendar-day-picker"
+import { Calendar } from "@/styles/ui-sdk-vega/ui-rtl/calendar"
 
 const translations: Translations = {
   en: {
@@ -24,26 +23,18 @@ const translations: Translations = {
   },
 }
 
-const locales = {
-  ar: arSA,
-  he: he,
-} as const
-
 export function CalendarRtl() {
   const { dir, language } = useTranslation(translations, "ar")
-  const [date, setDate] = React.useState<Date | undefined>(new Date())
 
   return (
     <Calendar
       mode="single"
-      selected={date}
-      onSelect={setDate}
+      deselectable
+      defaultValue={todayDate()}
       className="rounded-lg border [--cell-size:--spacing(9)]"
       captionLayout="dropdown"
       dir={dir}
-      locale={
-        dir === "rtl" ? locales[language as keyof typeof locales] : undefined
-      }
+      locale={language}
     />
   )
 }
