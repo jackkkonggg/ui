@@ -90,9 +90,23 @@ The chart tokens are covered in more detail in the [Chart theming docs](/docs/co
 
 </Callout>
 
+## Interface Font
+
+Open **Appearance** in the site header to preview DM Sans (the default), Onest, Lato, Inter, Manrope, or Source Sans 3. The selection applies to interface text and headings. Code keeps its monospace font. The browser remembers your choice across visits.
+
+To use a family in your own project, install its Vega registry item, for example:
+
+```bash
+pnpm dlx shadcn@latest add @vega/font-onest
+```
+
+The other font items are `@vega/font-dm-sans`, `@vega/font-lato`, `@vega/font-inter`, `@vega/font-manrope`, and `@vega/font-source-sans-3`.
+
+Lato ships separate files for each weight. In a Fontsource-based app, also import `@fontsource/lato/700.css` and `@fontsource/lato/900.css` for bold and heavy text. The Next.js registry item configures those weights for you.
+
 ## Radius Scale
 
-Vega starts with a `6px` corner radius. Use the Radius input in the site header to preview different values. Set `--radius` on your application root to use the same value across components.
+Vega starts with a `6px` corner radius. Open **Appearance** and change **Corner radius** to preview a value in pixels. Use 0 for square corners. Set `--radius` on your application root to use the same value across components.
 
 We derive a small radius scale from it so components can use consistent corner sizes while still sharing a single source of truth.
 

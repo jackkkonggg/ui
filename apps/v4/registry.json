@@ -11403,6 +11403,43 @@
       }
     },
     {
+      "name": "font-lato",
+      "title": "Lato",
+      "files": [],
+      "type": "registry:font",
+      "font": {
+        "family": "'Lato', sans-serif",
+        "provider": "google",
+        "import": "Lato",
+        "variable": "--font-sans",
+        "weight": [
+          "400",
+          "700",
+          "900"
+        ],
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource/lato"
+      }
+    },
+    {
+      "name": "font-onest",
+      "title": "Onest",
+      "files": [],
+      "type": "registry:font",
+      "font": {
+        "family": "'Onest Variable', sans-serif",
+        "provider": "google",
+        "import": "Onest",
+        "variable": "--font-sans",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/onest"
+      }
+    },
+    {
       "name": "font-public-sans",
       "title": "Public Sans",
       "files": [],
@@ -11819,6 +11856,43 @@
           "latin"
         ],
         "dependency": "@fontsource-variable/dm-sans"
+      }
+    },
+    {
+      "name": "font-heading-lato",
+      "title": "Lato (Heading)",
+      "files": [],
+      "type": "registry:font",
+      "font": {
+        "family": "'Lato', sans-serif",
+        "provider": "google",
+        "import": "Lato",
+        "variable": "--font-heading",
+        "weight": [
+          "400",
+          "700",
+          "900"
+        ],
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource/lato"
+      }
+    },
+    {
+      "name": "font-heading-onest",
+      "title": "Onest (Heading)",
+      "files": [],
+      "type": "registry:font",
+      "font": {
+        "family": "'Onest Variable', sans-serif",
+        "provider": "google",
+        "import": "Onest",
+        "variable": "--font-heading",
+        "subsets": [
+          "latin"
+        ],
+        "dependency": "@fontsource-variable/onest"
       }
     },
     {

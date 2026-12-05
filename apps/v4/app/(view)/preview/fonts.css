@@ -1,5 +1,4 @@
 @import "@fontsource-variable/geist/index.css";
-@import "@fontsource-variable/inter/index.css";
 @import "@fontsource-variable/noto-sans/index.css";
 @import "@fontsource-variable/nunito-sans/index.css";
 @import "@fontsource-variable/figtree/index.css";
@@ -8,11 +7,9 @@
 @import "@fontsource-variable/public-sans/index.css";
 @import "@fontsource-variable/outfit/index.css";
 @import "@fontsource-variable/oxanium/index.css";
-@import "@fontsource-variable/manrope/index.css";
 @import "@fontsource-variable/space-grotesk/index.css";
 @import "@fontsource-variable/montserrat/index.css";
 @import "@fontsource-variable/ibm-plex-sans/index.css";
-@import "@fontsource-variable/source-sans-3/index.css";
 @import "@fontsource-variable/instrument-sans/index.css";
 @import "@fontsource-variable/jetbrains-mono/index.css";
 @import "@fontsource-variable/geist-mono/index.css";
@@ -26,21 +23,17 @@
 
 :root {
   --font-geist-sans: "Geist Variable";
-  --font-inter: "Inter Variable";
   --font-noto-sans: "Noto Sans Variable";
   --font-nunito-sans: "Nunito Sans Variable";
   --font-figtree: "Figtree Variable";
   --font-roboto: "Roboto Variable";
   --font-raleway: "Raleway Variable";
-  --font-dm-sans: "DM Sans";
   --font-public-sans: "Public Sans Variable";
   --font-outfit: "Outfit Variable";
   --font-oxanium: "Oxanium Variable";
-  --font-manrope: "Manrope Variable";
   --font-space-grotesk: "Space Grotesk Variable";
   --font-montserrat: "Montserrat Variable";
   --font-ibm-plex-sans: "IBM Plex Sans Variable";
-  --font-source-sans-3: "Source Sans 3 Variable";
   --font-instrument-sans: "Instrument Sans Variable";
   --font-jetbrains-mono: "JetBrains Mono Variable";
   --font-geist-mono: "Geist Mono Variable";

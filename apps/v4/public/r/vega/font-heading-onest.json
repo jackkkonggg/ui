@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-heading-onest",
+  "title": "Onest (Heading)",
+  "files": [],
+  "type": "registry:font",
+  "font": {
+    "family": "'Onest Variable', sans-serif",
+    "provider": "google",
+    "import": "Onest",
+    "variable": "--font-heading",
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource-variable/onest"
+  }
+}

@@ -1,0 +1,44 @@
+@import "@fontsource-variable/onest/index.css";
+@import "@fontsource-variable/inter/index.css";
+@import "@fontsource-variable/manrope/index.css";
+@import "@fontsource-variable/source-sans-3/index.css";
+@import "@fontsource/lato/400.css";
+@import "@fontsource/lato/700.css";
+@import "@fontsource/lato/900.css";
+
+@font-face {
+  font-family: "DM Sans";
+  src: url("/fonts/DMSans.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 100 1000;
+  font-display: swap;
+}
+
+:root {
+  --font-dm-sans: "DM Sans";
+  --font-onest: "Onest Variable";
+  --font-lato: "Lato";
+  --font-inter: "Inter Variable";
+  --font-manrope: "Manrope Variable";
+  --font-source-sans-3: "Source Sans 3 Variable";
+}
+
+:root[data-vega-font="onest"] {
+  --vega-font: var(--font-onest);
+}
+
+:root[data-vega-font="lato"] {
+  --vega-font: var(--font-lato);
+}
+
+:root[data-vega-font="inter"] {
+  --vega-font: var(--font-inter);
+}
+
+:root[data-vega-font="manrope"] {
+  --vega-font: var(--font-manrope);
+}
+
+:root[data-vega-font="source-sans-3"] {
+  --vega-font: var(--font-source-sans-3);
+}

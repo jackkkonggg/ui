@@ -7,7 +7,7 @@ import { DOCS_SIDEBAR_SCROLL_RESTORE_SCRIPT } from "@/lib/docs-sidebar-scroll"
 import { ActiveThemeProvider } from "@/components/active-theme"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme-provider"
-import { VegaRadiusSync } from "@/components/vega-radius-control"
+import { VegaAppearanceSync } from "@/components/vega-appearance"
 import { Toaster } from "@/styles/ui-sdk-vega/ui/toast"
 
 import "@/app/globals.css"
@@ -105,7 +105,7 @@ export default function RootLayout({
         <ThemeProvider defaultTheme="dark" enableSystem={false}>
           <ActiveThemeProvider>
             <NuqsAdapter>
-              <VegaRadiusSync />
+              <VegaAppearanceSync />
 
               {children}
               <Toaster />

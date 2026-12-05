@@ -1,0 +1,22 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "font-lato",
+  "title": "Lato",
+  "files": [],
+  "type": "registry:font",
+  "font": {
+    "family": "'Lato', sans-serif",
+    "provider": "google",
+    "import": "Lato",
+    "variable": "--font-sans",
+    "weight": [
+      "400",
+      "700",
+      "900"
+    ],
+    "subsets": [
+      "latin"
+    ],
+    "dependency": "@fontsource/lato"
+  }
+}

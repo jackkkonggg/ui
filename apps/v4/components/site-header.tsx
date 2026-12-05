@@ -10,7 +10,7 @@ import { GitHubLink } from "@/components/github-link"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
 import { ModeSwitcher } from "@/components/mode-switcher"
-import { VegaRadiusControl } from "@/components/vega-radius-control"
+import { VegaAppearancePicker } from "@/components/vega-appearance"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Separator } from "@/styles/ui-sdk-vega/ui/separator"
 
@@ -42,7 +42,7 @@ export function SiteHeader() {
             />
             <GitHubLink />
             <Separator orientation="vertical" />
-            <VegaRadiusControl />
+            <VegaAppearancePicker />
             <ModeSwitcher />
             <DesignerActions />
             <div className="hidden items-center gap-2 group-has-data-[slot=designer]/layout:hidden sm:flex">
