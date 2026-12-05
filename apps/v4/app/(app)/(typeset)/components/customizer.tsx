@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import {
   ArrowsHorizontalIcon as ArrowHorizontalIcon,
   ArrowsVerticalIcon as LineHeightIcon,
@@ -32,7 +31,6 @@ import {
 export function TypesetCustomizer() {
   const [params, setParams] = useTypesetSearchParams()
   const isMobile = useIsMobile()
-  const anchorRef = React.useRef<HTMLDivElement | null>(null)
 
   // Resolve the rhythm to px off the current size: leading is a multiple,
   // flow is an em value.
@@ -43,7 +41,7 @@ export function TypesetCustomizer() {
   return (
     <Card
       className="dark isolate z-10 max-h-full min-h-0 w-full self-start rounded-2xl bg-card/90 backdrop-blur-xl md:w-(--customizer-width)"
-      ref={anchorRef}
+      id="customizer"
       size="sm"
     >
       <CardHeader className="hidden items-center justify-between gap-2 border-b md:flex">
@@ -57,7 +55,6 @@ export function TypesetCustomizer() {
             label="Measure"
             className="max-[28rem]:hidden"
             isMobile={isMobile}
-            anchorRef={anchorRef}
             param="measure"
             icon={ArrowHorizontalIcon}
             options={TYPESET_MEASURES}
@@ -65,29 +62,13 @@ export function TypesetCustomizer() {
             onChange={(measure) => setParams({ measure })}
           />
           <FieldSeparator className="hidden md:block" />
-          <FontPicker
-            label="Heading"
-            param="heading"
-            isMobile={isMobile}
-            anchorRef={anchorRef}
-          />
-          <FontPicker
-            label="Body"
-            param="body"
-            isMobile={isMobile}
-            anchorRef={anchorRef}
-          />
-          <FontPicker
-            label="Mono"
-            param="mono"
-            isMobile={isMobile}
-            anchorRef={anchorRef}
-          />
+          <FontPicker label="Heading" param="heading" isMobile={isMobile} />
+          <FontPicker label="Body" param="body" isMobile={isMobile} />
+          <FontPicker label="Mono" param="mono" isMobile={isMobile} />
           <FieldSeparator className="hidden md:block" />
           <OptionPicker
             label="Size"
             isMobile={isMobile}
-            anchorRef={anchorRef}
             param="scale"
             icon={TextSmallcapsIcon}
             options={TYPESET_SIZES}
@@ -97,7 +78,6 @@ export function TypesetCustomizer() {
           <OptionPicker
             label="Leading"
             isMobile={isMobile}
-            anchorRef={anchorRef}
             param="leading"
             icon={LineHeightIcon}
             options={TYPESET_LEADINGS}
@@ -107,7 +87,6 @@ export function TypesetCustomizer() {
           <OptionPicker
             label="Flow"
             isMobile={isMobile}
-            anchorRef={anchorRef}
             param="flow"
             icon={ParagraphSpacingIcon}
             options={TYPESET_FLOWS}

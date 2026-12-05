@@ -4,12 +4,6 @@ import * as React from "react"
 
 import { useMounted } from "@/hooks/use-mounted"
 import {
-  BASE_COLORS,
-  getThemesForBaseColor,
-  type ChartColorName,
-} from "@/registry/config"
-import { LockButton } from "@/app/(app)/(create)/components/lock-button"
-import {
   Picker,
   PickerContent,
   PickerGroup,
@@ -17,17 +11,17 @@ import {
   PickerRadioItem,
   PickerSeparator,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import {
+  BASE_COLORS,
+  getThemesForBaseColor,
+  type ChartColorName,
+} from "@/registry/config"
+import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
-export function ChartColorPicker({
-  isMobile,
-  anchorRef,
-}: {
-  isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
-}) {
+export function ChartColorPicker({ isMobile }: { isMobile: boolean }) {
   const mounted = useMounted()
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
@@ -81,7 +75,7 @@ export function ChartColorPicker({
           )}
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           className="max-h-92"
@@ -108,7 +102,7 @@ export function ChartColorPicker({
                   <PickerRadioItem
                     key={theme.name}
                     value={theme.name}
-                    closeOnClick={isMobile}
+                    closeOnSelect={isMobile}
                   >
                     {theme.title}
                   </PickerRadioItem>
@@ -127,7 +121,7 @@ export function ChartColorPicker({
                   <PickerRadioItem
                     key={theme.name}
                     value={theme.name}
-                    closeOnClick={isMobile}
+                    closeOnSelect={isMobile}
                   >
                     {theme.title}
                   </PickerRadioItem>

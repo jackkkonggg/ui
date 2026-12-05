@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import type { QuestionnaireItemStatus } from "@shadcn/react/questionnaire"
-import { toast } from "sonner"
 
 import {
   Questionnaire,
@@ -18,6 +17,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/styles/ui-sdk-vega/ui/questionnaire"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 const items = [
   { name: "permission", required: true },

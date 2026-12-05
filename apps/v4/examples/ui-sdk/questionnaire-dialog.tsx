@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
@@ -28,6 +27,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/styles/ui-sdk-vega/ui/questionnaire"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 const items = [
   { name: "scope", required: true },

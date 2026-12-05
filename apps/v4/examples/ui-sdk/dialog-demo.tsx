@@ -9,6 +9,8 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/styles/ui-sdk-vega/ui/dialog"
+import { Input } from "@/styles/ui-sdk-vega/ui/input"
+import { Label } from "@/styles/ui-sdk-vega/ui/label"
 
 export function DialogDemo() {
   return (
@@ -25,23 +27,23 @@ export function DialogDemo() {
               done.
             </DialogDescription>
           </DialogHeader>
-          <div className="flex flex-col gap-4">
-            <label className="flex flex-col gap-2 text-sm font-medium">
-              Name
-              <input
+          <div className="grid gap-4">
+            <div className="grid gap-3">
+              <Label htmlFor="dialog-demo-name">Name</Label>
+              <Input
+                id="dialog-demo-name"
                 name="name"
                 defaultValue="Pedro Duarte"
-                className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm font-normal outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               />
-            </label>
-            <label className="flex flex-col gap-2 text-sm font-medium">
-              Username
-              <input
+            </div>
+            <div className="grid gap-3">
+              <Label htmlFor="dialog-demo-username">Username</Label>
+              <Input
+                id="dialog-demo-username"
                 name="username"
                 defaultValue="@peduarte"
-                className="h-8 rounded-lg border border-input bg-transparent px-2.5 text-sm font-normal outline-none focus-visible:border-ring focus-visible:ring-3 focus-visible:ring-ring/50"
               />
-            </label>
+            </div>
           </div>
           <DialogFooter>
             <DialogClose render={<Button variant="outline" />}>

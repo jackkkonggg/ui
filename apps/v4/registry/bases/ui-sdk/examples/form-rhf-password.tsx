@@ -4,7 +4,6 @@ import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { CheckIcon } from "@phosphor-icons/react/ssr"
 import { Controller, useForm, useWatch } from "react-hook-form"
-import { toast } from "sonner"
 import * as z from "zod"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -28,6 +27,7 @@ import {
   InputGroupInput,
 } from "@/registry/bases/ui-sdk/ui/input-group"
 import { Progress } from "@/registry/bases/ui-sdk/ui/progress"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 const passwordRequirements = [
   {
@@ -113,13 +113,6 @@ export default function FormRhfPassword() {
           <code>{JSON.stringify(data, null, 2)}</code>
         </pre>
       ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      } as React.CSSProperties,
     })
   }
 

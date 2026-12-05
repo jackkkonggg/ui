@@ -1,12 +1,11 @@
 "use client"
 
-import { toast } from "sonner"
-
 import {
   Bubble,
   BubbleContent,
   BubbleGroup,
 } from "@/styles/ui-sdk-vega/ui/bubble"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 export function BubbleLinkButtonDemo() {
   return (

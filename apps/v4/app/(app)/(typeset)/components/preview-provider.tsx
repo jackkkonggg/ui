@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { usePreviewSettings } from "@/hooks/use-preview-settings"
 import { findFont } from "@/app/(app)/(typeset)/lib/fonts"
 import {
   TYPESET_MEASURES,
@@ -32,19 +33,9 @@ export function TypesetPreviewProvider({
 }: {
   children: React.ReactNode
 }) {
-  const [params, setParams] = useTypesetSearchParams()
+  const [urlSettings] = useTypesetSearchParams()
+  const params = usePreviewSettings(TYPESET_PARAMS_MESSAGE, urlSettings)
   const [isReady, setIsReady] = React.useState(false)
-
-  React.useEffect(() => {
-    function onMessage(event: MessageEvent) {
-      if (event.data?.type === TYPESET_PARAMS_MESSAGE && event.data.data) {
-        setParams(event.data.data)
-      }
-    }
-
-    window.addEventListener("message", onMessage)
-    return () => window.removeEventListener("message", onMessage)
-  }, [setParams])
 
   // Applies the vars before paint so the gate below never reveals unstyled
   // content (same pattern as create's DesignSystemProvider).

@@ -2,7 +2,6 @@
 "use client"
 
 import { useForm } from "@tanstack/react-form"
-import { toast } from "sonner"
 import * as z from "zod"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -22,6 +21,7 @@ import {
   FieldLabel,
 } from "@/registry/bases/ui-sdk/ui/field"
 import { Textarea } from "@/registry/bases/ui-sdk/ui/textarea"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 const formSchema = z.object({
   about: z
@@ -45,13 +45,6 @@ export default function FormTanstackTextarea() {
             <code>{JSON.stringify(value, null, 2)}</code>
           </pre>
         ),
-        position: "bottom-right",
-        classNames: {
-          content: "flex flex-col gap-2",
-        },
-        style: {
-          "--border-radius": "calc(var(--radius)  + 4px)",
-        } as React.CSSProperties,
       })
     },
   })

@@ -6,6 +6,7 @@ import {
 } from "@phosphor-icons/react/ssr"
 
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
 
 function getPromptUrl(baseURL: string, url: string) {
   return `${baseURL}?q=${encodeURIComponent(
@@ -22,9 +23,11 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
     <div className="flex flex-col gap-3 px-6">
       <ul className="flex flex-col gap-2 text-[0.8rem] text-muted-foreground">
         <li>
-          <button
+          <Button
+            variant="link"
+            size="sm"
             onClick={() => copyToClipboard(page)}
-            className="inline-flex items-center gap-2 transition-colors hover:text-foreground"
+            className="h-auto gap-2 p-0 text-inherit"
           >
             {isCopied ? (
               <IconCheck className="size-4" />
@@ -32,7 +35,7 @@ export function DocsPageLinks({ page, url }: { page: string; url: string }) {
               <IconCopy className="size-4" />
             )}
             Copy page
-          </button>
+          </Button>
         </li>
         <li>
           <a

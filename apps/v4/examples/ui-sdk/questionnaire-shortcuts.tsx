@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
 
 import {
   NativeSelect,
@@ -18,6 +17,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/styles/ui-sdk-vega/ui/questionnaire"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 const items = [
   {

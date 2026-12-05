@@ -30,6 +30,16 @@ import { AspectRatio } from "@/styles/ui-sdk-vega/ui/aspect-ratio"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Kbd } from "@/styles/ui-sdk-vega/ui/kbd"
 import {
+  Table,
+  TableBody,
+  TableCaption,
+  TableCell,
+  TableFooter,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/styles/ui-sdk-vega/ui/table"
+import {
   Tabs,
   TabsContent,
   TabsList,
@@ -173,13 +183,14 @@ export const mdxComponents = {
       </h6>
     )
   },
-  // Typeset tables stay real tables and wrap to fit; wrap them to scroll
-  // wide ones horizontally instead.
-  table: (props: React.ComponentProps<"table">) => (
-    <div className="typeset-scroll scroll-fade-x scrollbar-none *:[table]:w-full">
-      <table {...props} />
-    </div>
-  ),
+  table: Table,
+  thead: TableHeader,
+  tbody: TableBody,
+  tfoot: TableFooter,
+  tr: TableRow,
+  th: TableHead,
+  td: TableCell,
+  caption: TableCaption,
   pre: ({ className, children, ...props }: React.ComponentProps<"pre">) => {
     const Comp = "data-collapsible" in props ? CodeCollapsiblePre : "pre"
 

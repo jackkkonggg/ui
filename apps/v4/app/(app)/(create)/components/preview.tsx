@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useSendPreviewSettings } from "@/hooks/use-preview-settings"
 import { CMD_K_FORWARD_TYPE } from "@/app/(app)/(create)/components/action-menu"
 import { CreateDevtools } from "@/app/(app)/(create)/components/create-devtools"
 import {
@@ -12,35 +13,17 @@ import { DARK_MODE_FORWARD_TYPE } from "@/app/(app)/(create)/components/mode-swi
 import { usePreviewOverrideValue } from "@/app/(app)/(create)/components/preview-override"
 import { PreviewSwitcher } from "@/app/(app)/(create)/components/preview-switcher"
 import { RANDOMIZE_FORWARD_TYPE } from "@/app/(app)/(create)/components/random-button"
-import { sendToIframe } from "@/app/(app)/(create)/hooks/use-iframe-sync"
 import { OPEN_PRESET_FORWARD_TYPE } from "@/app/(app)/(create)/hooks/use-open-preset"
 import { RESET_FORWARD_TYPE } from "@/app/(app)/(create)/hooks/use-reset"
-import {
-  serializeDesignSystemSearchParams,
-  useDesignSystemSearchParams,
-} from "@/app/(app)/(create)/lib/search-params"
+import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 // Hoisted — avoids recreating on every message event. (js-hoist-regexp)
 const MAC_REGEX = /Mac|iPhone|iPad|iPod/
-
-function isSameParams(
-  a: ReturnType<typeof useDesignSystemSearchParams>[0] | null,
-  b: ReturnType<typeof useDesignSystemSearchParams>[0]
-) {
-  if (!a) {
-    return false
-  }
-
-  return Object.keys(b).every(
-    (key) => a[key as keyof typeof b] === b[key as keyof typeof b]
-  )
-}
 
 export function Preview() {
   const [params] = useDesignSystemSearchParams()
   const override = usePreviewOverrideValue()
   const iframeRef = React.useRef<HTMLIFrameElement>(null)
-  const lastSentParamsRef = React.useRef<typeof params | null>(null)
 
   // Hover previews overlay the committed params without touching the URL —
   // clearing the override re-sends the committed params, reverting the preview.
@@ -49,31 +32,7 @@ export function Preview() {
     [params, override]
   )
 
-  React.useEffect(() => {
-    const iframe = iframeRef.current
-    if (!iframe) {
-      return
-    }
-
-    const sendParams = () => {
-      sendToIframe(iframe, "design-system-params", mergedParams)
-      lastSentParamsRef.current = mergedParams
-    }
-
-    // Skip content-identical re-sends (e.g. an override matching the committed
-    // params) — each message triggers a full param sync in the iframe.
-    if (
-      iframe.contentWindow &&
-      !isSameParams(lastSentParamsRef.current, mergedParams)
-    ) {
-      sendParams()
-    }
-
-    iframe.addEventListener("load", sendParams)
-    return () => {
-      iframe.removeEventListener("load", sendParams)
-    }
-  }, [mergedParams])
+  useSendPreviewSettings(iframeRef, "design-system-params", mergedParams)
 
   React.useEffect(() => {
     const handleMessage = (event: MessageEvent) => {
@@ -165,19 +124,6 @@ export function Preview() {
     }
   }, [])
 
-  const iframeSrc = React.useMemo(() => {
-    // The iframe src needs to include the serialized design system params
-    // for the initial load, but not be reactive to them as it would cause
-    // full-iframe reloads on every param change (flashes & loss of state).
-    // Further updates of the search params will be sent to the iframe
-    // via a postMessage channel, for it to sync its own history onto the host's.
-    return serializeDesignSystemSearchParams(
-      `/preview/${params.base}/${params.item}`,
-      params
-    )
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [params.base, params.item])
-
   return (
     <div className="relative flex flex-1 flex-col justify-center overflow-hidden rounded-2xl ring ring-foreground/10 md:ring-muted dark:ring-foreground/10">
       <div className="relative z-0 mx-auto flex w-full flex-1 flex-col overflow-hidden">
@@ -185,7 +131,7 @@ export function Preview() {
         <iframe
           key={params.base + params.item}
           ref={iframeRef}
-          src={iframeSrc}
+          src={`/preview/${params.base}/${params.item}`}
           className="z-10 size-full flex-1"
           title="Preview"
         />

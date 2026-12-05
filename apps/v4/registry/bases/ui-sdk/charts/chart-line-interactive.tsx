@@ -3,6 +3,7 @@
 import * as React from "react"
 import { CartesianGrid, Line, LineChart, XAxis } from "recharts"
 
+import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
   CardContent,
@@ -152,10 +153,11 @@ export function ChartLineInteractive() {
           {["desktop", "mobile"].map((key) => {
             const chart = key as keyof typeof chartConfig
             return (
-              <button
+              <Button
+                variant="ghost"
                 key={chart}
-                data-active={activeChart === chart}
-                className="flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l data-[active=true]:bg-muted/50 sm:border-t-0 sm:border-l sm:px-8 sm:py-6"
+                aria-pressed={activeChart === chart}
+                className="flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l aria-pressed:bg-muted/50 sm:border-t-0 sm:border-l sm:px-8 sm:py-6"
                 onClick={() => setActiveChart(chart)}
               >
                 <span className="text-xs text-muted-foreground">
@@ -164,7 +166,7 @@ export function ChartLineInteractive() {
                 <span className="text-lg leading-none font-bold sm:text-3xl">
                   {total[key as keyof typeof total].toLocaleString()}
                 </span>
-              </button>
+              </Button>
             )
           })}
         </div>

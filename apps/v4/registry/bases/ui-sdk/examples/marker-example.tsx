@@ -9,7 +9,6 @@ import {
   MagnifyingGlassIcon,
   UserCircleIcon,
 } from "@phosphor-icons/react/ssr"
-import { toast } from "sonner"
 
 import {
   Example,
@@ -38,6 +37,7 @@ import {
   MarkerIcon,
 } from "@/registry/bases/ui-sdk/ui/marker"
 import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 export default function MarkerExamples() {
   return (

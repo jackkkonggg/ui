@@ -3,8 +3,6 @@
 import * as React from "react"
 
 import { useMounted } from "@/hooks/use-mounted"
-import { BASE_COLORS, type BaseColorName } from "@/registry/config"
-import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
   Picker,
   PickerContent,
@@ -12,17 +10,13 @@ import {
   PickerRadioGroup,
   PickerRadioItem,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { BASE_COLORS, type BaseColorName } from "@/registry/config"
+import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
-export function BaseColorPicker({
-  isMobile,
-  anchorRef,
-}: {
-  isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
-}) {
+export function BaseColorPicker({ isMobile }: { isMobile: boolean }) {
   const mounted = useMounted()
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
@@ -61,7 +55,7 @@ export function BaseColorPicker({
           )}
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           onMouseLeave={clearOverride}
@@ -82,7 +76,7 @@ export function BaseColorPicker({
                 <PickerRadioItem
                   key={baseColor.name}
                   value={baseColor.name}
-                  closeOnClick={isMobile}
+                  closeOnSelect={isMobile}
                 >
                   {baseColor.title}
                 </PickerRadioItem>

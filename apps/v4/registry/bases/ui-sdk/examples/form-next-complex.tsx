@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Form from "next/form"
-import { toast } from "sonner"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { Card, CardContent, CardFooter } from "@/registry/bases/ui-sdk/ui/card"
@@ -32,6 +31,7 @@ import {
 } from "@/registry/bases/ui-sdk/ui/select"
 import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
 import { Switch } from "@/registry/bases/ui-sdk/ui/switch"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 import { complexFormAction } from "./form-next-complex-action"
 import { addons, type FormState } from "./form-next-complex-schema"

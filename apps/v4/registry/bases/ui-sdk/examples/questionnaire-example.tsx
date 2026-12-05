@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
 
 import {
   Example,
@@ -43,6 +42,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/registry/bases/ui-sdk/ui/questionnaire"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 const questionnaireItems = [
   {

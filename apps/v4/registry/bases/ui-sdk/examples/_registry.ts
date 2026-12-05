@@ -921,7 +921,7 @@ export const examples: RegistryItem[] = [
       "collapsible",
       "example",
       "marker",
-      "sonner",
+      "toast",
     ],
     files: [
       {
@@ -963,7 +963,7 @@ export const examples: RegistryItem[] = [
       "dialog",
       "example",
       "questionnaire",
-      "sonner",
+      "toast",
     ],
     files: [
       {

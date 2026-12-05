@@ -1,9 +1,9 @@
 import * as React from "react"
 import { useSearchParams } from "next/navigation"
+import { usePreference } from "@ui-sdk/react/preferences"
 import { useQueryStates } from "nuqs"
 import {
   createLoader,
-  createSerializer,
   parseAsBoolean,
   parseAsInteger,
   parseAsString,
@@ -13,6 +13,7 @@ import {
 } from "nuqs/server"
 import { decodePreset, isPresetCode } from "shadcn/preset"
 
+import { fontPreference } from "@/lib/vega-font-preference"
 import {
   BASE_COLORS,
   BASES,
@@ -45,7 +46,9 @@ import { resolvePresetOverrides } from "@/app/(app)/(create)/lib/preset-query"
 export const DEFAULT_PRESET_CODE = getPresetCode(DEFAULT_CONFIG)
 
 const designSystemSearchParams = {
-  preset: parseAsString.withDefault(DEFAULT_PRESET_CODE),
+  preset: parseAsString
+    .withDefault(DEFAULT_PRESET_CODE)
+    .withOptions({ clearOnDefault: false }),
   base: parseAsStringLiteral<BaseName>(BASES.map((b) => b.name)).withDefault(
     DEFAULT_CONFIG.base
   ),
@@ -62,6 +65,7 @@ const designSystemSearchParams = {
   chartColor: parseAsStringLiteral<ChartColorName>(
     THEMES.map((t) => t.name)
   ).withDefault(DEFAULT_CONFIG.chartColor ?? "neutral"),
+  siteFont: parseAsBoolean.withDefault(false),
   font: parseAsStringLiteral<FontValue>(FONTS.map((f) => f.value)).withDefault(
     DEFAULT_CONFIG.font
   ),
@@ -101,7 +105,7 @@ const designSystemSearchParams = {
 }
 
 // Design system param keys that get encoded into the preset code.
-const DESIGN_SYSTEM_KEYS = [
+export const DESIGN_SYSTEM_KEYS = [
   "style",
   "baseColor",
   "theme",
@@ -136,14 +140,7 @@ const NON_DESIGN_SYSTEM_KEYS = [
   "custom",
 ] as const
 
-// Shared across hook instances so only one mount effect encodes the initial URL.
-let hasSyncedPresetToUrl = false
-
 export const loadDesignSystemSearchParams = createLoader(
-  designSystemSearchParams
-)
-
-export const serializeDesignSystemSearchParams = createSerializer(
   designSystemSearchParams
 )
 
@@ -220,17 +217,20 @@ function normalizeDesignSystemParams(
 // theme that base-color themes originally borrowed charts from.
 type SearchParamsLike = Pick<URLSearchParams, "get" | "has">
 
-function resolvePresetParams(
+export function resolvePresetParams(
   rawParams: DesignSystemSearchParams,
-  searchParams: SearchParamsLike
+  searchParams: SearchParamsLike,
+  siteFont: FontValue
 ) {
-  if (rawParams.preset && isPresetCode(rawParams.preset)) {
+  if (searchParams.has("preset") && isPresetCode(rawParams.preset)) {
     const decoded = decodePreset(rawParams.preset)
     if (decoded) {
       const presetOverrides = resolvePresetOverrides(searchParams, decoded)
-      return normalizeDesignSystemParams({
+      const config = normalizeDesignSystemParams({
         ...decoded,
         ...presetOverrides,
+        siteFont: rawParams.siteFont,
+        font: rawParams.siteFont ? siteFont : decoded.font,
         style: DEFAULT_CONFIG.style,
         iconLibrary: DEFAULT_CONFIG.iconLibrary,
         base: DEFAULT_CONFIG.base,
@@ -242,9 +242,22 @@ function resolvePresetParams(
         size: rawParams.size,
         custom: rawParams.custom,
       })
+      return rawParams.siteFont
+        ? { ...config, preset: getPresetCode(config) }
+        : config
     }
   }
-  return normalizeDesignSystemParams(rawParams)
+  const config = normalizeDesignSystemParams({
+    ...rawParams,
+    siteFont: !searchParams.has("font"),
+    font: searchParams.has("font") ? rawParams.font : siteFont,
+  })
+  return {
+    ...config,
+    preset: searchParams.has("preset")
+      ? rawParams.preset
+      : getPresetCode(config),
+  }
 }
 
 export function buildPresetUrlUpdate(
@@ -252,7 +265,10 @@ export function buildPresetUrlUpdate(
   resolvedUpdates: Partial<DesignSystemSearchParams> = {}
 ) {
   const code = getPresetCode(merged)
-  const rawUpdate: Record<string, unknown> = { preset: code }
+  const rawUpdate: Record<string, unknown> = {
+    preset: code,
+    siteFont: merged.siteFont || null,
+  }
 
   for (const key of DESIGN_SYSTEM_KEYS) {
     rawUpdate[key] = null
@@ -280,6 +296,7 @@ export function buildPresetUrlUpdate(
 // Next.js server navigation. This prevents the customizer panel from flickering
 // or resetting while the URL update propagates (#10910, #11060).
 export function useDesignSystemSearchParams(options: Options = {}) {
+  const { value: siteFont } = usePreference(fontPreference)
   const searchParams = useSearchParams()
   const [rawParams, rawSetParams] = useQueryStates(designSystemSearchParams, {
     shallow: true,
@@ -288,8 +305,8 @@ export function useDesignSystemSearchParams(options: Options = {}) {
   })
 
   const params = React.useMemo(
-    () => resolvePresetParams(rawParams, searchParams),
-    [rawParams, searchParams]
+    () => resolvePresetParams(rawParams, searchParams, siteFont),
+    [rawParams, searchParams, siteFont]
   )
 
   // Use ref so setParams callback stays stable across renders.
@@ -298,30 +315,27 @@ export function useDesignSystemSearchParams(options: Options = {}) {
     paramsRef.current = params
   }, [params])
 
-  React.useEffect(() => {
-    if (hasSyncedPresetToUrl || searchParams.has("preset")) {
-      return
-    }
-
-    hasSyncedPresetToUrl = true
-
-    const merged = normalizeDesignSystemParams(paramsRef.current)
-    void rawSetParams(buildPresetUrlUpdate(merged) as RawSetParamsInput, {
-      history: "replace",
-    })
-  }, [rawSetParams, searchParams])
-
   type RawSetParamsInput = Parameters<typeof rawSetParams>[0]
 
   const setParams = React.useCallback(
     (
       updates:
+        | null
         | Partial<DesignSystemSearchParams>
         | ((
             old: DesignSystemSearchParams
           ) => Partial<DesignSystemSearchParams>),
       setOptions?: Options
     ) => {
+      if (updates === null) {
+        const cleared = Object.fromEntries(
+          DESIGN_SYSTEM_KEYS.map((key) => [key, null])
+        )
+        return rawSetParams(
+          { ...cleared, preset: null, siteFont: null, template: null },
+          setOptions
+        )
+      }
       const resolvedUpdates = normalizePartialDesignSystemParams(
         typeof updates === "function" ? updates(paramsRef.current) : updates
       )
@@ -332,12 +346,19 @@ export function useDesignSystemSearchParams(options: Options = {}) {
 
       if (!hasDesignSystemUpdate) {
         // No design system change, pass through directly.
-        return rawSetParams(resolvedUpdates as RawSetParamsInput, setOptions)
+        return rawSetParams(
+          {
+            ...("preset" in resolvedUpdates && { siteFont: null }),
+            ...resolvedUpdates,
+          } as RawSetParamsInput,
+          setOptions
+        )
       }
 
       // Merge current decoded values with updates.
       const merged = normalizeDesignSystemParams({
         ...paramsRef.current,
+        ...("font" in resolvedUpdates && { siteFont: false }),
         ...resolvedUpdates,
       })
       return rawSetParams(

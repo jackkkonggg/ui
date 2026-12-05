@@ -6,7 +6,6 @@ import {
   InfoIcon,
   StarIcon,
 } from "@phosphor-icons/react/dist/ssr"
-import { toast } from "sonner"
 
 import {
   ButtonGroup,
@@ -38,6 +37,7 @@ import {
   PopoverTitle,
   PopoverTrigger,
 } from "@/styles/ui-sdk-vega/ui/popover"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 import {
   Tooltip,
   TooltipContent,

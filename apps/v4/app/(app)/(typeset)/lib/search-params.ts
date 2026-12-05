@@ -1,12 +1,13 @@
+import { usePreference } from "@ui-sdk/react/preferences"
 import { useQueryStates } from "nuqs"
 import {
   createLoader,
-  createSerializer,
   parseAsStringLiteral,
   type inferParserType,
   type Options,
 } from "nuqs/server"
 
+import { fontPreference } from "@/lib/vega-font-preference"
 import { AVAILABLE_CONTENT_OPTIONS } from "@/app/(app)/(typeset)/lib/fixtures"
 import { FONTS } from "@/app/(app)/(typeset)/lib/fonts"
 
@@ -52,13 +53,15 @@ const TYPESET_PARAM_VALUES = {
 }
 
 const typesetSearchParams = {
-  body: parseAsStringLiteral(TYPESET_PARAM_VALUES.body).withDefault("geist"),
+  body: parseAsStringLiteral(TYPESET_PARAM_VALUES.body)
+    .withDefault("dm-sans")
+    .withOptions({ clearOnDefault: false }),
   heading: parseAsStringLiteral(TYPESET_PARAM_VALUES.heading).withDefault(
     "inherit"
   ),
-  mono: parseAsStringLiteral(TYPESET_PARAM_VALUES.mono).withDefault(
-    "geist-mono"
-  ),
+  mono: parseAsStringLiteral(TYPESET_PARAM_VALUES.mono)
+    .withDefault("dm-sans")
+    .withOptions({ clearOnDefault: false }),
   scale: parseAsStringLiteral(TYPESET_PARAM_VALUES.scale).withDefault("15"),
   measure: parseAsStringLiteral(TYPESET_PARAM_VALUES.measure).withDefault("80"),
   flow: parseAsStringLiteral(TYPESET_PARAM_VALUES.flow).withDefault("1.25em"),
@@ -69,9 +72,6 @@ const typesetSearchParams = {
 }
 
 export const loadTypesetSearchParams = createLoader(typesetSearchParams)
-
-export const serializeTypesetSearchParams =
-  createSerializer(typesetSearchParams)
 
 export type TypesetSearchParams = inferParserType<typeof typesetSearchParams>
 
@@ -114,9 +114,17 @@ export function parseTypesetSnapshot(raw: string) {
 }
 
 export function useTypesetSearchParams(options: Options = {}) {
-  return useQueryStates(typesetSearchParams, {
-    shallow: true,
-    history: "replace",
-    ...options,
-  })
+  const { value: siteFont } = usePreference(fontPreference)
+  return useQueryStates(
+    {
+      ...typesetSearchParams,
+      body: typesetSearchParams.body.withDefault(siteFont),
+      mono: typesetSearchParams.mono.withDefault(siteFont),
+    },
+    {
+      shallow: true,
+      history: "replace",
+      ...options,
+    }
+  )
 }

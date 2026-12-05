@@ -338,7 +338,7 @@ export const blocks: RegistryItem[] = [
       "input",
       "avatar",
       "sheet",
-      "sonner",
+      "toast",
     ],
     files: [
       {

@@ -2,10 +2,11 @@
 
 import { useId, useLayoutEffect, useRef } from "react"
 import { SlidersHorizontalIcon } from "@phosphor-icons/react/ssr"
-import { createLocalStorage, createPreference } from "@ui-sdk/core"
+import { createLocalStorage } from "@ui-sdk/core"
 import { Preferences, usePreference } from "@ui-sdk/react/preferences"
 
-import { FONT_DEFINITIONS, type FontName } from "@/lib/font-definitions"
+import { FONT_DEFINITIONS } from "@/lib/font-definitions"
+import { fontNames, fontPreference } from "@/lib/vega-font-preference"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import { Label } from "@/styles/ui-sdk-vega/ui/label"
@@ -17,25 +18,10 @@ import {
 } from "@/styles/ui-sdk-vega/ui/popover"
 import { RadioGroup, RadioGroupItem } from "@/styles/ui-sdk-vega/ui/radio-group"
 
-const fontNames = [
-  "dm-sans",
-  "onest",
-  "lato",
-  "inter",
-  "manrope",
-  "source-sans-3",
-] as const satisfies readonly FontName[]
-const fonts = fontNames.map((name) => {
-  const font = FONT_DEFINITIONS.find((item) => item.name === name)!
-  return { name, title: font.title, previewVariable: font.previewVariable }
-})
-const fontPreference = createPreference({
-  values: fontNames,
-  defaultValue: "dm-sans",
-  attribute: "data-vega-font",
-  global: true,
-  storage: createLocalStorage("vega.docs.font"),
-})
+const fonts = fontNames.map((name) => ({
+  name,
+  title: FONT_DEFINITIONS.find((font) => font.name === name)!.title,
+}))
 const preferences = [fontPreference]
 const radiusPreference = createLocalStorage("vega.docs.border-radius")
 
@@ -159,14 +145,7 @@ export function VegaAppearancePicker() {
                 className="min-h-10 cursor-pointer gap-2 rounded-md border px-2.5 hover:bg-accent has-data-checked:border-ring has-data-checked:bg-accent"
               >
                 <RadioGroupItem value={font.name} aria-label={font.title} />
-                <span
-                  className="text-sm font-medium"
-                  style={{
-                    fontFamily: `var(${font.previewVariable}), sans-serif`,
-                  }}
-                >
-                  {font.title}
-                </span>
+                <span className="text-sm font-medium">{font.title}</span>
               </Label>
             ))}
           </RadioGroup>

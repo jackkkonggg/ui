@@ -25,6 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/styles/ui-sdk-vega/ui-rtl/dropdown-menu"
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
 
 const translations: Translations = {
   en: {
@@ -77,7 +78,13 @@ export function BreadcrumbRtl() {
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<button className="flex items-center gap-1" />}
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto gap-1 p-0"
+                />
+              }
             >
               {t.components}
               <ChevronDownIcon data-icon="inline-end" className="size-3.5" />

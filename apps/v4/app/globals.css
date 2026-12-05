@@ -74,7 +74,11 @@
   --font-sans:
     var(--vega-font, var(--font-dm-sans)), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
-  --font-mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --font-mono: var(--font-sans);
+  --default-font-family: var(--font-sans);
+  --default-mono-font-family: var(--font-mono);
+  --ui-font-sans: var(--font-sans);
+  --ui-font-mono: var(--font-mono);
   --font-ar: var(--font-sans);
   --font-he: var(--font-sans);
   --surface: var(--muted);
@@ -302,9 +306,7 @@
     display: block !important;
     white-space: pre;
     line-height: 0.95;
-    font-family:
-      ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono",
-      "Courier New", monospace;
+    font-family: var(--font-mono);
     font-variant-ligatures: none;
   }
 

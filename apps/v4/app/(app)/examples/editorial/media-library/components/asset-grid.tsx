@@ -10,6 +10,7 @@ import {
 import { cn } from "cn"
 
 import { Badge } from "@/styles/ui-sdk-vega/ui/badge"
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Card,
   CardContent,
@@ -116,11 +117,13 @@ function AssetGridItem({
   onSelect: () => void
 }) {
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="default"
       type="button"
       onClick={onSelect}
       aria-pressed={selected}
-      className="group flex flex-col gap-2.5 text-left outline-none focus-visible:[&>div:first-child]:ring-2 focus-visible:[&>div:first-child]:ring-ring"
+      className="group flex h-auto flex-col items-stretch gap-2.5 border-0 p-0 text-left outline-none hover:bg-transparent focus-visible:[&>div:first-child]:ring-2 focus-visible:[&>div:first-child]:ring-ring"
     >
       <div
         className={cn(
@@ -155,6 +158,6 @@ function AssetGridItem({
           {asset.date} · {asset.size}
         </p>
       </div>
-    </button>
+    </Button>
   )
 }

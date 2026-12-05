@@ -48,6 +48,7 @@ import {
   InputGroupButton,
   InputGroupTextarea,
 } from "@/styles/ui-sdk-vega/ui/input-group"
+import { Label } from "@/styles/ui-sdk-vega/ui/label"
 import { Popover, PopoverContent } from "@/styles/ui-sdk-vega/ui/popover"
 import { Switch } from "@/styles/ui-sdk-vega/ui/switch"
 import {
@@ -400,7 +401,7 @@ export function NotionPromptForm() {
                   <DropdownMenuGroup>
                     <DropdownMenuItem
                       render={
-                        <label htmlFor="rtl-web-search">
+                        <Label htmlFor="rtl-web-search">
                           <IconWorld /> {t.webSearch}{" "}
                           <Switch
                             id="rtl-web-search"
@@ -408,7 +409,7 @@ export function NotionPromptForm() {
                             defaultChecked
                             size="sm"
                           />
-                        </label>
+                        </Label>
                       }
                       onSelect={(e) => e.preventDefault()}
                     ></DropdownMenuItem>
@@ -417,7 +418,7 @@ export function NotionPromptForm() {
                   <DropdownMenuGroup>
                     <DropdownMenuItem
                       render={
-                        <label htmlFor="rtl-apps">
+                        <Label htmlFor="rtl-apps">
                           <IconApps /> {t.appsIntegrations}
                           <Switch
                             id="rtl-apps"
@@ -425,7 +426,7 @@ export function NotionPromptForm() {
                             defaultChecked
                             size="sm"
                           />
-                        </label>
+                        </Label>
                       }
                       onSelect={(e) => e.preventDefault()}
                     ></DropdownMenuItem>

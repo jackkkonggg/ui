@@ -12,6 +12,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from "@/styles/ui-sdk-vega/ui/breadcrumb"
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -33,7 +34,13 @@ export function BreadcrumbDropdown() {
         <BreadcrumbItem>
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<button className="flex items-center gap-1" />}
+              render={
+                <Button
+                  variant="ghost"
+                  size="sm"
+                  className="h-auto gap-1 p-0"
+                />
+              }
             >
               Components
               <ChevronDownIcon data-icon="inline-end" className="size-3.5" />

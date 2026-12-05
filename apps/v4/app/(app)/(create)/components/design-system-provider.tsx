@@ -2,18 +2,15 @@
 
 import * as React from "react"
 
+import { usePreviewSettings } from "@/hooks/use-preview-settings"
 import {
   buildRegistryTheme,
   DEFAULT_CONFIG,
   POINTER_CURSOR_SELECTOR,
   type DesignSystemConfig,
 } from "@/registry/config"
-import { useIframeMessageListener } from "@/app/(app)/(create)/hooks/use-iframe-sync"
 import { FONTS } from "@/app/(app)/(create)/lib/fonts"
-import {
-  useDesignSystemSearchParams,
-  type DesignSystemSearchParams,
-} from "@/app/(app)/(create)/lib/search-params"
+import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 const THEME_STYLE_ELEMENT_ID = "design-system-theme-vars"
 const MANAGED_BODY_CLASS_PREFIXES = ["style-", "base-color-"] as const
@@ -69,10 +66,8 @@ export function DesignSystemProvider({
 }: {
   children: React.ReactNode
 }) {
-  const [searchParams, setSearchParams] = useDesignSystemSearchParams({
-    shallow: true, // No need to go through the server…
-    history: "replace", // …or push updates into the iframe history.
-  })
+  const [urlSettings] = useDesignSystemSearchParams()
+  const searchParams = usePreviewSettings("design-system-params", urlSettings)
   const [isReady, setIsReady] = React.useState(false)
   const {
     style,
@@ -130,15 +125,6 @@ export function DesignSystemProvider({
       }
     }
   }, [])
-
-  const handleDesignSystemMessage = React.useCallback(
-    (nextParams: DesignSystemSearchParams) => {
-      setSearchParams(nextParams)
-    },
-    [setSearchParams]
-  )
-
-  useIframeMessageListener("design-system-params", handleDesignSystemMessage)
 
   // Use useLayoutEffect for synchronous style updates to prevent flash.
   React.useLayoutEffect(() => {

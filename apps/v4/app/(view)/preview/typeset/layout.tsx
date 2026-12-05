@@ -6,7 +6,6 @@ import {
   RandomizeScript,
 } from "@/app/(app)/(typeset)/components/forward-scripts"
 import { TypesetPreviewProvider } from "@/app/(app)/(typeset)/components/preview-provider"
-import { findFont } from "@/app/(app)/(typeset)/lib/fonts"
 import {
   loadTypesetSearchParams,
   TYPESET_MEASURES,
@@ -15,8 +14,6 @@ import {
 import "@/app/(app)/(typeset)/typeset.css"
 
 const DEFAULTS = loadTypesetSearchParams(new URLSearchParams())
-const DEFAULT_FONT = findFont(DEFAULTS.body)?.value
-const DEFAULT_MONO = findFont(DEFAULTS.mono)?.value
 const DEFAULT_MEASURE = TYPESET_MEASURES.find(
   (option) => option.value === DEFAULTS.measure
 )?.width
@@ -45,9 +42,10 @@ export default function TypesetPreviewLayout({
             className="flex min-h-svh justify-center px-6 pt-8 pb-24 md:pt-24 md:pb-32"
             style={
               {
-                fontFamily: `var(--preview-font, ${DEFAULT_FONT})`,
-                "--font-heading": `var(--preview-font-heading, ${DEFAULT_FONT})`,
-                "--font-mono": `var(--preview-font-mono, ${DEFAULT_MONO})`,
+                fontFamily: "var(--preview-font, var(--font-sans))",
+                "--font-heading":
+                  "var(--preview-font-heading, var(--font-sans))",
+                "--font-mono": "var(--preview-font-mono, var(--font-sans))",
               } as React.CSSProperties
             }
           >

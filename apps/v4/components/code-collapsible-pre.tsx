@@ -39,15 +39,17 @@ export function CodeCollapsiblePre({
         {isOpened ? "Collapse" : "Expand"}
       </Button>
       {!isOpened && (
-        <button
+        <Button
+          variant="ghost"
+          size="default"
           type="button"
           tabIndex={-1}
           aria-hidden
-          className="absolute inset-x-0 bottom-0 flex h-20 items-center justify-center bg-gradient-to-b from-code/70 to-code text-sm text-muted-foreground"
+          className="absolute inset-x-0 bottom-0 flex h-20 items-center justify-center rounded-none border-0 bg-gradient-to-b from-code/70 to-code text-sm text-muted-foreground"
           onClick={() => setIsOpened(true)}
         >
           Expand
-        </button>
+        </Button>
       )}
     </>
   )

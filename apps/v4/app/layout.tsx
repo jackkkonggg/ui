@@ -8,6 +8,7 @@ import { ActiveThemeProvider } from "@/components/active-theme"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme-provider"
 import { VegaAppearanceSync } from "@/components/vega-appearance"
+import { Toaster as SonnerToaster } from "@/styles/ui-sdk-vega/ui/sonner"
 import { Toaster } from "@/styles/ui-sdk-vega/ui/toast"
 
 import "@/app/globals.css"
@@ -109,6 +110,7 @@ export default function RootLayout({
 
               {children}
               <Toaster />
+              <SonnerToaster />
             </NuqsAdapter>
             <TailwindIndicator />
           </ActiveThemeProvider>

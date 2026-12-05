@@ -1,12 +1,12 @@
 "use client"
 
+import * as React from "react"
 import {
   CropIcon as FrameIcon,
   MapTrifoldIcon as MapIcon,
   ChartPieIcon as PieChartIcon,
   PlusIcon,
 } from "@phosphor-icons/react/dist/ssr"
-import { toast, Toaster } from "sonner"
 
 import {
   Sidebar,
@@ -20,16 +20,14 @@ import {
   SidebarMenuItem,
   SidebarProvider,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
+import { createToaster, Toaster } from "@/styles/ui-sdk-vega/ui/toast"
 
 export default function AppSidebar() {
+  const [toast] = React.useState(() => createToaster())
+
   return (
     <SidebarProvider>
-      <Toaster
-        position="bottom-left"
-        toastOptions={{
-          className: "ml-[160px]",
-        }}
-      />
+      <Toaster toaster={toast} className="sm:right-auto sm:left-40" />
       <Sidebar>
         <SidebarContent>
           <SidebarGroup>

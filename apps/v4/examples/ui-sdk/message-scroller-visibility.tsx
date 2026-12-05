@@ -2,6 +2,7 @@
 
 import { createChat, getMessageText } from "@/lib/ai"
 import { Bubble, BubbleContent } from "@/styles/ui-sdk-vega/ui/bubble"
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Card,
   CardContent,
@@ -132,7 +133,9 @@ function TranscriptOutline() {
     <HoverCard>
       <HoverCardTrigger
         render={
-          <button
+          <Button
+            variant="ghost"
+            size="icon"
             type="button"
             aria-label="Open transcript outline"
             className="flex h-9 w-9 flex-col items-center justify-center gap-1 rounded-md transition-colors outline-none focus-visible:ring-3 focus-visible:ring-ring/50"
@@ -154,13 +157,15 @@ function TranscriptOutline() {
         className="flex w-64 flex-col gap-1 rounded-2xl p-1"
       >
         {userMessages.map((message) => (
-          <button
+          <Button
+            variant="ghost"
+            size="sm"
             key={message.id}
             type="button"
             aria-current={
               currentAnchorId === message.id ? "location" : undefined
             }
-            className="flex min-h-7 items-center rounded-xl px-2 py-1.5 text-left text-sm transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground aria-current:bg-accent aria-current:text-accent-foreground"
+            className="flex h-auto min-h-7 items-center justify-start px-2 py-1.5 text-left text-sm whitespace-normal transition-colors outline-none hover:bg-accent hover:text-accent-foreground focus-visible:bg-accent focus-visible:text-accent-foreground aria-current:bg-accent aria-current:text-accent-foreground"
             onClick={() =>
               scrollToMessage(message.id, {
                 align: "start",
@@ -171,7 +176,7 @@ function TranscriptOutline() {
             <span className="line-clamp-1 min-w-0">
               {getTrimmedMessageText(message)}
             </span>
-          </button>
+          </Button>
         ))}
       </HoverCardContent>
     </HoverCard>

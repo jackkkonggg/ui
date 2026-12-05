@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { ArrowClockwiseIcon as RotateCwIcon } from "@phosphor-icons/react/dist/ssr"
-import { toast } from "sonner"
 
 import { createChat, getMessageText } from "@/lib/ai"
 import { Bubble, BubbleContent } from "@/styles/ui-sdk-vega/ui/bubble"
@@ -26,6 +25,7 @@ import {
   MessageScrollerProvider,
   MessageScrollerViewport,
 } from "@/styles/ui-sdk-vega/ui/message-scroller"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 import {
   Tooltip,
   TooltipContent,

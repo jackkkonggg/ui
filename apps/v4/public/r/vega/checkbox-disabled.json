@@ -3,12 +3,13 @@
   "name": "checkbox-disabled",
   "registryDependencies": [
     "@vega/checkbox",
-    "@vega/theme"
+    "@vega/theme",
+    "@vega/label"
   ],
   "files": [
     {
       "path": "examples/checkbox-disabled.tsx",
-      "content": "import { Checkbox } from \"@/components/ui/checkbox\"\n\nexport default function CheckboxDisabled() {\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <Checkbox id=\"terms2\" disabled />\n      <label\n        htmlFor=\"terms2\"\n        className=\"text-sm leading-none font-medium peer-disabled:cursor-not-allowed peer-disabled:opacity-70\"\n      >\n        Accept terms and conditions\n      </label>\n    </div>\n  )\n}\n",
+      "content": "import { Checkbox } from \"@/components/ui/checkbox\"\nimport { Label } from \"@/components/ui/label\"\n\nexport default function CheckboxDisabled() {\n  return (\n    <div className=\"flex items-center space-x-2\">\n      <Checkbox id=\"terms2\" disabled />\n      <Label htmlFor=\"terms2\">Accept terms and conditions</Label>\n    </div>\n  )\n}\n",
       "type": "registry:example",
       "target": "@components/examples/checkbox-disabled.tsx"
     }

@@ -1,4 +1,5 @@
 import { ImageIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -6,6 +7,7 @@ import {
   CardDescription,
   CardFooter,
 } from "@/registry/bases/ui-sdk/ui/card"
+import { Input } from "@/registry/bases/ui-sdk/ui/input"
 import { Item } from "@/registry/bases/ui-sdk/ui/item"
 import { Label } from "@/registry/bases/ui-sdk/ui/label"
 
@@ -20,14 +22,14 @@ export function CoverArt() {
           Cover Art
         </Label>
         <Item className="aspect-square" variant="outline">
-          <label
+          <Label
             htmlFor="cover-art"
             className="flex size-full cursor-pointer items-center justify-center"
           >
             <ImageIcon className="size-10 text-muted-foreground/50" />
-          </label>
+          </Label>
         </Item>
-        <input
+        <Input
           id="cover-art"
           type="file"
           accept="image/jpeg,image/png"
@@ -38,7 +40,7 @@ export function CoverArt() {
         <Button
           variant="secondary"
           className="w-full"
-          render={<label htmlFor="cover-art" className="cursor-pointer" />}
+          render={<Label htmlFor="cover-art" className="cursor-pointer" />}
         >
           Upload Artwork
         </Button>

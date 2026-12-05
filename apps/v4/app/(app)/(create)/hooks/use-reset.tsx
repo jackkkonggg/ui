@@ -3,14 +3,13 @@
 import * as React from "react"
 import useSWR from "swr"
 
-import { DEFAULT_CONFIG, PRESETS } from "@/registry/config"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 const RESET_DIALOG_KEY = "create:reset-dialog-open"
 export const RESET_FORWARD_TYPE = "reset-forward"
 
-export function useReset() {
-  const [params, setParams] = useDesignSystemSearchParams()
+export function useReset({ shortcut = false } = {}) {
+  const [, setParams] = useDesignSystemSearchParams()
   const { data: showResetDialog = false, mutate: setShowResetDialogData } =
     useSWR<boolean>(RESET_DIALOG_KEY, {
       fallbackData: false,
@@ -20,27 +19,8 @@ export function useReset() {
     })
 
   const reset = React.useCallback(() => {
-    const preset =
-      PRESETS.find(
-        (preset) => preset.base === params.base && preset.style === params.style
-      ) ?? DEFAULT_CONFIG
-
-    setParams({
-      base: params.base,
-      style: params.style,
-      baseColor: preset.baseColor,
-      theme: preset.theme,
-      chartColor: preset.chartColor,
-      iconLibrary: preset.iconLibrary,
-      font: preset.font,
-      fontHeading: preset.fontHeading,
-      menuAccent: preset.menuAccent,
-      menuColor: preset.menuColor,
-      radius: preset.radius,
-      template: DEFAULT_CONFIG.template,
-      item: params.item,
-    })
-  }, [setParams, params.base, params.style, params.item])
+    void setParams(null)
+  }, [setParams])
 
   const handleShowResetDialogChange = React.useCallback(
     (open: boolean) => {
@@ -65,6 +45,7 @@ export function useReset() {
   }, [confirmReset])
 
   React.useEffect(() => {
+    if (!shortcut) return
     const down = (e: KeyboardEvent) => {
       if (e.key === "R" && e.shiftKey && !e.metaKey && !e.ctrlKey) {
         if (
@@ -92,7 +73,7 @@ export function useReset() {
     return () => {
       document.removeEventListener("keydown", down)
     }
-  }, [handleShowResetDialogChange])
+  }, [handleShowResetDialogChange, shortcut])
 
   return {
     reset,

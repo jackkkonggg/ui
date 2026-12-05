@@ -3,7 +3,6 @@
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
-import { toast } from "sonner"
 import * as v from "valibot"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -31,6 +30,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/bases/ui-sdk/ui/select"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 const spokenLanguages = [
   { label: "English", value: "en" },
@@ -68,13 +68,6 @@ export default function FormFormischSelect() {
           <code>{JSON.stringify(output, null, 2)}</code>
         </pre>
       ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      } as React.CSSProperties,
     })
   }
 

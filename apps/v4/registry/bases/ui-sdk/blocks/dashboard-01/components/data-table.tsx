@@ -53,7 +53,6 @@ import {
   type SortingState,
 } from "@tanstack/react-table"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
-import { toast } from "sonner"
 import { z } from "zod"
 
 import { useIsMobile } from "@/registry/bases/ui-sdk/hooks/use-mobile"
@@ -109,6 +108,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/registry/bases/ui-sdk/ui/tabs"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 // New in v9: declare the features this table uses — anything you don't
 // register is tree-shaken out of the bundle.

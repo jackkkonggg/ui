@@ -3,11 +3,15 @@
 import * as React from "react"
 import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
+import { parseAsBoolean, parseAsString, useQueryStates } from "nuqs"
 
-import {
-  useDesignSystemSearchParams,
-  type DesignSystemSearchParams,
-} from "@/app/(app)/(create)/lib/search-params"
+import { DESIGN_SYSTEM_KEYS } from "@/app/(app)/(create)/lib/search-params"
+
+const textParams = ["preset", ...DESIGN_SYSTEM_KEYS] as const
+const historyParams = {
+  ...Object.fromEntries(textParams.map((key) => [key, parseAsString])),
+  siteFont: parseAsBoolean,
+}
 
 type HistoryContextValue = {
   canGoBack: boolean
@@ -29,7 +33,12 @@ function PresetSync({
   onPresetChange: (preset: string) => void
 }) {
   const searchParams = useSearchParams()
-  const preset = searchParams.get("preset") ?? ""
+  const snapshot = new URLSearchParams()
+  for (const key of Object.keys(historyParams)) {
+    const value = searchParams.get(key)
+    if (value !== null) snapshot.set(key, value)
+  }
+  const preset = snapshot.toString()
 
   React.useEffect(() => {
     onPresetChange(preset)
@@ -39,11 +48,20 @@ function PresetSync({
 }
 
 export function HistoryProvider({ children }: { children: React.ReactNode }) {
-  // Write through the shared search-params hook (shallow) instead of
-  // router.replace. router.replace triggers a full server navigation that
-  // resets the preset on prod — the same failure the customizer avoids by
-  // going shallow (#11060).
-  const [, setParams] = useDesignSystemSearchParams()
+  const [, setHistoryParams] = useQueryStates(historyParams, {
+    shallow: true,
+    history: "replace",
+  })
+  const restore = React.useCallback(
+    (snapshot: string) => {
+      const query = new URLSearchParams(snapshot)
+      void setHistoryParams({
+        ...Object.fromEntries(textParams.map((key) => [key, query.get(key)])),
+        siteFont: query.get("siteFont") === "true" || null,
+      })
+    },
+    [setHistoryParams]
+  )
 
   const [preset, setPreset] = React.useState("")
 
@@ -93,16 +111,8 @@ export function HistoryProvider({ children }: { children: React.ReactNode }) {
     indexRef.current = nextIndex
     setIndex(nextIndex)
 
-    // The first history entry is "" (no preset in the URL); null clears the
-    // param to restore that state. nuqs accepts null to clear a key, which the
-    // wrapper's input type does not model.
-    setParams(
-      {
-        preset: entriesRef.current[nextIndex] || null,
-      } as Partial<DesignSystemSearchParams>,
-      { history: "replace" }
-    )
-  }, [setParams])
+    restore(entriesRef.current[nextIndex])
+  }, [restore])
 
   const goForward = React.useCallback(() => {
     if (indexRef.current >= maxIndexRef.current) {
@@ -114,16 +124,8 @@ export function HistoryProvider({ children }: { children: React.ReactNode }) {
     indexRef.current = nextIndex
     setIndex(nextIndex)
 
-    // The first history entry is "" (no preset in the URL); null clears the
-    // param to restore that state. nuqs accepts null to clear a key, which the
-    // wrapper's input type does not model.
-    setParams(
-      {
-        preset: entriesRef.current[nextIndex] || null,
-      } as Partial<DesignSystemSearchParams>,
-      { history: "replace" }
-    )
-  }, [setParams])
+    restore(entriesRef.current[nextIndex])
+  }, [restore])
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {

@@ -4,13 +4,13 @@ import {
   GitBranchIcon,
   ArrowCounterClockwiseIcon as RotateCcwIcon,
 } from "@phosphor-icons/react/dist/ssr"
-import { toast } from "sonner"
 
 import {
   Marker,
   MarkerContent,
   MarkerIcon,
 } from "@/styles/ui-sdk-vega/ui/marker"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 export function MarkerLinkButtonDemo() {
   return (

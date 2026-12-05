@@ -1,7 +1,5 @@
 "use client"
 
-import { MENU_ACCENTS, type MenuAccentValue } from "@/registry/config"
-import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
   Picker,
   PickerContent,
@@ -9,17 +7,13 @@ import {
   PickerRadioGroup,
   PickerRadioItem,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { MENU_ACCENTS, type MenuAccentValue } from "@/registry/config"
+import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
-export function MenuAccentPicker({
-  isMobile,
-  anchorRef,
-}: {
-  isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
-}) {
+export function MenuAccentPicker({ isMobile }: { isMobile: boolean }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
 
@@ -74,7 +68,7 @@ export function MenuAccentPicker({
           </div>
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           onMouseLeave={clearOverride}
@@ -96,7 +90,7 @@ export function MenuAccentPicker({
                 <PickerRadioItem
                   key={accent.value}
                   value={accent.value}
-                  closeOnClick={isMobile}
+                  closeOnSelect={isMobile}
                   disabled={
                     accent.value === "bold" &&
                     (params.menuColor === "default-translucent" ||

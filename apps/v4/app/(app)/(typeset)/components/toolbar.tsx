@@ -2,6 +2,7 @@
 
 import { ArrowSquareOutIcon as LinkSquare02Icon } from "@phosphor-icons/react/ssr"
 
+import { usePreviewHref } from "@/hooks/use-preview-settings"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Tooltip,
@@ -13,7 +14,6 @@ import {
   DEV_CONTENT_OPTIONS,
 } from "@/app/(app)/(typeset)/lib/fixtures"
 import {
-  serializeTypesetSearchParams,
   useTypesetSearchParams,
   type TypesetSearchParams,
 } from "@/app/(app)/(typeset)/lib/search-params"
@@ -89,10 +89,7 @@ function ItemPill({
 
 function OpenInNewTab() {
   const [params] = useTypesetSearchParams()
-  const href = serializeTypesetSearchParams(
-    `/preview/typeset/${params.item}`,
-    params
-  )
+  const href = usePreviewHref(`/preview/typeset/${params.item}`)
 
   return (
     <Button

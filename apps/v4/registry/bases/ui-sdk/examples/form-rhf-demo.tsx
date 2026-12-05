@@ -3,7 +3,6 @@
 import * as React from "react"
 import { zodResolver } from "@hookform/resolvers/zod"
 import { Controller, useForm } from "react-hook-form"
-import { toast } from "sonner"
 import * as z from "zod"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -29,6 +28,7 @@ import {
   InputGroupText,
   InputGroupTextarea,
 } from "@/registry/bases/ui-sdk/ui/input-group"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 const formSchema = z.object({
   title: z
@@ -57,13 +57,6 @@ export default function BugReportForm() {
           <code>{JSON.stringify(data, null, 2)}</code>
         </pre>
       ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      } as React.CSSProperties,
     })
   }
 

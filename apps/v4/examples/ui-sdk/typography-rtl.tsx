@@ -6,6 +6,14 @@ import {
   useTranslation,
   type Translations,
 } from "@/components/language-selector"
+import {
+  Table,
+  TableBody,
+  TableCell,
+  TableHead,
+  TableHeader,
+  TableRow,
+} from "@/styles/ui-sdk-vega/ui/table"
 
 const translations: Translations = {
   en: {
@@ -184,33 +192,45 @@ export function TypographyRtl() {
         {t.peoplesRebellion}
       </h3>
       <p className="leading-7 [&:not(:first-child)]:mt-6">{t.uplifted}</p>
-      <div className="my-6 w-full overflow-y-auto">
-        <table className="w-full">
-          <thead>
-            <tr className="m-0 border-t p-0 even:bg-muted">
-              <th className="border px-4 py-2 text-start font-bold">
+      <div className="my-6 w-full">
+        <Table className="w-full">
+          <TableHeader>
+            <TableRow className="m-0 border-t p-0 even:bg-muted">
+              <TableHead className="border px-4 py-2 text-start font-bold">
                 {t.kingsTreasury}
-              </th>
-              <th className="border px-4 py-2 text-start font-bold">
+              </TableHead>
+              <TableHead className="border px-4 py-2 text-start font-bold">
                 {t.peoplesHappiness}
-              </th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr className="m-0 border-t p-0 even:bg-muted">
-              <td className="border px-4 py-2 text-start">{t.empty}</td>
-              <td className="border px-4 py-2 text-start">{t.overflowing}</td>
-            </tr>
-            <tr className="m-0 border-t p-0 even:bg-muted">
-              <td className="border px-4 py-2 text-start">{t.modest}</td>
-              <td className="border px-4 py-2 text-start">{t.satisfied}</td>
-            </tr>
-            <tr className="m-0 border-t p-0 even:bg-muted">
-              <td className="border px-4 py-2 text-start">{t.full}</td>
-              <td className="border px-4 py-2 text-start">{t.ecstatic}</td>
-            </tr>
-          </tbody>
-        </table>
+              </TableHead>
+            </TableRow>
+          </TableHeader>
+          <TableBody>
+            <TableRow className="m-0 border-t p-0 even:bg-muted">
+              <TableCell className="border px-4 py-2 text-start">
+                {t.empty}
+              </TableCell>
+              <TableCell className="border px-4 py-2 text-start">
+                {t.overflowing}
+              </TableCell>
+            </TableRow>
+            <TableRow className="m-0 border-t p-0 even:bg-muted">
+              <TableCell className="border px-4 py-2 text-start">
+                {t.modest}
+              </TableCell>
+              <TableCell className="border px-4 py-2 text-start">
+                {t.satisfied}
+              </TableCell>
+            </TableRow>
+            <TableRow className="m-0 border-t p-0 even:bg-muted">
+              <TableCell className="border px-4 py-2 text-start">
+                {t.full}
+              </TableCell>
+              <TableCell className="border px-4 py-2 text-start">
+                {t.ecstatic}
+              </TableCell>
+            </TableRow>
+          </TableBody>
+        </Table>
       </div>
       <p className="leading-7 [&:not(:first-child)]:mt-6">{t.realized}</p>
       <p className="leading-7 [&:not(:first-child)]:mt-6">{t.moral}</p>

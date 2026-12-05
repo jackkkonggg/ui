@@ -4,21 +4,24 @@ import {
   CheckIcon as Check,
   ClipboardIcon as Clipboard,
 } from "@phosphor-icons/react/ssr"
-import { toast } from "sonner"
 
 import { type Color } from "@/lib/colors"
 import { trackEvent } from "@/lib/events"
 import { useColors } from "@/hooks/use-colors"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 export function Color({ color }: { color: Color }) {
   const { format, setLastCopied, lastCopied } = useColors()
   const { isCopied, copyToClipboard } = useCopyToClipboard({ timeout: 0 })
 
   return (
-    <button
+    <Button
+      variant="ghost"
+      size="default"
       key={color.hex}
-      className="group relative flex aspect-[3/1] w-full flex-1 cursor-pointer flex-col gap-2 text-(--text) sm:aspect-[2/3] sm:h-auto sm:w-auto [&>svg]:absolute [&>svg]:top-4 [&>svg]:right-4 [&>svg]:z-10 [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:opacity-0 [&>svg]:transition-opacity"
+      className="group relative flex aspect-[3/1] h-auto w-full flex-1 cursor-pointer flex-col gap-2 border-0 p-0 text-(--text) hover:bg-transparent sm:aspect-[2/3] sm:h-auto sm:w-auto [&>svg]:absolute [&>svg]:top-4 [&>svg]:right-4 [&>svg]:z-10 [&>svg]:h-3.5 [&>svg]:w-3.5 [&>svg]:opacity-0 [&>svg]:transition-opacity"
       data-last-copied={lastCopied === color[format]}
       style={
         {
@@ -54,6 +57,6 @@ export function Color({ color }: { color: Color }) {
           {color.scale}
         </span>
       </div>
-    </button>
+    </Button>
   )
 }

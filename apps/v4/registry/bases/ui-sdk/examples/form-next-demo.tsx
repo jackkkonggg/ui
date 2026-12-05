@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import Form from "next/form"
-import { toast } from "sonner"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
@@ -28,6 +27,7 @@ import {
   InputGroupTextarea,
 } from "@/registry/bases/ui-sdk/ui/input-group"
 import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 import { demoFormAction } from "./form-next-demo-action"
 import { type FormState } from "./form-next-demo-schema"

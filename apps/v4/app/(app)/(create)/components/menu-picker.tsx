@@ -5,8 +5,6 @@ import { ListIcon as Menu02Icon } from "@phosphor-icons/react/ssr"
 import { useTheme } from "next-themes"
 
 import { useMounted } from "@/hooks/use-mounted"
-import { type MenuColorValue } from "@/registry/config"
-import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
   Picker,
   PickerContent,
@@ -16,7 +14,9 @@ import {
   PickerRadioItem,
   PickerSeparator,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { type MenuColorValue } from "@/registry/config"
+import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
 import {
   isTranslucentMenuColor,
@@ -44,13 +44,7 @@ const MENU_OPTIONS: { value: MenuColorValue; label: string }[] = [
   { value: "inverted-translucent", label: "Inverted / Translucent" },
 ]
 
-export function MenuColorPicker({
-  isMobile,
-  anchorRef,
-}: {
-  isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
-}) {
+export function MenuColorPicker({ isMobile }: { isMobile: boolean }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
   const { resolvedTheme } = useTheme()
@@ -145,7 +139,7 @@ export function MenuColorPicker({
           </div>
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           onMouseLeave={clearOverride}
@@ -163,12 +157,12 @@ export function MenuColorPicker({
                   : (value) => previewColor(value as ColorChoice)
               }
             >
-              <PickerRadioItem value="default" closeOnClick={isMobile}>
+              <PickerRadioItem value="default" closeOnSelect={isMobile}>
                 Default
               </PickerRadioItem>
               <PickerRadioItem
                 value="inverted"
-                closeOnClick={isMobile}
+                closeOnSelect={isMobile}
                 disabled={isDark}
               >
                 Inverted
@@ -189,10 +183,10 @@ export function MenuColorPicker({
                   : (value) => previewSurface(value as SurfaceChoice)
               }
             >
-              <PickerRadioItem value="solid" closeOnClick={isMobile}>
+              <PickerRadioItem value="solid" closeOnSelect={isMobile}>
                 Solid
               </PickerRadioItem>
-              <PickerRadioItem value="translucent" closeOnClick={isMobile}>
+              <PickerRadioItem value="translucent" closeOnSelect={isMobile}>
                 Translucent
               </PickerRadioItem>
             </PickerRadioGroup>

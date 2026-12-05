@@ -1,6 +1,5 @@
 "use client"
 
-import { LockButton } from "@/app/(app)/(typeset)/components/lock-button"
 import {
   Picker,
   PickerContent,
@@ -10,7 +9,8 @@ import {
   PickerRadioItem,
   PickerSeparator,
   PickerTrigger,
-} from "@/app/(app)/(typeset)/components/picker"
+} from "@/components/customizer-picker"
+import { LockButton } from "@/app/(app)/(typeset)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(typeset)/components/preview-override"
 import { findFont, FONTS } from "@/app/(app)/(typeset)/lib/fonts"
 import {
@@ -22,12 +22,10 @@ export function FontPicker({
   label,
   param,
   isMobile,
-  anchorRef,
 }: {
   label: string
   param: "body" | "heading" | "mono"
   isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
 }) {
   const [params, setParams] = useTypesetSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
@@ -74,7 +72,7 @@ export function FontPicker({
           </div>
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           className="max-h-96"

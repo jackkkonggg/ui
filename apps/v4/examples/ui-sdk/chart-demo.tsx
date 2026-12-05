@@ -3,6 +3,7 @@
 import * as React from "react"
 import { Bar, BarChart, CartesianGrid, XAxis } from "recharts"
 
+import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Card,
   CardContent,
@@ -91,10 +92,11 @@ export function ChartDemo() {
           {["desktop", "mobile"].map((key) => {
             const chart = key as keyof typeof chartConfig
             return (
-              <button
+              <Button
+                variant="ghost"
                 key={chart}
-                data-active={activeChart === chart}
-                className="relative z-30 flex flex-1 flex-col justify-center gap-1 border-t px-6 py-4 text-left even:border-l data-[active=true]:bg-muted/50 sm:border-t-0 sm:border-l sm:px-8 sm:py-6"
+                aria-pressed={activeChart === chart}
+                className="relative z-30 flex h-auto flex-1 flex-col items-start justify-center gap-1 rounded-none border-0 border-t border-border px-6 py-4 text-left even:border-l aria-pressed:bg-muted/50 sm:border-t-0 sm:border-l sm:px-8 sm:py-6"
                 onClick={() => setActiveChart(chart)}
               >
                 <span className="text-xs text-muted-foreground">
@@ -103,7 +105,7 @@ export function ChartDemo() {
                 <span className="text-lg leading-none font-bold sm:text-3xl">
                   {total[key as keyof typeof total].toLocaleString()}
                 </span>
-              </button>
+              </Button>
             )
           })}
         </div>

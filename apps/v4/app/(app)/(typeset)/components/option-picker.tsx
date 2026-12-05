@@ -3,14 +3,14 @@
 import type { Icon } from "@phosphor-icons/react"
 import { cn } from "cn"
 
-import { LockButton } from "@/app/(app)/(typeset)/components/lock-button"
 import {
   Picker,
   PickerContent,
   PickerRadioGroup,
   PickerRadioItem,
   PickerTrigger,
-} from "@/app/(app)/(typeset)/components/picker"
+} from "@/components/customizer-picker"
+import { LockButton } from "@/app/(app)/(typeset)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(typeset)/components/preview-override"
 import { type LockableParam } from "@/app/(app)/(typeset)/hooks/use-locks"
 import { coerceTypesetValue } from "@/app/(app)/(typeset)/lib/search-params"
@@ -23,7 +23,6 @@ export function OptionPicker<T extends string>({
   value,
   onChange,
   isMobile,
-  anchorRef,
   className,
 }: {
   label: string
@@ -33,7 +32,6 @@ export function OptionPicker<T extends string>({
   value: T
   onChange: (value: T) => void
   isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
   className?: string
 }) {
   const { setOverride, clearOverride } = usePreviewOverride()
@@ -62,7 +60,7 @@ export function OptionPicker<T extends string>({
           ) : null}
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           onMouseLeave={clearOverride}

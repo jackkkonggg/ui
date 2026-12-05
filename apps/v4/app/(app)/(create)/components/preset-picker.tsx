@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { STYLES, type Preset } from "@/registry/config"
 import {
   Picker,
   PickerContent,
@@ -10,17 +9,16 @@ import {
   PickerRadioGroup,
   PickerRadioItem,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { STYLES, type Preset } from "@/registry/config"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function PresetPicker({
   presets,
   isMobile,
-  anchorRef,
 }: {
   presets: readonly Preset[]
   isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
 
@@ -93,7 +91,7 @@ export function PresetPicker({
         </div>
       </PickerTrigger>
       <PickerContent
-        anchor={isMobile ? anchorRef : undefined}
+        anchor={isMobile ? "#customizer" : undefined}
         side={isMobile ? "top" : "right"}
         align={isMobile ? "center" : "start"}
         className="md:w-72"
@@ -109,7 +107,7 @@ export function PresetPicker({
                 <PickerRadioItem
                   key={preset.title}
                   value={preset.title}
-                  closeOnClick={isMobile}
+                  closeOnSelect={isMobile}
                 >
                   <div className="flex items-center gap-2">
                     {preset.description}

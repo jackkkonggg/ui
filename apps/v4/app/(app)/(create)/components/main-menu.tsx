@@ -4,7 +4,6 @@ import * as React from "react"
 import { ListIcon as Menu09Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
-import { type Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Picker,
   PickerContent,
@@ -13,7 +12,8 @@ import {
   PickerSeparator,
   PickerShortcut,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { type Button } from "@/styles/ui-sdk-vega/ui/button"
 import { useActionMenuTrigger } from "@/app/(app)/(create)/hooks/use-action-menu"
 import { useHistory } from "@/app/(app)/(create)/hooks/use-history"
 import { useOpenPresetTrigger } from "@/app/(app)/(create)/hooks/use-open-preset"
@@ -52,31 +52,31 @@ export function MainMenu({ className }: React.ComponentProps<typeof Button>) {
         </PickerTrigger>
         <PickerContent side="right" align="start" alignOffset={-8}>
           <PickerGroup>
-            <PickerItem onClick={openActionMenu}>
+            <PickerItem onSelect={openActionMenu}>
               Navigate...
               <PickerShortcut>{isMac ? "⌘P" : "Ctrl+P"}</PickerShortcut>
             </PickerItem>
-            <PickerItem onClick={openPreset}>
+            <PickerItem onSelect={openPreset}>
               Open Preset... <PickerShortcut>O</PickerShortcut>
             </PickerItem>
-            <PickerItem onClick={randomize}>
+            <PickerItem onSelect={randomize}>
               Shuffle <PickerShortcut>R</PickerShortcut>
             </PickerItem>
-            <PickerItem onClick={toggleTheme}>
+            <PickerItem onSelect={toggleTheme}>
               Light/Dark <PickerShortcut>D</PickerShortcut>
             </PickerItem>
           </PickerGroup>
           <PickerSeparator />
           <PickerGroup>
-            <PickerItem onClick={goBack} disabled={!canGoBack}>
+            <PickerItem onSelect={goBack} disabled={!canGoBack}>
               Undo <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
             </PickerItem>
-            <PickerItem onClick={goForward} disabled={!canGoForward}>
+            <PickerItem onSelect={goForward} disabled={!canGoForward}>
               Redo{" "}
               <PickerShortcut>{isMac ? "⇧⌘Z" : "Ctrl+Shift+Z"}</PickerShortcut>
             </PickerItem>
             <PickerSeparator />
-            <PickerItem onClick={() => setShowResetDialog(true)}>
+            <PickerItem onSelect={() => setShowResetDialog(true)}>
               Reset <PickerShortcut>⇧R</PickerShortcut>
             </PickerItem>
           </PickerGroup>

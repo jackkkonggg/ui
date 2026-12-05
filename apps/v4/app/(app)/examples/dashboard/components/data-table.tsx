@@ -53,7 +53,6 @@ import {
   type SortingState,
 } from "@tanstack/react-table"
 import { Area, AreaChart, CartesianGrid, XAxis } from "recharts"
-import { toast } from "sonner"
 import { z } from "zod"
 
 import { useIsMobile } from "@/styles/ui-sdk-vega/hooks/use-mobile"
@@ -108,6 +107,7 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/styles/ui-sdk-vega/ui/tabs"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 // New in v9: declare the features this table uses — anything you don't
 // register is tree-shaken out of the bundle.

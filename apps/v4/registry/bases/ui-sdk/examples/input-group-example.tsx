@@ -19,7 +19,6 @@ import {
   StarIcon,
   TrashIcon,
 } from "@phosphor-icons/react/ssr"
-import { toast } from "sonner"
 
 import {
   Example,
@@ -70,6 +69,7 @@ import {
 } from "@/registry/bases/ui-sdk/ui/popover"
 import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
 import { Textarea } from "@/registry/bases/ui-sdk/ui/textarea"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 import {
   Tooltip,
   TooltipContent,

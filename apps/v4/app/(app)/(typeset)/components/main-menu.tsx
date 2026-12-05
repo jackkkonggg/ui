@@ -4,7 +4,6 @@ import * as React from "react"
 import { ListIcon as Menu09Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
-import { type Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Picker,
   PickerContent,
@@ -13,7 +12,8 @@ import {
   PickerSeparator,
   PickerShortcut,
   PickerTrigger,
-} from "@/app/(app)/(typeset)/components/picker"
+} from "@/components/customizer-picker"
+import { type Button } from "@/styles/ui-sdk-vega/ui/button"
 import { useHistory } from "@/app/(app)/(typeset)/hooks/use-history"
 import { useShuffle } from "@/app/(app)/(typeset)/hooks/use-shuffle"
 import { useThemeToggle } from "@/app/(app)/(typeset)/hooks/use-theme-toggle"
@@ -76,24 +76,24 @@ export function TypesetMainMenu({
       </PickerTrigger>
       <PickerContent side="right" align="start" alignOffset={-8}>
         <PickerGroup>
-          <PickerItem onClick={shuffle}>
+          <PickerItem onSelect={shuffle}>
             Shuffle <PickerShortcut>R</PickerShortcut>
           </PickerItem>
-          <PickerItem onClick={toggleTheme}>
+          <PickerItem onSelect={toggleTheme}>
             Light/Dark <PickerShortcut>D</PickerShortcut>
           </PickerItem>
         </PickerGroup>
         <PickerSeparator />
         <PickerGroup>
-          <PickerItem onClick={goBack} disabled={!canGoBack}>
+          <PickerItem onSelect={goBack} disabled={!canGoBack}>
             Undo <PickerShortcut>{isMac ? "⌘Z" : "Ctrl+Z"}</PickerShortcut>
           </PickerItem>
-          <PickerItem onClick={goForward} disabled={!canGoForward}>
+          <PickerItem onSelect={goForward} disabled={!canGoForward}>
             Redo{" "}
             <PickerShortcut>{isMac ? "⇧⌘Z" : "Ctrl+Shift+Z"}</PickerShortcut>
           </PickerItem>
           <PickerSeparator />
-          <PickerItem onClick={reset}>
+          <PickerItem onSelect={reset}>
             Reset <PickerShortcut>⇧R</PickerShortcut>
           </PickerItem>
         </PickerGroup>

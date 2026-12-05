@@ -330,15 +330,17 @@ function DocsCommand({ command }: { command: string }) {
     <div className="rounded-lg bg-muted/60">
       <div className="flex items-center gap-3 px-3 pt-2">
         {PACKAGE_MANAGERS.map((pm) => (
-          <button
+          <Button
+            variant="ghost"
+            size="xs"
             key={pm}
             type="button"
-            data-active={pm === packageManager}
-            className="font-mono text-xs text-muted-foreground transition-colors hover:text-foreground data-[active=true]:text-foreground"
+            aria-pressed={pm === packageManager}
+            className="text-xs text-muted-foreground aria-pressed:text-foreground"
             onClick={() => setConfig({ ...config, packageManager: pm })}
           >
             {pm}
-          </button>
+          </Button>
         ))}
       </div>
       <pre className="scrollbar-none overflow-x-auto p-3 font-mono text-xs leading-relaxed">

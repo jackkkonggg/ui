@@ -2,8 +2,6 @@
 
 import * as React from "react"
 
-import { RADII, type RadiusValue } from "@/registry/config"
-import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
   Picker,
   PickerContent,
@@ -12,17 +10,13 @@ import {
   PickerRadioItem,
   PickerSeparator,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { RADII, type RadiusValue } from "@/registry/config"
+import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
-export function RadiusPicker({
-  isMobile,
-  anchorRef,
-}: {
-  isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
-}) {
+export function RadiusPicker({ isMobile }: { isMobile: boolean }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
   const currentRadius = RADII.find((radius) => radius.name === params.radius)
@@ -65,7 +59,7 @@ export function RadiusPicker({
           </div>
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           onMouseLeave={clearOverride}
@@ -86,7 +80,7 @@ export function RadiusPicker({
                 <PickerRadioItem
                   key={defaultRadius.name}
                   value={defaultRadius.name}
-                  closeOnClick={isMobile}
+                  closeOnSelect={isMobile}
                 >
                   {defaultRadius.label}
                 </PickerRadioItem>
@@ -98,7 +92,7 @@ export function RadiusPicker({
                 <PickerRadioItem
                   key={radius.name}
                   value={radius.name}
-                  closeOnClick={isMobile}
+                  closeOnSelect={isMobile}
                 >
                   {radius.label}
                 </PickerRadioItem>

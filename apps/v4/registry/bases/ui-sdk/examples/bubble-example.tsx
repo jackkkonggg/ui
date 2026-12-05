@@ -6,7 +6,6 @@ import {
   ThumbsDownIcon,
   ThumbsUpIcon,
 } from "@phosphor-icons/react/ssr"
-import { toast } from "sonner"
 
 import {
   Example,
@@ -24,6 +23,7 @@ import {
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
 import { Marker, MarkerContent } from "@/registry/bases/ui-sdk/ui/marker"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 export default function BubbleExample() {
   return (

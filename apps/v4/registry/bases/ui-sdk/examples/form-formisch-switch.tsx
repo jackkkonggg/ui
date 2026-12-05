@@ -3,7 +3,6 @@
 import * as React from "react"
 import { Form, Field as FormischField, reset, useForm } from "@formisch/react"
 import type { SubmitHandler } from "@formisch/react"
-import { toast } from "sonner"
 import * as v from "valibot"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -24,6 +23,7 @@ import {
   FieldLabel,
 } from "@/registry/bases/ui-sdk/ui/field"
 import { Switch } from "@/registry/bases/ui-sdk/ui/switch"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 const FormSchema = v.object({
   twoFactor: v.pipe(
@@ -50,13 +50,6 @@ export default function FormFormischSwitch() {
           <code>{JSON.stringify(output, null, 2)}</code>
         </pre>
       ),
-      position: "bottom-right",
-      classNames: {
-        content: "flex flex-col gap-2",
-      },
-      style: {
-        "--border-radius": "calc(var(--radius)  + 4px)",
-      } as React.CSSProperties,
     })
   }
 

@@ -27,6 +27,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/styles/ui-sdk-vega/ui/dropdown-menu"
+import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
@@ -104,7 +105,7 @@ export function PromptInputDemo() {
   return (
     <div className="mx-auto w-full max-w-lg py-6">
       <form ref={formRef} onSubmit={onSubmit}>
-        <input
+        <Input
           ref={inputRef}
           type="file"
           multiple

@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import {
@@ -31,6 +30,7 @@ import {
   RadioGroup,
   RadioGroupItem,
 } from "@/styles/ui-sdk-vega/ui-rtl/radio-group"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 const translations = {
   en: {

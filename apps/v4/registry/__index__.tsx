@@ -2170,7 +2170,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "input-group-example",
       "title": "Input Group",
       "dependencies": [
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -2187,7 +2186,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/textarea",
         "@vega/tooltip",
         "@vega/example",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -2894,7 +2894,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "bubble-example",
       "title": "Bubble",
       "dependencies": [
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -2903,7 +2902,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/collapsible",
         "@vega/example",
         "@vega/marker",
-        "@vega/sonner",
+        "@vega/toast",
         "@vega/theme"
       ],
       "files": [
@@ -2948,16 +2947,13 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "questionnaire-example": {
       "name": "questionnaire-example",
       "title": "Questionnaire",
-      "dependencies": [
-        "sonner@^2.0.0"
-      ],
       "registryDependencies": [
         "@vega/button",
         "@vega/card",
         "@vega/dialog",
         "@vega/example",
         "@vega/questionnaire",
-        "@vega/sonner",
+        "@vega/toast",
         "@vega/theme"
       ],
       "files": [
@@ -2973,7 +2969,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "marker-example",
       "title": "Marker",
       "dependencies": [
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -2983,7 +2978,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/drawer",
         "@vega/spinner",
         "@vega/example",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -3963,7 +3959,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "checkbox-disabled",
       "registryDependencies": [
         "@vega/checkbox",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/label"
       ],
       "files": [
         {
@@ -3978,7 +3975,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "checkbox-with-text",
       "registryDependencies": [
         "@vega/checkbox",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/label"
       ],
       "files": [
         {
@@ -4623,7 +4621,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "form-next-demo": {
       "name": "form-next-demo",
       "dependencies": [
-        "sonner@^2.0.0",
         "next",
         "zod@^3.25.76"
       ],
@@ -4635,6 +4632,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/card",
         "@vega/spinner",
         "@vega/theme",
+        "@vega/toast",
         "@vega/input-group"
       ],
       "files": [
@@ -4659,7 +4657,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "form-next-complex": {
       "name": "form-next-complex",
       "dependencies": [
-        "sonner@^2.0.0",
         "next",
         "zod@^3.25.76"
       ],
@@ -4675,7 +4672,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/radio-group",
         "@vega/select",
         "@vega/switch",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4701,8 +4699,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
@@ -4710,7 +4707,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4726,15 +4724,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/input",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4750,15 +4748,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/select",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4774,15 +4772,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/checkbox",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4798,15 +4796,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/switch",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4822,15 +4820,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/textarea",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4846,15 +4844,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/radio-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4871,7 +4869,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
         "zod@^3.25.76",
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -4880,7 +4877,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4896,8 +4894,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
@@ -4907,7 +4904,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/radio-group",
         "@vega/select",
         "@vega/switch",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4924,7 +4922,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "react-hook-form@^7.62.0",
         "@hookform/resolvers@^3.10.0",
         "zod@^3.25.76",
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -4933,7 +4930,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/progress",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4948,8 +4946,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-demo",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
@@ -4957,7 +4954,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4972,15 +4970,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-input",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/input",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -4995,15 +4993,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-textarea",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/textarea",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5018,15 +5016,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-select",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/select",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5041,15 +5039,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-checkbox",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/checkbox",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5064,15 +5062,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-switch",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/switch",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5087,15 +5085,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-radiogroup",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/radio-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5111,7 +5109,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
         "zod@^3.25.76",
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -5120,7 +5117,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5135,8 +5133,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-tanstack-complex",
       "dependencies": [
         "@tanstack/react-form@^1.20.0",
-        "zod@^3.25.76",
-        "sonner@^2.0.0"
+        "zod@^3.25.76"
       ],
       "registryDependencies": [
         "@vega/field",
@@ -5146,7 +5143,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/radio-group",
         "@vega/select",
         "@vega/switch",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5161,8 +5159,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-demo",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
@@ -5170,7 +5167,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5185,15 +5183,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-input",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/input",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5208,15 +5206,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-textarea",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/textarea",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5231,15 +5229,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-select",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/select",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5254,15 +5252,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-checkbox",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/checkbox",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5277,15 +5275,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-radiogroup",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/radio-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5300,15 +5298,15 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-switch",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
         "@vega/switch",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5324,7 +5322,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "@formisch/react@^0.4.4",
         "valibot@^1.4.0",
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -5333,7 +5330,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/button",
         "@vega/card",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -5348,8 +5346,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "form-formisch-complex",
       "dependencies": [
         "@formisch/react@^0.4.4",
-        "valibot@^1.4.0",
-        "sonner@^2.0.0"
+        "valibot@^1.4.0"
       ],
       "registryDependencies": [
         "@vega/field",
@@ -5359,7 +5356,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/radio-group",
         "@vega/select",
         "@vega/switch",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/toast"
       ],
       "files": [
         {
@@ -7132,7 +7130,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "typography-demo": {
       "name": "typography-demo",
       "registryDependencies": [
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/table"
       ],
       "files": [
         {
@@ -7300,7 +7299,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "typography-table": {
       "name": "typography-table",
       "registryDependencies": [
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/table"
       ],
       "files": [
         {
@@ -7904,7 +7904,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/card",
         "@vega/chart",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/button"
       ],
       "files": [
         {
@@ -8167,7 +8168,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/card",
         "@vega/chart",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/button"
       ],
       "files": [
         {
@@ -10078,8 +10080,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@tanstack/react-table@^9.0.0",
         "zod@^3.25.76",
         "@phosphor-icons/react@^2.1.10",
-        "recharts@3.8.0",
-        "sonner@^2.0.0"
+        "recharts@3.8.0"
       ],
       "registryDependencies": [
         "@vega/sidebar",
@@ -10100,7 +10101,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input",
         "@vega/avatar",
         "@vega/sheet",
-        "@vega/sonner",
+        "@vega/toast",
         "@vega/theme",
         "@vega/use-mobile"
       ],
@@ -11064,11 +11065,11 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "sidebar-group-action": {
       "name": "sidebar-group-action",
       "dependencies": [
-        "sonner@^2.0.0",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
         "@vega/theme",
+        "@vega/toast",
         "@vega/sidebar"
       ],
       "files": [

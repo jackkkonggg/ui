@@ -2,25 +2,16 @@
 
 import * as React from "react"
 
+import { usePreviewHref } from "@/hooks/use-preview-settings"
 import { BASES } from "@/registry/config"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { getDocsPathForItem } from "@/app/(app)/(create)/lib/devtools"
-import {
-  serializeDesignSystemSearchParams,
-  useDesignSystemSearchParams,
-} from "@/app/(app)/(create)/lib/search-params"
+import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function CreateDevtools() {
   const [params, setParams] = useDesignSystemSearchParams()
 
-  const previewUrl = React.useMemo(
-    () =>
-      serializeDesignSystemSearchParams(
-        `/preview/${params.base}/${params.item}`,
-        params
-      ),
-    [params]
-  )
+  const previewUrl = usePreviewHref(`/preview/${params.base}/${params.item}`)
 
   const docsUrl = React.useMemo(
     () => getDocsPathForItem(params.base, params.item),

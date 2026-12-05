@@ -9,7 +9,6 @@ import {
   MagnifyingGlassIcon as SearchIcon,
   StarIcon,
 } from "@phosphor-icons/react/dist/ssr"
-import { toast } from "sonner"
 
 import {
   Field,
@@ -24,6 +23,7 @@ import {
   InputGroupInput,
   InputGroupText,
 } from "@/styles/ui-sdk-vega/ui/input-group"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 export function InputGroupWithAddons() {
   return (

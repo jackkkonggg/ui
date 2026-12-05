@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
 
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Badge } from "@/styles/ui-sdk-vega/ui/badge"
@@ -24,6 +23,7 @@ import {
   FieldTitle,
 } from "@/styles/ui-sdk-vega/ui/field"
 import { RadioGroup, RadioGroupItem } from "@/styles/ui-sdk-vega/ui/radio-group"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 const deliveryTimes = [
   {

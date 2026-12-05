@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { DotsThreeOutlineIcon as MoreHorizontal } from "@phosphor-icons/react/ssr"
-import { toast } from "sonner"
 
 import {
   AlertDialog,
@@ -32,6 +31,7 @@ import {
 } from "@/styles/ui-sdk-vega/ui/dropdown-menu"
 import { Label } from "@/styles/ui-sdk-vega/ui/label"
 import { Switch } from "@/styles/ui-sdk-vega/ui/switch"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 export function PresetActions() {
   const [open, setIsOpen] = React.useState(false)

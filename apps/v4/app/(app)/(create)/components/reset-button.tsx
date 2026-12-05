@@ -13,7 +13,9 @@ import {
 import { useReset } from "@/app/(app)/(create)/hooks/use-reset"
 
 export function ResetDialog() {
-  const { showResetDialog, setShowResetDialog, confirmReset } = useReset()
+  const { showResetDialog, setShowResetDialog, confirmReset } = useReset({
+    shortcut: true,
+  })
 
   return (
     <AlertDialog open={showResetDialog} onOpenChange={setShowResetDialog}>

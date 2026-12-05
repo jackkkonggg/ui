@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { toast } from "sonner"
 import { z } from "zod"
 
 import {
@@ -25,6 +24,7 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/styles/ui-sdk-vega/ui/questionnaire"
+import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 const items = [
   { name: "detail", required: true },

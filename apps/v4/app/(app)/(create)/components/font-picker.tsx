@@ -2,7 +2,6 @@
 
 import * as React from "react"
 
-import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import {
   Picker,
   PickerContent,
@@ -12,7 +11,8 @@ import {
   PickerRadioItem,
   PickerSeparator,
   PickerTrigger,
-} from "@/app/(app)/(create)/components/picker"
+} from "@/components/customizer-picker"
+import { LockButton } from "@/app/(app)/(create)/components/lock-button"
 import { usePreviewOverride } from "@/app/(app)/(create)/components/preview-override"
 import { FONTS } from "@/app/(app)/(create)/lib/fonts"
 import {
@@ -36,13 +36,11 @@ export function FontPicker({
   param,
   fonts,
   isMobile,
-  anchorRef,
 }: {
   label: string
   param: "font" | "fontHeading"
   fonts: readonly FontPickerOption[]
   isMobile: boolean
-  anchorRef: React.RefObject<HTMLDivElement | null>
 }) {
   const [params, setParams] = useDesignSystemSearchParams()
   const { setOverride, clearOverride } = usePreviewOverride()
@@ -121,7 +119,7 @@ export function FontPicker({
           </div>
         </PickerTrigger>
         <PickerContent
-          anchor={isMobile ? anchorRef : undefined}
+          anchor={isMobile ? "#customizer" : undefined}
           side={isMobile ? "top" : "right"}
           align={isMobile ? "center" : "start"}
           className="max-h-96"
@@ -142,7 +140,7 @@ export function FontPicker({
             {param === "fontHeading" ? (
               <>
                 <PickerGroup>
-                  <PickerRadioItem value="inherit" closeOnClick={isMobile}>
+                  <PickerRadioItem value="inherit" closeOnSelect={isMobile}>
                     {inheritFontLabel}
                   </PickerRadioItem>
                 </PickerGroup>
@@ -156,7 +154,7 @@ export function FontPicker({
                   <PickerRadioItem
                     key={font.value}
                     value={font.value}
-                    closeOnClick={isMobile}
+                    closeOnSelect={isMobile}
                   >
                     {font.name}
                   </PickerRadioItem>
