@@ -1,9 +1,10 @@
 import { describe, expect, it } from "vitest"
 
 import {
+  changeFeature,
+  parseExtra,
   readRoleSettings,
   resolveFeatures,
-  validExtra,
 } from "./vega-type-features"
 import catalog from "./vega-typography.json"
 
@@ -36,14 +37,40 @@ describe("Vega typography", () => {
   })
 
   it("accepts supported tags and ignores unsupported or damaged saved settings", () => {
-    expect(validExtra('"kern" 0, "case" 1')).toBe(true)
-    expect(validExtra('"ss02" 1')).toBe(false)
-    expect(validExtra('"case" 9')).toBe(false)
+    expect(parseExtra('"kern" 0, "case" 1')).toEqual({
+      kern: false,
+      case: true,
+    })
+    expect(parseExtra('"ss02" 1')).toBeUndefined()
+    expect(parseExtra('"case" 9')).toBeUndefined()
     expect(readRoleSettings("broken")).toEqual({})
     expect(
       readRoleSettings(
         '{"all":{"extra":"unknown"},"body":{"letters":"constructor","figures":"auto"},"stale":{"figures":"tabular"}}'
       )
     ).toEqual({})
+  })
+})
+
+describe("Onest feature choices", () => {
+  it("reads the last value of a repeated tag from a saved CSS list", () => {
+    expect(parseExtra(' "kern" 1, "case" 1, "kern" 0 ')).toEqual({
+      kern: false,
+      case: true,
+    })
+  })
+
+  it("changes one choice and preserves other features", () => {
+    expect(changeFeature({ kern: false, case: true }, "sups", true)).toBe(
+      '"kern" 0, "case" 1, "sups" 1'
+    )
+    expect(changeFeature({ kern: true, case: true }, "case", false)).toBe(
+      '"kern" 1, "case" 0'
+    )
+  })
+
+  it("honors explicit off and on even when the browser would choose a default", () => {
+    expect(changeFeature({}, "calt", true)).toBe('"calt" 1')
+    expect(changeFeature({}, "afrc", false)).toBe('"afrc" 0')
   })
 })

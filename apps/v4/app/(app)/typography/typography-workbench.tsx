@@ -15,12 +15,10 @@ import {
 } from "@/lib/vega-font-preference"
 import {
   allRoles,
-  extraTags,
   readRoleSettings,
   resolveFeatures,
   roleStorage,
   settingForScope,
-  validExtra,
   type Figures,
   type Role,
 } from "@/lib/vega-type-features"
@@ -36,6 +34,8 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/styles/ui-sdk-vega/ui/select"
+
+import { OpenTypeFeaturePicker } from "./opentype-feature-picker"
 
 const samples: Record<string, string> = {
   display: "Beyond the ordinary",
@@ -117,59 +117,6 @@ function Choice({
         </SelectContent>
       </Select>
     </div>
-  )
-}
-
-function ExtraFeatures({
-  value,
-  onSave,
-}: {
-  value: string
-  onSave: (value: string) => void
-}) {
-  const id = useId()
-  const [draft, setDraft] = useState(value)
-  const valid = validExtra(draft)
-  return (
-    <details className="text-sm">
-      <summary className="cursor-pointer font-medium">
-        More OpenType features
-      </summary>
-      <form
-        className="mt-3 space-y-2"
-        onSubmit={(event) => {
-          event.preventDefault()
-          if (valid) onSave(draft.trim())
-        }}
-      >
-        <Label htmlFor={id}>Feature tags</Label>
-        <Input
-          id={id}
-          value={draft}
-          placeholder={'"kern" 0, "case" 1'}
-          onChange={(e) => setDraft(e.currentTarget.value)}
-          aria-invalid={!valid}
-          aria-describedby={id + "-help"}
-        />
-        <p
-          id={id + "-help"}
-          className="text-xs leading-relaxed text-muted-foreground"
-        >
-          {valid
-            ? "Enter a quoted tag followed by 1 (on) or 0 (off). Available tags"
-            : "Use a supported tag and a value of 0 or 1, for example “kern” with straight quotes."}{" "}
-          · {extraTags.join(", ")}
-        </p>
-        <Button
-          size="sm"
-          variant="outline"
-          disabled={!valid || draft.trim() === value}
-          type="submit"
-        >
-          Apply tags
-        </Button>
-      </form>
-    </details>
   )
 }
 
@@ -317,22 +264,12 @@ export function TypographyWorkbench() {
               })
             }
           />
-          <ExtraFeatures
-            key={scope + "-" + selectedExtra}
+          <OpenTypeFeaturePicker
+            scope={scope}
             value={selectedExtra}
-            onSave={(v) =>
-              settingForScope(scope, { extra: isAll ? v || undefined : v })
-            }
+            hasOverride={own?.extra !== undefined}
+            onChange={(extra) => settingForScope(scope, { extra })}
           />
-          {!isAll && own?.extra !== undefined && (
-            <Button
-              variant="ghost"
-              size="sm"
-              onClick={() => settingForScope(scope, { extra: undefined })}
-            >
-              Use shared feature tags
-            </Button>
-          )}
           <p className="text-xs leading-relaxed text-muted-foreground">
             Saved in this browser. Shared letterforms also apply wherever the
             docs use Onest. Figure spacing and other features apply to the
