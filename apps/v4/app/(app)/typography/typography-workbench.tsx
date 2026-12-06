@@ -143,7 +143,13 @@ export function TypographyWorkbench() {
     sharedLetters,
     isAll ? { all: own } : settings
   )
-  const selectedExtra = own?.extra ?? settings[allRoles]?.extra ?? ""
+  const letters = isAll ? sharedLetters : (own?.letters ?? "inherit")
+  const figures = own?.figures ?? "inherit"
+  const roleFigures: Figures =
+    selectedRole.figures === "tabular" ? "tabular" : "proportional"
+  const inheritedFigures =
+    (!isAll && settings[allRoles]?.figures) || roleFigures
+  const canReset = Boolean(own || (isAll && sharedLetters !== "original"))
   const choices = [
     isAll ? asOption("inherit", "Vega role defaults") : inherit,
     asOption("proportional", "Proportional"),
@@ -160,6 +166,16 @@ export function TypographyWorkbench() {
     setScope(name)
     scopeHeading.current?.focus({ preventScroll: true })
     editor.current?.scrollIntoView({ block: "start" })
+  }
+
+  function changeLetters(next: Letterform | "inherit") {
+    if (isAll) letterPreference.set(next === "inherit" ? "original" : next)
+    else
+      settingForScope(scope, { letters: next === "inherit" ? undefined : next })
+  }
+
+  function changeFigures(next: Figures | "inherit") {
+    settingForScope(scope, { figures: next === "inherit" ? undefined : next })
   }
 
   function reset() {
@@ -230,7 +246,7 @@ export function TypographyWorkbench() {
               variant="ghost"
               size="sm"
               onClick={reset}
-              disabled={!own && (!isAll || sharedLetters === "original")}
+              disabled={!canReset}
             >
               <ArrowCounterClockwiseIcon aria-hidden="true" />
               Reset
@@ -244,31 +260,28 @@ export function TypographyWorkbench() {
           />
           <Choice
             label="Letterforms"
-            value={isAll ? sharedLetters : (own?.letters ?? "inherit")}
+            value={letters}
             options={isAll ? letterOptions : [inherit, ...letterOptions]}
-            onChange={(v) => {
-              if (isAll) letterPreference.set(v as Letterform)
-              else
-                settingForScope(scope, {
-                  letters: v === "inherit" ? undefined : (v as Letterform),
-                })
-            }}
+            onChange={(v) => changeLetters(v as typeof letters)}
           />
           <Choice
             label="Figure spacing"
-            value={own?.figures ?? "inherit"}
+            value={figures}
             options={choices}
-            onChange={(v) =>
-              settingForScope(scope, {
-                figures: v === "inherit" ? undefined : (v as Figures),
-              })
-            }
+            onChange={(v) => changeFigures(v as typeof figures)}
           />
           <OpenTypeFeaturePicker
             scope={scope}
-            value={selectedExtra}
-            hasOverride={own?.extra !== undefined}
+            value={selected.extra}
+            letters={letters}
+            sharedLetters={sharedLetters}
+            figures={figures}
+            inheritedFigures={inheritedFigures}
+            canReset={canReset}
+            onLetters={changeLetters}
+            onFigures={changeFigures}
             onChange={(extra) => settingForScope(scope, { extra })}
+            onReset={reset}
           />
           <p className="text-xs leading-relaxed text-muted-foreground">
             Saved in this browser. Shared letterforms also apply wherever the

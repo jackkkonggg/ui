@@ -15,7 +15,7 @@ export const allRoles = "all"
 
 export const roleStorage = createLocalStorage("vega.docs.typography.roles.v1")
 
-export const onestFeatures = [
+export const textFeatures = [
   {
     tag: "kern",
     name: "Kerning",
@@ -66,30 +66,76 @@ export const onestFeatures = [
   },
 ] as const
 
-type FeatureTag = (typeof onestFeatures)[number]["tag"]
-type FeatureChoices = Partial<Record<FeatureTag, boolean>>
+export const shapingFeatures = [
+  {
+    tag: "ccmp",
+    name: "Character composition",
+    description:
+      "Removes the dot from j when an acute accent sits above it, leaving room for the accent.",
+    sample: "j\u0301",
+    defaultOn: true,
+  },
+  {
+    tag: "locl",
+    name: "Language-specific forms",
+    description:
+      "In Romanian text, Onest draws a comma below these letters in place of a cedilla.",
+    sample: "Şş",
+    lang: "ro",
+    defaultOn: true,
+  },
+  {
+    tag: "mark",
+    name: "Accent placement",
+    description:
+      "Anchors the acute accent to the x so it sits over the letter.",
+    sample: "x\u0301",
+    defaultOn: true,
+  },
+  {
+    tag: "mkmk",
+    name: "Stacked accents",
+    description:
+      "Positions one accent relative to another. Watch the acute rise above the two dots.",
+    sample: "x\u0308\u0301",
+    defaultOn: true,
+  },
+] as const
+
+const binaryFeatures = [...textFeatures, ...shapingFeatures]
+export type BinaryFeature = (typeof binaryFeatures)[number]
+type AlternateIndex = 0 | 1 | 2 | 3
+type FeatureChoices = Partial<Record<BinaryFeature["tag"], boolean>> & {
+  aalt?: AlternateIndex
+}
 
 export function parseExtra(value: string): FeatureChoices | undefined {
   const choices: FeatureChoices = {}
   if (!value.trim()) return choices
   for (const part of value.split(",")) {
-    const match = /^\s*"([a-z]{4})"\s+([01])\s*$/.exec(part)
-    const feature = match && onestFeatures.find(({ tag }) => tag === match[1])
-    if (!feature) return undefined
-    choices[feature.tag] = match[2] === "1"
+    const match = /^\s*"([a-z]{4})"\s+([0-3])\s*$/.exec(part)
+    if (!match) return undefined
+    if (match[1] === "aalt") {
+      choices.aalt = Number(match[2]) as AlternateIndex
+    } else {
+      const feature = binaryFeatures.find(({ tag }) => tag === match[1])
+      if (!feature || Number(match[2]) > 1) return undefined
+      choices[feature.tag] = match[2] === "1"
+    }
   }
   return choices
 }
 
-export function changeFeature(
+export function changeFeature<T extends keyof FeatureChoices>(
   choices: FeatureChoices,
-  tag: FeatureTag,
-  on: boolean
+  tag: T,
+  value: NonNullable<FeatureChoices[T]>
 ) {
-  const next = { ...choices, [tag]: on }
-  return onestFeatures
-    .filter(({ tag }) => next[tag] !== undefined)
-    .map(({ tag }) => `"${tag}" ${Number(next[tag])}`)
+  const next = { ...choices, [tag]: value }
+  const tags = [...binaryFeatures.map(({ tag }) => tag), "aalt" as const]
+  return tags
+    .filter((tag) => next[tag] !== undefined)
+    .map((tag) => `"${tag}" ${Number(next[tag])}`)
     .join(", ")
 }
 

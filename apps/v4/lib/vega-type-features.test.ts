@@ -60,6 +60,27 @@ describe("Onest feature choices", () => {
     })
   })
 
+  it("preserves the selected alternate index alongside shaping switches and earlier settings", () => {
+    const saved = '"case" 1, "aalt" 3, "mark" 0, "locl" 1'
+    const role = readRoleSettings(JSON.stringify({ body: { extra: saved } }))
+    const choices = parseExtra(resolveFeatures(body, "original", role).extra)!
+    expect(choices).toEqual({ case: true, aalt: 3, mark: false, locl: true })
+    expect(parseExtra(changeFeature(choices, "ccmp", false))).toEqual({
+      ...choices,
+      ccmp: false,
+    })
+    expect(parseExtra(changeFeature(choices, "aalt", 0))).toEqual({
+      ...choices,
+      aalt: 0,
+    })
+  })
+
+  it("only accepts alternate indices that the shipped font contains", () => {
+    expect(parseExtra('"aalt" 4')).toBeUndefined()
+    expect(parseExtra('"mark" 2')).toBeUndefined()
+    expect(parseExtra('"aalt" 1, "aalt" 2')).toEqual({ aalt: 2 })
+  })
+
   it("changes one choice and preserves other features", () => {
     expect(changeFeature({ kern: false, case: true }, "sups", true)).toBe(
       '"kern" 0, "case" 1, "sups" 1'
