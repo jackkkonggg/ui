@@ -1,10 +1,51 @@
-@import "@fontsource-variable/onest/index.css";
 @import "@fontsource-variable/inter/index.css";
 @import "@fontsource-variable/manrope/index.css";
 @import "@fontsource-variable/source-sans-3/index.css";
 @import "@fontsource/lato/400.css";
 @import "@fontsource/lato/700.css";
 @import "@fontsource/lato/900.css";
+
+@font-face {
+  font-family: "Onest Variable";
+  src: url("/fonts/Onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Onest Diagonal Y";
+  src: url("/fonts/Onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  font-feature-settings: "ss02" 1;
+  unicode-range: U+0079;
+}
+
+@font-face {
+  font-family: "Onest Set 1";
+  src: url("/fonts/Onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  font-feature-settings: "ss01" 1;
+  unicode-range: U+0000-002F, U+003A-10FFFF;
+}
+
+@font-face {
+  font-family: "Onest Set 2";
+  src: url("/fonts/Onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  font-feature-settings: "ss02" 1;
+}
+
+@font-face {
+  font-family: "Onest Alternates";
+  src: url("/fonts/Onest.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+  font-feature-settings: "salt" 1;
+  unicode-range: U+0000-002F, U+003A-10FFFF;
+}
 
 @font-face {
   font-family: "DM Sans";
@@ -41,4 +82,20 @@
 
 :root[data-vega-font="source-sans-3"] {
   --vega-font: var(--font-source-sans-3);
+}
+
+:root[data-onest-letters="diagonal"] {
+  --font-onest: "Onest Diagonal Y", "Onest Variable";
+}
+
+:root[data-onest-letters="ss01"] {
+  --font-onest: "Onest Set 1", "Onest Variable";
+}
+
+:root[data-onest-letters="ss02"] {
+  --font-onest: "Onest Set 2";
+}
+
+:root[data-onest-letters="salt"] {
+  --font-onest: "Onest Alternates", "Onest Variable";
 }

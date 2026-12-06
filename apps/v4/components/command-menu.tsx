@@ -423,15 +423,15 @@ export function CommandMenu({
           <Button
             variant="outline"
             className={cn(
-              "relative h-8 w-full justify-start rounded-lg border-none bg-muted pl-3 text-foreground shadow-none transition-colors hover:bg-muted/50 md:w-48 lg:w-40 xl:w-64 dark:bg-card"
+              "relative h-8 w-full justify-start rounded-lg border-none bg-muted pl-3 text-foreground shadow-none transition-colors hover:bg-muted/50 md:w-48 lg:w-40 2xl:w-64 dark:bg-card"
             )}
             onClick={() => setOpen(true)}
             {...props}
           />
         }
       >
-        <span className="hidden xl:inline-flex">Search documentation...</span>
-        <span className="inline-flex xl:hidden">Search...</span>
+        <span className="hidden 2xl:inline-flex">Search documentation...</span>
+        <span className="inline-flex 2xl:hidden">Search...</span>
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}

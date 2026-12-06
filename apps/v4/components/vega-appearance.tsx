@@ -1,12 +1,17 @@
 "use client"
 
-import { useId, useLayoutEffect, useRef } from "react"
+import { useId, useLayoutEffect, useRef, useState } from "react"
+import Link from "next/link"
 import { SlidersHorizontalIcon } from "@phosphor-icons/react/ssr"
 import { createLocalStorage } from "@ui-sdk/core"
 import { Preferences, usePreference } from "@ui-sdk/react/preferences"
 
 import { FONT_DEFINITIONS } from "@/lib/font-definitions"
-import { fontNames, fontPreference } from "@/lib/vega-font-preference"
+import {
+  fontNames,
+  fontPreference,
+  letterPreference,
+} from "@/lib/vega-font-preference"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import { Label } from "@/styles/ui-sdk-vega/ui/label"
@@ -22,7 +27,7 @@ const fonts = fontNames.map((name) => ({
   name,
   title: FONT_DEFINITIONS.find((font) => font.name === name)!.title,
 }))
-const preferences = [fontPreference]
+const preferences = [fontPreference, letterPreference]
 const radiusPreference = createLocalStorage("vega.docs.border-radius")
 
 function applyRadius(value: string | null) {
@@ -106,9 +111,10 @@ function RadiusField() {
 export function VegaAppearancePicker() {
   const { value } = usePreference(fontPreference)
   const fontLabel = useId()
+  const [open, setOpen] = useState(false)
 
   return (
-    <Popover>
+    <Popover open={open} onOpenChange={setOpen}>
       <PopoverTrigger
         render={<Button variant="ghost" size="sm" />}
         className="extend-touch-target size-8 p-0 sm:w-auto sm:px-2"
@@ -151,6 +157,13 @@ export function VegaAppearancePicker() {
           </RadioGroup>
         </div>
         <RadiusField />
+        <Button
+          variant="outline"
+          size="sm"
+          render={<Link href="/typography" onNavigate={() => setOpen(false)} />}
+        >
+          Manage typography
+        </Button>
       </PopoverContent>
     </Popover>
   )

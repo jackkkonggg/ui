@@ -13,6 +13,7 @@ const staticRoutes = [
   "/create",
   "/examples/editorial",
   "/typeset",
+  "/typography",
 ]
 
 export default function sitemap(): MetadataRoute.Sitemap {

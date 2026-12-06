@@ -33,6 +33,7 @@ export const siteConfig = {
       href: "/docs/directory",
       label: "Directory",
     },
+    { href: "/typography", label: "Typography" },
     {
       href: "/typeset",
       label: "Typeset",
