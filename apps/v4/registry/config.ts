@@ -112,7 +112,7 @@ export const designSystemConfigSchema = z
     chartColor: z
       .enum(THEMES.map((t) => t.name) as [ChartColorName, ...ChartColorName[]])
       .optional(),
-    font: z.enum(fontValues).default("dm-sans"),
+    font: z.enum(fontValues).default("onest"),
     fontHeading: z.enum(fontHeadingValues).default("inherit"),
     item: z.string().optional(),
     rtl: z.boolean().default(false),
@@ -184,7 +184,7 @@ export const DEFAULT_CONFIG: DesignSystemConfig = {
   theme: "neutral",
   chartColor: "neutral",
   iconLibrary: "phosphor",
-  font: "dm-sans",
+  font: "onest",
   fontHeading: "inherit",
   item: "Item",
   rtl: false,

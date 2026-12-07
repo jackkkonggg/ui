@@ -164,15 +164,25 @@ for (const [size, factor] of Object.entries({
     factor === 1 ? "var(--radius)" : `calc(var(--radius) * ${factor})`
 }
 cssVars.theme!["font-sans"] =
-  '"DM Sans Variable", ui-sans-serif, system-ui, sans-serif'
+  '"Onest Variable", ui-sans-serif, system-ui, sans-serif'
+cssVars.theme!["font-mono"] = '"IBM Plex Mono", ui-monospace, monospace'
 const theme = registryItemSchema.parse({
   name: "theme",
   type: "registry:theme",
   cssVars,
-  dependencies: ["@fontsource-variable/dm-sans", "tw-animate-css", "shadcn"],
+  dependencies: [
+    "@fontsource-variable/onest",
+    "@fontsource/ibm-plex-mono",
+    "tw-animate-css",
+    "shadcn",
+  ],
   css: {
     "@layer ui-sdk": {},
-    '@import "@fontsource-variable/dm-sans"': {},
+    '@import "@fontsource-variable/onest"': {},
+    '@import "@fontsource/ibm-plex-mono/400.css"': {},
+    '@import "@fontsource/ibm-plex-mono/500.css"': {},
+    '@import "@fontsource/ibm-plex-mono/600.css"': {},
+    '@import "@fontsource/ibm-plex-mono/700.css"': {},
     '@import "tw-animate-css"': {},
     '@import "shadcn/tailwind.css"': {},
     "@layer base": {

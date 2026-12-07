@@ -3,8 +3,8 @@ import { createLocalStorage, createPreference } from "@ui-sdk/core"
 import { type FontName } from "@/lib/font-definitions"
 
 export const fontNames = [
-  "dm-sans",
   "onest",
+  "dm-sans",
   "lato",
   "inter",
   "manrope",
@@ -13,7 +13,7 @@ export const fontNames = [
 
 export const fontPreference = createPreference({
   values: fontNames,
-  defaultValue: "dm-sans",
+  defaultValue: "onest",
   attribute: "data-vega-font",
   global: true,
   storage: createLocalStorage("vega.docs.font"),

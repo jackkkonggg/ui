@@ -31,7 +31,7 @@ export function TypographySpecimen() {
     <Card>
       <CardContent className="flex flex-col gap-2">
         <div className="text-xs font-medium text-muted-foreground uppercase">
-          DM Sans
+          Onest
         </div>
         <p className="cn-font-heading text-2xl font-medium ">
           Designing with rhythm and hierarchy.

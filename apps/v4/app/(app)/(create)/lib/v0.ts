@@ -9,14 +9,13 @@ import { readFileFromRoot } from "@/lib/read-file"
 import { Index } from "@/registry/__index__"
 import {
   buildRegistryBase,
-  getBodyFont,
   getCssLayerStatements,
-  getHeadingFont,
   getInheritedHeadingFontValue,
   VEGA_REGISTRIES,
   type DesignSystemConfig,
 } from "@/registry/config"
 import { getItemsForBase } from "@/app/(app)/(create)/lib/api"
+import { getExportFonts } from "@/app/(app)/(create)/lib/export-fonts"
 
 function buildThemeInline(fontHeadingValue: string) {
   return `--font-sans: var(--font-sans);
@@ -179,7 +178,7 @@ export async function buildV0Payload(designSystemConfig: DesignSystemConfig) {
     designSystemConfig.font,
     normalizedFontHeading
   )
-  const layoutFile = buildLayoutFile(designSystemConfig, normalizedFontHeading)
+  const layoutFile = buildLayoutFile(designSystemConfig)
   const catalog = await buildComponentFiles(
     designSystemConfig,
     registryBase.registryDependencies
@@ -371,53 +370,16 @@ function buildPackageJson(dependencies: string[]) {
   })
 }
 
-function buildLayoutFile(
-  designSystemConfig: DesignSystemConfig,
-  fontHeading: DesignSystemConfig["fontHeading"]
-) {
-  const font = getBodyFont(designSystemConfig.font)
-  if (!font) {
-    throw new Error(`Font "${designSystemConfig.font}" not found`)
-  }
-
-  const headingFont =
-    fontHeading === "inherit" ? undefined : getHeadingFont(fontHeading)
-
-  // Derive const name from the font's CSS variable (e.g. --font-sans → fontSans).
-  const constName = font.font.variable
-    .replace(/^--/, "")
-    .replace(/-./g, (m) => m[1].toUpperCase())
-  const headingConstName = "fontHeading"
-
-  // Add font-serif or font-mono class to body when needed. Sans is the default.
-  const fontClass =
-    font.font.variable === "--font-serif"
-      ? "font-serif"
-      : font.font.variable === "--font-mono"
-        ? "font-mono"
-        : ""
-
-  const bodyClassName = `antialiased ${fontClass || "font-sans"}`
-  const imports = headingFont
-    ? Array.from(new Set([font.font.import, headingFont.font.import])).join(
-        ", "
-      )
-    : font.font.import
-  const headingDeclaration = headingFont
-    ? `\nconst ${headingConstName} = ${headingFont.font.import}({subsets:['latin'],variable:'${headingFont.font.variable}'});\n`
-    : ""
-  const htmlClassName = headingFont
-    ? `{${constName}.variable + " " + ${headingConstName}.variable}`
-    : `{${constName}.variable}`
+function buildLayoutFile(designSystemConfig: DesignSystemConfig) {
+  const fonts = getExportFonts(designSystemConfig)
 
   const content = dedent`
     import type { Metadata } from "next";
-    import { ${imports} } from "next/font/google";
+    import { ${fonts.imports} } from "next/font/google";
     import "./globals.css";
     import { ThemeProvider } from "@/components/theme-provider";
 
-    const ${constName} = ${font.font.import}({subsets:['latin'],variable:'${font.font.variable}'});
-    ${headingDeclaration}
+    ${fonts.declarations}
 
     export const metadata: Metadata = {
       title: "Create Next App",
@@ -430,9 +392,9 @@ function buildLayoutFile(
       children: React.ReactNode;
     }>) {
       return (
-        <html lang="en" suppressHydrationWarning className=${htmlClassName}>
+        <html lang="en" suppressHydrationWarning className={${fonts.className}}>
           <body
-            className="${bodyClassName}"
+            className="antialiased ${fonts.bodyClass}"
           >
             <ThemeProvider>{children}</ThemeProvider>
           </body>

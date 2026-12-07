@@ -55,7 +55,36 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-400.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-500.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-600.woff2") format("woff2");
+  font-weight: 600;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("/fonts/IBMPlexMono-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
 :root {
+  --font-ibm-plex-mono: "IBM Plex Mono";
   --font-dm-sans: "DM Sans";
   --font-onest: "Onest Variable";
   --font-lato: "Lato";
@@ -64,8 +93,8 @@
   --font-source-sans-3: "Source Sans 3 Variable";
 }
 
-:root[data-vega-font="onest"] {
-  --vega-font: var(--font-onest);
+:root[data-vega-font="dm-sans"] {
+  --vega-font: var(--font-dm-sans);
 }
 
 :root[data-vega-font="lato"] {

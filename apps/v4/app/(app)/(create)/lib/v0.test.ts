@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from "vitest"
 
 import { DEFAULT_CONFIG } from "@/registry/config"
+import { buildInstructions } from "@/app/(app)/(create)/lib/build-instructions"
 import { buildV0Payload } from "@/app/(app)/(create)/lib/v0"
 
 vi.mock("@/lib/read-file", async () => {
@@ -25,6 +26,27 @@ vi.mock("@/app/(app)/(create)/lib/api", () => ({
 }))
 
 describe("buildV0Payload", () => {
+  it("exports the selected body font and the default mono face with its weights", async () => {
+    const config = { ...DEFAULT_CONFIG, item: undefined }
+    const payload = await buildV0Payload(config)
+    const layout = payload.files?.find(
+      (file) => file.target === "app/layout.tsx"
+    )
+    const instructions = buildInstructions(config)
+    for (const output of [layout?.content, instructions]) {
+      expect(output).toContain("Onest, IBM_Plex_Mono")
+      expect(output).toContain('["400","500","600","700"]')
+      expect(output).toContain('fontSans.variable + " " + fontMono.variable')
+    }
+
+    expect(instructions).toContain(
+      '@import "@fontsource/ibm-plex-mono/600.css"'
+    )
+    const custom = buildInstructions({ ...config, font: "jetbrains-mono" })
+    expect(custom).toContain("JetBrains_Mono")
+    expect(custom).not.toContain("IBM_Plex_Mono")
+  })
+
   it("rewrites cn-font-heading to font-heading when heading inherits the body font", async () => {
     const payload = await buildV0Payload({
       ...DEFAULT_CONFIG,

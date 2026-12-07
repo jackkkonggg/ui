@@ -19,7 +19,9 @@ export default function TypographyPage() {
       <header className="mb-6 space-y-2 sm:mb-8">
         <PageHeaderHeading>Typography</PageHeaderHeading>
         <PageHeaderDescription className="text-pretty text-muted-foreground">
-          Explore Vega’s type scale and tune Onest’s letterforms and figures.
+          Vega uses Onest for interface text and{" "}
+          <code className="font-mono">IBM Plex Mono</code> for code. Explore the
+          type scale and tune Onest’s letterforms and figures.
         </PageHeaderDescription>
       </header>
       <TypographyWorkbench />

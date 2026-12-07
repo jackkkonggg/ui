@@ -54,13 +54,13 @@ const TYPESET_PARAM_VALUES = {
 
 const typesetSearchParams = {
   body: parseAsStringLiteral(TYPESET_PARAM_VALUES.body)
-    .withDefault("dm-sans")
+    .withDefault("onest")
     .withOptions({ clearOnDefault: false }),
   heading: parseAsStringLiteral(TYPESET_PARAM_VALUES.heading).withDefault(
     "inherit"
   ),
   mono: parseAsStringLiteral(TYPESET_PARAM_VALUES.mono)
-    .withDefault("dm-sans")
+    .withDefault("ibm-plex-mono")
     .withOptions({ clearOnDefault: false }),
   scale: parseAsStringLiteral(TYPESET_PARAM_VALUES.scale).withDefault("15"),
   measure: parseAsStringLiteral(TYPESET_PARAM_VALUES.measure).withDefault("80"),
@@ -119,7 +119,6 @@ export function useTypesetSearchParams(options: Options = {}) {
     {
       ...typesetSearchParams,
       body: typesetSearchParams.body.withDefault(siteFont),
-      mono: typesetSearchParams.mono.withDefault(siteFont),
     },
     {
       shallow: true,

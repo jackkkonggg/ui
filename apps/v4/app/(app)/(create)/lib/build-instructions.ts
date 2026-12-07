@@ -3,13 +3,12 @@ import dedent from "dedent"
 import { UI_COMPONENTS } from "@/lib/components"
 import {
   buildRegistryBase,
-  getBodyFont,
   getCssLayerStatements,
-  getHeadingFont,
   getInheritedHeadingFontValue,
   VEGA_REGISTRIES,
   type DesignSystemConfig,
 } from "@/registry/config"
+import { getExportFonts } from "@/app/(app)/(create)/lib/export-fonts"
 
 // Builds step-by-step markdown instructions for manually setting up a project.
 export function buildInstructions(config: DesignSystemConfig) {
@@ -27,12 +26,6 @@ export function buildInstructions(config: DesignSystemConfig) {
     .map(([key, value]) => `  --${key}: ${value};`)
     .join("\n")
 
-  const font = getBodyFont(config.font)
-  const headingFont =
-    normalizedFontHeading === "inherit"
-      ? undefined
-      : getHeadingFont(normalizedFontHeading)
-
   const sections = [
     buildDependenciesSection(dependencies),
     buildUtilsSection(),
@@ -44,7 +37,7 @@ export function buildInstructions(config: DesignSystemConfig) {
         ? getInheritedHeadingFontValue(config.font)
         : "var(--font-heading)"
     ),
-    buildFontSection(font, headingFont),
+    buildFontSection(config),
     buildComponentsJsonSection(config),
     buildAvailableComponentsSection(config),
     config.rtl ? buildRtlSection(config) : null,
@@ -169,74 +162,49 @@ function buildCssSection(
   )
 }
 
-function buildFontSection(
-  font: ReturnType<typeof getBodyFont>,
-  headingFont: ReturnType<typeof getHeadingFont>
-) {
-  if (!font) {
-    return null
-  }
-
-  const googleFontsUrl = `https://fonts.google.com/specimen/${font.font.import.replace(/_/g, "+")}`
-  const headingGoogleFontsUrl = headingFont
-    ? `https://fonts.google.com/specimen/${headingFont.font.import.replace(/_/g, "+")}`
-    : null
-  const nextImports = headingFont
-    ? `${font.font.import}, ${headingFont.font.import}`
-    : font.font.import
-  const nextDeclarations = [
-    `const fontSans = ${font.font.import}({`,
-    `  subsets: ["latin"],`,
-    `  variable: "${font.font.variable}",`,
-    `})`,
-    headingFont ? `const fontHeading = ${headingFont.font.import}({` : null,
-    headingFont ? `  subsets: ["latin"],` : null,
-    headingFont ? `  variable: "${headingFont.font.variable}",` : null,
-    headingFont ? `})` : null,
-  ]
-    .filter(Boolean)
-    .join("\n")
-  const nextHtmlClassName = headingFont
-    ? 'className={fontSans.variable + " " + fontHeading.variable}'
-    : `className={fontSans.variable}`
-  const otherFrameworkCss = [
-    ":root {",
-    `  ${font.font.variable}: ${font.font.family};`,
-    ...(headingFont
-      ? [`  ${headingFont.font.variable}: ${headingFont.font.family};`]
-      : []),
-    "}",
-  ].join("\n")
-  const headingSection = headingFont
-    ? dedent`
-
-      This config also uses **${headingFont.title.replace(" (Heading)", "")}** for headings (\`${headingFont.font.variable}\`).
-    `
-    : ""
-
+function buildFontSection(config: DesignSystemConfig) {
+  const fonts = getExportFonts(config)
+  const packages = [...new Set(fonts.items.map(({ font }) => font.dependency))]
+  const imports = new Set(
+    fonts.items.flatMap(({ font }) =>
+      font.weight
+        ? font.weight.map(
+            (weight) => `@import "${font.dependency}/${weight}.css";`
+          )
+        : [`@import "${font.dependency}";`]
+    )
+  )
+  const variables = fonts.items.map(
+    ({ font }) => `  ${font.variable}: ${font.family};`
+  )
   return dedent`
-    ## Step 4: Set up the font
-
-    This config uses **${font.title}** (\`${font.font.variable}\`).
-    ${headingSection}
+    ## Step 4: Set up typography
 
     ### Next.js
 
     \`\`\`tsx
-    import { ${nextImports} } from "next/font/google"
+    import { ${fonts.imports} } from "next/font/google"
 
-    ${nextDeclarations}
+    ${fonts.declarations}
 
-    // Add the font variable classes to your <html> className.
-    // <html ${nextHtmlClassName}>
+    // Set the font variables on the root element.
+    // <html className={${fonts.className}}>
     \`\`\`
 
     ### Other frameworks
 
-    Add the font${headingFont ? "s" : ""} from [Google Fonts](${googleFontsUrl})${headingGoogleFontsUrl ? ` and [Google Fonts](${headingGoogleFontsUrl})` : ""} and set the CSS variable${headingFont ? "s" : ""} to the font famil${headingFont ? "ies" : "y"}:
+    \`\`\`sh
+    npm install ${packages.join(" ")}
+    \`\`\`
+
+    Add the font imports alongside the other imports in your global CSS.
 
     \`\`\`css
-    ${otherFrameworkCss}
+    ${[...imports].join("\n")}
+
+    :root {
+    ${variables.join("\n")}
+    }
     \`\`\`
   `
 }

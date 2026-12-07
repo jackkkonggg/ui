@@ -16,7 +16,7 @@ Components are styled using Tailwind CSS. You need to install Tailwind CSS in yo
 Add the following dependencies to your project:
 
 ```bash
-npm install @ui-sdk/core@0.1.0-beta.23 @ui-sdk/react@0.1.0-beta.23 @phosphor-icons/react @fontsource-variable/dm-sans shadcn class-variance-authority cn tw-animate-css
+npm install @ui-sdk/core@0.1.0-beta.23 @ui-sdk/react@0.1.0-beta.23 @phosphor-icons/react @fontsource-variable/onest @fontsource/ibm-plex-mono shadcn class-variance-authority cn tw-animate-css
 ```
 
 ### Configure import aliases
@@ -71,7 +71,11 @@ Add these tokens to your global stylesheet. Put `class="dark"` on the document e
 ```css showLineNumbers title="src/styles/globals.css"
 @layer ui-sdk;
 @import "tailwindcss";
-@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/onest";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -118,7 +122,8 @@ Add these tokens to your global stylesheet. Put `class="dark"` on the document e
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {

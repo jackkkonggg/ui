@@ -288,13 +288,16 @@ export function TypographyWorkbench() {
             docs use Onest. Figure spacing and other features apply to the
             specimens.
           </p>
-          {siteFont !== "onest" && (
+          {(siteFont !== "onest" || sharedLetters !== "original") && (
             <Button
               variant="outline"
               size="sm"
-              onClick={() => fontPreference.set("onest")}
+              onClick={() => {
+                fontPreference.set("onest")
+                letterPreference.set("original")
+              }}
             >
-              Use Onest for the docs
+              Use original Onest for the docs
             </Button>
           )}
         </Card>

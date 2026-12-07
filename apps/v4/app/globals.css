@@ -72,9 +72,9 @@
 
 :root {
   --font-sans:
-    var(--vega-font, var(--font-dm-sans)), ui-sans-serif, system-ui, sans-serif;
+    var(--vega-font, var(--font-onest)), ui-sans-serif, system-ui, sans-serif;
   --font-heading: var(--font-sans);
-  --font-mono: var(--font-sans);
+  --font-mono: var(--font-ibm-plex-mono), ui-monospace, monospace;
   --default-font-family: var(--font-sans);
   --default-mono-font-family: var(--font-mono);
   --ui-font-sans: var(--font-sans);
@@ -111,6 +111,9 @@
     position: relative;
     font-synthesis-weight: none;
     text-rendering: optimizeLegibility;
+  }
+  :where(code, pre, kbd, samp, .font-mono) {
+    font-size-adjust: from-font;
   }
   .cn-font-heading {
     @apply font-heading;

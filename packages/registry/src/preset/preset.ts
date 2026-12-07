@@ -131,6 +131,7 @@ export const PRESET_FONTS = [
   "instrument-serif",
   "onest",
   "lato",
+  "ibm-plex-mono",
 ] as const
 export const PRESET_FONT_HEADINGS = ["inherit", ...PRESET_FONTS] as const
 

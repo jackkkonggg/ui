@@ -1,18 +1,25 @@
-import { readFile, writeFile } from "node:fs/promises"
+import { copyFile, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 
 const checkout = process.argv[2]
 if (!checkout) {
-  throw new Error("Usage: node scripts/sync-vega-typography.mjs <vega-checkout>")
+  throw new Error(
+    "Usage: node scripts/sync-vega-typography.mjs <vega-checkout>"
+  )
 }
 
 const source = join(checkout, "packages/design-system/tokens/foundations.json")
 const sourceFonts = join(checkout, "apps/web/app/fonts")
-const [foundations, font, license] = await Promise.all([
-  readFile(source, "utf8"),
-  readFile(join(sourceFonts, "Onest.woff2")),
-  readFile(join(sourceFonts, "Onest-OFL.txt")),
-])
+const fontFiles = [
+  "Onest.woff2",
+  "Onest-OFL.txt",
+  "IBMPlexMono-400.woff2",
+  "IBMPlexMono-500.woff2",
+  "IBMPlexMono-600.woff2",
+  "IBMPlexMono-700.woff2",
+  "IBMPlexMono-OFL.txt",
+]
+const foundations = await readFile(source, "utf8")
 const { typography, dimension } = JSON.parse(foundations)
 
 function cssLength({ value, unit }) {
@@ -53,6 +60,10 @@ await Promise.all([
     new URL("../lib/vega-typography.json", import.meta.url),
     JSON.stringify({ roles, breakpoints }, null, 2) + "\n"
   ),
-  writeFile(new URL("../public/fonts/Onest.woff2", import.meta.url), font),
-  writeFile(new URL("../public/fonts/Onest-OFL.txt", import.meta.url), license),
+  ...fontFiles.map((name) =>
+    copyFile(
+      join(sourceFonts, name),
+      new URL(`../public/fonts/${name}`, import.meta.url)
+    )
+  ),
 ])

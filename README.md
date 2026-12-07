@@ -1,6 +1,6 @@
 # Vega UI
 
-Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships our Vega theme, a restyle of shadcn’s Vega style using Vega v1’s dark palette, DM Sans typography, and 32, 38, and 44px controls. Phosphor supplies the icons. The separate ui-sdk library supplies interactive behavior for components such as Combobox, Carousel, and Calendar.
+Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships our Vega theme, a restyle of shadcn’s Vega style with Vega v1’s dark palette and 32, 38, and 44px controls. Vega uses original Onest for interface text and IBM Plex Mono for code. Phosphor supplies the icons. The separate ui-sdk library supplies interactive behavior for components such as Combobox, Carousel, and Calendar.
 
 ## Run the docs
 
@@ -12,7 +12,7 @@ pnpm registry:build
 pnpm dev
 ```
 
-Open [the docs](http://localhost:3000/docs), [charts](http://localhost:3000/charts), [blocks](http://localhost:3000/blocks), [examples](http://localhost:3000/examples), or the [v2 plan](http://localhost:3000/v2-plan.html). Open **Appearance** in the header to choose an interface font and set the corner radius in pixels. The browser remembers both settings. Vega defaults to DM Sans and 6px. Enter 0 for square corners. See [Theming](http://localhost:3000/docs/theming) to apply your choices to an installed project.
+Open [the docs](http://localhost:3000/docs), [charts](http://localhost:3000/charts), [blocks](http://localhost:3000/blocks), [examples](http://localhost:3000/examples), or the [v2 plan](http://localhost:3000/v2-plan.html). Open **Appearance** in the header to choose an interface font and set the corner radius in pixels. The browser remembers both settings. The default corner radius is 6px. Enter 0 for square corners. See [Theming](http://localhost:3000/docs/theming) to apply your choices to an installed project.
 
 ## Install components
 

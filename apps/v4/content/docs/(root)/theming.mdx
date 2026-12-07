@@ -92,7 +92,7 @@ The chart tokens are covered in more detail in the [Chart theming docs](/docs/co
 
 ## Interface Font
 
-Open **Appearance** in the site header to preview DM Sans (the default), Onest, Lato, Inter, Manrope, or Source Sans 3. The whole site uses your selection, including navigation, controls, code samples, charts and block previews. Create and Typeset start with the same font. Selecting a different font inside either editor previews it in that editor’s specimen. The browser remembers your Appearance settings across visits.
+Vega uses original Onest for interface text and IBM Plex Mono for code. Open **Appearance** to try DM Sans, Lato, Inter, Manrope, or Source Sans 3 across the docs, charts, and block previews. Your browser remembers the selection. Create and Typeset start with your interface font. Typeset also lets you preview a different monospace family.
 
 To use a family in your own project, install its Vega registry item, for example:
 
@@ -172,7 +172,11 @@ The following CSS matches the Vega registry theme. Copy it into your global CSS 
 ```css showLineNumbers title="app/globals.css"
 @layer ui-sdk;
 @import "tailwindcss";
-@import "@fontsource-variable/dm-sans";
+@import "@fontsource-variable/onest";
+@import "@fontsource/ibm-plex-mono/400.css";
+@import "@fontsource/ibm-plex-mono/500.css";
+@import "@fontsource/ibm-plex-mono/600.css";
+@import "@fontsource/ibm-plex-mono/700.css";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -219,7 +223,8 @@ The following CSS matches the Vega registry theme. Copy it into your global CSS 
   --radius-2xl: calc(var(--radius) * 1.8);
   --radius-3xl: calc(var(--radius) * 2.2);
   --radius-4xl: calc(var(--radius) * 2.6);
-  --font-sans: "DM Sans Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 :root {

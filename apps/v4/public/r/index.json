@@ -7338,6 +7338,27 @@
     }
   },
   {
+    "name": "font-ibm-plex-mono",
+    "title": "IBM Plex Mono",
+    "type": "registry:font",
+    "font": {
+      "family": "'IBM Plex Mono', monospace",
+      "provider": "google",
+      "import": "IBM_Plex_Mono",
+      "variable": "--font-mono",
+      "weight": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource/ibm-plex-mono"
+    }
+  },
+  {
     "name": "font-geist-mono",
     "title": "Geist Mono",
     "type": "registry:font",
@@ -7766,6 +7787,27 @@
     }
   },
   {
+    "name": "font-heading-ibm-plex-mono",
+    "title": "IBM Plex Mono (Heading)",
+    "type": "registry:font",
+    "font": {
+      "family": "'IBM Plex Mono', monospace",
+      "provider": "google",
+      "import": "IBM_Plex_Mono",
+      "variable": "--font-heading",
+      "weight": [
+        "400",
+        "500",
+        "600",
+        "700"
+      ],
+      "subsets": [
+        "latin"
+      ],
+      "dependency": "@fontsource/ibm-plex-mono"
+    }
+  },
+  {
     "name": "font-heading-geist-mono",
     "title": "Geist Mono (Heading)",
     "type": "registry:font",
@@ -7891,7 +7933,8 @@
   {
     "name": "theme",
     "dependencies": [
-      "@fontsource-variable/dm-sans",
+      "@fontsource-variable/onest",
+      "@fontsource/ibm-plex-mono",
       "tw-animate-css",
       "shadcn"
     ],
@@ -7937,7 +7980,8 @@
         "radius-2xl": "calc(var(--radius) * 1.8)",
         "radius-3xl": "calc(var(--radius) * 2.2)",
         "radius-4xl": "calc(var(--radius) * 2.6)",
-        "font-sans": "\"DM Sans Variable\", ui-sans-serif, system-ui, sans-serif"
+        "font-sans": "\"Onest Variable\", ui-sans-serif, system-ui, sans-serif",
+        "font-mono": "\"IBM Plex Mono\", ui-monospace, monospace"
       },
       "light": {
         "radius": "6px",
@@ -8011,7 +8055,11 @@
     },
     "css": {
       "@layer ui-sdk": {},
-      "@import \"@fontsource-variable/dm-sans\"": {},
+      "@import \"@fontsource-variable/onest\"": {},
+      "@import \"@fontsource/ibm-plex-mono/400.css\"": {},
+      "@import \"@fontsource/ibm-plex-mono/500.css\"": {},
+      "@import \"@fontsource/ibm-plex-mono/600.css\"": {},
+      "@import \"@fontsource/ibm-plex-mono/700.css\"": {},
       "@import \"tw-animate-css\"": {},
       "@import \"shadcn/tailwind.css\"": {},
       "@layer base": {

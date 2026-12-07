@@ -45,7 +45,8 @@ export default function TypesetPreviewLayout({
                 fontFamily: "var(--preview-font, var(--font-sans))",
                 "--font-heading":
                   "var(--preview-font-heading, var(--font-sans))",
-                "--font-mono": "var(--preview-font-mono, var(--font-sans))",
+                "--font-mono":
+                  "var(--preview-font-mono, var(--default-mono-font-family))",
               } as React.CSSProperties
             }
           >

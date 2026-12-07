@@ -261,7 +261,13 @@ function getFontsourceCommand(fonts: PickedFonts) {
 function getFontsourceCss(fonts: PickedFonts) {
   return [
     `/* globals.css */`,
-    ...fonts.map((font) => `@import "${font.dependency}";`),
+    ...fonts.flatMap((font) =>
+      "weight" in font
+        ? font.weight.map(
+            (weight) => `@import "${font.dependency}/${weight}.css";`
+          )
+        : [`@import "${font.dependency}";`]
+    ),
     "",
     ":root {",
     ...fonts.map((font) => `  --font-${font.name}: ${font.family};`),

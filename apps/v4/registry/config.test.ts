@@ -52,9 +52,9 @@ describe("buildRegistryBase", () => {
   it("seeds a font-heading fallback when heading inherits the body font", () => {
     const result = buildRegistryBase(DEFAULT_CONFIG)
 
-    expect(result.registryDependencies).toContain("@vega/font-dm-sans")
+    expect(result.registryDependencies).toContain("@vega/font-onest")
     expect(result.registryDependencies).not.toContain(
-      "@vega/font-heading-dm-sans"
+      "@vega/font-heading-onest"
     )
     expect(result.cssVars?.theme?.["--font-heading"]).toBe("var(--font-sans)")
   })
@@ -65,7 +65,7 @@ describe("buildRegistryBase", () => {
       fontHeading: "playfair-display",
     })
 
-    expect(result.registryDependencies).toContain("@vega/font-dm-sans")
+    expect(result.registryDependencies).toContain("@vega/font-onest")
     expect(result.registryDependencies).toContain(
       "@vega/font-heading-playfair-display"
     )
@@ -75,11 +75,11 @@ describe("buildRegistryBase", () => {
   it("normalizes a matching heading font back to inherit", () => {
     const result = buildRegistryBase({
       ...DEFAULT_CONFIG,
-      fontHeading: "dm-sans",
+      fontHeading: "onest",
     })
 
     expect(result.registryDependencies).not.toContain(
-      "@vega/font-heading-dm-sans"
+      "@vega/font-heading-onest"
     )
     expect(result.cssVars?.theme?.["--font-heading"]).toBe("var(--font-sans)")
   })

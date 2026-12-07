@@ -10,7 +10,7 @@ export function StyleOverview() {
       <CardContent className="flex flex-col gap-6 ">
         <div className="flex flex-col gap-1">
           <div className="cn-font-heading text-2xl font-medium ">
-            Vega — DM Sans
+            Vega — Onest
           </div>
           <div className="line-clamp-2 text-base text-muted-foreground ">
             Designers love packing quirky glyphs into test phrases. This is a
