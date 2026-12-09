@@ -74,13 +74,13 @@ export default function PlanPage() {
         <section className="typeset max-w-prose">
           <h2>Visual direction</h2>
           <p>
-            Use the v1 palette, typography and hairline borders on the upstream
-            Vega recipes. Keep one icon family throughout the docs and installed
-            source. Choose the site font in Appearance. The Corner radius field
-            edits the shared <code>--radius</code> in pixels. A value of zero
-            gives square corners.
+            Use original Onest for interface text, IBM Plex Mono for code, and
+            Phosphor for icons. The web components use the Vega palette and
+            hairline borders. Choose the site font in Appearance. The Corner
+            radius field edits the shared <code>--radius</code> in pixels. A
+            value of zero gives square corners.
           </p>
-          <h2>Delivery</h2>
+          <h2>Web registry</h2>
           <ol>
             <li>
               Use the public shadcn fork as the source for the docs app and
@@ -95,6 +95,28 @@ export default function PlanPage() {
               Generate the themed source and installation payloads together.
               Exercise component, chart and multi-file block installs in a fresh
               consumer.
+            </li>
+          </ol>
+          <h2>Native catalog</h2>
+          <ol>
+            <li>
+              <strong>Apple catalog.</strong> A standalone SwiftUI app brings
+              Vega’s existing native controls, typography, and motion into a Mac
+              sidebar and an iPhone list. The Appearance screen previews corner
+              radius in points. The app runs offline.
+            </li>
+            <li>
+              <strong>Next milestone.</strong> Compare one end-to-end example on
+              web, iPhone, and Mac. Use a settings panel with a text field,
+              select, and confirmation dialog to check input, dismissal, and
+              keyboard focus.
+            </li>
+            <li>
+              <strong>React Native pilot.</strong> When an Android or React
+              Native app is ready to use the library, bring over the shared
+              design tokens and build a button, text field, and select. Verify
+              the pilot in a consuming app before expanding to charts and
+              blocks.
             </li>
           </ol>
         </section>
