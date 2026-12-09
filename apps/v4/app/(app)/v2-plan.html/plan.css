@@ -1,0 +1,161 @@
+.plan-page {
+  margin-inline: auto;
+  width: min(100%, 58rem);
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem) 4rem;
+}
+
+.vega-plan {
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+.vega-plan h1 {
+  margin: 0;
+  font-size: clamp(2.1rem, 5.5vw, 3.8rem);
+  font-weight: 600;
+  line-height: 1.06;
+  letter-spacing: -0.055em;
+}
+.vega-plan h1 + p {
+  max-width: 62ch;
+  margin: 0.8rem 0 1.5rem;
+  font-size: 1.025rem;
+  color: var(--muted-foreground);
+}
+.vega-plan .plan-baseline {
+  display: block;
+  padding: 1rem;
+  color: var(--card-foreground);
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: none;
+}
+.plan-baseline [data-slot="card-content"] {
+  display: grid;
+  gap: 0.55rem;
+  padding: 0;
+}
+.plan-baseline p,
+.plan-step-body p {
+  margin: 0;
+}
+.plan-baseline p {
+  color: var(--muted-foreground);
+  font-size: 0.875rem;
+}
+.plan-baseline p:first-child {
+  color: var(--card-foreground);
+}
+.vega-plan h2 {
+  margin: 1.65rem 0 0.5rem;
+  font-size: 1.12rem;
+  line-height: 1.4;
+  font-weight: 600;
+  letter-spacing: -0.024em;
+}
+.vega-plan h2 a {
+  color: inherit;
+  text-decoration: none;
+}
+.vega-plan .plan-steps {
+  margin: 0;
+  padding: 0;
+  border-top: 1px solid var(--border);
+  list-style: none;
+}
+.plan-steps li {
+  margin: 0;
+  border-bottom: 1px solid var(--border);
+}
+.plan-steps summary {
+  display: grid;
+  grid-template-columns: 2rem 1fr 1rem;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 3rem;
+  padding: 0.55rem 0.4rem;
+  cursor: pointer;
+  list-style: none;
+}
+.plan-steps summary::-webkit-details-marker {
+  display: none;
+}
+.plan-steps summary:hover {
+  background: var(--accent);
+}
+.plan-steps summary:focus-visible,
+.plan-links a:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 2px;
+}
+.plan-number,
+.vega-plan code {
+  font-family: var(--font-mono);
+  font-size: 0.85em;
+}
+.plan-number,
+.plan-steps summary svg {
+  color: var(--muted-foreground);
+}
+.plan-steps summary svg {
+  width: 1rem;
+  height: 1rem;
+}
+.plan-steps details[open] > summary svg {
+  transform: rotate(180deg);
+}
+.vega-plan strong {
+  color: var(--foreground);
+  font-weight: 600;
+}
+.plan-steps summary strong {
+  font-size: 0.95rem;
+  font-weight: 550;
+}
+.plan-step-body {
+  display: grid;
+  gap: 0.65rem;
+  max-width: 75ch;
+  padding: 0 0.65rem 1.1rem 2.8rem;
+  font-size: 0.9rem;
+  color: var(--muted-foreground);
+}
+.vega-plan code {
+  color: var(--foreground);
+  background: var(--secondary);
+  border-radius: calc(var(--radius) * 0.6);
+  padding: 0.1em 0.3em;
+}
+.plan-links,
+.plan-links nav {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+.plan-links {
+  margin-top: 2rem;
+}
+.plan-links nav {
+  font-size: 0.85rem;
+  color: var(--muted-foreground);
+}
+.plan-links nav a {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+@media print {
+  .plan-links,
+  .plan-steps summary svg {
+    display: none;
+  }
+  .plan-steps details::details-content {
+    display: block;
+    content-visibility: visible;
+  }
+  .plan-steps li {
+    break-inside: avoid;
+  }
+}
