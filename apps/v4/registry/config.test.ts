@@ -24,7 +24,7 @@ describe("buildRegistryBase", () => {
     expect(result.config.style).toBe("ui-sdk-vega")
     expect(result.config.registries).toEqual(VEGA_REGISTRIES)
     expect(result.registryDependencies).toEqual(
-      expect.arrayContaining(["@vega/theme", "@vega/utils"])
+      expect.arrayContaining(["@vega/theme", "@vega/utils", "@vega/button"])
     )
     expect(result.dependencies).toContain(
       `@ui-sdk/react@${dependencies["@ui-sdk/react"]}`

@@ -1,0 +1,35 @@
+{
+  "name": "@jackkkonggg/vega-tokens",
+  "version": "0.1.0",
+  "description": "Vega colors, radius and typography for JavaScript renderers.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jackkkonggg/ui.git",
+    "directory": "packages/vega-tokens"
+  },
+  "type": "module",
+  "main": "./index.js",
+  "types": "./index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./index.d.ts",
+      "default": "./index.js"
+    }
+  },
+  "files": [
+    "index.js",
+    "index.d.ts",
+    "tokens.js"
+  ],
+  "sideEffects": false,
+  "scripts": {
+    "generate": "node generate.mjs",
+    "check": "node generate.mjs --check",
+    "test": "node generate.mjs --check && node --test test.mjs"
+  },
+  "devDependencies": {
+    "@asamuzakjp/css-color": "5.1.11",
+    "postcss": "8.5.28"
+  }
+}

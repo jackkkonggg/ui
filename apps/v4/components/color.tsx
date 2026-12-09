@@ -4,13 +4,13 @@ import {
   CheckIcon as Check,
   ClipboardIcon as Clipboard,
 } from "@phosphor-icons/react/ssr"
+import { toast } from "sonner"
 
 import { type Color } from "@/lib/colors"
 import { trackEvent } from "@/lib/events"
 import { useColors } from "@/hooks/use-colors"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
 export function Color({ color }: { color: Color }) {
   const { format, setLastCopied, lastCopied } = useColors()

@@ -1,5 +1,6 @@
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
+import { fontFamilies } from "@jackkkonggg/vega-tokens"
 import postcss from "postcss"
 import {
   registryItemSchema,
@@ -16,7 +17,7 @@ import ts from "typescript"
 import { dependencies as appDependencies } from "../package.json"
 import { pinPrimitiveVersion } from "../registry/bases"
 import { registry } from "../registry/bases/ui-sdk/registry"
-import { PRESETS, VEGA_REGISTRIES } from "../registry/config"
+import { PRESETS, VEGA_BASE_ITEMS, VEGA_REGISTRIES } from "../registry/config"
 
 const style = "ui-sdk-vega"
 const sourceRoot = "registry/bases/ui-sdk"
@@ -164,8 +165,8 @@ for (const [size, factor] of Object.entries({
     factor === 1 ? "var(--radius)" : `calc(var(--radius) * ${factor})`
 }
 cssVars.theme!["font-sans"] =
-  '"Onest Variable", ui-sans-serif, system-ui, sans-serif'
-cssVars.theme!["font-mono"] = '"IBM Plex Mono", ui-monospace, monospace'
+  `"${fontFamilies.sans} Variable", ui-sans-serif, system-ui, sans-serif`
+cssVars.theme!["font-mono"] = `"${fontFamilies.mono}", ui-monospace, monospace`
 const theme = registryItemSchema.parse({
   name: "theme",
   type: "registry:theme",
@@ -318,7 +319,7 @@ const base = registryItemSchema.parse({
   dependencies: ["@ui-sdk/core", "@ui-sdk/react", "@phosphor-icons/react"].map(
     pinPrimitiveVersion
   ),
-  registryDependencies: ["@vega/theme", "@vega/utils"],
+  registryDependencies: VEGA_BASE_ITEMS,
 })
 generated.push(theme, base)
 for (const item of generated)

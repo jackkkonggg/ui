@@ -16,6 +16,7 @@ export const metadata: Metadata = {
 
 const FEATURED_BLOCKS = [
   "dashboard-01",
+  "settings-01",
   "sidebar-07",
   "sidebar-03",
   "login-03",

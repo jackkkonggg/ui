@@ -2,6 +2,38 @@ import type { RegistryItem } from "shadcn/schema"
 
 export const blocks: RegistryItem[] = [
   {
+    name: "settings-01",
+    type: "registry:block",
+    title: "Provider settings",
+    description:
+      "A settings form with a language select and save confirmation.",
+    registryDependencies: [
+      "button",
+      "card",
+      "dialog",
+      "field",
+      "input",
+      "select",
+    ],
+    files: [
+      {
+        path: "blocks/settings-01/page.tsx",
+        type: "registry:page",
+        target: "app/settings/page.tsx",
+      },
+      {
+        path: "blocks/settings-01/provider-settings-form.tsx",
+        type: "registry:component",
+      },
+      {
+        path: "blocks/settings-01/provider-settings.ts",
+        type: "registry:lib",
+        target: "@lib/provider-settings.ts",
+      },
+    ],
+    categories: ["settings"],
+  },
+  {
     name: "preview",
     title: "Preview",
     registryDependencies: [

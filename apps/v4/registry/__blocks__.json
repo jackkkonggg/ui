@@ -1,5 +1,12 @@
 [
   {
+    "name": "settings-01",
+    "description": "A settings form with a language select and save confirmation.",
+    "categories": [
+      "settings"
+    ]
+  },
+  {
     "name": "preview"
   },
   {

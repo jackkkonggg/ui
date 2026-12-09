@@ -20,6 +20,12 @@ const examples = [
     hidden: false,
   },
   {
+    name: "Settings",
+    href: "/examples/settings",
+    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/registry/bases/ui-sdk/blocks/settings-01",
+    hidden: false,
+  },
+  {
     name: "Tasks",
     href: "/examples/tasks",
     code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/tasks",
@@ -88,7 +94,8 @@ function ExampleLink({
     <Link
       href={example.href}
       key={example.href}
-      className="flex h-7 items-center justify-center gap-2 px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary"
+      className="flex min-h-11 items-center justify-center gap-2 px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary md:min-h-7"
+      aria-current={isActive ? "page" : undefined}
       data-active={isActive}
     >
       {example.name}

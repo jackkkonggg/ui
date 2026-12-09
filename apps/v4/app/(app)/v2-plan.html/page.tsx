@@ -70,6 +70,7 @@ export default function PlanPage() {
             <a href="/roadmap/vega-v2.html" download>
               Save HTML
             </a>
+            <a href="/examples/settings">Settings example</a>
             <a href="/docs/components">Components</a>
             <a href="/charts/area">Charts</a>
             <a href="/blocks">Blocks</a>

@@ -45,6 +45,7 @@ function ComboboxTrigger({
 }) {
   return (
     <ComboboxPrimitive.ComboboxTrigger
+      aria-label={children == null ? "Toggle options" : undefined}
       className={cn("cn-combobox-trigger", className)}
       {...props}
     >
@@ -60,6 +61,7 @@ function ComboboxClear({
 }: React.ComponentProps<typeof ComboboxPrimitive.ComboboxClear>) {
   return (
     <ComboboxPrimitive.ComboboxClear
+      aria-label="Clear selection"
       render={<InputGroupButton variant="ghost" size="icon-xs" />}
       className={cn("cn-combobox-clear", className)}
       {...props}
@@ -96,6 +98,7 @@ function ComboboxInput({
       <InputGroupAddon align="inline-end">
         {showTrigger && (
           <ComboboxPrimitive.ComboboxTrigger
+            aria-label="Toggle options"
             render={<InputGroupButton size="icon-xs" variant="ghost" />}
             className="cn-combobox-trigger group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}

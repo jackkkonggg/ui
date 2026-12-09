@@ -2768,15 +2768,9 @@
   },
   {
     "name": "combobox-demo",
-    "dependencies": [
-      "cn@^0.2.2",
-      "@phosphor-icons/react@^2.1.10"
-    ],
     "registryDependencies": [
-      "@vega/command",
-      "@vega/theme",
-      "@vega/popover",
-      "@vega/button"
+      "@vega/combobox",
+      "@vega/theme"
     ],
     "type": "registry:example"
   },
@@ -6155,6 +6149,27 @@
     "type": "registry:block"
   },
   {
+    "name": "settings-01",
+    "title": "Provider settings",
+    "description": "A settings form with a language select and save confirmation.",
+    "dependencies": [
+      "@ui-sdk/core@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/button",
+      "@vega/card",
+      "@vega/dialog",
+      "@vega/field",
+      "@vega/input",
+      "@vega/select",
+      "@vega/theme"
+    ],
+    "categories": [
+      "settings"
+    ],
+    "type": "registry:block"
+  },
+  {
     "name": "preview",
     "title": "Preview",
     "dependencies": [
@@ -8084,7 +8099,8 @@
     ],
     "registryDependencies": [
       "@vega/theme",
-      "@vega/utils"
+      "@vega/utils",
+      "@vega/button"
     ],
     "type": "registry:base",
     "config": {

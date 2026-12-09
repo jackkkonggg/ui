@@ -13,7 +13,7 @@
     "typecheck": "tsc --noEmit",
     "format:write": "prettier --write \"**/*.{ts,tsx,mdx}\" --cache",
     "format:check": "prettier --check \"**/*.{ts,tsx,mdx}\" --cache",
-    "registry:build": "pnpm --filter=@shadcn/react --filter=@shadcn/helpers --filter=shadcn... build && tsx scripts/build-registry.mts && node scripts/index-doc-examples.mjs",
+    "registry:build": "pnpm --filter @jackkkonggg/vega-tokens generate && pnpm --filter=@shadcn/react --filter=@shadcn/helpers --filter=shadcn... build && tsx scripts/build-registry.mts && node scripts/index-doc-examples.mjs",
     "registry:capture": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/capture-registry.mts",
     "explore:capture": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/capture-explore.mts",
     "registry:health": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/monitor-registries.mts",
@@ -23,7 +23,7 @@
     "validate:registries": "tsx --tsconfig ./tsconfig.scripts.json ./scripts/validate-registries.mts",
     "test:apps": "bun run ./scripts/build-test-app.mts",
     "postinstall": "fumadocs-mdx",
-    "test": "node scripts/check-vega.mjs"
+    "test": "node scripts/check-vega.mjs && pnpm --filter @jackkkonggg/vega-tokens test"
   },
   "dependencies": {
     "@ai-sdk/anthropic": "4.0.0-canary.66",
@@ -67,6 +67,7 @@
     "@formisch/react": "^0.4.4",
     "@hookform/resolvers": "^3.10.0",
     "@internationalized/date": "^3.12.3",
+    "@jackkkonggg/vega-tokens": "workspace:*",
     "@paper-design/shaders-react": "^0.0.72",
     "@phosphor-icons/react": "^2.1.10",
     "@shadcn/helpers": "workspace:*",

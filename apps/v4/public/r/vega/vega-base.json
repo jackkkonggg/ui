@@ -10,7 +10,8 @@
   ],
   "registryDependencies": [
     "@vega/theme",
-    "@vega/utils"
+    "@vega/utils",
+    "@vega/button"
   ],
   "type": "registry:base",
   "config": {

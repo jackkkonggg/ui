@@ -67,7 +67,7 @@ export default function ExamplesLayout({
           </Button>
         </PageActions>
       </PageHeader>
-      <PageNav id="examples" className="hidden md:flex">
+      <PageNav id="examples">
         <ExamplesNav className="flex-1 overflow-hidden [&>a:first-child]:text-primary" />
         <ThemeSelector className="mr-4 hidden md:flex" />
       </PageNav>

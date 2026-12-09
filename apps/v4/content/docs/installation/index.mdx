@@ -5,7 +5,7 @@ description: How to install dependencies and structure your app.
 
 ## Vega registry
 
-From your app directory, initialize Vega's ui-sdk components, Phosphor icons and theme with the published base.
+From your app directory, initialize the Vega theme, Phosphor icons and a starter Button built on ui-sdk.
 
 ```bash
 npx shadcn@latest init https://raw.githubusercontent.com/jackkkonggg/ui/main/apps/v4/public/r/vega/vega-base.json
@@ -21,15 +21,44 @@ If your project already has a `components.json`, keep your aliases and add the V
 }
 ```
 
-Install a button, a chart or a dashboard block by its registry name. Each item brings in the shared Vega theme and its required dependencies.
+To test a local checkout, set the value of `@vega` to `http://localhost:3000/r/vega/{name}.json` while the docs server is running on port 3000. This makes the CLI fetch the files from that checkout.
+
+Install components, charts and complete pages by their registry names. Each item brings in the Vega theme and the dependencies it uses.
 
 ```bash
 npx shadcn@latest add @vega/button
-npx shadcn@latest add @vega/chart-area-default
+npx shadcn@latest add @vega/chart-area-interactive
 npx shadcn@latest add @vega/dashboard-01
+npx shadcn@latest add @vega/settings-01
 ```
 
-To install the theme by itself, use `npx shadcn@latest add @vega/theme`.
+### Fonts, colors and radius
+
+The theme serves Onest and IBM Plex Mono from your app through `@fontsource-variable/onest` and `@fontsource/ibm-plex-mono`. Body text inherits Onest. Use `font-mono` for code and other monospaced text. Add the `dark` class to your root element for the dark palette. Change `--radius` in your global stylesheet to adjust the 6px default across components. To install the theme on its own, run `npx shadcn@latest add @vega/theme`.
+
+### Install a page
+
+In a Next.js App Router project, the settings and dashboard blocks install pages at `/settings` and `/dashboard`. The CLI looks for a `next.config.*` file to identify Next.js. If you set up Next.js by hand, a `next.config.mjs` containing `export default {}` is enough. The CLI places the other files under the aliases in your `components.json`.
+
+Both `@vega/dashboard-01` and `@vega/sidebar-01` write to `app/dashboard/page.tsx`. To inspect a block's files before replacing an existing route, run `npx shadcn@latest add @vega/sidebar-01 --dry-run`.
+
+The dashboard table uses ui-sdk toasts when you submit a Target or Limit cell. Import the installed host from your configured UI alias and mount it once in your root layout.
+
+```tsx title="app/layout.tsx"
+import { Toaster } from "@/components/ui/toast"
+import "./globals.css"
+
+export default function RootLayout({ children }: { children: React.ReactNode }) {
+  return (
+    <html lang="en" className="dark">
+      <body>
+        {children}
+        <Toaster />
+      </body>
+    </html>
+  )
+}
+```
 
 ## Project setup
 

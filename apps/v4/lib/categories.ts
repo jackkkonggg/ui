@@ -15,6 +15,11 @@ export const registryCategories = [
     hidden: true,
   },
   {
+    name: "Settings",
+    slug: "settings",
+    hidden: false,
+  },
+  {
     name: "Login",
     slug: "login",
     hidden: false,

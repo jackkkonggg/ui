@@ -1636,7 +1636,7 @@ export const examples: RegistryItem[] = [
   },
   {
     name: "combobox-demo",
-    registryDependencies: ["command"],
+    registryDependencies: ["combobox"],
     files: [
       {
         path: "examples/combobox-demo.tsx",

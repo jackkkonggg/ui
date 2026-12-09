@@ -249,6 +249,9 @@ importers:
       '@internationalized/date':
         specifier: ^3.12.3
         version: 3.12.3
+      '@jackkkonggg/vega-tokens':
+        specifier: workspace:*
+        version: link:../../packages/vega-tokens
       '@paper-design/shaders-react':
         specifier: ^0.0.72
         version: 0.0.72(@types/react@19.2.2)(react@19.2.3)
@@ -830,6 +833,15 @@ importers:
       vitest:
         specifier: ^3.2.7
         version: 3.2.7(@types/debug@4.1.12)(@types/node@20.19.10)(@vitest/browser@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(lightningcss@1.32.0)(msw@2.10.4(@types/node@20.19.10)(typescript@5.9.2))(tsx@4.20.3)
+
+  packages/vega-tokens:
+    devDependencies:
+      '@asamuzakjp/css-color':
+        specifier: 5.1.11
+        version: 5.1.11
+      postcss:
+        specifier: 8.5.28
+        version: 8.5.28
 
 packages:
 

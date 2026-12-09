@@ -77,7 +77,11 @@ for (const item of items.values()) {
   }
 }
 
-for (const name of ["calendar", "carousel"]) {
+const comboboxDemo = requireItem("combobox-demo")
+assert.ok(comboboxDemo.registryDependencies.includes("@vega/combobox"))
+assert.ok(!comboboxDemo.registryDependencies.includes("@vega/command"))
+
+for (const name of ["calendar", "carousel", "combobox"]) {
   assert.ok(
     requireItem(name).files.some((file) =>
       file.content?.includes(`from "@ui-sdk/react/${name}"`)
@@ -106,6 +110,10 @@ for (const item of items.values()) {
   }
 }
 
+assert.ok(
+  requireItem("vega-base").registryDependencies.includes("@vega/button"),
+  "Registry initialization must install the Vega button and its dependencies"
+)
 const button = requireItem("button")
 assert.ok(
   button.files.some((file) => file.content?.includes("@ui-sdk/react/button")),

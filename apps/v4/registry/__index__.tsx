@@ -4008,15 +4008,9 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "combobox-demo": {
       "name": "combobox-demo",
-      "dependencies": [
-        "cn@^0.2.2",
-        "@phosphor-icons/react@^2.1.10"
-      ],
       "registryDependencies": [
-        "@vega/command",
-        "@vega/theme",
-        "@vega/popover",
-        "@vega/button"
+        "@vega/combobox",
+        "@vega/theme"
       ],
       "files": [
         {
@@ -9252,6 +9246,44 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "categories": [
         "charts",
         "charts-tooltip"
+      ],
+      "type": "registry:block"
+    },
+    "settings-01": {
+      "name": "settings-01",
+      "title": "Provider settings",
+      "description": "A settings form with a language select and save confirmation.",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.23"
+      ],
+      "registryDependencies": [
+        "@vega/button",
+        "@vega/card",
+        "@vega/dialog",
+        "@vega/field",
+        "@vega/input",
+        "@vega/select",
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/blocks/settings-01/page.tsx",
+          "type": "registry:page",
+          "target": "app/settings/page.tsx"
+        },
+        {
+          "path": "styles/ui-sdk-vega/blocks/settings-01/provider-settings-form.tsx",
+          "type": "registry:component",
+          "target": "@components/blocks/settings-01/provider-settings-form.tsx"
+        },
+        {
+          "path": "styles/ui-sdk-vega/blocks/settings-01/provider-settings.ts",
+          "type": "registry:lib",
+          "target": "@lib/provider-settings.ts"
+        }
+      ],
+      "categories": [
+        "settings"
       ],
       "type": "registry:block"
     },

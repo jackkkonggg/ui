@@ -448,6 +448,7 @@ export const loaders: Record<string, () => Promise<Record<string, unknown>>> = {
   "chart-tooltip-formatter": () => import("@/styles/ui-sdk-vega/charts/chart-tooltip-formatter"),
   "chart-tooltip-icons": () => import("@/styles/ui-sdk-vega/charts/chart-tooltip-icons"),
   "chart-tooltip-advanced": () => import("@/styles/ui-sdk-vega/charts/chart-tooltip-advanced"),
+  "settings-01": () => import("@/styles/ui-sdk-vega/blocks/settings-01/page"),
   "preview": () => import("@/styles/ui-sdk-vega/blocks/preview/index"),
   "preview-02": () => import("@/styles/ui-sdk-vega/blocks/preview-02/index"),
   "preview-03": () => import("@/styles/ui-sdk-vega/blocks/preview-03/index"),

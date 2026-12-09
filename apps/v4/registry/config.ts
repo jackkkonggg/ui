@@ -1,3 +1,4 @@
+import { radius as defaultRadius } from "@jackkkonggg/vega-tokens"
 import {
   iconLibraries as upstreamIconLibraries,
   type IconLibrary,
@@ -19,8 +20,9 @@ export const VEGA_REGISTRIES = {
   "@vega":
     "https://raw.githubusercontent.com/jackkkonggg/ui/main/apps/v4/public/r/vega/{name}.json",
 }
+export const VEGA_BASE_ITEMS = ["@vega/theme", "@vega/utils", "@vega/button"]
 const SHADCN_VERSION = "latest"
-const DEFAULT_RADIUS_VALUE = "6px"
+const DEFAULT_RADIUS_VALUE = `${defaultRadius}px`
 
 export { BASES, type Base }
 export { STYLES, type Style }
@@ -401,7 +403,7 @@ export function buildRegistryBase(config: DesignSystemConfig) {
     ...iconLibraryItem.packages,
   ]
 
-  const registryDependencies = ["@vega/theme", "@vega/utils"]
+  const registryDependencies = [...VEGA_BASE_ITEMS]
   const themeVars = {
     ...(registryTheme.cssVars?.theme ?? {}),
     ...(normalizedFontHeading === "inherit"

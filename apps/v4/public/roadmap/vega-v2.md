@@ -1,95 +1,91 @@
 # Vega design system v2
 
-Build one settings panel that feels like Vega on the web, iPhone, and Mac. Use it to settle the shared design rules, then verify the full shadcn catalog and its installation workflow.
+Ship the web catalog first. Use the public shadcn fork to test Vega in a browser and in an app that installs its components. Start a React Native pilot only after the web acceptance pass and your explicit sign-off.
 
-> **Where we are · December 10, 2026**
+> **Web release candidate · December 10, 2026**
 >
-> The public shadcn fork has one Vega style and Phosphor icons. Its registry check passes for 558 items and 604 documentation demos, including 70 chart examples across seven families and 27 dashboard, sidebar, login, and signup blocks. Those counts cover the registry. Clean consumer installs are a separate check in step 10.
+> The fork uses our Vega restyle, Phosphor icons, original Onest, and IBM Plex Mono. The catalog includes 70 upstream charts in seven families, 27 upstream application blocks, and a Vega provider settings block. The new settings example is the first end-to-end workflow to try.
 >
-> The standalone Apple catalog runs offline on iPhone and Mac using the existing SwiftUI VegaDesign package. Both apps passed typography, radius editing, and dialog checks. The native radius field currently changes one sample panel. The web appearance picker already changes the site-wide radius.
+> The portable token package and settings model are available now. Native components, device testing, and changes to the existing Apple catalog belong to a later milestone.
 
-## First milestone · One settings panel
+## Web reference · Install and use settings
 
-1. **Specify the settings flow**
+1. **Try the settings example**
 
-   Use a provider name, a language select, and a Save action. Start all three implementations with the same sample values. An empty name disables Save. A valid edit opens a confirmation dialog. Cancel keeps the draft. Confirm applies it and returns focus to Save where keyboard focus is supported.
+   Open Settings under Examples. Change the provider name and playback language. Clear the name or enter spaces to see the field error. Enter a valid name, save, then cancel. Open the confirmation again, apply the change, and reload.
 
-   **Done when** one interaction checklist covers the initial state, editing, invalid input, cancel, confirm, and reopening the saved values. Use sample data so the flow works offline.
+   **Done when** Save requires a valid name, Cancel keeps the draft, Confirm applies the trimmed name and language, and a refresh restores the saved pair in the same browser.
 
-2. **Build the web reference**
+2. **Verify the installed block**
 
-   Compose the panel as a registry example in the shadcn fork, using Vega Field, Input, Select, Button, and Dialog. Use ui-sdk for interaction and our Vega restyle for appearance. The fork identifies this combination as `ui-sdk-vega`. Link the example from the docs so the preview uses the source a consumer will install.
+   Install `@vega/settings-01` through the registry in a fresh Next.js app. The docs and the registry preview render the generated block. Its form handles editing and confirmation. Its host handles persistence, and the small settings module defines allowed values and normalization.
 
-   **Done when** a keyboard user can complete step 1, dismiss the dialog with Escape, and read the field labels and selected value. Check the same flow at a narrow viewport with touch.
+   **Done when** the installed page works with the consumer’s aliases, keyboard and touch. Check that focus starts on Cancel in the confirmation, Escape dismisses it, and focus returns to Save. When persistence fails, keep the edits available to retry.
 
-3. **Build the iPhone and Mac versions**
+## Foundations · Share design values
 
-   Add a Settings example to `VegaDesignCatalog`. Reuse `VegaTextField`, `VegaSelect`, the existing button style, and the native dialog. Use an iPhone navigation destination and a Mac sidebar detail. Keep saved and draft values in the example. Move a fix into VegaDesign only if a production control needs it.
+3. **Keep a portable source for theme values**
 
-   **Done when** the same checklist passes in both Xcode schemes. On iPhone, verify the software keyboard, dismissal, and VoiceOver labels. On Mac, verify Tab order, Escape, and focus after dismissal.
+   Generate `@jackkkonggg/vega-tokens` from the fork’s theme CSS, font declarations, and synced Vega typography. Its exports cover light and dark colors, the numeric default radius, both font families, and 22 responsive text roles. The registry embeds the web CSS so a consumer can install a component directly.
 
-4. **Compare all three running screens**
+   **Done when** regeneration leaves the exports current, both palettes contain the same roles, and an isolated consumer imports a packed copy with zero runtime dependencies. Keep browser storage, web fonts, and CSS application in the web layer.
 
-   Capture the default, invalid, open-select, and confirmation states at comparable content widths. Compare text roles, surface colors, radius, icon size, and action hierarchy. Record intentional differences such as iPhone touch targets and Mac keyboard behavior alongside the captures.
+4. **Check type, radius, and inheritance**
 
-   **Done when** the three versions agree on the saved result and every visible mismatch has a fix in the owning package or an explicit platform rationale. Use these captures when later changes affect the panel.
+   Open Appearance, change Onest to Manrope, and try corner radii of 0 and 12 px. Compare body text, a button, and an open popup. Reload, visit Typography, and inspect a role and a supported font feature. Restore original Onest for the baseline. Code samples use IBM Plex Mono.
 
-## Foundations · Tokens and appearance
+   **Done when** the chosen font and radius survive reload, the same choices reach page content and overlay controls, and specimens explain the features available in each font. Test at phone width and with a desktop keyboard.
 
-5. **Connect the shared design values**
+## Catalog · Components, charts, and blocks
 
-   Start with the Vega product’s `packages/design-system/tokens/foundations.json` and component recipes. Map the roles used by the panel to web CSS variables and native generated values. Keep authored colors, type metrics, spacing, and control sizes in the shared source. Document where CSS pixels, native points, and text scaling need different treatment.
+5. **Check the default interactive controls**
 
-   **Done when** one token change can be regenerated and traced to the web and Apple samples. Run `pnpm design:generate`, `pnpm design:test`, and `pnpm design:check` in the Vega product repo. Review the generated changes before refreshing public theme assets.
+   Use the ui-sdk Calendar to select a range, the Carousel to move forward and back, and the Combobox to search and select with the keyboard. The installed Combobox example and the first docs demo use the same control. Select handles a fixed list, Combobox searches values, and Command runs actions. The Hijri calendar is a documented specialist example.
 
-6. **Finish typography and radius behavior**
+   **Done when** each default preview and its installed source agree, keyboard and focus work, and a user can understand which picker to use from its docs.
 
-   Use original Onest for interface text, IBM Plex Mono for code, and Phosphor for icons. Keep the font and numeric radius in web Appearance. In the typography workbench, list the features each font file supports, explain them, and show their effect on a specimen. Check docs, portal menus, charts, and blocks for inherited settings. On Apple, use the panel comparison to identify which controls should adopt a shared radius before exposing a library-wide override.
+6. **Check notifications**
 
-   **Done when** the web font and radius survive reload and visibly update a page, an overlay, and an installed example. Compare 0 and 12 on both platforms. Verify digits with a changing timer and confirm that the native preview and any adopted controls are accurately labeled.
+   Use the Vega Sonner entry for new web notifications. Check its announcement, action, and dismissal in the browser. Existing upstream blocks that call the ui-sdk Toast manager need its matching Toaster in their host layout.
 
-## Web catalog · Components, charts, and blocks
+   **Done when** a notification appears once, reaches its live region, and the action is operable. A consumer installing a block can identify the provider it needs from the installation docs.
 
-7. **Resolve component overlap**
+7. **Walk the chart galleries**
 
-   Inventory every upstream component by its public name, installed source, and docs example. Keep the ui-sdk Calendar, Carousel, and Combobox as the defaults. Use Combobox to choose values, Command for actions, and Select for a fixed list. A picker menu is a composition for choosing a value. Document which control supplies its behavior. Make Sonner the documented web toast choice. Trace current uses of the separate toast entry before retiring or documenting it for compatibility. Record the existing `calendar-hijri` exception separately.
+   Visit Area, Bar, Line, Pie, Radar, Radial, and Tooltip in Charts. Each gallery points to the installable upstream example with Vega’s colors and typography. Compare an installed interactive chart with its preview. Resize to a phone width and inspect a value in its tooltip.
 
-   **Done when** every upstream component has a preview and an installable entry or a documented composition. Verify calendar range selection, carousel controls, searchable selection, and toast announcements. Check public payloads for extra icon packs, alternate styles, and duplicate v1 controls.
+   **Done when** all 70 entries resolve to working previews and installable payloads, and the representative installed chart responds to input and renders its data at both widths.
 
-8. **Verify the chart catalog**
+8. **Walk the application blocks**
 
-   Retain the upstream Recharts examples for area, bar, line, pie, radar, radial, and tooltip. Apply Vega series colors, typography, surfaces, and number formatting. Exercise one dense chart at phone width and check a tooltip with keyboard input wherever the chart supports it.
+   Open previews for the dashboard, 16 sidebars, five login blocks, five signup blocks, and the settings block. Check a collapsible sidebar, required fields on a login form, responsive navigation, and settings confirmation.
 
-   **Done when** every chart gallery entry resolves to its registry item and renders with sample data. Compare one installed chart with its docs preview, including legend, tooltip, and accessible values. Use the upstream chart collection for v2.
+   **Done when** each block has a working preview and installable page target. Exercise one installed member of each family and verify its supporting components, assets, and imports resolve.
 
-9. **Verify the application blocks**
+## Web release · Acceptance and adoption
 
-   Walk the dashboard, 16 sidebars, five login blocks, and five signup blocks. Check their imports, route targets, assets, mobile layouts, and Phosphor icons. Exercise the dashboard navigation, a collapsible sidebar, and a form with validation.
+9. **Reproduce a consumer install**
 
-   **Done when** all 27 registered blocks have working previews and file targets. Install one example from each family in a clean app and verify that navigation, forms, and layout work with its own directory aliases.
+   Follow Installation to configure the @vega namespace in a fresh project. Install a button, interactive chart, and representative blocks with the shadcn CLI. Use different component and utility aliases from the fork, run a production build, then repeat an install and review the file diff.
 
-## Release · Install and adopt v2
+   **Done when** the consumer builds and serves the installed pages, loads the default fonts, and can run its controls without the fork’s workspace. Run the fork’s registry generation, tests, typecheck, and production build for the same revision.
 
-10. **Prove the registry works outside the fork**
+10. **Run the web acceptance pass**
 
-    Run `pnpm --filter v4 registry:build` and `pnpm --filter v4 test` in the public fork. Copy the @vega registry URL from the fork’s `components.json` into a fresh supported React app. Run `pnpm dlx shadcn add @vega/button @vega/chart-area-interactive @vega/dashboard-01`. Repeat the install and review the diff before accepting file replacements.
+    Try the settings, appearance, typography, charts, and blocks in your daily browser. Repeat the settings flow and a chart on your phone. On a keyboard, check labels, Tab order, Enter selection, Escape, and visible focus. Record the URL, browser, viewport, and reproduction for anything you want changed.
 
-    **Done when** a production build of the consumer succeeds with its own dependencies, fonts, theme variables, and paths. Exercise the button, tooltip, and dashboard in that build. Record the registry revision and working install commands in the installation docs.
+    **Done when** the reported web issues are resolved and retested, and you explicitly approve the web experience. This approval opens the decision about investing in React Native.
 
-11. **Adopt v2 in one product surface**
+11. **Adopt the approved web revision**
 
-    Move one existing settings surface onto the verified controls. Reuse the step 1 checklist, compare it with the product’s previous behavior, and record deliberate appearance changes. Publish the verified web registry revision and migration notes together. Tag the previous working revision so consumers can retrieve their installed source. In the Apple repo, run the two catalog UI test schemes and document the matching VegaDesign revision with the product change.
+    Pick one product settings surface and migrate it with the same acceptance checklist. Pin the verified registry revision for the rollout so the previous revision remains retrievable. Keep the product’s data and persistence adapter separate from the reusable form.
 
-    **Done when** the product accepts the new settings flow and a second clean consumer can follow the published instructions. For each upstream update, review changes to ui-sdk, icons, chart examples, and block dependencies, then rerun the registry and consumer checks.
+    **Done when** the product owner accepts that surface and a second consumer can reproduce its install. Re-run registry, consumer, and interaction checks on subsequent upstream updates.
 
-## Conditional milestone · React Native
+## After web sign-off · React Native
 
-12. **Pilot React Native with a consuming app**
+12. **Pilot one native settings screen**
 
-    **Choose the consumer.** Start when an Android or React Native product is ready to adopt the settings panel. Record its supported devices, React Native version, and how it installs shared packages. Keep the pilot small enough to run inside that app.
+    Pick a consuming app and its first device target. Install the packed token package, register Onest and IBM Plex Mono for that platform, and reuse the settings value model. Build native inputs, a selector, and a confirmation sheet against the web behavior checklist. The native host owns persistence, accessibility, focus, touch targets, and system text scaling.
 
-    **Package the foundations.** Generate typed color, spacing, radius, and typography values from the shared source. Bundle Onest, IBM Plex Mono, and the Phosphor icons used in the panel. Install the package in the consumer and verify fonts and text scaling on its devices.
-
-    **Build the controls.** Implement Button, TextField, and Select with native focus, touch, and accessibility. Web ui-sdk controls rely on the DOM. Share value, disabled, and change semantics where they fit. Use the platform’s own keyboard and dismissal behavior. Compose the confirmation flow from step 1.
-
-    **Done when** the installed pilot passes the save/cancel checklist on the consumer’s supported devices with touch, keyboard, and screen reader. Record which APIs and tokens were reusable and which needed an adapter. Keep SwiftUI as the Mac reference. Take on React Native for macOS, charts, or blocks when a consuming app needs them.
+    **Done when** a real device passes edit, cancel, confirm, relaunch, and screen-reader checks. Use those results to decide whether to build more controls or target macOS. Until web sign-off, the native pilot and Apple catalog work stay parked.
