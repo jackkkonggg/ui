@@ -15,6 +15,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
 
 export default function AppSidebar() {
@@ -43,6 +44,7 @@ export default function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
+      <SidebarTrigger className="m-2 md:hidden" />
     </SidebarProvider>
   )
 }

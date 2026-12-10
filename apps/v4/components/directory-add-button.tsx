@@ -137,7 +137,7 @@ export function DirectoryAddProvider({
       className="gap-0 overflow-hidden rounded-xl border"
     >
       <div className="flex items-center gap-2 border-b p-1.5">
-        <TabsList className="h-auto *:data-[slot=tabs-trigger]:pt-0">
+        <TabsList className="h-auto *:data-[slot=tabs-tab]:pt-0">
           <TabsTrigger value="pnpm">pnpm</TabsTrigger>
           <TabsTrigger value="npm">npm</TabsTrigger>
           <TabsTrigger value="yarn">yarn</TabsTrigger>

@@ -4,10 +4,42 @@ import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { Card, CardContent, CardFooter } from "@/registry/bases/ui-sdk/ui/card"
 import { Field, FieldGroup, FieldLabel } from "@/registry/bases/ui-sdk/ui/field"
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/registry/bases/ui-sdk/ui/native-select"
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/bases/ui-sdk/ui/select"
 import { Textarea } from "@/registry/bases/ui-sdk/ui/textarea"
+
+const topics = [
+  { value: "ai", label: "AI" },
+  {
+    value: "accounts-and-access-controls",
+    label: "Accounts and Access Controls",
+  },
+  { value: "billing", label: "Billing" },
+  { value: "cdn", label: "CDN (Firewall, Caching)" },
+  {
+    value: "ci-cd",
+    label: "CI/CD (Builds, Deployments, Environment Variables)",
+  },
+  {
+    value: "dashboard-interface",
+    label: "Dashboard Interface (Navigation, UI Issues)",
+  },
+  { value: "domains", label: "Domains" },
+  { value: "frameworks", label: "Frameworks" },
+  {
+    value: "marketplace-and-integrations",
+    label: "Marketplace and Integrations",
+  },
+  {
+    value: "observability",
+    label: "Observability (Observability, Logs, Monitoring)",
+  },
+  { value: "storage", label: "Storage" },
+]
 
 export function FeedbackForm() {
   return (
@@ -17,34 +49,18 @@ export function FeedbackForm() {
           <FieldGroup>
             <Field>
               <FieldLabel htmlFor="topic">Topic</FieldLabel>
-              <NativeSelect id="topic">
-                <NativeSelectOption value="">Select a topic</NativeSelectOption>
-                <NativeSelectOption value="ai">AI</NativeSelectOption>
-                <NativeSelectOption value="accounts-and-access-controls">
-                  Accounts and Access Controls
-                </NativeSelectOption>
-                <NativeSelectOption value="billing">Billing</NativeSelectOption>
-                <NativeSelectOption value="cdn">
-                  CDN (Firewall, Caching)
-                </NativeSelectOption>
-                <NativeSelectOption value="ci-cd">
-                  CI/CD (Builds, Deployments, Environment Variables)
-                </NativeSelectOption>
-                <NativeSelectOption value="dashboard-interface">
-                  Dashboard Interface (Navigation, UI Issues)
-                </NativeSelectOption>
-                <NativeSelectOption value="domains">Domains</NativeSelectOption>
-                <NativeSelectOption value="frameworks">
-                  Frameworks
-                </NativeSelectOption>
-                <NativeSelectOption value="marketplace-and-integrations">
-                  Marketplace and Integrations
-                </NativeSelectOption>
-                <NativeSelectOption value="observability">
-                  Observability (Observability, Logs, Monitoring)
-                </NativeSelectOption>
-                <NativeSelectOption value="storage">Storage</NativeSelectOption>
-              </NativeSelect>
+              <Select items={topics}>
+                <SelectTrigger id="topic" className="w-full">
+                  <SelectValue placeholder="Select a topic" />
+                </SelectTrigger>
+                <SelectContent>
+                  {topics.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             </Field>
             <Field>
               <FieldLabel htmlFor="feedback">Feedback</FieldLabel>

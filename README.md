@@ -1,4 +1,4 @@
-# Vega UI
+# Vega Design
 
 Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships our Vega theme, a restyle of shadcn’s Vega style with Vega v1’s dark palette and 32, 38, and 44px controls. Vega uses original Onest for interface text and IBM Plex Mono for code. Phosphor supplies the icons. The separate ui-sdk library supplies interactive behavior for components such as Combobox, Carousel, and Calendar.
 
@@ -12,7 +12,9 @@ pnpm registry:build
 pnpm dev
 ```
 
-Open [the docs](http://localhost:3000/docs), [charts](http://localhost:3000/charts), [blocks](http://localhost:3000/blocks), [examples](http://localhost:3000/examples), or the [v2 plan](http://localhost:3000/v2-plan.html). Open **Appearance** in the header to choose an interface font and set the corner radius in pixels. The browser remembers both settings. The default corner radius is 6px. Enter 0 for square corners. See [Theming](http://localhost:3000/docs/theming) to apply your choices to an installed project.
+Open [the docs](http://localhost:3000/docs), [charts](http://localhost:3000/charts), [blocks](http://localhost:3000/blocks), [examples](http://localhost:3000/examples), or the [v2 plan](http://localhost:3000/v2-plan.html). Visit [Branding](http://localhost:3000/branding) for the Vega artwork. See [Typography](http://localhost:3000/typography) for the web type scale and [Foundations](http://localhost:3000/docs/theming) for the 4px detail, 6px control, and 8px panel corners.
+
+Set `NEXT_PUBLIC_APP_URL` to the public site origin before building and starting a deployment. The sitemap, canonical URLs, and social previews share this origin.
 
 ## Install components
 

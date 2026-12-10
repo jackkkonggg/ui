@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretRightIcon, FileIcon, FolderIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretRightIcon, FileIcon, FolderIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Collapsible,
@@ -107,7 +107,7 @@ function Tree({ item }: { item: TreeItem }) {
     return (
       <SidebarMenuButton
         isActive={name === "button.tsx"}
-        className="data-[active=true]:bg-transparent"
+        className="data-active:bg-transparent"
       >
         <FileIcon />
         {name}
@@ -117,7 +117,7 @@ function Tree({ item }: { item: TreeItem }) {
   return (
     <SidebarMenuItem>
       <Collapsible
-        className="group/collapsible [&[data-state=open]>button>svg:first-child]:rotate-90"
+        className="data-open:[&>button>svg:first-child]:rotate-90"
         defaultOpen={name === "components" || name === "ui"}
       >
         <SidebarMenuButton render={<CollapsibleTrigger />}>

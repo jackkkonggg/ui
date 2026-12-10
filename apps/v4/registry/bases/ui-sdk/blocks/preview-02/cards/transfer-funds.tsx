@@ -1,4 +1,5 @@
 import { XIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -46,7 +47,12 @@ export function TransferFunds() {
           Move money between your connected accounts.
         </CardDescription>
         <CardAction>
-          <Button variant="ghost" size="icon-sm" className="bg-muted">
+          <Button
+            aria-label="Close"
+            variant="ghost"
+            size="icon-sm"
+            className="bg-muted"
+          >
             <XIcon />
           </Button>
         </CardAction>

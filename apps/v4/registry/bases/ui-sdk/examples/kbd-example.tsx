@@ -125,7 +125,7 @@ function KbdInInputGroup() {
   return (
     <Example title="InputGroup">
       <InputGroup>
-        <InputGroupInput />
+        <InputGroupInput aria-label="Search" />
         <InputGroupAddon>
           <Kbd>Space</Kbd>
         </InputGroupAddon>

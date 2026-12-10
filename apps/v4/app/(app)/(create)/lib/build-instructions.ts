@@ -8,6 +8,7 @@ import {
   VEGA_REGISTRIES,
   type DesignSystemConfig,
 } from "@/registry/config"
+import vegaTheme from "@/registry/vega-theme.json"
 import { getExportFonts } from "@/app/(app)/(create)/lib/export-fonts"
 
 // Builds step-by-step markdown instructions for manually setting up a project.
@@ -120,13 +121,9 @@ function buildCssSection(
       --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
       --color-sidebar-border: var(--sidebar-border);
       --color-sidebar-ring: var(--sidebar-ring);
-      --radius-sm: calc(var(--radius) * 0.6);
-      --radius-md: calc(var(--radius) * 0.8);
-      --radius-lg: var(--radius);
-      --radius-xl: calc(var(--radius) * 1.4);
-      --radius-2xl: calc(var(--radius) * 1.8);
-      --radius-3xl: calc(var(--radius) * 2.2);
-      --radius-4xl: calc(var(--radius) * 2.6);
+      ${Object.entries(vegaTheme.radii)
+        .map(([name, value]) => `--${name}: ${value};`)
+        .join("\n      ")}
     }
 
     :root {

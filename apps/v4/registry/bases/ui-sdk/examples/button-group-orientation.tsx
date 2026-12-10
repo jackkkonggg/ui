@@ -10,10 +10,10 @@ export default function ButtonGroupOrientation() {
       aria-label="Media controls"
       className="h-fit"
     >
-      <Button variant="outline" size="icon">
+      <Button aria-label="Increase" variant="outline" size="icon">
         <PlusIcon />
       </Button>
-      <Button variant="outline" size="icon">
+      <Button aria-label="Decrease" variant="outline" size="icon">
         <MinusIcon />
       </Button>
     </ButtonGroup>

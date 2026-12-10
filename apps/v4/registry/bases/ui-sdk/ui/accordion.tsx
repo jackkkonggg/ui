@@ -1,4 +1,4 @@
-import { CaretDownIcon, CaretUpIcon } from "@phosphor-icons/react/ssr"
+import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
 import {
   AccordionHeader as AccordionHeaderPrimitive,
@@ -46,7 +46,7 @@ function AccordionTrigger({
     <AccordionHeaderPrimitive className="flex">
       <AccordionTriggerPrimitive
         className={cn(
-          "cn-accordion-trigger group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent transition-all outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50",
+          "cn-accordion-trigger group/accordion-trigger relative flex flex-1 items-start justify-between border border-transparent outline-none aria-disabled:pointer-events-none aria-disabled:opacity-50",
           className
         )}
         {...props}
@@ -54,11 +54,8 @@ function AccordionTrigger({
         {children}
         <CaretDownIcon
           data-slot="accordion-trigger-icon"
-          className="cn-accordion-trigger-icon pointer-events-none shrink-0 group-aria-expanded/accordion-trigger:hidden"
-        />
-        <CaretUpIcon
-          data-slot="accordion-trigger-icon"
-          className="cn-accordion-trigger-icon pointer-events-none hidden shrink-0 group-aria-expanded/accordion-trigger:inline"
+          className="cn-accordion-trigger-icon vega-disclosure-caret pointer-events-none shrink-0"
+          aria-hidden="true"
         />
       </AccordionTriggerPrimitive>
     </AccordionHeaderPrimitive>
@@ -74,12 +71,13 @@ function AccordionContent({
 }) {
   return (
     <AccordionPanelPrimitive
+      data-vega-motion="accordion"
       className="cn-accordion-content overflow-hidden"
       {...props}
     >
       <div
         className={cn(
-          "cn-accordion-content-inner h-(--accordion-panel-height) data-ending-style:h-0 data-starting-style:h-0 [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+          "cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
           className
         )}
       >

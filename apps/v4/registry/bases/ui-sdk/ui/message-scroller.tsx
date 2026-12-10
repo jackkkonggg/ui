@@ -1,7 +1,7 @@
 "use client"
 
-import { ArrowDownIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { ArrowDownIcon } from "@phosphor-icons/react/ssr"
 import {
   MessageScroller as MessageScrollerPrimitive,
   useMessageScroller,
@@ -10,6 +10,7 @@ import {
 } from "@shadcn/react/message-scroller"
 import { cn } from "cn"
 
+import { useMediaQuery } from "@/registry/bases/ui-sdk/hooks/use-media-query"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 
 function MessageScrollerProvider(
@@ -85,6 +86,7 @@ function MessageScrollerItem({
 }
 
 function MessageScrollerButton({
+  behavior = "smooth",
   direction = "end",
   className,
   children,
@@ -94,15 +96,18 @@ function MessageScrollerButton({
   ...props
 }: React.ComponentProps<typeof MessageScrollerPrimitive.Button> &
   Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
+  const reducedMotion = useMediaQuery("(prefers-reduced-motion: reduce)")
+
   return (
     <MessageScrollerPrimitive.Button
+      behavior={reducedMotion ? "instant" : behavior}
       data-slot="message-scroller-button"
       data-direction={direction}
       data-variant={variant}
       data-size={size}
       direction={direction}
       className={cn(
-        "cn-message-scroller-button absolute inset-s-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-[translate,scale,opacity] duration-200 hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:scale-95 data-[active=false]:opacity-0 data-[active=false]:duration-400 data-[active=false]:ease-[cubic-bezier(0.7,0,0.84,0)] data-[active=true]:translate-y-0 data-[active=true]:scale-100 data-[active=true]:opacity-100 data-[active=true]:ease-[cubic-bezier(0.23,1,0.32,1)] data-[direction=end]:bottom-4 data-[direction=end]:data-[active=false]:translate-y-full data-[direction=start]:top-4 data-[direction=start]:data-[active=false]:-translate-y-full rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
+        "cn-message-scroller-button vega-message-scroller-button absolute inset-s-1/2 -translate-x-1/2 border-border bg-background text-foreground transition-opacity hover:bg-muted hover:text-foreground data-[active=false]:pointer-events-none data-[active=false]:opacity-0 data-[active=true]:opacity-100 data-[direction=end]:bottom-4 data-[direction=start]:top-4 motion-safe:data-[active=false]:scale-95 motion-safe:data-[direction=end]:data-[active=false]:translate-y-2 motion-safe:data-[direction=start]:data-[active=false]:-translate-y-2 rtl:translate-x-1/2 data-[direction=start]:[&_svg]:rotate-180",
         className
       )}
       render={render ?? <Button variant={variant} size={size} />}

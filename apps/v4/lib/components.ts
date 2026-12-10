@@ -38,7 +38,6 @@ export const UI_COMPONENTS = [
   "menubar",
   "message",
   "message-scroller",
-  "native-select",
   "navigation-menu",
   "pagination",
   "popover",

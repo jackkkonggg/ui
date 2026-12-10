@@ -1,7 +1,7 @@
 "use client"
 
-import { XIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { XIcon } from "@phosphor-icons/react/ssr"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
@@ -48,7 +48,12 @@ export function PayoutThreshold() {
           Set the minimum balance required before a payout is triggered.
         </CardDescription>
         <CardAction>
-          <Button variant="ghost" size="icon-sm" className="bg-muted">
+          <Button
+            aria-label="Close"
+            variant="ghost"
+            size="icon-sm"
+            className="bg-muted"
+          >
             <XIcon />
           </Button>
         </CardAction>
@@ -84,6 +89,7 @@ export function PayoutThreshold() {
               </span>
             </div>
             <Slider
+              aria-label="Minimum payout"
               id="min-payout"
               value={amount}
               onValueChange={(value) =>

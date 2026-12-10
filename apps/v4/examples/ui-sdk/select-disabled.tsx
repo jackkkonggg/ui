@@ -9,7 +9,6 @@ import {
 
 export function SelectDisabled() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -18,8 +17,8 @@ export function SelectDisabled() {
   ]
   return (
     <Select items={items} disabled>
-      <SelectTrigger className="w-full max-w-48">
-        <SelectValue />
+      <SelectTrigger aria-label="Fruit" className="w-full max-w-48">
+        <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

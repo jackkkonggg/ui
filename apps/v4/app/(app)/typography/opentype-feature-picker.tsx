@@ -3,7 +3,7 @@
 import { useId, type CSSProperties } from "react"
 import { SlidersHorizontalIcon } from "@phosphor-icons/react/ssr"
 
-import { letterforms, type Letterform } from "@/lib/vega-font-preference"
+import { letterforms, type Letterform } from "@/lib/vega-letterforms"
 import {
   allRoles,
   changeFeature,
@@ -284,7 +284,8 @@ export function OpenTypeFeaturePicker({
           <DialogTitle className="text-xl">Onest features</DialogTitle>
           <DialogDescription>
             Explore all 16 features in Vega’s Onest font. Select an example to
-            apply it to {shared ? "all roles" : scope}.
+            apply it to {shared ? "all Onest previews" : `the ${scope} preview`}
+            .
           </DialogDescription>
         </DialogHeader>
         <Tabs defaultValue="text" className="min-h-0 gap-0">

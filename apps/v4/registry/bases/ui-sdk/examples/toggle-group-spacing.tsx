@@ -11,25 +11,25 @@ export default function ToggleGroupSpacing() {
       <ToggleGroupItem
         value="star"
         aria-label="Toggle star"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-yellow-500 data-[state=on]:*:[svg]:stroke-yellow-500"
+        className="aria-pressed:bg-transparent"
       >
-        <StarIcon />
+        <StarIcon className="group-aria-pressed/toggle:text-yellow-500" />
         Star
       </ToggleGroupItem>
       <ToggleGroupItem
         value="heart"
         aria-label="Toggle heart"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-red-500 data-[state=on]:*:[svg]:stroke-red-500"
+        className="aria-pressed:bg-transparent"
       >
-        <HeartIcon />
+        <HeartIcon className="group-aria-pressed/toggle:text-red-500" />
         Heart
       </ToggleGroupItem>
       <ToggleGroupItem
         value="bookmark"
         aria-label="Toggle bookmark"
-        className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
+        className="aria-pressed:bg-transparent"
       >
-        <BookmarkIcon />
+        <BookmarkIcon className="group-aria-pressed/toggle:text-blue-500" />
         Bookmark
       </ToggleGroupItem>
     </ToggleGroup>

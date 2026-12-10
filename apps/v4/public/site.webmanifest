@@ -1,5 +1,5 @@
 {
-  "name": "Vega UI",
+  "name": "Vega Design",
   "short_name": "Vega",
   "icons": [
     {
@@ -11,9 +11,18 @@
       "src": "/android-chrome-512x512.png",
       "sizes": "512x512",
       "type": "image/png"
+    },
+    {
+      "src": "/brand/vega-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
     }
   ],
   "display": "standalone",
-  "background_color": "#111114",
-  "theme_color": "#111114"
+  "background_color": "#0b0b0d",
+  "theme_color": "#0b0b0d",
+  "description": "Vega’s design system for React components, charts, and page layouts.",
+  "id": "/",
+  "start_url": "/",
+  "scope": "/"
 }

@@ -52,14 +52,17 @@ export function ChartRadarMultiple() {
       <CardContent className="pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-w-[250px]"
         >
           <RadarChart data={chartData}>
             <ChartTooltip
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
-            <PolarAngleAxis dataKey="month" />
+            <PolarAngleAxis
+              dataKey="month"
+              tickFormatter={(month: string) => month.slice(0, 3)}
+            />
             <PolarGrid />
             <Radar
               dataKey="desktop"

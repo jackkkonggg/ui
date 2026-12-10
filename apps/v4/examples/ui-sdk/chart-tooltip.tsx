@@ -5,9 +5,9 @@ import { cn } from "cn"
 
 export function ChartTooltipDemo() {
   return (
-    <div className="grid aspect-video w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4">
+    <div className="grid w-full max-w-md justify-center text-foreground md:grid-cols-2 [&>div]:relative [&>div]:flex [&>div]:h-[137px] [&>div]:w-[224px] [&>div]:items-center [&>div]:justify-center [&>div]:p-4">
       <div>
-        <div className="absolute top-[45px] left-[-35px] z-10 text-sm font-medium">
+        <div className="absolute top-2 left-1 z-10 text-sm font-medium">
           Label
         </div>
         <svg
@@ -16,7 +16,7 @@ export function ChartTooltipDemo() {
           width="50"
           height="12"
           fill="none"
-          className="absolute top-[50px] left-[5px] z-10"
+          className="absolute top-[31px] left-[22px] z-10 rotate-[30deg]"
         >
           <g clipPath="url(#a)">
             <path

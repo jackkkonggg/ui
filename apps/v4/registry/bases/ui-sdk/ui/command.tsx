@@ -1,10 +1,11 @@
 "use client"
 
-import { CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CheckIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
 import * as CommandPrimitive from "@ui-sdk/react/command"
 import { cn } from "cn"
 
+import { allowTouchClick } from "@/registry/bases/ui-sdk/lib/touch-click"
 import {
   Dialog,
   DialogContent,
@@ -90,10 +91,14 @@ function CommandInput({
 
 function CommandList({
   className,
+  onPointerDown,
+  render,
   ...props
 }: React.ComponentProps<typeof CommandPrimitive.CommandList>) {
   return (
     <CommandPrimitive.CommandList
+      onPointerDown={onPointerDown}
+      render={allowTouchClick("div", render, onPointerDown)}
       className={cn(
         "cn-command-list overflow-x-hidden overflow-y-auto",
         className
@@ -157,6 +162,8 @@ function CommandSeparator({
 
 function CommandItem({
   className,
+  onPointerDown,
+  render,
   children,
   ...props
 }: Omit<
@@ -167,6 +174,8 @@ function CommandItem({
 }) {
   return (
     <CommandPrimitive.CommandItem
+      onPointerDown={onPointerDown}
+      render={allowTouchClick("div", render, onPointerDown)}
       className={cn(
         "cn-command-item cn-command-item-ui-sdk group/command-item data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className

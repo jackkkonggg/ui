@@ -1,3 +1,10 @@
+export const motionDuration = {
+  "press": 70,
+  "snap": 150,
+  "release": 300,
+  "ui": 300
+}
+
 export const colors = {
   "light": {
     "background": "#fafafb",
@@ -71,6 +78,17 @@ export const colors = {
 
 export const radius = 6
 
+export const radii = {
+  "xs": 4,
+  "sm": 4,
+  "md": 6,
+  "lg": 8,
+  "xl": 8,
+  "2xl": 8,
+  "3xl": 8,
+  "4xl": 8
+}
+
 export const fontFamilies = {
   "sans": "Onest",
   "mono": "IBM Plex Mono"
@@ -84,7 +102,7 @@ export const breakpoints = {
 export const typography = {
   "display": {
     "fontFamily": "Onest",
-    "fontWeight": 800,
+    "fontWeight": 700,
     "fontSize": 36,
     "fontSizeMedium": 48,
     "fontSizeLarge": 60,
@@ -95,7 +113,7 @@ export const typography = {
   },
   "page-title": {
     "fontFamily": "Onest",
-    "fontWeight": 800,
+    "fontWeight": 700,
     "fontSize": 30,
     "fontSizeMedium": 36,
     "fontSizeLarge": null,
@@ -106,7 +124,7 @@ export const typography = {
   },
   "section-title": {
     "fontFamily": "Onest",
-    "fontWeight": 800,
+    "fontWeight": 700,
     "fontSize": 24,
     "fontSizeMedium": 33.6,
     "fontSizeLarge": null,
@@ -128,7 +146,7 @@ export const typography = {
   },
   "heading": {
     "fontFamily": "Onest",
-    "fontWeight": 700,
+    "fontWeight": 600,
     "fontSize": 20,
     "fontSizeMedium": 22.4,
     "fontSizeLarge": null,
@@ -177,7 +195,7 @@ export const typography = {
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.7142857142857142,
-    "trackingEm": -0.01,
+    "trackingEm": 0,
     "textTransform": "none",
     "figures": "proportional"
   },
@@ -188,7 +206,7 @@ export const typography = {
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.7142857142857142,
-    "trackingEm": -0.01,
+    "trackingEm": 0,
     "textTransform": "none",
     "figures": "proportional"
   },
@@ -199,7 +217,7 @@ export const typography = {
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.7142857142857142,
-    "trackingEm": -0.01,
+    "trackingEm": 0,
     "textTransform": "none",
     "figures": "proportional"
   },
@@ -237,8 +255,8 @@ export const typography = {
     "figures": "proportional"
   },
   "numeral": {
-    "fontFamily": "Onest",
-    "fontWeight": 700,
+    "fontFamily": "IBM Plex Mono",
+    "fontWeight": 500,
     "fontSize": 22,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
@@ -248,74 +266,85 @@ export const typography = {
     "figures": "tabular"
   },
   "numeral-lg": {
-    "fontFamily": "Onest",
-    "fontWeight": 700,
+    "fontFamily": "IBM Plex Mono",
+    "fontWeight": 600,
     "fontSize": 46,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1,
-    "trackingEm": -0.04,
+    "trackingEm": -0.01,
     "textTransform": "none",
     "figures": "tabular"
   },
   "eyebrow": {
     "fontFamily": "Onest",
     "fontWeight": 500,
-    "fontSize": 12,
+    "fontSize": 14,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.25,
-    "trackingEm": 0.2,
-    "textTransform": "uppercase",
+    "trackingEm": 0,
+    "textTransform": "none",
     "figures": "proportional"
   },
   "eyebrow-sm": {
     "fontFamily": "Onest",
     "fontWeight": 500,
-    "fontSize": 10.4,
+    "fontSize": 13,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.25,
-    "trackingEm": 0.2,
-    "textTransform": "uppercase",
+    "trackingEm": 0,
+    "textTransform": "none",
     "figures": "proportional"
   },
   "label-caps": {
     "fontFamily": "Onest",
-    "fontWeight": 500,
-    "fontSize": 10.4,
+    "fontWeight": 400,
+    "fontSize": 13,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.25,
-    "trackingEm": 0.12,
-    "textTransform": "uppercase",
+    "trackingEm": 0,
+    "textTransform": "none",
     "figures": "proportional"
   },
   "tag": {
-    "fontFamily": "Onest",
+    "fontFamily": "IBM Plex Mono",
     "fontWeight": 500,
-    "fontSize": 10.4,
+    "fontSize": 10,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.25,
-    "trackingEm": 0.05,
+    "trackingEm": 0,
     "textTransform": "uppercase",
     "figures": "proportional"
   },
   "metadata": {
-    "fontFamily": "Onest",
-    "fontWeight": 400,
-    "fontSize": 12,
+    "fontFamily": "IBM Plex Mono",
+    "fontWeight": 500,
+    "fontSize": 13,
     "fontSizeMedium": null,
     "fontSizeLarge": null,
     "lineHeightRatio": 1.25,
-    "trackingEm": 0.05,
-    "textTransform": "uppercase",
+    "trackingEm": 0,
+    "textTransform": "none",
     "figures": "tabular"
+  },
+  "reading": {
+    "fontFamily": "IBM Plex Mono",
+    "fontWeight": 500,
+    "fontSize": 13,
+    "fontSizeMedium": null,
+    "fontSizeLarge": null,
+    "lineHeightRatio": 1.25,
+    "trackingEm": 0,
+    "textTransform": "uppercase",
+    "figures": "proportional"
   },
   "stat": {
     "fontFamily": "Onest",
-    "fontWeight": 800,
+    "fontWeight": 700,
     "fontSize": 32,
     "fontSizeMedium": 36,
     "fontSizeLarge": null,

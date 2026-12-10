@@ -31,6 +31,7 @@ export function CodeCollapsiblePre({
       <Button
         variant="ghost"
         size="sm"
+        data-code-disclosure=""
         aria-expanded={isOpened}
         aria-controls={id}
         className="absolute top-1.5 right-10 z-10 h-7 rounded-md px-2 text-muted-foreground"

@@ -1,7 +1,7 @@
 "use client"
 
-import { CheckIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CheckIcon, MinusIcon } from "@phosphor-icons/react/ssr"
 import {
   CheckboxIndicator,
   Checkbox as CheckboxPrimitive,
@@ -15,13 +15,13 @@ function Checkbox({
   return (
     <CheckboxPrimitive
       className={cn(
-        "cn-checkbox peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
+        "cn-checkbox vega-tint peer relative shrink-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 disabled:cursor-not-allowed disabled:opacity-50",
         className
       )}
       {...props}
     >
-      <CheckboxIndicator className="cn-checkbox-indicator grid place-content-center text-current transition-none">
-        <CheckIcon />
+      <CheckboxIndicator className="cn-checkbox-indicator vega-choice-mark grid place-content-center text-current">
+        {({ indeterminate }) => (indeterminate ? <MinusIcon /> : <CheckIcon />)}
       </CheckboxIndicator>
     </CheckboxPrimitive>
   )

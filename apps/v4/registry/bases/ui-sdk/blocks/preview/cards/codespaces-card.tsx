@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   CopyIcon,
   CubeIcon,
@@ -13,7 +14,6 @@ import {
   ShareIcon,
   TerminalIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { Card, CardContent } from "@/registry/bases/ui-sdk/ui/card"
@@ -94,6 +94,7 @@ export function CodespacesCard() {
                 </Tooltip>
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    aria-label="Codespace options"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <DotsThreeOutlineIcon />
@@ -214,7 +215,11 @@ export function CodespacesCard() {
                     </FieldLabel>
                     <InputGroup>
                       <InputGroupAddon align="inline-end">
-                        <InputGroupButton variant="ghost" size="icon-xs">
+                        <InputGroupButton
+                          aria-label="Copy"
+                          variant="ghost"
+                          size="icon-xs"
+                        >
                           <CopyIcon />
                         </InputGroupButton>
                       </InputGroupAddon>
@@ -236,7 +241,11 @@ export function CodespacesCard() {
                     </FieldLabel>
                     <InputGroup>
                       <InputGroupAddon align="inline-end">
-                        <InputGroupButton variant="ghost" size="icon-xs">
+                        <InputGroupButton
+                          aria-label="Copy"
+                          variant="ghost"
+                          size="icon-xs"
+                        >
                           <CopyIcon />
                         </InputGroupButton>
                       </InputGroupAddon>
@@ -258,7 +267,11 @@ export function CodespacesCard() {
                     </FieldLabel>
                     <InputGroup>
                       <InputGroupAddon align="inline-end">
-                        <InputGroupButton variant="ghost" size="icon-xs">
+                        <InputGroupButton
+                          aria-label="Copy"
+                          variant="ghost"
+                          size="icon-xs"
+                        >
                           <CopyIcon />
                         </InputGroupButton>
                       </InputGroupAddon>

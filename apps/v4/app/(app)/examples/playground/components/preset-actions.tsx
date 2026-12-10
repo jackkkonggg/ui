@@ -33,7 +33,13 @@ import { Label } from "@/styles/ui-sdk-vega/ui/label"
 import { Switch } from "@/styles/ui-sdk-vega/ui/switch"
 import { toast } from "@/styles/ui-sdk-vega/ui/toast"
 
-export function PresetActions() {
+export function PresetActions({
+  canDelete,
+  onDelete,
+}: {
+  canDelete: boolean
+  onDelete: () => boolean
+}) {
   const [open, setIsOpen] = React.useState(false)
   const [showDeleteDialog, setShowDeleteDialog] = React.useState(false)
 
@@ -52,6 +58,7 @@ export function PresetActions() {
           </DropdownMenuItem>
           <DropdownMenuSeparator />
           <DropdownMenuItem
+            disabled={!canDelete}
             onSelect={() => setShowDeleteDialog(true)}
             className="text-red-600"
           >
@@ -98,8 +105,7 @@ export function PresetActions() {
           <AlertDialogHeader>
             <AlertDialogTitle>Are you absolutely sure?</AlertDialogTitle>
             <AlertDialogDescription>
-              This action cannot be undone. This preset will no longer be
-              accessible by you or others you&apos;ve shared it with.
+              This will remove the saved preset from this browser.
             </AlertDialogDescription>
           </AlertDialogHeader>
           <AlertDialogFooter>
@@ -107,6 +113,7 @@ export function PresetActions() {
             <Button
               variant="destructive"
               onClick={() => {
+                if (!onDelete()) return
                 setShowDeleteDialog(false)
                 toast.success("This preset has been deleted.")
               }}

@@ -1,5 +1,5 @@
-import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
 import {
@@ -76,7 +76,7 @@ function TraceDescription({
     <span
       data-slot="trace-description"
       className={cn(
-        "cn-trace-description shrink-0 text-muted-foreground/70 tabular-nums",
+        "cn-trace-description shrink-0 text-muted-foreground tabular-nums",
         className
       )}
       {...props}
@@ -126,7 +126,7 @@ function TraceCollapsibleTrigger({
       {...props}
     >
       {children}
-      <TraceIcon className="transition-transform group-aria-expanded/trace-collapsible-trigger:rotate-90">
+      <TraceIcon className="group-aria-expanded/trace-collapsible-trigger:rotate-90 motion-safe:transition-transform">
         <CaretRightIcon />
       </TraceIcon>
     </CollapsibleTrigger>
@@ -143,7 +143,7 @@ function TraceCollapsibleContent({
   return (
     <CollapsibleContent
       data-slot="trace-collapsible-content"
-      className="cn-trace-collapsible-content h-(--collapsible-panel-height) min-w-0 overflow-hidden transition-[height] data-ending-style:h-0 data-starting-style:h-0"
+      className="cn-trace-collapsible-content min-w-0"
       {...props}
     >
       <div

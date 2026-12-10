@@ -3,6 +3,8 @@
 import * as React from "react"
 import { ThemeProvider as NextThemesProvider, useTheme } from "next-themes"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
+
 function ThemeShortcut() {
   const { setTheme, resolvedTheme } = useTheme()
 
@@ -14,12 +16,7 @@ function ThemeShortcut() {
         !e.ctrlKey &&
         !e.altKey
       ) {
-        if (
-          (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLTextAreaElement ||
-          e.target instanceof HTMLSelectElement
-        ) {
+        if (isShortcutInput(e.target)) {
           return
         }
 

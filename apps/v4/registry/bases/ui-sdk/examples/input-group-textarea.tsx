@@ -33,10 +33,14 @@ export default function InputGroupTextareaExample() {
             <IconBrandJavascript />
             script.js
           </InputGroupText>
-          <InputGroupButton className="ml-auto" size="icon-xs">
+          <InputGroupButton
+            aria-label="Refresh"
+            className="ml-auto"
+            size="icon-xs"
+          >
             <IconRefresh />
           </InputGroupButton>
-          <InputGroupButton variant="ghost" size="icon-xs">
+          <InputGroupButton aria-label="Copy" variant="ghost" size="icon-xs">
             <IconCopy />
           </InputGroupButton>
         </InputGroupAddon>

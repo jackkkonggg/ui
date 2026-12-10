@@ -226,6 +226,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/button",
+        "@vega/select",
         "@vega/theme"
       ],
       "files": [
@@ -369,7 +370,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/button",
         "@vega/input-group",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/touch-click"
       ],
       "files": [
         {
@@ -395,7 +397,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/dialog",
         "@vega/input-group",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/touch-click"
       ],
       "files": [
         {
@@ -492,6 +495,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
+        "@vega/use-mobile",
         "@vega/theme"
       ],
       "files": [
@@ -1274,29 +1278,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       },
       "type": "registry:ui"
     },
-    "native-select": {
-      "name": "native-select",
-      "dependencies": [
-        "cn@^0.2.2",
-        "@phosphor-icons/react@^2.1.10"
-      ],
-      "registryDependencies": [
-        "@vega/theme"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/ui/native-select.tsx",
-          "type": "registry:ui",
-          "target": "@ui/native-select.tsx"
-        }
-      ],
-      "meta": {
-        "links": {
-          "docs": "https://ui.shadcn.com/docs/components/base/native-select"
-        }
-      },
-      "type": "registry:ui"
-    },
     "attachment": {
       "name": "attachment",
       "dependencies": [
@@ -1345,7 +1326,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/button",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/use-media-query"
       ],
       "files": [
         {
@@ -2108,7 +2090,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/field",
         "@vega/input",
         "@vega/input-otp",
-        "@vega/native-select",
         "@vega/radio-group",
         "@vega/select",
         "@vega/slider",
@@ -2152,7 +2133,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/button",
         "@vega/field",
         "@vega/input",
-        "@vega/native-select",
         "@vega/select",
         "@vega/example",
         "@vega/theme"
@@ -2305,24 +2285,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
           "path": "styles/ui-sdk-vega/examples/menubar-example.tsx",
           "type": "registry:example",
           "target": "@components/examples/menubar-example.tsx"
-        }
-      ],
-      "type": "registry:example"
-    },
-    "native-select-example": {
-      "name": "native-select-example",
-      "title": "Native Select",
-      "registryDependencies": [
-        "@vega/field",
-        "@vega/native-select",
-        "@vega/example",
-        "@vega/theme"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/examples/native-select-example.tsx",
-          "type": "registry:example",
-          "target": "@components/examples/native-select-example.tsx"
         }
       ],
       "type": "registry:example"
@@ -2879,6 +2841,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/dialog",
         "@vega/example",
         "@vega/spinner",
+        "@vega/use-copy-to-clipboard",
         "@vega/theme"
       ],
       "files": [
@@ -6172,66 +6135,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "type": "registry:example"
     },
-    "native-select-demo": {
-      "name": "native-select-demo",
-      "registryDependencies": [
-        "@vega/native-select",
-        "@vega/theme"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/examples/native-select-demo.tsx",
-          "type": "registry:example",
-          "target": "@components/examples/native-select-demo.tsx"
-        }
-      ],
-      "type": "registry:example"
-    },
-    "native-select-groups": {
-      "name": "native-select-groups",
-      "registryDependencies": [
-        "@vega/native-select",
-        "@vega/theme"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/examples/native-select-groups.tsx",
-          "type": "registry:example",
-          "target": "@components/examples/native-select-groups.tsx"
-        }
-      ],
-      "type": "registry:example"
-    },
-    "native-select-disabled": {
-      "name": "native-select-disabled",
-      "registryDependencies": [
-        "@vega/native-select",
-        "@vega/theme"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/examples/native-select-disabled.tsx",
-          "type": "registry:example",
-          "target": "@components/examples/native-select-disabled.tsx"
-        }
-      ],
-      "type": "registry:example"
-    },
-    "native-select-invalid": {
-      "name": "native-select-invalid",
-      "registryDependencies": [
-        "@vega/native-select",
-        "@vega/theme"
-      ],
-      "files": [
-        {
-          "path": "styles/ui-sdk-vega/examples/native-select-invalid.tsx",
-          "type": "registry:example",
-          "target": "@components/examples/native-select-invalid.tsx"
-        }
-      ],
-      "type": "registry:example"
-    },
     "pagination-demo": {
       "name": "pagination-demo",
       "registryDependencies": [
@@ -7543,6 +7446,23 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "type": "registry:example"
     },
+    "touch-click": {
+      "name": "touch-click",
+      "dependencies": [
+        "@ui-sdk/react@0.1.0-beta.23"
+      ],
+      "registryDependencies": [
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/lib/touch-click.ts",
+          "type": "registry:lib",
+          "target": "@lib/touch-click.ts"
+        }
+      ],
+      "type": "registry:lib"
+    },
     "utils": {
       "name": "utils",
       "dependencies": [
@@ -7574,6 +7494,11 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
           "path": "styles/ui-sdk-vega/components/example.tsx",
           "type": "registry:component",
           "target": "@components/example.tsx"
+        },
+        {
+          "path": "styles/ui-sdk-vega/components/browser-example.tsx",
+          "type": "registry:component",
+          "target": "@components/browser-example.tsx"
         }
       ],
       "type": "registry:component"
@@ -9327,7 +9252,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/alert",
         "@vega/toggle-group",
         "@vega/tabs",
-        "@vega/native-select",
         "@vega/table",
         "@vega/kbd",
         "@vega/progress",
@@ -9534,7 +9458,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input-group",
         "@vega/item",
         "@vega/label",
-        "@vega/native-select",
         "@vega/progress",
         "@vega/radio-group",
         "@vega/select",

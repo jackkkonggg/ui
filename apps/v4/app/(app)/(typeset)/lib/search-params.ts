@@ -1,4 +1,3 @@
-import { usePreference } from "@ui-sdk/react/preferences"
 import { useQueryStates } from "nuqs"
 import {
   createLoader,
@@ -7,7 +6,6 @@ import {
   type Options,
 } from "nuqs/server"
 
-import { fontPreference } from "@/lib/vega-font-preference"
 import { AVAILABLE_CONTENT_OPTIONS } from "@/app/(app)/(typeset)/lib/fixtures"
 import { FONTS } from "@/app/(app)/(typeset)/lib/fonts"
 
@@ -114,16 +112,9 @@ export function parseTypesetSnapshot(raw: string) {
 }
 
 export function useTypesetSearchParams(options: Options = {}) {
-  const { value: siteFont } = usePreference(fontPreference)
-  return useQueryStates(
-    {
-      ...typesetSearchParams,
-      body: typesetSearchParams.body.withDefault(siteFont),
-    },
-    {
-      shallow: true,
-      history: "replace",
-      ...options,
-    }
-  )
+  return useQueryStates(typesetSearchParams, {
+    shallow: true,
+    history: "replace",
+    ...options,
+  })
 }

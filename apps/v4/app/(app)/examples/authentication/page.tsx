@@ -1,22 +1,24 @@
-import { type Metadata } from "next"
 import Link from "next/link"
 import { CommandIcon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
+import { pageMetadata } from "@/lib/metadata"
 import { buttonVariants } from "@/styles/ui-sdk-vega/ui/button"
 import { FieldDescription } from "@/styles/ui-sdk-vega/ui/field"
 import { UserAuthForm } from "@/app/(app)/examples/authentication/components/user-auth-form"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/examples/authentication",
   title: "Authentication",
-  description: "Authentication forms built using the components.",
-}
+  description:
+    "An account creation form with email and provider sign-in controls from Vega.",
+})
 
 export default function AuthenticationPage() {
   return (
     <div className="relative container grid min-w-0 flex-1 items-center justify-center py-16 md:py-24 lg:max-w-none lg:grid-cols-2 lg:px-0 lg:py-0">
       <Link
-        href="/examples/authentication"
+        href="#email"
         className={cn(
           buttonVariants({ variant: "ghost" }),
           "absolute top-4 right-4 md:top-8 md:right-8"
@@ -50,9 +52,7 @@ export default function AuthenticationPage() {
           </div>
           <UserAuthForm />
           <FieldDescription className="px-6 text-center">
-            By clicking continue, you agree to our{" "}
-            <Link href="/terms">Terms of Service</Link> and{" "}
-            <Link href="/privacy">Privacy Policy</Link>.
+            This example simulates signing in.
           </FieldDescription>
         </div>
       </div>

@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretUpIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretUpIcon, MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
 
 import {
   AlertDialog,
@@ -118,19 +118,19 @@ export function UIElements() {
             <Badge variant="outline">Outline</Badge>
           </div>
           <RadioGroup defaultValue="apple" className="ml-auto flex w-fit gap-3">
-            <RadioGroupItem value="apple" />
-            <RadioGroupItem value="banana" />
+            <RadioGroupItem aria-label="Apple" value="apple" />
+            <RadioGroupItem aria-label="Banana" value="banana" />
           </RadioGroup>
           <div className="flex gap-3">
-            <Checkbox defaultChecked />
-            <Checkbox />
+            <Checkbox aria-label="First option" defaultChecked />
+            <Checkbox aria-label="Second option" />
           </div>
         </div>
         <div className="flex items-center gap-4">
           <AlertDialog>
             <AlertDialogTrigger render={<Button variant="outline" />}>
-              <span className="hidden md:flex ">Alert Dialog</span>
-              <span className="flex md:hidden ">Dialog</span>
+              <span className="hidden md:flex">Alert Dialog</span>
+              <span className="flex md:hidden">Dialog</span>
             </AlertDialogTrigger>
             <AlertDialogContent size="sm">
               <AlertDialogHeader>
@@ -149,10 +149,11 @@ export function UIElements() {
           <ButtonGroup>
             <Button variant="outline">
               <span className="">Button Group</span>
-              <span className="hidden ">Group</span>
+              <span className="hidden">Group</span>
             </Button>
             <DropdownMenu>
               <DropdownMenuTrigger
+                aria-label="More options"
                 render={<Button variant="outline" size="icon" />}
               >
                 <CaretUpIcon />
@@ -180,7 +181,11 @@ export function UIElements() {
               </DropdownMenuContent>
             </DropdownMenu>
           </ButtonGroup>
-          <Switch defaultChecked className="ml-auto" />
+          <Switch
+            aria-label="Enable option"
+            defaultChecked
+            className="ml-auto"
+          />
         </div>
       </CardContent>
     </Card>

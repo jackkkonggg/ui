@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import {
   FileCodeIcon,
   FileTextIcon,
@@ -35,10 +38,12 @@ const items: Item[] = [
 ]
 
 export function AttachmentGroupDemo() {
+  const [attachments, setAttachments] = React.useState(items)
+
   return (
     <div className="mx-auto w-full max-w-sm py-12">
       <AttachmentGroup className="w-full">
-        {items.map((item) => {
+        {attachments.map((item) => {
           const Icon = item.icon
 
           return (
@@ -57,7 +62,14 @@ export function AttachmentGroupDemo() {
                 <AttachmentDescription>{item.meta}</AttachmentDescription>
               </AttachmentContent>
               <AttachmentActions>
-                <AttachmentAction aria-label={`Remove ${item.name}`}>
+                <AttachmentAction
+                  aria-label={`Remove ${item.name}`}
+                  onClick={() =>
+                    setAttachments((current) =>
+                      current.filter((file) => file.name !== item.name)
+                    )
+                  }
+                >
                   <XIcon />
                 </AttachmentAction>
               </AttachmentActions>

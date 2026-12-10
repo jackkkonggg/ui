@@ -38,12 +38,12 @@ function ScrollBar({
     <ScrollAreaScrollbar
       orientation={orientation}
       className={cn(
-        "cn-scroll-area-scrollbar flex touch-none p-px transition-colors select-none",
+        "cn-scroll-area-scrollbar flex touch-none p-px select-none",
         className
       )}
       {...props}
     >
-      <ScrollAreaThumb className="cn-scroll-area-thumb relative flex-1 bg-border" />
+      <ScrollAreaThumb className="cn-scroll-area-thumb vega-scroll-thumb relative flex-1 bg-border" />
     </ScrollAreaScrollbar>
   )
 }

@@ -30,7 +30,7 @@ const HOVER_CARD_SIDES = ["left", "top", "bottom", "right"] as const
 
 function HoverCardSides() {
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title="Sides" containerClassName="col-span-full">
       <div className="flex flex-wrap items-center justify-center gap-2">
         {HOVER_CARD_SIDES.map((side) => (
           <HoverCard key={side} delay={100} closeDelay={100}>

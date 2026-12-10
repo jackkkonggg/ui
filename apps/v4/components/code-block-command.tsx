@@ -86,14 +86,13 @@ export function CodeBlockCommand({
           <div className="flex size-4 items-center justify-center rounded-[1px] bg-foreground opacity-70">
             <IconTerminal className="size-3 text-code" />
           </div>
-          <TabsList className="rounded-none bg-transparent p-0">
+          <TabsList
+            aria-label="Package manager"
+            className="items-center rounded-none bg-transparent p-0 [--vega-tab-border:var(--input)] [--vega-tab-fill:var(--background)] [--vega-tab-shadow:none]"
+          >
             {Object.entries(tabs).map(([key]) => {
               return (
-                <TabsTrigger
-                  key={key}
-                  value={key}
-                  className="h-7 border border-transparent pt-0.5 shadow-none! data-[state=active]:border-input data-[state=active]:bg-background!"
-                >
+                <TabsTrigger key={key} value={key} className="h-7 pt-0.5">
                   {key}
                 </TabsTrigger>
               )

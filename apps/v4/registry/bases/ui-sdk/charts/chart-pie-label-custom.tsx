@@ -64,13 +64,14 @@ export function ChartPieLabelCustom() {
       <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px] px-0"
+          className="mx-auto aspect-square max-w-[250px] px-0"
         >
           <PieChart>
             <ChartTooltip
               content={<ChartTooltipContent nameKey="visitors" hideLabel />}
             />
             <Pie
+              outerRadius="68%"
               data={chartData}
               dataKey="visitors"
               labelLine={false}

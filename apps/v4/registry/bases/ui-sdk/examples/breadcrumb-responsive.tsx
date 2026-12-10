@@ -110,24 +110,24 @@ export default function BreadcrumbResponsive() {
             <BreadcrumbSeparator />
           </>
         ) : null}
-        {items.slice(-ITEMS_TO_DISPLAY + 1).map((item, index) => (
-          <BreadcrumbItem key={index}>
-            {item.href ? (
-              <>
+        {items.slice(-ITEMS_TO_DISPLAY + 1).map((item) => (
+          <React.Fragment key={item.label}>
+            <BreadcrumbItem>
+              {item.href ? (
                 <BreadcrumbLink
                   render={<Link href={item.href} />}
                   className="max-w-20 truncate md:max-w-none"
                 >
                   {item.label}
                 </BreadcrumbLink>
-                <BreadcrumbSeparator />
-              </>
-            ) : (
-              <BreadcrumbPage className="max-w-20 truncate md:max-w-none">
-                {item.label}
-              </BreadcrumbPage>
-            )}
-          </BreadcrumbItem>
+              ) : (
+                <BreadcrumbPage className="max-w-20 truncate md:max-w-none">
+                  {item.label}
+                </BreadcrumbPage>
+              )}
+            </BreadcrumbItem>
+            {item.href && <BreadcrumbSeparator />}
+          </React.Fragment>
         ))}
       </BreadcrumbList>
     </Breadcrumb>

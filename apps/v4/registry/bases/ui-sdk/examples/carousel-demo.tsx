@@ -11,7 +11,10 @@ import {
 
 export default function CarouselDemo() {
   return (
-    <Carousel aria-label="Numbered slides" className="w-full max-w-xs">
+    <Carousel
+      aria-label="Numbered slides"
+      className="mx-auto w-[calc(100%-6rem)] max-w-xs"
+    >
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index}>

@@ -94,7 +94,6 @@ export const blocks: RegistryItem[] = [
       "input-group",
       "item",
       "label",
-      "native-select",
       "progress",
       "radio-group",
       "select",

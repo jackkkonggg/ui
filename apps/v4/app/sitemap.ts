@@ -1,25 +1,18 @@
 import type { MetadataRoute } from "next"
 
 import { registryCategories } from "@/lib/categories"
-import { siteConfig } from "@/lib/config"
-import { source } from "@/lib/source"
+import { examplePages, siteConfig } from "@/lib/config"
+import { listedDocUrls } from "@/lib/source"
 
 const chartTypes = ["area", "bar", "line", "pie", "radar", "radial", "tooltip"]
 
-const staticRoutes = [
-  "/",
-  "/blocks",
-  "/colors",
-  "/create",
-  "/examples/editorial",
-  "/typeset",
-  "/typography",
-]
-
 export default function sitemap(): MetadataRoute.Sitemap {
   const urls = [
-    ...staticRoutes,
-    ...source.getPages().map((page) => page.url),
+    "/",
+    "/blocks",
+    "/v2-plan.html",
+    ...listedDocUrls,
+    ...examplePages.map((page) => page.href),
     ...registryCategories.map((category) => `/blocks/${category.slug}`),
     ...chartTypes.map((type) => `/charts/${type}`),
   ]

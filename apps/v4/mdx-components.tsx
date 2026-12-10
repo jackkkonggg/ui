@@ -308,6 +308,7 @@ export const mdxComponents = {
     ...props
   }: React.ComponentProps<typeof TabsList>) => (
     <TabsList
+      variant="line"
       className={cn(
         "justify-start gap-4 rounded-none bg-transparent px-0",
         className
@@ -321,7 +322,7 @@ export const mdxComponents = {
   }: React.ComponentProps<typeof TabsTrigger>) => (
     <TabsTrigger
       className={cn(
-        "not-typset rounded-none border-0 border-b-2 border-transparent bg-transparent px-0 pb-3 text-base text-muted-foreground hover:text-primary data-[state=active]:border-primary data-[state=active]:bg-transparent data-[state=active]:text-foreground data-[state=active]:shadow-none! dark:data-[state=active]:border-primary dark:data-[state=active]:bg-transparent",
+        "not-typeset rounded-none border-0 px-0 pb-3 text-base text-muted-foreground hover:text-primary",
         className
       )}
       {...props}

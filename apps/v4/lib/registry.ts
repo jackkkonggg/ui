@@ -76,11 +76,6 @@ export async function getDemoItem(
 }
 
 export function getRegistryComponent(name: string, styleName: string) {
-  const demoComponent = getDemoComponent(name, styleName)
-  if (demoComponent) {
-    return demoComponent
-  }
-
   return getStylesComponent(styleName, name)
 }
 

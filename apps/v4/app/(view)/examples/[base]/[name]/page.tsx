@@ -3,8 +3,7 @@ import { notFound } from "next/navigation"
 import { getComponent } from "@/examples/__components__"
 import { ExamplesIndex } from "@/examples/__index__"
 
-import { siteConfig } from "@/lib/config"
-import { absoluteUrl } from "@/lib/utils"
+import { pageMetadata } from "@/lib/metadata"
 
 export const dynamicParams = true
 export const revalidate = 3600
@@ -31,29 +30,11 @@ export async function generateMetadata({
   }
 
   const title = example.item.name
-
-  return {
+  return pageMetadata({
+    path: `/examples/${base}/${name}`,
     title,
-    openGraph: {
-      title,
-      type: "article",
-      url: absoluteUrl(`/examples/${base}/${title}`),
-      images: [
-        {
-          url: siteConfig.ogImage,
-          width: 1200,
-          height: 630,
-          alt: siteConfig.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      images: [siteConfig.ogImage],
-      creator: "@shadcn",
-    },
-  }
+    description: `Interactive preview of the ${title} example in Vega Design.`,
+  })
 }
 
 export default async function ExamplePage({

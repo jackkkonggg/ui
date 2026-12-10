@@ -113,7 +113,7 @@ export function MessageScrollerVisibility() {
               </MessageScroller>
             </CardContent>
           </Card>
-          <div className="absolute top-1/2 -right-12 -translate-y-1/2">
+          <div className="mt-2 flex justify-center sm:absolute sm:top-1/2 sm:-right-12 sm:mt-0 sm:-translate-y-1/2">
             <TranscriptOutline />
           </div>
         </div>

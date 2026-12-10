@@ -22,7 +22,7 @@ const DEMOGRAPHIC_DATA = [
   { age: "18 - 24", percentage: 22 },
   { age: "25 - 34", percentage: 64 },
   { age: "35 - 44", percentage: 12 },
-  { age: "45+", percentage: 5 },
+  { age: "45+", percentage: 2 },
 ]
 
 export function Demographics({ ...props }: React.ComponentProps<typeof Card>) {
@@ -40,9 +40,7 @@ export function Demographics({ ...props }: React.ComponentProps<typeof Card>) {
             aria-label={item.age}
           >
             <ProgressLabel>{item.age}</ProgressLabel>
-            <ProgressValue>
-              {(formattedValue) => `${formattedValue}`}
-            </ProgressValue>
+            <ProgressValue>{item.percentage}%</ProgressValue>
           </Progress>
         ))}
       </CardContent>

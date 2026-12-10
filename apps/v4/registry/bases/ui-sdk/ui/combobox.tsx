@@ -1,10 +1,11 @@
 "use client"
 
-import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react/ssr"
 import * as ComboboxPrimitive from "@ui-sdk/react/combobox"
 import { cn } from "cn"
 
+import { allowTouchClick } from "@/registry/bases/ui-sdk/lib/touch-click"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   InputGroup,
@@ -35,6 +36,8 @@ function ComboboxValue({
 
 function ComboboxTrigger({
   className,
+  onPointerDown,
+  render,
   children,
   ...props
 }: Omit<
@@ -45,24 +48,39 @@ function ComboboxTrigger({
 }) {
   return (
     <ComboboxPrimitive.ComboboxTrigger
+      onPointerDown={onPointerDown}
+      render={allowTouchClick("button", render, onPointerDown)}
       aria-label={children == null ? "Toggle options" : undefined}
-      className={cn("cn-combobox-trigger", className)}
+      className={cn("vega-tint cn-combobox-trigger", className)}
       {...props}
     >
       {children}
-      <CaretDownIcon className="cn-combobox-trigger-icon pointer-events-none" />
+      <CaretDownIcon className="cn-combobox-trigger-icon vega-picker-caret pointer-events-none" />
     </ComboboxPrimitive.ComboboxTrigger>
   )
 }
 
 function ComboboxClear({
   className,
+  onPointerDown,
+  render,
   ...props
 }: React.ComponentProps<typeof ComboboxPrimitive.ComboboxClear>) {
   return (
     <ComboboxPrimitive.ComboboxClear
       aria-label="Clear selection"
-      render={<InputGroupButton variant="ghost" size="icon-xs" />}
+      onPointerDown={onPointerDown}
+      render={allowTouchClick(
+        "button",
+        render ?? (
+          <InputGroupButton
+            size="icon-xs"
+            variant="ghost"
+            render={<button data-slot="combobox-clear" />}
+          />
+        ),
+        onPointerDown
+      )}
       className={cn("cn-combobox-clear", className)}
       {...props}
     >
@@ -97,14 +115,18 @@ function ComboboxInput({
       />
       <InputGroupAddon align="inline-end">
         {showTrigger && (
-          <ComboboxPrimitive.ComboboxTrigger
+          <ComboboxTrigger
             aria-label="Toggle options"
-            render={<InputGroupButton size="icon-xs" variant="ghost" />}
+            render={
+              <InputGroupButton
+                size="icon-xs"
+                variant="ghost"
+                render={<button data-slot="combobox-trigger" />}
+              />
+            }
             className="cn-combobox-trigger group-has-data-[slot=combobox-clear]/input-group:hidden data-pressed:bg-transparent"
             disabled={disabled}
-          >
-            <CaretDownIcon className="cn-combobox-trigger-icon pointer-events-none" />
-          </ComboboxPrimitive.ComboboxTrigger>
+          />
         )}
         {showClear && <ComboboxClear disabled={disabled} />}
       </InputGroupAddon>
@@ -115,6 +137,8 @@ function ComboboxInput({
 
 function ComboboxContent({
   className,
+  onPointerDown,
+  render,
   side = "bottom",
   sideOffset = 6,
   align = "start",
@@ -131,6 +155,9 @@ function ComboboxContent({
 }) {
   return (
     <ComboboxPrimitive.ComboboxContent
+      onPointerDown={onPointerDown}
+      render={allowTouchClick("div", render, onPointerDown)}
+      data-vega-motion="popup"
       side={side}
       sideOffset={sideOffset}
       align={align}
@@ -142,7 +169,7 @@ function ComboboxContent({
       }
       data-chips={!!anchor}
       className={cn(
-        "cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative max-h-(--available-height) w-(--anchor-width) max-w-(--available-width) min-w-[calc(var(--anchor-width)+--spacing(7))] origin-(--transform-origin) data-[chips=true]:min-w-(--anchor-width)",
+        "vega-option-panel cn-combobox-content cn-menu-target cn-menu-translucent group/combobox-content relative flex max-h-[min(18rem,var(--available-height))] w-[calc(var(--anchor-width)+--spacing(7))] max-w-(--available-width) min-w-0 origin-(--transform-origin) flex-col data-[chips=true]:w-(--anchor-width)",
         className
       )}
       {...props}
@@ -164,7 +191,7 @@ function ComboboxList({
   return (
     <ComboboxPrimitive.ComboboxList
       className={cn(
-        "cn-combobox-list overflow-y-auto overscroll-contain",
+        "cn-combobox-list min-h-0 overflow-y-auto overscroll-contain",
         className
       )}
       {...props}
@@ -178,6 +205,8 @@ function ComboboxList({
 
 function ComboboxItem({
   className,
+  onPointerDown,
+  render,
   children,
   ...props
 }: Omit<
@@ -188,14 +217,19 @@ function ComboboxItem({
 }) {
   return (
     <ComboboxPrimitive.ComboboxItem
+      onPointerDown={onPointerDown}
+      render={allowTouchClick("div", render, onPointerDown)}
       className={cn(
-        "cn-combobox-item relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-combobox-item relative flex w-full items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
       {children}
-      <ComboboxPrimitive.ComboboxItemIndicator className="cn-combobox-item-indicator">
+      <ComboboxPrimitive.ComboboxItemIndicator
+        keepMounted
+        className="vega-choice-mark vega-option-check cn-combobox-item-indicator"
+      >
         <CheckIcon className="cn-combobox-item-indicator-icon pointer-events-none" />
       </ComboboxPrimitive.ComboboxItemIndicator>
     </ComboboxPrimitive.ComboboxItem>
@@ -286,7 +320,11 @@ function ComboboxChip({
       {children}
       {showRemove && (
         <ComboboxPrimitive.ComboboxChipRemove
-          render={<Button variant="ghost" size="icon-xs" />}
+          render={allowTouchClick(
+            "button",
+            <Button variant="ghost" size="icon-xs" />,
+            undefined
+          )}
           className="cn-combobox-chip-remove"
           aria-label="Remove"
         >

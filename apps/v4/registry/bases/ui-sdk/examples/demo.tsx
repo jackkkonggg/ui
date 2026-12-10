@@ -248,12 +248,12 @@ export function Demo() {
                   defaultValue="apple"
                   className="ml-auto flex w-fit gap-3"
                 >
-                  <RadioGroupItem value="apple" />
-                  <RadioGroupItem value="banana" />
+                  <RadioGroupItem aria-label="Apple" value="apple" />
+                  <RadioGroupItem aria-label="Banana" value="banana" />
                 </RadioGroup>
                 <div className="flex gap-3">
-                  <Checkbox defaultChecked />
-                  <Checkbox />
+                  <Checkbox aria-label="First option" defaultChecked />
+                  <Checkbox aria-label="Second option" />
                 </div>
               </div>
               <div className="flex items-center gap-4">
@@ -282,6 +282,7 @@ export function Demo() {
                   <Button variant="outline">Button Group</Button>
                   <DropdownMenu>
                     <DropdownMenuTrigger
+                      aria-label="More options"
                       render={<Button variant="outline" size="icon" />}
                     >
                       <CaretUpIcon />
@@ -313,7 +314,11 @@ export function Demo() {
                     </DropdownMenuContent>
                   </DropdownMenu>
                 </ButtonGroup>
-                <Switch defaultChecked className="ml-auto" />
+                <Switch
+                  aria-label="Enable option"
+                  defaultChecked
+                  className="ml-auto"
+                />
               </div>
             </CardContent>
           </Card>

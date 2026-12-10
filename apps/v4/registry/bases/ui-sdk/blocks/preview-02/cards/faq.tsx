@@ -111,11 +111,11 @@ export function Faq() {
           </TabsContent>
         </Tabs>
       </CardContent>
-      <CardFooter>
-        <Button variant="outline" className="w-full">
+      <CardFooter className="flex-wrap gap-2">
+        <Button variant="outline" className="flex-1">
           Contact Support
         </Button>
-        <Button variant="link" className="w-full">
+        <Button variant="link" className="flex-1">
           Learn More
         </Button>
       </CardFooter>

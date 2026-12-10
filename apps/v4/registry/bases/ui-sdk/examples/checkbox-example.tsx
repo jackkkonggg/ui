@@ -93,7 +93,11 @@ function CheckboxWithTitle() {
       <FieldGroup>
         <FieldLabel htmlFor="toggle-2">
           <Field orientation="horizontal">
-            <Checkbox id="toggle-2" defaultChecked />
+            <Checkbox
+              aria-label="Enable notifications"
+              id="toggle-2"
+              defaultChecked
+            />
             <FieldContent>
               <FieldTitle>Enable notifications</FieldTitle>
               <FieldDescription>
@@ -104,7 +108,11 @@ function CheckboxWithTitle() {
         </FieldLabel>
         <FieldLabel htmlFor="toggle-4">
           <Field orientation="horizontal" data-disabled>
-            <Checkbox id="toggle-4" disabled />
+            <Checkbox
+              aria-label="Enable notifications"
+              id="toggle-4"
+              disabled
+            />
             <FieldContent>
               <FieldTitle>Enable notifications</FieldTitle>
               <FieldDescription>
@@ -177,6 +185,7 @@ function CheckboxInTable() {
           <TableRow>
             <TableHead className="w-8">
               <Checkbox
+                aria-label="Select all rows"
                 id="select-all"
                 checked={selectAll}
                 onCheckedChange={(checked) => handleSelectAll(checked === true)}
@@ -195,6 +204,7 @@ function CheckboxInTable() {
             >
               <TableCell>
                 <Checkbox
+                  aria-label={`Select ${row.name}`}
                   id={`row-${row.id}`}
                   checked={selectedRows.has(row.id)}
                   onCheckedChange={(checked) =>

@@ -1,6 +1,6 @@
 import { createLocalStorage } from "@ui-sdk/core"
 
-import { letterforms, type Letterform } from "@/lib/vega-font-preference"
+import { letterforms, type Letterform } from "@/lib/vega-letterforms"
 import catalog from "@/lib/vega-typography.json"
 
 export type Figures = "proportional" | "tabular"
@@ -150,7 +150,6 @@ export function readRoleSettings(raw: string | null): RoleSettings {
       if (!entry || typeof entry !== "object") continue
       const clean: RoleFeatures = {}
       if (
-        key !== allRoles &&
         typeof entry.letters === "string" &&
         Object.hasOwn(letterforms, entry.letters)
       )

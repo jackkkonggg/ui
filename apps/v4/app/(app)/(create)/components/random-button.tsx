@@ -4,6 +4,7 @@ import Script from "next/script"
 import { DiceFiveIcon as DiceFaces05Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { useRandom } from "@/app/(app)/(create)/hooks/use-random"
 import { RESET_FORWARD_TYPE } from "@/app/(app)/(create)/hooks/use-reset"
@@ -44,10 +45,8 @@ export function RandomizeScript() {
               document.addEventListener('keydown', function(e) {
                 if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey) {
                   if (
-                    (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                    e.target instanceof HTMLInputElement ||
-                    e.target instanceof HTMLTextAreaElement ||
-                    e.target instanceof HTMLSelectElement
+                    e.target instanceof HTMLElement &&
+                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                   ) {
                     return;
                   }

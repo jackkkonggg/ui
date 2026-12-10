@@ -1,26 +1,21 @@
 "use client"
 
 import * as React from "react"
-import { usePathname, useRouter } from "next/navigation"
+import { useRouter } from "next/navigation"
 import {
   ArrowBendDownLeftIcon as CornerDownLeftIcon,
   ArrowRightIcon as IconArrowRight,
-  SelectionIcon as SquareDashedIcon,
+  MagnifyingGlassIcon,
 } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 import { useDocsSearch } from "fumadocs-core/search/client"
-import { encodePreset } from "shadcn/preset"
 
 import { UI_COMPONENTS } from "@/lib/components"
-import { type Color, type ColorPalette } from "@/lib/colors"
 import { trackEvent } from "@/lib/events"
-import { showMcpDocs } from "@/lib/flags"
-import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
-import { type source } from "@/lib/source"
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
+import type { DocsNavigation } from "@/lib/source"
 import { useConfig } from "@/hooks/use-config"
-import { useMutationObserver } from "@/hooks/use-mutation-observer"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
-import { STYLES } from "@/registry/styles"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Command,
@@ -42,27 +37,34 @@ import { Separator } from "@/styles/ui-sdk-vega/ui/separator"
 import { Spinner } from "@/styles/ui-sdk-vega/ui/spinner"
 
 export function CommandMenu({
-  tree,
-  colors,
-  blocks,
+  groups,
   navItems,
   ...props
 }: React.ComponentProps<typeof Dialog> & {
-  tree: typeof source.pageTree
-  colors: ColorPalette[]
-  blocks?: { name: string; description: string; categories: string[] }[]
+  groups: DocsNavigation
   navItems?: { href: string; label: string }[]
 }) {
   const router = useRouter()
-  const pathname = usePathname()
   const [config] = useConfig()
-  const currentBase = getCurrentBase(pathname)
   const [open, setOpen] = React.useState(false)
   const [renderDelayedGroups, setRenderDelayedGroups] = React.useState(false)
-  const [selectedType, setSelectedType] = React.useState<
-    "color" | "page" | "component" | "block" | "style" | null
-  >(null)
-  const [copyPayload, setCopyPayload] = React.useState("")
+  const [highlighted, setHighlighted] = React.useState<string | null>(null)
+  const componentNames = React.useMemo(() => {
+    const names = new Map<string, string>()
+    for (const group of groups) {
+      for (const item of group.items) {
+        const name = item.href.split("/").pop()
+        if (
+          name &&
+          item.href.includes("/components/") &&
+          UI_COMPONENTS.some((value) => value === name)
+        ) {
+          names.set(`${group.label} ${item.label}`, name)
+        }
+      }
+    }
+    return names
+  }, [groups])
 
   const { search, setSearch, query } = useDocsSearch({
     type: "fetch",
@@ -136,35 +138,10 @@ export function CommandMenu({
     }
   }, [])
 
-  const handlePageHighlight = React.useCallback(
-    (isComponent: boolean, item: { url: string; name?: React.ReactNode }) => {
-      const componentName = item.url.split("/").pop()
-      if (isComponent && UI_COMPONENTS.some((name) => name === componentName)) {
-        setSelectedType("component")
-        setCopyPayload(`${launcher} shadcn@latest add @vega/${componentName}`)
-      } else {
-        setSelectedType("page")
-        setCopyPayload("")
-      }
-    },
-    [launcher, setSelectedType, setCopyPayload]
-  )
-
-  const handleColorHighlight = React.useCallback(
-    (color: Color) => {
-      setSelectedType("color")
-      setCopyPayload(color.className)
-    },
-    [setSelectedType, setCopyPayload]
-  )
-
-  const handleBlockHighlight = React.useCallback(
-    (block: { name: string; description: string; categories: string[] }) => {
-      setSelectedType("block")
-      setCopyPayload(`${launcher} shadcn@latest add @vega/${block.name}`)
-    },
-    [setSelectedType, setCopyPayload, launcher]
-  )
+  const componentName = highlighted && componentNames.get(highlighted)
+  const copyPayload = componentName
+    ? `${launcher} shadcn@latest add @vega/${componentName}`
+    : ""
 
   const runCommand = React.useCallback(
     (command: () => unknown) => {
@@ -189,10 +166,6 @@ export function CommandMenu({
             key={item.href}
             value={`Navigation ${item.label}`}
             keywords={["nav", "navigation", item.label.toLowerCase()]}
-            onHighlight={() => {
-              setSelectedType("page")
-              setCopyPayload("")
-            }}
             onSelect={() => {
               runCommand(() => router.push(item.href))
             }}
@@ -205,77 +178,24 @@ export function CommandMenu({
     )
   }, [navItems, runCommand, router])
 
-  const stylesSection = React.useMemo(() => {
-    return (
-      <CommandGroup
-        heading="Styles"
-        className="p-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!"
-      >
-        {STYLES.map((style) => (
-          <CommandMenuItem
-            key={style.name}
-            value={`Style ${style.title} ${style.description}`}
-            keywords={["style", "preset", style.name, style.title]}
-            onHighlight={() => {
-              setSelectedType("style")
-              setCopyPayload("")
-            }}
-            onSelect={() => {
-              runCommand(() =>
-                router.push(
-                  `/create?preset=${encodePreset({ style: style.name })}`
-                )
-              )
-            }}
-          >
-            {style.icon}
-            {style.title}
-            <span className="ml-auto text-xs font-normal text-muted-foreground">
-              Open style in shadcn/create
-            </span>
-          </CommandMenuItem>
-        ))}
-      </CommandGroup>
-    )
-  }, [runCommand, router])
-
   const pageGroupsSection = React.useMemo(() => {
-    return tree.children.map((group) => {
-      if (group.type !== "folder") {
-        return null
-      }
-
-      const pages = getPagesFromFolder(group, currentBase).filter((item) => {
-        if (!showMcpDocs && item.url.includes("/mcp")) {
-          return false
-        }
-
-        return true
-      })
-
-      if (pages.length === 0) {
-        return null
-      }
-
+    return groups.map((group) => {
       return (
         <CommandGroup
-          key={group.$id}
-          heading={group.name}
+          key={group.label}
+          heading={group.label}
           className="p-0! **:[[cmdk-group-heading]]:scroll-mt-16 **:[[cmdk-group-heading]]:p-3! **:[[cmdk-group-heading]]:pb-1!"
         >
-          {pages.map((item) => {
-            const isComponent = item.url.includes("/components/")
+          {group.items.map((item) => {
+            const isComponent = item.href.includes("/components/")
 
             return (
               <CommandMenuItem
-                key={item.url}
-                value={
-                  item.name?.toString() ? `${group.name} ${item.name}` : ""
-                }
+                key={item.href}
+                value={`${group.label} ${item.label}`}
                 keywords={isComponent ? ["component"] : undefined}
-                onHighlight={() => handlePageHighlight(isComponent, item)}
                 onSelect={() => {
-                  runCommand(() => router.push(item.url))
+                  runCommand(() => router.push(item.href))
                 }}
               >
                 {isComponent ? (
@@ -283,102 +203,19 @@ export function CommandMenu({
                 ) : (
                   <IconArrowRight />
                 )}
-                {item.name}
+                {item.label}
               </CommandMenuItem>
             )
           })}
         </CommandGroup>
       )
     })
-  }, [tree.children, currentBase, handlePageHighlight, runCommand, router])
-
-  const colorGroupsSection = React.useMemo(() => {
-    return colors.map((colorPalette) => (
-      <CommandGroup
-        key={colorPalette.name}
-        heading={
-          colorPalette.name.charAt(0).toUpperCase() + colorPalette.name.slice(1)
-        }
-        className="p-0! **:[[cmdk-group-heading]]:p-3!"
-      >
-        {colorPalette.colors.map((color) => (
-          <CommandMenuItem
-            key={color.hex}
-            value={color.className}
-            keywords={["color", color.name, color.className]}
-            onHighlight={() => handleColorHighlight(color)}
-            onSelect={() => {
-              runCommand(() =>
-                copyToClipboardWithMeta(color.oklch, {
-                  name: "copy_color",
-                  properties: { color: color.oklch },
-                })
-              )
-            }}
-          >
-            <div
-              className="border-ghost aspect-square size-4 rounded-sm bg-(--color) after:rounded-sm"
-              style={{ "--color": color.oklch } as React.CSSProperties}
-            />
-            {color.className}
-            <span className="ml-auto font-mono text-xs font-normal text-muted-foreground tabular-nums">
-              {color.oklch}
-            </span>
-          </CommandMenuItem>
-        ))}
-      </CommandGroup>
-    ))
-  }, [colors, handleColorHighlight, runCommand])
-
-  const blocksSection = React.useMemo(() => {
-    if (!blocks || blocks.length === 0) {
-      return null
-    }
-
-    return (
-      <CommandGroup
-        heading="Blocks"
-        className="p-0! **:[[cmdk-group-heading]]:p-3!"
-      >
-        {blocks.map((block) => (
-          <CommandMenuItem
-            key={block.name}
-            value={block.name}
-            onHighlight={() => {
-              handleBlockHighlight(block)
-            }}
-            keywords={[
-              "block",
-              block.name,
-              block.description,
-              ...block.categories,
-            ]}
-            onSelect={() => {
-              runCommand(() =>
-                router.push(`/blocks/${block.categories[0]}#${block.name}`)
-              )
-            }}
-          >
-            <SquareDashedIcon />
-            {block.description}
-            <span className="ml-auto font-mono text-xs font-normal text-muted-foreground tabular-nums">
-              {block.name}
-            </span>
-          </CommandMenuItem>
-        ))}
-      </CommandGroup>
-    )
-  }, [blocks, handleBlockHighlight, runCommand, router])
+  }, [groups, runCommand, router])
 
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if ((e.key === "k" && (e.metaKey || e.ctrlKey)) || e.key === "/") {
-        if (
-          (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLTextAreaElement ||
-          e.target instanceof HTMLSelectElement
-        ) {
+        if (isShortcutInput(e.target)) {
           return
         }
 
@@ -388,33 +225,17 @@ export function CommandMenu({
 
       if (open && copyPayload && e.key === "c" && (e.metaKey || e.ctrlKey)) {
         runCommand(() => {
-          if (selectedType === "color") {
-            copyToClipboardWithMeta(copyPayload, {
-              name: "copy_color",
-              properties: { color: copyPayload },
-            })
-          }
-
-          if (selectedType === "block") {
-            copyToClipboardWithMeta(copyPayload, {
-              name: "copy_npm_command",
-              properties: { command: copyPayload, pm: packageManager },
-            })
-          }
-
-          if (selectedType === "page" || selectedType === "component") {
-            copyToClipboardWithMeta(copyPayload, {
-              name: "copy_npm_command",
-              properties: { command: copyPayload, pm: packageManager },
-            })
-          }
+          copyToClipboardWithMeta(copyPayload, {
+            name: "copy_npm_command",
+            properties: { command: copyPayload, pm: packageManager },
+          })
         })
       }
     }
 
     document.addEventListener("keydown", down)
     return () => document.removeEventListener("keydown", down)
-  }, [open, copyPayload, runCommand, selectedType, packageManager])
+  }, [open, copyPayload, runCommand, packageManager])
 
   return (
     <Dialog open={open} onOpenChange={setOpen}>
@@ -423,15 +244,15 @@ export function CommandMenu({
           <Button
             variant="outline"
             className={cn(
-              "relative h-8 w-full justify-start rounded-lg border-none bg-muted pl-3 text-foreground shadow-none transition-colors hover:bg-muted/50 md:w-48 lg:w-40 2xl:w-64 dark:bg-card"
+              "relative size-8 justify-center rounded-md border-none bg-muted p-0 text-foreground shadow-none transition-colors hover:bg-muted/50 sm:w-auto sm:justify-start sm:px-3 md:w-48 lg:w-40 2xl:w-64 dark:bg-card"
             )}
             onClick={() => setOpen(true)}
             {...props}
           />
         }
       >
-        <span className="hidden 2xl:inline-flex">Search documentation...</span>
-        <span className="inline-flex 2xl:hidden">Search...</span>
+        <MagnifyingGlassIcon aria-hidden="true" />
+        <span className="sr-only sm:not-sr-only">Search</span>
       </DialogTrigger>
       <DialogContent
         showCloseButton={false}
@@ -442,9 +263,10 @@ export function CommandMenu({
           <DialogDescription>Search for a command to run...</DialogDescription>
         </DialogHeader>
         <Command
-          className="rounded-none bg-transparent **:data-[slot=command-input]:h-9! **:data-[slot=command-input]:py-0 **:data-[slot=command-input-wrapper]:mb-0 **:data-[slot=command-input-wrapper]:h-9! **:data-[slot=command-input-wrapper]:rounded-md **:data-[slot=command-input-wrapper]:border **:data-[slot=command-input-wrapper]:border-input **:data-[slot=command-input-wrapper]:bg-input/50"
+          className="rounded-none bg-transparent"
           filter="contains"
           onQueryChange={handleSearchChange}
+          onValueChange={setHighlighted}
         >
           <div className="relative">
             <CommandInput placeholder="Search documentation..." />
@@ -454,17 +276,14 @@ export function CommandMenu({
               </div>
             )}
           </div>
-          <CommandList className="no-scrollbar min-h-80 scroll-pt-2 scroll-pb-1.5">
-            <CommandEmpty className="py-12 text-center text-sm text-muted-foreground">
+          <CommandList className="no-scrollbar h-[min(20rem,calc(100dvh-8rem))] max-h-none scroll-pt-2 scroll-pb-1.5">
+            <CommandEmpty className="text-muted-foreground data-empty:py-12">
               {query.isLoading ? "Searching..." : "No results found."}
             </CommandEmpty>
             {navItemsSection}
-            {stylesSection}
             {renderDelayedGroups ? (
               <>
                 {pageGroupsSection}
-                {colorGroupsSection}
-                {blocksSection}
                 <SearchResults
                   setOpen={setOpen}
                   query={query}
@@ -475,23 +294,23 @@ export function CommandMenu({
           </CommandList>
         </Command>
         <div className="absolute inset-x-0 bottom-0 z-20 flex h-10 items-center gap-2 rounded-b-xl border-t border-t-neutral-100 bg-neutral-50 px-4 text-xs font-medium text-muted-foreground dark:border-t-neutral-700 dark:bg-neutral-800">
-          <div className="flex items-center gap-2">
-            <CommandMenuKbd>
-              <CornerDownLeftIcon />
-            </CommandMenuKbd>{" "}
-            {selectedType === "page" || selectedType === "component"
-              ? "Go to Page"
-              : null}
-            {selectedType === "color" ? "Copy OKLCH" : null}
-            {selectedType === "style" ? "Open in shadcn/create" : null}
-          </div>
+          {highlighted && (
+            <div className="flex shrink-0 items-center gap-2 whitespace-nowrap">
+              <CommandMenuKbd>
+                <CornerDownLeftIcon />
+              </CommandMenuKbd>
+              Go to Page
+            </div>
+          )}
           {copyPayload && (
             <>
               <Separator orientation="vertical" className="h-4!" />
-              <div className="flex items-center gap-1">
+              <div className="flex min-w-0 items-center gap-1">
                 <CommandMenuKbd>⌘</CommandMenuKbd>
                 <CommandMenuKbd>C</CommandMenuKbd>
-                {copyPayload}
+                <span className="truncate" title={copyPayload}>
+                  {copyPayload}
+                </span>
               </div>
             </>
           )}
@@ -504,32 +323,12 @@ export function CommandMenu({
 function CommandMenuItem({
   children,
   className,
-  onHighlight,
   ...props
-}: React.ComponentProps<typeof CommandItem> & {
-  onHighlight?: () => void
-  "data-selected"?: string
-  "aria-selected"?: string
-}) {
-  const ref = React.useRef<HTMLDivElement>(null)
-
-  useMutationObserver(ref, (mutations) => {
-    mutations.forEach((mutation) => {
-      if (
-        mutation.type === "attributes" &&
-        mutation.attributeName === "aria-selected" &&
-        ref.current?.getAttribute("aria-selected") === "true"
-      ) {
-        onHighlight?.()
-      }
-    })
-  })
-
+}: React.ComponentProps<typeof CommandItem>) {
   return (
     <CommandItem
-      ref={ref}
       className={cn(
-        "h-9 rounded-md border border-transparent px-3! font-medium data-[selected=true]:border-input data-[selected=true]:bg-input/50",
+        "h-9 rounded-md border border-transparent px-3! font-medium data-highlighted:border-input data-highlighted:bg-input/50",
         className
       )}
       {...props}
@@ -595,6 +394,8 @@ function SearchResults({
       heading="Search Results"
     >
       {uniqueResults.map((item) => {
+        const parts = item.content.split(/<mark>([\s\S]*?)<\/mark>/g)
+        const label = parts.join("")
         return (
           <CommandItem
             key={item.id}
@@ -603,11 +404,24 @@ function SearchResults({
               router.push(item.url)
               setOpen(false)
             }}
-            className="h-9 rounded-md border border-transparent px-3! font-normal data-[selected=true]:border-input data-[selected=true]:bg-input/50"
-            keywords={[item.content]}
-            value={`${item.content} ${item.type}`}
+            className="h-9 rounded-md border border-transparent px-3! font-normal data-highlighted:border-input data-highlighted:bg-input/50"
+            keywords={[label]}
+            value={`${label} ${item.type}`}
           >
-            <div className="line-clamp-1 text-sm">{item.content}</div>
+            <div className="line-clamp-1 text-sm">
+              {parts.map((part, index) =>
+                index % 2 ? (
+                  <mark
+                    key={index}
+                    className="bg-transparent font-semibold text-inherit"
+                  >
+                    {part}
+                  </mark>
+                ) : (
+                  part
+                )
+              )}
+            </div>
           </CommandItem>
         )
       })}

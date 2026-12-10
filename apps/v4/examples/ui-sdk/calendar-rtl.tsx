@@ -6,6 +6,7 @@ import {
   useTranslation,
   type Translations,
 } from "@/components/language-selector"
+import { BrowserExample } from "@/styles/ui-sdk-vega/components/browser-example"
 import { Calendar } from "@/styles/ui-sdk-vega/ui-rtl/calendar"
 
 const translations: Translations = {
@@ -27,14 +28,16 @@ export function CalendarRtl() {
   const { dir, language } = useTranslation(translations, "ar")
 
   return (
-    <Calendar
-      mode="single"
-      deselectable
-      defaultValue={todayDate()}
-      className="rounded-lg border [--cell-size:--spacing(9)]"
-      captionLayout="dropdown"
-      dir={dir}
-      locale={language}
-    />
+    <BrowserExample fallbackClassName="h-80 w-70">
+      <Calendar
+        mode="single"
+        deselectable
+        defaultValue={todayDate()}
+        className="rounded-lg border [--cell-size:--spacing(9)]"
+        captionLayout="dropdown"
+        dir={dir}
+        locale={language}
+      />
+    </BrowserExample>
   )
 }

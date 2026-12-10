@@ -32,7 +32,10 @@ export function InputGroupWithKbd() {
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-kbd-23" />
+          <InputGroupInput
+            aria-label="Keyboard shortcut example"
+            id="input-kbd-23"
+          />
           <InputGroupAddon align="inline-end">
             <Kbd>⌘K</Kbd>
           </InputGroupAddon>

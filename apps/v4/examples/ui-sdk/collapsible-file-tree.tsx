@@ -77,11 +77,11 @@ export function CollapsibleFileTree() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="group w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
+                className="group/disclosure w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
               />
             }
           >
-            <ChevronRightIcon className="transition-transform group-data-[state=open]:rotate-90" />
+            <ChevronRightIcon className="transition-transform group-aria-expanded/disclosure:rotate-90" />
             <FolderIcon />
             {fileItem.name}
           </CollapsibleTrigger>

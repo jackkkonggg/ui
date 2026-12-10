@@ -1,3 +1,7 @@
+## Vega typography
+
+Follow the [web typography rules](content/docs/(root)/typography-rules.mdx) when adding docs, examples, or components. Apply `data-vega-type` to the semantic element. Write artwork stamps in sentence case and give them the `tag` role, which renders the capitals. When syncing Vega’s type tokens, review the guide against `TYPOGRAPHY.md` in the source Vega checkout.
+
 <!-- BEGIN:nextjs-agent-rules -->
 
 ## This is NOT the Next.js you know

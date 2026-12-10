@@ -102,7 +102,7 @@ export default function FormRhfSelect() {
                   </FieldContent>
                   <Select
                     name={field.name}
-                    value={field.value}
+                    value={field.value || null}
                     onValueChange={field.onChange}
                   >
                     <SelectTrigger
@@ -112,7 +112,7 @@ export default function FormRhfSelect() {
                     >
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger>
+                    <SelectContent>
                       <SelectItem value="auto">Auto</SelectItem>
                       <SelectSeparator />
                       {spokenLanguages.map((language) => (

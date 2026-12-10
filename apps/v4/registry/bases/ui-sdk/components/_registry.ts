@@ -10,6 +10,10 @@ export const components: Registry["items"] = [
         path: "components/example.tsx",
         type: "registry:component",
       },
+      {
+        path: "components/browser-example.tsx",
+        type: "registry:component",
+      },
     ],
   },
 ]

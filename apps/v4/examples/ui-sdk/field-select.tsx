@@ -13,7 +13,6 @@ import {
 } from "@/styles/ui-sdk-vega/ui/select"
 
 const items = [
-  { label: "Choose department", value: null },
   { label: "Engineering", value: "engineering" },
   { label: "Design", value: "design" },
   { label: "Marketing", value: "marketing" },
@@ -27,10 +26,10 @@ const items = [
 export default function FieldSelect() {
   return (
     <Field className="w-full max-w-xs">
-      <FieldLabel>Department</FieldLabel>
+      <FieldLabel htmlFor="field-select-department">Department</FieldLabel>
       <Select items={items}>
-        <SelectTrigger>
-          <SelectValue />
+        <SelectTrigger id="field-select-department">
+          <SelectValue placeholder="Choose department" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>

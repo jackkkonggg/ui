@@ -15,9 +15,9 @@ export default function FieldSelect() {
   return (
     <div className="w-full max-w-md">
       <Field>
-        <FieldLabel>Department</FieldLabel>
+        <FieldLabel htmlFor="field-select-department">Department</FieldLabel>
         <Select>
-          <SelectTrigger>
+          <SelectTrigger id="field-select-department">
             <SelectValue placeholder="Choose department" />
           </SelectTrigger>
           <SelectContent>

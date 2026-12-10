@@ -20,15 +20,14 @@ export function SelectGroups() {
     { label: "Broccoli", value: "broccoli" },
     { label: "Spinach", value: "spinach" },
   ]
-  const allItems = [
-    { label: "Select a fruit", value: null },
-    ...fruits,
-    ...vegetables,
-  ]
+  const allItems = [...fruits, ...vegetables]
   return (
     <Select items={allItems}>
-      <SelectTrigger className="w-full max-w-48">
-        <SelectValue />
+      <SelectTrigger
+        aria-label="Fruit or vegetable"
+        className="w-full max-w-48"
+      >
+        <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

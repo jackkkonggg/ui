@@ -1,11 +1,12 @@
 import { readFile, writeFile } from "node:fs/promises"
-import { convert } from "@asamuzakjp/css-color"
+import { convert, utils } from "@asamuzakjp/css-color"
 import postcss from "postcss"
 
 const app = new URL("../../apps/v4/", import.meta.url)
 const read = (path) => readFile(new URL(path, app), "utf8")
-const [themeCss, fontCss, metrics] = await Promise.all([
+const [themeCss, motionCss, fontCss, metrics] = await Promise.all([
   read("registry/styles/vega-theme.css"),
+  read("registry/styles/vega-motion-controls.css"),
   read("app/vega-fonts.css"),
   read("lib/vega-typography.json").then(JSON.parse),
 ])
@@ -37,7 +38,7 @@ function colorValues(properties) {
 }
 
 function dimension(value, unit) {
-  const match = /^(-?(?:\d+\.)?\d+)(px|rem|em)$/.exec(value)
+  const match = /^(-?(?:\d+\.)?\d+)(px|rem|em|ms)$/.exec(value)
   if (!match || !unit.includes(match[2])) {
     throw new Error(`Unexpected dimension: ${value}`)
   }
@@ -49,6 +50,16 @@ const dark = { ...light, ...customProperties(themeCss, ".dark") }
 if (light["--radius"] !== dark["--radius"]) {
   throw new Error("The public radius token must be shared by both color modes")
 }
+const radiusRules = postcss.parse(themeCss)
+const radii = {}
+radiusRules.walkAtRules("theme", (rule) => {
+  rule.walkDecls(/^--radius-/, ({ prop, value }) => {
+    const resolved = utils.cssVar(value, { customProperty: light })
+    radii[prop.slice("--radius-".length)] = dimension(utils.cssCalc(resolved), [
+      "px",
+    ])
+  })
+})
 const faces = customProperties(fontCss, ":root")
 const mono = JSON.parse(faces["--font-ibm-plex-mono"])
 const sans = metrics.roles.find((role) => role.name === "body").family
@@ -72,9 +83,17 @@ const roles = Object.fromEntries(
     },
   ])
 )
+const motion = customProperties(motionCss, ":root")
 const values = {
+  motionDuration: Object.fromEntries(
+    ["press", "snap", "release", "ui"].map((name) => [
+      name,
+      dimension(motion[`--vega-motion-${name}`], ["ms"]),
+    ])
+  ),
   colors: { light: colorValues(light), dark: colorValues(dark) },
   radius: dimension(light["--radius"], ["px"]),
+  radii,
   fontFamilies: { sans, mono },
   breakpoints: Object.fromEntries(
     Object.entries(metrics.breakpoints).map(([name, value]) => [
@@ -120,8 +139,10 @@ export interface TextStyle {
   textTransform: TextTransform
   fontVariant: ("tabular-nums" | "proportional-nums")[]
 }
+export const motionDuration: Readonly<Record<${names(values.motionDuration)}, number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
 export const radius: number
+export const radii: Readonly<Record<${names(values.radii)}, number>>
 export const fontFamilies: Readonly<{ sans: string; mono: string }>
 export const breakpoints: Readonly<{ medium: number; large: number }>
 export const typography: Readonly<Record<TypeRole, TypeMetrics>>

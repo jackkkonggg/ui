@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import Link from "next/link"
 import { WarningCircleIcon as IconAlertCircle } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
@@ -120,26 +119,7 @@ export function ComponentPreviewTabs({
           className="relative overflow-hidden **:data-[slot=copy-button]:right-4 **:data-[slot=copy-button]:hidden data-[mobile-code-visible=true]:**:data-[slot=copy-button]:flex [&_[data-rehype-pretty-code-figure]]:m-0! [&_[data-rehype-pretty-code-figure]]:rounded-t-none [&_[data-rehype-pretty-code-figure]]:border-t [&_pre]:max-h-72"
         >
           {isMobileCodeVisible ? (
-            <>
-              {direction === "rtl" && (
-                <div className="relative z-10 no-scrollbar overflow-x-auto border-t bg-code p-6 font-mono text-sm text-muted-foreground">
-                  <pre>{`// You will notice this example uses dir and data-lang attributes.
-// This is because this site is not RTL by default.
-// In your application, you won't need these.`}</pre>
-                  <span>
-                    {"// See the "}
-                    <Link
-                      href="/docs/rtl"
-                      className="underline underline-offset-4"
-                    >
-                      RTL guide
-                    </Link>
-                    {" for more information."}
-                  </span>
-                </div>
-              )}
-              {source}
-            </>
+            source
           ) : (
             <div className="relative">
               {sourcePreview}

@@ -4,6 +4,7 @@ import * as React from "react"
 import Script from "next/script"
 import { cn } from "cn"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { useIsMobile } from "@/hooks/use-mobile"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
@@ -178,10 +179,8 @@ export function OpenPresetScript() {
               document.addEventListener('keydown', function(e) {
                 if (e.key === 'o' && !e.shiftKey && !e.metaKey && !e.ctrlKey && !e.altKey) {
                   if (
-                    (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                    e.target instanceof HTMLInputElement ||
-                    e.target instanceof HTMLTextAreaElement ||
-                    e.target instanceof HTMLSelectElement
+                    e.target instanceof HTMLElement &&
+                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                   ) {
                     return;
                   }

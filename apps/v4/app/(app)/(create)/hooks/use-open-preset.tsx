@@ -3,17 +3,10 @@
 import * as React from "react"
 import useSWR from "swr"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
+
 const OPEN_PRESET_KEY = "create:open-preset-open"
 export const OPEN_PRESET_FORWARD_TYPE = "open-preset-forward"
-
-function isEditableTarget(target: EventTarget | null) {
-  return (
-    (target instanceof HTMLElement && target.isContentEditable) ||
-    target instanceof HTMLInputElement ||
-    target instanceof HTMLTextAreaElement ||
-    target instanceof HTMLSelectElement
-  )
-}
 
 export function useOpenPreset() {
   const { data: open = false, mutate: setOpenData } = useSWR<boolean>(
@@ -42,7 +35,7 @@ export function useOpenPreset() {
         !e.ctrlKey &&
         !e.altKey
       ) {
-        if (isEditableTarget(e.target)) {
+        if (isShortcutInput(e.target)) {
           return
         }
 

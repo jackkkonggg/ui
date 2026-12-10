@@ -200,6 +200,7 @@ function InputGroupWithAddons() {
             <InputGroupAddon align="inline-end">
               <StarIcon />
               <InputGroupButton
+                aria-label="Copy"
                 size="icon-xs"
                 onClick={() => toast("Copied to clipboard")}
               >
@@ -256,35 +257,48 @@ function InputGroupWithButtons() {
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-14" />
+            <InputGroupInput
+              aria-label="Outline button example"
+              id="input-button-14"
+            />
             <InputGroupAddon>
               <InputGroupButton variant="outline">Outline</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-15" />
+            <InputGroupInput
+              aria-label="Secondary button example"
+              id="input-button-15"
+            />
             <InputGroupAddon>
               <InputGroupButton variant="secondary">Secondary</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-16" />
+            <InputGroupInput
+              aria-label="Button addon example"
+              id="input-button-16"
+            />
             <InputGroupAddon align="inline-end">
               <InputGroupButton variant="secondary">Button</InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-17" />
+            <InputGroupInput aria-label="Text to copy" id="input-button-17" />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton size="icon-xs">
+              <InputGroupButton aria-label="Copy" size="icon-xs">
                 <CopyIcon />
               </InputGroupButton>
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-button-18" />
+            <InputGroupInput aria-label="Text to delete" id="input-button-18" />
             <InputGroupAddon align="inline-end">
-              <InputGroupButton variant="secondary" size="icon-xs">
+              <InputGroupButton
+                aria-label="Delete"
+                variant="secondary"
+                size="icon-xs"
+              >
                 <TrashIcon />
               </InputGroupButton>
             </InputGroupAddon>
@@ -367,7 +381,11 @@ function InputGroupWithTooltip({
           <InputGroup>
             <Popover>
               <PopoverTrigger render={<InputGroupAddon />}>
-                <InputGroupButton variant="secondary" size="icon-xs">
+                <InputGroupButton
+                  aria-label="More information"
+                  variant="secondary"
+                  size="icon-xs"
+                >
                   <InfoIcon />
                 </InputGroupButton>
               </PopoverTrigger>
@@ -383,9 +401,13 @@ function InputGroupWithTooltip({
             <InputGroupAddon className="pl-1 text-muted-foreground">
               https://
             </InputGroupAddon>
-            <InputGroupInput id="input-secure-19" />
+            <InputGroupInput
+              aria-label="Website address"
+              id="input-secure-19"
+            />
             <InputGroupAddon align="inline-end">
               <InputGroupButton
+                aria-label="Favorite"
                 size="icon-xs"
                 onClick={() => toast("Added to favorites")}
               >
@@ -431,7 +453,10 @@ function InputGroupWithKbd() {
             </InputGroupAddon>
           </InputGroup>
           <InputGroup>
-            <InputGroupInput id="input-kbd-23" />
+            <InputGroupInput
+              aria-label="Keyboard shortcut example"
+              id="input-kbd-23"
+            />
             <InputGroupAddon align="inline-end">
               <Kbd>⌘K</Kbd>
             </InputGroupAddon>
@@ -720,10 +745,18 @@ function InputGroupTextareaExamples() {
                 <CodeIcon />
                 script.js
               </InputGroupText>
-              <InputGroupButton size="icon-xs" className="ml-auto">
+              <InputGroupButton
+                aria-label="Refresh"
+                size="icon-xs"
+                className="ml-auto"
+              >
                 <ArrowClockwiseIcon />
               </InputGroupButton>
-              <InputGroupButton size="icon-xs" variant="ghost">
+              <InputGroupButton
+                aria-label="Copy"
+                size="icon-xs"
+                variant="ghost"
+              >
                 <CopyIcon />
               </InputGroupButton>
             </InputGroupAddon>

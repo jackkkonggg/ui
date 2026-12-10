@@ -4,7 +4,7 @@ import { Skeleton } from "@/styles/ui-sdk-vega/ui/skeleton"
 export function QrConnect() {
   return (
     <Card>
-      <CardContent className="flex justify-center pt-6">
+      <CardContent className="items-center pt-6">
         <Skeleton className="size-44 rounded-xl" />
       </CardContent>
       <CardHeader className="items-center gap-2 text-center">

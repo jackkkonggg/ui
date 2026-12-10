@@ -1,6 +1,6 @@
 import * as React from "react"
 
-import { getRegistryComponent } from "@/lib/registry"
+import { getDemoComponent, getRegistryComponent } from "@/lib/registry"
 import { ComponentPreviewTabs } from "@/components/component-preview-tabs"
 import { ComponentSource } from "@/components/component-source"
 
@@ -57,7 +57,8 @@ export function ComponentPreview({
     return content
   }
 
-  const Component = getRegistryComponent(name, styleName)
+  const Component =
+    getDemoComponent(name, styleName) ?? getRegistryComponent(name, styleName)
 
   if (!Component) {
     return (

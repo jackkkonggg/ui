@@ -11,7 +11,7 @@
   "files": [
     {
       "path": "examples/button-as-child.tsx",
-      "content": "import Link from \"next/link\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ButtonAsChild() {\n  return <Button render={<Link href=\"/login\" />}>Login</Button>\n}\n",
+      "content": "import Link from \"next/link\"\n\nimport { Button } from \"@/components/ui/button\"\n\nexport default function ButtonAsChild() {\n  return (\n    <Button render={<Link href=\"/examples/authentication\" />}>Login</Button>\n  )\n}\n",
       "type": "registry:example",
       "target": "@components/examples/button-as-child.tsx"
     }

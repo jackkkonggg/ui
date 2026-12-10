@@ -17,6 +17,7 @@ export function SliderControlled() {
         </span>
       </div>
       <Slider
+        thumbLabels={["Minimum temperature", "Maximum temperature"]}
         id="slider-demo-temperature"
         value={value}
         onValueChange={(value) => setValue(value as number[])}

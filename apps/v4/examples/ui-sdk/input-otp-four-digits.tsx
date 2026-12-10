@@ -8,7 +8,7 @@ import {
 
 export function InputOTPFourDigits() {
   return (
-    <InputOTP maxLength={4} pattern="digits">
+    <InputOTP aria-label="Verification code" maxLength={4} pattern="digits">
       <InputOTPGroup>
         <InputOTPSlot index={0} />
         <InputOTPSlot index={1} />

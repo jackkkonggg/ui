@@ -102,7 +102,7 @@ export default function FormFormischSelect() {
                     )}
                   </FieldContent>
                   <Select
-                    value={field.input ?? ""}
+                    value={field.input || null}
                     onValueChange={(value) => field.onChange(value ?? "")}
                   >
                     <SelectTrigger
@@ -112,7 +112,7 @@ export default function FormFormischSelect() {
                     >
                       <SelectValue placeholder="Select" />
                     </SelectTrigger>
-                    <SelectContent alignItemWithTrigger>
+                    <SelectContent>
                       <SelectItem value="auto">Auto</SelectItem>
                       <SelectSeparator />
                       {spokenLanguages.map((language) => (

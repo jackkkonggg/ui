@@ -48,7 +48,7 @@ export function ChartRadarGridFill() {
       <CardContent className="pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-w-[250px]"
         >
           <RadarChart data={chartData}>
             <ChartTooltip
@@ -56,7 +56,10 @@ export function ChartRadarGridFill() {
               content={<ChartTooltipContent hideLabel />}
             />
             <PolarGrid className="fill-(--color-desktop) opacity-20" />
-            <PolarAngleAxis dataKey="month" />
+            <PolarAngleAxis
+              dataKey="month"
+              tickFormatter={(month: string) => month.slice(0, 3)}
+            />
             <Radar
               dataKey="desktop"
               fill="var(--color-desktop)"

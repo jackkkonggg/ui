@@ -21,6 +21,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
 
 export default function AppSidebar() {
@@ -35,7 +36,7 @@ export default function AppSidebar() {
                 className="text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
               >
                 Help
-                <ChevronDownIcon className="ml-auto transition-transform group-data-[state=open]/collapsible:rotate-180" />
+                <ChevronDownIcon className="ml-auto transition-transform group-data-open/collapsible:rotate-180" />
               </SidebarGroupLabel>
               <CollapsibleContent>
                 <SidebarGroupContent>
@@ -59,6 +60,7 @@ export default function AppSidebar() {
           </Collapsible>
         </SidebarContent>
       </Sidebar>
+      <SidebarTrigger className="m-2 md:hidden" />
     </SidebarProvider>
   )
 }

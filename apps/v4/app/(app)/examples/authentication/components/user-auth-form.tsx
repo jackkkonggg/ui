@@ -41,6 +41,7 @@ export function UserAuthForm({
               id="email"
               placeholder="name@example.com"
               type="email"
+              required
               autoCapitalize="none"
               autoComplete="email"
               autoCorrect="off"
@@ -48,7 +49,7 @@ export function UserAuthForm({
             />
           </Field>
           <Field>
-            <Button disabled={isLoading}>
+            <Button type="submit" disabled={isLoading}>
               {isLoading && <Spinner />}
               Sign In with Email
             </Button>

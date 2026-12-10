@@ -20,7 +20,11 @@ export function UserNav() {
     <DropdownMenu>
       <DropdownMenuTrigger
         render={
-          <Button variant="ghost" className="relative h-8 w-8 rounded-full" />
+          <Button
+            aria-label="Account menu"
+            variant="ghost"
+            className="relative h-8 w-8 rounded-full"
+          />
         }
       >
         <Avatar className="h-9 w-9">

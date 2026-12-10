@@ -471,7 +471,7 @@ const chartData = [
 
 A chart tooltip contains a label, name, indicator and value. You can use a combination of these to customize your tooltip.
 
-<ComponentPreview styleName="ui-sdk-vega" name="chart-tooltip" hideCode />
+<ComponentPreview styleName="ui-sdk-vega" name="chart-tooltip" previewClassName="h-auto min-h-72 px-4 sm:px-10" hideCode />
 
 You can turn on/off any of these using the `hideLabel`, `hideIndicator` props and customize the indicator style using the `indicator` prop.
 
@@ -589,14 +589,3 @@ This prop adds keyboard access and screen reader support to your charts.
 ```tsx title="components/example-chart.tsx"
 <LineChart accessibilityLayer />
 ```
-
-## RTL
-
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
-
-<ComponentPreview
-  styleName="ui-sdk-vega"
-  name="chart-rtl"
-  direction="rtl"
-  previewClassName="h-92"
-/>

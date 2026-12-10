@@ -12,7 +12,7 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
 1. **Try the settings example**
 
-   Open Settings under Examples. Change the provider name and playback language. Clear the name or enter spaces to see the field error. Enter a valid name, save, then cancel. Open the confirmation again, apply the change, and reload.
+   Open Settings under Blocks. Change the provider name and playback language. Clear the name or enter spaces to see the field error. Enter a valid name, save, then cancel. Open the confirmation again, apply the change, and reload.
 
    **Done when** Save requires a valid name, Cancel keeps the draft, Confirm applies the trimmed name and language, and a refresh restores the saved pair in the same browser.
 
@@ -26,15 +26,15 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
 3. **Keep a portable source for theme values**
 
-   Generate `@jackkkonggg/vega-tokens` from the fork’s theme CSS, font declarations, and synced Vega typography. Its exports cover light and dark colors, the numeric default radius, both font families, and 22 responsive text roles. The registry embeds the web CSS so a consumer can install a component directly.
+   Generate `@jackkkonggg/vega-tokens` from the fork’s theme CSS, font declarations, and synced Vega typography. Its exports cover light and dark colors, the numeric default radius, both font families, and the synced web text roles. The registry embeds the web CSS so a consumer can install a component directly.
 
    **Done when** regeneration leaves the exports current, both palettes contain the same roles, and an isolated consumer imports a packed copy with zero runtime dependencies. Keep browser storage, web fonts, and CSS application in the web layer.
 
 4. **Check type, radius, and inheritance**
 
-   Open Appearance, change Onest to Manrope, and try corner radii of 0 and 12 px. Compare body text, a button, and an open popup. Reload, visit Typography, and inspect a role and a supported font feature. Restore original Onest for the baseline. Code samples use IBM Plex Mono.
+   Inspect a badge (4px), a button (6px), and an open popup (8px). Visit Typography to compare a heading in original Onest with a metadata specimen in IBM Plex Mono. Check their weight, letter spacing, and responsive sizes, then try a feature in the Onest playground.
 
-   **Done when** the chosen font and radius survive reload, the same choices reach page content and overlay controls, and specimens explain the features available in each font. Test at phone width and with a desktop keyboard.
+   **Done when** the fixed fonts and corner sizes hold after reload, and changing a playground feature affects only its specimen. Test at phone width and with a desktop keyboard.
 
 ## Catalog · Components, charts, and blocks
 

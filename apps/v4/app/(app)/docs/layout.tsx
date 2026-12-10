@@ -1,4 +1,4 @@
-import { source } from "@/lib/source"
+import { docsNavigation } from "@/lib/source"
 import { DocsSidebar } from "@/components/docs-sidebar"
 import { SidebarProvider } from "@/styles/ui-sdk-vega/ui/sidebar"
 
@@ -17,7 +17,7 @@ export default function DocsLayout({
           } as React.CSSProperties
         }
       >
-        <DocsSidebar tree={source.pageTree} />
+        <DocsSidebar groups={docsNavigation} />
         <div className="h-full w-full">{children}</div>
       </SidebarProvider>
     </div>

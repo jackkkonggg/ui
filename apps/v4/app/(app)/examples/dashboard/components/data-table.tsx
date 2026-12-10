@@ -308,7 +308,7 @@ const columns = columnHelper.columns([
           render={
             <Button
               variant="ghost"
-              className="flex size-8 text-muted-foreground data-[state=open]:bg-muted"
+              className="flex size-8 text-muted-foreground aria-expanded:bg-muted"
               size="icon"
             />
           }
@@ -487,7 +487,7 @@ export function DataTable({
           </DropdownMenu>
           <Button variant="outline" size="sm">
             <IconPlus />
-            <span className="hidden lg:inline">Add Section</span>
+            <span className="sr-only lg:not-sr-only">Add Section</span>
           </Button>
         </div>
       </div>

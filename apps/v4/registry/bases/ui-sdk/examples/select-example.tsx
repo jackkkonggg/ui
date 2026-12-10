@@ -51,7 +51,6 @@ export default function SelectExample() {
 
 function SelectBasic() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -61,8 +60,8 @@ function SelectBasic() {
   return (
     <Example title="Basic">
       <Select items={items}>
-        <SelectTrigger>
-          <SelectValue />
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -80,18 +79,20 @@ function SelectBasic() {
 
 function SelectSides() {
   const items = [
-    { label: "Select", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
   ]
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title="Sides" containerClassName="col-span-full">
       <div className="flex flex-wrap justify-center gap-2">
         {(["start", "left", "top", "bottom", "right", "end"] as const).map(
           (side) => (
             <Select key={side} items={items}>
-              <SelectTrigger className="w-28 capitalize">
+              <SelectTrigger
+                aria-label={`Fruit (${side})`}
+                className="w-28 capitalize"
+              >
                 <SelectValue placeholder={side.replace("-", " ")} />
               </SelectTrigger>
               <SelectContent side={side} alignItemWithTrigger={false}>
@@ -127,7 +128,7 @@ function SelectWithIcons() {
       <div className="flex flex-col gap-4">
         {(["sm", "default"] as const).map((size) => (
           <Select key={size} items={items} placeholder="Chart Type">
-            <SelectTrigger size={size}>
+            <SelectTrigger aria-label="Chart type" size={size}>
               <SelectValue>
                 {(state) =>
                   state.placeholder ? (
@@ -169,16 +170,12 @@ function SelectWithGroups() {
     { label: "Broccoli", value: "broccoli" },
     { label: "Spinach", value: "spinach" },
   ]
-  const allItems = [
-    { label: "Select a fruit", value: null },
-    ...fruits,
-    ...vegetables,
-  ]
+  const allItems = [...fruits, ...vegetables]
   return (
     <Example title="With Groups & Labels">
       <Select items={allItems}>
-        <SelectTrigger>
-          <SelectValue />
+        <SelectTrigger aria-label="Fruit or vegetable">
+          <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -206,7 +203,6 @@ function SelectWithGroups() {
 
 function SelectLargeList() {
   const items = [
-    { label: "Select an item", value: null },
     ...Array.from({ length: 100 }).map((_, i) => ({
       label: `Item ${i}`,
       value: `item-${i}`,
@@ -215,8 +211,8 @@ function SelectLargeList() {
   return (
     <Example title="Large List">
       <Select items={items}>
-        <SelectTrigger>
-          <SelectValue />
+        <SelectTrigger aria-label="Item">
+          <SelectValue placeholder="Select an item" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -234,7 +230,6 @@ function SelectLargeList() {
 
 function SelectSizes() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -243,8 +238,8 @@ function SelectSizes() {
     <Example title="Sizes">
       <div className="flex flex-col gap-4">
         <Select items={items}>
-          <SelectTrigger size="sm">
-            <SelectValue />
+          <SelectTrigger aria-label="Fruit" size="sm">
+            <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -257,8 +252,8 @@ function SelectSizes() {
           </SelectContent>
         </Select>
         <Select items={items}>
-          <SelectTrigger size="default">
-            <SelectValue />
+          <SelectTrigger aria-label="Fruit" size="default">
+            <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
@@ -277,7 +272,6 @@ function SelectSizes() {
 
 function SelectWithButton() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -287,8 +281,8 @@ function SelectWithButton() {
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
           <Select items={items}>
-            <SelectTrigger size="sm">
-              <SelectValue />
+            <SelectTrigger aria-label="Fruit" size="sm">
+              <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -306,8 +300,8 @@ function SelectWithButton() {
         </div>
         <div className="flex items-center gap-2">
           <Select items={items}>
-            <SelectTrigger>
-              <SelectValue />
+            <SelectTrigger aria-label="Fruit">
+              <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -328,7 +322,6 @@ function SelectWithButton() {
 
 function SelectItemAligned() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -338,8 +331,8 @@ function SelectItemAligned() {
   return (
     <Example title="Item Aligned">
       <Select items={items}>
-        <SelectTrigger>
-          <SelectValue />
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent alignItemWithTrigger={true}>
           <SelectGroup>
@@ -361,7 +354,6 @@ function SelectItemAligned() {
 
 function SelectDisabled() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -371,8 +363,8 @@ function SelectDisabled() {
   return (
     <Example title="Disabled">
       <Select items={items} disabled>
-        <SelectTrigger>
-          <SelectValue />
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>
@@ -420,7 +412,7 @@ function SelectMultiple() {
   return (
     <Example title="Multiple Selection">
       <Select items={items} multiple defaultValue={[]}>
-        <SelectTrigger className="w-72">
+        <SelectTrigger aria-label="Fruits" className="w-72">
           <SelectValue>
             {({ value }) => {
               const values = value as string[]
@@ -450,7 +442,6 @@ function SelectMultiple() {
 
 function SelectInDialog() {
   const items = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Blueberry", value: "blueberry" },
@@ -471,8 +462,8 @@ function SelectInDialog() {
             </DialogDescription>
           </DialogHeader>
           <Select items={items}>
-            <SelectTrigger>
-              <SelectValue />
+            <SelectTrigger aria-label="Fruit">
+              <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>

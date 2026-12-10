@@ -103,11 +103,11 @@ function CollapsibleFileTree() {
               <Button
                 variant="ghost"
                 size="sm"
-                className="group w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
+                className="group/disclosure w-full justify-start transition-none hover:bg-accent hover:text-accent-foreground"
               />
             }
           >
-            <CaretRightIcon className="transition-transform group-data-[state=open]:rotate-90" />
+            <CaretRightIcon className="transition-transform group-aria-expanded/disclosure:rotate-90" />
             <FolderIcon />
             {fileItem.name}
           </CollapsibleTrigger>
@@ -200,6 +200,7 @@ function CollapsibleSettings() {
               </CollapsibleContent>
             </FieldGroup>
             <CollapsibleTrigger
+              aria-label="Additional radius settings"
               render={<Button variant="outline" size="icon" />}
             >
               {isOpen ? <MinusIcon /> : <PlusIcon />}

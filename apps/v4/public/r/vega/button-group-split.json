@@ -12,7 +12,7 @@
   "files": [
     {
       "path": "examples/button-group-split.tsx",
-      "content": "import { PlusIcon as IconPlus } from \"@phosphor-icons/react/ssr\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  ButtonGroup,\n  ButtonGroupSeparator,\n} from \"@/components/ui/button-group\"\n\nexport default function ButtonGroupSplit() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"secondary\">Button</Button>\n      <ButtonGroupSeparator />\n      <Button size=\"icon\" variant=\"secondary\">\n        <IconPlus />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
+      "content": "import { PlusIcon as IconPlus } from \"@phosphor-icons/react/ssr\"\n\nimport { Button } from \"@/components/ui/button\"\nimport {\n  ButtonGroup,\n  ButtonGroupSeparator,\n} from \"@/components/ui/button-group\"\n\nexport default function ButtonGroupSplit() {\n  return (\n    <ButtonGroup>\n      <Button variant=\"secondary\">Button</Button>\n      <ButtonGroupSeparator />\n      <Button aria-label=\"Add\" size=\"icon\" variant=\"secondary\">\n        <IconPlus />\n      </Button>\n    </ButtonGroup>\n  )\n}\n",
       "type": "registry:example",
       "target": "@components/examples/button-group-split.tsx"
     }

@@ -1,6 +1,7 @@
 "use client"
 
 import { CopyIcon, PlusIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -42,7 +43,11 @@ export function InviteTeam() {
             { email: "sam@example.com", role: "Viewer" },
           ].map((invite) => (
             <div key={invite.email} className="flex items-center gap-2">
-              <Input defaultValue={invite.email} className="flex-1" />
+              <Input
+                aria-label="Invitee email"
+                defaultValue={invite.email}
+                className="flex-1"
+              />
               <Select
                 items={[
                   { label: "Admin", value: "admin" },
@@ -51,7 +56,10 @@ export function InviteTeam() {
                 ]}
                 defaultValue={invite.role.toLowerCase()}
               >
-                <SelectTrigger className="w-24">
+                <SelectTrigger
+                  aria-label={`Role for ${invite.email}`}
+                  className="w-24"
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent alignItemWithTrigger={false} align="end">

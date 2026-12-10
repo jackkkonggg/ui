@@ -28,6 +28,7 @@ import {
   SidebarMenu,
   SidebarMenuButton,
   SidebarMenuItem,
+  useSidebar,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
 import { NavDocuments } from "@/app/(app)/examples/dashboard/components/nav-documents"
 import { NavMain } from "@/app/(app)/examples/dashboard/components/nav-main"
@@ -152,8 +153,14 @@ const data = {
 }
 
 export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
+  const { isMobile } = useSidebar()
+
   return (
-    <Sidebar collapsible="none" className="h-auto border-r" {...props}>
+    <Sidebar
+      collapsible={isMobile ? "offcanvas" : "none"}
+      className="h-auto border-r"
+      {...props}
+    >
       <SidebarHeader className="border-b">
         <SidebarMenu>
           <SidebarMenuItem>

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/lib/metadata"
 import { SidebarInset, SidebarProvider } from "@/styles/ui-sdk-vega/ui/sidebar"
 import { AppSidebar } from "@/app/(app)/examples/dashboard/components/app-sidebar"
 import { ChartAreaInteractive } from "@/app/(app)/examples/dashboard/components/chart-area-interactive"
@@ -6,6 +7,13 @@ import { SectionCards } from "@/app/(app)/examples/dashboard/components/section-
 import { SiteHeader } from "@/app/(app)/examples/dashboard/components/site-header"
 
 import data from "./data.json"
+
+export const metadata = pageMetadata({
+  path: "/examples/dashboard",
+  title: "Dashboard",
+  description:
+    "A Vega dashboard with a collapsible sidebar, summary cards, an interactive chart, and a data table.",
+})
 
 export default function Page() {
   return (

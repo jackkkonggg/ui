@@ -437,7 +437,7 @@ function CodeBlockTypeset() {
 
   return (
     <Example title="Typeset">
-      <div className="typeset max-w-2xl">
+      <div className="typeset w-full max-w-2xl">
         <h3>Stream a response</h3>
         <p>
           Create a route handler that calls <code>streamText</code> and returns

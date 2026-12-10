@@ -4,8 +4,8 @@ import { cn } from "cn"
 import { useMediaQuery } from "@/hooks/use-media-query"
 import { ChartCopyButton } from "@/components/chart-copy-button"
 import { type Chart } from "@/components/chart-display"
+import { CopyInstallCommand } from "@/components/copy-install-command"
 import { getIconForLanguageExtension } from "@/components/icons"
-import { OpenInV0Button } from "@/components/open-in-v0-button"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Drawer,
@@ -54,18 +54,18 @@ export function ChartCodeViewer({
           className="mt-0 flex h-auto min-w-0 flex-1 flex-col overflow-hidden"
         >
           <figcaption
-            className="flex h-12 shrink-0 items-center gap-2 border-b py-2 pr-2 pl-4 text-foreground [&>svg]:size-4 [&>svg]:text-foreground [&>svg]:opacity-70"
+            className="flex min-h-12 shrink-0 flex-wrap items-center gap-2 border-b py-2 pr-2 pl-4 text-foreground [&>svg]:size-4 [&>svg]:text-foreground [&>svg]:opacity-70"
             data-language="tsx"
           >
             {getIconForLanguageExtension("tsx")}
             {chart.name}
             <div className="ml-auto flex items-center gap-2">
+              <CopyInstallCommand name={chart.name} />
               <ChartCopyButton
                 event="copy_chart_code"
                 name={chart.name}
                 code={chart.files?.[0]?.content ?? ""}
               />
-              <OpenInV0Button name={chart.name} className="rounded-sm" />
             </div>
           </figcaption>
           <div

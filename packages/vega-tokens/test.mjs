@@ -9,6 +9,8 @@ import {
   breakpoints,
   colors,
   fontFamilies,
+  motionDuration,
+  radii,
   radius,
   textStyle,
   typography,
@@ -37,12 +39,43 @@ test("theme aliases and alpha resolve in each mode", async () => {
   assert.equal(`${radius}px`, item.cssVars.light.radius)
 })
 
+test("installed corner sizes use the same three fixed steps as the portable tokens", async () => {
+  const item = JSON.parse(
+    await readFile(
+      new URL("../../apps/v4/public/r/vega/theme.json", import.meta.url)
+    )
+  )
+  assert.deepEqual([radii.sm, radii.md, radii.lg], [4, 6, 8])
+  assert.equal(radii.md, radius)
+  assert.deepEqual([...new Set(Object.values(radii))], [4, 6, 8])
+  for (const [size, value] of Object.entries(radii)) {
+    assert.equal(item.cssVars.theme[`radius-${size}`], `${value}px`)
+  }
+})
+
+test("portable motion durations match the installed component theme", async () => {
+  const theme = JSON.parse(
+    await readFile(
+      new URL("../../apps/v4/public/r/vega/theme.json", import.meta.url)
+    )
+  )
+  const vars = theme.css["@layer vega-motion.controls"][":root"]
+  for (const [name, milliseconds] of Object.entries(motionDuration)) {
+    assert.equal(vars[`--vega-motion-${name}`], `${milliseconds}ms`)
+  }
+})
+
 test("type metrics follow the catalog sizes, tracking, line height and figures", () => {
   assert.equal(fontFamilies.sans, "Onest")
   assert.equal(fontFamilies.mono, "IBM Plex Mono")
   assert.equal(textStyle("body").lineHeight, 24)
   assert.deepEqual(textStyle("numeral").fontVariant, ["tabular-nums"])
-  assert.equal(textStyle("eyebrow").textTransform, "uppercase")
+  assert.equal(textStyle("eyebrow").textTransform, "none")
+  assert.equal(textStyle("display").fontWeight, 700)
+  assert.equal(textStyle("body-sm").letterSpacing, 0)
+  assert.equal(textStyle("reading").textTransform, "uppercase")
+  assert.equal(textStyle("metadata").fontFamily, "IBM Plex Mono")
+  assert.equal(textStyle("numeral-lg").fontWeight, 600)
   assert.equal(textStyle("display", breakpoints.medium - 1).fontSize, 36)
   assert.equal(
     textStyle("display", breakpoints.medium).letterSpacing,
@@ -54,6 +87,14 @@ test("type metrics follow the catalog sizes, tracking, line height and figures",
     const style = textStyle(role)
     assert.ok(style.fontSize > 0 && style.lineHeight > 0)
     assert.ok(Number.isFinite(style.letterSpacing))
+  }
+})
+
+test("roles whose names resemble size suffixes do not introduce breakpoints", () => {
+  for (const name of ["body", "eyebrow", "numeral"]) {
+    assert.equal(typography[name].fontSizeMedium, null)
+    assert.equal(typography[name].fontSizeLarge, null)
+    assert.deepEqual(textStyle(name, breakpoints.large), textStyle(name))
   }
 })
 
@@ -95,11 +136,15 @@ test("a clean consumer imports the packed package using the react-native conditi
         "--conditions=react-native",
         "--input-type=module",
         "-e",
-        'import {colors, textStyle} from "@jackkkonggg/vega-tokens"; console.log(JSON.stringify([colors.dark.sidebar, textStyle("body")]))',
+        'import {colors, radii, textStyle} from "@jackkkonggg/vega-tokens"; console.log(JSON.stringify([colors.dark.sidebar, radii.lg, textStyle("body")]))',
       ],
       { cwd, encoding: "utf8" }
     )
-    assert.deepEqual(JSON.parse(result), [colors.dark.card, textStyle("body")])
+    assert.deepEqual(JSON.parse(result), [
+      colors.dark.card,
+      radii.lg,
+      textStyle("body"),
+    ])
     assert.deepEqual(
       archive.files
         .map((file) => file.path)

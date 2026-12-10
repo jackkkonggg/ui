@@ -5,6 +5,7 @@ import {
   DotsThreeOutlineIcon,
   PlusIcon,
 } from "@phosphor-icons/react/ssr"
+
 import {
   Collapsible,
   CollapsibleContent,
@@ -48,13 +49,17 @@ export function NavWorkspaces({
                   <span>{workspace.name}</span>
                 </SidebarMenuButton>
                 <SidebarMenuAction
+                  aria-label={`Toggle pages in ${workspace.name}`}
                   render={<CollapsibleTrigger />}
                   className="left-2 bg-sidebar-accent text-sidebar-accent-foreground data-open:rotate-90"
                   showOnHover
                 >
                   <CaretRightIcon />
                 </SidebarMenuAction>
-                <SidebarMenuAction showOnHover>
+                <SidebarMenuAction
+                  aria-label={`Add page to ${workspace.name}`}
+                  showOnHover
+                >
                   <PlusIcon />
                 </SidebarMenuAction>
                 <CollapsibleContent>

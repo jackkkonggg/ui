@@ -11,6 +11,8 @@ links:
 
 <ComponentPreview styleName="ui-sdk-vega" name="select-demo" />
 
+Use Vega’s Select for fixed choices on desktop and mobile. For a searchable list, use [Combobox](/docs/components/combobox).
+
 ## Installation
 
 <CodeTabs>
@@ -59,7 +61,6 @@ npm install @ui-sdk/react @ui-sdk/core
 import {
   Select,
   SelectContent,
-  SelectGroup,
   SelectItem,
   SelectTrigger,
   SelectValue,
@@ -78,13 +79,11 @@ const items = [
     <SelectValue placeholder="Theme" />
   </SelectTrigger>
   <SelectContent>
-    <SelectGroup>
-      {items.map((item) => (
-        <SelectItem key={item.value} value={item.value}>
-          {item.label}
-        </SelectItem>
-      ))}
-    </SelectGroup>
+    {items.map((item) => (
+      <SelectItem key={item.value} value={item.value}>
+        {item.label}
+      </SelectItem>
+    ))}
   </SelectContent>
 </Select>
 ```
@@ -111,7 +110,7 @@ Select
 
 ## Align Item With Trigger
 
-Use `alignItemWithTrigger` on `SelectContent` to control whether the selected item aligns with the trigger. When `true` (default), the popup positions so the selected item appears over the trigger. When `false`, the popup aligns to the trigger edge.
+`SelectContent` opens 4px below the trigger, aligned to its starting edge, and flips above when space is limited. Both grouped and ungrouped options have a 4px inset. Set `alignItemWithTrigger` to place the selected option over the trigger when space and input method allow.
 
 <ComponentPreview styleName="ui-sdk-vega" name="select-align-item" />
 
@@ -145,12 +144,6 @@ Add the `data-invalid` attribute to the `Field` component and the `aria-invalid`
 ```
 
 <ComponentPreview styleName="ui-sdk-vega" name="select-invalid" />
-
-## RTL
-
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
-
-<ComponentPreview styleName="ui-sdk-vega" name="select-rtl" direction="rtl" />
 
 ## API Reference
 

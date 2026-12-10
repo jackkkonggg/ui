@@ -87,11 +87,7 @@ export function SelectRtl() {
     { label: t.spinach, value: "spinach" },
   ]
 
-  const allItems = [
-    { label: t.selectFruit, value: null },
-    ...fruits,
-    ...vegetables,
-  ]
+  const allItems = [...fruits, ...vegetables]
 
   return (
     <Select
@@ -99,8 +95,8 @@ export function SelectRtl() {
       value={selectedFruit}
       onValueChange={setSelectedFruit}
     >
-      <SelectTrigger className="w-32" dir={dir}>
-        <SelectValue />
+      <SelectTrigger aria-label={t.selectFruit} className="w-32" dir={dir}>
+        <SelectValue placeholder={t.selectFruit} />
       </SelectTrigger>
       <SelectContent dir={dir} data-lang={dir === "rtl" ? language : undefined}>
         <SelectGroup>

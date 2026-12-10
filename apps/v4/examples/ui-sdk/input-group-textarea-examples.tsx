@@ -138,10 +138,14 @@ export function InputGroupTextareaExamples() {
               <CodeIcon />
               script.js
             </InputGroupText>
-            <InputGroupButton size="icon-xs" className="ml-auto">
+            <InputGroupButton
+              aria-label="Refresh"
+              size="icon-xs"
+              className="ml-auto"
+            >
               <RefreshCwIcon />
             </InputGroupButton>
-            <InputGroupButton size="icon-xs" variant="ghost">
+            <InputGroupButton aria-label="Copy" size="icon-xs" variant="ghost">
               <CopyIcon />
             </InputGroupButton>
           </InputGroupAddon>

@@ -27,7 +27,11 @@ export default function FieldChoiceCard() {
                   Run GPU workloads on a K8s cluster.
                 </FieldDescription>
               </FieldContent>
-              <RadioGroupItem value="kubernetes" id="kubernetes-r2h" />
+              <RadioGroupItem
+                aria-label="Kubernetes"
+                value="kubernetes"
+                id="kubernetes-r2h"
+              />
             </Field>
           </FieldLabel>
           <FieldLabel htmlFor="vm-z4k">
@@ -38,7 +42,11 @@ export default function FieldChoiceCard() {
                   Access a cluster to run GPU workloads.
                 </FieldDescription>
               </FieldContent>
-              <RadioGroupItem value="vm" id="vm-z4k" />
+              <RadioGroupItem
+                aria-label="Virtual Machine"
+                value="vm"
+                id="vm-z4k"
+              />
             </Field>
           </FieldLabel>
         </RadioGroup>

@@ -40,7 +40,9 @@ export default function ButtonGroupSelect() {
             if (value !== null) setCurrency(value)
           }}
         >
-          <SelectTrigger className="font-mono">{currency}</SelectTrigger>
+          <SelectTrigger aria-label="Currency" className="font-mono">
+            {currency}
+          </SelectTrigger>
           <SelectContent className="min-w-24">
             {CURRENCIES.map((currency) => (
               <SelectItem key={currency.value} value={currency.value}>

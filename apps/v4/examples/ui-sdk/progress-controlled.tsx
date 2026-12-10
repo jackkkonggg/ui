@@ -12,6 +12,7 @@ export function ProgressControlled() {
     <div className="flex w-full max-w-sm flex-col gap-4">
       <Progress value={value} className="w-full" />
       <Slider
+        aria-label="Progress"
         value={value}
         onValueChange={(value) => setValue(value as number)}
         min={0}

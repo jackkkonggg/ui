@@ -354,7 +354,7 @@ function ContextMenuWithDestructive() {
 
 function ContextMenuWithSides() {
   return (
-    <Example title="With Sides" containerClassName="col-span-2">
+    <Example title="With Sides" containerClassName="col-span-full">
       <div className="flex flex-wrap justify-center gap-2">
         {(["left", "top", "bottom", "right"] as const).map((side) => (
           <ContextMenu key={side}>

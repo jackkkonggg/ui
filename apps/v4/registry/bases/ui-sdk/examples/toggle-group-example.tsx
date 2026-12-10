@@ -174,25 +174,37 @@ function ToggleGroupWithIcons() {
         <ToggleGroupItem
           value="star"
           aria-label="Toggle star"
-          className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
+          className="aria-pressed:bg-transparent"
         >
-          <StarIcon />
+          <StarIcon className="group-aria-pressed/toggle:hidden" />
+          <StarIcon
+            weight="fill"
+            className="hidden group-aria-pressed/toggle:block"
+          />
           Star
         </ToggleGroupItem>
         <ToggleGroupItem
           value="heart"
           aria-label="Toggle heart"
-          className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
+          className="aria-pressed:bg-transparent"
         >
-          <HeartIcon />
+          <HeartIcon className="group-aria-pressed/toggle:hidden" />
+          <HeartIcon
+            weight="fill"
+            className="hidden group-aria-pressed/toggle:block"
+          />
           Heart
         </ToggleGroupItem>
         <ToggleGroupItem
           value="bookmark"
           aria-label="Toggle bookmark"
-          className="aria-pressed:bg-transparent aria-pressed:*:[svg]:fill-foreground aria-pressed:*:[svg]:stroke-foreground"
+          className="aria-pressed:bg-transparent"
         >
-          <BookmarkIcon />
+          <BookmarkIcon className="group-aria-pressed/toggle:hidden" />
+          <BookmarkIcon
+            weight="fill"
+            className="hidden group-aria-pressed/toggle:block"
+          />
           Bookmark
         </ToggleGroupItem>
       </ToggleGroup>

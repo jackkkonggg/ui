@@ -39,7 +39,7 @@ export function DataTablePagination<TData extends RowData>({
               table.setPageSize(Number(value))
             }}
           >
-            <SelectTrigger className="h-8 w-[70px]">
+            <SelectTrigger aria-label="Rows per page" className="h-8 w-[70px]">
               <SelectValue
                 placeholder={String(table.state.pagination.pageSize)}
               />
@@ -54,7 +54,9 @@ export function DataTablePagination<TData extends RowData>({
           </Select>
         </div>
         <div className="flex w-[100px] items-center justify-center text-sm font-medium">
-          Page {table.state.pagination.pageIndex + 1} of {table.getPageCount()}
+          {table.getPageCount()
+            ? `Page ${table.state.pagination.pageIndex + 1} of ${table.getPageCount()}`
+            : "No pages"}
         </div>
         <div className="flex items-center space-x-2">
           <Button

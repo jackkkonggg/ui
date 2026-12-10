@@ -1,9 +1,11 @@
 "use client"
 
-import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr"
 import * as MenuPrimitive from "@ui-sdk/react/menu"
 import { cn } from "cn"
+
+import { useIsMobile } from "@/registry/bases/ui-sdk/hooks/use-mobile"
 
 function DropdownMenu({
   ...props
@@ -27,12 +29,13 @@ function DropdownMenuContent({
 }: React.ComponentProps<typeof MenuPrimitive.MenuContent>) {
   return (
     <MenuPrimitive.MenuContent
+      data-vega-motion="popup"
       align={align}
       alignOffset={alignOffset}
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-dropdown-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
+        "vega-option-panel cn-dropdown-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
         className
       )}
       {...props}
@@ -76,7 +79,7 @@ function DropdownMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "cn-dropdown-menu-item group/dropdown-menu-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-dropdown-menu-item group/dropdown-menu-item relative flex items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -106,7 +109,7 @@ function DropdownMenuSubTrigger({
     <MenuPrimitive.MenuSubTrigger
       data-inset={inset}
       className={cn(
-        "cn-dropdown-menu-sub-trigger flex cursor-default items-center outline-hidden select-none data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-dropdown-menu-sub-trigger flex items-center outline-hidden select-none data-open:bg-accent data-open:text-accent-foreground [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -120,19 +123,22 @@ function DropdownMenuSubTrigger({
 function DropdownMenuSubContent({
   align = "start",
   alignOffset = -3,
-  side = "end",
+  side,
   sideOffset = 0,
   className,
   ...props
 }: React.ComponentProps<typeof MenuPrimitive.MenuSubContent>) {
+  const isMobile = useIsMobile()
+
   return (
     <MenuPrimitive.MenuSubContent
+      data-vega-motion="popup"
       align={align}
       alignOffset={alignOffset}
-      side={side}
+      side={side ?? (isMobile ? "bottom" : "end")}
       sideOffset={sideOffset}
       className={cn(
-        "cn-dropdown-menu-content cn-dropdown-menu-sub-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-auto origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
+        "vega-option-panel cn-dropdown-menu-content cn-dropdown-menu-sub-content cn-menu-target cn-menu-translucent max-h-(--available-height) w-auto max-w-(--available-width) min-w-0 origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none data-closed:overflow-hidden",
         className
       )}
       {...props}
@@ -162,14 +168,17 @@ function DropdownMenuCheckboxItem({
       value={value ?? id}
       data-inset={inset}
       className={cn(
-        "cn-dropdown-menu-checkbox-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-dropdown-menu-checkbox-item relative flex items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       checked={checked}
       {...props}
     >
       <span className="cn-dropdown-menu-item-indicator pointer-events-none">
-        <MenuPrimitive.MenuItemIndicator>
+        <MenuPrimitive.MenuItemIndicator
+          keepMounted
+          className="vega-choice-mark vega-option-check"
+        >
           <CheckIcon />
         </MenuPrimitive.MenuItemIndicator>
       </span>
@@ -200,13 +209,16 @@ function DropdownMenuRadioItem({
     <MenuPrimitive.MenuRadioItem
       data-inset={inset}
       className={cn(
-        "cn-dropdown-menu-radio-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-dropdown-menu-radio-item relative flex items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
       <span className="cn-dropdown-menu-item-indicator pointer-events-none">
-        <MenuPrimitive.MenuItemIndicator>
+        <MenuPrimitive.MenuItemIndicator
+          keepMounted
+          className="vega-choice-mark vega-option-check"
+        >
           <CheckIcon />
         </MenuPrimitive.MenuItemIndicator>
       </span>

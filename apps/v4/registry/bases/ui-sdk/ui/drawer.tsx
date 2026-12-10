@@ -123,7 +123,7 @@ function DrawerContent({
         data-swipe-direction={swipeDirection}
         data-snap-points={hasSnapPoints ? "" : undefined}
         className={cn(
-          "cn-drawer-popup group/drawer-popup flex min-h-0 flex-col outline-none data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:max-h-[calc(100dvh-6rem)] data-[swipe-axis=y]:w-full data-[swipe-axis=x]:sm:max-w-sm",
+          "vega-drawer-panel cn-drawer-popup group/drawer-popup flex min-h-0 flex-col outline-none data-nested-open:overflow-hidden data-nested-open:brightness-95 data-[swipe-axis=x]:h-full data-[swipe-axis=x]:w-3/4 data-[swipe-axis=x]:flex-row data-[swipe-axis=y]:max-h-[calc(100dvh-6rem)] data-[swipe-axis=y]:w-full data-[swipe-axis=x]:sm:max-w-sm",
           className
         )}
         {...props}
@@ -131,7 +131,7 @@ function DrawerContent({
         {showSwipeHandle && <DrawerSwipeHandle />}
         <div
           data-slot="drawer-content"
-          className="cn-drawer-content-base flex min-h-0 flex-1 flex-col overflow-hidden overscroll-contain rounded-[inherit] transition-opacity duration-300 ease-[cubic-bezier(0.45,1.005,0,1.005)] select-text group-data-dragging/drawer-popup:select-none group-data-nested-open/drawer-popup:opacity-0"
+          className="cn-drawer-content-base flex min-h-0 flex-1 flex-col overflow-hidden overscroll-contain rounded-[inherit] select-text group-data-dragging/drawer-popup:select-none"
         >
           {children}
         </div>

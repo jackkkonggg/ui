@@ -73,7 +73,10 @@ export function CollapsibleSettings() {
               </Field>
             </CollapsibleContent>
           </FieldGroup>
-          <CollapsibleTrigger render={<Button variant="outline" size="icon" />}>
+          <CollapsibleTrigger
+            aria-label="Additional radius settings"
+            render={<Button variant="outline" size="icon" />}
+          >
             {isOpen ? <MinimizeIcon /> : <MaximizeIcon />}
           </CollapsibleTrigger>
         </Collapsible>

@@ -40,6 +40,7 @@ export function RollerShades() {
             Open
           </span>
           <Slider
+            aria-label="Shade position"
             value={position}
             onValueChange={(value) =>
               setPosition(Array.isArray(value) ? [...value] : [value])

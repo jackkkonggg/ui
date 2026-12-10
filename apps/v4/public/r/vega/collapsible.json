@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "ui/collapsible.tsx",
-      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  CollapsiblePanel as CollapsiblePanelPrimitive,\n  Collapsible as CollapsiblePrimitive,\n  CollapsibleTrigger as CollapsibleTriggerPrimitive,\n} from \"@ui-sdk/react/collapsible\"\n\nfunction Collapsible({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive>) {\n  return <CollapsiblePrimitive {...props} />\n}\n\nfunction CollapsibleTrigger({\n  ...props\n}: React.ComponentProps<typeof CollapsibleTriggerPrimitive>) {\n  return <CollapsibleTriggerPrimitive {...props} />\n}\n\nfunction CollapsibleContent({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePanelPrimitive>) {\n  return <CollapsiblePanelPrimitive {...props} />\n}\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n",
+      "content": "\"use client\"\n\nimport * as React from \"react\"\nimport {\n  CollapsiblePanel as CollapsiblePanelPrimitive,\n  Collapsible as CollapsiblePrimitive,\n  CollapsibleTrigger as CollapsibleTriggerPrimitive,\n} from \"@ui-sdk/react/collapsible\"\n\nfunction Collapsible({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePrimitive>) {\n  return <CollapsiblePrimitive {...props} />\n}\n\nfunction CollapsibleTrigger({\n  ...props\n}: React.ComponentProps<typeof CollapsibleTriggerPrimitive>) {\n  return <CollapsibleTriggerPrimitive {...props} />\n}\n\nfunction CollapsibleContent({\n  ...props\n}: React.ComponentProps<typeof CollapsiblePanelPrimitive>) {\n  return <CollapsiblePanelPrimitive data-vega-motion=\"collapsible\" {...props} />\n}\n\nexport { Collapsible, CollapsibleTrigger, CollapsibleContent }\n",
       "type": "registry:ui",
       "target": "@ui/collapsible.tsx"
     }

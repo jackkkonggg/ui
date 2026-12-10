@@ -1,5 +1,6 @@
-import type { Metadata } from "next"
+import Link from "next/link"
 
+import { pageMetadata } from "@/lib/metadata"
 import {
   PageHeaderDescription,
   PageHeaderHeading,
@@ -7,11 +8,12 @@ import {
 
 import { TypographyWorkbench } from "./typography-workbench"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/typography",
   title: "Typography",
   description:
-    "Explore Vega’s typography roles and customize Onest’s OpenType features.",
-}
+    "Inspect Vega’s web typography roles, responsive sizes, weights, letter spacing, and OpenType features.",
+})
 
 export default function TypographyPage() {
   return (
@@ -20,9 +22,25 @@ export default function TypographyPage() {
         <PageHeaderHeading>Typography</PageHeaderHeading>
         <PageHeaderDescription className="text-pretty text-muted-foreground">
           Vega uses Onest for interface text and{" "}
-          <code className="font-mono">IBM Plex Mono</code> for code. Explore the
-          type scale and tune Onest’s letterforms and figures.
+          <span className="font-mono">IBM Plex Mono</span> for code, metadata,
+          and numeric readouts. Onest spans weights 100–900. The web theme loads
+          IBM Plex Mono Medium (500) and Semibold (600).
         </PageHeaderDescription>
+        <nav
+          aria-label="Typography resources"
+          className="flex flex-wrap gap-x-5 gap-y-2"
+          data-vega-type="label-sm"
+        >
+          <Link
+            href="/docs/typography-rules"
+            className="underline underline-offset-4"
+          >
+            Typography rules
+          </Link>
+          <a href="#onest-playground" className="underline underline-offset-4">
+            Explore Onest’s OpenType features
+          </a>
+        </nav>
       </header>
       <TypographyWorkbench />
     </div>

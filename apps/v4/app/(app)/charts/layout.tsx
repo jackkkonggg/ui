@@ -1,7 +1,5 @@
-import { type Metadata } from "next"
 import Link from "next/link"
 
-import { Announcement } from "@/components/announcement"
 import { ChartsNav } from "@/components/charts-nav"
 import {
   PageActions,
@@ -10,36 +8,11 @@ import {
   PageHeaderHeading,
 } from "@/components/page-header"
 import { PageNav } from "@/components/page-nav"
-import { ThemeSelector } from "@/components/theme-selector"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 
-const title = "Beautiful Charts & Graphs"
+const title = "Charts"
 const description =
   "A collection of ready-to-use chart components built with Recharts. From basic charts to rich data displays, copy and paste into your apps."
-
-export const metadata: Metadata = {
-  title,
-  description,
-  openGraph: {
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-}
 
 export default function ChartsLayout({
   children,
@@ -49,7 +22,6 @@ export default function ChartsLayout({
   return (
     <>
       <PageHeader>
-        <Announcement />
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>

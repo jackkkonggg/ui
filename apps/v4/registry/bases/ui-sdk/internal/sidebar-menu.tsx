@@ -18,6 +18,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/registry/bases/ui-sdk/ui/sidebar"
 
 const projects = [
@@ -70,6 +71,7 @@ export default function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
+      <SidebarTrigger className="m-2 md:hidden" />
     </SidebarProvider>
   )
 }

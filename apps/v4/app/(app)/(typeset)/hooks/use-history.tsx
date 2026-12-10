@@ -4,6 +4,7 @@ import * as React from "react"
 import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
 import {
   parseTypesetSnapshot,
   TYPESET_PARAM_KEYS,
@@ -134,12 +135,7 @@ export function TypesetHistoryProvider({
       if (!e.metaKey && !e.ctrlKey) {
         return
       }
-      if (
-        (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
+      if (isShortcutInput(e.target)) {
         return
       }
       const key = e.key.toLowerCase()

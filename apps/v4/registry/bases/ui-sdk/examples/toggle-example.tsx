@@ -118,7 +118,7 @@ function ToggleWithButtonIcon() {
     <Example title="With Button Icon">
       <div className="flex flex-col gap-4">
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon-sm">
+          <Button aria-label="Bold" variant="outline" size="icon-sm">
             <TextBIcon />
           </Button>
           <Toggle variant="outline" aria-label="Toggle sm icon" size="sm">
@@ -126,7 +126,7 @@ function ToggleWithButtonIcon() {
           </Toggle>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon">
+          <Button aria-label="Italic" variant="outline" size="icon">
             <TextItalicIcon />
           </Button>
           <Toggle
@@ -138,7 +138,7 @@ function ToggleWithButtonIcon() {
           </Toggle>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="icon-lg">
+          <Button aria-label="Underline" variant="outline" size="icon-lg">
             <TextUnderlineIcon />
           </Button>
           <Toggle variant="outline" aria-label="Toggle lg icon" size="lg">
@@ -213,10 +213,18 @@ function ToggleWithIcon() {
     <Example title="With Icon">
       <div className="flex flex-wrap items-center gap-2">
         <Toggle aria-label="Toggle bookmark" defaultPressed>
-          <BookmarkIcon className="group-data-[state=on]/toggle:fill-accent-foreground" />
+          <BookmarkIcon className="group-aria-pressed/toggle:hidden" />
+          <BookmarkIcon
+            weight="fill"
+            className="hidden group-aria-pressed/toggle:block"
+          />
         </Toggle>
         <Toggle variant="outline" aria-label="Toggle bookmark outline">
-          <BookmarkIcon className="group-data-[state=on]/toggle:fill-accent-foreground" />
+          <BookmarkIcon className="group-aria-pressed/toggle:hidden" />
+          <BookmarkIcon
+            weight="fill"
+            className="hidden group-aria-pressed/toggle:block"
+          />
           Bookmark
         </Toggle>
       </div>

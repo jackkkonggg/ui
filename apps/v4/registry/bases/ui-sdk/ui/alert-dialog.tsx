@@ -24,6 +24,7 @@ function AlertDialogOverlay({
 }: React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogBackdrop>) {
   return (
     <AlertDialogPrimitive.AlertDialogBackdrop
+      data-vega-motion="backdrop"
       className={cn(
         "cn-alert-dialog-overlay fixed inset-0 isolate z-50",
         className
@@ -44,6 +45,7 @@ function AlertDialogContent({
     <>
       <AlertDialogOverlay />
       <AlertDialogPrimitive.AlertDialogContent
+        data-vega-motion="dialog"
         data-size={size}
         className={cn(
           "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none",
@@ -123,12 +125,16 @@ function AlertDialogDescription({
 
 function AlertDialogAction({
   className,
+  variant,
+  size,
   ...props
-}: React.ComponentProps<typeof Button>) {
+}: React.ComponentProps<typeof AlertDialogPrimitive.AlertDialogClose> &
+  Pick<React.ComponentProps<typeof Button>, "variant" | "size">) {
   return (
-    <Button
+    <AlertDialogPrimitive.AlertDialogClose
       data-slot="alert-dialog-action"
       className={cn("cn-alert-dialog-action", className)}
+      render={<Button variant={variant} size={size} />}
       {...props}
     />
   )

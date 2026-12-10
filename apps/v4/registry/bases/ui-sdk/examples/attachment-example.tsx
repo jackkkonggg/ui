@@ -21,6 +21,7 @@ import {
   Example,
   ExampleWrapper,
 } from "@/registry/bases/ui-sdk/components/example"
+import { useCopyToClipboard } from "@/registry/bases/ui-sdk/hooks/use-copy-to-clipboard"
 import {
   Attachment,
   AttachmentAction,
@@ -58,6 +59,92 @@ export default function AttachmentExample() {
   )
 }
 
+function RemovableAttachment({
+  filename,
+  children,
+  actions,
+  ...props
+}: React.ComponentProps<typeof Attachment> & {
+  filename: string
+  actions?: React.ReactNode
+}) {
+  const [visible, setVisible] = React.useState(true)
+  if (!visible) return null
+  return (
+    <Attachment {...props}>
+      {children}
+      <AttachmentActions>
+        {actions}
+        <AttachmentAction
+          aria-label={
+            props.state === "uploading"
+              ? `Cancel upload of ${filename}`
+              : `Remove ${filename}`
+          }
+          onClick={() => setVisible(false)}
+        >
+          <XIcon />
+        </AttachmentAction>
+      </AttachmentActions>
+    </Attachment>
+  )
+}
+
+function RetryableAttachment({
+  filename,
+  description,
+  children,
+  ...props
+}: React.ComponentProps<typeof Attachment> & {
+  filename: string
+  description: string
+}) {
+  const [state, setState] = React.useState<"error" | "uploading" | "done">(
+    "error"
+  )
+  React.useEffect(() => {
+    if (state !== "uploading") return
+    const timer = window.setTimeout(() => setState("done"), 1200)
+    return () => window.clearTimeout(timer)
+  }, [state])
+
+  const Icon =
+    state === "error" ? FileXIcon : state === "uploading" ? Spinner : CheckIcon
+  return (
+    <RemovableAttachment
+      {...props}
+      state={state}
+      filename={filename}
+      actions={
+        state === "error" && (
+          <AttachmentAction
+            aria-label={`Retry ${filename}`}
+            onClick={() => setState("uploading")}
+          >
+            <ArrowClockwiseIcon />
+          </AttachmentAction>
+        )
+      }
+    >
+      {children ?? (
+        <AttachmentMedia>
+          <Icon />
+        </AttachmentMedia>
+      )}
+      <AttachmentContent>
+        <AttachmentTitle>{filename}</AttachmentTitle>
+        <AttachmentDescription aria-live="polite">
+          {state === "error"
+            ? description
+            : state === "uploading"
+              ? "Retrying upload…"
+              : "Uploaded"}
+        </AttachmentDescription>
+      </AttachmentContent>
+    </RemovableAttachment>
+  )
+}
+
 function AttachmentFiles() {
   return (
     <Example title="Files" className="gap-8">
@@ -66,7 +153,10 @@ function AttachmentFiles() {
           Horizontal
         </div>
         <div className="flex flex-col gap-3">
-          <Attachment className="w-full">
+          <RemovableAttachment
+            filename="sales-dashboard.pdf"
+            className="w-full"
+          >
             <AttachmentMedia>
               <FileTextIcon />
             </AttachmentMedia>
@@ -74,13 +164,11 @@ function AttachmentFiles() {
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
               <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove sales-dashboard.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="customer-import.csv"
+            className="w-full"
+          >
             <AttachmentMedia>
               <TableIcon />
             </AttachmentMedia>
@@ -88,13 +176,11 @@ function AttachmentFiles() {
               <AttachmentTitle>customer-import.csv</AttachmentTitle>
               <AttachmentDescription>CSV · 18 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove customer-import.csv">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="message-renderer.tsx"
+            className="w-full"
+          >
             <AttachmentMedia>
               <FileCodeIcon />
             </AttachmentMedia>
@@ -102,12 +188,7 @@ function AttachmentFiles() {
               <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
               <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
@@ -115,7 +196,10 @@ function AttachmentFiles() {
           Vertical
         </div>
         <AttachmentGroup className="w-full">
-          <Attachment orientation="vertical">
+          <RemovableAttachment
+            filename="sales-dashboard.pdf"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <FileTextIcon />
             </AttachmentMedia>
@@ -123,13 +207,11 @@ function AttachmentFiles() {
               <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
               <AttachmentDescription>PDF · 2.4 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove sales-dashboard.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="customer-import.csv"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <TableIcon />
             </AttachmentMedia>
@@ -137,13 +219,11 @@ function AttachmentFiles() {
               <AttachmentTitle>customer-import.csv</AttachmentTitle>
               <AttachmentDescription>CSV · 18 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove customer-import.csv">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="message-renderer.tsx"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <FileCodeIcon />
             </AttachmentMedia>
@@ -151,13 +231,11 @@ function AttachmentFiles() {
               <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
               <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove message-renderer.tsx">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="source-assets.zip"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <FileZipIcon />
             </AttachmentMedia>
@@ -165,13 +243,11 @@ function AttachmentFiles() {
               <AttachmentTitle>source-assets.zip</AttachmentTitle>
               <AttachmentDescription>ZIP · 4.2 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove source-assets.zip">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="quarterly-review.key"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <PresentationIcon />
             </AttachmentMedia>
@@ -179,12 +255,7 @@ function AttachmentFiles() {
               <AttachmentTitle>quarterly-review.key</AttachmentTitle>
               <AttachmentDescription>Keynote · 9 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove quarterly-review.key">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
         </AttachmentGroup>
       </div>
     </Example>
@@ -199,26 +270,19 @@ function AttachmentContentOnly() {
           Title
         </div>
         <div className="flex flex-col gap-3">
-          <Attachment className="w-full">
+          <RemovableAttachment
+            filename="React Documentation"
+            className="w-full"
+          >
             <AttachmentContent>
               <AttachmentTitle>React Documentation</AttachmentTitle>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove React Documentation">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment filename="Tailwind CSS" className="w-full">
             <AttachmentContent>
               <AttachmentTitle>Tailwind CSS</AttachmentTitle>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove Tailwind CSS">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
           <Attachment size="sm" className="w-48">
             <AttachmentContent>
               <AttachmentTitle>shadcn/ui</AttachmentTitle>
@@ -241,30 +305,26 @@ function AttachmentContentOnly() {
           Title and Description
         </div>
         <div className="flex flex-col gap-3">
-          <Attachment className="w-full">
+          <RemovableAttachment
+            filename="Building accessible components"
+            className="w-full"
+          >
             <AttachmentContent>
               <AttachmentTitle>Building accessible components</AttachmentTitle>
               <AttachmentDescription>
                 react.dev · 8 min read
               </AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove Building accessible components">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="Utility-first CSS framework"
+            className="w-full"
+          >
             <AttachmentContent>
               <AttachmentTitle>Utility-first CSS framework</AttachmentTitle>
               <AttachmentDescription>tailwindcss.com</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove Utility-first CSS framework">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
           <Attachment size="sm" className="w-full max-w-80">
             <AttachmentContent>
               <AttachmentTitle>Compound components in React</AttachmentTitle>
@@ -295,7 +355,11 @@ function AttachmentStates() {
           Horizontal
         </div>
         <div className="flex flex-col gap-2">
-          <Attachment state="idle" className="w-full">
+          <RemovableAttachment
+            filename="selected-file.pdf"
+            state="idle"
+            className="w-full"
+          >
             <AttachmentMedia>
               <ClockIcon />
             </AttachmentMedia>
@@ -303,13 +367,12 @@ function AttachmentStates() {
               <AttachmentTitle>selected-file.pdf</AttachmentTitle>
               <AttachmentDescription>Ready to upload</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove selected-file.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="uploading" className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="design-system.zip"
+            state="uploading"
+            className="w-full"
+          >
             <AttachmentMedia>
               <Spinner />
             </AttachmentMedia>
@@ -317,13 +380,12 @@ function AttachmentStates() {
               <AttachmentTitle>design-system.zip</AttachmentTitle>
               <AttachmentDescription>Uploading · 64%</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove design-system.zip">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="processing" className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="market-research.pdf"
+            state="processing"
+            className="w-full"
+          >
             <AttachmentMedia>
               <FileTextIcon />
             </AttachmentMedia>
@@ -331,32 +393,17 @@ function AttachmentStates() {
               <AttachmentTitle>market-research.pdf</AttachmentTitle>
               <AttachmentDescription>Processing document</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove market-research.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="error" className="w-full">
-            <AttachmentMedia>
-              <FileXIcon />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
-              <AttachmentDescription>
-                Upload failed. Try again.
-              </AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Retry upload">
-                <ArrowClockwiseIcon />
-              </AttachmentAction>
-              <AttachmentAction aria-label="Remove attachment">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="done" className="w-full">
+          </RemovableAttachment>
+          <RetryableAttachment
+            filename="financial-model.xlsx"
+            description="Upload failed. Try again."
+            className="w-full"
+          />
+          <RemovableAttachment
+            filename="uploaded-report.pdf"
+            state="done"
+            className="w-full"
+          >
             <AttachmentMedia>
               <CheckIcon />
             </AttachmentMedia>
@@ -364,12 +411,7 @@ function AttachmentStates() {
               <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
               <AttachmentDescription>Uploaded · 1.8 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove uploaded-report.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
         </div>
       </div>
       <div className="flex w-full flex-col gap-3">
@@ -377,7 +419,11 @@ function AttachmentStates() {
           Vertical
         </div>
         <AttachmentGroup className="w-full">
-          <Attachment state="idle" orientation="vertical">
+          <RemovableAttachment
+            filename="selected-file.pdf"
+            state="idle"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <ClockIcon />
             </AttachmentMedia>
@@ -385,13 +431,12 @@ function AttachmentStates() {
               <AttachmentTitle>selected-file.pdf</AttachmentTitle>
               <AttachmentDescription>Ready</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove selected-file.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="uploading" orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="design-system.zip"
+            state="uploading"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <Spinner />
             </AttachmentMedia>
@@ -399,13 +444,12 @@ function AttachmentStates() {
               <AttachmentTitle>design-system.zip</AttachmentTitle>
               <AttachmentDescription>Uploading</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove design-system.zip">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="processing" orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="market-research.pdf"
+            state="processing"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <FileTextIcon />
             </AttachmentMedia>
@@ -413,30 +457,17 @@ function AttachmentStates() {
               <AttachmentTitle>market-research.pdf</AttachmentTitle>
               <AttachmentDescription>Processing</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove market-research.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="error" orientation="vertical">
-            <AttachmentMedia>
-              <FileXIcon />
-            </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>financial-model.xlsx</AttachmentTitle>
-              <AttachmentDescription>Failed</AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Retry financial-model.xlsx">
-                <ArrowClockwiseIcon />
-              </AttachmentAction>
-              <AttachmentAction aria-label="Remove financial-model.xlsx">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="done" orientation="vertical">
+          </RemovableAttachment>
+          <RetryableAttachment
+            filename="financial-model.xlsx"
+            description="Failed"
+            orientation="vertical"
+          />
+          <RemovableAttachment
+            filename="uploaded-report.pdf"
+            state="done"
+            orientation="vertical"
+          >
             <AttachmentMedia>
               <CheckIcon />
             </AttachmentMedia>
@@ -444,12 +475,7 @@ function AttachmentStates() {
               <AttachmentTitle>uploaded-report.pdf</AttachmentTitle>
               <AttachmentDescription>Done</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove uploaded-report.pdf">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
         </AttachmentGroup>
       </div>
     </Example>
@@ -464,7 +490,7 @@ function AttachmentImages() {
           Horizontal
         </div>
         <div className="flex flex-col gap-2">
-          <Attachment className="w-full">
+          <RemovableAttachment filename="workspace.png" className="w-full">
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -475,11 +501,6 @@ function AttachmentImages() {
               <AttachmentTitle>workspace.png</AttachmentTitle>
               <AttachmentDescription>PNG · 820 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -490,8 +511,8 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
-          <Attachment className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment filename="desk-reference.jpg" className="w-full">
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
@@ -502,11 +523,6 @@ function AttachmentImages() {
               <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.1 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -517,8 +533,11 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
-          <Attachment className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="office-reference.jpg"
+            className="w-full"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
@@ -529,11 +548,6 @@ function AttachmentImages() {
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 940 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -544,7 +558,7 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
+          </RemovableAttachment>
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
@@ -552,7 +566,7 @@ function AttachmentImages() {
           Vertical
         </div>
         <AttachmentGroup className="w-full">
-          <Attachment orientation="vertical">
+          <RemovableAttachment filename="workspace.png" orientation="vertical">
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -563,11 +577,6 @@ function AttachmentImages() {
               <AttachmentTitle>workspace.png</AttachmentTitle>
               <AttachmentDescription>PNG · 820 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -578,8 +587,11 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="desk-reference.jpg"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
@@ -590,11 +602,6 @@ function AttachmentImages() {
               <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.1 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -605,8 +612,11 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="office-reference.jpg"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
@@ -617,11 +627,6 @@ function AttachmentImages() {
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 940 KB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -632,8 +637,11 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="patio-reference.jpg"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=900&auto=format&fit=crop&q=80"
@@ -644,11 +652,6 @@ function AttachmentImages() {
               <AttachmentTitle>patio-reference.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.6 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove patio-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -659,8 +662,11 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
-          <Attachment orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="house-exterior.jpg"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1494526585095-c41746248156?w=900&auto=format&fit=crop&q=80"
@@ -671,11 +677,6 @@ function AttachmentImages() {
               <AttachmentTitle>house-exterior.jpg</AttachmentTitle>
               <AttachmentDescription>JPG · 1.4 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove house-exterior.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
             <AttachmentTrigger
               render={
                 <a
@@ -686,7 +687,7 @@ function AttachmentImages() {
                 />
               }
             />
-          </Attachment>
+          </RemovableAttachment>
         </AttachmentGroup>
       </div>
     </Example>
@@ -701,7 +702,11 @@ function AttachmentImageStates() {
           Horizontal
         </div>
         <div className="flex flex-col gap-2">
-          <Attachment state="idle" className="w-full">
+          <RemovableAttachment
+            filename="office-reference.jpg"
+            state="idle"
+            className="w-full"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
@@ -712,13 +717,12 @@ function AttachmentImageStates() {
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
               <AttachmentDescription>Ready to upload</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="uploading" className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="workspace.png"
+            state="uploading"
+            className="w-full"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -729,13 +733,12 @@ function AttachmentImageStates() {
               <AttachmentTitle>workspace.png</AttachmentTitle>
               <AttachmentDescription>Uploading · 72%</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="processing" className="w-full">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="desk-reference.jpg"
+            state="processing"
+            className="w-full"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
@@ -746,33 +749,24 @@ function AttachmentImageStates() {
               <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
               <AttachmentDescription>Processing image</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="error" className="w-full">
+          </RemovableAttachment>
+          <RetryableAttachment
+            filename="office-reference.jpg"
+            description="Upload failed"
+            className="w-full"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
                 alt="Office"
               />
             </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Upload failed</AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Retry image upload">
-                <ArrowClockwiseIcon />
-              </AttachmentAction>
-              <AttachmentAction aria-label="Remove attachment">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="done" className="w-full">
+          </RetryableAttachment>
+          <RemovableAttachment
+            filename="workspace.png"
+            state="done"
+            className="w-full"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -783,12 +777,7 @@ function AttachmentImageStates() {
               <AttachmentTitle>workspace.png</AttachmentTitle>
               <AttachmentDescription>Uploaded · 1.2 MB</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
         </div>
       </div>
       <div className="flex w-full flex-col gap-2">
@@ -796,7 +785,11 @@ function AttachmentImageStates() {
           Vertical
         </div>
         <AttachmentGroup className="w-full">
-          <Attachment state="idle" orientation="vertical">
+          <RemovableAttachment
+            filename="office-reference.jpg"
+            state="idle"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
@@ -807,13 +800,12 @@ function AttachmentImageStates() {
               <AttachmentTitle>office-reference.jpg</AttachmentTitle>
               <AttachmentDescription>Ready</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="uploading" orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="workspace.png"
+            state="uploading"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -824,13 +816,12 @@ function AttachmentImageStates() {
               <AttachmentTitle>workspace.png</AttachmentTitle>
               <AttachmentDescription>Uploading</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="processing" orientation="vertical">
+          </RemovableAttachment>
+          <RemovableAttachment
+            filename="desk-reference.jpg"
+            state="processing"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
@@ -841,33 +832,24 @@ function AttachmentImageStates() {
               <AttachmentTitle>desk-reference.jpg</AttachmentTitle>
               <AttachmentDescription>Processing</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove desk-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="error" orientation="vertical">
+          </RemovableAttachment>
+          <RetryableAttachment
+            filename="office-reference.jpg"
+            description="Failed"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
                 alt="Office"
               />
             </AttachmentMedia>
-            <AttachmentContent>
-              <AttachmentTitle>office-reference.jpg</AttachmentTitle>
-              <AttachmentDescription>Failed</AttachmentDescription>
-            </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Retry office-reference.jpg">
-                <ArrowClockwiseIcon />
-              </AttachmentAction>
-              <AttachmentAction aria-label="Remove office-reference.jpg">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
-          <Attachment state="done" orientation="vertical">
+          </RetryableAttachment>
+          <RemovableAttachment
+            filename="workspace.png"
+            state="done"
+            orientation="vertical"
+          >
             <AttachmentMedia variant="image">
               <img
                 src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -878,12 +860,7 @@ function AttachmentImageStates() {
               <AttachmentTitle>workspace.png</AttachmentTitle>
               <AttachmentDescription>Done</AttachmentDescription>
             </AttachmentContent>
-            <AttachmentActions>
-              <AttachmentAction aria-label="Remove workspace.png">
-                <XIcon />
-              </AttachmentAction>
-            </AttachmentActions>
-          </Attachment>
+          </RemovableAttachment>
         </AttachmentGroup>
       </div>
     </Example>
@@ -927,7 +904,7 @@ function AttachmentScrollableGroup() {
   return (
     <Example title="Scrollable Group" className="gap-4">
       <AttachmentGroup className="w-full">
-        <Attachment className="w-64">
+        <RemovableAttachment filename="briefing-notes.pdf" className="w-64">
           <AttachmentMedia>
             <FileTextIcon />
           </AttachmentMedia>
@@ -935,13 +912,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>briefing-notes.pdf</AttachmentTitle>
             <AttachmentDescription>PDF · 1.4 MB</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove briefing-notes.pdf">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment className="w-64">
+        </RemovableAttachment>
+        <RemovableAttachment filename="workspace.png" className="w-64">
           <AttachmentMedia variant="image">
             <img
               src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
@@ -952,13 +924,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>workspace.png</AttachmentTitle>
             <AttachmentDescription>PNG · 820 KB</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove workspace.png">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment className="w-64">
+        </RemovableAttachment>
+        <RemovableAttachment filename="customers.csv" className="w-64">
           <AttachmentMedia>
             <TableIcon />
           </AttachmentMedia>
@@ -966,13 +933,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>customers.csv</AttachmentTitle>
             <AttachmentDescription>CSV · 18 KB</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove customers.csv">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment className="w-64">
+        </RemovableAttachment>
+        <RemovableAttachment filename="renderer.tsx" className="w-64">
           <AttachmentMedia>
             <FileCodeIcon />
           </AttachmentMedia>
@@ -980,15 +942,10 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>renderer.tsx</AttachmentTitle>
             <AttachmentDescription>TSX · 12 KB</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove renderer.tsx">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
+        </RemovableAttachment>
       </AttachmentGroup>
       <AttachmentGroup className="w-full">
-        <Attachment orientation="vertical">
+        <RemovableAttachment filename="invoice.pdf" orientation="vertical">
           <AttachmentMedia>
             <FileTextIcon />
           </AttachmentMedia>
@@ -996,13 +953,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>invoice.pdf</AttachmentTitle>
             <AttachmentDescription>PDF</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove invoice.pdf">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment orientation="vertical">
+        </RemovableAttachment>
+        <RemovableAttachment filename="desk.jpg" orientation="vertical">
           <AttachmentMedia variant="image" className="aspect-square w-full">
             <img
               src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80"
@@ -1013,13 +965,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>desk.jpg</AttachmentTitle>
             <AttachmentDescription>JPG</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove desk.jpg">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment orientation="vertical">
+        </RemovableAttachment>
+        <RemovableAttachment filename="assets.zip" orientation="vertical">
           <AttachmentMedia>
             <FileZipIcon />
           </AttachmentMedia>
@@ -1027,13 +974,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>assets.zip</AttachmentTitle>
             <AttachmentDescription>ZIP</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove assets.zip">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment orientation="vertical">
+        </RemovableAttachment>
+        <RemovableAttachment filename="office.jpg" orientation="vertical">
           <AttachmentMedia variant="image" className="aspect-square w-full">
             <img
               src="https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80"
@@ -1044,13 +986,8 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>office.jpg</AttachmentTitle>
             <AttachmentDescription>JPG</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove office.jpg">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
-        <Attachment orientation="vertical">
+        </RemovableAttachment>
+        <RemovableAttachment filename="notes.pdf" orientation="vertical">
           <AttachmentMedia>
             <FileTextIcon />
           </AttachmentMedia>
@@ -1058,60 +995,91 @@ function AttachmentScrollableGroup() {
             <AttachmentTitle>notes.pdf</AttachmentTitle>
             <AttachmentDescription>PDF</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Remove notes.pdf">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-        </Attachment>
+        </RemovableAttachment>
       </AttachmentGroup>
     </Example>
   )
 }
 
+const reviewNotes =
+  "Contract review notes\n\nConfirm the effective date and signatories before approval."
+
 function AttachmentTriggers() {
   const [isVisible, setIsVisible] = React.useState(true)
+
+  const { isCopied, copyToClipboard } = useCopyToClipboard()
 
   return (
     <Example title="Triggers" className="gap-3">
       {isVisible ? (
-        <Attachment className="w-full">
-          <AttachmentMedia>
-            <FileTextIcon />
-          </AttachmentMedia>
-          <AttachmentContent>
-            <AttachmentTitle>contract-review.pdf</AttachmentTitle>
-            <AttachmentDescription>PDF · 820 KB</AttachmentDescription>
-          </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Download attachment">
-              <DownloadIcon />
-            </AttachmentAction>
-            <AttachmentAction
-              aria-label="Remove attachment"
-              onClick={() => setIsVisible(false)}
-            >
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
-          <AttachmentTrigger
-            render={
-              <a
-                href="#"
-                target="_blank"
-                rel="noreferrer"
-                aria-label="Open contract-review.pdf"
-              />
-            }
-          />
-        </Attachment>
+        <Dialog>
+          <Attachment className="w-full">
+            <AttachmentMedia>
+              <FileTextIcon />
+            </AttachmentMedia>
+            <AttachmentContent>
+              <AttachmentTitle>contract-review.txt</AttachmentTitle>
+              <AttachmentDescription>
+                Plain text · {reviewNotes.length} bytes
+              </AttachmentDescription>
+            </AttachmentContent>
+            <AttachmentActions>
+              <AttachmentAction
+                aria-label="Download contract-review.txt"
+                render={
+                  <a
+                    href={`data:text/plain;charset=utf-8,${encodeURIComponent(reviewNotes)}`}
+                    download="contract-review.txt"
+                  />
+                }
+              >
+                <DownloadIcon />
+              </AttachmentAction>
+              <AttachmentAction
+                aria-label="Remove attachment"
+                onClick={() => setIsVisible(false)}
+              >
+                <XIcon />
+              </AttachmentAction>
+            </AttachmentActions>
+            <DialogTrigger
+              render={
+                <AttachmentTrigger aria-label="Open contract-review.txt" />
+              }
+            />
+          </Attachment>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>contract-review.txt</DialogTitle>
+              <DialogDescription className="whitespace-pre-line">
+                {reviewNotes}
+              </DialogDescription>
+            </DialogHeader>
+          </DialogContent>
+        </Dialog>
       ) : (
         <Button variant="outline" onClick={() => setIsVisible(true)}>
           Restore attachment
         </Button>
       )}
       <Dialog>
-        <Attachment className="w-full">
+        <RemovableAttachment
+          className="w-full"
+          id="attachment-research-summary"
+          filename="research-summary.pdf"
+          actions={
+            <AttachmentAction
+              aria-label={isCopied ? "Link copied" : "Copy link"}
+              onClick={() => {
+                const url = new URL(window.location.href)
+                url.hash = "attachment-research-summary"
+                void copyToClipboard(url.href)
+              }}
+            >
+              {isCopied ? <CheckIcon /> : <CopyIcon />}
+            </AttachmentAction>
+          }
+        >
           <AttachmentMedia>
             <FileSearchIcon />
           </AttachmentMedia>
@@ -1119,20 +1087,12 @@ function AttachmentTriggers() {
             <AttachmentTitle>research-summary.pdf</AttachmentTitle>
             <AttachmentDescription>Open preview dialog</AttachmentDescription>
           </AttachmentContent>
-          <AttachmentActions>
-            <AttachmentAction aria-label="Copy link">
-              <CopyIcon />
-            </AttachmentAction>
-            <AttachmentAction aria-label="Remove research-summary.pdf">
-              <XIcon />
-            </AttachmentAction>
-          </AttachmentActions>
           <DialogTrigger
             render={
               <AttachmentTrigger aria-label="Preview research-summary.pdf" />
             }
           />
-        </Attachment>
+        </RemovableAttachment>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
             <DialogTitle>research-summary.pdf</DialogTitle>

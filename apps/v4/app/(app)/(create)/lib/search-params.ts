@@ -1,6 +1,5 @@
 import * as React from "react"
 import { useSearchParams } from "next/navigation"
-import { usePreference } from "@ui-sdk/react/preferences"
 import { useQueryStates } from "nuqs"
 import {
   createLoader,
@@ -13,7 +12,6 @@ import {
 } from "nuqs/server"
 import { decodePreset, isPresetCode } from "shadcn/preset"
 
-import { fontPreference } from "@/lib/vega-font-preference"
 import {
   BASE_COLORS,
   BASES,
@@ -219,8 +217,7 @@ type SearchParamsLike = Pick<URLSearchParams, "get" | "has">
 
 export function resolvePresetParams(
   rawParams: DesignSystemSearchParams,
-  searchParams: SearchParamsLike,
-  siteFont: FontValue
+  searchParams: SearchParamsLike
 ) {
   if (searchParams.has("preset") && isPresetCode(rawParams.preset)) {
     const decoded = decodePreset(rawParams.preset)
@@ -230,7 +227,7 @@ export function resolvePresetParams(
         ...decoded,
         ...presetOverrides,
         siteFont: rawParams.siteFont,
-        font: rawParams.siteFont ? siteFont : decoded.font,
+        font: rawParams.siteFont ? DEFAULT_CONFIG.font : decoded.font,
         style: DEFAULT_CONFIG.style,
         iconLibrary: DEFAULT_CONFIG.iconLibrary,
         base: DEFAULT_CONFIG.base,
@@ -250,7 +247,7 @@ export function resolvePresetParams(
   const config = normalizeDesignSystemParams({
     ...rawParams,
     siteFont: !searchParams.has("font"),
-    font: searchParams.has("font") ? rawParams.font : siteFont,
+    font: searchParams.has("font") ? rawParams.font : DEFAULT_CONFIG.font,
   })
   return {
     ...config,
@@ -296,7 +293,6 @@ export function buildPresetUrlUpdate(
 // Next.js server navigation. This prevents the customizer panel from flickering
 // or resetting while the URL update propagates (#10910, #11060).
 export function useDesignSystemSearchParams(options: Options = {}) {
-  const { value: siteFont } = usePreference(fontPreference)
   const searchParams = useSearchParams()
   const [rawParams, rawSetParams] = useQueryStates(designSystemSearchParams, {
     shallow: true,
@@ -305,8 +301,8 @@ export function useDesignSystemSearchParams(options: Options = {}) {
   })
 
   const params = React.useMemo(
-    () => resolvePresetParams(rawParams, searchParams, siteFont),
-    [rawParams, searchParams, siteFont]
+    () => resolvePresetParams(rawParams, searchParams),
+    [rawParams, searchParams]
   )
 
   // Use ref so setParams callback stays stable across renders.

@@ -51,7 +51,7 @@ export function NavDocuments({
                 render={
                   <SidebarMenuAction
                     showOnHover
-                    className="rounded-sm data-[state=open]:bg-accent"
+                    className="rounded-sm aria-expanded:bg-accent"
                   />
                 }
               >

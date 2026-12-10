@@ -19,6 +19,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
 import { createToaster, Toaster } from "@/styles/ui-sdk-vega/ui/toast"
 
@@ -63,6 +64,7 @@ export default function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
+      <SidebarTrigger className="m-2 md:hidden" />
     </SidebarProvider>
   )
 }

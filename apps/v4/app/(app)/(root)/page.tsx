@@ -1,7 +1,7 @@
-import { type Metadata } from "next"
 import Link from "next/link"
 
 import { siteConfig } from "@/lib/config"
+import { pageMetadata } from "@/lib/metadata"
 import {
   PageActions,
   PageHeader,
@@ -12,8 +12,7 @@ import { Button } from "@/styles/ui-sdk-vega/ui/button"
 
 import { CardsDemo } from "./cards"
 
-const title = "Vega UI"
-const metadataTitle = siteConfig.name
+const title = siteConfig.name
 const description = siteConfig.description
 
 const websiteJsonLd = {
@@ -25,47 +24,14 @@ const websiteJsonLd = {
   alternateName: "Vega Design System",
   description: siteConfig.description,
   inLanguage: "en-US",
+  image: new URL(siteConfig.ogImage, siteConfig.url).toString(),
   sameAs: [siteConfig.links.github],
 }
 
 export const dynamic = "force-static"
 export const revalidate = false
 
-export const metadata: Metadata = {
-  title: {
-    absolute: metadataTitle,
-  },
-  description,
-  alternates: {
-    canonical: "/",
-  },
-  openGraph: {
-    type: "website",
-    url: siteConfig.url,
-    title: metadataTitle,
-    description,
-    siteName: siteConfig.name,
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-  twitter: {
-    card: "summary_large_image",
-    title: metadataTitle,
-    description,
-    images: [
-      {
-        url: `/og?title=${encodeURIComponent(
-          title
-        )}&description=${encodeURIComponent(description)}`,
-      },
-    ],
-  },
-}
+export const metadata = pageMetadata({ path: "/", title, description })
 
 export default function IndexPage() {
   return (

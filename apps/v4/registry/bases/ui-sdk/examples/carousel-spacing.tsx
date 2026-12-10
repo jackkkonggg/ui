@@ -11,7 +11,10 @@ import {
 
 export default function CarouselSpacing() {
   return (
-    <Carousel aria-label="Numbered slides" className="w-full max-w-sm">
+    <Carousel
+      aria-label="Numbered slides"
+      className="mx-auto w-[calc(100%-6rem)] max-w-sm"
+    >
       <CarouselContent className="-ml-1">
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index} className="pl-1 md:basis-1/2 lg:basis-1/3">

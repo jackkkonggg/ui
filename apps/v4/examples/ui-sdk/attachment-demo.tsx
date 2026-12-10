@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { FileCodeIcon, XIcon } from "@phosphor-icons/react/dist/ssr"
 
 import {
@@ -34,6 +37,9 @@ const images = [
 ]
 
 export function AttachmentDemo() {
+  const [uploading, setUploading] = React.useState(true)
+  const [hasCode, setHasCode] = React.useState(true)
+
   return (
     <div className="mx-auto flex w-full max-w-sm flex-col gap-3 py-12">
       <AttachmentGroup>
@@ -49,34 +55,44 @@ export function AttachmentDemo() {
           </Attachment>
         ))}
       </AttachmentGroup>
-      <Attachment state="uploading" className="w-full">
-        <AttachmentMedia>
-          <Spinner />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
-          <AttachmentDescription>Uploading · 64%</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Cancel upload">
-            <XIcon />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
-      <Attachment className="w-full">
-        <AttachmentMedia>
-          <FileCodeIcon />
-        </AttachmentMedia>
-        <AttachmentContent>
-          <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
-          <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
-        </AttachmentContent>
-        <AttachmentActions>
-          <AttachmentAction aria-label="Remove message-renderer.tsx">
-            <XIcon />
-          </AttachmentAction>
-        </AttachmentActions>
-      </Attachment>
+      {uploading && (
+        <Attachment state="uploading" className="w-full">
+          <AttachmentMedia>
+            <Spinner />
+          </AttachmentMedia>
+          <AttachmentContent>
+            <AttachmentTitle>sales-dashboard.pdf</AttachmentTitle>
+            <AttachmentDescription>Uploading · 64%</AttachmentDescription>
+          </AttachmentContent>
+          <AttachmentActions>
+            <AttachmentAction
+              aria-label="Cancel upload"
+              onClick={() => setUploading(false)}
+            >
+              <XIcon />
+            </AttachmentAction>
+          </AttachmentActions>
+        </Attachment>
+      )}
+      {hasCode && (
+        <Attachment className="w-full">
+          <AttachmentMedia>
+            <FileCodeIcon />
+          </AttachmentMedia>
+          <AttachmentContent>
+            <AttachmentTitle>message-renderer.tsx</AttachmentTitle>
+            <AttachmentDescription>TypeScript · 12 KB</AttachmentDescription>
+          </AttachmentContent>
+          <AttachmentActions>
+            <AttachmentAction
+              aria-label="Remove message-renderer.tsx"
+              onClick={() => setHasCode(false)}
+            >
+              <XIcon />
+            </AttachmentAction>
+          </AttachmentActions>
+        </Attachment>
+      )}
     </div>
   )
 }

@@ -1,5 +1,7 @@
 import Script from "next/script"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
+
 // The preview iframe translates its keyboard shortcuts into typed commands;
 // the parent handles them once in TypesetPreview and calls the real actions.
 export const TYPESET_COMMAND_MESSAGE = "typeset-command"
@@ -23,10 +25,8 @@ export function RandomizeScript() {
               document.addEventListener('keydown', function(e) {
                 if ((e.key === 'r' || e.key === 'R') && !e.metaKey && !e.ctrlKey) {
                   if (
-                    (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                    e.target instanceof HTMLInputElement ||
-                    e.target instanceof HTMLTextAreaElement ||
-                    e.target instanceof HTMLSelectElement
+                    e.target instanceof HTMLElement &&
+                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                   ) {
                     return;
                   }
@@ -59,10 +59,8 @@ export function DarkModeScript() {
               document.addEventListener('keydown', function(e) {
                 if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
                   if (
-                    (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                    e.target instanceof HTMLInputElement ||
-                    e.target instanceof HTMLTextAreaElement ||
-                    e.target instanceof HTMLSelectElement
+                    e.target instanceof HTMLElement &&
+                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                   ) {
                     return;
                   }
@@ -94,10 +92,8 @@ export function HistoryScript() {
               document.addEventListener('keydown', function(e) {
                 if (!e.metaKey && !e.ctrlKey) return;
                 if (
-                  (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                  e.target instanceof HTMLInputElement ||
-                  e.target instanceof HTMLTextAreaElement ||
-                  e.target instanceof HTMLSelectElement
+                  e.target instanceof HTMLElement &&
+                  (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                 ) {
                   return;
                 }

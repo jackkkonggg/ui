@@ -5,10 +5,10 @@ import {
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { ButtonGroup } from "@/styles/ui-sdk-vega/ui/button-group"
-import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import {
   InputGroup,
   InputGroupAddon,
+  InputGroupButton,
   InputGroupInput,
 } from "@/styles/ui-sdk-vega/ui/input-group"
 import {
@@ -21,19 +21,25 @@ export function ButtonGroupNested() {
   return (
     <ButtonGroup>
       <ButtonGroup>
-        <Button variant="outline" size="icon">
+        <Button variant="outline" size="icon" aria-label="Add attachment">
           <PlusIcon />
         </Button>
       </ButtonGroup>
       <ButtonGroup>
         <InputGroup>
           <InputGroupInput placeholder="Send a message..." />
-          <Tooltip>
-            <TooltipTrigger render={<InputGroupAddon align="inline-end" />}>
-              <AudioLinesIcon />
-            </TooltipTrigger>
-            <TooltipContent>Voice Mode</TooltipContent>
-          </Tooltip>
+          <InputGroupAddon align="inline-end">
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <InputGroupButton size="icon-xs" aria-label="Voice Mode" />
+                }
+              >
+                <AudioLinesIcon />
+              </TooltipTrigger>
+              <TooltipContent>Voice Mode</TooltipContent>
+            </Tooltip>
+          </InputGroupAddon>
         </InputGroup>
       </ButtonGroup>
     </ButtonGroup>

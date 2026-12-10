@@ -26,6 +26,7 @@ export function DropdownMenuAvatar() {
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
+        aria-label="Open account menu"
         render={<Button variant="ghost" size="icon" className="rounded-full" />}
       >
         <Avatar>

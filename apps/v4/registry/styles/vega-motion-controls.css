@@ -1,0 +1,181 @@
+:root {
+  --vega-motion-press: 70ms;
+  --vega-motion-snap: 150ms;
+  --vega-motion-ui: 300ms;
+  --vega-motion-release: 300ms;
+  --vega-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Vega v1's productive snap spring, sampled over its 300ms release. */
+  --vega-motion-spring: linear(0, 0.0514, 0.1636, 0.2949, 0.4234, 0.5388, 0.6372, 0.7183, 0.7836, 0.8352, 0.8754, 0.9064, 0.93, 0.9479, 0.9614, 0.9715, 0.979, 0.9846, 0.9887, 0.9918, 0.994, 0.9956, 0.9968, 0.9977, 0.9983, 0.9988, 0.9991, 1, 1, 1);
+}
+
+/* Resolve direction at the nearest explicit boundary, including nested previews. */
+[dir="ltr"] {
+  --vega-motion-inline-sign: 1;
+}
+
+[dir="rtl"] {
+  --vega-motion-inline-sign: -1;
+}
+
+.vega-tint,
+.vega-press {
+  transition-property: color, background-color, border-color, opacity;
+  transition-duration: var(--vega-motion-snap);
+  transition-timing-function: var(--vega-motion-ease);
+  transition-delay: 0s;
+}
+
+/* Keep ui-sdk's delayed busy feedback independent of press and focus. */
+.vega-press {
+  --vega-press-response: var(--vega-motion-release);
+  transition:
+    color var(--vega-motion-snap) var(--vega-motion-ease),
+    background-color var(--vega-motion-snap) var(--vega-motion-ease),
+    border-color var(--vega-motion-snap) var(--vega-motion-ease),
+    opacity var(--vega-motion-snap) var(--vega-motion-ease),
+    scale var(--vega-press-response) var(--vega-motion-spring),
+    filter 0s linear 300ms;
+}
+
+.vega-press[data-pending] {
+  transition-delay: 0s, 0s, 0s, 0s, 0s, 150ms;
+}
+
+.vega-choice-mark {
+  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+}
+
+.vega-choice-mark:is([data-starting-style], [data-ending-style], [data-unchecked]) {
+  opacity: 0;
+}
+
+/* ui-sdk's default auto margin and an animated translate would move the thumb twice. */
+.vega-switch-thumb {
+  margin-inline: 0;
+}
+
+.vega-switch-thumb[data-checked] {
+  translate: calc((100% - 2px) * var(--vega-motion-inline-sign, 1)) 0;
+}
+
+.vega-tab-fill,
+.vega-tab-line {
+  position: absolute;
+  pointer-events: none;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+.vega-tab-fill[data-visible],
+.vega-tab-line[data-visible] {
+  opacity: 1;
+}
+
+.vega-tab-fill {
+  width: var(--active-tab-width);
+  height: var(--active-tab-height);
+  translate: var(--active-tab-left) var(--active-tab-top);
+}
+
+/* Share the surface with the selected tab until ui-sdk has measured it. */
+.vega-tab-fill,
+[data-slot="tabs-list"][data-variant="default"] > [role="tab"][aria-selected="true"]::before {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--vega-tab-border, transparent);
+  background: var(--vega-tab-fill, var(--background));
+  box-shadow: var(--vega-tab-shadow, var(--shadow-sm));
+}
+
+:where(.dark) {
+  --vega-tab-border: var(--input);
+  --vega-tab-fill: color-mix(in oklab, var(--input) 30%, transparent);
+}
+
+[data-slot="tabs-list"][data-variant="default"]:not(:has(> .vega-tab-fill[data-visible])) > [role="tab"][aria-selected="true"]::before {
+  content: "";
+  position: absolute;
+  inset: -1px;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.vega-tab-line {
+  background: var(--foreground);
+}
+
+.vega-tab-line[data-orientation="horizontal"] {
+  width: var(--active-tab-width);
+  height: 2px;
+  translate: var(--active-tab-left) calc(var(--active-tab-top) + var(--active-tab-height) + 2px);
+}
+
+.vega-tab-line[data-orientation="vertical"] {
+  width: 2px;
+  height: var(--active-tab-height);
+  translate: calc(var(--active-tab-left) + var(--active-tab-width) + 1px) var(--active-tab-top);
+}
+
+/* The underline remains visible in server-rendered markup as well. */
+[data-slot="tabs-list"][data-variant="line"]:not(:has(> .vega-tab-line[data-visible])) > [role="tab"][aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  background: var(--foreground);
+}
+
+[data-variant="line"] > [role="tab"][data-orientation="horizontal"]::after {
+  inset-inline: 0;
+  bottom: -5px;
+  height: 2px;
+}
+
+[data-variant="line"] > [role="tab"][data-orientation="vertical"]::after {
+  inset-block: 0;
+  right: -4px;
+  width: 2px;
+}
+
+[aria-expanded="true"] > .vega-picker-caret {
+  rotate: 180deg;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .vega-picker-caret {
+    transition: rotate var(--vega-motion-release) var(--vega-motion-spring);
+  }
+
+  /* Joined edges and anchored popup triggers stay in place. */
+  .vega-press:is(button, a[href], [role="button"]):active:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [data-pending], [aria-haspopup], .vega-text-action, [data-slot="button-group"] *, [data-slot="toggle-group"] *) {
+    scale: 0.98;
+    --vega-press-response: var(--vega-motion-press);
+  }
+
+  .vega-choice-mark {
+    transition: opacity var(--vega-motion-snap) var(--vega-motion-ease), scale var(--vega-motion-release) var(--vega-motion-spring);
+  }
+
+  .vega-choice-mark:is([data-starting-style], [data-ending-style], [data-unchecked]) {
+    scale: 0.78;
+  }
+
+  .vega-switch-thumb {
+    transition: translate var(--vega-motion-release) var(--vega-motion-spring), background-color var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+
+  .vega-tab-fill[data-visible]:not([data-activation-direction="none"]),
+  .vega-tab-line[data-visible]:not([data-activation-direction="none"]) {
+    transition: translate var(--vega-motion-ui) var(--vega-motion-ease), width var(--vega-motion-snap) var(--vega-motion-ease), height var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .vega-switch-thumb,
+  .vega-tab-fill,
+  .vega-tab-line {
+    transition: none;
+  }
+
+  .vega-otp-caret {
+    animation: none;
+  }
+}

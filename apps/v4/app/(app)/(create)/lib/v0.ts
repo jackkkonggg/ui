@@ -5,6 +5,7 @@ import {
   type RegistryItem,
 } from "shadcn/schema"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { readFileFromRoot } from "@/lib/read-file"
 import { Index } from "@/registry/__index__"
 import {
@@ -14,6 +15,7 @@ import {
   VEGA_REGISTRIES,
   type DesignSystemConfig,
 } from "@/registry/config"
+import vegaTheme from "@/registry/vega-theme.json"
 import { getItemsForBase } from "@/app/(app)/(create)/lib/api"
 import { getExportFonts } from "@/app/(app)/(create)/lib/export-fonts"
 
@@ -54,14 +56,9 @@ function buildThemeInline(fontHeadingValue: string) {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  --radius-xs: calc(var(--radius) * 0.4);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);`
+  ${Object.entries(vegaTheme.radii)
+    .map(([name, value]) => `--${name}: ${value};`)
+    .join("\n  ")}`
 }
 
 // Static file — parsed once at module level.
@@ -100,9 +97,7 @@ const themeProviderFile = registryItemFileSchema.parse({
 
       return (
         target.isContentEditable ||
-        target.tagName === "INPUT" ||
-        target.tagName === "TEXTAREA" ||
-        target.tagName === "SELECT"
+        Boolean(target.closest(${JSON.stringify(shortcutInputSelector)}))
       )
     }
 

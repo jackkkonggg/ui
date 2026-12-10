@@ -107,7 +107,7 @@ export default function FormTanstackSelect() {
                     </FieldContent>
                     <Select
                       name={field.name}
-                      value={field.state.value}
+                      value={field.state.value || null}
                       onValueChange={(value) => field.handleChange(value ?? "")}
                     >
                       <SelectTrigger
@@ -117,7 +117,7 @@ export default function FormTanstackSelect() {
                       >
                         <SelectValue placeholder="Select" />
                       </SelectTrigger>
-                      <SelectContent alignItemWithTrigger>
+                      <SelectContent>
                         <SelectItem value="auto">Auto</SelectItem>
                         <SelectSeparator />
                         {spokenLanguages.map((language) => (

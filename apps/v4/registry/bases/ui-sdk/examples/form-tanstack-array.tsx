@@ -49,7 +49,7 @@ export default function FormTanstackArray() {
       emails: [{ address: "" }],
     },
     validators: {
-      onBlur: formSchema,
+      onChange: formSchema,
     },
     onSubmit: async ({ value }) => {
       toast("You submitted the following values:", {
@@ -105,6 +105,7 @@ export default function FormTanstackArray() {
                                   <InputGroupInput
                                     id={`form-tanstack-array-email-${index}`}
                                     name={subField.name}
+                                    aria-label={`Email address ${index + 1}`}
                                     value={subField.state.value}
                                     onBlur={subField.handleBlur}
                                     onChange={(e) =>

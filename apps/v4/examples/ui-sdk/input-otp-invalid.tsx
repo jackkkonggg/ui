@@ -13,7 +13,13 @@ export function InputOTPInvalid() {
   const [value, setValue] = React.useState("000000")
 
   return (
-    <InputOTP maxLength={6} value={value} onValueChange={setValue}>
+    <InputOTP
+      aria-label="Verification code"
+      maxLength={6}
+      aria-invalid
+      value={value}
+      onValueChange={setValue}
+    >
       <InputOTPGroup>
         <InputOTPSlot index={0} aria-invalid />
         <InputOTPSlot index={1} aria-invalid />

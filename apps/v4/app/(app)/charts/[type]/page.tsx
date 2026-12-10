@@ -1,8 +1,8 @@
 import * as React from "react"
-import { type Metadata } from "next"
 import { notFound } from "next/navigation"
 import { cn } from "cn"
 
+import { pageMetadata } from "@/lib/metadata"
 import {
   ChartDisplay,
   getCachedRegistryItem,
@@ -47,12 +47,11 @@ export async function generateMetadata({ params }: ChartPageProps) {
 
   const title = `${type.charAt(0).toUpperCase() + type.slice(1)} Charts`
 
-  return {
+  return pageMetadata({
+    path: `/charts/${type}`,
     title,
-    alternates: {
-      canonical: `/charts/${type}`,
-    },
-  } satisfies Metadata
+    description: `Explore Vega’s ${type} chart examples with interactive previews and React source built with Recharts.`,
+  })
 }
 
 export default async function ChartPage({ params }: ChartPageProps) {

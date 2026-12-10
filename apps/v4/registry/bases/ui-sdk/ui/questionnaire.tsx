@@ -1,7 +1,7 @@
 "use client"
 
-import { CheckIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CheckIcon } from "@phosphor-icons/react/ssr"
 import { Questionnaire as QuestionnairePrimitive } from "@shadcn/react/questionnaire"
 import { cn } from "cn"
 
@@ -126,11 +126,11 @@ function QuestionnaireChoice({
       >
         <span
           data-slot="questionnaire-choice-indicator-dot"
-          className="cn-questionnaire-choice-indicator-dot hidden rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+          className="cn-questionnaire-choice-indicator-dot rounded-full group-data-[type=checkbox]/questionnaire-choice:hidden"
         />
         <CheckIcon
           data-slot="questionnaire-choice-indicator-check"
-          className="cn-questionnaire-choice-indicator-check hidden group-data-[type=radio]/questionnaire-choice:hidden group-data-checked/questionnaire-choice:block"
+          className="cn-questionnaire-choice-indicator-check group-data-[type=radio]/questionnaire-choice:hidden"
         />
       </span>
       <QuestionnairePrimitive.ChoiceLabel

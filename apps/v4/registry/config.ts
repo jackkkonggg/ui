@@ -292,7 +292,6 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
     ...(baseColor.cssVars?.dark as Record<string, string>),
     ...(theme.cssVars?.dark as Record<string, string>),
   }
-  const themeVars: Record<string, string> = {}
 
   if (config.baseColor === "neutral" && config.theme === "neutral") {
     Object.assign(lightVars, vegaTheme.light)
@@ -335,7 +334,7 @@ export function buildRegistryTheme(config: DesignSystemConfig) {
     name: `${config.baseColor}-${config.theme}`,
     type: "registry:theme" as const,
     cssVars: {
-      theme: Object.keys(themeVars).length > 0 ? themeVars : undefined,
+      theme: vegaTheme.radii,
       light: lightVars,
       dark: darkVars,
     },

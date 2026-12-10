@@ -1,12 +1,12 @@
 "use client"
 
+import * as React from "react"
 import {
   SpeakerHighIcon,
   SunIcon,
   ThermometerIcon,
   TimerIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import {
   Card,
@@ -62,7 +62,11 @@ export function KitchenIsland() {
         <CardTitle>Kitchen Island</CardTitle>
         <CardDescription>Hue Color Ambient</CardDescription>
         <CardAction>
-          <Switch checked={enabled} onCheckedChange={setEnabled} />
+          <Switch
+            aria-label="Kitchen island lights"
+            checked={enabled}
+            onCheckedChange={setEnabled}
+          />
         </CardAction>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
@@ -99,6 +103,7 @@ export function KitchenIsland() {
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
+                aria-label="Brightness"
                 value={brightness}
                 onValueChange={(value) =>
                   setBrightness(Array.isArray(value) ? [...value] : [value])
@@ -118,6 +123,7 @@ export function KitchenIsland() {
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
+                aria-label="Color temperature"
                 value={colorTemp}
                 onValueChange={(value) =>
                   setColorTemp(Array.isArray(value) ? [...value] : [value])
@@ -136,6 +142,7 @@ export function KitchenIsland() {
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
+                aria-label="Volume"
                 value={volume}
                 onValueChange={(value) =>
                   setVolume(Array.isArray(value) ? [...value] : [value])
@@ -154,6 +161,7 @@ export function KitchenIsland() {
             </ItemContent>
             <ItemActions className="flex-1">
               <Slider
+                aria-label="Fade duration"
                 value={fade}
                 onValueChange={(value) =>
                   setFade(Array.isArray(value) ? [...value] : [value])

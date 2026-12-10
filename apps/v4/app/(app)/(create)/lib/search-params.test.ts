@@ -1,7 +1,6 @@
 import { decodePreset } from "shadcn/preset"
 import { describe, expect, it } from "vitest"
 
-import { fontNames } from "@/lib/vega-font-preference"
 import { DEFAULT_CONFIG } from "@/registry/config"
 
 import {
@@ -74,29 +73,23 @@ describe("buildPresetUrlUpdate", () => {
 })
 
 describe("Create font preferences", () => {
-  it.each(fontNames)("starts with %s and shares it in the preset", (font) => {
+  it("starts with Onest and shares it in the preset", () => {
     const url = new URLSearchParams()
-    const config = resolvePresetParams(
-      loadDesignSystemSearchParams(url),
-      url,
-      font
-    )
-    expect(config.font).toBe(font)
-    expect(decodePreset(config.preset)?.font).toBe(font)
+    const config = resolvePresetParams(loadDesignSystemSearchParams(url), url)
+    expect(config.font).toBe("onest")
+    expect(decodePreset(config.preset)?.font).toBe("onest")
   })
 
   it("honors explicit editor and shared preset fonts", () => {
     const explicit = new URLSearchParams({ font: "lato" })
     const edited = resolvePresetParams(
       loadDesignSystemSearchParams(explicit),
-      explicit,
-      "manrope"
+      explicit
     )
     expect(edited.font).toBe("lato")
     const shared = new URLSearchParams({ preset: edited.preset })
     expect(
-      resolvePresetParams(loadDesignSystemSearchParams(shared), shared, "onest")
-        .font
+      resolvePresetParams(loadDesignSystemSearchParams(shared), shared).font
     ).toBe("lato")
   })
 })
@@ -105,8 +98,7 @@ it("keeps a radius-only edit following the site font across loads", () => {
   const initialUrl = new URLSearchParams()
   const initial = resolvePresetParams(
     loadDesignSystemSearchParams(initialUrl),
-    initialUrl,
-    "lato"
+    initialUrl
   )
   const update = buildPresetUrlUpdate(
     { ...initial, radius: "large" },
@@ -118,9 +110,8 @@ it("keeps a radius-only edit following the site font across loads", () => {
   })
   const next = resolvePresetParams(
     loadDesignSystemSearchParams(nextUrl),
-    nextUrl,
-    "manrope"
+    nextUrl
   )
-  expect(next.font).toBe("manrope")
+  expect(next.font).toBe("onest")
   expect(next.radius).toBe("large")
 })

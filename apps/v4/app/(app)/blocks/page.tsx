@@ -1,6 +1,6 @@
-import { type Metadata } from "next"
 import Link from "next/link"
 
+import { pageMetadata } from "@/lib/metadata"
 import { BlockDisplay } from "@/components/block-display"
 import { getActiveStyle } from "@/registry/_legacy-styles"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
@@ -8,15 +8,16 @@ import { Button } from "@/styles/ui-sdk-vega/ui/button"
 export const dynamic = "force-static"
 export const revalidate = false
 
-export const metadata: Metadata = {
-  alternates: {
-    canonical: "/blocks",
-  },
-}
+export const metadata = pageMetadata({
+  path: "/blocks",
+  title: "Blocks",
+  description:
+    "Preview Vega layouts, inspect their source, and install a complete page from the registry.",
+})
 
 const FEATURED_BLOCKS = [
-  "dashboard-01",
   "settings-01",
+  "dashboard-01",
   "sidebar-07",
   "sidebar-03",
   "login-03",

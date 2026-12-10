@@ -164,30 +164,6 @@ Control submenu placement with side and align props.
 
 <ComponentPreview styleName="ui-sdk-vega" name="context-menu-sides" />
 
-## RTL
-
-To enable RTL support in shadcn/ui, see the [RTL configuration guide](/docs/rtl).
-
-<ComponentPreview
-  styleName="ui-sdk-vega"
-  name="context-menu-rtl"
-  direction="rtl"
-/>
-
-Use `side="inline-end"` to place the menu on the logical right side of the trigger.
-
-```tsx showLineNumbers
-<ContextMenu>
-  <ContextMenuTrigger>Right click here</ContextMenuTrigger>
-  <ContextMenuContent side="inline-end">
-    <ContextMenuItem>Profile</ContextMenuItem>
-    <ContextMenuItem>Billing</ContextMenuItem>
-    <ContextMenuItem>Team</ContextMenuItem>
-    <ContextMenuItem>Subscription</ContextMenuItem>
-  </ContextMenuContent>
-</ContextMenu>
-```
-
 ## API Reference
 
 See the [ui-sdk](https://ui-sdk.dev/docs/react/components/menu#context-menu) documentation for more information.

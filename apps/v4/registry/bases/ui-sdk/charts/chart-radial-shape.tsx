@@ -48,7 +48,7 @@ export function ChartRadialShape() {
       <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[250px]"
+          className="mx-auto aspect-square max-w-[250px]"
         >
           <RadialBarChart
             data={chartData}

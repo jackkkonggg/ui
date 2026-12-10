@@ -6,7 +6,6 @@ import {
   type ColumnDef,
   type ColumnFiltersState,
   type ColumnVisibilityState,
-  type RowData,
   type SortingState,
 } from "@tanstack/react-table"
 
@@ -19,19 +18,22 @@ import {
   TableRow,
 } from "@/styles/ui-sdk-vega/ui/table"
 
+import { type Task } from "../data/schema"
 import { features, type TasksTableFeatures } from "./data-table-features"
 import { DataTablePagination } from "./data-table-pagination"
 import { DataTableToolbar } from "./data-table-toolbar"
 
-interface DataTableProps<TData extends RowData> {
-  columns: ColumnDef<TasksTableFeatures, TData>[]
-  data: TData[]
+interface DataTableProps {
+  columns: ColumnDef<TasksTableFeatures, Task>[]
+  data: Task[]
 }
 
-export function DataTable<TData extends RowData>({
-  columns,
-  data,
-}: DataTableProps<TData>) {
+export function DataTable({ columns, data }: DataTableProps) {
+  const [addedTasks, setAddedTasks] = React.useState<Task[]>([])
+  const tasks = React.useMemo(
+    () => [...addedTasks, ...data],
+    [addedTasks, data]
+  )
   const [rowSelection, setRowSelection] = React.useState({})
   const [columnVisibility, setColumnVisibility] =
     React.useState<ColumnVisibilityState>({})
@@ -42,7 +44,8 @@ export function DataTable<TData extends RowData>({
 
   const table = useTable({
     features,
-    data,
+    data: tasks,
+    getRowId: (row) => row.id,
     columns,
     state: {
       sorting,
@@ -65,7 +68,29 @@ export function DataTable<TData extends RowData>({
 
   return (
     <div className="flex flex-col gap-4">
-      <DataTableToolbar table={table} />
+      <DataTableToolbar
+        table={table}
+        onAddTask={(title) => {
+          const nextId =
+            Math.max(
+              0,
+              ...tasks.map((task) => Number(task.id.replace("TASK-", "")) || 0)
+            ) + 1
+          setAddedTasks((previous) => [
+            {
+              id: `TASK-${nextId}`,
+              title,
+              status: "todo",
+              priority: "medium",
+              label: "feature",
+            },
+            ...previous,
+          ])
+          table.resetColumnFilters()
+          table.resetSorting()
+          table.setPageIndex(0)
+        }}
+      />
       <div className="overflow-hidden rounded-md border">
         <Table>
           <TableHeader>

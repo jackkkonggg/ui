@@ -142,7 +142,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "calendar",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "select"],
     files: [
       {
         path: "ui/calendar.tsx",
@@ -316,6 +316,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "dropdown-menu",
+    registryDependencies: ["use-mobile"],
     files: [
       {
         path: "ui/dropdown-menu.tsx",
@@ -830,21 +831,6 @@ export const ui: RegistryItem[] = [
     meta: {
       links: {
         docs: "https://ui.shadcn.com/docs/components/base/kbd",
-      },
-    },
-    type: "registry:ui",
-  },
-  {
-    name: "native-select",
-    files: [
-      {
-        path: "ui/native-select.tsx",
-        type: "registry:ui",
-      },
-    ],
-    meta: {
-      links: {
-        docs: "https://ui.shadcn.com/docs/components/base/native-select",
       },
     },
     type: "registry:ui",

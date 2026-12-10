@@ -144,29 +144,53 @@ css.walkRules((rule) => {
     values[declaration.prop.slice(2)] = declaration.value
   })
 })
+css.walkAtRules("theme", (rule) => {
+  rule.walkDecls(/^--radius-/, ({ prop, value }) => {
+    cssVars.theme![prop.slice(2)] = value
+  })
+})
 await write(
   "registry/vega-theme.json",
-  json({ light: cssVars.light, dark: cssVars.dark })
+  json({ light: cssVars.light, dark: cssVars.dark, radii: cssVars.theme })
 )
 for (const name of Object.keys(cssVars.light!)) {
   if (name !== "radius") cssVars.theme![`color-${name}`] = `var(--${name})`
 }
-for (const [size, factor] of Object.entries({
-  xs: 0.4,
-  sm: 0.6,
-  md: 0.8,
-  lg: 1,
-  xl: 1.4,
-  "2xl": 1.8,
-  "3xl": 2.2,
-  "4xl": 2.6,
-})) {
-  cssVars.theme![`radius-${size}`] =
-    factor === 1 ? "var(--radius)" : `calc(var(--radius) * ${factor})`
-}
 cssVars.theme!["font-sans"] =
   `"${fontFamilies.sans} Variable", ui-sans-serif, system-ui, sans-serif`
 cssVars.theme!["font-mono"] = `"${fontFamilies.mono}", ui-monospace, monospace`
+// The CLI installs flat selectors and grouped media/keyframe rules through the
+// registry CSS field. Read the actual stylesheets so docs and installs agree.
+function registryCssRules(container: postcss.Container) {
+  const rules: NonNullable<RegistryItem["css"]> = {}
+  for (const node of container.nodes ?? []) {
+    if (node.type === "comment") continue
+    const key =
+      node.type === "rule"
+        ? node.selector
+        : node.type === "atrule"
+          ? `@${node.name} ${node.params}`
+          : node.prop
+    if (Object.hasOwn(rules, key)) {
+      throw node.error(`Duplicate registry CSS key: ${key}`)
+    }
+    if (node.type === "decl") {
+      rules[key] = node.value + (node.important ? " !important" : "")
+    } else {
+      rules[key] = registryCssRules(node)
+    }
+  }
+  return rules
+}
+
+const motionLayers: NonNullable<RegistryItem["css"]> = {}
+for (const family of ["controls", "overlays", "feedback"]) {
+  const file = `registry/styles/vega-motion-${family}.css`
+  motionLayers[`@layer vega-motion.${family}`] = registryCssRules(
+    postcss.parse(await readFile(file, "utf8"), { from: file })
+  )
+}
+
 const theme = registryItemSchema.parse({
   name: "theme",
   type: "registry:theme",
@@ -180,16 +204,17 @@ const theme = registryItemSchema.parse({
   css: {
     "@layer ui-sdk": {},
     '@import "@fontsource-variable/onest"': {},
-    '@import "@fontsource/ibm-plex-mono/400.css"': {},
     '@import "@fontsource/ibm-plex-mono/500.css"': {},
     '@import "@fontsource/ibm-plex-mono/600.css"': {},
-    '@import "@fontsource/ibm-plex-mono/700.css"': {},
     '@import "tw-animate-css"': {},
     '@import "shadcn/tailwind.css"': {},
-    "@layer base": {
-      "*": { "@apply border-border outline-ring/50": {} },
-      body: { "@apply bg-background text-foreground font-sans": {} },
-    },
+    "@layer base": registryCssRules(
+      postcss.parse(await readFile("registry/styles/vega-base.css", "utf8"))
+    ),
+    "@layer components": registryCssRules(
+      postcss.parse(await readFile("registry/styles/vega-typography.css", "utf8"))
+    ),
+    ...motionLayers,
   },
 })
 
@@ -249,13 +274,14 @@ for (const [id] of files) {
 }
 
 // TypeScript also checks generated modules that the registry no longer imports.
-for (const folder of ["ui", "ui-rtl"]) {
+for (const folder of ["ui", "ui-rtl", "examples"]) {
+  const sourceFolder = folder === "ui-rtl" ? "ui" : folder
   const directory = path.join(styleRoot, folder)
   for (const entry of await readdir(directory, { withFileTypes: true })) {
     if (
       entry.isFile() &&
       entry.name.endsWith(".tsx") &&
-      !files.has(`ui/${entry.name}`)
+      !files.has(`${sourceFolder}/${entry.name}`)
     ) {
       await rm(path.join(directory, entry.name))
     }

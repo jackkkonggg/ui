@@ -28,6 +28,7 @@ export default function ButtonGroupDropdown() {
       <Button variant="outline">Follow</Button>
       <DropdownMenu>
         <DropdownMenuTrigger
+          aria-label="Conversation options"
           render={<Button variant="outline" className="pl-2!" />}
         >
           <ChevronDownIcon />

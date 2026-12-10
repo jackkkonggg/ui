@@ -26,12 +26,18 @@ import {
 import { type Preset } from "../data/presets"
 
 interface PresetSelectorProps extends React.ComponentProps<typeof Popover> {
+  selectedPreset?: Preset
+  onSelectPreset: (preset: Preset) => void
   presets: Preset[]
 }
 
-export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
+export function PresetSelector({
+  presets,
+  selectedPreset,
+  onSelectPreset,
+  ...props
+}: PresetSelectorProps) {
   const [open, setOpen] = React.useState(false)
-  const [selectedPreset, setSelectedPreset] = React.useState<Preset>()
 
   return (
     <Popover open={open} onOpenChange={setOpen} {...props}>
@@ -58,8 +64,10 @@ export function PresetSelector({ presets, ...props }: PresetSelectorProps) {
               {presets.map((preset) => (
                 <CommandItem
                   key={preset.id}
+                  value={preset.id}
+                  label={preset.name}
                   onSelect={() => {
-                    setSelectedPreset(preset)
+                    onSelectPreset(preset)
                     setOpen(false)
                   }}
                 >

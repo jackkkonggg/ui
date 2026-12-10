@@ -6,6 +6,7 @@ import { CircleHalfIcon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 import { useTheme } from "next-themes"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { useMetaColor } from "@/hooks/use-meta-color"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 
@@ -55,10 +56,8 @@ export function DarkModeScript() {
               document.addEventListener('keydown', function(e) {
                 if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
                   if (
-                    (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                    e.target instanceof HTMLInputElement ||
-                    e.target instanceof HTMLTextAreaElement ||
-                    e.target instanceof HTMLSelectElement
+                    e.target instanceof HTMLElement &&
+                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                   ) {
                     return;
                   }

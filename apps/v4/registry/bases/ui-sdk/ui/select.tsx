@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr"
 import * as SelectPrimitive from "@ui-sdk/react/select"
 import { cn } from "cn"
 
@@ -47,13 +47,13 @@ function SelectTrigger({
     <SelectPrimitive.SelectTrigger
       data-size={size}
       className={cn(
-        "cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "vega-tint cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
       {children}
-      <CaretDownIcon className="cn-select-trigger-icon pointer-events-none" />
+      <CaretDownIcon className="cn-select-trigger-icon vega-picker-caret pointer-events-none" />
     </SelectPrimitive.SelectTrigger>
   )
 }
@@ -62,13 +62,14 @@ function SelectContent({
   className,
   side = "bottom",
   sideOffset = 4,
-  align = "center",
+  align = "start",
   alignOffset = 0,
-  alignItemWithTrigger = true,
+  alignItemWithTrigger = false,
   ...props
 }: React.ComponentProps<typeof SelectPrimitive.SelectContent>) {
   return (
     <SelectPrimitive.SelectContent
+      data-vega-motion="popup"
       side={side}
       sideOffset={sideOffset}
       align={align}
@@ -76,7 +77,7 @@ function SelectContent({
       alignItemWithTrigger={alignItemWithTrigger}
       data-align-trigger={alignItemWithTrigger}
       className={cn(
-        "cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
+        "vega-option-panel cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
         className
       )}
       {...props}
@@ -106,12 +107,12 @@ function SelectItem({
   return (
     <SelectPrimitive.SelectItem
       className={cn(
-        "cn-select-item relative flex w-full cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-select-item relative flex w-full items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
-      <SelectPrimitive.SelectItemText className="cn-select-item-text shrink-0 whitespace-nowrap">
+      <SelectPrimitive.SelectItemText className="cn-select-item-text min-w-0 wrap-anywhere whitespace-normal">
         {children}
       </SelectPrimitive.SelectItemText>
       <SelectPrimitive.SelectItemIndicator className="cn-select-item-indicator">

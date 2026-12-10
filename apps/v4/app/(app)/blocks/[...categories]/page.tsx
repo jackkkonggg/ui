@@ -1,7 +1,8 @@
-import { type Metadata } from "next"
+import { notFound } from "next/navigation"
 
 import { getAllBlockIds } from "@/lib/blocks"
 import { registryCategories } from "@/lib/categories"
+import { pageMetadata } from "@/lib/metadata"
 import { BlockDisplay } from "@/components/block-display"
 import { getActiveStyle } from "@/registry/_legacy-styles"
 
@@ -23,12 +24,13 @@ export async function generateMetadata({
   const { categories = [] } = await params
   const category = registryCategories.find(({ slug }) => slug === categories[0])
 
-  return {
-    title: category ? `${category.name} Blocks` : undefined,
-    alternates: {
-      canonical: `/blocks/${categories.join("/")}`,
-    },
-  } satisfies Metadata
+  if (!category) notFound()
+
+  return pageMetadata({
+    path: `/blocks/${category.slug}`,
+    title: `${category.name} Blocks`,
+    description: `Preview and install ${category.name.toLowerCase()} layouts from the Vega registry, with React source for each block.`,
+  })
 }
 
 export default async function BlocksPage({

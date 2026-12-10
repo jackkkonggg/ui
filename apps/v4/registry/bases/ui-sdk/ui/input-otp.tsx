@@ -47,7 +47,7 @@ function InputOTPSlot({
   return (
     <OTPInputPrimitive.OTPInputSlot
       className={cn(
-        "cn-input-otp-slot relative flex items-center justify-center data-[active=true]:z-10",
+        "cn-input-otp-slot vega-tint relative flex items-center justify-center data-[active=true]:z-10",
         className
       )}
       render={(slotProps, state) => (
@@ -60,7 +60,7 @@ function InputOTPSlot({
           {state.char}
           {state.hasFakeCaret && (
             <div className="cn-input-otp-caret pointer-events-none absolute inset-0 flex items-center justify-center">
-              <div className="cn-input-otp-caret-line" />
+              <div className="cn-input-otp-caret-line vega-otp-caret" />
             </div>
           )}
         </>

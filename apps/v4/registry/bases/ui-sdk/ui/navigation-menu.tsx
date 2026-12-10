@@ -82,7 +82,8 @@ function NavigationMenuTrigger({
     >
       {children}{" "}
       <CaretDownIcon
-        className="cn-navigation-menu-trigger-icon"
+        data-slot="navigation-menu-trigger-icon"
+        className="cn-navigation-menu-trigger-icon vega-disclosure-caret"
         aria-hidden="true"
       />
     </NavigationMenuPrimitive.NavigationMenuTrigger>
@@ -95,6 +96,7 @@ function NavigationMenuContent({
 }: React.ComponentProps<typeof NavigationMenuPrimitive.NavigationMenuContent>) {
   return (
     <NavigationMenuPrimitive.NavigationMenuContent
+      data-vega-motion="navigation-panel"
       className={cn(
         "cn-navigation-menu-content h-full w-auto **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
         className
@@ -118,12 +120,13 @@ function NavigationMenuPositioner({
 >) {
   return (
     <NavigationMenuPrimitive.NavigationMenuViewport
+      data-vega-motion="navigation-viewport"
       side={side}
       sideOffset={sideOffset}
       align={align}
       alignOffset={alignOffset}
       className={cn(
-        "cn-navigation-menu-popup relative h-(--viewport-height) w-(--viewport-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden transition-[opacity,transform,width,height,scale,translate] duration-[0.35s] ease-[cubic-bezier(0.22,1,0.36,1)]",
+        "cn-navigation-menu-popup relative h-(--viewport-height) w-(--viewport-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden",
         className
       )}
       {...props}

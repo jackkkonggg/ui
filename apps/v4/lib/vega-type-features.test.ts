@@ -36,6 +36,19 @@ describe("Vega typography", () => {
     })
   })
 
+  it("retains shared playground letterforms alongside role-specific overrides", () => {
+    const settings = readRoleSettings(
+      '{"all":{"letters":"ss01"},"body":{"letters":"original"}}'
+    )
+    expect(settings.all.letters).toBe("ss01")
+    expect(resolveFeatures(body, settings.all.letters!, settings).letters).toBe(
+      "original"
+    )
+    expect(resolveFeatures(stat, settings.all.letters!, settings).letters).toBe(
+      "ss01"
+    )
+  })
+
   it("accepts supported tags and ignores unsupported or damaged saved settings", () => {
     expect(parseExtra('"kern" 0, "case" 1')).toEqual({
       kern: false,

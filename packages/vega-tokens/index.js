@@ -4,6 +4,8 @@ export {
   breakpoints,
   colors,
   fontFamilies,
+  motionDuration,
+  radii,
   radius,
   typography,
 } from "./tokens.js"

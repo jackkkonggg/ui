@@ -225,6 +225,7 @@
     ],
     "registryDependencies": [
       "@vega/button",
+      "@vega/select",
       "@vega/theme"
     ],
     "meta": {
@@ -326,7 +327,8 @@
     "registryDependencies": [
       "@vega/button",
       "@vega/input-group",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/touch-click"
     ],
     "meta": {
       "links": {
@@ -345,7 +347,8 @@
     "registryDependencies": [
       "@vega/dialog",
       "@vega/input-group",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/touch-click"
     ],
     "meta": {
       "links": {
@@ -414,6 +417,7 @@
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
+      "@vega/use-mobile",
       "@vega/theme"
     ],
     "meta": {
@@ -966,22 +970,6 @@
     "type": "registry:ui"
   },
   {
-    "name": "native-select",
-    "dependencies": [
-      "cn@^0.2.2",
-      "@phosphor-icons/react@^2.1.10"
-    ],
-    "registryDependencies": [
-      "@vega/theme"
-    ],
-    "meta": {
-      "links": {
-        "docs": "https://ui.shadcn.com/docs/components/base/native-select"
-      }
-    },
-    "type": "registry:ui"
-  },
-  {
     "name": "attachment",
     "dependencies": [
       "cn@^0.2.2",
@@ -1015,7 +1003,8 @@
     ],
     "registryDependencies": [
       "@vega/button",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/use-media-query"
     ],
     "type": "registry:ui"
   },
@@ -1540,7 +1529,6 @@
       "@vega/field",
       "@vega/input",
       "@vega/input-otp",
-      "@vega/native-select",
       "@vega/radio-group",
       "@vega/select",
       "@vega/slider",
@@ -1570,7 +1558,6 @@
       "@vega/button",
       "@vega/field",
       "@vega/input",
-      "@vega/native-select",
       "@vega/select",
       "@vega/example",
       "@vega/theme"
@@ -1673,17 +1660,6 @@
       "@vega/button",
       "@vega/dialog",
       "@vega/menubar",
-      "@vega/example",
-      "@vega/theme"
-    ],
-    "type": "registry:example"
-  },
-  {
-    "name": "native-select-example",
-    "title": "Native Select",
-    "registryDependencies": [
-      "@vega/field",
-      "@vega/native-select",
       "@vega/example",
       "@vega/theme"
     ],
@@ -2066,6 +2042,7 @@
       "@vega/dialog",
       "@vega/example",
       "@vega/spinner",
+      "@vega/use-copy-to-clipboard",
       "@vega/theme"
     ],
     "type": "registry:example"
@@ -4157,38 +4134,6 @@
     "type": "registry:example"
   },
   {
-    "name": "native-select-demo",
-    "registryDependencies": [
-      "@vega/native-select",
-      "@vega/theme"
-    ],
-    "type": "registry:example"
-  },
-  {
-    "name": "native-select-groups",
-    "registryDependencies": [
-      "@vega/native-select",
-      "@vega/theme"
-    ],
-    "type": "registry:example"
-  },
-  {
-    "name": "native-select-disabled",
-    "registryDependencies": [
-      "@vega/native-select",
-      "@vega/theme"
-    ],
-    "type": "registry:example"
-  },
-  {
-    "name": "native-select-invalid",
-    "registryDependencies": [
-      "@vega/native-select",
-      "@vega/theme"
-    ],
-    "type": "registry:example"
-  },
-  {
     "name": "pagination-demo",
     "registryDependencies": [
       "@vega/pagination",
@@ -4945,6 +4890,16 @@
       "@vega/toast"
     ],
     "type": "registry:example"
+  },
+  {
+    "name": "touch-click",
+    "dependencies": [
+      "@ui-sdk/react@0.1.0-beta.23"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:lib"
   },
   {
     "name": "utils",
@@ -6209,7 +6164,6 @@
       "@vega/alert",
       "@vega/toggle-group",
       "@vega/tabs",
-      "@vega/native-select",
       "@vega/table",
       "@vega/kbd",
       "@vega/progress",
@@ -6244,7 +6198,6 @@
       "@vega/input-group",
       "@vega/item",
       "@vega/label",
-      "@vega/native-select",
       "@vega/progress",
       "@vega/radio-group",
       "@vega/select",
@@ -7955,6 +7908,14 @@
     ],
     "cssVars": {
       "theme": {
+        "radius-xs": "4px",
+        "radius-sm": "4px",
+        "radius-md": "6px",
+        "radius-lg": "8px",
+        "radius-xl": "8px",
+        "radius-2xl": "8px",
+        "radius-3xl": "8px",
+        "radius-4xl": "8px",
         "color-background": "var(--background)",
         "color-foreground": "var(--foreground)",
         "color-card": "var(--card)",
@@ -7987,14 +7948,6 @@
         "color-sidebar-accent-foreground": "var(--sidebar-accent-foreground)",
         "color-sidebar-border": "var(--sidebar-border)",
         "color-sidebar-ring": "var(--sidebar-ring)",
-        "radius-xs": "calc(var(--radius) * 0.4)",
-        "radius-sm": "calc(var(--radius) * 0.6)",
-        "radius-md": "calc(var(--radius) * 0.8)",
-        "radius-lg": "var(--radius)",
-        "radius-xl": "calc(var(--radius) * 1.4)",
-        "radius-2xl": "calc(var(--radius) * 1.8)",
-        "radius-3xl": "calc(var(--radius) * 2.2)",
-        "radius-4xl": "calc(var(--radius) * 2.6)",
         "font-sans": "\"Onest Variable\", ui-sans-serif, system-ui, sans-serif",
         "font-mono": "\"IBM Plex Mono\", ui-monospace, monospace"
       },
@@ -8071,10 +8024,8 @@
     "css": {
       "@layer ui-sdk": {},
       "@import \"@fontsource-variable/onest\"": {},
-      "@import \"@fontsource/ibm-plex-mono/400.css\"": {},
       "@import \"@fontsource/ibm-plex-mono/500.css\"": {},
       "@import \"@fontsource/ibm-plex-mono/600.css\"": {},
-      "@import \"@fontsource/ibm-plex-mono/700.css\"": {},
       "@import \"tw-animate-css\"": {},
       "@import \"shadcn/tailwind.css\"": {},
       "@layer base": {
@@ -8083,6 +8034,600 @@
         },
         "body": {
           "@apply bg-background text-foreground font-sans": {}
+        },
+        ":where(\n  button,\n  [role=\"button\"],\n  a[href],\n  [role=\"link\"],\n  summary,\n  select,\n  input:is([type=\"button\"], [type=\"submit\"], [type=\"reset\"], [type=\"image\"], [type=\"checkbox\"], [type=\"radio\"], [type=\"color\"], [type=\"file\"], [type=\"range\"]),\n  label[for],\n  label:has(input:is([type=\"checkbox\"], [type=\"radio\"], [type=\"file\"]):enabled),\n  [role=\"checkbox\"],\n  [role=\"radio\"],\n  [role=\"switch\"],\n  [role=\"tab\"],\n  [role=\"option\"],\n  [role=\"menuitem\"],\n  [role=\"menuitemcheckbox\"],\n  [role=\"menuitemradio\"],\n  [role=\"treeitem\"],\n  [role=\"combobox\"]:not(input, textarea, [contenteditable]),\n  [data-slot=\"slider-control\"],\n  [data-slot=\"calendar-day\"]\n):not(:disabled, [aria-disabled=\"true\"], [data-disabled], [data-unavailable]),\ninput[type=\"file\"]:enabled::file-selector-button": {
+          "cursor": "pointer"
+        }
+      },
+      "@layer components": {
+        "[data-vega-type=\"display\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "2.25rem",
+          "font-weight": "700",
+          "line-height": "1",
+          "letter-spacing": "-0.02em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"page-title\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "1.875rem",
+          "font-weight": "700",
+          "line-height": "1.25",
+          "letter-spacing": "-0.025em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"section-title\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "1.5rem",
+          "font-weight": "700",
+          "line-height": "1.25",
+          "letter-spacing": "-0.01em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"panel-title\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "1.3rem",
+          "font-weight": "700",
+          "line-height": "1.25",
+          "letter-spacing": "-0.025em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"heading\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "1.25rem",
+          "font-weight": "600",
+          "line-height": "1.25",
+          "letter-spacing": "-0.025em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"body-lg\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "1.05rem",
+          "font-weight": "400",
+          "line-height": "1.68rem",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"body\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.95rem",
+          "font-weight": "400",
+          "line-height": "1.5rem",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"body-strong\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.95rem",
+          "font-weight": "600",
+          "line-height": "1.5rem",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"body-sm\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.875rem",
+          "font-weight": "400",
+          "line-height": "1.5rem",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"label\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.875rem",
+          "font-weight": "500",
+          "line-height": "1.5rem",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"label-strong\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.875rem",
+          "font-weight": "600",
+          "line-height": "1.5rem",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"caption\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.75rem",
+          "font-weight": "400",
+          "line-height": "1.5",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"card-title\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.95rem",
+          "font-weight": "600",
+          "line-height": "1.375",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"card-meta\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.69rem",
+          "font-weight": "400",
+          "line-height": "1.5",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"numeral\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "1.375rem",
+          "font-weight": "500",
+          "line-height": "1",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "tabular-nums"
+        },
+        "[data-vega-type=\"numeral-lg\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "2.875rem",
+          "font-weight": "600",
+          "line-height": "1",
+          "letter-spacing": "-0.01em",
+          "text-transform": "none",
+          "font-variant-numeric": "tabular-nums"
+        },
+        "[data-vega-type=\"eyebrow\"],\n[data-vega-type=\"section-label\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.875rem",
+          "font-weight": "500",
+          "line-height": "1.25",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"eyebrow-sm\"],\n[data-vega-type=\"label-sm\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.8125rem",
+          "font-weight": "500",
+          "line-height": "1.25",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"label-caps\"],\n[data-vega-type=\"key\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.8125rem",
+          "font-weight": "400",
+          "line-height": "1.25",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"tag\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "0.625rem",
+          "font-weight": "500",
+          "line-height": "1.25",
+          "letter-spacing": "0em",
+          "text-transform": "uppercase",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"metadata\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "0.8125rem",
+          "font-weight": "500",
+          "line-height": "1.25",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "tabular-nums"
+        },
+        "[data-vega-type=\"reading\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "0.8125rem",
+          "font-weight": "500",
+          "line-height": "1.25",
+          "letter-spacing": "0em",
+          "text-transform": "uppercase",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"stat\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "2rem",
+          "font-weight": "700",
+          "line-height": "1",
+          "letter-spacing": "-0.025em",
+          "text-transform": "none",
+          "font-variant-numeric": "tabular-nums"
+        },
+        "@media (min-width: 640px)": {
+          "[data-vega-type=\"display\"]": {
+            "font-size": "3rem"
+          },
+          "[data-vega-type=\"page-title\"]": {
+            "font-size": "2.25rem"
+          },
+          "[data-vega-type=\"section-title\"]": {
+            "font-size": "2.1rem"
+          },
+          "[data-vega-type=\"panel-title\"]": {
+            "font-size": "1.625rem"
+          },
+          "[data-vega-type=\"heading\"]": {
+            "font-size": "1.4rem"
+          },
+          "[data-vega-type=\"stat\"]": {
+            "font-size": "2.25rem"
+          }
+        },
+        "@media (min-width: 1024px)": {
+          "[data-vega-type=\"display\"]": {
+            "font-size": "3.75rem"
+          }
+        }
+      },
+      "@layer vega-motion.controls": {
+        ":root": {
+          "--vega-motion-press": "70ms",
+          "--vega-motion-snap": "150ms",
+          "--vega-motion-ui": "300ms",
+          "--vega-motion-release": "300ms",
+          "--vega-motion-ease": "cubic-bezier(0.22, 1, 0.36, 1)",
+          "--vega-motion-spring": "linear(0, 0.0514, 0.1636, 0.2949, 0.4234, 0.5388, 0.6372, 0.7183, 0.7836, 0.8352, 0.8754, 0.9064, 0.93, 0.9479, 0.9614, 0.9715, 0.979, 0.9846, 0.9887, 0.9918, 0.994, 0.9956, 0.9968, 0.9977, 0.9983, 0.9988, 0.9991, 1, 1, 1)"
+        },
+        "[dir=\"ltr\"]": {
+          "--vega-motion-inline-sign": "1"
+        },
+        "[dir=\"rtl\"]": {
+          "--vega-motion-inline-sign": "-1"
+        },
+        ".vega-tint,\n.vega-press": {
+          "transition-property": "color, background-color, border-color, opacity",
+          "transition-duration": "var(--vega-motion-snap)",
+          "transition-timing-function": "var(--vega-motion-ease)",
+          "transition-delay": "0s"
+        },
+        ".vega-press": {
+          "--vega-press-response": "var(--vega-motion-release)",
+          "transition": "color var(--vega-motion-snap) var(--vega-motion-ease),\n    background-color var(--vega-motion-snap) var(--vega-motion-ease),\n    border-color var(--vega-motion-snap) var(--vega-motion-ease),\n    opacity var(--vega-motion-snap) var(--vega-motion-ease),\n    scale var(--vega-press-response) var(--vega-motion-spring),\n    filter 0s linear 300ms"
+        },
+        ".vega-press[data-pending]": {
+          "transition-delay": "0s, 0s, 0s, 0s, 0s, 150ms"
+        },
+        ".vega-choice-mark": {
+          "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        ".vega-choice-mark:is([data-starting-style], [data-ending-style], [data-unchecked])": {
+          "opacity": "0"
+        },
+        ".vega-switch-thumb": {
+          "margin-inline": "0"
+        },
+        ".vega-switch-thumb[data-checked]": {
+          "translate": "calc((100% - 2px) * var(--vega-motion-inline-sign, 1)) 0"
+        },
+        ".vega-tab-fill,\n.vega-tab-line": {
+          "position": "absolute",
+          "pointer-events": "none",
+          "top": "0",
+          "left": "0",
+          "opacity": "0"
+        },
+        ".vega-tab-fill[data-visible],\n.vega-tab-line[data-visible]": {
+          "opacity": "1"
+        },
+        ".vega-tab-fill": {
+          "width": "var(--active-tab-width)",
+          "height": "var(--active-tab-height)",
+          "translate": "var(--active-tab-left) var(--active-tab-top)"
+        },
+        ".vega-tab-fill,\n[data-slot=\"tabs-list\"][data-variant=\"default\"] > [role=\"tab\"][aria-selected=\"true\"]::before": {
+          "border-radius": "var(--radius-sm)",
+          "border": "1px solid var(--vega-tab-border, transparent)",
+          "background": "var(--vega-tab-fill, var(--background))",
+          "box-shadow": "var(--vega-tab-shadow, var(--shadow-sm))"
+        },
+        ":where(.dark)": {
+          "--vega-tab-border": "var(--input)",
+          "--vega-tab-fill": "color-mix(in oklab, var(--input) 30%, transparent)"
+        },
+        "[data-slot=\"tabs-list\"][data-variant=\"default\"]:not(:has(> .vega-tab-fill[data-visible])) > [role=\"tab\"][aria-selected=\"true\"]::before": {
+          "content": "\"\"",
+          "position": "absolute",
+          "inset": "-1px",
+          "z-index": "-1",
+          "pointer-events": "none"
+        },
+        ".vega-tab-line": {
+          "background": "var(--foreground)"
+        },
+        ".vega-tab-line[data-orientation=\"horizontal\"]": {
+          "width": "var(--active-tab-width)",
+          "height": "2px",
+          "translate": "var(--active-tab-left) calc(var(--active-tab-top) + var(--active-tab-height) + 2px)"
+        },
+        ".vega-tab-line[data-orientation=\"vertical\"]": {
+          "width": "2px",
+          "height": "var(--active-tab-height)",
+          "translate": "calc(var(--active-tab-left) + var(--active-tab-width) + 1px) var(--active-tab-top)"
+        },
+        "[data-slot=\"tabs-list\"][data-variant=\"line\"]:not(:has(> .vega-tab-line[data-visible])) > [role=\"tab\"][aria-selected=\"true\"]::after": {
+          "content": "\"\"",
+          "position": "absolute",
+          "background": "var(--foreground)"
+        },
+        "[data-variant=\"line\"] > [role=\"tab\"][data-orientation=\"horizontal\"]::after": {
+          "inset-inline": "0",
+          "bottom": "-5px",
+          "height": "2px"
+        },
+        "[data-variant=\"line\"] > [role=\"tab\"][data-orientation=\"vertical\"]::after": {
+          "inset-block": "0",
+          "right": "-4px",
+          "width": "2px"
+        },
+        "[aria-expanded=\"true\"] > .vega-picker-caret": {
+          "rotate": "180deg"
+        },
+        "@media (prefers-reduced-motion: no-preference)": {
+          ".vega-picker-caret": {
+            "transition": "rotate var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          ".vega-press:is(button, a[href], [role=\"button\"]):active:not(:disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], [aria-haspopup], .vega-text-action, [data-slot=\"button-group\"] *, [data-slot=\"toggle-group\"] *)": {
+            "scale": "0.98",
+            "--vega-press-response": "var(--vega-motion-press)"
+          },
+          ".vega-choice-mark": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease), scale var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          ".vega-choice-mark:is([data-starting-style], [data-ending-style], [data-unchecked])": {
+            "scale": "0.78"
+          },
+          ".vega-switch-thumb": {
+            "transition": "translate var(--vega-motion-release) var(--vega-motion-spring), background-color var(--vega-motion-snap) var(--vega-motion-ease)"
+          },
+          ".vega-tab-fill[data-visible]:not([data-activation-direction=\"none\"]),\n  .vega-tab-line[data-visible]:not([data-activation-direction=\"none\"])": {
+            "transition": "translate var(--vega-motion-ui) var(--vega-motion-ease), width var(--vega-motion-snap) var(--vega-motion-ease), height var(--vega-motion-snap) var(--vega-motion-ease)"
+          }
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ".vega-switch-thumb,\n  .vega-tab-fill,\n  .vega-tab-line": {
+            "transition": "none"
+          },
+          ".vega-otp-caret": {
+            "animation": "none"
+          }
+        }
+      },
+      "@layer vega-motion.overlays": {
+        "[data-vega-motion=\"backdrop\"],\n[data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"]),\n[data-vega-motion=\"dialog\"]:not([data-presentation=\"sheet\"]),\n[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"]),\n[data-vega-motion=\"navigation-viewport\"],\n[data-vega-motion=\"navigation-panel\"]": {
+          "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        ":is(\n  [data-vega-motion=\"backdrop\"],\n  [data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"]),\n  [data-vega-motion=\"dialog\"]:not([data-presentation=\"sheet\"]),\n  [data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"]),\n  [data-vega-motion=\"navigation-viewport\"]\n):is([data-starting-style], [data-closed]),\n[data-vega-motion=\"navigation-panel\"][data-motion]:is([data-starting-style], [data-ending-style])": {
+          "opacity": "0"
+        },
+        ":is([data-vega-motion=\"popup\"], [data-vega-motion=\"navigation-panel\"]):not([data-presentation=\"sheet\"])[data-ending-style]": {
+          "pointer-events": "none"
+        },
+        "[data-vega-motion=\"accordion\"]": {
+          "padding-block-end": "0",
+          "height": "var(--accordion-panel-height)"
+        },
+        "[data-vega-motion=\"collapsible\"]": {
+          "height": "var(--collapsible-panel-height)"
+        },
+        ":is([data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"]):is([data-starting-style], [data-ending-style])": {
+          "height": "0",
+          "overflow": "clip"
+        },
+        "[aria-expanded=\"true\"] > .vega-disclosure-caret": {
+          "rotate": "180deg"
+        },
+        ".vega-option-check": {
+          "display": "flex"
+        },
+        ".vega-option-check:not([data-checked], [data-selected])": {
+          "visibility": "visible",
+          "opacity": "0"
+        },
+        "@media (prefers-reduced-motion: reduce)": {
+          ":is([data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"])": {
+            "transition": "none"
+          }
+        },
+        "@media (prefers-reduced-motion: no-preference)": {
+          ":is([data-vega-motion=\"popup\"], [data-vega-motion=\"dialog\"], [data-vega-motion=\"navigation-viewport\"]):not([data-presentation=\"sheet\"])": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease),\n      scale var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          "[data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"])": {
+            "transform-origin": "var(--transform-origin, center)"
+          },
+          ".vega-option-panel:not([data-presentation=\"sheet\"], [data-align-trigger=\"true\"])": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease),\n      scale var(--vega-motion-release) var(--vega-motion-spring),\n      translate var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          ".vega-option-panel[data-side=\"bottom\"]": {
+            "--vega-option-entry": "0 -4px"
+          },
+          ".vega-option-panel[data-side=\"top\"]": {
+            "--vega-option-entry": "0 4px"
+          },
+          ".vega-option-panel[data-side=\"left\"]": {
+            "--vega-option-entry": "4px 0"
+          },
+          ".vega-option-panel[data-side=\"right\"]": {
+            "--vega-option-entry": "-4px 0"
+          },
+          ".vega-option-panel[data-side]:not([data-presentation=\"sheet\"], [data-align-trigger=\"true\"]):is([data-starting-style], [data-closed])": {
+            "translate": "var(--vega-option-entry)"
+          },
+          ".vega-option-check:not([data-checked], [data-selected])": {
+            "scale": "0.78"
+          },
+          ".vega-drawer-panel": {
+            "scale": "max(0.9, calc(1 - var(--drawer-stack, 0) * 0.04))"
+          },
+          ":is([data-vega-motion=\"popup\"], [data-vega-motion=\"dialog\"], [data-vega-motion=\"navigation-viewport\"]):not([data-presentation=\"sheet\"], [data-align-trigger=\"true\"]):is([data-starting-style], [data-closed])": {
+            "scale": "0.96"
+          },
+          "[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"])": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease),\n      translate var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          "[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"])[data-side=\"top\"]:is([data-starting-style], [data-closed])": {
+            "translate": "0 -24px"
+          },
+          "[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"])[data-side=\"bottom\"]:is([data-starting-style], [data-closed])": {
+            "translate": "0 24px"
+          },
+          "[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"])[data-side=\"left\"]:is([data-starting-style], [data-closed])": {
+            "translate": "-24px 0"
+          },
+          "[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"])[data-side=\"right\"]:is([data-starting-style], [data-closed])": {
+            "translate": "24px 0"
+          },
+          "[data-vega-motion=\"navigation-viewport\"]:not([data-presentation=\"sheet\"])": {
+            "transition-property": "opacity, scale, width, height",
+            "transition-duration": "var(--vega-motion-snap), var(--vega-motion-release), var(--vega-motion-ui), var(--vega-motion-ui)",
+            "transition-timing-function": "var(--vega-motion-ease)"
+          },
+          "[data-vega-motion=\"navigation-panel\"][data-motion]": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease),\n      translate var(--vega-motion-snap) var(--vega-motion-ease)"
+          },
+          "[data-vega-motion=\"navigation-panel\"]:is([data-motion=\"from-start\"][data-starting-style], [data-motion=\"to-start\"][data-ending-style])": {
+            "translate": "calc(-8px * var(--vega-motion-inline-sign, 1)) 0"
+          },
+          "[data-vega-motion=\"navigation-panel\"]:is([data-motion=\"from-end\"][data-starting-style], [data-motion=\"to-end\"][data-ending-style])": {
+            "translate": "calc(8px * var(--vega-motion-inline-sign, 1)) 0"
+          },
+          "[data-vega-motion=\"navigation-panel\"][data-orientation=\"vertical\"]:is([data-motion=\"from-start\"][data-starting-style], [data-motion=\"to-start\"][data-ending-style])": {
+            "translate": "0 -8px"
+          },
+          "[data-vega-motion=\"navigation-panel\"][data-orientation=\"vertical\"]:is([data-motion=\"from-end\"][data-starting-style], [data-motion=\"to-end\"][data-ending-style])": {
+            "translate": "0 8px"
+          },
+          ":is([data-vega-motion=\"popup\"], [data-vega-motion=\"dialog\"], [data-vega-motion=\"sheet\"], [data-vega-motion=\"navigation-viewport\"]):not([data-presentation=\"sheet\"])[data-ending-style]": {
+            "transition-duration": "var(--vega-motion-snap)",
+            "transition-timing-function": "var(--vega-motion-ease)"
+          },
+          ":is([data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"])": {
+            "overflow": "clip",
+            "transition": "height var(--vega-motion-ui) var(--vega-motion-ease)"
+          },
+          ":is([data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"])[data-ending-style]": {
+            "transition-duration": "var(--vega-motion-snap)"
+          },
+          ".vega-disclosure-caret": {
+            "transition": "rotate var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          ".vega-sidebar-gap": {
+            "transition": "width var(--vega-motion-ui) var(--vega-motion-ease)"
+          },
+          ".vega-sidebar-container": {
+            "transition": "width var(--vega-motion-ui) var(--vega-motion-ease), translate var(--vega-motion-ui) var(--vega-motion-ease)"
+          },
+          ".vega-sidebar-group-label": {
+            "transition": "margin var(--vega-motion-ui) var(--vega-motion-ease), opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+          }
+        },
+        "[data-vega-motion=\"popup\"][data-instant]": {
+          "transition": "none"
+        }
+      },
+      "@layer vega-motion.feedback": {
+        ".vega-progress-indicator[data-indeterminate]": {
+          "width": "100%",
+          "background": "repeating-linear-gradient(\n    -45deg,\n    var(--primary) 0 3px,\n    transparent 3px 7px\n  )"
+        },
+        "[data-slot=\"code-block-copy-icons\"]": {
+          "display": "inline-grid",
+          "place-items": "center"
+        },
+        "[data-slot=\"code-block-copy-icons\"] > svg": {
+          "grid-area": "1 / 1",
+          "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        "[data-slot=\"code-block-copy-icons\"] > [data-icon=\"copied\"],\n[data-copied] > [data-slot=\"code-block-copy-icons\"] > [data-icon=\"copy\"]": {
+          "opacity": "0"
+        },
+        "[data-copied] > [data-slot=\"code-block-copy-icons\"] > [data-icon=\"copied\"]": {
+          "opacity": "1"
+        },
+        "[data-slot=\"questionnaire-choice-indicator\"]": {
+          "transition": "background-color var(--vega-motion-snap) var(--vega-motion-ease),\n    border-color var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        "[data-slot=\"questionnaire-choice-indicator\"] > *": {
+          "opacity": "0",
+          "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        "[data-slot=\"questionnaire-choice\"][data-checked] [data-slot=\"questionnaire-choice-indicator\"] > *": {
+          "opacity": "1"
+        },
+        ".vega-resizable-handle,\n.vega-resizable-handle > div,\n.vega-scroll-thumb": {
+          "transition": "background-color var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        ".vega-resizable-handle:is([data-hovering], [data-dragging]),\n.vega-resizable-handle:is([data-hovering], [data-dragging]) > div,\n.vega-scroll-thumb[data-dragging]": {
+          "background-color": "var(--muted-foreground)"
+        },
+        ".vega-toast,\n.vega-toast-content,\n.vega-message-scroller-button": {
+          "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+        },
+        ".vega-toast:is([data-starting-style], [data-ending-style])": {
+          "opacity": "0"
+        },
+        "@media (prefers-reduced-motion: no-preference)": {
+          "[data-slot=\"avatar-image\"],\n  [data-slot=\"attachment-media\"][data-variant=\"image\"]": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+          },
+          "a[href][data-slot=\"marker\"],\n  [data-slot=\"marker-content\"] > a[href]": {
+            "transition": "color var(--vega-motion-snap) var(--vega-motion-ease)"
+          },
+          ".vega-progress-indicator:not([data-indeterminate])": {
+            "transition": "width var(--vega-motion-ui) var(--vega-motion-ease)"
+          },
+          ".vega-progress-indicator[data-indeterminate]": {
+            "--vega-progress-start": "calc(-100% * var(--vega-motion-inline-sign, 1))",
+            "--vega-progress-end": "calc(250% * var(--vega-motion-inline-sign, 1))",
+            "width": "40%",
+            "margin-inline-end": "auto",
+            "background": "var(--primary)",
+            "animation": "vega-progress-sweep 1.4s ease-in-out infinite"
+          },
+          "[data-slot=\"code-block-copy-icons\"] > svg,\n  [data-slot=\"questionnaire-choice-indicator\"] > *": {
+            "transition": "opacity var(--vega-motion-snap) var(--vega-motion-ease),\n      scale var(--vega-motion-release) var(--vega-motion-spring)"
+          },
+          "[data-slot=\"code-block-copy-icons\"] > [data-icon=\"copied\"],\n  [data-copied] > [data-slot=\"code-block-copy-icons\"] > [data-icon=\"copy\"],\n  [data-slot=\"questionnaire-choice\"]:not([data-checked]) [data-slot=\"questionnaire-choice-indicator\"] > *": {
+            "scale": "0.72"
+          },
+          "[data-copied] > [data-slot=\"code-block-copy-icons\"] > [data-icon=\"copied\"]": {
+            "scale": "1"
+          },
+          ".vega-message-scroller-button": {
+            "transition": "translate var(--vega-motion-release) var(--vega-motion-spring),\n      scale var(--vega-motion-release) var(--vega-motion-spring),\n      opacity var(--vega-motion-snap) var(--vega-motion-ease)"
+          },
+          ".vega-toast": {
+            "transition": "transform var(--vega-motion-release) var(--vega-motion-spring),\n      opacity var(--vega-motion-snap) var(--vega-motion-ease),\n      height var(--vega-motion-snap) var(--vega-motion-ease)"
+          },
+          ".vega-toast[data-ending-style]": {
+            "transition-duration": "var(--vega-motion-snap)",
+            "transition-timing-function": "var(--vega-motion-ease)"
+          }
+        },
+        ".vega-toast[data-swiping]": {
+          "transition": "none"
+        },
+        "@keyframes vega-progress-sweep": {
+          "from": {
+            "translate": "var(--vega-progress-start) 0"
+          },
+          "to": {
+            "translate": "var(--vega-progress-end) 0"
+          }
         }
       }
     },

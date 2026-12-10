@@ -125,7 +125,7 @@
 .vega-plan code {
   color: var(--foreground);
   background: var(--secondary);
-  border-radius: calc(var(--radius) * 0.6);
+  border-radius: 4px;
   padding: 0.1em 0.3em;
 }
 .plan-links,

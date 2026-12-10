@@ -121,7 +121,11 @@ export function InputGroupWithTooltip({
           <InputGroup>
             <Popover>
               <PopoverTrigger render={<InputGroupAddon />}>
-                <InputGroupButton variant="secondary" size="icon-xs">
+                <InputGroupButton
+                  aria-label="More information"
+                  variant="secondary"
+                  size="icon-xs"
+                >
                   <InfoIcon />
                 </InputGroupButton>
               </PopoverTrigger>
@@ -137,9 +141,13 @@ export function InputGroupWithTooltip({
             <InputGroupAddon className="pl-1 text-muted-foreground">
               https://
             </InputGroupAddon>
-            <InputGroupInput id="input-secure-19" />
+            <InputGroupInput
+              aria-label="Website address"
+              id="input-secure-19"
+            />
             <InputGroupAddon align="inline-end">
               <InputGroupButton
+                aria-label="Favorite"
                 size="icon-xs"
                 onClick={() => toast("Added to favorites")}
               >

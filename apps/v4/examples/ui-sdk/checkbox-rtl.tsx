@@ -56,7 +56,7 @@ export function CheckboxRtl() {
   const { dir, t } = useTranslation(translations, "ar")
 
   return (
-    <FieldGroup className="max-w-sm" dir={dir}>
+    <FieldGroup className="max-w-sm px-3" dir={dir}>
       <Field orientation="horizontal">
         <Checkbox id="terms-checkbox-rtl" name="terms-checkbox" />
         <Label htmlFor="terms-checkbox-rtl">{t.acceptTerms}</Label>
@@ -82,7 +82,11 @@ export function CheckboxRtl() {
       </Field>
       <FieldLabel>
         <Field orientation="horizontal">
-          <Checkbox id="toggle-checkbox-2" name="toggle-checkbox-2" />
+          <Checkbox
+            aria-label={t.enableNotifications}
+            id="toggle-checkbox-2"
+            name="toggle-checkbox-2"
+          />
           <FieldContent>
             <FieldTitle>{t.enableNotifications}</FieldTitle>
             <FieldDescription>

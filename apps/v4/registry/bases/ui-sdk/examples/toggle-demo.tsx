@@ -8,9 +8,9 @@ export default function ToggleDemo() {
       aria-label="Toggle bookmark"
       size="sm"
       variant="outline"
-      className="data-[state=on]:bg-transparent data-[state=on]:*:[svg]:fill-blue-500 data-[state=on]:*:[svg]:stroke-blue-500"
+      className="aria-pressed:bg-transparent"
     >
-      <BookmarkIcon />
+      <BookmarkIcon className="group-aria-pressed/toggle:text-blue-500" />
       Bookmark
     </Toggle>
   )

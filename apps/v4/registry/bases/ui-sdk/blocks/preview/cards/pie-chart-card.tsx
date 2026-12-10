@@ -78,7 +78,7 @@ export function PieChartCard() {
       <CardContent className="pt-0">
         <ChartContainer
           config={pieChartConfig}
-          className="mx-auto aspect-square max-h-[190px]"
+          className="mx-auto aspect-square max-w-[190px]"
         >
           <PieChart>
             <ChartTooltip

@@ -22,7 +22,7 @@ function CollapsibleTrigger({
 function CollapsibleContent({
   ...props
 }: React.ComponentProps<typeof CollapsiblePanelPrimitive>) {
-  return <CollapsiblePanelPrimitive {...props} />
+  return <CollapsiblePanelPrimitive data-vega-motion="collapsible" {...props} />
 }
 
 export { Collapsible, CollapsibleTrigger, CollapsibleContent }

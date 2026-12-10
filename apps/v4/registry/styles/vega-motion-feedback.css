@@ -1,0 +1,137 @@
+/* A percentage change moves the edge of the fill. The striped track is
+   reserved for progress whose value is unknown, including in reduced motion. */
+.vega-progress-indicator[data-indeterminate] {
+  width: 100%;
+  background: repeating-linear-gradient(
+    -45deg,
+    var(--primary) 0 3px,
+    transparent 3px 7px
+  );
+}
+
+[data-slot="code-block-copy-icons"] {
+  display: inline-grid;
+  place-items: center;
+}
+
+[data-slot="code-block-copy-icons"] > svg {
+  grid-area: 1 / 1;
+  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+}
+
+[data-slot="code-block-copy-icons"] > [data-icon="copied"],
+[data-copied] > [data-slot="code-block-copy-icons"] > [data-icon="copy"] {
+  opacity: 0;
+}
+
+[data-copied] > [data-slot="code-block-copy-icons"] > [data-icon="copied"] {
+  opacity: 1;
+}
+
+[data-slot="questionnaire-choice-indicator"] {
+  transition: background-color var(--vega-motion-snap) var(--vega-motion-ease),
+    border-color var(--vega-motion-snap) var(--vega-motion-ease);
+}
+
+[data-slot="questionnaire-choice-indicator"] > * {
+  opacity: 0;
+  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+}
+
+[data-slot="questionnaire-choice"][data-checked] [data-slot="questionnaire-choice-indicator"] > * {
+  opacity: 1;
+}
+
+.vega-resizable-handle,
+.vega-resizable-handle > div,
+.vega-scroll-thumb {
+  transition: background-color var(--vega-motion-snap) var(--vega-motion-ease);
+}
+
+.vega-resizable-handle:is([data-hovering], [data-dragging]),
+.vega-resizable-handle:is([data-hovering], [data-dragging]) > div,
+.vega-scroll-thumb[data-dragging] {
+  background-color: var(--muted-foreground);
+}
+
+.vega-toast,
+.vega-toast-content,
+.vega-message-scroller-button {
+  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+}
+
+.vega-toast:is([data-starting-style], [data-ending-style]) {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-slot="avatar-image"],
+  [data-slot="attachment-media"][data-variant="image"] {
+    transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+
+  a[href][data-slot="marker"],
+  [data-slot="marker-content"] > a[href] {
+    transition: color var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+
+  .vega-progress-indicator:not([data-indeterminate]) {
+    transition: width var(--vega-motion-ui) var(--vega-motion-ease);
+  }
+
+  .vega-progress-indicator[data-indeterminate] {
+    --vega-progress-start: calc(-100% * var(--vega-motion-inline-sign, 1));
+    --vega-progress-end: calc(250% * var(--vega-motion-inline-sign, 1));
+    width: 40%;
+    margin-inline-end: auto;
+    background: var(--primary);
+    animation: vega-progress-sweep 1.4s ease-in-out infinite;
+  }
+
+  [data-slot="code-block-copy-icons"] > svg,
+  [data-slot="questionnaire-choice-indicator"] > * {
+    transition: opacity var(--vega-motion-snap) var(--vega-motion-ease),
+      scale var(--vega-motion-release) var(--vega-motion-spring);
+  }
+
+  [data-slot="code-block-copy-icons"] > [data-icon="copied"],
+  [data-copied] > [data-slot="code-block-copy-icons"] > [data-icon="copy"],
+  [data-slot="questionnaire-choice"]:not([data-checked]) [data-slot="questionnaire-choice-indicator"] > * {
+    scale: 0.72;
+  }
+
+  [data-copied] > [data-slot="code-block-copy-icons"] > [data-icon="copied"] {
+    scale: 1;
+  }
+
+  .vega-message-scroller-button {
+    transition: translate var(--vega-motion-release) var(--vega-motion-spring),
+      scale var(--vega-motion-release) var(--vega-motion-spring),
+      opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+
+  .vega-toast {
+    transition: transform var(--vega-motion-release) var(--vega-motion-spring),
+      opacity var(--vega-motion-snap) var(--vega-motion-ease),
+      height var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+
+  .vega-toast[data-ending-style] {
+    transition-duration: var(--vega-motion-snap);
+    transition-timing-function: var(--vega-motion-ease);
+  }
+}
+
+/* The stack owns its swipe transform. A finger or mouse moves it directly. */
+.vega-toast[data-swiping] {
+  transition: none;
+}
+
+@keyframes vega-progress-sweep {
+  from {
+    translate: var(--vega-progress-start) 0;
+  }
+  to {
+    translate: var(--vega-progress-end) 0;
+  }
+}

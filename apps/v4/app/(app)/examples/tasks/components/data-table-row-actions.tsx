@@ -38,7 +38,7 @@ export function DataTableRowActions<TData extends RowData>({
           <Button
             variant="ghost"
             size="icon"
-            className="size-8 data-[state=open]:bg-muted"
+            className="size-8 aria-expanded:bg-muted"
           />
         }
       >

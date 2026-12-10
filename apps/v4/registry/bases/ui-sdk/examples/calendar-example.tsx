@@ -15,6 +15,7 @@ import {
 } from "@ui-sdk/core/date"
 import { getWeek, parseISO } from "date-fns"
 
+import { BrowserExample } from "@/registry/bases/ui-sdk/components/browser-example"
 import {
   Example,
   ExampleWrapper,
@@ -149,13 +150,15 @@ function CalendarRangeMultipleMonths() {
     >
       <Card className="mx-auto w-fit p-0">
         <CardContent className="p-0">
-          <Calendar
-            mode="range"
-            defaultValue={[start, addDays(start, 60)]}
-            months={3}
-            locale="es"
-            fixedWeeks
-          />
+          <BrowserExample fallbackClassName="h-228 w-62 md:h-76 md:w-186">
+            <Calendar
+              mode="range"
+              defaultValue={[start, addDays(start, 60)]}
+              months={3}
+              locale="es"
+              fixedWeeks
+            />
+          </BrowserExample>
         </CardContent>
       </Card>
     </Example>
@@ -240,14 +243,14 @@ function CalendarCustomDays() {
 
   return (
     <Example title="Custom Days">
-      <Card className="mx-auto w-fit p-0">
-        <CardContent className="p-0">
+      <Card className="mx-auto w-full max-w-[360px] p-0">
+        <CardContent className="@container p-0">
           <Calendar
             mode="range"
             defaultValue={[start, addDays(start, 10)]}
             months={1}
             captionLayout="dropdown"
-            className="[--cell-size:--spacing(10)] md:[--cell-size:--spacing(12)]"
+            className="mx-auto [--cell-size:min(2.5rem,calc((100cqi-1.5rem)/7))] md:[--cell-size:min(3rem,calc((100cqi-1.5rem)/7))] @max-[18rem]:px-1 @max-[18rem]:[&_[data-slot=select-trigger]]:px-1"
             renderDay={({ date, label, outside }) => (
               <>
                 {label}
@@ -275,8 +278,8 @@ function CalendarWithPresets() {
 
   return (
     <Example title="With Presets">
-      <Card className="mx-auto w-fit max-w-[300px]" size="sm">
-        <CardContent>
+      <Card className="mx-auto w-full max-w-[300px]" size="sm">
+        <CardContent className="@container">
           <Calendar
             mode="single"
             deselectable
@@ -287,7 +290,7 @@ function CalendarWithPresets() {
             month={currentMonth}
             onMonthChange={setCurrentMonth}
             fixedWeeks
-            className="p-0 [--cell-size:--spacing(9.5)]"
+            className="p-0 [--cell-size:min(2.375rem,calc(100cqi/7))]"
           />
         </CardContent>
         <CardFooter className="flex flex-wrap gap-2 border-t">

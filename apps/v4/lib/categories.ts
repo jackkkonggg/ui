@@ -1,23 +1,23 @@
 export const registryCategories = [
   {
-    name: "Sidebar",
-    slug: "sidebar",
+    name: "Settings",
+    slug: "settings",
     hidden: false,
   },
   {
     name: "Dashboard",
     slug: "dashboard",
-    hidden: true,
+    hidden: false,
+  },
+  {
+    name: "Sidebar",
+    slug: "sidebar",
+    hidden: false,
   },
   {
     name: "Authentication",
     slug: "authentication",
     hidden: true,
-  },
-  {
-    name: "Settings",
-    slug: "settings",
-    hidden: false,
   },
   {
     name: "Login",

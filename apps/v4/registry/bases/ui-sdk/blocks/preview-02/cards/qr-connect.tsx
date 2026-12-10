@@ -15,7 +15,7 @@ import {
 export function QrConnect() {
   return (
     <Card>
-      <CardContent className="flex justify-center pt-6">
+      <CardContent className="items-center pt-6">
         <div className="rounded-xl border bg-white p-4">
           <QRCode
             value="https://ledger.app/connect/jd-4829"

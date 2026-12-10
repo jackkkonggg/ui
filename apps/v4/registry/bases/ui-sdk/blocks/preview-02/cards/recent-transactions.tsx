@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   CarIcon,
   CoffeeIcon,
@@ -8,7 +9,6 @@ import {
   TelevisionIcon,
   WalletIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
@@ -73,6 +73,7 @@ export function RecentTransactions() {
               <TableCell className="w-8">
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    aria-label="Transaction options"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <DotsThreeIcon />
@@ -112,6 +113,7 @@ export function RecentTransactions() {
               <TableCell className="w-8">
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    aria-label="Transaction options"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <DotsThreeIcon />
@@ -142,13 +144,14 @@ export function RecentTransactions() {
                 Oct 12
               </TableCell>
               <TableCell className="text-right">
-                <span className="text-sm font-semibold text-emerald-500 tabular-nums">
+                <span className="text-sm font-semibold text-emerald-700 tabular-nums dark:text-emerald-400">
                   +$4,200.00
                 </span>
               </TableCell>
               <TableCell className="w-8">
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    aria-label="Transaction options"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <DotsThreeIcon />
@@ -188,6 +191,7 @@ export function RecentTransactions() {
               <TableCell className="w-8">
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    aria-label="Transaction options"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <DotsThreeIcon />
@@ -227,6 +231,7 @@ export function RecentTransactions() {
               <TableCell className="w-8">
                 <DropdownMenu>
                   <DropdownMenuTrigger
+                    aria-label="Transaction options"
                     render={<Button variant="ghost" size="icon-sm" />}
                   >
                     <DotsThreeIcon />

@@ -1,19 +1,5 @@
 "use client"
 
-import {
-  CaretDoubleLeftIcon,
-  CaretDoubleRightIcon,
-  CaretDownIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
-  CheckCircleIcon,
-  ColumnsIcon,
-  DotsSixVerticalIcon,
-  DotsThreeVerticalIcon,
-  PlusIcon,
-  SpinnerIcon,
-  TrendUpIcon,
-} from "@phosphor-icons/react/ssr"
 import * as React from "react"
 import {
   closestCenter,
@@ -34,6 +20,20 @@ import {
   verticalListSortingStrategy,
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
+import {
+  CaretDoubleLeftIcon,
+  CaretDoubleRightIcon,
+  CaretDownIcon,
+  CaretLeftIcon,
+  CaretRightIcon,
+  CheckCircleIcon,
+  ColumnsIcon,
+  DotsSixVerticalIcon,
+  DotsThreeVerticalIcon,
+  PlusIcon,
+  SpinnerIcon,
+  TrendUpIcon,
+} from "@phosphor-icons/react/ssr"
 import {
   columnFilteringFeature,
   columnVisibilityFeature,
@@ -493,7 +493,7 @@ export function DataTable({
           </DropdownMenu>
           <Button variant="outline" size="sm">
             <PlusIcon />
-            <span className="hidden lg:inline">Add Section</span>
+            <span className="sr-only lg:not-sr-only">Add Section</span>
           </Button>
         </div>
       </div>

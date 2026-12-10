@@ -1,6 +1,7 @@
 "use client"
 
 import { XIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -34,7 +35,12 @@ export function ReceivingMethod() {
         <CardDescription>Payout Preferences</CardDescription>
         <CardTitle>Receiving Method</CardTitle>
         <CardAction>
-          <Button variant="ghost" size="icon-sm" className="bg-muted">
+          <Button
+            aria-label="Close"
+            variant="ghost"
+            size="icon-sm"
+            className="bg-muted"
+          >
             <XIcon />
           </Button>
         </CardAction>
@@ -54,11 +60,15 @@ export function ReceivingMethod() {
             <FieldLegend variant="label">Receiving Method</FieldLegend>
             <RadioGroup
               defaultValue="bank"
-              className="grid grid-cols-1 items-start gap-3 md:grid-cols-2 "
+              className="grid grid-cols-1 items-start gap-3 md:grid-cols-2"
             >
               <FieldLabel htmlFor="method-bank">
                 <Field orientation="horizontal" className="pb-2.5">
-                  <RadioGroupItem value="bank" id="method-bank" />
+                  <RadioGroupItem
+                    aria-label="Bank Transfer"
+                    value="bank"
+                    id="method-bank"
+                  />
                   <FieldContent>
                     <FieldTitle>Bank Transfer</FieldTitle>
                     <FieldDescription>SWIFT / IBAN</FieldDescription>
@@ -67,7 +77,11 @@ export function ReceivingMethod() {
               </FieldLabel>
               <FieldLabel htmlFor="method-paypal">
                 <Field orientation="horizontal" className="pb-2.5">
-                  <RadioGroupItem value="paypal" id="method-paypal" />
+                  <RadioGroupItem
+                    aria-label="PayPal"
+                    value="paypal"
+                    id="method-paypal"
+                  />
                   <FieldContent>
                     <FieldTitle>PayPal</FieldTitle>
                     <FieldDescription className="line-clamp-1">

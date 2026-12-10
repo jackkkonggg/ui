@@ -1,17 +1,20 @@
 import { promises as fs } from "fs"
 import path from "path"
-import { type Metadata } from "next"
 import { z } from "zod"
+
+import { pageMetadata } from "@/lib/metadata"
 
 import { columns } from "./components/columns"
 import { DataTable } from "./components/data-table"
 import { UserNav } from "./components/user-nav"
 import { taskSchema } from "./data/schema"
 
-export const metadata: Metadata = {
+export const metadata = pageMetadata({
+  path: "/examples/tasks",
   title: "Tasks",
-  description: "A task and issue tracker build using Tanstack Table.",
-}
+  description:
+    "A task and issue tracker with sorting, filtering, and row actions built with Vega and TanStack Table.",
+})
 
 // Simulate a database read for tasks.
 async function getTasks() {

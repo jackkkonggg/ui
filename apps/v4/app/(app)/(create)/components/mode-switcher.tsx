@@ -4,6 +4,7 @@ import * as React from "react"
 import Script from "next/script"
 import { cn } from "cn"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { useThemeToggle } from "@/app/(app)/(create)/hooks/use-theme-toggle"
 
@@ -62,10 +63,8 @@ export function DarkModeScript() {
               document.addEventListener('keydown', function(e) {
                 if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
                   if (
-                    (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                    e.target instanceof HTMLInputElement ||
-                    e.target instanceof HTMLTextAreaElement ||
-                    e.target instanceof HTMLSelectElement
+                    e.target instanceof HTMLElement &&
+                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                   ) {
                     return;
                   }

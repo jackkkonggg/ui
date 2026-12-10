@@ -1,7 +1,7 @@
 "use client"
 
-import { CheckIcon, CopyIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CheckIcon, CopyIcon } from "@phosphor-icons/react/ssr"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
@@ -90,16 +90,17 @@ function CodeBlockCopyButton({
   onClick,
   ...props
 }: React.ComponentProps<typeof Button> & { value: string }) {
-  const [copied, setCopied] = React.useState(false)
+  const [copiedAt, setCopiedAt] = React.useState<number | null>(null)
+  const copied = copiedAt !== null
 
   React.useEffect(() => {
-    if (!copied) {
+    if (copiedAt === null) {
       return
     }
 
-    const timeout = setTimeout(() => setCopied(false), 2000)
+    const timeout = setTimeout(() => setCopiedAt(null), 2000)
     return () => clearTimeout(timeout)
-  }, [copied])
+  }, [copiedAt])
 
   return (
     <>
@@ -114,12 +115,15 @@ function CodeBlockCopyButton({
           onClick?.(event, details)
           navigator.clipboard
             .writeText(value)
-            .then(() => setCopied(true))
+            .then(() => setCopiedAt(Date.now()))
             .catch(() => {})
         }}
         {...props}
       >
-        {copied ? <CheckIcon /> : <CopyIcon />}
+        <span data-slot="code-block-copy-icons" aria-hidden="true">
+          <CopyIcon data-icon="copy" />
+          <CheckIcon data-icon="copied" />
+        </span>
       </Button>
       <span aria-live="polite" className="sr-only">
         {copied ? "Copied" : ""}

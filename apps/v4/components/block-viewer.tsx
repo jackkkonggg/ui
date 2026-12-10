@@ -13,7 +13,6 @@ import {
   ArrowClockwiseIcon as RotateCw,
   DeviceMobileIcon as Smartphone,
   DeviceTabletIcon as Tablet,
-  TerminalIcon as Terminal,
 } from "@phosphor-icons/react/ssr"
 import {
   createResizableController,
@@ -28,8 +27,8 @@ import {
   type FileTree,
 } from "@/lib/registry"
 import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
+import { CopyInstallCommand } from "@/components/copy-install-command"
 import { getIconForLanguageExtension } from "@/components/icons"
-import { OpenInV0Button } from "@/components/open-in-v0-button"
 import { type Style } from "@/registry/_legacy-styles"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
@@ -38,14 +37,17 @@ import {
   CollapsibleTrigger,
 } from "@/styles/ui-sdk-vega/ui/collapsible"
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/styles/ui-sdk-vega/ui/native-select"
-import {
   ResizableHandle,
   ResizablePanel,
   ResizablePanelGroup,
 } from "@/styles/ui-sdk-vega/ui/resizable"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/styles/ui-sdk-vega/ui/select"
 import { Separator } from "@/styles/ui-sdk-vega/ui/separator"
 import {
   Sidebar,
@@ -58,16 +60,22 @@ import {
   SidebarMenuSub,
   SidebarProvider,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
-import { Tabs, TabsList, TabsTrigger } from "@/styles/ui-sdk-vega/ui/tabs"
+import {
+  Tabs,
+  TabsContent,
+  TabsList,
+  TabsTrigger,
+} from "@/styles/ui-sdk-vega/ui/tabs"
 import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@/styles/ui-sdk-vega/ui/toggle-group"
 
+type BlockView = "code" | "preview"
+
 type BlockViewerContext = {
   item: RegistryItem
-  view: "code" | "preview"
-  setView: (view: "code" | "preview") => void
+  setView: (view: BlockView) => void
   activeFile: string | null
   setActiveFile: (file: string) => void
   resizeController: ResizableController
@@ -99,10 +107,10 @@ function BlockViewerProvider({
 }: Pick<BlockViewerContext, "item" | "tree" | "highlightedFiles"> & {
   children: React.ReactNode
 }) {
-  const [view, setView] = React.useState<BlockViewerContext["view"]>("preview")
+  const [view, setView] = React.useState<BlockView>("preview")
   const [activeFile, setActiveFile] = React.useState<
     BlockViewerContext["activeFile"]
-  >(highlightedFiles?.[0]?.target ?? null)
+  >(highlightedFiles?.[0]?.target ?? highlightedFiles?.[0]?.path ?? null)
   const [resizeController] = React.useState(createResizableController)
   const [iframeKey, setIframeKey] = React.useState(0)
 
@@ -110,7 +118,6 @@ function BlockViewerProvider({
     <BlockViewerContext.Provider
       value={{
         item,
-        view,
         setView,
         resizeController,
         activeFile,
@@ -121,10 +128,14 @@ function BlockViewerProvider({
         setIframeKey,
       }}
     >
-      <div
+      <Tabs
         id={item.name}
         data-view={view}
-        className="group/block-view-wrapper flex min-w-0 scroll-mt-24 flex-col items-stretch gap-3 overflow-hidden lg:gap-4"
+        value={view}
+        onValueChange={(value) => {
+          if (value === "preview" || value === "code") setView(value)
+        }}
+        className="min-w-0 scroll-mt-24 items-stretch gap-3 overflow-hidden lg:gap-4"
         style={
           {
             "--height": item.meta?.iframeHeight ?? "930px",
@@ -132,7 +143,7 @@ function BlockViewerProvider({
         }
       >
         {children}
-      </div>
+      </Tabs>
     </BlockViewerContext.Provider>
   )
 }
@@ -146,21 +157,21 @@ type BlockViewerProps = Pick<
 }
 
 function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
-  const { setView, view, item, resizeController, setIframeKey } =
-    useBlockViewer()
-  const { copyToClipboard, isCopied } = useCopyToClipboard()
+  const { setView, item, resizeController, setIframeKey } = useBlockViewer()
 
   return (
     <div className="flex w-full flex-wrap items-center gap-2 lg:flex-nowrap lg:pr-6 lg:pl-2">
-      <Tabs
-        value={view}
-        onValueChange={(value) => setView(value as "preview" | "code")}
+      <TabsList
+        aria-label={`${item.name} view`}
+        className="grid grid-cols-2 p-1 data-horizontal:h-8"
       >
-        <TabsList className="grid h-8! grid-cols-2 items-center rounded-lg p-1 *:data-[slot=tabs-trigger]:h-6 *:data-[slot=tabs-trigger]:rounded-sm *:data-[slot=tabs-trigger]:px-2 *:data-[slot=tabs-trigger]:text-xs">
-          <TabsTrigger value="preview">Preview</TabsTrigger>
-          <TabsTrigger value="code">Code</TabsTrigger>
-        </TabsList>
-      </Tabs>
+        <TabsTrigger value="preview" className="py-0 text-xs">
+          Preview
+        </TabsTrigger>
+        <TabsTrigger value="code" className="py-0 text-xs">
+          Code
+        </TabsTrigger>
+      </TabsList>
       <Separator orientation="vertical" className="mx-2 hidden h-4! lg:block" />
       <a
         href={`#${item.name}`}
@@ -178,15 +189,27 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
                 resizeController.resize(0, Number.parseInt(value[0], 10))
               }
             }}
-            className="gap-1 *:data-[slot=toggle-group-item]:size-6! *:data-[slot=toggle-group-item]:rounded-sm!"
+            className="gap-1"
           >
-            <ToggleGroupItem value="100%" title="Desktop">
+            <ToggleGroupItem
+              value="100%"
+              title="Desktop"
+              className="size-6 min-w-0 rounded-sm p-0"
+            >
               <Monitor />
             </ToggleGroupItem>
-            <ToggleGroupItem value="60%" title="Tablet">
+            <ToggleGroupItem
+              value="60%"
+              title="Tablet"
+              className="size-6 min-w-0 rounded-sm p-0"
+            >
               <Tablet />
             </ToggleGroupItem>
-            <ToggleGroupItem value="30%" title="Mobile">
+            <ToggleGroupItem
+              value="30%"
+              title="Mobile"
+              className="size-6 min-w-0 rounded-sm p-0"
+            >
               <Smartphone />
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4!" />
@@ -226,27 +249,7 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
           orientation="vertical"
           className="mx-1 hidden h-4! lg:block"
         />
-        <Button
-          variant="outline"
-          className="w-fit gap-1 px-2 shadow-none"
-          size="sm"
-          onClick={() => {
-            copyToClipboard(`npx shadcn@latest add @vega/${item.name}`)
-          }}
-        >
-          {isCopied ? <Check /> : <Terminal />}
-          <span className="hidden lg:inline">
-            npx shadcn add @vega/{item.name}
-          </span>
-          <span className="lg:hidden">
-            {isCopied ? "Copied" : "Copy install"}
-          </span>
-        </Button>
-        <Separator
-          orientation="vertical"
-          className="mx-1 hidden h-4! lg:block"
-        />
-        <OpenInV0Button name={item.name} />
+        <CopyInstallCommand name={item.name} showCommand />
       </div>
     </div>
   )
@@ -280,7 +283,7 @@ function BlockViewerView({ styleName }: { styleName: Style["name"] }) {
   const { resizeController } = useBlockViewer()
 
   return (
-    <div className="hidden group-data-[view=code]/block-view-wrapper:hidden md:h-(--height) lg:flex">
+    <div className="hidden md:h-(--height) lg:flex">
       <div className="relative grid w-full gap-4">
         <div className="absolute inset-0 right-4 [background-image:radial-gradient(#d4d4d4_1px,transparent_1px)] [background-size:20px_20px] dark:[background-image:radial-gradient(#404040_1px,transparent_1px)]"></div>
         <ResizablePanelGroup
@@ -313,7 +316,7 @@ function BlockViewerMobile({
   const { item } = useBlockViewer()
 
   return (
-    <div className="flex flex-col gap-2 group-data-[view=code]/block-view-wrapper:hidden lg:hidden">
+    <div className="flex flex-col gap-2 lg:hidden">
       <div className="flex items-center gap-2 px-2">
         <div className="line-clamp-1 text-sm font-medium">
           {item.description}
@@ -337,17 +340,20 @@ function BlockViewerCode() {
   const { activeFile, setActiveFile, highlightedFiles } = useBlockViewer()
 
   const file = React.useMemo(() => {
-    return highlightedFiles?.find((file) => file.target === activeFile)
+    return highlightedFiles?.find(
+      (file) => (file.target ?? file.path) === activeFile
+    )
   }, [highlightedFiles, activeFile])
 
   if (!file) {
     return null
   }
 
+  const paths = highlightedFiles?.map((file) => file.target ?? file.path) ?? []
   const language = file.path.split(".").pop() ?? "tsx"
 
   return (
-    <div className="flex h-[65svh] overflow-hidden rounded-xl border bg-code text-code-foreground group-data-[view=preview]/block-view-wrapper:hidden lg:mr-[14px] lg:h-(--height)">
+    <div className="flex h-[65svh] overflow-hidden rounded-xl border bg-code text-code-foreground lg:mr-[14px] lg:h-(--height)">
       <div className="hidden w-72 lg:block">
         <BlockViewerFileTree />
       </div>
@@ -360,20 +366,29 @@ function BlockViewerCode() {
           data-language={language}
         >
           {getIconForLanguageExtension(language)}
-          <span className="hidden lg:inline">{file.target}</span>
-          <NativeSelect
-            aria-label="Source file"
-            size="sm"
-            className="min-w-0 flex-1 lg:hidden"
-            value={activeFile ?? ""}
-            onChange={(event) => setActiveFile(event.target.value)}
+          <span className="hidden lg:inline">{file.target ?? file.path}</span>
+          <Select
+            items={paths}
+            value={activeFile}
+            onValueChange={(path) => {
+              if (path) setActiveFile(path)
+            }}
           >
-            {highlightedFiles?.map(({ target, path }) => (
-              <NativeSelectOption key={path} value={target ?? path}>
-                {target ?? path}
-              </NativeSelectOption>
-            ))}
-          </NativeSelect>
+            <SelectTrigger
+              aria-label="Source file"
+              size="sm"
+              className="min-w-0 flex-1 lg:hidden"
+            >
+              <SelectValue className="truncate" />
+            </SelectTrigger>
+            <SelectContent align="start">
+              {paths.map((path) => (
+                <SelectItem key={path} value={path}>
+                  {path}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <div className="ml-auto flex items-center gap-2">
             <BlockCopyCodeButton />
           </div>
@@ -424,7 +439,7 @@ function Tree({ item, index }: { item: FileTree; index: number }) {
         <SidebarMenuButton
           isActive={item.path === activeFile}
           onClick={() => item.path && setActiveFile(item.path)}
-          className="rounded-none pl-(--index) whitespace-nowrap hover:bg-muted-foreground/15 focus:bg-muted-foreground/15 focus-visible:bg-muted-foreground/15 active:bg-muted-foreground/15 data-[active=true]:bg-muted-foreground/15"
+          className="rounded-none pl-(--index) whitespace-nowrap hover:bg-muted-foreground/15 focus:bg-muted-foreground/15 focus-visible:bg-muted-foreground/15 active:bg-muted-foreground/15 data-active:bg-muted-foreground/15"
           data-index={index}
           style={
             {
@@ -443,13 +458,13 @@ function Tree({ item, index }: { item: FileTree; index: number }) {
   return (
     <SidebarMenuItem>
       <Collapsible
-        className="group/collapsible [&[data-state=open]>button>svg:first-child]:rotate-90"
+        className="data-open:[&>button>svg:first-child]:rotate-90"
         defaultOpen
       >
         <CollapsibleTrigger
           render={
             <SidebarMenuButton
-              className="rounded-none pl-(--index) whitespace-nowrap hover:bg-muted-foreground/15 focus:bg-muted-foreground/15 focus-visible:bg-muted-foreground/15 active:bg-muted-foreground/15 data-[active=true]:bg-muted-foreground/15"
+              className="rounded-none pl-(--index) whitespace-nowrap hover:bg-muted-foreground/15 focus:bg-muted-foreground/15 focus-visible:bg-muted-foreground/15 active:bg-muted-foreground/15 data-active:bg-muted-foreground/15"
               style={
                 {
                   "--index": `${index * (index === 1 ? 1 : 1.2)}rem`,
@@ -479,7 +494,7 @@ function BlockCopyCodeButton() {
   const { copyToClipboard, isCopied } = useCopyToClipboard()
 
   const file = React.useMemo(() => {
-    return item.files?.find((file) => file.target === activeFile)
+    return item.files?.find((file) => (file.target ?? file.path) === activeFile)
   }, [activeFile, item.files])
 
   const content = file?.content
@@ -526,9 +541,13 @@ function BlockViewer({
       {...props}
     >
       <BlockViewerToolbar styleName={styleName} />
-      <BlockViewerView styleName={styleName} />
-      <BlockViewerCode />
-      <BlockViewerMobile styleName={styleName}>{children}</BlockViewerMobile>
+      <TabsContent value="preview" keepMounted>
+        <BlockViewerView styleName={styleName} />
+        <BlockViewerMobile styleName={styleName}>{children}</BlockViewerMobile>
+      </TabsContent>
+      <TabsContent value="code" keepMounted>
+        <BlockViewerCode />
+      </TabsContent>
     </BlockViewerProvider>
   )
 }

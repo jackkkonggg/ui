@@ -3,6 +3,7 @@
 import * as React from "react"
 import useSWR from "swr"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 const RESET_DIALOG_KEY = "create:reset-dialog-open"
@@ -48,12 +49,7 @@ export function useReset({ shortcut = false } = {}) {
     if (!shortcut) return
     const down = (e: KeyboardEvent) => {
       if (e.key === "R" && e.shiftKey && !e.metaKey && !e.ctrlKey) {
-        if (
-          (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLTextAreaElement ||
-          e.target instanceof HTMLSelectElement
-        ) {
+        if (isShortcutInput(e.target)) {
           return
         }
 

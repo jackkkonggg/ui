@@ -57,7 +57,7 @@ ${theme}
 :root { --font-sans: Onest, system-ui, sans-serif; --font-mono: "IBM Plex Mono", monospace; }
 *, *::before, *::after { box-sizing: border-box; }
 ${layout}
-.plan-links [data-slot="button"] { display: inline-flex; align-items: center; gap: .375rem; border: 1px solid var(--input); border-radius: calc(var(--radius) * .8); color: var(--foreground); padding: .4rem .75rem; text-decoration: none; font-size: .8rem; font-weight: 500; }
+.plan-links [data-slot="button"] { display: inline-flex; align-items: center; gap: .375rem; border: 1px solid var(--input); border-radius: 6px; color: var(--foreground); padding: .4rem .75rem; text-decoration: none; font-size: .8rem; font-weight: 500; }
 .plan-links [data-slot="button"]:hover { background: var(--accent); border-color: var(--ring); }
 </style>
 <style id="document-canvas">

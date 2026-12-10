@@ -115,7 +115,7 @@ function MenubarBasic() {
 
 function MenubarSides() {
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title="Sides" containerClassName="col-span-full">
       <div className="flex flex-wrap justify-center gap-2">
         {(["left", "top", "bottom", "right"] as const).map((side) => (
           <Menubar key={side}>

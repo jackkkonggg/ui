@@ -24,13 +24,7 @@ export function DataTableViewOptions<TData extends RowData>({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        render={
-          <Button
-            variant="outline"
-            size="sm"
-            className="ml-auto hidden h-8 lg:flex"
-          />
-        }
+        render={<Button variant="outline" size="sm" className="ml-auto h-8" />}
       >
         <Settings2 />
         View

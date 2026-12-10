@@ -1,5 +1,14 @@
-import { CopyIcon, FileSearchIcon, XIcon } from "@phosphor-icons/react/dist/ssr"
+"use client"
 
+import * as React from "react"
+import {
+  CheckIcon,
+  CopyIcon,
+  FileSearchIcon,
+  XIcon,
+} from "@phosphor-icons/react/dist/ssr"
+
+import { useCopyToClipboard } from "@/hooks/use-copy-to-clipboard"
 import {
   Attachment,
   AttachmentAction,
@@ -20,10 +29,15 @@ import {
 } from "@/styles/ui-sdk-vega/ui/dialog"
 
 export function AttachmentTriggerDemo() {
+  const [visible, setVisible] = React.useState(true)
+  const { isCopied, copyToClipboard } = useCopyToClipboard()
+
+  if (!visible) return null
+
   return (
     <div className="mx-auto w-full max-w-sm py-12">
       <Dialog>
-        <Attachment className="w-full">
+        <Attachment id="attachment-research-summary" className="w-full">
           <AttachmentMedia>
             <FileSearchIcon />
           </AttachmentMedia>
@@ -32,10 +46,20 @@ export function AttachmentTriggerDemo() {
             <AttachmentDescription>Open preview dialog</AttachmentDescription>
           </AttachmentContent>
           <AttachmentActions>
-            <AttachmentAction aria-label="Copy link">
-              <CopyIcon />
+            <AttachmentAction
+              aria-label={isCopied ? "Link copied" : "Copy link"}
+              onClick={() => {
+                const url = new URL(window.location.href)
+                url.hash = "attachment-research-summary"
+                void copyToClipboard(url.href)
+              }}
+            >
+              {isCopied ? <CheckIcon /> : <CopyIcon />}
             </AttachmentAction>
-            <AttachmentAction aria-label="Remove research-summary.pdf">
+            <AttachmentAction
+              aria-label="Remove research-summary.pdf"
+              onClick={() => setVisible(false)}
+            >
               <XIcon />
             </AttachmentAction>
           </AttachmentActions>

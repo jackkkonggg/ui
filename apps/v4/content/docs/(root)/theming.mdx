@@ -1,311 +1,69 @@
 ---
-title: Theming
-description: Using CSS variables and theme tokens.
+title: Foundations
+description: Vega’s semantic colors, typefaces, icons, corner sizes, and motion.
 ---
 
-<Callout>
+The `@vega/theme` registry item adds the design tokens to your app’s global stylesheet. Components read the same CSS variables, so changing a token updates every component that uses it.
 
-Want to build your theme visually? Use [shadcn/create](/create) to preview colors, radius and fonts, then generate a preset for your project.
+## Colors and dark mode
 
-</Callout>
+Vega defines its light palette on `:root` and its dark palette on `.dark`. Apply the `dark` class to your app’s `<html>` element to use the dark palette. Try the theme toggle in this site’s header to see the pairs below change together.
 
-We use and recommend CSS variables for theming.
+<div data-not-typeset className="grid grid-cols-2 gap-2 text-sm sm:grid-cols-4">
+  <div className="rounded-md border bg-background px-3 py-4 text-foreground">Background</div>
+  <div className="rounded-md border bg-card px-3 py-4 text-card-foreground">Card</div>
+  <div className="rounded-md border bg-muted px-3 py-4 text-muted-foreground">Muted</div>
+  <div className="rounded-md border bg-primary px-3 py-4 text-primary-foreground">Primary</div>
+</div>
 
-This gives you semantic theme tokens like `background`, `foreground`, and `primary` that components use by default. Override those tokens in your CSS to change the look of your app without rewriting component classes.
+Use each surface with its matching foreground so text follows the active palette. For example, `bg-card text-card-foreground` styles a panel and `bg-primary text-primary-foreground` styles a primary action. Use `border-border` for dividers, `border-input` for fields, and `ring-ring` for keyboard focus. Charts use `--chart-1` through `--chart-5`.
 
-```tsx /bg-background/ /text-foreground/
-<div className="bg-background text-foreground" />
-```
+## Typography
 
-To use CSS variables for theming, set `tailwind.cssVariables` to `true` in your `components.json` file. This is the default.
+Vega uses original **Onest** for interface text and **IBM Plex Mono** for code, tags, metadata, and numeric readouts. The installable theme bundles Onest and IBM Plex Mono through Fontsource. Use `data-vega-type="page-title"` or `data-vega-type="metadata"` to apply a complete role, including its responsive sizing.
 
-```json {8} title="components.json" showLineNumbers
-{
-  "style": "ui-sdk-vega",
-  "rsc": true,
-  "tailwind": {
-    "config": "",
-    "css": "app/globals.css",
-    "baseColor": "neutral",
-    "cssVariables": true
-  }
-}
-```
+[Typography](/typography) shows each role’s family, weight, size, letter spacing, line height, case, and digits. The Onest playground lets you try OpenType features on a sample. See [Typography rules](/docs/typography-rules) for choosing roles, setting capitals, and writing values.
 
-Tailwind maps these tokens into utilities like `bg-background`, `text-foreground`, `border-border`, and `ring-ring`.
+## Icons
 
-Dark mode works by overriding the same tokens inside a `.dark` selector. See the [dark mode docs](/docs/dark-mode/next) for adding a theme provider and toggling the `.dark` class.
-
-## Token Convention
-
-We use semantic background and foreground pairs. The base token controls the surface color and the `-foreground` token controls the text and icon color that sits on that surface.
-
-<Callout className="mt-4">
-
-The background suffix is omitted for the surface token. For example, `primary` pairs with `primary-foreground`.
-
-</Callout>
-
-Given the following CSS variables:
-
-```css
---primary: oklch(0.205 0 0);
---primary-foreground: oklch(0.985 0 0);
-```
-
-The `background` color of the following component will be `var(--primary)` and the `foreground` color will be `var(--primary-foreground)`.
+Use Phosphor throughout Vega interfaces. Pair an icon with a visible label when its action needs explanation. Give an icon-only button an accessible name.
 
 ```tsx
-<div className="bg-primary text-primary-foreground">Hello</div>
-```
+"use client"
 
-## Theme Tokens
+import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
+import { Button } from "@/components/ui/button"
 
-These tokens live in your CSS file under `:root` and `.dark`.
-
-| Token                                            | What it controls                                       | Used by                                                                      |
-| ------------------------------------------------ | ------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `background` / `foreground`                      | The default app background and text color.             | The page shell, page sections, and default text.                             |
-| `card` / `card-foreground`                       | Elevated surfaces and the content inside them.         | `Card`, dashboard panels, settings panels.                                   |
-| `popover` / `popover-foreground`                 | Floating surfaces and the content inside them.         | `Popover`, `DropdownMenu`, `ContextMenu`, and other overlays.                |
-| `primary` / `primary-foreground`                 | High-emphasis actions and brand surfaces.              | Default `Button`, selected states, badges, and active accents.               |
-| `secondary` / `secondary-foreground`             | Lower-emphasis filled actions and supporting surfaces. | Secondary buttons, secondary badges, and supporting UI.                      |
-| `muted` / `muted-foreground`                     | Subtle surfaces and lower-emphasis content.            | Descriptions, placeholders, empty states, helper text, and subdued surfaces. |
-| `accent` / `accent-foreground`                   | Interactive hover, focus, and active surfaces.         | Ghost buttons, menu highlight states, hovered rows, and selected items.      |
-| `destructive`                                    | Destructive actions and error emphasis.                | Destructive buttons, invalid states, and destructive menu items.             |
-| `border`                                         | Default borders and separators.                        | Cards, menus, tables, separators, and layout dividers.                       |
-| `input`                                          | Form control borders and input surface treatment.      | `Input`, `Textarea`, `Select`, and outline-style controls.                   |
-| `ring`                                           | Focus rings and outlines.                              | Buttons, inputs, checkboxes, menus, and other focusable controls.            |
-| `chart-1` ... `chart-5`                          | The default chart palette.                             | Charts and chart-driven dashboard blocks.                                    |
-| `sidebar` / `sidebar-foreground`                 | The base sidebar surface and default sidebar text.     | The `Sidebar` container and its default content.                             |
-| `sidebar-primary` / `sidebar-primary-foreground` | High-emphasis actions inside the sidebar.              | Active items, icon tiles, badges, and sidebar CTAs.                          |
-| `sidebar-accent` / `sidebar-accent-foreground`   | Hover and selected states inside the sidebar.          | Sidebar menu hover states, open items, and interactive rows.                 |
-| `sidebar-border`                                 | Sidebar-specific borders and separators.               | Sidebar headers, groups, and internal dividers.                              |
-| `sidebar-ring`                                   | Sidebar-specific focus rings.                          | Focused controls inside the sidebar.                                         |
-| `radius`                                         | The base corner radius scale.                          | Cards, inputs, buttons, popovers, and the derived `radius-*` tokens.         |
-
-<Callout className="mt-4">
-
-The chart tokens are covered in more detail in the [Chart theming docs](/docs/components/chart#theming).
-
-</Callout>
-
-## Interface Font
-
-Vega uses original Onest for interface text and IBM Plex Mono for code. Open **Appearance** to try DM Sans, Lato, Inter, Manrope, or Source Sans 3 across the docs, charts, and block previews. Your browser remembers the selection. Create and Typeset start with your interface font. Typeset also lets you preview a different monospace family.
-
-To use a family in your own project, install its Vega registry item, for example:
-
-```bash
-pnpm dlx shadcn@latest add @vega/font-onest
-```
-
-The other font items are `@vega/font-dm-sans`, `@vega/font-lato`, `@vega/font-inter`, `@vega/font-manrope`, and `@vega/font-source-sans-3`.
-
-Lato ships separate files for each weight. In a Fontsource-based app, also import `@fontsource/lato/700.css` and `@fontsource/lato/900.css` for bold and heavy text. The Next.js registry item configures those weights for you.
-
-## Radius Scale
-
-Vega starts with a `6px` corner radius. Open **Appearance** and change **Corner radius** to preview a value in pixels. Use 0 for square corners. Set `--radius` on your application root to use the same value across components.
-
-We derive a small radius scale from it so components can use consistent corner sizes while still sharing a single source of truth.
-
-```css title="app/globals.css" showLineNumbers
-@theme inline {
-  --radius-xs: calc(var(--radius) * 0.4);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
+export function SearchButton({ onSearch }: { onSearch: () => void }) {
+  return (
+    <Button size="icon" variant="ghost" aria-label="Search" onClick={onSearch}>
+      <MagnifyingGlassIcon aria-hidden="true" />
+    </Button>
+  )
 }
 ```
 
-This means:
+## Corner radius
 
-- `radius-lg` is the base value.
-- Smaller radii scale down from `--radius`.
-- Larger radii scale up from `--radius`.
-- Changing `--radius` updates the entire radius scale.
+| Role | Default | Class | Used for |
+| --- | --- | --- | --- |
+| Detail | 4px | `rounded-sm` | Badges, menu items, keyboard keys |
+| Control | 6px | `rounded-md` | Buttons, inputs, Select triggers |
+| Panel | 8px | `rounded-lg` | Cards, dialogs, popovers, Select menus |
 
-## Adding New Tokens
+The same three corner sizes apply in light and dark mode. Avatars, radio dots, and switches use round or pill shapes.
 
-To add a new token, define it under `:root` and `.dark`, then expose it to Tailwind with `@theme inline`.
+## Motion
 
-```css title="app/globals.css" showLineNumbers
-:root {
-  --warning: oklch(0.84 0.16 84);
-  --warning-foreground: oklch(0.28 0.07 46);
-}
+Press a button to see it compress slightly, or change a switch to see its thumb travel between states. The filled rectangle and underline in Tabs slide to the selected label and resize to fit it. Menus open from their trigger. Accordions expand to fit their content. A slider follows your pointer directly and keeps a halo around the thumb you are dragging. Avatar images fade in when they load, and attachment previews brighten when an upload finishes.
 
-.dark {
-  --warning: oklch(0.41 0.11 46);
-  --warning-foreground: oklch(0.99 0.02 95);
-}
+The theme installs these timings with each component. Override the CSS variables on your app root to tune them.
 
-@theme inline {
-  --color-warning: var(--warning);
-  --color-warning-foreground: var(--warning-foreground);
-}
-```
+| Variable | Default | Used for |
+| --- | --- | --- |
+| `--vega-motion-press` | 70ms | Button press |
+| `--vega-motion-snap` | 150ms | Color changes, fades, and dismissal |
+| `--vega-motion-release` | 300ms | Spring return, switch travel, and picker carets |
+| `--vega-motion-ui` | 300ms | Disclosures and selection indicators |
 
-You can now use `bg-warning` and `text-warning-foreground` in your components.
-
-```tsx /bg-warning/ /text-warning-foreground/
-<div className="bg-warning text-warning-foreground" />
-```
-
-## Base Colors
-
-`tailwind.baseColor` controls the default token values generated for your project when you run `init` or use a preset.
-
-The available base colors are: **Neutral**, **Stone**, **Zinc**, **Mauve**, **Olive**, **Mist**, and **Taupe**.
-
-## Default Theme CSS
-
-The following CSS matches the Vega registry theme. Copy it into your global CSS file and adjust the tokens as needed.
-
-<CodeCollapsibleWrapper>
-
-```css showLineNumbers title="app/globals.css"
-@layer ui-sdk;
-@import "tailwindcss";
-@import "@fontsource-variable/onest";
-@import "@fontsource/ibm-plex-mono/400.css";
-@import "@fontsource/ibm-plex-mono/500.css";
-@import "@fontsource/ibm-plex-mono/600.css";
-@import "@fontsource/ibm-plex-mono/700.css";
-@import "tw-animate-css";
-@import "shadcn/tailwind.css";
-
-@custom-variant dark (&:is(.dark *));
-
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --color-card: var(--card);
-  --color-card-foreground: var(--card-foreground);
-  --color-popover: var(--popover);
-  --color-popover-foreground: var(--popover-foreground);
-  --color-primary: var(--primary);
-  --color-primary-foreground: var(--primary-foreground);
-  --color-secondary: var(--secondary);
-  --color-secondary-foreground: var(--secondary-foreground);
-  --color-muted: var(--muted);
-  --color-muted-foreground: var(--muted-foreground);
-  --color-accent: var(--accent);
-  --color-accent-foreground: var(--accent-foreground);
-  --color-destructive: var(--destructive);
-  --color-destructive-foreground: var(--destructive-foreground);
-  --color-border: var(--border);
-  --color-input: var(--input);
-  --color-ring: var(--ring);
-  --color-chart-1: var(--chart-1);
-  --color-chart-2: var(--chart-2);
-  --color-chart-3: var(--chart-3);
-  --color-chart-4: var(--chart-4);
-  --color-chart-5: var(--chart-5);
-  --color-sidebar: var(--sidebar);
-  --color-sidebar-foreground: var(--sidebar-foreground);
-  --color-sidebar-primary: var(--sidebar-primary);
-  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
-  --color-sidebar-accent: var(--sidebar-accent);
-  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
-  --color-sidebar-border: var(--sidebar-border);
-  --color-sidebar-ring: var(--sidebar-ring);
-  --radius-xs: calc(var(--radius) * 0.4);
-  --radius-sm: calc(var(--radius) * 0.6);
-  --radius-md: calc(var(--radius) * 0.8);
-  --radius-lg: var(--radius);
-  --radius-xl: calc(var(--radius) * 1.4);
-  --radius-2xl: calc(var(--radius) * 1.8);
-  --radius-3xl: calc(var(--radius) * 2.2);
-  --radius-4xl: calc(var(--radius) * 2.6);
-  --font-sans: "Onest Variable", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
-}
-
-:root {
-  --radius: 6px;
-  --background: oklch(0.985 0.002 285);
-  --foreground: oklch(0.19 0.006 286);
-  --card: white;
-  --card-foreground: var(--foreground);
-  --popover: white;
-  --popover-foreground: var(--foreground);
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --secondary: oklch(0.945 0.004 286);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.952 0.003 286);
-  --muted-foreground: oklch(0.445 0.008 286);
-  --accent: oklch(0.92 0.005 286);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.52 0.155 25);
-  --destructive-foreground: oklch(0.98 0.006 25);
-  --border: oklch(0.19 0.006 286 / 14%);
-  --input: oklch(0.19 0.006 286 / 22%);
-  --ring: oklch(0.44 0.012 286);
-  --chart-1: oklch(0.52 0.2 264);
-  --chart-2: oklch(0.5 0.12 165);
-  --chart-3: oklch(0.57 0.135 65);
-  --chart-4: oklch(0.53 0.18 303);
-  --chart-5: oklch(0.53 0.19 18);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-.dark {
-  --background: oklch(0.151 0.004 285.878);
-  --foreground: oklch(0.967 0.003 106.449);
-  --card: oklch(0.188 0.006 285.806);
-  --card-foreground: var(--foreground);
-  --popover: oklch(0.224 0.01 285.597);
-  --popover-foreground: var(--foreground);
-  --primary: var(--foreground);
-  --primary-foreground: var(--background);
-  --secondary: oklch(0.224 0.01 285.597);
-  --secondary-foreground: var(--foreground);
-  --muted: oklch(0.224 0.01 285.597);
-  --muted-foreground: oklch(0.967 0.003 106.449 / 65%);
-  --accent: oklch(0.967 0.003 106.449 / 10%);
-  --accent-foreground: var(--foreground);
-  --destructive: oklch(0.72 0.14 25);
-  --destructive-foreground: oklch(0.18 0.035 25);
-  --border: oklch(1 0 0 / 9%);
-  --input: oklch(1 0 0 / 14%);
-  --ring: oklch(1 0 0 / 50%);
-  --chart-1: oklch(0.685 0.175 264);
-  --chart-2: oklch(0.77 0.13 165);
-  --chart-3: oklch(0.795 0.145 70);
-  --chart-4: oklch(0.705 0.17 303);
-  --chart-5: oklch(0.715 0.175 18);
-  --sidebar: var(--card);
-  --sidebar-foreground: var(--foreground);
-  --sidebar-primary: var(--primary);
-  --sidebar-primary-foreground: var(--primary-foreground);
-  --sidebar-accent: var(--accent);
-  --sidebar-accent-foreground: var(--accent-foreground);
-  --sidebar-border: var(--border);
-  --sidebar-ring: var(--ring);
-}
-
-@layer base {
-  * {
-    @apply border-border outline-ring/50;
-  }
-  body {
-    @apply bg-background text-foreground font-sans;
-  }
-}
-```
-
-</CodeCollapsibleWrapper>
+With the system’s **Reduce Motion** preference enabled, controls settle in place, popups fade, and indeterminate progress uses a static striped fill.

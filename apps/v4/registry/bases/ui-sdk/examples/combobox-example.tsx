@@ -567,7 +567,7 @@ function ComboboxBasic() {
 
 function ComboboxSides() {
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title="Sides" containerClassName="col-span-full">
       <div className="flex flex-wrap justify-center gap-2">
         {(
           [
@@ -962,7 +962,7 @@ function ComboboxMultiple() {
                     {value}
                   </ComboboxChip>
                 ))}
-                <ComboboxChipsInput />
+                <ComboboxChipsInput aria-label="Frameworks" />
               </React.Fragment>
             )}
           </ComboboxValue>
@@ -1002,7 +1002,7 @@ function ComboboxMultipleDisabled() {
                     {value}
                   </ComboboxChip>
                 ))}
-                <ComboboxChipsInput disabled />
+                <ComboboxChipsInput aria-label="Frameworks" disabled />
               </React.Fragment>
             )}
           </ComboboxValue>
@@ -1043,7 +1043,10 @@ function ComboboxMultipleInvalid() {
                       {value}
                     </ComboboxChip>
                   ))}
-                  <ComboboxChipsInput aria-invalid="true" />
+                  <ComboboxChipsInput
+                    aria-label="Frameworks"
+                    aria-invalid="true"
+                  />
                 </React.Fragment>
               )}
             </ComboboxValue>
@@ -1125,7 +1128,7 @@ function ComboboxMultipleNoRemove() {
                     {value}
                   </ComboboxChip>
                 ))}
-                <ComboboxChipsInput />
+                <ComboboxChipsInput aria-label="Frameworks" />
               </React.Fragment>
             )}
           </ComboboxValue>
@@ -1287,7 +1290,7 @@ function ComboboxWithOtherInputs() {
         </ComboboxContent>
       </Combobox>
       <Select>
-        <SelectTrigger className="w-52">
+        <SelectTrigger aria-label="Framework" className="w-52">
           <SelectValue placeholder="Select a framework" />
         </SelectTrigger>
         <SelectContent>

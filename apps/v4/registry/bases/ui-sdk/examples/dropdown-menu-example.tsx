@@ -107,7 +107,7 @@ function DropdownMenuBasic() {
 
 function DropdownMenuSides() {
   return (
-    <Example title="Sides" containerClassName="col-span-2">
+    <Example title="Sides" containerClassName="col-span-full">
       <div className="flex flex-wrap justify-center gap-2">
         {(["start", "left", "top", "bottom", "right", "end"] as const).map(
           (side) => (

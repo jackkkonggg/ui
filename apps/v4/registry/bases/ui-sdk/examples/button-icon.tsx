@@ -4,7 +4,7 @@ import { Button } from "@/registry/bases/ui-sdk/ui/button"
 
 export default function ButtonIcon() {
   return (
-    <Button variant="outline" size="icon">
+    <Button aria-label="Move up" variant="outline" size="icon">
       <CircleFadingArrowUpIcon />
     </Button>
   )

@@ -1,24 +1,12 @@
 {
-  "title": "Get Started",
+  "title": "Getting Started",
   "pages": [
-    "index",
+    "[Overview](/docs)",
     "[Installation](/docs/installation)",
-    "components-json",
-    "package-imports",
     "theming",
-    "typeset",
-    "[Dark Mode](/docs/dark-mode)",
-    "[RTL](/docs/rtl)",
-    "[CLI](/docs/cli)",
-    "monorepo",
-    "skills",
-    "javascript",
-    "blocks",
-    "figma",
-    "[Changelog](/docs/changelog)",
-    "[llms.txt](/llms.txt)",
-    "legacy",
-    "!official",
-    "!new"
+    "[Branding](/branding)",
+    "[Typography](/typography)",
+    "typography-rules",
+    "[Forms](/docs/forms)"
   ]
 }

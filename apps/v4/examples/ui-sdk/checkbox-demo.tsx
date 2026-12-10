@@ -39,7 +39,11 @@ export default function CheckboxDemo() {
       </Field>
       <FieldLabel>
         <Field orientation="horizontal">
-          <Checkbox id="toggle-checkbox-2" name="toggle-checkbox-2" />
+          <Checkbox
+            aria-label="Enable notifications"
+            id="toggle-checkbox-2"
+            name="toggle-checkbox-2"
+          />
           <FieldContent>
             <FieldTitle>Enable notifications</FieldTitle>
             <FieldDescription>

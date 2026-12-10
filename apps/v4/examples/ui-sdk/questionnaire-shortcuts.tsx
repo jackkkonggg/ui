@@ -3,10 +3,6 @@
 import * as React from "react"
 
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/styles/ui-sdk-vega/ui/native-select"
-import {
   Questionnaire,
   QuestionnaireActions,
   QuestionnaireChoice,
@@ -17,7 +13,20 @@ import {
   QuestionnaireSubmit,
   QuestionnaireTitle,
 } from "@/styles/ui-sdk-vega/ui/questionnaire"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/styles/ui-sdk-vega/ui/select"
 import { toast } from "@/styles/ui-sdk-vega/ui/toast"
+
+const shortcutModes = [
+  { value: "none", label: "No shortcuts" },
+  { value: "letters", label: "Letters" },
+  { value: "numbers", label: "Numbers" },
+]
 
 const items = [
   {
@@ -44,21 +53,29 @@ export function QuestionnaireShortcuts() {
 
   return (
     <div className="relative mx-auto flex h-full w-full max-w-md flex-col">
-      <NativeSelect
-        aria-label="Shortcut style"
-        className="absolute end-0 top-0"
+      <Select
+        items={shortcutModes}
         value={shortcuts ?? "none"}
-        onChange={(event) => {
-          const value = event.target.value
+        onValueChange={(value) =>
           setShortcuts(
             value === "letters" || value === "numbers" ? value : undefined
           )
-        }}
+        }
       >
-        <NativeSelectOption value="none">No shortcuts</NativeSelectOption>
-        <NativeSelectOption value="letters">Letters</NativeSelectOption>
-        <NativeSelectOption value="numbers">Numbers</NativeSelectOption>
-      </NativeSelect>
+        <SelectTrigger
+          aria-label="Shortcut style"
+          className="absolute end-0 top-0"
+        >
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {shortcutModes.map((mode) => (
+            <SelectItem key={mode.value} value={mode.value}>
+              {mode.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
 
       <Questionnaire
         className="mt-auto"

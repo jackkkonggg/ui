@@ -1,0 +1,53 @@
+---
+title: Typography rules
+description: Choose a Vega web type role for titles, controls, measurements, and stamps. See which words take capitals and when to preserve the case of a value.
+---
+
+Use Onest for what a person would say, including titles, names, sentences, buttons, and field labels. Use IBM Plex Mono for what a system reports, including measurements, identifiers, formats, and short states. “English” is a name. “Stereo” reports an audio format.
+
+## Choose a role
+
+| What you’re showing | Web role | Example |
+| --- | --- | --- |
+| A hero, page, section, or panel title | `display`, `page-title`, `section-title`, or `panel-title` | Library |
+| A mid-page heading or a title on a card | `heading` or `card-title` | Recently played |
+| An introduction, description, hint, or compact card detail | `body`, `body-sm`, `caption`, or `card-meta` | Your download is ready. |
+| A group, field, compact column label, or key | `section-label`, `label`, `label-sm`, or `key` | Runtime |
+| A measurement or code | `metadata` | 2h 46min |
+| A format or short state in a line | `reading` | Stereo |
+| A short stamp on artwork, a row, or a badge | `tag` | On dark |
+| A headline figure or a prominent episode number | `stat`, `numeral`, or `numeral-lg` | 04 |
+
+Choose the heading role for its place in the hierarchy. Give a page one hero or page title and place counts, time windows, or status details beside or below it. Use a sentence-case label to introduce a group of fields. Emphasize body copy with a weight step at the same size, such as `body-strong` or `label-strong`.
+
+## Capitals and measurements
+
+Write words in sentence case. The `reading` role draws inline words in capitals. The smaller `tag` role does the same for stamps, including the labels on the [Branding page](/branding). Keep the written case of digits and units in `metadata`, such as `1080p`, `12 ms`, and `S01E04`.
+
+<div data-not-typeset className="flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-lg border bg-card px-4 py-3">
+  <span data-vega-type="tag">On dark</span>
+  <span data-vega-type="reading">Stereo</span>
+  <span data-vega-type="metadata">2h 46min</span>
+</div>
+
+Apply the role to its semantic element. A caption stamped on artwork uses the same markup as the logo specimens.
+
+```tsx
+<figcaption data-vega-type="tag">On dark</figcaption>
+```
+
+- Use `reading` for file and host names, including names containing digits. Preserve the source string. For a truncated name, expose the full name in its `title`; a card heading can wrap anywhere. A source picker’s row title and a download confirmation path use Onest.
+- Keep a standalone value in mono. In a control labelled “Saved 4.2 GB”, align the Onest label and mono value on one baseline. Within a sentence such as “You need 2 GB more space”, the whole line uses Onest. Written dates also use Onest. A card can keep its air date and runtime together in `card-meta`.
+- Give a headline figure and its unit one role. For changing numbers in Onest, use tabular digits to hold their width steady. Keep the role’s default figures for static text.
+- Use Onest for a status expressed as a sentence. “Waiting for a free slot” takes `caption`; the short inline state “Ready” takes `reading`.
+
+## Spacing, colour, and alignment
+
+Give each piece of text one `data-vega-type` role. The role sets the font family, size, line height, weight, tracking, case, and figures. Let it inherit colour from the surface, link, or control. For muted or destructive text, set the semantic colour on the element or its parent.
+
+- Reserve tracking adjustments for roles at least 20px and weight 600. The role supplies the spacing. Body text, labels, and mono stamps use zero tracking.
+- Divide a line of independent facts with hairline rules. Keep each fact together, wrap between facts, skip empty values, and leave the start of each wrapped line clear. Use an en dash within a range.
+- Centre a leading icon against the first line of text. Give its box the line’s height and keep a trailing button in the layout so wrapped text can flow beside it.
+- A component that owns a glyph’s size, such as a chart readout or monogram tile, can set its typeface locally. Brand marks, title artwork, and rendered subtitles retain their own typography.
+
+Open the [web type scale](/typography#roles-heading) for each role’s responsive sizes, weights, tracking, and line height. Vega’s Apple apps share role names and have their own metrics.

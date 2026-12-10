@@ -7,12 +7,18 @@ import {
 import Roadmap from "@/public/roadmap/vega-v2.md"
 import { CaretDownIcon, DownloadSimpleIcon } from "@phosphor-icons/react/ssr"
 
+import { pageMetadata } from "@/lib/metadata"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Card, CardContent } from "@/styles/ui-sdk-vega/ui/card"
 
 import "./plan.css"
 
-export const metadata = { title: "Vega design system v2 · Implementation plan" }
+export const metadata = pageMetadata({
+  path: "/v2-plan.html",
+  title: "V2 implementation plan",
+  description:
+    "The roadmap for building and testing Vega’s web components and preparing its shared packages for React Native.",
+})
 
 function elements(children: ReactNode) {
   return Children.toArray(children).filter(

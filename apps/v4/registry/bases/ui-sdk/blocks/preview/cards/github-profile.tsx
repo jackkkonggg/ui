@@ -17,10 +17,18 @@ import {
 } from "@/registry/bases/ui-sdk/ui/field"
 import { Input } from "@/registry/bases/ui-sdk/ui/input"
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/registry/bases/ui-sdk/ui/native-select"
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/bases/ui-sdk/ui/select"
 import { Textarea } from "@/registry/bases/ui-sdk/ui/textarea"
+
+const emails = [
+  { value: "m@shadcn.com", label: "m@shadcn.com" },
+  { value: "m@gmail.com", label: "m@gmail.com" },
+]
 
 export function GithubProfile() {
   return (
@@ -42,14 +50,18 @@ export function GithubProfile() {
             </Field>
             <Field>
               <FieldLabel htmlFor="email">Public Email</FieldLabel>
-              <NativeSelect id="email">
-                <NativeSelectOption value="m@shadcn.com">
-                  m@shadcn.com
-                </NativeSelectOption>
-                <NativeSelectOption value="m@gmail.com">
-                  m@gmail.com
-                </NativeSelectOption>
-              </NativeSelect>
+              <Select defaultValue="m@shadcn.com" items={emails}>
+                <SelectTrigger id="email" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {emails.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FieldDescription>
                 You can manage verified email addresses in your{" "}
                 <a href="#email-settings">email settings</a>.

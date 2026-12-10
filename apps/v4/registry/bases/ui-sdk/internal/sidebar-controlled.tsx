@@ -23,6 +23,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  useSidebar,
 } from "@/registry/bases/ui-sdk/ui/sidebar"
 
 const projects = [
@@ -79,16 +80,25 @@ export default function AppSidebar() {
       </Sidebar>
       <SidebarInset>
         <header className="flex h-12 items-center justify-between px-4">
-          <Button
-            onClick={() => setOpen((open) => !open)}
-            size="sm"
-            variant="ghost"
-          >
-            {open ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
-            <span>{open ? "Close" : "Open"} Sidebar</span>
-          </Button>
+          <ControlledSidebarTrigger />
         </header>
       </SidebarInset>
     </SidebarProvider>
+  )
+}
+
+function ControlledSidebarTrigger() {
+  const { isMobile, open, openMobile, toggleSidebar } = useSidebar()
+  const expanded = isMobile ? openMobile : open
+  return (
+    <Button
+      onClick={toggleSidebar}
+      aria-expanded={expanded}
+      size="sm"
+      variant="ghost"
+    >
+      {expanded ? <PanelLeftCloseIcon /> : <PanelLeftOpenIcon />}
+      <span>{expanded ? "Close" : "Open"} Sidebar</span>
+    </Button>
   )
 }

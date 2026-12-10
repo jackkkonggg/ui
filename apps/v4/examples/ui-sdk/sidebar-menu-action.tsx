@@ -26,6 +26,7 @@ import {
   SidebarMenuButton,
   SidebarMenuItem,
   SidebarProvider,
+  SidebarTrigger,
 } from "@/styles/ui-sdk-vega/ui/sidebar"
 
 const projects = [
@@ -69,7 +70,7 @@ export default function AppSidebar() {
                   <SidebarMenuItem key={project.name}>
                     <SidebarMenuButton
                       render={<a href={project.url} />}
-                      className="group-has-[[data-state=open]]/menu-item:bg-sidebar-accent"
+                      className="group-has-aria-expanded/menu-item:bg-sidebar-accent"
                     >
                       <project.icon />
                       <span>{project.name}</span>
@@ -95,6 +96,7 @@ export default function AppSidebar() {
           </SidebarGroup>
         </SidebarContent>
       </Sidebar>
+      <SidebarTrigger className="m-2 md:hidden" />
     </SidebarProvider>
   )
 }

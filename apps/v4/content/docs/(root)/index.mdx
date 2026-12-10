@@ -1,25 +1,24 @@
 ---
-title: Introduction
-description: Vega components, charts and blocks for React projects using the shadcn registry.
+title: Getting Started
+description: Build a React interface with Vega’s components, charts, and blocks.
 ---
 
-Vega UI is a fork of shadcn/ui. Its components combine the shadcn Vega recipes with Vega’s color, typography and radius tokens. Interface icons come from Phosphor.
+Vega is a design system for React. Its shadcn-compatible registry brings together ui-sdk controls, Phosphor icons, and Vega’s own theme. The CLI copies the source into your project so you can edit the components you install.
 
-## Start a project
+## Add your first component
 
-[Configure the Vega registry](/docs/installation#vega-registry) in `components.json`, then install the pieces you need.
+Follow the [installation guide](/docs/installation) to initialize a new project or connect an existing one to the `@vega` registry. Once connected, you can add a component by name.
 
 ```bash
-npx shadcn@latest add @vega/button @vega/chart-area-default @vega/dashboard-01
+npx shadcn@latest add @vega/select
 ```
 
-The CLI copies the component source into your project and installs its dependencies. Components share the same Vega theme, so changing the root `--radius` affects their corners throughout the interface.
+## Browse the catalog
 
-## Explore the catalog
+- [Components](/docs/components) has individual controls with interactive previews, source, and usage examples.
+- [Blocks](/blocks) has complete interfaces, including the Settings form and Dashboard.
+- [Charts](/charts/area) has chart previews and source grouped by chart type.
 
-- [Components](/docs/components) covers individual controls, installation and API examples.
-- [Charts](/charts/area) includes chart variants with a live preview and source.
-- [Blocks](/blocks) includes ready-to-use dashboards, sign-in forms, sidebars and calendars.
-- [Examples](/examples/dashboard) shows the components working together in complete screens.
+## Use the Vega theme
 
-The fork follows the [shadcn/ui open-code model](https://ui.shadcn.com/docs). You own the code the CLI adds to your project.
+[Foundations](/docs/theming) explains the colors, fonts, icons, and corner sizes used across the catalog. Open [Typography](/typography) to preview Vega’s text styles and change Onest’s letterforms and digits. Visit [Branding](/branding) to download the Vega wordmark, aperture mark, and app icons.

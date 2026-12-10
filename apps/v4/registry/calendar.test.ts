@@ -54,6 +54,9 @@ describe("the ui-sdk calendar", () => {
       })
     )
 
+    expect(calendar).not.toMatch(/<select[\s>]/)
+    expect(calendar).toMatch(/<button[^>]+aria-label="Month"[^>]*>/)
+    expect(calendar).toMatch(/<button[^>]+aria-label="Year"[^>]*>/)
     expect(calendar).toContain('aria-label="January 2026"')
     expect(calendar).toContain('aria-label="February 2026"')
     expect(

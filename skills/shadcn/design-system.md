@@ -268,7 +268,7 @@ Turn every typography token into a `type-*` utility. Don't use `--text-*` theme 
 
 Match the documented focus treatment:
 
-- **Ring with alpha** (for example "3px coral at 15%"): replace `ring-ring/50` with the documented alpha on field components (`input`, `textarea`, `input-group`, `select`, `native-select`, `combobox`, `input-otp`).
+- **Ring with alpha** (for example "3px coral at 15%"): replace `ring-ring/50` with the documented alpha on field components (`input`, `textarea`, `input-group`, `select`, `combobox`, `input-otp`).
 - **Solid outline with offset**: add an unlayered rule so it beats `outline-none`, and cancel the ring shadow:
 
 ```css
@@ -317,7 +317,6 @@ Restyle by editing the `cva` variants in the installed component source. Keep ex
 | `input.tsx`         | `h-8`                            |
 | `input-group.tsx`   | `h-8`                            |
 | `select.tsx`        | `data-[size=default]:h-8`        |
-| `native-select.tsx` | `h-8`                            |
 | `combobox.tsx`      | `min-h-8` (chips)                |
 | `toggle.tsx`        | `h-8 min-w-8`                    |
 | `input-otp.tsx`     | `size-8` (slot)                  |

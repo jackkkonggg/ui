@@ -52,7 +52,12 @@ export function ItemGroupExample() {
             <ItemDescription>{person.email}</ItemDescription>
           </ItemContent>
           <ItemActions>
-            <Button variant="ghost" size="icon" className="rounded-full">
+            <Button
+              aria-label={`Add ${person.username}`}
+              variant="ghost"
+              size="icon"
+              className="rounded-full"
+            >
               <PlusIcon />
             </Button>
           </ItemActions>

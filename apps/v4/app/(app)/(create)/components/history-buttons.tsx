@@ -6,6 +6,7 @@ import {
   ArrowArcLeftIcon as Undo02Icon,
 } from "@phosphor-icons/react/ssr"
 
+import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { useHistory } from "@/app/(app)/(create)/hooks/use-history"
 
@@ -52,10 +53,8 @@ export function HistoryScript() {
               document.addEventListener('keydown', function(e) {
                 if (!e.metaKey && !e.ctrlKey) return;
                 if (
-                  (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-                  e.target instanceof HTMLInputElement ||
-                  e.target instanceof HTMLTextAreaElement ||
-                  e.target instanceof HTMLSelectElement
+                  e.target instanceof HTMLElement &&
+                  (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
                 ) {
                   return;
                 }

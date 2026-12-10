@@ -8,12 +8,10 @@ import {
 import { findNeighbour } from "fumadocs-core/page-tree"
 
 import { replaceComponentsList } from "@/lib/llm"
+import { pageMetadata } from "@/lib/metadata"
 import { source } from "@/lib/source"
-import { absoluteUrl } from "@/lib/utils"
-import { DocsBaseSwitcher } from "@/components/docs-base-switcher"
 import { DocsCopyPage } from "@/components/docs-copy-page"
 import { DocsTableOfContents } from "@/components/docs-toc"
-import { OpenInV0Cta } from "@/components/open-in-v0-cta"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 
 export const revalidate = false
@@ -40,39 +38,12 @@ export async function generateMetadata(props: {
     notFound()
   }
 
-  return {
+  return pageMetadata({
+    path: page.url,
     title: doc.title,
     description: doc.description,
-    alternates: {
-      canonical: page.url,
-    },
-    openGraph: {
-      title: doc.title,
-      description: doc.description,
-      type: "article",
-      url: absoluteUrl(page.url),
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            doc.title
-          )}&description=${encodeURIComponent(doc.description)}`,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title: doc.title,
-      description: doc.description,
-      images: [
-        {
-          url: `/og?title=${encodeURIComponent(
-            doc.title
-          )}&description=${encodeURIComponent(doc.description)}`,
-        },
-      ],
-      creator: "@shadcn",
-    },
-  }
+    type: "article",
+  })
 }
 
 export default async function Page(props: {
@@ -86,10 +57,7 @@ export default async function Page(props: {
 
   const doc = page.data
   const MDX = doc.body
-  const isChangelog = params.slug?.[0] === "changelog"
-  const neighbours = isChangelog
-    ? { previous: null, next: null }
-    : findNeighbour(source.pageTree, page.url)
+  const neighbours = findNeighbour(source.pageTree, page.url)
   const raw = replaceComponentsList(await page.data.getText("raw"))
 
   return (
@@ -103,12 +71,12 @@ export default async function Page(props: {
           <div className="flex flex-col gap-2">
             <div className="flex flex-col gap-2">
               <div className="flex items-center justify-between md:items-start">
-                <h1 className="scroll-m-24 text-3xl font-semibold tracking-tight sm:text-3xl">
+                <h1 data-vega-type="page-title" className="scroll-m-24">
                   {doc.title}
                 </h1>
                 <div className="docs-nav flex items-center gap-2">
                   <div className="hidden sm:block">
-                    <DocsCopyPage page={raw} url={absoluteUrl(page.url)} />
+                    <DocsCopyPage page={raw} url={page.url} />
                   </div>
                   <div className="ml-auto flex gap-2">
                     {neighbours.previous && (
@@ -137,29 +105,16 @@ export default async function Page(props: {
                 </div>
               </div>
               {doc.description && (
-                <p className="text-[1.05rem] text-muted-foreground sm:text-base sm:text-balance md:max-w-[80%]">
+                <p
+                  data-vega-type="body"
+                  className="text-muted-foreground sm:text-balance md:max-w-[80%]"
+                >
                   {doc.description}
                 </p>
               )}
             </div>
           </div>
           <div className="typeset w-full flex-1 pb-16 *:data-[slot=alert]:first:mt-0 sm:pb-0">
-            {params.slug &&
-              (params.slug[0] === "components" ||
-                params.slug[0] === "ai-elements") &&
-              params.slug[1] &&
-              params.slug[2] && (
-                <DocsBaseSwitcher
-                  base={params.slug[1]}
-                  component={params.slug[2]}
-                  section={
-                    params.slug[0] === "ai-elements"
-                      ? "ai-elements"
-                      : "components"
-                  }
-                  className="mb-4"
-                />
-              )}
             <MDX components={mdxComponents} />
           </div>
           <div className="hidden h-16 w-full items-center gap-2 px-4 sm:flex sm:px-0">
@@ -193,9 +148,6 @@ export default async function Page(props: {
             <DocsTableOfContents toc={doc.toc} />
           </div>
         ) : null}
-        <div className="hidden flex-1 flex-col gap-6 px-6 xl:flex">
-          <OpenInV0Cta />
-        </div>
       </div>
     </div>
   )

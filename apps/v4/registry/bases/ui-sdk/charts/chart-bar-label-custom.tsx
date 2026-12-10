@@ -57,7 +57,7 @@ export function ChartBarLabelCustom() {
             data={chartData}
             layout="vertical"
             margin={{
-              right: 16,
+              right: 36,
             }}
           >
             <CartesianGrid horizontal={false} />

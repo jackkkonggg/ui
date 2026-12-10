@@ -1,6 +1,7 @@
 "use client"
 
 import { CheckCircleIcon } from "@phosphor-icons/react/ssr"
+
 import { Alert, AlertDescription } from "@/registry/bases/ui-sdk/ui/alert"
 import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
@@ -46,9 +47,7 @@ const agentFeatures = [
       <>
         <strong>Root-cause analysis</strong> for production issues with
         deployment context.{" "}
-        <Badge variant="secondary" className="bg-chart-1 text-chart-5">
-          Requires Observability Plus
-        </Badge>
+        <Badge variant="secondary">Requires Observability Plus</Badge>
       </>
     ),
   },

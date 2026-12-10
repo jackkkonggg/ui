@@ -4,6 +4,7 @@ import * as React from "react"
 import { ListIcon as Menu09Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
 import {
   Picker,
   PickerContent,
@@ -41,12 +42,7 @@ export function TypesetMainMenu({
       if (e.metaKey || e.ctrlKey || e.altKey) {
         return
       }
-      if (
-        (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
+      if (isShortcutInput(e.target)) {
         return
       }
       if (e.key === "r" || e.key === "R") {

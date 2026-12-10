@@ -9,7 +9,11 @@ import {
 
 export function InputOTPAlphanumeric() {
   return (
-    <InputOTP maxLength={6} pattern="alphanumeric">
+    <InputOTP
+      aria-label="Verification code"
+      maxLength={6}
+      pattern="alphanumeric"
+    >
       <InputOTPGroup>
         <InputOTPSlot index={0} />
         <InputOTPSlot index={1} />

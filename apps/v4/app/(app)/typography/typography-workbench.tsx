@@ -1,18 +1,9 @@
 "use client"
 
 import { useId, useRef, useState, useSyncExternalStore } from "react"
-import {
-  ArrowCounterClockwiseIcon,
-  PencilSimpleIcon,
-} from "@phosphor-icons/react/ssr"
-import { usePreference } from "@ui-sdk/react/preferences"
+import { ArrowCounterClockwiseIcon, FlaskIcon } from "@phosphor-icons/react/ssr"
 
-import {
-  fontPreference,
-  letterforms,
-  letterPreference,
-  type Letterform,
-} from "@/lib/vega-font-preference"
+import { letterforms, type Letterform } from "@/lib/vega-letterforms"
 import {
   allRoles,
   readRoleSettings,
@@ -30,7 +21,9 @@ import { Label } from "@/styles/ui-sdk-vega/ui/label"
 import {
   Select,
   SelectContent,
+  SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/styles/ui-sdk-vega/ui/select"
@@ -51,21 +44,24 @@ const samples: Record<string, string> = {
   "label-strong": "Save to library",
   caption: "Last synced yesterday",
   "card-title": "The night sky",
-  "card-meta": "Mystery · 2026 · 52 min",
-  numeral: "41.2 MB/s",
-  "numeral-lg": "88:18",
-  eyebrow: "From your library",
-  "eyebrow-sm": "Now playing",
-  "label-caps": "Play next",
-  tag: "Mystery",
-  metadata: "S02 · E08 · 48 min",
+  "card-meta": "Mystery",
+  numeral: "08",
+  "numeral-lg": "12",
+  eyebrow: "Episode groups",
+  "eyebrow-sm": "See all",
+  "label-caps": "Runtime",
+  tag: "New season",
+  metadata: "2h 46min",
+  reading: "Stereo",
   stat: "81.2%",
 }
 
 const asOption = (value: string, label: string) => ({ value, label })
 const roleOptions = [
-  asOption(allRoles, "All roles"),
-  ...catalog.roles.map(({ name }) => asOption(name, name)),
+  asOption(allRoles, "All Onest previews"),
+  ...catalog.roles
+    .filter((role) => role.family === "Onest")
+    .map((role) => asOption(role.name, role.webName)),
 ]
 const letterOptions = Object.entries(letterforms).map(([key, { label }]) =>
   asOption(key, label)
@@ -109,11 +105,14 @@ function Choice({
           <SelectValue />
         </SelectTrigger>
         <SelectContent>
-          {options.map((option) => (
-            <SelectItem key={option.value} value={option.value}>
-              {option.label}
-            </SelectItem>
-          ))}
+          <SelectGroup>
+            <SelectLabel>{label}</SelectLabel>
+            {options.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectGroup>
         </SelectContent>
       </Select>
     </div>
@@ -127,8 +126,7 @@ export function TypographyWorkbench() {
     emptySnapshot
   )
   const settings = readRoleSettings(raw)
-  const { value: sharedLetters } = usePreference(letterPreference)
-  const { value: siteFont } = usePreference(fontPreference)
+  const sharedLetters = settings[allRoles]?.letters ?? "original"
   const [scope, setScope] = useState(allRoles)
   const [size, setSize] = useState<Size>("compact")
   const [sample, setSample] = useState("")
@@ -149,7 +147,7 @@ export function TypographyWorkbench() {
     selectedRole.figures === "tabular" ? "tabular" : "proportional"
   const inheritedFigures =
     (!isAll && settings[allRoles]?.figures) || roleFigures
-  const canReset = Boolean(own || (isAll && sharedLetters !== "original"))
+  const canReset = Boolean(own)
   const choices = [
     isAll ? asOption("inherit", "Vega role defaults") : inherit,
     asOption("proportional", "Proportional"),
@@ -169,9 +167,10 @@ export function TypographyWorkbench() {
   }
 
   function changeLetters(next: Letterform | "inherit") {
-    if (isAll) letterPreference.set(next === "inherit" ? "original" : next)
-    else
-      settingForScope(scope, { letters: next === "inherit" ? undefined : next })
+    settingForScope(scope, {
+      letters:
+        next === "inherit" || (isAll && next === "original") ? undefined : next,
+    })
   }
 
   function changeFigures(next: Figures | "inherit") {
@@ -179,7 +178,6 @@ export function TypographyWorkbench() {
   }
 
   function reset() {
-    if (isAll) letterPreference.set("original")
     settingForScope(scope, {
       letters: undefined,
       figures: undefined,
@@ -189,20 +187,128 @@ export function TypographyWorkbench() {
 
   return (
     <div className="space-y-10">
+      <section aria-labelledby="roles-heading">
+        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
+          <div>
+            <h2 id="roles-heading" data-vega-type="section-title">
+              Web type scale
+            </h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {catalog.roles.length} roles. Pixel equivalents use a 16px root.
+            </p>
+          </div>
+          <div className="flex flex-wrap items-end gap-3">
+            <div className="w-48 max-w-full">
+              <Choice
+                label="Preview size"
+                value={size}
+                options={sizeOptions}
+                onChange={(v) => setSize(v as Size)}
+              />
+            </div>
+            <span className="pb-2 text-xs text-muted-foreground">
+              {boundary}
+            </span>
+          </div>
+        </div>
+        <div className="divide-y border-y">
+          {catalog.roles.map((role) => {
+            const roleSize = sizeFor(role, size)
+            const mono = role.family === "IBM Plex Mono"
+            const metrics = [
+              ["Family", role.family],
+              ["Weight", role.weight],
+              [
+                "Size",
+                roleSize.endsWith("rem")
+                  ? `${roleSize} (${Number((parseFloat(roleSize) * 16).toFixed(2))}px)`
+                  : roleSize,
+              ],
+              ["Letter spacing", role.tracking],
+              [
+                "Line height",
+                Number.isFinite(Number(role.cssLineHeight))
+                  ? `${role.cssLineHeight}×`
+                  : role.cssLineHeight,
+              ],
+              [
+                "Case",
+                role.textCase === "uppercase" ? "Uppercase" : "As written",
+              ],
+              [
+                "Digits",
+                role.figures === "tabular"
+                  ? "Tabular"
+                  : mono
+                    ? "Monospaced"
+                    : "Proportional",
+              ],
+            ]
+            return (
+              <article
+                key={role.name}
+                data-role={role.name}
+                className="grid min-w-0 items-center gap-x-7 gap-y-4 py-5 md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+              >
+                <div className="min-w-0">
+                  <div className="mb-2 flex flex-wrap items-center gap-x-2">
+                    <h3 className="text-sm font-semibold">{role.webName}</h3>
+                    {role.webName !== role.name && (
+                      <span className="text-xs text-muted-foreground">
+                        Token {role.name}
+                      </span>
+                    )}
+                    {!mono && (
+                      <Button
+                        variant="ghost"
+                        size="icon-sm"
+                        title={`Try ${role.webName} in the Onest playground`}
+                        aria-label={`Preview ${role.webName} features`}
+                        onClick={() => editRole(role.name)}
+                      >
+                        <FlaskIcon aria-hidden="true" />
+                      </Button>
+                    )}
+                  </div>
+                  <p
+                    data-role-sample=""
+                    data-vega-type={role.name}
+                    className="wrap-anywhere"
+                    style={{ fontSize: roleSize }}
+                  >
+                    {samples[role.name] || role.webName}
+                  </p>
+                </div>
+                <dl className="grid grid-cols-3 gap-x-3 gap-y-2.5 sm:grid-cols-4">
+                  {metrics.map(([name, value]) => (
+                    <div key={name} className="min-w-0">
+                      <dt className="text-xs text-muted-foreground">{name}</dt>
+                      <dd className="mt-0.5 text-sm tabular-nums">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </article>
+            )
+          })}
+        </div>
+      </section>
       <section
         className="grid scroll-mt-20 gap-4 lg:grid-cols-[minmax(0,1.48fr)_minmax(18rem,1fr)]"
+        id="onest-playground"
         ref={editor}
-        aria-label="Typography editor"
+        aria-label="Onest playground"
       >
         <Card className="flex min-w-0 flex-col justify-between gap-8 p-5 sm:p-7">
           <div className="flex flex-wrap items-baseline justify-between gap-2 text-sm">
-            <h2 className="font-semibold">Type specimen</h2>
-            <span className="text-muted-foreground">Onest · Variable</span>
+            <h2 className="font-semibold">Onest playground</h2>
+            <span className="text-muted-foreground">Onest variable font</span>
           </div>
           <div
             className="min-w-0 break-words"
             style={{
               fontFamily: letterforms[selected.letters].family,
+              fontWeight: selectedRole.weight,
+              letterSpacing: selectedRole.tracking,
               fontFeatureSettings: selected.extra || "normal",
               fontVariantNumeric:
                 selected.figures === "tabular"
@@ -212,9 +318,9 @@ export function TypographyWorkbench() {
           >
             <p
               data-specimen="letters"
-              className="text-[clamp(3rem,7vw,6rem)] leading-[1.15] font-medium tracking-tight"
+              className="text-[clamp(3rem,1.5rem+6vw,6rem)] leading-[1.15]"
             >
-              {sample || "Play it again"}
+              {sample || (isAll ? "Play it again" : samples[selectedRole.name])}
             </p>
             <p
               data-specimen="digits"
@@ -253,7 +359,7 @@ export function TypographyWorkbench() {
             </Button>
           </div>
           <Choice
-            label="Apply to"
+            label="Preview settings for"
             value={scope}
             options={roleOptions}
             onChange={setScope}
@@ -284,120 +390,31 @@ export function TypographyWorkbench() {
             onReset={reset}
           />
           <p className="text-xs leading-relaxed text-muted-foreground">
-            Saved in this browser. Shared letterforms also apply wherever the
-            docs use Onest. Figure spacing and other features apply to the
-            specimens.
+            Changes are saved in this browser for the Onest playground. The type
+            scale above always shows Vega’s web role settings.
           </p>
-          {(siteFont !== "onest" || sharedLetters !== "original") && (
-            <Button
-              variant="outline"
-              size="sm"
-              onClick={() => {
-                fontPreference.set("onest")
-                letterPreference.set("original")
-              }}
-            >
-              Use original Onest for the docs
-            </Button>
-          )}
         </Card>
       </section>
-
-      <section aria-labelledby="roles-heading">
-        <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h2
-              id="roles-heading"
-              className="text-2xl font-semibold tracking-tight"
-            >
-              Type scale
-            </h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {catalog.roles.length} roles from Vega’s shared typography tokens.
-            </p>
-          </div>
-          <div className="flex flex-wrap items-end gap-3">
-            <Choice
-              label="Preview size"
-              value={size}
-              options={sizeOptions}
-              onChange={(v) => setSize(v as Size)}
-            />
-            <span className="pb-2 text-xs text-muted-foreground">
-              {boundary}
-            </span>
-          </div>
-        </div>
-        <div className="divide-y border-y">
-          {catalog.roles.map((role) => {
-            const features = resolveFeatures(role, sharedLetters, settings)
-            const roleSize = sizeFor(role, size)
-            return (
-              <article
-                key={role.name}
-                data-role={role.name}
-                className="grid min-w-0 grid-cols-[1fr_auto] items-center gap-x-4 gap-y-2 py-5 sm:grid-cols-[minmax(10rem,0.65fr)_minmax(0,1.5fr)_auto]"
-              >
-                <div className="min-w-0">
-                  <h3 className="text-sm font-semibold">{role.name}</h3>
-                  <p className="mt-1 text-xs text-muted-foreground">
-                    {role.family} · {role.weight} · {roleSize}
-                  </p>
-                </div>
-                <div className="col-span-2 row-start-2 min-w-0 sm:col-span-1 sm:col-start-2 sm:row-start-1">
-                  <p
-                    data-role-sample=""
-                    className="wrap-anywhere"
-                    style={{
-                      fontFamily: letterforms[features.letters].family,
-                      fontSize: roleSize,
-                      fontWeight: role.weight,
-                      lineHeight: role.lineHeight,
-                      letterSpacing: role.tracking,
-                      textTransform:
-                        role.textCase === "uppercase" ? "uppercase" : "none",
-                      fontFeatureSettings: features.extra || "normal",
-                      fontVariantNumeric:
-                        features.figures === "tabular"
-                          ? "tabular-nums"
-                          : "proportional-nums",
-                    }}
-                  >
-                    {sample || samples[role.name] || role.name}
-                  </p>
-                  <p className="mt-1.5 text-xs text-muted-foreground">
-                    Line {Number(role.lineHeight.toFixed(3))} · Tracking{" "}
-                    {role.tracking} · {features.figures} figures
-                    {role.textCase === "uppercase" && " · Uppercase"}
-                  </p>
-                </div>
-                <Button
-                  variant={scope === role.name ? "secondary" : "ghost"}
-                  size="icon-sm"
-                  aria-label={"Edit " + role.name + " features"}
-                  onClick={() => editRole(role.name)}
-                  className="col-start-2 row-start-1 sm:col-start-3"
-                >
-                  <PencilSimpleIcon aria-hidden="true" />
-                </Button>
-              </article>
-            )
-          })}
-        </div>
-      </section>
-      <section className="max-w-prose space-y-2 text-sm leading-relaxed text-muted-foreground">
-        <h2 className="text-lg font-semibold text-foreground">
+      <section
+        aria-labelledby="platform-notes"
+        className="max-w-prose space-y-2 text-sm text-muted-foreground"
+      >
+        <h2
+          id="platform-notes"
+          data-vega-type="heading"
+          className="text-foreground"
+        >
           Platform notes
         </h2>
         <p>
-          Vega uses the same Onest roles on web, iOS, and macOS. Core Text
-          accepts the same OpenType tags on Apple platforms. For the diagonal y
-          alone, apply ss02 to the lowercase y ranges in attributed text.
-          Enabling ss02 across a string also changes a, l, and t.
+          Vega’s native Apple apps use the same role names with their own
+          metrics. For example, a web page title uses Onest 700 and the native
+          Apple title uses Onest 800.
         </p>
         <p>
-          Plain-text player subtitles use Netflix Sans Medium. ASS and SSA
-          subtitles can retain their authored styling.
+          In Core Text, apply <code>ss02</code> to the lowercase y’s character
+          range to preview just its alternate. Applying it to the entire string
+          also changes a, l, and t.
         </p>
       </section>
     </div>

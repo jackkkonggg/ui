@@ -2,8 +2,7 @@ import * as React from "react"
 import { type Metadata } from "next"
 import { notFound } from "next/navigation"
 
-import { siteConfig } from "@/lib/config"
-import { absoluteUrl } from "@/lib/utils"
+import { pageMetadata } from "@/lib/metadata"
 import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { BASES, type Base } from "@/registry/config"
 import { ActionMenuScript } from "@/app/(app)/(create)/components/action-menu"
@@ -66,34 +65,13 @@ export async function generateMetadata({
     return {}
   }
 
-  const title = item.name
-  const description = item.description
-
-  return {
-    title: item.name,
-    description,
-    openGraph: {
-      title,
-      description,
-      type: "article",
-      url: absoluteUrl(`/preview/${base.name}/${item.name}`),
-      images: [
-        {
-          url: siteConfig.ogImage,
-          width: 1200,
-          height: 630,
-          alt: siteConfig.name,
-        },
-      ],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [siteConfig.ogImage],
-      creator: "@shadcn",
-    },
-  }
+  const title = item.title ?? item.name
+  return pageMetadata({
+    path: `/preview/${base.name}/${item.name}`,
+    title,
+    description:
+      item.description || `Interactive preview of ${title} in Vega Design.`,
+  })
 }
 
 export async function generateStaticParams() {

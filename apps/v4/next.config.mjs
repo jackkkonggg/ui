@@ -54,6 +54,28 @@ const nextConfig = {
   },
   redirects() {
     return [
+      ...[
+        ["/create", "/docs/installation"],
+        ["/new", "/docs/installation"],
+        ["/docs/new", "/docs/installation"],
+        ["/themes", "/docs/theming"],
+        ["/colors", "/docs/theming"],
+        ["/docs/dark-mode/:path*", "/docs/theming"],
+        ["/typeset", "/typography"],
+        ["/docs/typeset", "/typography"],
+        ["/docs/components/:base(base|aria|radix)/typography", "/typography"],
+        ["/docs/installation/:path+", "/docs/installation"],
+        ["/docs/forms/:path+", "/docs/forms"],
+        ["/docs/registry/:path*", "/docs/installation"],
+        ["/docs/components-json", "/docs/installation"],
+        ["/docs/package-imports", "/docs/installation"],
+        ["/docs/cli", "/docs/installation"],
+        ["/cli", "/docs/installation"],
+      ].map(([source, destination]) => ({
+        source,
+        destination,
+        permanent: true,
+      })),
       {
         source: "/v2",
         destination: "/docs/components/button",
@@ -68,6 +90,16 @@ const nextConfig = {
         source: "/docs/components/:base(base|aria|radix)/:name",
         destination: "/docs/components/ui-sdk/:name",
         permanent: false,
+      },
+      {
+        source: "/docs/components/ui-sdk/native-select",
+        destination: "/docs/components/ui-sdk/select",
+        permanent: true,
+      },
+      {
+        source: "/docs/components/ui-sdk/native-select.md",
+        destination: "/docs/components/ui-sdk/select.md",
+        permanent: true,
       },
       // Form redirects to /docs/forms.
       {
@@ -88,22 +120,6 @@ const nextConfig = {
       {
         source: "/docs/components/aria/form",
         destination: "/docs/forms",
-        permanent: true,
-      },
-      // Typography redirects to /docs/typeset.
-      {
-        source: "/docs/components/base/typography",
-        destination: "/docs/typeset",
-        permanent: true,
-      },
-      {
-        source: "/docs/components/radix/typography",
-        destination: "/docs/typeset",
-        permanent: true,
-      },
-      {
-        source: "/docs/components/aria/typography",
-        destination: "/docs/typeset",
         permanent: true,
       },
       // Base UI Sonner redirects to Toast.
@@ -131,7 +147,7 @@ const nextConfig = {
       },
       {
         source: "/examples",
-        destination: "/examples/dashboard",
+        destination: "/blocks",
         permanent: false,
       },
       // Other redirects.
@@ -141,28 +157,13 @@ const nextConfig = {
         permanent: true,
       },
       {
-        source: "/official",
-        destination: "/docs/official",
-        permanent: true,
-      },
-      {
         source: "/docs/primitives/:path*",
         destination: "/docs/components/:path*",
         permanent: true,
       },
       {
-        source: "/figma",
-        destination: "/docs/figma",
-        permanent: true,
-      },
-      {
         source: "/sidebar",
         destination: "/docs/components/sidebar",
-        permanent: true,
-      },
-      {
-        source: "/react-19",
-        destination: "/docs/react-19",
         permanent: true,
       },
       {
@@ -178,36 +179,6 @@ const nextConfig = {
       {
         source: "/docs/:path*.mdx",
         destination: "/docs/:path*.md",
-        permanent: true,
-      },
-      {
-        source: "/mcp",
-        destination: "/docs/mcp",
-        permanent: false,
-      },
-      {
-        source: "/directory",
-        destination: "/docs/directory",
-        permanent: false,
-      },
-      {
-        source: "/new",
-        destination: "/docs/new",
-        permanent: false,
-      },
-      {
-        source: "/skills",
-        destination: "/docs/skills",
-        permanent: true,
-      },
-      {
-        source: "/cli",
-        destination: "/docs/cli",
-        permanent: true,
-      },
-      {
-        source: "/themes",
-        destination: "/create",
         permanent: true,
       },
       {

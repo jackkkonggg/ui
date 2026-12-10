@@ -16,8 +16,8 @@ export function CalendarWithPresets() {
   )
 
   return (
-    <Card className="mx-auto w-fit max-w-[300px]" size="sm">
-      <CardContent>
+    <Card className="mx-auto w-full max-w-[300px]" size="sm">
+      <CardContent className="@container">
         <Calendar
           mode="single"
           deselectable
@@ -28,7 +28,7 @@ export function CalendarWithPresets() {
           month={currentMonth}
           onMonthChange={setCurrentMonth}
           fixedWeeks
-          className="p-0 [--cell-size:--spacing(9.5)]"
+          className="p-0 [--cell-size:min(2.375rem,calc(100cqi/7))]"
         />
       </CardContent>
       <CardFooter className="flex flex-wrap gap-2 border-t">

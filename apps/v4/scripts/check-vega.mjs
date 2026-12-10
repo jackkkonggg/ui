@@ -1,5 +1,6 @@
 import assert from "node:assert/strict"
 import { readdir, readFile } from "node:fs/promises"
+import { join } from "node:path"
 
 const app = new URL("../", import.meta.url)
 const registry = new URL("public/r/vega/", app)
@@ -56,9 +57,12 @@ for (const [prefix, count] of [
   }
 }
 
+const nativeSelect =
+  /<select(?=[\s/>])|\bcreateElement\(\s*["']select["']|\bNativeSelect\b|["'][^"']*\/native-select["']/
 const alternateIcon =
   /(?:lucide-react|@tabler\/icons-react|@hugeicons\/|@remixicon\/react|@radix-ui\/react-icons)/
 for (const item of items.values()) {
+  assert.doesNotMatch(item.name, /^native-select(?:-|$)/)
   assert.doesNotMatch(
     (item.dependencies ?? []).join(" "),
     alternateIcon,
@@ -69,11 +73,34 @@ for (const item of items.values()) {
   }
   for (const file of item.files ?? []) {
     if (!file.content) continue
+    assert.doesNotMatch(file.content, nativeSelect, file.path)
     assert.doesNotMatch(
       file.content,
       /from ["'](?:lucide-react|@tabler\/icons-react|@hugeicons\/|@remixicon\/react|@radix-ui\/react-icons)/,
       `${item.name}: ${file.path}`
     )
+  }
+}
+
+for (const folder of [
+  "app",
+  "components",
+  "content",
+  "examples/ui-sdk",
+  "hooks",
+  "lib",
+  "public/roadmap",
+  "registry/bases/ui-sdk",
+]) {
+  const directory = new URL(folder + "/", app)
+  for (const entry of await readdir(directory, {
+    recursive: true,
+    withFileTypes: true,
+  })) {
+    if (!entry.isFile() || !/\.(?:[jt]sx?|mdx?|html)$/.test(entry.name))
+      continue
+    const path = join(entry.parentPath, entry.name)
+    assert.doesNotMatch(await readFile(path, "utf8"), nativeSelect, path)
   }
 }
 
@@ -122,7 +149,7 @@ assert.ok(
 const demos = (await readdir(new URL("examples/ui-sdk/", app))).filter((name) =>
   name.endsWith(".tsx")
 )
-assert.ok(demos.length >= 604, "Incomplete upstream documentation demos")
+assert.ok(demos.length >= 599, "Incomplete upstream documentation demos")
 console.log(
   `Verified ${items.size} registry items and ${demos.length} documentation demos.`
 )

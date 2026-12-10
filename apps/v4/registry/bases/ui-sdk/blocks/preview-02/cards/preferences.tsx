@@ -1,4 +1,5 @@
 import { XIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -43,7 +44,12 @@ export function Preferences() {
           Manage your account settings and notifications.
         </CardDescription>
         <CardAction>
-          <Button variant="ghost" size="icon-sm" className="bg-muted">
+          <Button
+            aria-label="Close"
+            variant="ghost"
+            size="icon-sm"
+            className="bg-muted"
+          >
             <XIcon />
           </Button>
         </CardAction>
@@ -67,7 +73,7 @@ export function Preferences() {
               </SelectContent>
             </Select>
           </Field>
-          <FieldSeparator className="-my-4 " />
+          <FieldSeparator className="-my-4" />
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="public-statistics">
@@ -80,7 +86,7 @@ export function Preferences() {
             </FieldContent>
             <Switch id="public-statistics" defaultChecked />
           </Field>
-          <FieldSeparator className="-my-4 " />
+          <FieldSeparator className="-my-4" />
           <Field orientation="horizontal">
             <FieldContent>
               <FieldLabel htmlFor="email-notifications">

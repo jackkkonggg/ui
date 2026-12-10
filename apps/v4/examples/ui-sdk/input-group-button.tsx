@@ -45,7 +45,11 @@ export default function InputGroupButtonExample() {
       <InputGroup className="[--radius:9999px]">
         <Popover>
           <PopoverTrigger render={<InputGroupAddon />}>
-            <InputGroupButton variant="secondary" size="icon-xs">
+            <InputGroupButton
+              aria-label="Connection information"
+              variant="secondary"
+              size="icon-xs"
+            >
               <IconInfoCircle />
             </InputGroupButton>
           </PopoverTrigger>
@@ -60,9 +64,10 @@ export default function InputGroupButtonExample() {
         <InputGroupAddon className="pl-1.5 text-muted-foreground">
           https://
         </InputGroupAddon>
-        <InputGroupInput id="input-secure-19" />
+        <InputGroupInput aria-label="Website address" id="input-secure-19" />
         <InputGroupAddon align="inline-end">
           <InputGroupButton
+            aria-label="Favorite"
             onClick={() => setIsFavorite(!isFavorite)}
             size="icon-xs"
           >

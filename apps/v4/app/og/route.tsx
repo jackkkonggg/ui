@@ -1,106 +1,96 @@
+import { readFile } from "node:fs/promises"
+import { join } from "node:path"
 import { ImageResponse } from "next/og"
 
-async function loadAssets(): Promise<
-  { name: string; data: Buffer; weight: 400 | 600; style: "normal" }[]
-> {
-  const [
-    { base64Font: normal },
-    { base64Font: mono },
-    { base64Font: semibold },
-  ] = await Promise.all([
-    import("./geist-regular-otf.json").then((mod) => mod.default || mod),
-    import("./geistmono-regular-otf.json").then((mod) => mod.default || mod),
-    import("./geist-semibold-otf.json").then((mod) => mod.default || mod),
-  ])
+import { siteConfig } from "@/lib/config"
 
-  return [
-    {
-      name: "Geist",
-      data: Buffer.from(normal, "base64"),
-      weight: 400 as const,
-      style: "normal" as const,
-    },
-    {
-      name: "Geist Mono",
-      data: Buffer.from(mono, "base64"),
-      weight: 400 as const,
-      style: "normal" as const,
-    },
-    {
-      name: "Geist",
-      data: Buffer.from(semibold, "base64"),
-      weight: 600 as const,
-      style: "normal" as const,
-    },
-  ]
-}
+const assets = Promise.all([
+  readFile(join(process.cwd(), "app/og/Onest-Regular.ttf")),
+  readFile(join(process.cwd(), "app/og/Onest-Bold.ttf")),
+  readFile(join(process.cwd(), "public/brand/vega-wordmark.svg"), "utf8").then(
+    (svg) =>
+      "data:image/svg+xml;base64," +
+      Buffer.from(svg.replaceAll("currentColor", "#fafafa")).toString("base64")
+  ),
+])
 
 export async function GET(request: Request) {
   const { searchParams } = new URL(request.url)
-  const title = searchParams.get("title")
-  const description = searchParams.get("description")
-
-  const [fonts] = await Promise.all([loadAssets()])
+  const title =
+    searchParams.get("title")?.trim().slice(0, 180) || siteConfig.name
+  const description =
+    searchParams.get("description")?.trim().slice(0, 360) ||
+    siteConfig.description
+  const [regular, bold, wordmark] = await assets
 
   return new ImageResponse(
     (
       <div
-        tw="flex h-full w-full bg-black text-white"
-        style={{ fontFamily: "Geist Sans" }}
+        style={{
+          display: "flex",
+          flexDirection: "column",
+          width: "100%",
+          height: "100%",
+          padding: "56px 72px",
+          background: "#111114",
+          color: "#fafafa",
+          fontFamily: "Onest",
+        }}
       >
-        <div tw="flex border absolute border-stone-700 border-dashed inset-y-0 left-16 w-[1px]" />
-        <div tw="flex border absolute border-stone-700 border-dashed inset-y-0 right-16 w-[1px]" />
-        <div tw="flex border absolute border-stone-700 inset-x-0 h-[1px] top-16" />
-        <div tw="flex border absolute border-stone-700 inset-x-0 h-[1px] bottom-16" />
-        <div tw="flex absolute flex-row bottom-24 right-24 text-white">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            viewBox="0 0 256 256"
-            width={48}
-            height={48}
-          >
-            <rect width="256" height="256" fill="none"></rect>
-            <line
-              x1="208"
-              y1="128"
-              x2="128"
-              y2="208"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="32"
-            ></line>
-            <line
-              x1="192"
-              y1="40"
-              x2="40"
-              y2="192"
-              fill="none"
-              stroke="currentColor"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-              stroke-width="32"
-            ></line>
-          </svg>
-        </div>
-        <div tw="flex flex-col absolute w-[896px] justify-center inset-32">
-          <div
-            tw="tracking-tight flex-grow-1 flex flex-col justify-center leading-[1.1]"
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: 22,
+            paddingBottom: 32,
+            borderBottom: "1px solid #35353a",
+          }}
+        >
+          <img alt="Vega" height={36} src={wordmark} />
+          <span
             style={{
-              textWrap: "balance",
-              fontWeight: 600,
-              fontSize: title && title.length > 20 ? 64 : 80,
-              letterSpacing: "-0.04em",
+              paddingLeft: 22,
+              borderLeft: "2px solid #53535b",
+              fontSize: 28,
+              lineHeight: 1.1,
+              color: "#c3c3ca",
+            }}
+          >
+            Design
+          </span>
+        </div>
+        <div
+          style={{
+            display: "flex",
+            flex: 1,
+            flexDirection: "column",
+            justifyContent: "center",
+            gap: 20,
+          }}
+        >
+          <div
+            style={{
+              display: "block",
+              fontSize: title.length > 44 ? 65 : 84,
+              fontWeight: 700,
+              lineHeight: 1.08,
+              letterSpacing: "-0.045em",
+              lineClamp: 2,
+              overflow: "hidden",
+              wordBreak: "break-word",
             }}
           >
             {title}
           </div>
           <div
-            tw="text-[40px] leading-[1.5] flex-grow-1 text-stone-400"
             style={{
-              fontWeight: 500,
-              textWrap: "balance",
+              display: "block",
+              fontSize: 32,
+              lineHeight: 1.35,
+              color: "#b7b7c0",
+              lineClamp: 3,
+              overflow: "hidden",
+              wordBreak: "break-word",
             }}
           >
             {description}
@@ -110,8 +100,11 @@ export async function GET(request: Request) {
     ),
     {
       width: 1200,
-      height: 628,
-      fonts,
+      height: 630,
+      fonts: [
+        { name: "Onest", data: regular, weight: 400, style: "normal" },
+        { name: "Onest", data: bold, weight: 700, style: "normal" },
+      ],
     }
   )
 }

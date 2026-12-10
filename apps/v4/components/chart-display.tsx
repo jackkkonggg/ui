@@ -4,7 +4,6 @@ import { type RegistryItem } from "shadcn/schema"
 
 import { highlightCode } from "@/lib/highlight-code"
 import { getRegistryItem } from "@/lib/registry"
-import { ChartIframe } from "@/components/chart-iframe"
 import { ChartToolbar } from "@/components/chart-toolbar"
 import { type Style } from "@/registry/_legacy-styles"
 
@@ -32,7 +31,9 @@ export function ChartDisplay({
         className="relative z-20 flex justify-end px-3 py-2.5"
       />
       <div className="relative z-10 overflow-hidden rounded-xl bg-background">
-        <ChartIframe
+        <iframe
+          className="w-full border-none"
+          loading="lazy"
           src={`/view/${styleName}/${chart.name}`}
           height={460}
           title={chart.name}

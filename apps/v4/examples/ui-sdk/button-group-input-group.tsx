@@ -26,7 +26,7 @@ export default function ButtonGroupInputGroup() {
   return (
     <ButtonGroup className="[--radius:9999rem]">
       <ButtonGroup>
-        <Button variant="outline" size="icon">
+        <Button aria-label="Add attachment" variant="outline" size="icon">
           <PlusIcon />
         </Button>
       </ButtonGroup>
@@ -47,6 +47,7 @@ export default function ButtonGroupInputGroup() {
                     size="icon-xs"
                     data-active={voiceEnabled}
                     className="data-[active=true]:bg-orange-100 data-[active=true]:text-orange-700 dark:data-[active=true]:bg-orange-800 dark:data-[active=true]:text-orange-100"
+                    aria-label="Voice Mode"
                     aria-pressed={voiceEnabled}
                   />
                 }

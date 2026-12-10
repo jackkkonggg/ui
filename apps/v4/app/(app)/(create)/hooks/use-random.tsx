@@ -3,6 +3,7 @@
 import * as React from "react"
 import { decodePreset } from "shadcn/preset"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
 import {
   BASE_COLORS,
   getThemesForBaseColor,
@@ -225,12 +226,7 @@ export function useRandom() {
   React.useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.key === "r" && !e.shiftKey && !e.metaKey && !e.ctrlKey) {
-        if (
-          (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-          e.target instanceof HTMLInputElement ||
-          e.target instanceof HTMLTextAreaElement ||
-          e.target instanceof HTMLSelectElement
-        ) {
+        if (isShortcutInput(e.target)) {
           return
         }
 

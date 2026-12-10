@@ -28,6 +28,7 @@ export function SliderRtl() {
 
   return (
     <Slider
+      aria-label="Value"
       defaultValue={[75]}
       max={100}
       step={1}

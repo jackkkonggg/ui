@@ -5,6 +5,7 @@ import { Suspense } from "react"
 import { useSearchParams } from "next/navigation"
 import { parseAsBoolean, parseAsString, useQueryStates } from "nuqs"
 
+import { isShortcutInput } from "@/lib/keyboard-shortcuts"
 import { DESIGN_SYSTEM_KEYS } from "@/app/(app)/(create)/lib/search-params"
 
 const textParams = ["preset", ...DESIGN_SYSTEM_KEYS] as const
@@ -133,12 +134,7 @@ export function HistoryProvider({ children }: { children: React.ReactNode }) {
         return
       }
 
-      if (
-        (e.target instanceof HTMLElement && e.target.isContentEditable) ||
-        e.target instanceof HTMLInputElement ||
-        e.target instanceof HTMLTextAreaElement ||
-        e.target instanceof HTMLSelectElement
-      ) {
+      if (isShortcutInput(e.target)) {
         return
       }
 

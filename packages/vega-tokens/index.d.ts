@@ -1,6 +1,6 @@
 export type ColorMode = "light" | "dark"
 export type ColorRole = "background" | "foreground" | "card" | "card-foreground" | "popover" | "popover-foreground" | "primary" | "primary-foreground" | "secondary" | "secondary-foreground" | "muted" | "muted-foreground" | "accent" | "accent-foreground" | "destructive" | "destructive-foreground" | "border" | "input" | "ring" | "chart-1" | "chart-2" | "chart-3" | "chart-4" | "chart-5" | "sidebar" | "sidebar-foreground" | "sidebar-primary" | "sidebar-primary-foreground" | "sidebar-accent" | "sidebar-accent-foreground" | "sidebar-border" | "sidebar-ring"
-export type TypeRole = "display" | "page-title" | "section-title" | "panel-title" | "heading" | "body-lg" | "body" | "body-strong" | "body-sm" | "label" | "label-strong" | "caption" | "card-title" | "card-meta" | "numeral" | "numeral-lg" | "eyebrow" | "eyebrow-sm" | "label-caps" | "tag" | "metadata" | "stat"
+export type TypeRole = "display" | "page-title" | "section-title" | "panel-title" | "heading" | "body-lg" | "body" | "body-strong" | "body-sm" | "label" | "label-strong" | "caption" | "card-title" | "card-meta" | "numeral" | "numeral-lg" | "eyebrow" | "eyebrow-sm" | "label-caps" | "tag" | "metadata" | "reading" | "stat"
 export type FontWeight = 100 | 200 | 300 | 400 | 500 | 600 | 700 | 800 | 900
 export type TextTransform = "none" | "uppercase" | "lowercase" | "capitalize"
 export interface TypeMetrics {
@@ -23,8 +23,10 @@ export interface TextStyle {
   textTransform: TextTransform
   fontVariant: ("tabular-nums" | "proportional-nums")[]
 }
+export const motionDuration: Readonly<Record<"press" | "snap" | "release" | "ui", number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
 export const radius: number
+export const radii: Readonly<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl", number>>
 export const fontFamilies: Readonly<{ sans: string; mono: string }>
 export const breakpoints: Readonly<{ medium: number; large: number }>
 export const typography: Readonly<Record<TypeRole, TypeMetrics>>

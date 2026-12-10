@@ -1,61 +1,57 @@
 import Link from "next/link"
-import { PlusIcon as PlusSignIcon } from "@phosphor-icons/react/ssr"
 
-import { getColors } from "@/lib/colors"
-import { siteConfig } from "@/lib/config"
-import { source } from "@/lib/source"
+import { examplePages, siteConfig } from "@/lib/config"
+import { docsNavigation } from "@/lib/source"
 import { CommandMenu } from "@/components/command-menu"
-import { DesignerActions } from "@/components/designer-actions"
 import { GitHubLink } from "@/components/github-link"
 import { MainNav } from "@/components/main-nav"
 import { MobileNav } from "@/components/mobile-nav"
 import { ModeSwitcher } from "@/components/mode-switcher"
-import { VegaAppearancePicker } from "@/components/vega-appearance"
-import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Separator } from "@/styles/ui-sdk-vega/ui/separator"
 
 export function SiteHeader() {
-  const colors = getColors()
-  const pageTree = source.pageTree
-
   return (
     <header className="sticky top-0 z-50 w-full bg-background">
-      <div className="container-wrapper px-3 group-has-data-[slot=designer]/layout:max-w-none sm:px-6 3xl:fixed:px-0">
-        <div className="flex h-(--header-height) items-center **:data-[slot=separator]:h-4! group-has-data-[slot=designer]/layout:fixed:max-w-none 3xl:fixed:container">
+      <div className="container-wrapper px-3 sm:px-6">
+        <div className="flex h-(--header-height) items-center 3xl:fixed:container">
+          <Link
+            href="/"
+            aria-label="Vega Design home"
+            className="me-3 inline-flex h-11 shrink-0 items-center gap-2 rounded-sm whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:me-4 sm:gap-2.5"
+          >
+            <span
+              aria-hidden="true"
+              className="inline-flex h-[11px] -skew-x-[14deg] gap-[1.5px] sm:h-[15px] sm:gap-0.5"
+            >
+              <span className="w-[3px] bg-current sm:w-1" />
+              <span className="w-[1.5px] bg-current" />
+            </span>
+            <span className="text-base font-bold tracking-[0.22em] sm:text-lg">
+              VEGA
+            </span>
+            <span className="border-s border-border ps-2 text-sm leading-none font-light tracking-[0.04em] text-muted-foreground sm:ps-2.5 sm:text-base">
+              Design
+            </span>
+          </Link>
           <MobileNav
-            tree={pageTree}
+            groups={docsNavigation}
             items={siteConfig.navItems}
-            className="flex xl:hidden"
+            className="flex lg:hidden"
           />
-          <MainNav items={siteConfig.navItems} className="hidden xl:flex" />
-          <div className="ml-auto flex items-center gap-1 sm:gap-2 md:flex-1 md:justify-end">
-            <div className="hidden w-full flex-1 md:flex md:w-auto md:flex-none">
-              <CommandMenu
-                tree={pageTree}
-                colors={colors}
-                navItems={siteConfig.navItems}
-              />
-            </div>
-            <Separator
-              orientation="vertical"
-              className="ml-2 hidden xl:block"
+          <MainNav items={siteConfig.navItems} className="hidden lg:flex" />
+          <div className="ml-auto flex items-center gap-1 sm:gap-2">
+            <CommandMenu
+              groups={[
+                ...docsNavigation,
+                { label: "Full-page examples", items: examplePages },
+              ]}
+              navItems={siteConfig.navItems}
             />
-            <GitHubLink />
-            <Separator orientation="vertical" />
-            <VegaAppearancePicker />
-            <ModeSwitcher />
-            <DesignerActions />
-            <div className="hidden items-center gap-2 group-has-data-[slot=designer]/layout:hidden sm:flex">
-              <Separator orientation="vertical" />
-              <Button
-                render={<Link href="/create" />}
-                size="sm"
-                className="h-[31px] rounded-lg"
-              >
-                <PlusSignIcon />
-                New
-              </Button>
+            <div className="hidden sm:block">
+              <GitHubLink />
             </div>
+            <Separator orientation="vertical" className="h-4!" />
+            <ModeSwitcher />
           </div>
         </div>
       </div>

@@ -62,7 +62,7 @@ export function ChartPieLegend() {
       <CardContent className="flex-1 pb-0">
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[300px]"
+          className="mx-auto aspect-square max-w-[300px]"
         >
           <PieChart>
             <Pie data={chartData} dataKey="visitors" />

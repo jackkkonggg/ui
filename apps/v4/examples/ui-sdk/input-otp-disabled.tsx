@@ -1,4 +1,3 @@
-import { Field, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 import {
   InputOTP,
   InputOTPGroup,
@@ -8,7 +7,13 @@ import {
 
 export function InputOTPDisabled() {
   return (
-    <InputOTP id="disabled" maxLength={6} disabled value="123456">
+    <InputOTP
+      aria-label="Verification code"
+      id="disabled"
+      maxLength={6}
+      disabled
+      value="123456"
+    >
       <InputOTPGroup>
         <InputOTPSlot index={0} />
         <InputOTPSlot index={1} />

@@ -91,6 +91,7 @@ export function InputGroupWithAddons() {
           <InputGroupAddon align="inline-end">
             <StarIcon />
             <InputGroupButton
+              aria-label="Copy"
               size="icon-xs"
               onClick={() => toast("Copied to clipboard")}
             >

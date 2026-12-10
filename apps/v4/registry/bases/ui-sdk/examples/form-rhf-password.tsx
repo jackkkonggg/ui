@@ -106,14 +106,8 @@ export default function FormRhfPassword() {
   const allRequirementsMet =
     metRequirements.length === passwordRequirements.length
 
-  function onSubmit(data: z.infer<typeof formSchema>) {
-    toast("You submitted the following values:", {
-      description: (
-        <pre className="mt-2 w-[320px] overflow-x-auto rounded-md bg-code p-4 text-code-foreground">
-          <code>{JSON.stringify(data, null, 2)}</code>
-        </pre>
-      ),
-    })
+  function onSubmit() {
+    toast.success("Password created.")
   }
 
   return (

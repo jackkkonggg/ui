@@ -21,6 +21,7 @@ export default function FieldSlider() {
         <span className="font-medium tabular-nums">{value[1]}</span>).
       </FieldDescription>
       <Slider
+        thumbLabels={["Minimum price", "Maximum price"]}
         value={value}
         onValueChange={(value) => setValue(value as [number, number])}
         max={1000}

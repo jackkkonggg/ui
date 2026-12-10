@@ -33,12 +33,13 @@ function ContextMenuContent({
 }: React.ComponentProps<typeof MenuPrimitive.MenuContent>) {
   return (
     <MenuPrimitive.MenuContent
+      data-vega-motion="popup"
       align={align}
       alignOffset={alignOffset}
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-context-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
+        "vega-option-panel cn-context-menu-content cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
         className
       )}
       {...props}
@@ -82,7 +83,7 @@ function ContextMenuItem({
       data-inset={inset}
       data-variant={variant}
       className={cn(
-        "cn-context-menu-item group/context-menu-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-context-menu-item group/context-menu-item relative flex items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -112,7 +113,7 @@ function ContextMenuSubTrigger({
     <MenuPrimitive.MenuSubTrigger
       data-inset={inset}
       className={cn(
-        "cn-context-menu-sub-trigger flex cursor-default items-center outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-context-menu-sub-trigger flex items-center outline-hidden select-none [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -133,12 +134,13 @@ function ContextMenuSubContent({
 }: React.ComponentProps<typeof MenuPrimitive.MenuSubContent>) {
   return (
     <MenuPrimitive.MenuSubContent
+      data-vega-motion="popup"
       align={align}
       alignOffset={alignOffset}
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-context-menu-content cn-context-menu-subcontent cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
+        "vega-option-panel cn-context-menu-content cn-context-menu-subcontent cn-menu-target cn-menu-translucent max-h-(--available-height) origin-(--transform-origin) overflow-x-hidden overflow-y-auto outline-none",
         className
       )}
       {...props}
@@ -168,14 +170,17 @@ function ContextMenuCheckboxItem({
       value={value ?? id}
       data-inset={inset}
       className={cn(
-        "cn-context-menu-checkbox-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-context-menu-checkbox-item relative flex items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       checked={checked}
       {...props}
     >
       <span className="cn-context-menu-item-indicator pointer-events-none">
-        <MenuPrimitive.MenuItemIndicator>
+        <MenuPrimitive.MenuItemIndicator
+          keepMounted
+          className="vega-choice-mark vega-option-check"
+        >
           <CheckIcon />
         </MenuPrimitive.MenuItemIndicator>
       </span>
@@ -206,13 +211,16 @@ function ContextMenuRadioItem({
     <MenuPrimitive.MenuRadioItem
       data-inset={inset}
       className={cn(
-        "cn-context-menu-radio-item relative flex cursor-default items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-context-menu-radio-item relative flex items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
     >
       <span className="cn-context-menu-item-indicator pointer-events-none">
-        <MenuPrimitive.MenuItemIndicator>
+        <MenuPrimitive.MenuItemIndicator
+          keepMounted
+          className="vega-choice-mark vega-option-check"
+        >
           <CheckIcon />
         </MenuPrimitive.MenuItemIndicator>
       </span>

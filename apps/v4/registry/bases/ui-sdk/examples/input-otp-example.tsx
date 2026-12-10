@@ -226,7 +226,7 @@ function InputOTPInvalid() {
 function InputOTPForm() {
   return (
     <Example title="Form">
-      <Card className="mx-auto max-w-md">
+      <Card className="mx-auto w-full max-w-md">
         <CardHeader>
           <CardTitle>Verify your login</CardTitle>
           <CardDescription>
@@ -246,14 +246,19 @@ function InputOTPForm() {
                   Resend Code
                 </Button>
               </div>
-              <InputOTP maxLength={6} id="otp-verification" required>
-                <InputOTPGroup className="*:data-[slot=input-otp-slot]:h-16 *:data-[slot=input-otp-slot]:w-12 *:data-[slot=input-otp-slot]:text-xl">
+              <InputOTP
+                className="w-full"
+                maxLength={6}
+                id="otp-verification"
+                required
+              >
+                <InputOTPGroup className="max-w-33 min-w-0 flex-1 *:data-[slot=otp-input-slot]:h-12 *:data-[slot=otp-input-slot]:min-w-0 *:data-[slot=otp-input-slot]:flex-1 *:data-[slot=otp-input-slot]:text-xl">
                   <InputOTPSlot index={0} />
                   <InputOTPSlot index={1} />
                   <InputOTPSlot index={2} />
                 </InputOTPGroup>
                 <InputOTPSeparator />
-                <InputOTPGroup className="*:data-[slot=input-otp-slot]:h-16 *:data-[slot=input-otp-slot]:w-12 *:data-[slot=input-otp-slot]:text-xl">
+                <InputOTPGroup className="max-w-33 min-w-0 flex-1 *:data-[slot=otp-input-slot]:h-12 *:data-[slot=otp-input-slot]:min-w-0 *:data-[slot=otp-input-slot]:flex-1 *:data-[slot=otp-input-slot]:text-xl">
                   <InputOTPSlot index={3} />
                   <InputOTPSlot index={4} />
                   <InputOTPSlot index={5} />

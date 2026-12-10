@@ -381,7 +381,11 @@ function TableWithSelect() {
               <TableCell className="font-medium">{item.task}</TableCell>
               <TableCell>
                 <Select items={people} defaultValue={item.assignee}>
-                  <SelectTrigger className="w-40" size="sm">
+                  <SelectTrigger
+                    aria-label={`Assignee for ${item.task}`}
+                    className="w-40"
+                    size="sm"
+                  >
                     <SelectValue />
                   </SelectTrigger>
                   <SelectContent>
@@ -420,6 +424,7 @@ function TableWithInput() {
             <TableCell className="font-medium">Wireless Mouse</TableCell>
             <TableCell>
               <Input
+                aria-label="Wireless mouse quantity"
                 type="number"
                 defaultValue="1"
                 className="h-8 w-20"
@@ -432,6 +437,7 @@ function TableWithInput() {
             <TableCell className="font-medium">Mechanical Keyboard</TableCell>
             <TableCell>
               <Input
+                aria-label="Mechanical keyboard quantity"
                 type="number"
                 defaultValue="2"
                 className="h-8 w-20"
@@ -444,6 +450,7 @@ function TableWithInput() {
             <TableCell className="font-medium">USB-C Hub</TableCell>
             <TableCell>
               <Input
+                aria-label="USB-C hub quantity"
                 type="number"
                 defaultValue="1"
                 className="h-8 w-20"

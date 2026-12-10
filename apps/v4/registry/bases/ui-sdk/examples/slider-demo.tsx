@@ -7,6 +7,7 @@ type SliderProps = React.ComponentProps<typeof Slider>
 export default function SliderDemo({ className, ...props }: SliderProps) {
   return (
     <Slider
+      aria-label="Value"
       defaultValue={[50]}
       max={100}
       step={1}

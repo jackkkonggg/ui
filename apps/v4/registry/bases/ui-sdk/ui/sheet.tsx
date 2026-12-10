@@ -31,10 +31,8 @@ function SheetOverlay({
 }: React.ComponentProps<typeof SheetPrimitive.DialogBackdrop>) {
   return (
     <SheetPrimitive.DialogBackdrop
-      className={cn(
-        "cn-sheet-overlay fixed inset-0 z-50 transition-opacity duration-150 data-ending-style:opacity-0 data-starting-style:opacity-0",
-        className
-      )}
+      data-vega-motion="backdrop"
+      className={cn("cn-sheet-overlay fixed inset-0 z-50", className)}
       {...props}
     />
   )
@@ -59,11 +57,9 @@ function SheetContent({
     <>
       <SheetOverlay />
       <SheetPrimitive.DialogContent
+        data-vega-motion="sheet"
         data-side={side}
-        className={cn(
-          "cn-sheet-content data-ending-style:opacity-0 data-starting-style:opacity-0 data-[side=bottom]:data-ending-style:translate-y-[2.5rem] data-[side=bottom]:data-starting-style:translate-y-[2.5rem] data-[side=left]:data-ending-style:translate-x-[-2.5rem] data-[side=left]:data-starting-style:translate-x-[-2.5rem] data-[side=right]:data-ending-style:translate-x-[2.5rem] data-[side=right]:data-starting-style:translate-x-[2.5rem] data-[side=top]:data-ending-style:translate-y-[-2.5rem] data-[side=top]:data-starting-style:translate-y-[-2.5rem]",
-          className
-        )}
+        className={cn("cn-sheet-content", className)}
         {...props}
       >
         {children}

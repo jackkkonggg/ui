@@ -26,11 +26,6 @@ import {
   InputOTPSlot,
 } from "@/registry/bases/ui-sdk/ui/input-otp"
 import {
-  NativeSelect,
-  NativeSelectOptGroup,
-  NativeSelectOption,
-} from "@/registry/bases/ui-sdk/ui/native-select"
-import {
   RadioGroup,
   RadioGroupItem,
 } from "@/registry/bases/ui-sdk/ui/radio-group"
@@ -39,6 +34,7 @@ import {
   SelectContent,
   SelectGroup,
   SelectItem,
+  SelectLabel,
   SelectTrigger,
   SelectValue,
 } from "@/registry/bases/ui-sdk/ui/select"
@@ -56,7 +52,6 @@ export default function FieldExample() {
       <RadioFields />
       <SwitchFields />
       <SliderFields />
-      <NativeSelectFields />
       <InputOTPFields />
       <HorizontalFields />
     </ExampleWrapper>
@@ -199,33 +194,49 @@ function TextareaFields() {
   )
 }
 
+const countryItems = [
+  { label: "United States", value: "us" },
+  { label: "United Kingdom", value: "uk" },
+  { label: "Canada", value: "ca" },
+]
+
 function SelectFields() {
   const basicItems = [
-    { label: "Choose an option", value: null },
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },
   ]
-  const countryItems = [
-    { label: "Select your country", value: null },
-    { label: "United States", value: "us" },
-    { label: "United Kingdom", value: "uk" },
-    { label: "Canada", value: "ca" },
-  ]
   const timezoneItems = [
-    { label: "Select timezone", value: null },
     { label: "UTC", value: "utc" },
     { label: "Eastern Time", value: "est" },
     { label: "Pacific Time", value: "pst" },
   ]
+  const regions = [
+    {
+      type: "group" as const,
+      label: "North America",
+      items: [
+        { value: "us", label: "United States" },
+        { value: "ca", label: "Canada" },
+        { value: "mx", label: "Mexico" },
+      ],
+    },
+    {
+      type: "group" as const,
+      label: "Europe",
+      items: [
+        { value: "uk", label: "United Kingdom" },
+        { value: "fr", label: "France" },
+        { value: "de", label: "Germany" },
+      ],
+    },
+  ]
   const invalidItems = [
-    { label: "This field has an error", value: null },
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },
   ]
   const disabledItems = [
-    { label: "Cannot select", value: null },
     { label: "Option 1", value: "option1" },
     { label: "Option 2", value: "option2" },
     { label: "Option 3", value: "option3" },
@@ -238,7 +249,7 @@ function SelectFields() {
           <FieldLabel htmlFor="select-basic">Basic Select</FieldLabel>
           <Select items={basicItems}>
             <SelectTrigger id="select-basic">
-              <SelectValue />
+              <SelectValue placeholder="Choose an option" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -255,7 +266,7 @@ function SelectFields() {
           <FieldLabel htmlFor="select-country">Country</FieldLabel>
           <Select items={countryItems}>
             <SelectTrigger id="select-country">
-              <SelectValue />
+              <SelectValue placeholder="Select your country" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -278,7 +289,7 @@ function SelectFields() {
           </FieldDescription>
           <Select items={timezoneItems}>
             <SelectTrigger id="select-timezone">
-              <SelectValue />
+              <SelectValue placeholder="Select timezone" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -291,11 +302,31 @@ function SelectFields() {
             </SelectContent>
           </Select>
         </Field>
+        <Field>
+          <FieldLabel htmlFor="select-region">Region</FieldLabel>
+          <Select items={regions}>
+            <SelectTrigger id="select-region">
+              <SelectValue placeholder="Select a region" />
+            </SelectTrigger>
+            <SelectContent>
+              {regions.map((region) => (
+                <SelectGroup key={region.label}>
+                  <SelectLabel>{region.label}</SelectLabel>
+                  {region.items.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectGroup>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
         <Field data-invalid>
           <FieldLabel htmlFor="select-invalid">Invalid Select</FieldLabel>
           <Select items={invalidItems}>
             <SelectTrigger id="select-invalid" aria-invalid>
-              <SelectValue />
+              <SelectValue placeholder="This field has an error" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -317,7 +348,7 @@ function SelectFields() {
           </FieldLabel>
           <Select items={disabledItems} disabled>
             <SelectTrigger id="select-disabled-field">
-              <SelectValue />
+              <SelectValue placeholder="Cannot select" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -329,101 +360,6 @@ function SelectFields() {
               </SelectGroup>
             </SelectContent>
           </Select>
-          <FieldDescription>This field is currently disabled.</FieldDescription>
-        </Field>
-      </FieldGroup>
-    </Example>
-  )
-}
-
-function NativeSelectFields() {
-  return (
-    <Example title="Native Select Fields">
-      <FieldGroup>
-        <Field>
-          <FieldLabel htmlFor="native-select-basic">
-            Basic Native Select
-          </FieldLabel>
-          <NativeSelect id="native-select-basic">
-            <NativeSelectOption value="">Choose an option</NativeSelectOption>
-            <NativeSelectOption value="option1">Option 1</NativeSelectOption>
-            <NativeSelectOption value="option2">Option 2</NativeSelectOption>
-            <NativeSelectOption value="option3">Option 3</NativeSelectOption>
-          </NativeSelect>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="native-select-country">Country</FieldLabel>
-          <NativeSelect id="native-select-country">
-            <NativeSelectOption value="">
-              Select your country
-            </NativeSelectOption>
-            <NativeSelectOption value="us">United States</NativeSelectOption>
-            <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
-            <NativeSelectOption value="ca">Canada</NativeSelectOption>
-          </NativeSelect>
-          <FieldDescription>
-            Select the country where you currently reside.
-          </FieldDescription>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="native-select-timezone">Timezone</FieldLabel>
-          <FieldDescription>
-            Choose your local timezone for accurate scheduling.
-          </FieldDescription>
-          <NativeSelect id="native-select-timezone">
-            <NativeSelectOption value="">Select timezone</NativeSelectOption>
-            <NativeSelectOption value="utc">UTC</NativeSelectOption>
-            <NativeSelectOption value="est">Eastern Time</NativeSelectOption>
-            <NativeSelectOption value="pst">Pacific Time</NativeSelectOption>
-          </NativeSelect>
-        </Field>
-        <Field>
-          <FieldLabel htmlFor="native-select-grouped">
-            Grouped Options
-          </FieldLabel>
-          <NativeSelect id="native-select-grouped">
-            <NativeSelectOption value="">Select a region</NativeSelectOption>
-            <NativeSelectOptGroup label="North America">
-              <NativeSelectOption value="us">United States</NativeSelectOption>
-              <NativeSelectOption value="ca">Canada</NativeSelectOption>
-              <NativeSelectOption value="mx">Mexico</NativeSelectOption>
-            </NativeSelectOptGroup>
-            <NativeSelectOptGroup label="Europe">
-              <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
-              <NativeSelectOption value="fr">France</NativeSelectOption>
-              <NativeSelectOption value="de">Germany</NativeSelectOption>
-            </NativeSelectOptGroup>
-          </NativeSelect>
-          <FieldDescription>
-            Native select with grouped options using optgroup.
-          </FieldDescription>
-        </Field>
-        <Field data-invalid>
-          <FieldLabel htmlFor="native-select-invalid">
-            Invalid Native Select
-          </FieldLabel>
-          <NativeSelect id="native-select-invalid" aria-invalid>
-            <NativeSelectOption value="">
-              This field has an error
-            </NativeSelectOption>
-            <NativeSelectOption value="option1">Option 1</NativeSelectOption>
-            <NativeSelectOption value="option2">Option 2</NativeSelectOption>
-            <NativeSelectOption value="option3">Option 3</NativeSelectOption>
-          </NativeSelect>
-          <FieldDescription>
-            This field contains validation errors.
-          </FieldDescription>
-        </Field>
-        <Field data-disabled>
-          <FieldLabel htmlFor="native-select-disabled-field">
-            Disabled Field
-          </FieldLabel>
-          <NativeSelect id="native-select-disabled-field" disabled>
-            <NativeSelectOption value="">Cannot select</NativeSelectOption>
-            <NativeSelectOption value="option1">Option 1</NativeSelectOption>
-            <NativeSelectOption value="option2">Option 2</NativeSelectOption>
-            <NativeSelectOption value="option3">Option 3</NativeSelectOption>
-          </NativeSelect>
           <FieldDescription>This field is currently disabled.</FieldDescription>
         </Field>
       </FieldGroup>
@@ -460,7 +396,7 @@ function CheckboxFields() {
         </Field>
         <FieldLabel htmlFor="checkbox-with-title">
           <Field orientation="horizontal">
-            <Checkbox id="checkbox-with-title" />
+            <Checkbox aria-label="Enable Touch ID" id="checkbox-with-title" />
             <FieldContent>
               <FieldTitle>Enable Touch ID</FieldTitle>
               <FieldDescription>
@@ -561,7 +497,11 @@ function RadioFields() {
         <RadioGroup className="gap-3">
           <FieldLabel htmlFor="radio-title-1">
             <Field orientation="horizontal">
-              <RadioGroupItem value="title1" id="radio-title-1" />
+              <RadioGroupItem
+                aria-label="Enable Touch ID"
+                value="title1"
+                id="radio-title-1"
+              />
               <FieldContent>
                 <FieldTitle>Enable Touch ID</FieldTitle>
                 <FieldDescription>
@@ -706,6 +646,7 @@ function SliderFields() {
         <Field>
           <FieldLabel htmlFor="slider-volume">Volume</FieldLabel>
           <Slider
+            aria-label="Volume"
             id="slider-volume"
             value={volume}
             onValueChange={(value) => setVolume(value as number[])}
@@ -716,6 +657,7 @@ function SliderFields() {
         <Field>
           <FieldLabel htmlFor="slider-brightness">Screen Brightness</FieldLabel>
           <Slider
+            aria-label="Brightness"
             id="slider-brightness"
             value={brightness}
             onValueChange={(value) => setBrightness(value as number[])}
@@ -732,6 +674,7 @@ function SliderFields() {
             Higher quality uses more bandwidth.
           </FieldDescription>
           <Slider
+            aria-label="Quality"
             id="slider-quality"
             defaultValue={[720]}
             max={1080}
@@ -744,6 +687,7 @@ function SliderFields() {
             Temperature Range
           </FieldLabel>
           <Slider
+            aria-label="Temperature"
             id="slider-temperature"
             value={temperature}
             onValueChange={(value) => setTemperature(value as number[])}
@@ -758,6 +702,7 @@ function SliderFields() {
         <Field>
           <FieldLabel htmlFor="slider-price-range">Price Range</FieldLabel>
           <Slider
+            thumbLabels={["Minimum price", "Maximum price"]}
             id="slider-price-range"
             value={priceRange}
             onValueChange={(value) => setPriceRange(value as number[])}
@@ -771,6 +716,7 @@ function SliderFields() {
         <Field>
           <FieldLabel htmlFor="slider-color-balance">Color Balance</FieldLabel>
           <Slider
+            thumbLabels={["Red", "Green", "Blue"]}
             id="slider-color-balance"
             value={colorBalance}
             onValueChange={(value) => setColorBalance(value as number[])}
@@ -785,6 +731,7 @@ function SliderFields() {
         <Field data-invalid>
           <FieldLabel htmlFor="slider-invalid">Invalid Slider</FieldLabel>
           <Slider
+            aria-label="Value"
             id="slider-invalid"
             defaultValue={[30]}
             max={100}
@@ -799,6 +746,7 @@ function SliderFields() {
             Disabled Slider
           </FieldLabel>
           <Slider
+            aria-label="Value"
             id="slider-disabled-field"
             defaultValue={[50]}
             max={100}
@@ -934,7 +882,6 @@ function InputOTPFields() {
 
 function HorizontalFields() {
   const basicItems = [
-    { label: "Select a fruit", value: null },
     { label: "Apple", value: "apple" },
     { label: "Banana", value: "banana" },
     { label: "Orange", value: "orange" },
@@ -942,7 +889,7 @@ function HorizontalFields() {
 
   return (
     <Example title="Horizontal Fields">
-      <FieldGroup className="**:data-[slot=field-content]:min-w-48">
+      <FieldGroup className="**:data-[slot=field-content]:min-w-0 @md/field-group:**:data-[slot=field-content]:min-w-48">
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-input">Username</FieldLabel>
@@ -980,7 +927,7 @@ function HorizontalFields() {
           </FieldContent>
           <Select items={basicItems}>
             <SelectTrigger id="horizontal-select">
-              <SelectValue />
+              <SelectValue placeholder="Select a fruit" />
             </SelectTrigger>
             <SelectContent>
               <SelectGroup>
@@ -995,22 +942,33 @@ function HorizontalFields() {
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
-            <FieldLabel htmlFor="horizontal-native-select">Country</FieldLabel>
+            <FieldLabel htmlFor="horizontal-country">Country</FieldLabel>
             <FieldDescription>Select your country.</FieldDescription>
           </FieldContent>
-          <NativeSelect id="horizontal-native-select">
-            <NativeSelectOption value="">Select a country</NativeSelectOption>
-            <NativeSelectOption value="us">United States</NativeSelectOption>
-            <NativeSelectOption value="uk">United Kingdom</NativeSelectOption>
-            <NativeSelectOption value="ca">Canada</NativeSelectOption>
-          </NativeSelect>
+          <Select items={countryItems}>
+            <SelectTrigger id="horizontal-country">
+              <SelectValue placeholder="Select a country" />
+            </SelectTrigger>
+            <SelectContent>
+              {countryItems.map((item) => (
+                <SelectItem key={item.value ?? "empty"} value={item.value}>
+                  {item.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
         </Field>
         <Field orientation="horizontal">
           <FieldContent>
             <FieldLabel htmlFor="horizontal-slider">Volume</FieldLabel>
             <FieldDescription>Adjust the volume level.</FieldDescription>
           </FieldContent>
-          <Slider id="horizontal-slider" defaultValue={[50]} max={100} />
+          <Slider
+            aria-label="Value"
+            id="horizontal-slider"
+            defaultValue={[50]}
+            max={100}
+          />
         </Field>
       </FieldGroup>
     </Example>

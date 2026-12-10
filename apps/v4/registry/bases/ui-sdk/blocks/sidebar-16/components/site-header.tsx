@@ -1,6 +1,7 @@
 "use client"
 
 import { SidebarIcon } from "@phosphor-icons/react/ssr"
+
 import { SearchForm } from "@/registry/bases/ui-sdk/blocks/sidebar-16/components/search-form"
 import {
   Breadcrumb,
@@ -24,6 +25,7 @@ export function SiteHeader() {
           className="h-8 w-8"
           variant="ghost"
           size="icon"
+          aria-label="Toggle sidebar"
           onClick={toggleSidebar}
         >
           <SidebarIcon />

@@ -9,7 +9,6 @@ import {
 } from "@/styles/ui-sdk-vega/ui/select"
 
 const items = [
-  { label: "Select a fruit", value: null },
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
   { label: "Blueberry", value: "blueberry" },
@@ -18,10 +17,10 @@ const items = [
 export function SelectInvalid() {
   return (
     <Field data-invalid className="w-full max-w-48">
-      <FieldLabel>Fruit</FieldLabel>
+      <FieldLabel htmlFor="select-invalid-fruit">Fruit</FieldLabel>
       <Select items={items}>
-        <SelectTrigger aria-invalid>
-          <SelectValue />
+        <SelectTrigger id="select-invalid-fruit" aria-invalid>
+          <SelectValue placeholder="Select a fruit" />
         </SelectTrigger>
         <SelectContent>
           <SelectGroup>

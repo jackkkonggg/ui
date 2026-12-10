@@ -27,11 +27,7 @@ export function SavingsTargets() {
       </CardHeader>
       <CardContent>
         <ItemGroup className="gap-3">
-          <Item
-            role="listitem"
-            variant="muted"
-            className="flex-col items-stretch"
-          >
+          <Item role="listitem" variant="muted">
             <ItemContent className="gap-3">
               <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Retirement
@@ -48,11 +44,7 @@ export function SavingsTargets() {
               <span className="text-sm font-medium tabular-nums">$273,000</span>
             </ItemFooter>
           </Item>
-          <Item
-            role="listitem"
-            variant="muted"
-            className="flex-col items-stretch"
-          >
+          <Item role="listitem" variant="muted">
             <ItemContent className="gap-3">
               <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
                 Real Estate

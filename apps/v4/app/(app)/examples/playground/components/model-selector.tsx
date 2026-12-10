@@ -32,13 +32,20 @@ import {
 import { type Model, type ModelType } from "../data/models"
 
 interface ModelSelectorProps extends React.ComponentProps<typeof Popover> {
+  selectedModel: Model
+  onSelectModel: (model: Model) => void
   types: readonly ModelType[]
   models: Model[]
 }
 
-export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
+export function ModelSelector({
+  models,
+  types,
+  selectedModel,
+  onSelectModel,
+  ...props
+}: ModelSelectorProps) {
   const [open, setOpen] = React.useState(false)
-  const [selectedModel, setSelectedModel] = React.useState<Model>(models[0])
   const [peekedModel, setPeekedModel] = React.useState<Model>(models[0])
 
   return (
@@ -112,7 +119,7 @@ export function ModelSelector({ models, types, ...props }: ModelSelectorProps) {
                           isSelected={selectedModel?.id === model.id}
                           onPeek={(model) => setPeekedModel(model)}
                           onSelect={() => {
-                            setSelectedModel(model)
+                            onSelectModel(model)
                             setOpen(false)
                           }}
                         />
@@ -155,7 +162,7 @@ function ModelItem({ model, isSelected, onSelect, onPeek }: ModelItemProps) {
       key={model.id}
       onSelect={onSelect}
       ref={ref}
-      className="data-[selected=true]:bg-primary data-[selected=true]:text-primary-foreground"
+      className="data-highlighted:bg-primary data-highlighted:text-primary-foreground data-highlighted:**:[svg]:text-primary-foreground"
     >
       {model.name}
       <Check

@@ -323,7 +323,7 @@ function ChartPieExample() {
         <CardContent className="flex-1 pb-0">
           <ChartContainer
             config={pieChartConfig}
-            className="mx-auto aspect-square max-h-[250px]"
+            className="mx-auto aspect-square max-w-[250px]"
           >
             <PieChart>
               <ChartTooltip
@@ -416,14 +416,17 @@ function ChartRadarExample() {
         <CardContent className="pb-0">
           <ChartContainer
             config={radarChartConfig}
-            className="mx-auto aspect-square max-h-[250px]"
+            className="mx-auto aspect-square max-w-[250px]"
           >
             <RadarChart data={radarChartData}>
               <ChartTooltip
                 cursor={false}
                 content={<ChartTooltipContent indicator="line" />}
               />
-              <PolarAngleAxis dataKey="month" />
+              <PolarAngleAxis
+                dataKey="month"
+                tickFormatter={(month: string) => month.slice(0, 3)}
+              />
               <PolarGrid />
               <Radar
                 dataKey="desktop"
@@ -472,7 +475,7 @@ function ChartRadialExample() {
         <CardContent className="flex-1 pb-0">
           <ChartContainer
             config={radialChartConfig}
-            className="mx-auto aspect-square max-h-[210px]"
+            className="mx-auto aspect-square max-w-[210px]"
           >
             <RadialBarChart
               data={radialChartData}

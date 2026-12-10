@@ -1,14 +1,11 @@
 "use client"
 
 import * as React from "react"
-import Link, { type LinkProps } from "next/link"
-import { usePathname, useRouter } from "next/navigation"
+import Link from "next/link"
+import { usePathname } from "next/navigation"
 import { cn } from "cn"
 
-import { PAGES_NEW } from "@/lib/docs"
-import { showMcpDocs } from "@/lib/flags"
-import { getCurrentBase, getPagesFromFolder } from "@/lib/page-tree"
-import { type source } from "@/lib/source"
+import type { DocsNavigation } from "@/lib/source"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Popover,
@@ -16,66 +13,17 @@ import {
   PopoverTrigger,
 } from "@/styles/ui-sdk-vega/ui/popover"
 
-const TOP_LEVEL_SECTIONS = [
-  { name: "Introduction", href: "/docs" },
-  {
-    name: "Components",
-    href: "/docs/components",
-  },
-  {
-    name: "AI Elements",
-    href: "/docs/ai-elements",
-  },
-  {
-    name: "Installation",
-    href: "/docs/installation",
-  },
-  {
-    name: "Theming",
-    href: "/docs/theming",
-  },
-  {
-    name: "CLI",
-    href: "/docs/cli",
-  },
-  {
-    name: "RTL",
-    href: "/docs/rtl",
-  },
-  {
-    name: "Skills",
-    href: "/docs/skills",
-  },
-  {
-    name: "MCP Server",
-    href: "/docs/mcp",
-  },
-  {
-    name: "Registry",
-    href: "/docs/registry",
-  },
-  {
-    name: "Forms",
-    href: "/docs/forms",
-  },
-  {
-    name: "Changelog",
-    href: "/docs/changelog",
-  },
-]
-
 export function MobileNav({
-  tree,
+  groups,
   items,
   className,
 }: {
-  tree: typeof source.pageTree
+  groups: DocsNavigation
   items: { href: string; label: string }[]
   className?: string
 }) {
   const [open, setOpen] = React.useState(false)
   const pathname = usePathname()
-  const currentBase = getCurrentBase(pathname)
 
   return (
     <Popover open={open} onOpenChange={setOpen}>
@@ -84,7 +32,7 @@ export function MobileNav({
           <Button
             variant="ghost"
             className={cn(
-              "extend-touch-target h-8 touch-manipulation items-center justify-start gap-2.5 p-0! hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent dark:hover:bg-transparent",
+              "extend-touch-target h-8 touch-manipulation items-center justify-start gap-2.5 p-0! hover:bg-transparent focus-visible:bg-transparent focus-visible:ring-0 active:bg-transparent max-sm:w-8 max-sm:justify-center dark:hover:bg-transparent",
               className
             )}
           />
@@ -107,116 +55,41 @@ export function MobileNav({
           </div>
           <span className="sr-only">Toggle Menu</span>
         </div>
-        <span className="flex h-8 items-center text-lg leading-none font-medium">
+        <span className="hidden h-8 items-center text-lg leading-none font-medium sm:flex">
           Menu
         </span>
       </PopoverTrigger>
       <PopoverContent
-        className="no-scrollbar max-h-(--available-height) w-[min(100vw,var(--available-width))] overflow-y-auto rounded-none border-none bg-background/90 p-0 shadow-none backdrop-blur duration-100 data-open:animate-none!"
+        className="no-scrollbar max-h-(--available-height) w-[min(100vw,var(--available-width))] overflow-y-auto rounded-none border-none bg-background p-0 shadow-none duration-100 data-open:animate-none!"
         align="start"
         side="bottom"
         alignOffset={-16}
         sideOffset={14}
       >
-        <div className="flex flex-col gap-12 overflow-auto px-6 py-6">
-          <div className="flex flex-col gap-4">
-            <div className="text-sm font-medium text-muted-foreground">
-              Menu
-            </div>
-            <div className="flex flex-col gap-3">
-              {items.map((item, index) => (
-                <MobileLink key={index} href={item.href} onOpenChange={setOpen}>
+        <nav
+          aria-label="Site navigation"
+          className="flex flex-col gap-7 px-6 py-6"
+        >
+          {[{ label: "Menu", items }, ...groups].map((group) => (
+            <div key={group.label} className="grid gap-2">
+              <div className="text-sm font-medium text-muted-foreground">
+                {group.label}
+              </div>
+              {group.items.map((item) => (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  aria-current={pathname === item.href ? "page" : undefined}
+                  onClick={() => setOpen(false)}
+                  className="flex min-h-10 items-center text-base font-medium hover:underline aria-[current=page]:underline"
+                >
                   {item.label}
-                </MobileLink>
+                </Link>
               ))}
             </div>
-          </div>
-          <div className="flex flex-col gap-4">
-            <div className="text-sm font-medium text-muted-foreground">
-              Sections
-            </div>
-            <div className="flex flex-col gap-3">
-              {TOP_LEVEL_SECTIONS.map(({ name, href }) => {
-                if (!showMcpDocs && href.includes("/mcp")) {
-                  return null
-                }
-                return (
-                  <MobileLink key={name} href={href} onOpenChange={setOpen}>
-                    {name}
-                    {PAGES_NEW.includes(href) && (
-                      <span
-                        className="flex size-2 rounded-full bg-blue-500"
-                        title="New"
-                      />
-                    )}
-                  </MobileLink>
-                )
-              })}
-            </div>
-          </div>
-          <div className="flex flex-col gap-8">
-            {tree?.children?.map((group, index) => {
-              if (group.type === "folder") {
-                const pages = getPagesFromFolder(group, currentBase)
-                return (
-                  <div key={index} className="flex flex-col gap-4">
-                    <div className="text-sm font-medium text-muted-foreground">
-                      {group.name}
-                    </div>
-                    <div className="flex flex-col gap-3">
-                      {pages.map((item) => {
-                        if (!showMcpDocs && item.url.includes("/mcp")) {
-                          return null
-                        }
-                        return (
-                          <MobileLink
-                            key={`${item.url}-${index}`}
-                            href={item.url}
-                            onOpenChange={setOpen}
-                            className="flex items-center gap-2"
-                          >
-                            {item.name}{" "}
-                            {PAGES_NEW.includes(item.url) && (
-                              <span className="flex size-2 rounded-full bg-blue-500" />
-                            )}
-                          </MobileLink>
-                        )
-                      })}
-                    </div>
-                  </div>
-                )
-              }
-            })}
-          </div>
-        </div>
+          ))}
+        </nav>
       </PopoverContent>
     </Popover>
-  )
-}
-
-function MobileLink({
-  href,
-  onOpenChange,
-  className,
-  children,
-  ...props
-}: LinkProps & {
-  onOpenChange?: (open: boolean) => void
-  children: React.ReactNode
-  className?: string
-}) {
-  const router = useRouter()
-  return (
-    <Link
-      href={href}
-      onClick={() => {
-        router.push(href.toString())
-        onOpenChange?.(false)
-      }}
-      className={cn("flex items-center gap-2 text-2xl font-medium", className)}
-      {...props}
-    >
-      {children}
-    </Link>
   )
 }

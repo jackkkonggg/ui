@@ -51,7 +51,6 @@ const southAmerica = [
 ]
 
 const items = [
-  { label: "Select a timezone", value: null },
   ...northAmerica,
   ...europeAfrica,
   ...asia,
@@ -62,8 +61,8 @@ const items = [
 export function SelectScrollable() {
   return (
     <Select items={items}>
-      <SelectTrigger className="w-full max-w-64">
-        <SelectValue />
+      <SelectTrigger aria-label="Timezone" className="w-full max-w-64">
+        <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
       <SelectContent>
         <SelectGroup>

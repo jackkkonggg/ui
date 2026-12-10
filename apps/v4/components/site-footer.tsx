@@ -1,3 +1,5 @@
+import Link from "next/link"
+
 import { siteConfig } from "@/lib/config"
 
 export function SiteFooter() {
@@ -6,32 +8,27 @@ export function SiteFooter() {
       <div className="container-wrapper px-4 xl:px-6">
         <div className="flex h-(--footer-height) items-center justify-between">
           <div className="w-full px-1 text-center text-xs leading-loose text-muted-foreground sm:text-sm">
-            Built by{" "}
-            <a
-              href={siteConfig.links.twitter}
-              target="_blank"
-              rel="noreferrer"
+            <Link
+              href="/branding"
               className="font-medium underline underline-offset-4"
             >
-              shadcn
-            </a>{" "}
-            at{" "}
+              {siteConfig.name}
+            </Link>{" "}
+            is based on{" "}
             <a
-              href="https://vercel.com/new?utm_source=shadcn_site&utm_medium=web&utm_campaign=docs_cta_deploy_now_callout"
-              target="_blank"
-              rel="noreferrer"
+              href="https://github.com/shadcn-ui/ui"
               className="font-medium underline underline-offset-4"
             >
-              Vercel
+              shadcn/ui
             </a>
-            . The source code is available on{" "}
+            .{" "}
             <a
               href={siteConfig.links.github}
               target="_blank"
               rel="noreferrer"
               className="font-medium underline underline-offset-4"
             >
-              GitHub
+              Vega source on GitHub
             </a>
             .
           </div>

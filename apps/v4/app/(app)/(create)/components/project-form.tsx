@@ -492,7 +492,7 @@ export function ProjectForm({
                       </ToggleGroup>
                       <TabsList
                         className={cn(
-                          "ml-auto bg-transparent font-mono",
+                          "ml-auto bg-transparent font-mono [--vega-tab-shadow:none]",
                           copyMode === "prompt" && "hidden"
                         )}
                       >
@@ -501,7 +501,7 @@ export function ProjectForm({
                             <TabsTrigger
                               key={manager}
                               value={manager}
-                              className="py-0 leading-none data-[state=active]:shadow-none"
+                              className="py-0 leading-none"
                             >
                               {manager}
                             </TabsTrigger>
@@ -573,13 +573,13 @@ export function ProjectForm({
                     className="min-w-0 gap-0 overflow-hidden rounded-xl border-0 ring-1 ring-border"
                   >
                     <div className="flex items-center gap-2 py-1 pr-1.5 pl-1">
-                      <TabsList className="bg-transparent font-mono">
+                      <TabsList className="bg-transparent font-mono [--vega-tab-shadow:none]">
                         {PACKAGE_MANAGERS.map((manager) => {
                           return (
                             <TabsTrigger
                               key={manager}
                               value={manager}
-                              className="py-0 leading-none data-[state=active]:shadow-none"
+                              className="py-0 leading-none"
                             >
                               {manager}
                             </TabsTrigger>

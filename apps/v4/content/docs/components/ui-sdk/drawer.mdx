@@ -100,7 +100,7 @@ Drawer
     └── DrawerFooter
 ```
 
-`DrawerContent` composes the portal, overlay, viewport, and popup from ui-sdk. For lower-level control, `DrawerPortal`, `DrawerOverlay`, and `DrawerSwipeHandle` are also exported.
+`DrawerContent` includes a backdrop for modal drawers. Set `showSwipeHandle` on `Drawer` to include a handle.
 
 ## Custom Sizes
 
@@ -136,24 +136,25 @@ To make a region of the drawer scrollable, make the scroll container a flex item
 
 ## Styling
 
-The drawer exposes CSS variables for style-level customization. Set the sizing variables on `DrawerContent`. Set the overlay variable on `[data-slot=drawer-overlay]` in your CSS.
+Use `[data-slot="drawer-backdrop"]` to change the backdrop color. ui-sdk controls its opacity as the drawer moves. On `DrawerContent`, you can read these CSS variables to style elements inside the drawer.
 
-| Variable                       | Default                | Description                                                             |
-| ------------------------------ | ---------------------- | ----------------------------------------------------------------------- |
-| `--drawer-inset`               | `0px`                  | Floats the drawer from the viewport edges.                              |
-| `--drawer-bleed-background`    | `var(--color-popover)` | Fills the gap behind the drawer on swipe overshoot.                     |
-| `--drawer-overlay-min-opacity` | `0`                    | Minimum overlay opacity. Defaults to `0.5` when snap points are active. |
+| Variable            | Meaning                                                                |
+| ------------------- | ---------------------------------------------------------------------- |
+| `--drawer-progress` | How far the drawer is open, from 0 to 1.                               |
+| `--drawer-dim`      | How much the drawer dims the page, from 0 to 1.                        |
+| `--drawer-expand`   | Progress between the two largest snap points, from 0 to 1.             |
+| `--drawer-stack`    | The number of drawers open above this one, interpolated during a drag. |
 
 The drawer also sets data attributes you can target with variants such as `data-[swipe-direction=down]:` on `DrawerContent`, or `group-data-[swipe-axis=y]/drawer-popup:` on its descendants.
 
-| Attribute                 | Values                        | Set when                              |
-| ------------------------- | ----------------------------- | ------------------------------------- |
-| `data-swipe-direction`    | `up`, `right`, `down`, `left` | Always.                               |
-| `data-swipe-axis`         | `x`, `y`                      | Always.                               |
-| `data-snap-points`        | Present                       | The drawer has snap points.           |
-| `data-expanded`           | Present                       | The drawer is at the full snap point. |
-| `data-swiping`            | Present                       | A swipe is in progress.               |
-| `data-nested-drawer-open` | Present                       | A nested drawer is open on top.       |
+| Attribute              | Values                        | Set when                              |
+| ---------------------- | ----------------------------- | ------------------------------------- |
+| `data-swipe-direction` | `up`, `right`, `down`, `left` | Always.                               |
+| `data-swipe-axis`      | `x`, `y`                      | Always.                               |
+| `data-snap-points`     | Present                       | The drawer has snap points.           |
+| `data-expanded`        | Present                       | The drawer is at the full snap point. |
+| `data-dragging`        | Present                       | A swipe is in progress.               |
+| `data-nested-open`     | Present                       | A nested drawer is open on top.       |
 
 ## Position
 
@@ -177,13 +178,13 @@ Open drawers from inside another drawer. Parent drawers stay mounted and stack b
 
 ## Non Modal
 
-Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. Combine with `disablePointerDismissal` to prevent the drawer from closing on outside presses. Use `modal="trap-focus"` to keep focus inside the drawer while leaving scroll and pointer interaction unrestricted.
+Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. A non-modal drawer stays open when you press outside. Set `closeOnOutsidePress` to close it on an outside press. Use `modal="trap-focus"` to keep focus inside the drawer while leaving scroll and pointer interaction unrestricted.
 
 <ComponentPreview styleName="ui-sdk-vega" name="drawer-non-modal" />
 
 ## Snap Points
 
-Use `snapPoints` to snap a drawer to preset heights. Numbers between `0` and `1` represent fractions of the viewport. Numbers greater than `1` are treated as pixel values. String values support `px` and `rem` units. Snap points apply to vertical drawers.
+Use `snapPoints` to snap a drawer to preset heights. Numbers between `0` and `1` represent fractions of the viewport. Numbers greater than `1` are treated as pixel values. String values can use `px`, `rem`, `%`, or `"content"` for the drawer’s own size.
 
 Track the active snap point with the controlled `snapPoint` and `onSnapPointChange` props. At the full snap point, the drawer gets a `data-expanded` attribute you can style with the `data-expanded:` variant.
 
@@ -246,8 +247,7 @@ For `DrawerClose`, pass the close element to the `render` prop.
 
 <Step>Update snap point props.</Step>
 
-If you use snap points, rename the controlled snap point props and the sequential
-snap point prop.
+Rename the controlled snap point props. Remove `snapToSequentialPoint`. With ui-sdk, a fast swipe can skip an intermediate snap point.
 
 ```diff
   <Drawer
@@ -257,7 +257,6 @@ snap point prop.
 -   snapToSequentialPoint
 +   snapPoint={snapPoint}
 +   onSnapPointChange={setSnapPoint}
-+   snapToSequentialPoints
   >
 ```
 
@@ -270,24 +269,16 @@ snap point prop.
 
 ```diff
 - <DrawerContent onOpenAutoFocus={(event) => event.preventDefault()}>
-+ <DrawerContent initialFocus={false}>
++ <DrawerContent initialFocus="none">
 ```
 
 <Step>Review Vaul-only props.</Step>
 
-Vaul props like `handleOnly`, `repositionInputs`, and
-`shouldScaleBackground` do not have one-to-one replacements in the base drawer
-API. Use ui-sdk props such as `disablePointerDismissal`, `modal`, `snapPoints`,
-or controlled `open` state for the behavior you need.
+Use `dismissible={false}` to prevent dismissal by Escape, an outside press, or a swipe. A `DrawerClose` button still closes the drawer. To disable only outside presses, set `closeOnOutsidePress={false}`.
 
 ```diff
 - <Drawer handleOnly repositionInputs={false} shouldScaleBackground>
 + <Drawer>
-```
-
-```diff
-- <Drawer dismissible={false}>
-+ <Drawer disablePointerDismissal>
 ```
 
 <Step>Update custom data attribute selectors.</Step>
@@ -300,7 +291,7 @@ Replace Vaul's `data-vaul-drawer-direction` selectors with ui-sdk's
 + <DrawerContent className="data-[swipe-direction=down]:max-h-[50vh]">
 ```
 
-ui-sdk also exposes attributes like `data-swiping`, `data-starting-style`, and
+ui-sdk also exposes attributes like `data-dragging`, `data-starting-style`, and
 `data-ending-style` for swipe and transition states. Descendants inside
 `DrawerContent` can use `group-data-[swipe-axis=x]/drawer-popup` and
 `group-data-[swipe-axis=y]/drawer-popup` for axis-specific styling.

@@ -30,12 +30,13 @@ function HoverCardContent({
 }: React.ComponentProps<typeof HoverCardContentPrimitive>) {
   return (
     <HoverCardContentPrimitive
+      data-vega-motion="popup"
       align={align}
       alignOffset={alignOffset}
       side={side}
       sideOffset={sideOffset}
       className={cn(
-        "cn-hover-card-content origin-(--transform-origin) outline-hidden",
+        "cn-hover-card-content max-h-(--available-height) max-w-(--available-width) origin-(--transform-origin) overflow-auto outline-hidden",
         className
       )}
       {...props}

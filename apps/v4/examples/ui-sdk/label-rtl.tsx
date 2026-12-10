@@ -34,7 +34,7 @@ export function LabelRtl() {
   const { dir, t } = useTranslation(translations, "ar")
 
   return (
-    <div className="flex gap-2" dir={dir}>
+    <div className="flex gap-2 px-3" dir={dir}>
       <Checkbox id="terms-rtl" dir={dir} />
       <Label htmlFor="terms-rtl" dir={dir}>
         {t.label}

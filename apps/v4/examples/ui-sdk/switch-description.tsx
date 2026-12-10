@@ -8,7 +8,7 @@ import { Switch } from "@/styles/ui-sdk-vega/ui/switch"
 
 export function SwitchDescription() {
   return (
-    <Field orientation="horizontal" className="max-w-sm">
+    <Field orientation="horizontal" className="max-w-sm px-3">
       <FieldContent>
         <FieldLabel htmlFor="switch-focus-mode">
           Share across devices

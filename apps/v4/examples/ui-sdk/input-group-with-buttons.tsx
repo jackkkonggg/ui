@@ -22,35 +22,48 @@ export function InputGroupWithButtons() {
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-button-14" />
+          <InputGroupInput
+            aria-label="Outline button example"
+            id="input-button-14"
+          />
           <InputGroupAddon>
             <InputGroupButton variant="outline">Outline</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-button-15" />
+          <InputGroupInput
+            aria-label="Secondary button example"
+            id="input-button-15"
+          />
           <InputGroupAddon>
             <InputGroupButton variant="secondary">Secondary</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-button-16" />
+          <InputGroupInput
+            aria-label="Button addon example"
+            id="input-button-16"
+          />
           <InputGroupAddon align="inline-end">
             <InputGroupButton variant="secondary">Button</InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-button-17" />
+          <InputGroupInput aria-label="Text to copy" id="input-button-17" />
           <InputGroupAddon align="inline-end">
-            <InputGroupButton size="icon-xs">
+            <InputGroupButton aria-label="Copy" size="icon-xs">
               <CopyIcon />
             </InputGroupButton>
           </InputGroupAddon>
         </InputGroup>
         <InputGroup>
-          <InputGroupInput id="input-button-18" />
+          <InputGroupInput aria-label="Text to delete" id="input-button-18" />
           <InputGroupAddon align="inline-end">
-            <InputGroupButton variant="secondary" size="icon-xs">
+            <InputGroupButton
+              aria-label="Delete"
+              variant="secondary"
+              size="icon-xs"
+            >
               <TrashIcon />
             </InputGroupButton>
           </InputGroupAddon>

@@ -132,13 +132,13 @@ function TabsIconOnly() {
     <Example title="Icon Only">
       <Tabs defaultValue="home">
         <TabsList>
-          <TabsTrigger value="home">
+          <TabsTrigger aria-label="Home" value="home">
             <HouseIcon />
           </TabsTrigger>
-          <TabsTrigger value="search">
+          <TabsTrigger aria-label="Search" value="search">
             <MagnifyingGlassIcon />
           </TabsTrigger>
-          <TabsTrigger value="settings">
+          <TabsTrigger aria-label="Settings" value="settings">
             <GearIcon />
           </TabsTrigger>
         </TabsList>

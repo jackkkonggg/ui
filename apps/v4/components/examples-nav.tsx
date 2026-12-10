@@ -2,106 +2,30 @@
 
 import Link from "next/link"
 import { usePathname } from "next/navigation"
-import { cn } from "cn"
 
-import { ScrollArea, ScrollBar } from "@/styles/ui-sdk-vega/ui/scroll-area"
+import { examplePages } from "@/lib/config"
+import { buttonVariants } from "@/styles/ui-sdk-vega/ui/button"
 
-const examples = [
-  {
-    name: "Editorial",
-    href: "/examples/editorial",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/editorial",
-    hidden: false,
-  },
-  {
-    name: "Dashboard",
-    href: "/examples/dashboard",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/dashboard",
-    hidden: false,
-  },
-  {
-    name: "Settings",
-    href: "/examples/settings",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/registry/bases/ui-sdk/blocks/settings-01",
-    hidden: false,
-  },
-  {
-    name: "Tasks",
-    href: "/examples/tasks",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/tasks",
-    hidden: false,
-  },
-  {
-    name: "Playground",
-    href: "/examples/playground",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/playground",
-    hidden: false,
-  },
-  {
-    name: "Authentication",
-    href: "/examples/authentication",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/authentication",
-    hidden: false,
-  },
-  {
-    name: "RTL",
-    href: "/examples/rtl",
-    code: "https://github.com/jackkkonggg/ui/tree/main/apps/v4/app/(app)/examples/rtl",
-    hidden: false,
-  },
-]
-
-export function ExamplesNav({
-  className,
-  ...props
-}: React.ComponentProps<"div">) {
+export function ExamplesNav() {
   const pathname = usePathname()
-
   return (
-    <div className={cn("flex items-center", className)} {...props}>
-      <ScrollArea className="max-w-[96%] md:max-w-[600px] lg:max-w-none">
-        <div className="flex items-center">
-          <ExampleLink
-            example={{ name: "Examples", href: "/", code: "", hidden: false }}
-            isActive={pathname === "/"}
-          />
-          {examples.map((example) => (
-            <ExampleLink
-              key={example.href}
-              example={example}
-              isActive={pathname?.startsWith(example.href) ?? false}
-            />
-          ))}
-        </div>
-        <ScrollBar orientation="horizontal" className="invisible" />
-      </ScrollArea>
-    </div>
-  )
-}
-
-function ExampleLink({
-  example,
-  isActive,
-}: {
-  example: (typeof examples)[number]
-  isActive: boolean
-}) {
-  if (example.hidden) {
-    return null
-  }
-
-  return (
-    <Link
-      href={example.href}
-      key={example.href}
-      className="flex min-h-11 items-center justify-center gap-2 px-4 text-center text-base font-medium text-muted-foreground transition-colors hover:text-primary data-[active=true]:text-primary md:min-h-7"
-      aria-current={isActive ? "page" : undefined}
-      data-active={isActive}
+    <nav
+      aria-label="Full-page examples"
+      className="flex flex-wrap justify-center gap-1"
     >
-      {example.name}
-      {example.name === "RTL" && (
-        <span className="flex size-2 rounded-full bg-blue-500" title="New" />
-      )}
-    </Link>
+      {examplePages.map(({ href, label }) => (
+        <Link
+          key={href}
+          href={href}
+          aria-current={pathname === href ? "page" : undefined}
+          className={buttonVariants({
+            variant: pathname === href ? "secondary" : "outline",
+            size: "sm",
+          })}
+        >
+          {label}
+        </Link>
+      ))}
+    </nav>
   )
 }

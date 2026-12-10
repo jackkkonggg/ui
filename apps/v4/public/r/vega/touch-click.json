@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "touch-click",
+  "dependencies": [
+    "@ui-sdk/react@0.1.0-beta.23"
+  ],
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "lib/touch-click.ts",
+      "content": "import type * as React from \"react\"\nimport { renderElement, type RenderProp } from \"@ui-sdk/react/primitive\"\n\n// ui-sdk holds input focus on pointerdown. Cancelling a touch there also cancels WebKit's click.\nexport function allowTouchClick<State, Element extends HTMLElement>(\n  tag: \"div\" | \"button\",\n  render: RenderProp<State> | undefined,\n  onPointerDown: React.PointerEventHandler<Element> | undefined\n): RenderProp<State> {\n  return (props, state) =>\n    renderElement(\n      tag,\n      {\n        ...props,\n        onPointerDown(event: React.PointerEvent<Element>) {\n          const handler =\n            event.pointerType === \"touch\" ? onPointerDown : props.onPointerDown\n          handler?.(event)\n        },\n      },\n      render,\n      state\n    )\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/touch-click.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

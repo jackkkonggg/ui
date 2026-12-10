@@ -17,6 +17,8 @@ import {
   DropdownMenuTrigger,
 } from "@/styles/ui-sdk-vega/ui/dropdown-menu"
 
+import { exportEditorialReport } from "../editorials"
+
 const EXPORT_DATE_OPTIONS = [
   {
     label: "Last 7 days",
@@ -56,7 +58,7 @@ export function PreviewHeader() {
     <header>
       <div className="container flex flex-col items-center justify-center gap-(--gap) py-(--gap) sm:flex-row sm:justify-between">
         <div className="flex flex-col gap-2 text-center sm:text-left">
-          <h1 className="line-clamp-1 font-heading text-3xl tracking-wide uppercase md:text-3xl lg:text-4xl">
+          <h1 className="font-heading text-3xl tracking-wide text-balance uppercase md:text-3xl lg:text-4xl">
             Audience Analytics
           </h1>
           <div className="line-clamp-1 text-sm font-medium tracking-wider text-muted-foreground uppercase">
@@ -94,7 +96,7 @@ export function PreviewHeader() {
               </DropdownMenuGroup>
             </DropdownMenuContent>
           </DropdownMenu>
-          <Button>
+          <Button onClick={() => exportEditorialReport(selectedDateRange)}>
             <DownloadIcon data-icon="inline-start" />
             <span className="lg:hidden">Export</span>
             <span className="hidden lg:inline">Export Report</span>

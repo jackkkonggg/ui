@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   ArrowBendUpLeftIcon,
   ArrowBendUpRightIcon,
@@ -16,7 +17,6 @@ import {
   StarIcon,
   TrashIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
@@ -106,11 +106,17 @@ export function NavActions() {
       <div className="hidden font-medium text-muted-foreground md:inline-block">
         Edit Oct 08
       </div>
-      <Button variant="ghost" size="icon" className="h-7 w-7">
+      <Button
+        aria-label="Favorite page"
+        variant="ghost"
+        size="icon"
+        className="h-7 w-7"
+      >
         <StarIcon />
       </Button>
       <Popover open={isOpen} onOpenChange={setIsOpen}>
         <PopoverTrigger
+          aria-label="Page actions"
           render={
             <Button
               variant="ghost"

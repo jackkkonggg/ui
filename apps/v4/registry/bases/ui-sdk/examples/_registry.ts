@@ -364,7 +364,6 @@ export const examples: RegistryItem[] = [
       "field",
       "input",
       "input-otp",
-      "native-select",
       "radio-group",
       "select",
       "slider",
@@ -399,7 +398,6 @@ export const examples: RegistryItem[] = [
       "button",
       "field",
       "input",
-      "native-select",
       "select",
       "example",
     ],
@@ -505,18 +503,6 @@ export const examples: RegistryItem[] = [
     files: [
       {
         path: "examples/menubar-example.tsx",
-        type: "registry:example",
-      },
-    ],
-    type: "registry:example",
-  },
-  {
-    name: "native-select-example",
-    title: "Native Select",
-    registryDependencies: ["field", "native-select", "example"],
-    files: [
-      {
-        path: "examples/native-select-example.tsx",
         type: "registry:example",
       },
     ],
@@ -903,6 +889,7 @@ export const examples: RegistryItem[] = [
       "dialog",
       "example",
       "spinner",
+      "use-copy-to-clipboard",
     ],
     files: [
       {
@@ -2909,50 +2896,6 @@ export const examples: RegistryItem[] = [
     files: [
       {
         path: "examples/navigation-menu-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-    type: "registry:example",
-  },
-  {
-    name: "native-select-demo",
-    registryDependencies: ["native-select"],
-    files: [
-      {
-        path: "examples/native-select-demo.tsx",
-        type: "registry:example",
-      },
-    ],
-    type: "registry:example",
-  },
-  {
-    name: "native-select-groups",
-    registryDependencies: ["native-select"],
-    files: [
-      {
-        path: "examples/native-select-groups.tsx",
-        type: "registry:example",
-      },
-    ],
-    type: "registry:example",
-  },
-  {
-    name: "native-select-disabled",
-    registryDependencies: ["native-select"],
-    files: [
-      {
-        path: "examples/native-select-disabled.tsx",
-        type: "registry:example",
-      },
-    ],
-    type: "registry:example",
-  },
-  {
-    name: "native-select-invalid",
-    registryDependencies: ["native-select"],
-    files: [
-      {
-        path: "examples/native-select-invalid.tsx",
         type: "registry:example",
       },
     ],

@@ -11,10 +11,6 @@ import {
 } from "@/registry/bases/ui-sdk/ui/field"
 import { Input } from "@/registry/bases/ui-sdk/ui/input"
 import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/registry/bases/ui-sdk/ui/native-select"
-import {
   Select,
   SelectContent,
   SelectGroup,
@@ -34,7 +30,7 @@ export default function InputExample() {
       <InputTypes />
       <InputWithSelect />
       <InputWithButton />
-      <InputWithNativeSelect />
+      <InputWithCallingCode />
       <InputForm />
     </ExampleWrapper>
   )
@@ -158,20 +154,28 @@ function InputTypes() {
   )
 }
 
+const currencies = [
+  { value: "usd", label: "USD" },
+  { value: "eur", label: "EUR" },
+  { value: "gbp", label: "GBP" },
+]
+
 function InputWithSelect() {
   return (
     <Example title="With Select">
       <div className="flex w-full gap-2">
         <Input type="text" placeholder="Enter amount" className="flex-1" />
-        <Select defaultValue="usd">
-          <SelectTrigger className="w-32">
+        <Select defaultValue="usd" items={currencies}>
+          <SelectTrigger aria-label="Currency" className="w-32">
             <SelectValue />
           </SelectTrigger>
           <SelectContent>
             <SelectGroup>
-              <SelectItem value="usd">USD</SelectItem>
-              <SelectItem value="eur">EUR</SelectItem>
-              <SelectItem value="gbp">GBP</SelectItem>
+              {currencies.map((currency) => (
+                <SelectItem key={currency.value} value={currency.value}>
+                  {currency.label}
+                </SelectItem>
+              ))}
             </SelectGroup>
           </SelectContent>
         </Select>
@@ -191,20 +195,35 @@ function InputWithButton() {
   )
 }
 
-function InputWithNativeSelect() {
+const callingCodes = ["+1", "+44", "+46"]
+
+function InputWithCallingCode() {
   return (
-    <Example title="With Native Select">
+    <Example title="Phone number with calling code">
       <div className="flex w-full gap-2">
         <Input type="tel" placeholder="(555) 123-4567" className="flex-1" />
-        <NativeSelect defaultValue="+1">
-          <NativeSelectOption value="+1">+1</NativeSelectOption>
-          <NativeSelectOption value="+44">+44</NativeSelectOption>
-          <NativeSelectOption value="+46">+46</NativeSelectOption>
-        </NativeSelect>
+        <Select defaultValue="+1" items={callingCodes}>
+          <SelectTrigger aria-label="Calling code">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {callingCodes.map((code) => (
+              <SelectItem key={code} value={code}>
+                {code}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       </div>
     </Example>
   )
 }
+
+const countries = [
+  { label: "United States", value: "us" },
+  { label: "United Kingdom", value: "uk" },
+  { label: "Canada", value: "ca" },
+]
 
 function InputForm() {
   return (
@@ -237,15 +256,17 @@ function InputForm() {
             </Field>
             <Field>
               <FieldLabel htmlFor="form-country">Country</FieldLabel>
-              <Select defaultValue="us">
+              <Select items={countries} defaultValue="us">
                 <SelectTrigger id="form-country">
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
                   <SelectGroup>
-                    <SelectItem value="us">United States</SelectItem>
-                    <SelectItem value="uk">United Kingdom</SelectItem>
-                    <SelectItem value="ca">Canada</SelectItem>
+                    {countries.map((country) => (
+                      <SelectItem key={country.value} value={country.value}>
+                        {country.label}
+                      </SelectItem>
+                    ))}
                   </SelectGroup>
                 </SelectContent>
               </Select>

@@ -89,7 +89,12 @@ export function DividendIncome() {
           Quarterly dividend payouts across your portfolio holdings.
         </CardDescription>
         <CardAction>
-          <Button variant="ghost" size="icon-sm" className="bg-muted">
+          <Button
+            aria-label="Close"
+            variant="ghost"
+            size="icon-sm"
+            className="bg-muted"
+          >
             <XIcon />
           </Button>
         </CardAction>

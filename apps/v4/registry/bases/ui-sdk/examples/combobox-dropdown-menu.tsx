@@ -49,7 +49,10 @@ export default function ComboboxDropdownMenu() {
         <span className="text-muted-foreground">Create a new project</span>
       </p>
       <DropdownMenu open={open} onOpenChange={setOpen}>
-        <DropdownMenuTrigger render={<Button variant="ghost" size="sm" />}>
+        <DropdownMenuTrigger
+          aria-label="More options"
+          render={<Button variant="ghost" size="sm" />}
+        >
           <MoreHorizontal />
         </DropdownMenuTrigger>
         <DropdownMenuContent align="end" className="w-[200px]">

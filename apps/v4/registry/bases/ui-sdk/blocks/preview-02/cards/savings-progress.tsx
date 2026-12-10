@@ -33,7 +33,7 @@ export function SavingsProgress() {
       <CardContent>
         <ChartContainer
           config={chartConfig}
-          className="mx-auto aspect-square max-h-[220px]"
+          className="mx-auto aspect-square max-w-[220px]"
         >
           <PieChart>
             <ChartTooltip

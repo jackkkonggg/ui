@@ -29,7 +29,6 @@ import {
 import { Textarea } from "@/styles/ui-sdk-vega/ui-rtl/textarea"
 
 const months = [
-  { label: "MM", value: null },
   { label: "01", value: "01" },
   { label: "02", value: "02" },
   { label: "03", value: "03" },
@@ -45,7 +44,6 @@ const months = [
 ]
 
 const years = [
-  { label: "YYYY", value: null },
   { label: "2024", value: "2024" },
   { label: "2025", value: "2025" },
   { label: "2026", value: "2026" },
@@ -167,7 +165,7 @@ export function FieldRtl() {
   }
 
   return (
-    <div className="w-full max-w-md py-6" dir={dir}>
+    <div className="w-full max-w-md px-3 py-6" dir={dir}>
       <form>
         <FieldGroup>
           <FieldSet>
@@ -202,7 +200,7 @@ export function FieldRtl() {
                   </FieldLabel>
                   <Select items={months}>
                     <SelectTrigger id="checkout-exp-month-ts6-rtl">
-                      <SelectValue />
+                      <SelectValue placeholder="MM" />
                     </SelectTrigger>
                     <SelectContent dir={dir}>
                       <SelectGroup>
@@ -221,7 +219,7 @@ export function FieldRtl() {
                   </FieldLabel>
                   <Select items={years}>
                     <SelectTrigger id="checkout-7j9-exp-year-f59-rtl">
-                      <SelectValue />
+                      <SelectValue placeholder="YYYY" />
                     </SelectTrigger>
                     <SelectContent dir={dir}>
                       <SelectGroup>

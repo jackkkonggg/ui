@@ -27,11 +27,20 @@ import {
   ItemFooter,
   ItemGroup,
 } from "@/registry/bases/ui-sdk/ui/item"
-import {
-  NativeSelect,
-  NativeSelectOption,
-} from "@/registry/bases/ui-sdk/ui/native-select"
 import { Progress } from "@/registry/bases/ui-sdk/ui/progress"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/bases/ui-sdk/ui/select"
+
+const orderTypes = [
+  { value: "market", label: "Market Order" },
+  { value: "limit", label: "Limit Order" },
+  { value: "stop", label: "Stop Order" },
+]
 
 export function SavingsTargets() {
   return (
@@ -48,7 +57,7 @@ export function SavingsTargets() {
         </CardHeader>
         <CardContent>
           <ItemGroup className="gap-3">
-            <Item variant="muted" className="flex-col items-stretch">
+            <Item variant="muted">
               <ItemContent className="gap-3">
                 <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
                   Retirement
@@ -67,7 +76,7 @@ export function SavingsTargets() {
                 </span>
               </ItemFooter>
             </Item>
-            <Item variant="muted" className="flex-col items-stretch">
+            <Item variant="muted">
               <ItemContent className="gap-3">
                 <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
                   Real Estate
@@ -111,15 +120,18 @@ export function SavingsTargets() {
             </Field>
             <Field>
               <FieldLabel htmlFor="invest-type">Order Type</FieldLabel>
-              <NativeSelect id="invest-type" defaultValue="market">
-                <NativeSelectOption value="market">
-                  Market Order
-                </NativeSelectOption>
-                <NativeSelectOption value="limit">
-                  Limit Order
-                </NativeSelectOption>
-                <NativeSelectOption value="stop">Stop Order</NativeSelectOption>
-              </NativeSelect>
+              <Select defaultValue="market" items={orderTypes}>
+                <SelectTrigger id="invest-type" className="w-full">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {orderTypes.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
               <FieldDescription>
                 Market orders execute at the current price.
               </FieldDescription>

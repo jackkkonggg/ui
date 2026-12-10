@@ -1,3 +1,6 @@
+"use client"
+
+import * as React from "react"
 import { XIcon } from "@phosphor-icons/react/dist/ssr"
 
 import {
@@ -34,10 +37,12 @@ const images = [
 ]
 
 export function AttachmentImage() {
+  const [attachments, setAttachments] = React.useState(images)
+
   return (
     <div className="mx-auto w-full max-w-sm py-12">
       <AttachmentGroup className="w-full">
-        {images.map((image) => (
+        {attachments.map((image) => (
           <Attachment key={image.name} orientation="vertical">
             <AttachmentMedia variant="image">
               <img src={image.src} alt={image.alt} />
@@ -47,7 +52,14 @@ export function AttachmentImage() {
               <AttachmentDescription>{image.meta}</AttachmentDescription>
             </AttachmentContent>
             <AttachmentActions>
-              <AttachmentAction aria-label={`Remove ${image.name}`}>
+              <AttachmentAction
+                aria-label={`Remove ${image.name}`}
+                onClick={() =>
+                  setAttachments((current) =>
+                    current.filter((file) => file.name !== image.name)
+                  )
+                }
+              >
                 <XIcon />
               </AttachmentAction>
             </AttachmentActions>

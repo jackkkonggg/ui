@@ -33,7 +33,7 @@ const qrCells = [
 export function QrConnect() {
   return (
     <Card>
-      <CardContent className="flex justify-center pt-6">
+      <CardContent className="items-center pt-6">
         <div className="rounded-xl border bg-white p-4">
           <svg
             viewBox="0 0 21 21"

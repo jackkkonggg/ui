@@ -58,7 +58,7 @@ const components: { title: string; href: string; description: string }[] = [
 
 export default function NavigationMenuExample() {
   return (
-    <ExampleWrapper className="lg:grid-cols-1">
+    <ExampleWrapper className="md:grid-cols-1">
       <NavigationMenuBasic />
     </ExampleWrapper>
   )
@@ -68,11 +68,11 @@ function NavigationMenuBasic() {
   return (
     <Example title="Basic">
       <NavigationMenu>
-        <NavigationMenuList>
+        <NavigationMenuList className="flex-wrap justify-start">
           <NavigationMenuItem>
             <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="w-96">
+              <ul className="w-96 max-w-[calc(100vw-4rem)]">
                 <ListItem href="/docs" title="Introduction">
                   Re-usable components built with Tailwind CSS.
                 </ListItem>
@@ -88,7 +88,7 @@ function NavigationMenuBasic() {
           <NavigationMenuItem>
             <NavigationMenuTrigger>Components</NavigationMenuTrigger>
             <NavigationMenuContent>
-              <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+              <ul className="grid w-[400px] max-w-[calc(100vw-4rem)] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
                 {components.map((component) => (
                   <ListItem
                     key={component.title}

@@ -1,7 +1,5 @@
 "use client"
 
-import * as React from "react"
-
 import {
   HoverCard,
   HoverCardContent,
@@ -11,12 +9,11 @@ import { Label } from "@/styles/ui-sdk-vega/ui/label"
 import { Slider } from "@/styles/ui-sdk-vega/ui/slider"
 
 interface TopPSelectorProps {
-  defaultValue: React.ComponentProps<typeof Slider>["defaultValue"]
+  value: number
+  onChange: (value: number) => void
 }
 
-export function TopPSelector({ defaultValue }: TopPSelectorProps) {
-  const [value, setValue] = React.useState(defaultValue)
-
+export function TopPSelector({ value, onChange }: TopPSelectorProps) {
   return (
     <div className="grid gap-2 pt-2">
       <HoverCard delay={200}>
@@ -30,9 +27,11 @@ export function TopPSelector({ defaultValue }: TopPSelectorProps) {
           <Slider
             id="top-p"
             max={1}
-            defaultValue={value}
+            value={value}
             step={0.1}
-            onValueChange={setValue}
+            onValueChange={(next) =>
+              onChange(Array.isArray(next) ? next[0] : next)
+            }
             aria-label="Top P"
           />
         </HoverCardTrigger>

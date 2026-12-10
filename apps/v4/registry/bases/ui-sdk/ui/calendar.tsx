@@ -1,15 +1,18 @@
 "use client"
 
 import * as React from "react"
-import {
-  CaretDownIcon,
-  CaretLeftIcon,
-  CaretRightIcon,
-} from "@phosphor-icons/react/ssr"
+import { CaretLeftIcon, CaretRightIcon } from "@phosphor-icons/react/ssr"
 import * as CalendarPrimitive from "@ui-sdk/react/calendar"
 import { cn } from "cn"
 
 import { buttonVariants, type Button } from "@/registry/bases/ui-sdk/ui/button"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/registry/bases/ui-sdk/ui/select"
 
 type CalendarCells = {
   renderDay?: (day: CalendarPrimitive.CalendarDayState) => React.ReactNode
@@ -22,6 +25,7 @@ function Calendar({
   showOutsideDays = true,
   captionLayout = "label",
   buttonVariant = "ghost",
+  controller,
   weekdayFormat,
   renderDay,
   renderWeekNumber,
@@ -32,8 +36,14 @@ function Calendar({
     captionLayout?: "label" | "dropdown"
     buttonVariant?: React.ComponentProps<typeof Button>["variant"]
   }) {
+  const [localController] = React.useState(
+    CalendarPrimitive.createCalendarController
+  )
+  const calendar = controller ?? localController
+
   return (
     <CalendarPrimitive.Calendar
+      controller={calendar}
       months={months}
       showOutsideDays={showOutsideDays}
       weekdayFormat={weekdayFormat}
@@ -45,11 +55,11 @@ function Calendar({
     >
       {children ?? (
         <div className="relative flex flex-col gap-4 md:flex-row">
-          <div className="absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1">
+          <div className="pointer-events-none absolute inset-x-0 top-0 flex w-full items-center justify-between gap-1">
             <CalendarPrimitive.CalendarPrevious
               className={cn(
                 buttonVariants({ variant: buttonVariant }),
-                "z-10 size-(--cell-size) p-0 select-none data-disabled:opacity-50"
+                "pointer-events-auto z-10 size-(--cell-size) p-0 select-none data-disabled:opacity-50"
               )}
             >
               <CaretLeftIcon className="cn-rtl-flip size-4" />
@@ -57,7 +67,7 @@ function Calendar({
             <CalendarPrimitive.CalendarNext
               className={cn(
                 buttonVariants({ variant: buttonVariant }),
-                "z-10 size-(--cell-size) p-0 select-none data-disabled:opacity-50"
+                "pointer-events-auto z-10 size-(--cell-size) p-0 select-none data-disabled:opacity-50"
               )}
             >
               <CaretRightIcon className="cn-rtl-flip size-4" />
@@ -69,6 +79,7 @@ function Calendar({
               offset={offset}
               months={months}
               captionLayout={captionLayout}
+              controller={calendar}
               renderDay={renderDay}
               renderWeekNumber={renderWeekNumber}
             />
@@ -83,11 +94,13 @@ function CalendarMonth({
   offset,
   months,
   captionLayout,
+  controller,
   renderDay,
   renderWeekNumber,
 }: CalendarCells & {
   offset: number
   months: number
+  controller: CalendarPrimitive.CalendarController
   captionLayout: "label" | "dropdown"
 }) {
   return (
@@ -100,10 +113,11 @@ function CalendarMonth({
           <caption className="mb-4">
             <div className="flex h-(--cell-size) w-full items-center justify-center px-(--cell-size)">
               {captionLayout === "dropdown" && offset === 0 ? (
-                <span className="flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium">
-                  <CalendarDropdown kind="month" />
-                  <CalendarDropdown kind="year" />
-                </span>
+                <div className="flex h-(--cell-size) w-full items-center justify-center gap-1.5 text-sm font-medium">
+                  <CalendarPrimitive.CalendarHeading className="sr-only" />
+                  <CalendarDropdown kind="month" controller={controller} />
+                  <CalendarDropdown kind="year" controller={controller} />
+                </div>
               ) : offset === 0 ? (
                 <CalendarPrimitive.CalendarHeading
                   className={cn(
@@ -132,9 +146,9 @@ function CalendarMonth({
                   <abbr title="Week number">Wk</abbr>
                 </th>
               )}
-              {grid.weekdays.map((weekday, index) => (
+              {grid.weekdays.map((_, index) => (
                 <CalendarPrimitive.CalendarWeekday
-                  key={weekday}
+                  key={index}
                   index={index}
                   className="flex-1 rounded-(--cell-radius) text-[0.8rem] font-normal text-muted-foreground select-none"
                 />
@@ -173,28 +187,57 @@ function CalendarMonth({
   )
 }
 
-function CalendarDropdown({ kind }: { kind: "month" | "year" }) {
-  const Select =
+function CalendarDropdown({
+  kind,
+  controller,
+}: {
+  kind: "month" | "year"
+  controller: CalendarPrimitive.CalendarController
+}) {
+  const CalendarPart =
     kind === "month"
       ? CalendarPrimitive.CalendarMonthSelect
       : CalendarPrimitive.CalendarYearSelect
-
   return (
-    <Select
-      aria-label={kind === "month" ? "Month" : "Year"}
-      className="absolute inset-0 bg-popover opacity-0"
-      render={(props, state) => (
-        <span className="cn-calendar-dropdown-root relative rounded-(--cell-radius)">
-          <select {...props} />
-          <span
-            aria-hidden="true"
-            className="cn-calendar-caption-label flex items-center gap-1 rounded-(--cell-radius) text-sm font-medium select-none [&>svg]:size-3.5 [&>svg]:text-muted-foreground"
+    <CalendarPart
+      render={(_, state) => (
+        <Select
+          items={state.options}
+          value={state.value}
+          itemToValue={String}
+          disabled={state.disabled}
+          onValueChange={(value, details) => {
+            if (value === null) return
+            const [year, month] = controller.getMonth().split("-")
+            const next =
+              kind === "month"
+                ? `${year}-${String(value).padStart(2, "0")}`
+                : `${String(value).padStart(4, "0")}-${month}`
+            controller.setMonth(next, {
+              reason: "select-change",
+              event: details.event,
+            })
+          }}
+        >
+          <SelectTrigger
+            size="sm"
+            aria-label={kind === "month" ? "Month" : "Year"}
+            className="px-2"
           >
-            {state.options.find((option) => option.value === state.value)
-              ?.label ?? state.value}
-            <CaretDownIcon className="size-4" />
-          </span>
-        </span>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent alignItemWithTrigger={false}>
+            {state.options.map((option) => (
+              <SelectItem
+                key={option.value}
+                value={option.value}
+                disabled={option.disabled}
+              >
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
       )}
     />
   )
@@ -231,8 +274,12 @@ function CalendarDay({
             data-range-end={state.rangeEnd}
             data-range-middle={isMiddle}
             className={cn(
-              buttonVariants({ variant: "ghost", size: "icon" }),
-              "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-focus-visible/day:relative group-focus-visible/day:z-10 group-focus-visible/day:border-ring group-focus-visible/day:ring-[3px] group-focus-visible/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground dark:hover:text-foreground [&>span]:text-xs [&>span]:opacity-70"
+              buttonVariants({
+                variant:
+                  state.selected || isRange || state.disabled ? null : "ghost",
+                size: "icon",
+              }),
+              "cn-calendar-day-button relative isolate z-10 flex aspect-square size-auto w-full min-w-(--cell-size) flex-col gap-1 border-0 leading-none font-normal group-focus-visible/day:relative group-focus-visible/day:z-10 group-focus-visible/day:border-ring group-focus-visible/day:ring-[3px] group-focus-visible/day:ring-ring/50 data-[range-end=true]:rounded-(--cell-radius) data-[range-end=true]:rounded-r-(--cell-radius) data-[range-end=true]:bg-primary data-[range-end=true]:text-primary-foreground data-[range-middle=true]:rounded-none data-[range-middle=true]:bg-muted data-[range-middle=true]:text-foreground data-[range-start=true]:rounded-(--cell-radius) data-[range-start=true]:rounded-l-(--cell-radius) data-[range-start=true]:bg-primary data-[range-start=true]:text-primary-foreground data-[selected-single=true]:bg-primary data-[selected-single=true]:text-primary-foreground [&>span]:text-xs [&>span]:opacity-70"
             )}
           >
             {typeof children === "function"

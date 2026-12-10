@@ -21,7 +21,6 @@ import {
 import { Switch } from "@/styles/ui-sdk-vega/ui/switch"
 
 const items = [
-  { label: "Select a fruit", value: null },
   { label: "Apple", value: "apple" },
   { label: "Banana", value: "banana" },
   { label: "Blueberry", value: "blueberry" },
@@ -30,7 +29,7 @@ const items = [
 ]
 
 export function SelectAlignItem() {
-  const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(true)
+  const [alignItemWithTrigger, setAlignItemWithTrigger] = React.useState(false)
 
   return (
     <FieldGroup className="w-full max-w-xs">
@@ -49,8 +48,8 @@ export function SelectAlignItem() {
       </Field>
       <Field>
         <Select items={items} defaultValue="banana">
-          <SelectTrigger>
-            <SelectValue />
+          <SelectTrigger aria-label="Fruit">
+            <SelectValue placeholder="Select a fruit" />
           </SelectTrigger>
           <SelectContent alignItemWithTrigger={alignItemWithTrigger}>
             <SelectGroup>

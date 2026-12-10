@@ -35,7 +35,7 @@ Use `Field orientation="horizontal"` for settings pages. Use `FieldLabel classNa
 - Simple text input → `Input`
 - Dropdown with predefined options → `Select`
 - Searchable dropdown → `Combobox`
-- Native HTML select (no JS) → `native-select`
+- In Vega, use the styled `select` for dropdown choices.
 - Boolean toggle → `Switch` (for settings) or `Checkbox` (for forms)
 - Single choice from few options → `RadioGroup`
 - Toggle between 2–5 options → `ToggleGroup` + `ToggleGroupItem`

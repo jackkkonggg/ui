@@ -22,10 +22,8 @@ function PageHeaderHeading({
 }: React.ComponentProps<"h1">) {
   return (
     <h1
-      className={cn(
-        "leading-tighter max-w-3xl text-3xl font-semibold tracking-tight text-balance text-primary lg:leading-[1.1] lg:font-semibold xl:text-5xl xl:tracking-tighter",
-        className
-      )}
+      data-vega-type="page-title"
+      className={cn("max-w-3xl text-balance text-primary", className)}
       {...props}
     />
   )
@@ -37,10 +35,8 @@ function PageHeaderDescription({
 }: React.ComponentProps<"p">) {
   return (
     <p
-      className={cn(
-        "max-w-4xl text-base text-balance text-foreground sm:text-lg",
-        className
-      )}
+      data-vega-type="body"
+      className={cn("max-w-4xl text-balance text-foreground", className)}
       {...props}
     />
   )
