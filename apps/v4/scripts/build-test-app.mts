@@ -11,6 +11,8 @@ import { createStyleMap, transformStyle } from "shadcn/utils"
 import { BASES, type Base } from "@/registry/bases"
 import { STYLES } from "@/registry/styles"
 
+import { readVegaRecipes } from "./vega/recipes"
+
 // Default path to test apps repo.
 const DEFAULT_TEST_APPS_PATH = "../../../ui-test-apps"
 
@@ -57,7 +59,7 @@ console.log(`   Test apps path: ${resolvedTestAppsPath}`)
 try {
   // Build bases with the selected style.
   console.log("\n📦 Building bases...")
-  const builtRegistries = await buildBasesWithStyle(Array.from(BASES), style)
+  const builtRegistries = await buildBasesWithStyle(Array.from(BASES))
 
   // Process each base.
   for (const { base, registryItems, styleMap } of builtRegistries) {
@@ -213,13 +215,8 @@ try {
   process.exit(1)
 }
 
-async function buildBasesWithStyle(bases: Base[], style: (typeof STYLES)[0]) {
-  // Load style map.
-  const styleContent = await fs.readFile(
-    path.join(process.cwd(), `registry/styles/style-${style.name}.css`),
-    "utf8"
-  )
-  const styleMap = createStyleMap(styleContent)
+async function buildBasesWithStyle(bases: Base[]) {
+  const styleMap = createStyleMap(await readVegaRecipes())
 
   // Load registries for each base.
   const results: Array<{

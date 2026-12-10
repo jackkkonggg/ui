@@ -2,7 +2,9 @@
 
 The shadcn catalog lives in `bases/ui-sdk/`. Its components, examples, charts and blocks share the Vega style and Phosphor icons. Each directory’s `_registry.ts` declares the items it publishes. The standalone examples used in the docs live in `../examples/ui-sdk/`.
 
-Edit the component recipes in `styles/style-vega.css` and the shared palette and radius in `styles/vega-theme.css`. The build resolves the `cn-*` classes in the authored components to the Tailwind utilities installed in a consumer’s project.
+shadcn maintains `styles/style-vega.css`. Put Vega recipe changes in `styles/vega-overrides.css`, using the matching selector inside `.style-vega`. A rule replaces the upstream recipe in place. An empty rule omits it. The build reports an override whose upstream selector disappeared or became ambiguous.
+
+Edit `styles/vega-theme.css` for palette and radius changes. The raw preview reloads both recipe sources during development. Run `pnpm --filter v4 registry:build` to update the generated components and installable items. All three use the same recipe replacements.
 
 From the workspace root, run:
 

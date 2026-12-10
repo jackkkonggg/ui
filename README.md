@@ -39,4 +39,6 @@ In a project that already has a shadcn `components.json`, add the namespace to i
 
 Edit the [component and block sources](apps/v4/registry/bases/ui-sdk), [Vega recipes](apps/v4/registry/styles), and [docs demos](apps/v4/examples/ui-sdk). Rebuild with `pnpm registry:build` to update the preview sources and the [installable JSON](apps/v4/public/r/vega). Run `pnpm test` to verify the catalog and `pnpm build` for a production build.
 
+Follow the [weekly upstream merge guide](docs/upstream.md) to preview incoming shadcn/ui changes, resolve Vega differences and verify the sync.
+
 Forked from [shadcn/ui](https://github.com/shadcn-ui/ui). Distributed under the [MIT license](LICENSE.md).
