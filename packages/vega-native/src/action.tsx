@@ -1,0 +1,134 @@
+import React, { useState } from "react"
+import { radii } from "@jackkkonggg/vega-tokens"
+import {
+  Platform,
+  StyleSheet,
+  View,
+  type PressableProps,
+  type ViewStyle,
+} from "react-native"
+
+import { macCursor, macFocusOutline, vegaFocusProps } from "./focus"
+import { Text, usePalette } from "./foundations"
+import {
+  AnimatedPressable,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "./motion"
+
+type ActionProps = Omit<PressableProps, "children" | "style"> & {
+  children: React.ReactNode
+  ref?: React.Ref<View>
+  active?: boolean
+  pressFeedback?: boolean
+  framed?: boolean
+  restingBackgroundColor?: string
+  style?: ViewStyle
+}
+export function Action({
+  children,
+  ref,
+  active,
+  framed,
+  pressFeedback = false,
+  restingBackgroundColor = "transparent",
+  style,
+  onFocus,
+  onBlur,
+  onHoverIn,
+  onHoverOut,
+  disabled,
+  onPressIn,
+  onPressOut,
+  ...props
+}: ActionProps) {
+  const palette = usePalette()
+  const [focus, setFocus] = useState(false)
+  const [hover, setHover] = useState(false)
+  const [pressed, setPressed] = useState(false)
+  const tint = useMotionValue(
+    Number(!disabled && (hover || pressed || active)),
+    motion.snap
+  )
+  const reduced = useReducedMotion()
+  const shrink = pressFeedback && !disabled && !reduced && pressed
+  const scale = useMotionValue(
+    shrink ? 0.98 : 1,
+    shrink ? motion.press : motion.release,
+    motion.spring
+  )
+  const focusTint = useMotionValue(Number(focus), motion.snap)
+  return (
+    <AnimatedPressable
+      accessibilityRole="button"
+      {...props}
+      {...vegaFocusProps}
+      ref={ref}
+      disabled={disabled}
+      accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
+      onFocus={(e) => {
+        setFocus(true)
+        onFocus?.(e)
+      }}
+      onBlur={(e) => {
+        setFocus(false)
+        onBlur?.(e)
+      }}
+      onHoverIn={(e) => {
+        setHover(true)
+        onHoverIn?.(e)
+      }}
+      onHoverOut={(e) => {
+        setHover(false)
+        onHoverOut?.(e)
+      }}
+      onPressIn={(e) => {
+        setPressed(true)
+        onPressIn?.(e)
+      }}
+      onPressOut={(e) => {
+        setPressed(false)
+        onPressOut?.(e)
+      }}
+      style={[
+        styles.action,
+        macCursor(disabled ? "default" : "pointer"),
+        {
+          backgroundColor: tint.interpolate({
+            inputRange: [0, 1],
+            outputRange: [restingBackgroundColor, palette.accent],
+          }),
+          borderColor: focusTint.interpolate({
+            inputRange: [0, 1],
+            outputRange: [framed ? palette.input : "transparent", palette.ring],
+          }),
+          ...(pressFeedback ? { transform: [{ scale }] } : {}),
+          opacity: disabled ? 0.45 : 1,
+        },
+        macFocusOutline(focus && !disabled, palette.ring),
+        style,
+      ]}
+    >
+      {typeof children === "string" ? (
+        <Text accessible={false} type="label">
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
+    </AnimatedPressable>
+  )
+}
+const styles = StyleSheet.create({
+  action: {
+    minHeight: Platform.OS === "macos" ? 34 : 44,
+    borderWidth: 1,
+    borderRadius: radii.sm,
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 10,
+    paddingVertical: 5,
+    gap: 8,
+  },
+})

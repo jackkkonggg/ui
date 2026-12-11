@@ -1,0 +1,61 @@
+{
+  "overview": {
+    "title": "Getting Started",
+    "description": "Build a React Native interface with Vega’s components, charts, and blocks.",
+    "blocks": [
+      "Vega is a design system for React Native on iOS and macOS. The native package brings together Vega’s components, Phosphor icons, and the colors and typography shared with the web catalog.",
+      "## Add your first component",
+      "Follow the [installation guide](/docs/installation) to connect your app to Vega’s native packages, register its fonts, and configure the Apple host. Once connected, import a component from the native package.",
+      "```tsx\nimport { Select } from \"@jackkkonggg/vega-native\"\n```",
+      "## Browse the catalog",
+      "- [Components](/docs/components) has individual controls with interactive previews, source, and usage examples.\n- [Blocks](/blocks) has complete interfaces, including the Settings form and Dashboard.\n- [Charts](/charts/area) has chart previews and source grouped by chart type.",
+      "## Use the Vega theme",
+      "[Foundations](/docs/theming) explains the colors, fonts, icons, and corner sizes used across the catalog. Open [Typography](/typography) to preview Vega’s text styles and change Onest’s letterforms and digits. Visit [Branding](/branding) to download the Vega wordmark, aperture mark, and app icons."
+    ]
+  },
+  "theming": {
+    "title": "Foundations",
+    "description": "Vega’s semantic colors, typefaces, icons, corner sizes, and motion.",
+    "blocks": [
+      "The `@vega/theme` registry item adds the design tokens to your app’s global stylesheet. Components read the same CSS variables, so changing a token updates every component that uses it.",
+      "## Colors and dark mode",
+      "Vega defines its light palette on `:root` and its dark palette on `.dark`. Apply the `dark` class to your app’s `<html>` element to use the dark palette. Try the theme toggle in this site’s header to see the pairs below change together.",
+      "<div data-not-typeset className=\"grid grid-cols-2 gap-2 text-sm sm:grid-cols-4\">\n  <div className=\"rounded-md border bg-background px-3 py-4 text-foreground\">Background</div>\n  <div className=\"rounded-md border bg-card px-3 py-4 text-card-foreground\">Card</div>\n  <div className=\"rounded-md border bg-muted px-3 py-4 text-muted-foreground\">Muted</div>\n  <div className=\"rounded-md border bg-primary px-3 py-4 text-primary-foreground\">Primary</div>\n</div>",
+      "Use each surface with its matching foreground so text follows the active palette. For example, `bg-card text-card-foreground` styles a panel and `bg-primary text-primary-foreground` styles a primary action. Use `border-border` for dividers, `border-input` for fields, and `ring-ring` for keyboard focus. Charts use `--chart-1` through `--chart-5`.",
+      "## Typography",
+      "Vega uses original **Onest** for interface text and **IBM Plex Mono** for code, tags, metadata, and numeric readouts. The installable theme bundles Onest and IBM Plex Mono through Fontsource. Use `data-vega-type=\"page-title\"` or `data-vega-type=\"metadata\"` to apply a complete role, including its responsive sizing.",
+      "[Typography](/typography) shows each role’s family, weight, size, letter spacing, line height, case, and digits. The Onest playground lets you try OpenType features on a sample. See [Typography rules](/docs/typography-rules) for choosing roles, setting capitals, and writing values.",
+      "## Icons",
+      "Use Phosphor throughout Vega interfaces. Pair an icon with a visible label when its action needs explanation. Give an icon-only button an accessible name.",
+      "```tsx\n\"use client\"\n\nimport { MagnifyingGlassIcon } from \"@phosphor-icons/react/ssr\"\nimport { Button } from \"@/components/ui/button\"\n\nexport function SearchButton({ onSearch }: { onSearch: () => void }) {\n  return (\n    <Button size=\"icon\" variant=\"ghost\" aria-label=\"Search\" onClick={onSearch}>\n      <MagnifyingGlassIcon aria-hidden=\"true\" />\n    </Button>\n  )\n}\n```",
+      "## Corner radius",
+      "| Role | Default | Class | Used for |\n| --- | --- | --- | --- |\n| Detail | 4px | `rounded-sm` | Badges, menu items, keyboard keys |\n| Control | 6px | `rounded-md` | Buttons, inputs, Select triggers |\n| Panel | 8px | `rounded-lg` | Cards, dialogs, popovers, Select menus |",
+      "The same three corner sizes apply in light and dark mode. Avatars, radio dots, and switches use round or pill shapes.",
+      "## Motion",
+      "Press a button to see it compress slightly, or change a switch to see its thumb travel between states. The filled rectangle and underline in Tabs slide to the selected label and resize to fit it. Menus open from their trigger. Accordions expand to fit their content. A slider follows your pointer directly and keeps a halo around the thumb you are dragging. Avatar images fade in when they load, and attachment previews brighten when an upload finishes.",
+      "The theme installs these timings with each component. Override the CSS variables on your app root to tune them.",
+      "| Variable | Default | Used for |\n| --- | --- | --- |\n| `--vega-motion-press` | 70ms | Button press |\n| `--vega-motion-snap` | 150ms | Color changes, fades, and dismissal |\n| `--vega-motion-release` | 300ms | Spring return, switch travel, and picker carets |\n| `--vega-motion-ui` | 300ms | Disclosures and selection indicators |",
+      "With the system’s **Reduce Motion** preference enabled, controls settle in place, popups fade, and indeterminate progress uses a static striped fill."
+    ]
+  },
+  "typography-rules": {
+    "title": "Typography rules",
+    "description": "Choose a Vega web type role for titles, controls, measurements, and stamps. See which words take capitals and when to preserve the case of a value.",
+    "blocks": [
+      "Use Onest for what a person would say, including titles, names, sentences, buttons, and field labels. Use IBM Plex Mono for what a system reports, including measurements, identifiers, formats, and short states. “English” is a name. “Stereo” reports an audio format.",
+      "## Choose a role",
+      "| What you’re showing | Web role | Example |\n| --- | --- | --- |\n| A hero, page, section, or panel title | `display`, `page-title`, `section-title`, or `panel-title` | Library |\n| A mid-page heading or a title on a card | `heading` or `card-title` | Recently played |\n| An introduction, description, hint, or compact card detail | `body`, `body-sm`, `caption`, or `card-meta` | Your download is ready. |\n| A group, field, compact column label, or key | `section-label`, `label`, `label-sm`, or `key` | Runtime |\n| A measurement or code | `metadata` | 2h 46min |\n| A format or short state in a line | `reading` | Stereo |\n| A short stamp on artwork, a row, or a badge | `tag` | On dark |\n| A headline figure or a prominent episode number | `stat`, `numeral`, or `numeral-lg` | 04 |",
+      "Choose the heading role for its place in the hierarchy. Give a page one hero or page title and place counts, time windows, or status details beside or below it. Use a sentence-case label to introduce a group of fields. Emphasize body copy with a weight step at the same size, such as `body-strong` or `label-strong`.",
+      "## Capitals and measurements",
+      "Write words in sentence case. The `reading` role draws inline words in capitals. The smaller `tag` role does the same for stamps, including the labels on the [Branding page](/branding). Keep the written case of digits and units in `metadata`, such as `1080p`, `12 ms`, and `S01E04`.",
+      "<div data-not-typeset className=\"flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-lg border bg-card px-4 py-3\">\n  <span data-vega-type=\"tag\">On dark</span>\n  <span data-vega-type=\"reading\">Stereo</span>\n  <span data-vega-type=\"metadata\">2h 46min</span>\n</div>",
+      "Apply the role to its semantic element. A caption stamped on artwork uses the same markup as the logo specimens.",
+      "```tsx\n<figcaption data-vega-type=\"tag\">On dark</figcaption>\n```",
+      "- Use `reading` for file and host names, including names containing digits. Preserve the source string. For a truncated name, expose the full name in its `title`; a card heading can wrap anywhere. A source picker’s row title and a download confirmation path use Onest.\n- Keep a standalone value in mono. In a control labelled “Saved 4.2 GB”, align the Onest label and mono value on one baseline. Within a sentence such as “You need 2 GB more space”, the whole line uses Onest. Written dates also use Onest. A card can keep its air date and runtime together in `card-meta`.\n- Give a headline figure and its unit one role. For changing numbers in Onest, use tabular digits to hold their width steady. Keep the role’s default figures for static text.\n- Use Onest for a status expressed as a sentence. “Waiting for a free slot” takes `caption`; the short inline state “Ready” takes `reading`.",
+      "## Spacing, colour, and alignment",
+      "Give each piece of text one `data-vega-type` role. The role sets the font family, size, line height, weight, tracking, case, and figures. Let it inherit colour from the surface, link, or control. For muted or destructive text, set the semantic colour on the element or its parent.",
+      "- Reserve tracking adjustments for roles at least 20px and weight 600. The role supplies the spacing. Body text, labels, and mono stamps use zero tracking.\n- Divide a line of independent facts with hairline rules. Keep each fact together, wrap between facts, skip empty values, and leave the start of each wrapped line clear. Use an en dash within a range.\n- Centre a leading icon against the first line of text. Give its box the line’s height and keep a trailing button in the layout so wrapped text can flow beside it.\n- A component that owns a glyph’s size, such as a chart readout or monogram tile, can set its typeface locally. Brand marks, title artwork, and rendered subtitles retain their own typography.",
+      "Open the [web type scale](/typography#roles-heading) for each role’s responsive sizes, weights, tracking, and line height. Vega’s Apple apps share role names and have their own metrics."
+    ]
+  }
+}

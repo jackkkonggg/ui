@@ -1,0 +1,502 @@
+import { useState } from "react"
+import * as V from "@jackkkonggg/vega-native"
+
+const views = [
+  { value: "overview", label: "Overview" },
+  { value: "activity", label: "Activity" },
+]
+const invoiceColumns = [{ key: "amount", label: "Amount" }]
+const invoiceRows = [{ id: "inv-101", cells: { amount: "$42.00" } }]
+
+export function AccordionUsage() {
+  return (
+    <V.Accordion
+      items={[
+        {
+          id: "shipping",
+          title: "When will it arrive?",
+          content: <V.Text>Within five business days.</V.Text>,
+        },
+      ]}
+    />
+  )
+}
+export function AlertUsage() {
+  return <V.Alert title="Changes saved">Your profile is up to date.</V.Alert>
+}
+export function AlertDialogUsage() {
+  const [archived, setArchived] = useState(false)
+  return archived ? (
+    <V.Text>Project archived.</V.Text>
+  ) : (
+    <V.AlertDialog
+      trigger="Archive project"
+      title="Archive this project?"
+      description="It will leave your active projects."
+      confirmLabel="Archive"
+      onConfirm={() => setArchived(true)}
+    />
+  )
+}
+export function AspectRatioUsage() {
+  return (
+    <V.AspectRatio ratio={16 / 9}>
+      <V.Card>
+        <V.Text>Preview</V.Text>
+      </V.Card>
+    </V.AspectRatio>
+  )
+}
+export function AttachmentUsage() {
+  return <V.Attachment filename="invoice.pdf" detail="PDF · 48 KB" />
+}
+export function AvatarUsage() {
+  return <V.Avatar name="Alex Chen" size={32} />
+}
+export function BadgeUsage() {
+  return <V.Badge tone="outline">Draft</V.Badge>
+}
+export function BreadcrumbUsage() {
+  return <V.Breadcrumb items={[{ label: "Projects" }, { label: "Overview" }]} />
+}
+export function BubbleUsage() {
+  return <V.Bubble outgoing>See you at the review.</V.Bubble>
+}
+export function ButtonUsage() {
+  const [saved, setSaved] = useState(false)
+  return (
+    <V.Button onPress={() => setSaved(true)}>
+      {saved ? "Saved" : "Save changes"}
+    </V.Button>
+  )
+}
+export function ButtonGroupUsage() {
+  const [page, go] = useState(1)
+  return (
+    <V.ButtonGroup>
+      <V.Button disabled={page === 1} onPress={() => go(page - 1)}>
+        Previous
+      </V.Button>
+      <V.Button onPress={() => go(page + 1)}>Next</V.Button>
+    </V.ButtonGroup>
+  )
+}
+export function CalendarUsage() {
+  const [date, choose] = useState<string>()
+  return <V.Calendar value={date} onValueChange={choose} />
+}
+export function CardUsage() {
+  return (
+    <V.Card>
+      <V.Text type="heading">Project overview</V.Text>
+    </V.Card>
+  )
+}
+export function CarouselUsage() {
+  return (
+    <V.Carousel
+      label="Gallery"
+      slides={["First", "Second"].map((title) => ({
+        id: title,
+        content: <V.Text>{title}</V.Text>,
+      }))}
+    />
+  )
+}
+export function ChartUsage() {
+  return (
+    <V.Chart
+      kind="bar"
+      label="Weekly sales"
+      series={[{ key: "sales", label: "Sales" }]}
+      data={[
+        { label: "Mon", values: { sales: 12 } },
+        { label: "Tue", values: { sales: 18 } },
+      ]}
+    />
+  )
+}
+export function CheckboxUsage() {
+  const [accepted, setAccepted] = useState(false)
+  return (
+    <V.Checkbox
+      label="Accept terms"
+      checked={accepted}
+      onCheckedChange={setAccepted}
+    />
+  )
+}
+export function CodeBlockUsage() {
+  return <V.CodeBlock language="TypeScript" code={'const theme = "vega"'} />
+}
+export function CollapsibleUsage() {
+  return (
+    <V.Collapsible title="Shipping details">
+      <V.Text>Standard delivery takes five days.</V.Text>
+    </V.Collapsible>
+  )
+}
+export function ComboboxUsage() {
+  const [value, choose] = useState("")
+  return (
+    <V.Combobox
+      label="View"
+      options={views}
+      value={value}
+      onValueChange={choose}
+    />
+  )
+}
+export function CommandUsage() {
+  const [created, setCreated] = useState(false)
+  return created ? (
+    <V.Text>Draft created.</V.Text>
+  ) : (
+    <V.Command
+      label="Commands"
+      actions={[
+        {
+          label: "Create draft",
+          value: "create",
+          onSelect: () => setCreated(true),
+        },
+      ]}
+    />
+  )
+}
+export function ContextMenuUsage() {
+  const [muted, setMuted] = useState(false)
+  return (
+    <V.ContextMenu
+      label="Conversation"
+      actions={[
+        {
+          label: "Mute",
+          value: "mute",
+          checked: muted,
+          onSelect: () => setMuted(!muted),
+        },
+      ]}
+    />
+  )
+}
+export function DataTableUsage() {
+  return <V.DataTable columns={invoiceColumns} rows={invoiceRows} />
+}
+export function DatePickerUsage() {
+  const [date, choose] = useState<string>()
+  return (
+    <V.DatePicker label="Release date" value={date} onValueChange={choose} />
+  )
+}
+export function DialogUsage() {
+  return (
+    <V.Dialog trigger="Details" title="Project details">
+      {(close) => <V.Button onPress={close}>Done</V.Button>}
+    </V.Dialog>
+  )
+}
+export function DirectionUsage() {
+  return (
+    <V.Direction direction="rtl">
+      <V.Text>مرحبا</V.Text>
+    </V.Direction>
+  )
+}
+export function DrawerUsage() {
+  return (
+    <V.Drawer trigger="Delivery" title="Delivery time">
+      <V.Text>Standard delivery takes five days.</V.Text>
+    </V.Drawer>
+  )
+}
+export function DropdownMenuUsage() {
+  const [pinned, setPinned] = useState(false)
+  return (
+    <V.DropdownMenu
+      label="Options"
+      actions={[
+        {
+          value: "pin",
+          label: "Pin",
+          checked: pinned,
+          onSelect: () => setPinned(!pinned),
+        },
+      ]}
+    />
+  )
+}
+export function EmptyUsage() {
+  return (
+    <V.Empty
+      title="No projects yet"
+      description="Your projects will appear here."
+    />
+  )
+}
+export function FieldUsage() {
+  return (
+    <V.Field label="Name" description="Use your full name.">
+      <V.Input hideLabel label="Name" />
+    </V.Field>
+  )
+}
+export function FormUsage() {
+  const [name, edit] = useState("")
+  const [saved, save] = useState("")
+  return (
+    <V.Form onSubmit={() => save(name)}>
+      <V.Input label="Name" value={name} onChangeText={edit} />
+      {saved && <V.Text>Saved {saved}</V.Text>}
+    </V.Form>
+  )
+}
+export function HoverCardUsage() {
+  return (
+    <V.HoverCard label="Vega">
+      <V.Text>Design system for Apple and web.</V.Text>
+    </V.HoverCard>
+  )
+}
+export function InputUsage() {
+  return <V.Input label="API key" secureTextEntry placeholder="sk-..." />
+}
+export function InputGroupUsage() {
+  return <V.InputGroup label="Search" placeholder="Search projects" />
+}
+export function InputOTPUsage() {
+  const [code, edit] = useState("")
+  return (
+    <V.InputOTP label="Verification code" value={code} onValueChange={edit} />
+  )
+}
+export function ItemUsage() {
+  return <V.Item title="Project notes" description="Updated today" />
+}
+export function KbdUsage() {
+  return <V.Kbd>⌘K</V.Kbd>
+}
+export function LabelUsage() {
+  return <V.Label>Email address</V.Label>
+}
+export function MarkerUsage() {
+  return <V.Marker>Today</V.Marker>
+}
+export function MenubarUsage() {
+  const [guides, show] = useState(false)
+  return (
+    <V.Menubar
+      menus={[
+        {
+          label: "View",
+          actions: [
+            {
+              label: "Show guides",
+              value: "guides",
+              checked: guides,
+              onSelect: () => show(!guides),
+            },
+          ],
+        },
+      ]}
+    />
+  )
+}
+export function MessageUsage() {
+  return (
+    <V.Message author="Alex" time="09:41">
+      <V.Bubble>Ready for review.</V.Bubble>
+    </V.Message>
+  )
+}
+export function MessageScrollerUsage() {
+  return (
+    <V.MessageScroller height={240}>
+      <V.Bubble>Ready for review.</V.Bubble>
+    </V.MessageScroller>
+  )
+}
+export function NavigationMenuUsage() {
+  const [view, select] = useState("overview")
+  return (
+    <V.NavigationMenu
+      label="Project"
+      items={views}
+      value={view}
+      onValueChange={select}
+    />
+  )
+}
+export function PaginationUsage() {
+  const [page, go] = useState(1)
+  return <V.Pagination page={page} count={5} onPageChange={go} />
+}
+export function PopoverUsage() {
+  return (
+    <V.Popover trigger="Dimensions" title="Dimensions">
+      <V.Text>Width: 320 px</V.Text>
+    </V.Popover>
+  )
+}
+export function ProgressUsage() {
+  return <V.Progress value={66} />
+}
+export function QuestionnaireUsage() {
+  const [answer, setAnswer] = useState("")
+  return answer ? (
+    <V.Text>{answer}</V.Text>
+  ) : (
+    <V.Questionnaire
+      questions={[{ id: "view", title: "Which view?", choices: views }]}
+      onComplete={(answers) => setAnswer(answers.view)}
+    />
+  )
+}
+export function RadioGroupUsage() {
+  const [view, choose] = useState("overview")
+  return (
+    <V.RadioGroup
+      label="View"
+      options={views}
+      value={view}
+      onValueChange={choose}
+    />
+  )
+}
+export function ResizableUsage() {
+  return (
+    <V.Resizable
+      first={<V.Text>Inbox</V.Text>}
+      second={<V.Text>Message</V.Text>}
+    />
+  )
+}
+export function ScrollAreaUsage() {
+  return (
+    <V.ScrollArea height={120}>
+      {views.map((view) => (
+        <V.Text key={view.value}>{view.label}</V.Text>
+      ))}
+    </V.ScrollArea>
+  )
+}
+export function SelectUsage() {
+  const [view, choose] = useState("overview")
+  return (
+    <V.Select
+      label="View"
+      options={views}
+      value={view}
+      onValueChange={choose}
+    />
+  )
+}
+export function SeparatorUsage() {
+  return <V.Separator />
+}
+export function SheetUsage() {
+  return (
+    <V.Sheet trigger="Edit profile" title="Profile">
+      <V.Input label="Name" />
+    </V.Sheet>
+  )
+}
+export function SidebarUsage() {
+  const [view, choose] = useState("overview")
+  return (
+    <V.Sidebar
+      label="Projects"
+      items={views}
+      value={view}
+      onValueChange={choose}
+    >
+      <V.Text>{view}</V.Text>
+    </V.Sidebar>
+  )
+}
+export function SkeletonUsage() {
+  return <V.Skeleton width={160} height={18} />
+}
+export function SonnerUsage() {
+  const [messages, setMessages] = useState([
+    { id: "saved", title: "Changes saved" },
+  ])
+  return (
+    <V.Sonner
+      messages={messages}
+      onDismiss={(id) =>
+        setMessages((current) => current.filter((message) => message.id !== id))
+      }
+    />
+  )
+}
+export function SliderUsage() {
+  const [volume, change] = useState(50)
+  return <V.Slider label="Volume" value={volume} onValueChange={change} />
+}
+export function SpinnerUsage() {
+  return <V.Spinner label="Loading invoices" />
+}
+export function SwitchUsage() {
+  const [enabled, toggle] = useState(false)
+  return (
+    <V.Switch
+      label="Airplane mode"
+      checked={enabled}
+      onCheckedChange={toggle}
+    />
+  )
+}
+export function TableUsage() {
+  return <V.Table columns={invoiceColumns} rows={invoiceRows} />
+}
+export function TabsUsage() {
+  const [view, choose] = useState("overview")
+  return (
+    <V.Tabs label="Project" options={views} value={view} onValueChange={choose}>
+      <V.Text>{view}</V.Text>
+    </V.Tabs>
+  )
+}
+export function TextareaUsage() {
+  return <V.Textarea label="Message" placeholder="Write a reply" />
+}
+export function ToastUsage() {
+  const [open, show] = useState(true)
+  return open ? (
+    <V.Toast
+      message={{ id: "saved", title: "Changes saved" }}
+      onDismiss={() => show(false)}
+    />
+  ) : null
+}
+export function ToggleUsage() {
+  const [checked, toggle] = useState(false)
+  return (
+    <V.Toggle label="Bookmark" checked={checked} onCheckedChange={toggle} />
+  )
+}
+export function ToggleGroupUsage() {
+  const [selected, choose] = useState<string[]>([])
+  return (
+    <V.ToggleGroup
+      label="Visible views"
+      options={views}
+      value={selected}
+      onValueChange={choose}
+    />
+  )
+}
+export function TooltipUsage() {
+  return <V.Tooltip label="Bookmark" hint="Save for later" />
+}
+export function TraceUsage() {
+  return (
+    <V.Trace title="Build" status="Complete">
+      <V.Text>All checks passed.</V.Text>
+    </V.Trace>
+  )
+}
+export function TextUsage() {
+  return <V.Text type="heading">Project overview</V.Text>
+}

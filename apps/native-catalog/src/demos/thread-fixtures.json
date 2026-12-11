@@ -1,0 +1,676 @@
+{
+  "bubbles": {
+    "bubble-variants": [
+      {
+        "text": "This is the default primary bubble.",
+        "variant": "default",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "This is the secondary variant.",
+        "variant": "secondary",
+        "end": true,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "This one is muted. It uses a lower emphasis color for the chat bubble.",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "👍",
+        "collapsible": false
+      },
+      {
+        "text": "This one is tinted. The tint is a softer color derived from the primary color.",
+        "variant": "tinted",
+        "end": true,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "We can also use an outlined variant.",
+        "variant": "outline",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "Or a destructive variant with a reaction.",
+        "variant": "destructive",
+        "end": true,
+        "group": false,
+        "reactions": "🔥",
+        "collapsible": false
+      },
+      {
+        "text": "Ghost bubbles work for assistant text, **markdown**, and other content that should not be framed.\n\nThis is perfect for assistant messages that should not have a frame and can take the full width of the container. You can also render `code` in it.\n\nGhost bubbles are full width and can take the full width of the container.",
+        "variant": "ghost",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      }
+    ],
+    "bubble-alignment": [
+      {
+        "text": "This bubble is aligned to the start. This is the default alignment.",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "This bubble is aligned to the end. Use this for user messages.",
+        "variant": "default",
+        "end": true,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      }
+    ],
+    "bubble-group-demo": [
+      {
+        "text": "Can you tell me what's the issue?",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "You tell me!",
+        "variant": "default",
+        "end": true,
+        "group": true,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "It worked yesterday. You broke it!",
+        "variant": "default",
+        "end": true,
+        "group": true,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "Find the bug and fix it.",
+        "variant": "default",
+        "end": true,
+        "group": true,
+        "reactions": "👀",
+        "reactionAlign": "start",
+        "collapsible": false
+      },
+      {
+        "text": "Want me to diff yesterday's you against today's you? It's a bit embarrassing.",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      }
+    ],
+    "bubble-link-button": [
+      {
+        "text": "How can I help you today?",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "I forgot my password",
+        "variant": "tinted",
+        "end": true,
+        "group": true,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "I need help with my subscription",
+        "variant": "tinted",
+        "end": true,
+        "group": true,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "Something else. Talk to a human.",
+        "variant": "tinted",
+        "end": true,
+        "group": true,
+        "reactions": "",
+        "collapsible": false
+      }
+    ],
+    "bubble-reactions": [
+      {
+        "text": "I don't need tests, I know my code works.",
+        "variant": "muted",
+        "end": true,
+        "group": false,
+        "reactions": "👍 😮",
+        "reactionAlign": "start",
+        "collapsible": false
+      },
+      {
+        "text": "Bold. Fine I'll add some tests. I'll let you know when they're done.",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "👀 🚀 +2",
+        "collapsible": false
+      },
+      {
+        "text": "Tests passed on the first try. All 142 of them. Looking good!",
+        "variant": "default",
+        "end": true,
+        "group": false,
+        "reactions": "🎉 👏",
+        "reactionAlign": "start",
+        "side": "top",
+        "collapsible": false
+      },
+      {
+        "text": "Are you sure I can run this command?",
+        "variant": "destructive",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      }
+    ],
+    "bubble-collapsible": [
+      {
+        "text": "How can I help you today?",
+        "variant": "muted",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "The accessibility review found two focus states that were visually too subtle in dark mode.\n\nI checked the dialog, menu, and drawer paths because each one renders focusable controls inside a layered surface.\n\nThe dialog and drawer are fine. The menu needs the hover and focus tokens split so keyboard focus stays visible when the pointer is not involved.\n\nI also recommend keeping the change in the style file instead of the primitive so the other themes can choose their own focus treatment later.",
+        "variant": "muted",
+        "end": true,
+        "group": false,
+        "reactions": "",
+        "collapsible": true
+      }
+    ],
+    "bubble-tooltip": [
+      {
+        "text": "Did you remove the stale route?",
+        "variant": "secondary",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "Yes, removed it from the registry.",
+        "variant": "default",
+        "end": true,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      }
+    ],
+    "bubble-popover": [
+      {
+        "text": "Run the build script.",
+        "variant": "default",
+        "end": true,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      },
+      {
+        "text": "Failed to run the command.",
+        "variant": "destructive",
+        "end": false,
+        "group": false,
+        "reactions": "",
+        "collapsible": false
+      }
+    ]
+  },
+  "markers": {
+    "marker-variants": [
+      {
+        "text": "A default marker for inline notes.",
+        "variant": "default",
+        "vertical": false
+      },
+      {
+        "text": "A separator marker",
+        "variant": "separator",
+        "vertical": false
+      },
+      {
+        "text": "A border marker for row boundaries.",
+        "variant": "border",
+        "vertical": false
+      }
+    ],
+    "marker-status": [
+      {
+        "text": "Compacting conversation",
+        "variant": "default",
+        "icon": "Spinner",
+        "vertical": false
+      },
+      {
+        "text": "Running tests",
+        "variant": "separator",
+        "icon": "Spinner",
+        "vertical": false
+      }
+    ],
+    "marker-shimmer": [
+      {
+        "text": "Thinking...",
+        "variant": "default",
+        "vertical": false
+      },
+      {
+        "text": "Reading 4 files",
+        "variant": "separator",
+        "vertical": false
+      }
+    ],
+    "marker-separator": [
+      {
+        "text": "Today",
+        "variant": "separator",
+        "vertical": false
+      },
+      {
+        "text": "Worked for 42s",
+        "variant": "separator",
+        "vertical": false
+      },
+      {
+        "text": "Conversation compacted",
+        "variant": "separator",
+        "vertical": false
+      }
+    ],
+    "marker-border": [
+      {
+        "text": "Switched to release-candidate",
+        "variant": "border",
+        "icon": "GitBranch",
+        "vertical": false
+      },
+      {
+        "text": "Reviewed 8 related files",
+        "variant": "border",
+        "icon": "Search",
+        "vertical": false
+      },
+      {
+        "text": "Opened implementation notes",
+        "variant": "border",
+        "icon": "FileText",
+        "vertical": false
+      }
+    ],
+    "marker-icon": [
+      {
+        "text": "Switched to a new branch",
+        "variant": "default",
+        "icon": "GitBranch",
+        "vertical": false
+      },
+      {
+        "text": "Explored 4 files",
+        "variant": "separator",
+        "icon": "Search",
+        "vertical": false
+      },
+      {
+        "text": "Syncing completed",
+        "variant": "default",
+        "icon": "BookOpenCheck",
+        "vertical": true
+      }
+    ],
+    "marker-link-button": [
+      {
+        "text": "View the pull request",
+        "variant": "default",
+        "icon": "GitBranch",
+        "vertical": false
+      },
+      {
+        "text": "Revert this change",
+        "variant": "default",
+        "icon": "RotateCcw",
+        "vertical": false
+      }
+    ]
+  },
+  "messages": {
+    "message-avatar": [
+      {
+        "end": false,
+        "avatar": "/avatars/03.png",
+        "reserve": true,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "The build failed during dependency installation.",
+            "variant": "muted",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      },
+      {
+        "end": true,
+        "avatar": "/avatars/10.png",
+        "reserve": true,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "Can you share the exact error?",
+            "variant": "default",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      },
+      {
+        "end": false,
+        "avatar": "/avatars/03.png",
+        "reserve": true,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "Here's the error from the logs",
+            "variant": "muted",
+            "end": false,
+            "group": true,
+            "reactions": "",
+            "collapsible": false
+          },
+          {
+            "text": "Something went wrong with the build. The libraries are not installed correctly. Try running the build again.",
+            "variant": "muted",
+            "end": false,
+            "group": true,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      }
+    ],
+    "message-group": [
+      {
+        "end": false,
+        "reserve": true,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "I checked the registry addresses.",
+            "variant": "muted",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      },
+      {
+        "end": false,
+        "avatar": "/avatars/02.png",
+        "reserve": true,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "The component and example JSON now live under the UI registry.",
+            "variant": "muted",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      }
+    ],
+    "message-header-footer": [
+      {
+        "end": false,
+        "reserve": false,
+        "header": "Olivia",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "I already checked the logs.",
+            "variant": "muted",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      },
+      {
+        "end": true,
+        "reserve": false,
+        "header": "",
+        "footer": "Read Yesterday",
+        "bubbles": [
+          {
+            "text": "Send the report to the team. Ping @shadcn if you need help.",
+            "variant": "default",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      }
+    ],
+    "message-actions": [
+      {
+        "end": false,
+        "reserve": false,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "The install failure is coming from the workspace package.",
+            "variant": "muted",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      },
+      {
+        "end": true,
+        "reserve": false,
+        "header": "",
+        "footer": "Failed to send",
+        "bubbles": [
+          {
+            "text": "Okay drop me a link. Taking a look...",
+            "variant": "default",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      }
+    ],
+    "message-attachment": [
+      {
+        "end": true,
+        "reserve": false,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "Here's the image. Can you add it to the PDF? Use it for the cover page.",
+            "variant": "default",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "image": "Workspace",
+        "file": "",
+        "detail": ""
+      },
+      {
+        "end": false,
+        "reserve": false,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "Done. Here's the PDF with the image added as the cover page.",
+            "variant": "muted",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "sales-dashboard.pdf",
+        "detail": "PDF · 2.4 MB"
+      },
+      {
+        "end": true,
+        "reserve": false,
+        "header": "",
+        "footer": "",
+        "bubbles": [
+          {
+            "text": "Thanks. Looks good.",
+            "variant": "default",
+            "end": false,
+            "group": false,
+            "reactions": "",
+            "collapsible": false
+          }
+        ],
+        "file": "",
+        "detail": ""
+      }
+    ]
+  },
+  "attachments": {
+    "attachment-image": [
+      {
+        "name": "workspace.png",
+        "meta": "PNG · 820 KB",
+        "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80",
+        "alt": "Workspace"
+      },
+      {
+        "name": "desk-reference.jpg",
+        "meta": "JPG · 1.1 MB",
+        "src": "https://images.unsplash.com/photo-1497215728101-856f4ea42174?w=900&auto=format&fit=crop&q=80",
+        "alt": "Desk"
+      },
+      {
+        "name": "office-reference.jpg",
+        "meta": "JPG · 940 KB",
+        "src": "https://images.unsplash.com/photo-1497366811353-6870744d04b2?w=900&auto=format&fit=crop&q=80",
+        "alt": "Office"
+      }
+    ],
+    "attachment-states": [
+      {
+        "name": "selected-file.pdf",
+        "state": "idle",
+        "description": "Ready to upload"
+      },
+      {
+        "name": "design-system.zip",
+        "state": "uploading",
+        "description": "Uploading · 64%"
+      },
+      {
+        "name": "market-research.pdf",
+        "state": "processing",
+        "description": "Processing document"
+      },
+      {
+        "name": "financial-model.xlsx",
+        "state": "error",
+        "description": "Upload failed. Try again."
+      },
+      {
+        "name": "uploaded-report.pdf",
+        "state": "done",
+        "description": "Uploaded · 1.8 MB"
+      }
+    ],
+    "attachment-group": [
+      {
+        "name": "briefing-notes.pdf",
+        "meta": "PDF · 1.4 MB",
+        "icon": "FileTextIcon"
+      },
+      {
+        "name": "workspace.png",
+        "meta": "PNG · 820 KB",
+        "src": "https://images.unsplash.com/photo-1497366754035-f200968a6e72?w=900&auto=format&fit=crop&q=80"
+      },
+      {
+        "name": "customers.csv",
+        "meta": "CSV · 18 KB",
+        "icon": "TableIcon"
+      },
+      {
+        "name": "renderer.tsx",
+        "meta": "TSX · 12 KB",
+        "icon": "FileCodeIcon"
+      }
+    ]
+  }
+}

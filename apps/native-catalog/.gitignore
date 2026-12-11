@@ -1,0 +1,6 @@
+Pods/
+*.xcodeproj/
+*.xcworkspace/
+.xcode.env.local
+ios/Info.plist
+macos/Info.plist

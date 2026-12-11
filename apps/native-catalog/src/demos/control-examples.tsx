@@ -1,0 +1,464 @@
+import React, { useState } from "react"
+import * as V from "@jackkkonggg/vega-native"
+import { radii } from "@jackkkonggg/vega-tokens"
+import { View } from "react-native"
+
+import fixtures from "./control-fixtures.json"
+import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+
+const fruit = ["Apple", "Banana", "Blueberry", "Grapes", "Pineapple"].map(
+  (label) => ({ label, value: label.toLowerCase() })
+)
+function Picker({
+  label = "Fruit",
+  width = 192,
+  placeholder = "Select a fruit",
+  options = fruit,
+  disabled = false,
+  invalid = false,
+  showLabel = false,
+  description,
+}: {
+  label?: string
+  width?: number
+  placeholder?: string
+  options?: readonly V.SelectOption[]
+  disabled?: boolean
+  invalid?: boolean
+  showLabel?: boolean
+  description?: string
+}) {
+  const [value, set] = useState(""),
+    p = V.usePalette()
+  return (
+    <DemoFrame width={width} gap={8}>
+      <V.Select
+        label={label}
+        hideLabel={!showLabel}
+        testID={"select-variant-" + label.toLowerCase().replaceAll(" ", "-")}
+        value={value}
+        onValueChange={set}
+        options={options}
+        placeholder={placeholder}
+        disabled={disabled}
+        invalid={invalid}
+      />
+      {invalid && (
+        <V.Text type="body-sm" style={{ color: p.destructive }}>
+          Please select a fruit.
+        </V.Text>
+      )}
+      {description && <Hint>{description}</Hint>}
+    </DemoFrame>
+  )
+}
+function AlignedSelect() {
+  const [align, toggle] = useState(false),
+    [fruitValue, choose] = useState("banana")
+  return (
+    <DemoFrame width={320} gap={20}>
+      <V.Switch
+        label="Align Item"
+        description="Toggle to align the item with the trigger."
+        trailing
+        checked={align}
+        onCheckedChange={toggle}
+      />
+      <V.Select
+        testID="aligned-fruit"
+        value={fruitValue}
+        onValueChange={choose}
+        options={fruit}
+        label="Fruit"
+        hideLabel
+        alignItemWithTrigger={align}
+        placeholder="Select a fruit"
+      />
+    </DemoFrame>
+  )
+}
+function Otp({
+  size = 6,
+  group,
+  label = "Verification code",
+  showLabel = false,
+  initial = "",
+  disabled = false,
+  invalid = false,
+  controlled = false,
+  pattern = "digits",
+}: {
+  size?: number
+  group?: number
+  label?: string
+  showLabel?: boolean
+  initial?: string
+  disabled?: boolean
+  invalid?: boolean
+  controlled?: boolean
+  pattern?: "digits" | "alphanumeric"
+}) {
+  const [value, set] = useState(initial)
+  return (
+    <View style={{ gap: 8 }}>
+      <V.InputOTP
+        label={label}
+        hideLabel={!showLabel}
+        groupSize={group}
+        length={size}
+        value={value}
+        onValueChange={set}
+        disabled={disabled}
+        invalid={invalid}
+        pattern={pattern}
+      />
+      {controlled && (
+        <V.Text type="body-sm" style={{ textAlign: "center" }}>
+          {value ? "You entered: " + value : "Enter your one-time password."}
+        </V.Text>
+      )}
+    </View>
+  )
+}
+function Accordions({ variant }: { variant: keyof typeof fixtures.accordion }) {
+  const p = V.usePalette(),
+    items = fixtures.accordion[variant]
+  const content = (
+    <V.Accordion
+      multiple={variant === "multiple"}
+      defaultValue={variant === "disabled" ? [] : [items[0].id]}
+      items={items.map((item) => ({
+        ...item,
+        content: (
+          <V.Text type="body-sm" style={{ lineHeight: 22 }}>
+            {item.body}
+          </V.Text>
+        ),
+      }))}
+    />
+  )
+  return (
+    <DemoFrame width={384}>
+      {variant === "card" ? (
+        <V.Card style={{ gap: 24, padding: 24 }}>
+          <View style={{ gap: 4 }}>
+            <V.Text
+              type="label-strong"
+              style={{ fontSize: 16, lineHeight: 24, letterSpacing: -0.4 }}
+            >
+              Subscription &amp; Billing
+            </V.Text>
+            <Hint>
+              Common questions about your account, plans, payments and
+              cancellations.
+            </Hint>
+          </View>
+          {content}
+        </V.Card>
+      ) : variant === "borders" ? (
+        <View
+          style={{
+            borderWidth: 1,
+            borderRadius: radii.lg,
+            borderColor: p.border,
+            paddingHorizontal: 16,
+          }}
+        >
+          {content}
+        </View>
+      ) : (
+        content
+      )}
+    </DemoFrame>
+  )
+}
+function InputGroupIcons() {
+  return (
+    <DemoFrame width={384} gap={24}>
+      <V.InputGroup
+        hideLabel
+        label="Search"
+        placeholder="Search..."
+        start={<DemoIcon name="MagnifyingGlass" muted />}
+      />
+      <V.InputGroup
+        hideLabel
+        label="Email"
+        keyboardType="email-address"
+        placeholder="Enter your email"
+        start={<DemoIcon name="Envelope" muted />}
+      />
+      <V.InputGroup
+        hideLabel
+        label="Card number"
+        placeholder="Card number"
+        start={<DemoIcon name="CreditCard" muted />}
+        end={<DemoIcon name="Check" muted />}
+      />
+      <V.InputGroup
+        hideLabel
+        label="Card number"
+        placeholder="Card number"
+        end={
+          <DemoRow>
+            <DemoIcon name="Star" muted />
+            <DemoIcon name="Info" muted />
+          </DemoRow>
+        }
+      />
+    </DemoFrame>
+  )
+}
+function SpinnerInputs() {
+  return (
+    <DemoFrame width={384} gap={24}>
+      <V.InputGroup
+        label="Search"
+        hideLabel
+        placeholder="Searching..."
+        end={<V.Spinner />}
+      />
+      <V.InputGroup
+        label="Process"
+        hideLabel
+        placeholder="Processing..."
+        start={<V.Spinner />}
+      />
+      <V.InputGroup
+        label="Save"
+        hideLabel
+        placeholder="Saving changes..."
+        end={
+          <DemoRow>
+            <Hint>Saving...</Hint>
+            <V.Spinner />
+          </DemoRow>
+        }
+      />
+      <V.InputGroup
+        label="Refresh"
+        hideLabel
+        placeholder="Refreshing data..."
+        start={<V.Spinner />}
+        end={<Hint>Please wait...</Hint>}
+      />
+    </DemoFrame>
+  )
+}
+function RangeExample({
+  initial,
+  step = 1,
+  max = 100,
+  labels,
+  readout,
+}: {
+  initial: number[]
+  step?: number
+  max?: number
+  labels: string[]
+  readout?: "temperature" | "price"
+}) {
+  const [values, set] = useState(initial)
+  return (
+    <DemoFrame width={320} gap={12}>
+      {readout === "temperature" && (
+        <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
+          <V.Text type="label">Temperature</V.Text>
+          <Hint>{values.join(", ")}</Hint>
+        </View>
+      )}
+      {readout === "price" && (
+        <>
+          <V.Text type="label">Price Range</V.Text>
+          <Hint>
+            Set your budget range (${values[0]} - {values[1]}).
+          </Hint>
+        </>
+      )}
+      <V.Slider
+        label={readout === "price" ? "Price Range" : "Value"}
+        thumbLabels={labels}
+        value={values}
+        onValueChange={set}
+        min={0}
+        max={max}
+        step={step}
+        hideLabel
+      />
+    </DemoFrame>
+  )
+}
+function VerticalSliders() {
+  const [left, setLeft] = useState(50),
+    [right, setRight] = useState(25)
+  return (
+    <DemoRow gap={24}>
+      <V.Slider
+        hideLabel
+        label="Value"
+        value={left}
+        onValueChange={setLeft}
+        orientation="vertical"
+      />
+      <V.Slider
+        hideLabel
+        label="Value"
+        value={right}
+        onValueChange={setRight}
+        orientation="vertical"
+      />
+    </DemoRow>
+  )
+}
+const divisions = [
+  ["Engineering", "engineering"],
+  ["Design", "design"],
+  ["Marketing", "marketing"],
+  ["Sales", "sales"],
+  ["Customer Support", "support"],
+  ["Human Resources", "hr"],
+  ["Finance", "finance"],
+  ["Operations", "operations"],
+].map(([label, value]) => ({ label, value }))
+export const controlExamples = {
+  "select-align-item": AlignedSelect,
+  "select-groups": () => (
+    <Picker
+      label="Fruit or vegetable"
+      options={[
+        ...fruit.slice(0, 3).map((i) => ({ ...i, group: "Fruits" })),
+        ...["Carrot", "Broccoli", "Spinach"].map((label) => ({
+          value: label.toLowerCase(),
+          label,
+          group: "Vegetables",
+        })),
+      ]}
+    />
+  ),
+  "select-scrollable": () => (
+    <Picker
+      label="Timezone"
+      width={256}
+      placeholder="Select a timezone"
+      options={fixtures.timezones}
+    />
+  ),
+  "select-disabled": () => (
+    <Picker
+      disabled
+      options={fruit.map((i) => ({ ...i, disabled: i.value === "grapes" }))}
+    />
+  ),
+  "select-invalid": () => (
+    <Picker invalid showLabel options={fruit.slice(0, 3)} />
+  ),
+  "field-select": () => (
+    <Picker
+      label="Department"
+      width={320}
+      placeholder="Choose department"
+      options={divisions}
+      showLabel
+      description="Select your department or area of work."
+    />
+  ),
+  "input-otp-pattern": () => <Otp label="Digits Only" showLabel />,
+  "input-otp-four-digits": () => <Otp size={4} />,
+  "input-otp-controlled": () => <Otp controlled />,
+  "input-otp-separator": () => <Otp group={2} />,
+  "input-otp-disabled": () => <Otp group={3} disabled initial="123456" />,
+  "input-otp-invalid": () => <Otp group={2} invalid initial="000000" />,
+  "input-otp-alphanumeric": () => <Otp group={3} pattern="alphanumeric" />,
+  "accordion-basic": () => <Accordions variant="basic" />,
+  "accordion-multiple": () => <Accordions variant="multiple" />,
+  "accordion-disabled": () => <Accordions variant="disabled" />,
+  "accordion-borders": () => <Accordions variant="borders" />,
+  "accordion-card": () => <Accordions variant="card" />,
+  "input-group-inline-start": () => (
+    <DemoFrame width={384} gap={8}>
+      <V.InputGroup
+        label="Input"
+        placeholder="Search..."
+        start={<DemoIcon name="MagnifyingGlass" muted />}
+      />
+      <Hint>Icon positioned at the start.</Hint>
+    </DemoFrame>
+  ),
+  "input-group-inline-end": () => (
+    <DemoFrame width={384} gap={8}>
+      <V.InputGroup
+        label="Input"
+        secureTextEntry
+        placeholder="Enter password"
+        end={<DemoIcon name="EyeSlash" muted />}
+      />
+      <Hint>Icon positioned at the end.</Hint>
+    </DemoFrame>
+  ),
+  "input-group-icon": InputGroupIcons,
+  "input-group-spinner": SpinnerInputs,
+  "input-group-kbd": () => (
+    <DemoFrame width={384}>
+      <V.InputGroup
+        hideLabel
+        label="Search"
+        placeholder="Search..."
+        start={<DemoIcon name="MagnifyingGlass" muted />}
+        end={<V.Kbd>⌘K</V.Kbd>}
+      />
+    </DemoFrame>
+  ),
+  "kbd-button": () => (
+    <V.Button
+      variant="outline"
+      style={{ alignSelf: "center" }}
+      endIcon={<V.Kbd>⏎</V.Kbd>}
+    >
+      Accept
+    </V.Button>
+  ),
+  "slider-range": () => (
+    <RangeExample
+      initial={[25, 50]}
+      step={5}
+      labels={["Minimum value", "Maximum value"]}
+    />
+  ),
+  "slider-multiple": () => (
+    <RangeExample
+      initial={[10, 20, 70]}
+      step={10}
+      labels={["Low", "Mid", "High"]}
+    />
+  ),
+  "slider-controlled": () => (
+    <RangeExample
+      initial={[0.3, 0.7]}
+      max={1}
+      step={0.1}
+      labels={["Minimum temperature", "Maximum temperature"]}
+      readout="temperature"
+    />
+  ),
+  "field-slider": () => (
+    <RangeExample
+      initial={[200, 800]}
+      max={1000}
+      step={10}
+      labels={["Minimum price", "Maximum price"]}
+      readout="price"
+    />
+  ),
+  "slider-vertical": VerticalSliders,
+  "slider-disabled": () => (
+    <DemoFrame width={320}>
+      <V.Slider
+        disabled
+        label="Value"
+        value={50}
+        onValueChange={() => {}}
+        hideLabel
+      />
+    </DemoFrame>
+  ),
+}

@@ -1,0 +1,29 @@
+include:
+  - path: ../apple/target.yml
+    relativePaths: false
+options:
+  deploymentTarget:
+    iOS: "16.0"
+targets:
+  VegaCatalog:
+    templates: [Catalog]
+    platform: iOS
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Vega Design
+        CFBundleURLTypes:
+          - CFBundleURLName: design.vega.nativecatalog
+            CFBundleURLSchemes: [vega-design]
+        UIViewControllerBasedStatusBarAppearance: false
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+          UISceneConfigurations:
+            UIWindowSceneSessionRoleApplication:
+              - UISceneConfigurationName: Catalog
+                UISceneDelegateClassName: CatalogScene
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+  CatalogUITests:
+    templates: [UITests]
+    platform: iOS

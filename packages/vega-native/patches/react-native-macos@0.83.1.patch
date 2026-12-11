@@ -1,0 +1,109 @@
+diff --git a/React/Fabric/Mounting/ComponentViews/Text/RCTParagraphComponentView.mm b/React/Fabric/Mounting/ComponentViews/Text/RCTParagraphComponentView.mm
+index 098cb95185c0eb0cb4fa35b0636a6727cee700e1..f2972d99f8c0821a18b3a7fe912bb2926de4f370 100644
+--- a/React/Fabric/Mounting/ComponentViews/Text/RCTParagraphComponentView.mm
++++ b/React/Fabric/Mounting/ComponentViews/Text/RCTParagraphComponentView.mm
+@@ -93,6 +93,9 @@ @interface RCTParagraphComponentView () <NSTextViewDelegate>
+ #endif // macOS]
+ 
+ @implementation RCTParagraphComponentView {
++#if TARGET_OS_OSX
++  BOOL _hasPressableText;
++#endif
+   ParagraphAttributes _paragraphAttributes;
+   RCTParagraphComponentAccessibilityProvider *_accessibilityProvider;
+ #if !TARGET_OS_OSX // [macOS]
+@@ -178,6 +181,19 @@ - (void)updateProps:(const Props::Shared &)props oldProps:(const Props::Shared &
+ - (void)updateState:(const State::Shared &)state oldState:(const State::Shared &)oldState
+ {
+   _textView.state = std::static_pointer_cast<const ParagraphShadowNode::ConcreteState>(state);
++#if TARGET_OS_OSX
++  BOOL previouslyPressable = _hasPressableText;
++  _hasPressableText = NO;
++  if (_textView.state) {
++    for (const auto &fragment : _textView.state->getData().attributedString.getFragments()) {
++      if (fragment.textAttributes.isPressable.value_or(false)) {
++        _hasPressableText = YES;
++        break;
++      }
++    }
++  }
++  if (_hasPressableText || previouslyPressable) [self.window invalidateCursorRectsForView:self];
++#endif
+   [_textView setNeedsDisplay];
+   [self setNeedsLayout];
+ 
+@@ -512,6 +528,34 @@ - (void)handleLongPress:(UILongPressGestureRecognizer *)gesture
+ 
+ #if TARGET_OS_OSX // [macOS
+ 
++- (void)resetCursorRects
++{
++  [super resetCursorRects];
++  if (!_hasPressableText || !_textView.state) return;
++  const auto &data = _textView.state->getData();
++  auto manager = data.layoutManager.lock();
++  if (!manager) return;
++  RCTTextLayoutManager *textLayout = (RCTTextLayoutManager *)unwrapManagedObject(manager->getNativeTextLayoutManager());
++  CGRect frame = RCTCGRectFromRect(_layoutMetrics.getContentFrame());
++  NSTextStorage *storage = [textLayout getTextStorageForAttributedString:data.attributedString
++                                                      paragraphAttributes:_paragraphAttributes
++                                                                     size:frame.size];
++  NSLayoutManager *layout = storage.layoutManagers.firstObject;
++  NSTextContainer *container = layout.textContainers.firstObject;
++  NSRange visible = [layout glyphRangeForTextContainer:container];
++  [storage enumerateAttribute:NSCursorAttributeName inRange:NSMakeRange(0, storage.length) options:0
++                   usingBlock:^(NSCursor *cursor, NSRange characters, BOOL *stop) {
++    if (!cursor) return;
++    NSRange glyphs = NSIntersectionRange(visible, [layout glyphRangeForCharacterRange:characters actualCharacterRange:NULL]);
++    [layout enumerateLineFragmentsForGlyphRange:glyphs usingBlock:^(NSRect rect, NSRect used, NSTextContainer *line, NSRange row, BOOL *end) {
++      NSRange run = NSIntersectionRange(row, glyphs);
++      NSRect area = [layout boundingRectForGlyphRange:run inTextContainer:line];
++      area = NSIntersectionRect(NSOffsetRect(area, frame.origin.x, frame.origin.y), self.visibleRect);
++      if (!NSIsEmptyRect(area)) [self addCursorRect:area cursor:cursor];
++    }];
++  }];
++}
++
+ - (NSView *)hitTest:(NSPoint)point
+ {
+   NSView *hitView = [super hitTest:point];
+diff --git a/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm b/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm
+index 07c6a38f46f659f3ff96feae1b7f7349d6568a02..f66eb42995a17b1ae0702f22464d588e52dea5f6 100644
+--- a/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm
++++ b/React/Fabric/Mounting/ComponentViews/View/RCTViewComponentView.mm
+@@ -331,7 +331,7 @@ - (void)resetCursorRects
+   if (_props->cursor != Cursor::Auto)
+   {
+     NSCursor *cursor = NSCursorFromRCTCursor(RCTCursorFromCursor(_props->cursor));
+-    [self addCursorRect:self.bounds cursor:cursor];
++    [self addCursorRect:self.visibleRect cursor:cursor];
+   }
+ }
+ 
+@@ -550,6 +550,9 @@ - (void)updateProps:(const Props::Shared &)props oldProps:(const Props::Shared &
+ 
+   // `cursor`
+   if (oldViewProps.cursor != newViewProps.cursor) {
++#if TARGET_OS_OSX
++    [self.window invalidateCursorRectsForView:self];
++#endif
+     needsInvalidateLayer = YES;
+   }
+ 
+diff --git a/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm b/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm
+index 8c98d082928a7762cd771c909ebe85c20e6abb21..8f3d41a7287327b6bb27cd59b9d6824f8ff77856 100644
+--- a/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm
++++ b/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm
+@@ -293,6 +293,12 @@ inline static CGFloat RCTEffectiveFontSizeMultiplierFromTextAttributes(const Tex
+     attributes[NSShadowAttributeName] = shadow;
+   }
+ 
++#if TARGET_OS_OSX
++  if (textAttributes.isPressable.value_or(false)) {
++    attributes[NSCursorAttributeName] = NSCursor.pointingHandCursor;
++  }
++#endif
++
+   // Special
+   if (textAttributes.isHighlighted.value_or(false)) {
+     attributes[RCTAttributedStringIsHighlightedAttributeName] = @YES;

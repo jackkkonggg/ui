@@ -1,0 +1,229 @@
+{
+  "timezones": [
+    {
+      "label": "Eastern Standard Time",
+      "value": "est",
+      "group": "North America"
+    },
+    {
+      "label": "Central Standard Time",
+      "value": "cst",
+      "group": "North America"
+    },
+    {
+      "label": "Mountain Standard Time",
+      "value": "mst",
+      "group": "North America"
+    },
+    {
+      "label": "Pacific Standard Time",
+      "value": "pst",
+      "group": "North America"
+    },
+    {
+      "label": "Alaska Standard Time",
+      "value": "akst",
+      "group": "North America"
+    },
+    {
+      "label": "Hawaii Standard Time",
+      "value": "hst",
+      "group": "North America"
+    },
+    {
+      "label": "Greenwich Mean Time",
+      "value": "gmt",
+      "group": "Europe & Africa"
+    },
+    {
+      "label": "Central European Time",
+      "value": "cet",
+      "group": "Europe & Africa"
+    },
+    {
+      "label": "Eastern European Time",
+      "value": "eet",
+      "group": "Europe & Africa"
+    },
+    {
+      "label": "Western European Summer Time",
+      "value": "west",
+      "group": "Europe & Africa"
+    },
+    {
+      "label": "Central Africa Time",
+      "value": "cat",
+      "group": "Europe & Africa"
+    },
+    {
+      "label": "East Africa Time",
+      "value": "eat",
+      "group": "Europe & Africa"
+    },
+    {
+      "label": "Moscow Time",
+      "value": "msk",
+      "group": "Asia"
+    },
+    {
+      "label": "India Standard Time",
+      "value": "ist",
+      "group": "Asia"
+    },
+    {
+      "label": "China Standard Time",
+      "value": "cst_china",
+      "group": "Asia"
+    },
+    {
+      "label": "Japan Standard Time",
+      "value": "jst",
+      "group": "Asia"
+    },
+    {
+      "label": "Korea Standard Time",
+      "value": "kst",
+      "group": "Asia"
+    },
+    {
+      "label": "Indonesia Central Standard Time",
+      "value": "ist_indonesia",
+      "group": "Asia"
+    },
+    {
+      "label": "Australian Western Standard Time",
+      "value": "awst",
+      "group": "Australia & Pacific"
+    },
+    {
+      "label": "Australian Central Standard Time",
+      "value": "acst",
+      "group": "Australia & Pacific"
+    },
+    {
+      "label": "Australian Eastern Standard Time",
+      "value": "aest",
+      "group": "Australia & Pacific"
+    },
+    {
+      "label": "New Zealand Standard Time",
+      "value": "nzst",
+      "group": "Australia & Pacific"
+    },
+    {
+      "label": "Fiji Time",
+      "value": "fjt",
+      "group": "Australia & Pacific"
+    },
+    {
+      "label": "Argentina Time",
+      "value": "art",
+      "group": "South America"
+    },
+    {
+      "label": "Bolivia Time",
+      "value": "bot",
+      "group": "South America"
+    },
+    {
+      "label": "Brasilia Time",
+      "value": "brt",
+      "group": "South America"
+    },
+    {
+      "label": "Chile Standard Time",
+      "value": "clt",
+      "group": "South America"
+    }
+  ],
+  "accordion": {
+    "basic": [
+      {
+        "id": "item-1",
+        "title": "How do I reset my password?",
+        "body": "Click on 'Forgot Password' on the login page, enter your email address, and we'll send you a link to reset your password. The link will expire in 24 hours."
+      },
+      {
+        "id": "item-2",
+        "title": "Can I change my subscription plan?",
+        "body": "Yes, you can upgrade or downgrade your plan at any time from your account settings. Changes will be reflected in your next billing cycle."
+      },
+      {
+        "id": "item-3",
+        "title": "What payment methods do you accept?",
+        "body": "We accept all major credit cards, PayPal, and bank transfers. All payments are processed securely through our payment partners."
+      }
+    ],
+    "multiple": [
+      {
+        "id": "notifications",
+        "title": "Notification Settings",
+        "body": "Manage how you receive notifications. You can enable email alerts for updates or push notifications for mobile devices."
+      },
+      {
+        "id": "privacy",
+        "title": "Privacy & Security",
+        "body": "Control your privacy settings and security preferences. Enable two-factor authentication, manage connected devices, review active sessions, and configure data sharing preferences. You can also download your data or delete your account."
+      },
+      {
+        "id": "billing",
+        "title": "Billing & Subscription",
+        "body": "View your current plan, payment history, and upcoming invoices. Update your payment method, change your subscription tier, or cancel your subscription."
+      }
+    ],
+    "borders": [
+      {
+        "id": "billing",
+        "title": "How does billing work?",
+        "body": "We offer monthly and annual subscription plans. Billing is charged at the beginning of each cycle, and you can cancel anytime. All plans include automatic backups, 24/7 support, and unlimited team members."
+      },
+      {
+        "id": "security",
+        "title": "Is my data secure?",
+        "body": "Yes. We use end-to-end encryption, SOC 2 Type II compliance, and regular third-party security audits. All data is encrypted at rest and in transit using industry-standard protocols."
+      },
+      {
+        "id": "integration",
+        "title": "What integrations do you support?",
+        "body": "We integrate with 500+ popular tools including Slack, Zapier, Salesforce, HubSpot, and more. You can also build custom integrations using our REST API and webhooks."
+      }
+    ],
+    "card": [
+      {
+        "id": "plans",
+        "title": "What subscription plans do you offer?",
+        "body": "We offer three subscription tiers: Starter ($9/month), Professional ($29/month), and Enterprise ($99/month). Each plan includes increasing storage limits, API access, priority support, and team collaboration features."
+      },
+      {
+        "id": "billing",
+        "title": "How does billing work?",
+        "body": "Billing occurs automatically at the start of each billing cycle. We accept all major credit cards, PayPal, and ACH transfers for enterprise customers. You'll receive an invoice via email after each payment."
+      },
+      {
+        "id": "cancel",
+        "title": "How do I cancel my subscription?",
+        "body": "You can cancel your subscription anytime from your account settings. There are no cancellation fees or penalties. Your access will continue until the end of your current billing period."
+      }
+    ],
+    "disabled": [
+      {
+        "id": "item-1",
+        "title": "Can I access my account history?",
+        "body": "Yes, you can view your complete account history including all transactions, plan changes, and support tickets in the Account History section of your dashboard.",
+        "disabled": false
+      },
+      {
+        "id": "item-2",
+        "title": "Premium feature information",
+        "body": "This section contains information about premium features. Upgrade your plan to access this content.",
+        "disabled": true
+      },
+      {
+        "id": "item-3",
+        "title": "How do I update my email address?",
+        "body": "You can update your email address in your account settings. You&apos;ll receive a verification email at your new address to confirm the change.",
+        "disabled": false
+      }
+    ]
+  }
+}

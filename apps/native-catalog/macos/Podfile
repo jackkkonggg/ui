@@ -1,0 +1,18 @@
+require_relative '../node_modules/react-native-macos/scripts/react_native_pods'
+
+platform :macos, '15.0'
+prepare_react_native_project!
+
+target 'VegaCatalog' do
+  pod 'VegaNative', :path => '../node_modules/@jackkkonggg/vega-native'
+  pod 'RNSVG', :path => '../node_modules/react-native-svg'
+  pod 'RNCAsyncStorage', :path => '../node_modules/@react-native-async-storage/async-storage'
+  renderer = '../node_modules/react-native-macos'
+  use_react_native!(:path => renderer, :app_path => File.expand_path('..', __dir__))
+  post_install do |installer|
+    react_native_post_install(installer, renderer)
+    # The storage privacy bundle inherits an SDK minimum older than Xcode supports.
+    resources = installer.pods_project.targets.find { |target| target.name == 'RNCAsyncStorage-RNCAsyncStorage_resources' }
+    resources.build_configurations.each { |config| config.build_settings['MACOSX_DEPLOYMENT_TARGET'] = '15.0' }
+  end
+end

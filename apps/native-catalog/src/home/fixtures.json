@@ -1,0 +1,185 @@
+{
+  "qrRows": [
+    "111111100101101111111",
+    "100000101001001000001",
+    "101110101111101011101",
+    "101110100100001011101",
+    "101110101010101011101",
+    "100000100111001000001",
+    "111111101010101111111",
+    "000000001101000000000",
+    "101011111001111010110",
+    "010100001110010101001",
+    "111010111011101111010",
+    "001101000101000010101",
+    "110111101111010111011",
+    "000000001001010001010",
+    "111111101101111101001",
+    "100000100010001001111",
+    "101110101011101110100",
+    "101110100110100010011",
+    "101110101000111101110",
+    "100000101101000011001",
+    "111111101011101101111"
+  ],
+  "contributions": [
+    {
+      "month": "Dec",
+      "amount": 800
+    },
+    {
+      "month": "Jan",
+      "amount": 1100
+    },
+    {
+      "month": "Feb",
+      "amount": 900
+    },
+    {
+      "month": "Mar",
+      "amount": 1300
+    },
+    {
+      "month": "Apr",
+      "amount": 750
+    }
+  ],
+  "holdings": [
+    {
+      "name": "Vanguard",
+      "shares": "450 Shares",
+      "amount": "$1,842.10",
+      "data": [
+        {
+          "q": "Q1",
+          "value": 380
+        },
+        {
+          "q": "Q2",
+          "value": 420
+        },
+        {
+          "q": "Q3",
+          "value": 390
+        },
+        {
+          "q": "Q4",
+          "value": 652
+        }
+      ]
+    },
+    {
+      "name": "S&P 500 VOO",
+      "shares": "112 Shares",
+      "amount": "$928.40",
+      "data": [
+        {
+          "q": "Q1",
+          "value": 180
+        },
+        {
+          "q": "Q2",
+          "value": 210
+        },
+        {
+          "q": "Q3",
+          "value": 320
+        },
+        {
+          "q": "Q4",
+          "value": 218
+        }
+      ]
+    },
+    {
+      "name": "Apple AAPL",
+      "shares": "85 Shares",
+      "amount": "$340.00",
+      "data": [
+        {
+          "q": "Q1",
+          "value": 60
+        },
+        {
+          "q": "Q2",
+          "value": 70
+        },
+        {
+          "q": "Q3",
+          "value": 120
+        },
+        {
+          "q": "Q4",
+          "value": 90
+        }
+      ]
+    },
+    {
+      "name": "Realty Income",
+      "shares": "320 Shares",
+      "amount": "$1,139.50",
+      "data": [
+        {
+          "q": "Q1",
+          "value": 240
+        },
+        {
+          "q": "Q2",
+          "value": 260
+        },
+        {
+          "q": "Q3",
+          "value": 280
+        },
+        {
+          "q": "Q4",
+          "value": 360
+        }
+      ]
+    }
+  ],
+  "power": [
+    {
+      "hour": "6a",
+      "usage": 1.2
+    },
+    {
+      "hour": "8a",
+      "usage": 2.8
+    },
+    {
+      "hour": "10a",
+      "usage": 3.1
+    },
+    {
+      "hour": "12p",
+      "usage": 2.4
+    },
+    {
+      "hour": "2p",
+      "usage": 3.4
+    },
+    {
+      "hour": "4p",
+      "usage": 2.9
+    },
+    {
+      "hour": "6p",
+      "usage": 3.8
+    },
+    {
+      "hour": "8p",
+      "usage": 3.2
+    }
+  ],
+  "chatTurns": [
+    "I'm building a chat for our app and the scroll behavior is driving me nuts. Every time the AI streams a reply, the whole thread jumps around.",
+    "That's the classic streaming scroll problem. Wrap your message list in `MessageScroller` and turn on `autoScroll` \u2014 the viewport pins to the bottom as tokens arrive, so users always see the latest text land in place.\n\nThe important part: it only auto-scrolls while the reader is already at the bottom. The moment they scroll up to read something earlier, auto-scroll backs off and their position is preserved. You get smooth streaming without fighting the user's intent.",
+    "Okay, but when someone sends a new message the view still feels jarring \u2014 like the whole conversation reloads from the top.",
+    "MessageScrollerItem fixes that with turn anchoring. Set `scrollAnchor` on the turn that should settle near the top instead of blindly snapping to the document bottom.\n\nIt also leaves a small peek of the previous exchange visible above the anchor, so context isn't lost. The reply starts in view without that disorienting jump you get from a plain overflow container.",
+    "And if they've scrolled up to re-read an older answer? I don't want to yank them back down.",
+    "You won't. Auto-scroll only runs when the viewport is already pinned to the bottom, so scrolling up is a deliberate opt-out \u2014 their place in the thread stays put even as new tokens keep arriving below.\n\nWhen there is content they haven't seen yet, `MessageScrollerButton` appears at the bottom of the viewport. One tap jumps them back to the newest message and re-engages auto-scroll. Same pattern as Slack or iMessage: quiet when you're caught up, helpful when you're not.",
+    "Last one \u2014 does this work with assistive tech?",
+    "`MessageScrollerContent` sets `role=\"log\"` and `aria-relevant=\"additions\"` by default, so screen readers announce new messages as they stream in.\n\nThe scroll button is a real `<button>` with an sr-only label, and it's removed from the tab order when you're already at the bottom \u2014 no ghost focus stops."
+  ]
+}

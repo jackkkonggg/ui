@@ -1,12 +1,12 @@
 # Vega design system v2
 
-Ship the web catalog first. Use the public shadcn fork to test Vega in a browser and in an app that installs its components. Start a React Native pilot only after the web acceptance pass and your explicit sign-off.
+Ship the web catalog first. Use the public shadcn fork to test Vega in a browser and in an app that installs its components. Use the Apple catalog to test native behavior against the approved web experience.
 
 > **Web release candidate · December 10, 2026**
 >
 > The fork uses our Vega restyle, Phosphor icons, original Onest, and IBM Plex Mono. The catalog includes 70 upstream charts in seven families, 27 upstream application blocks, and a Vega provider settings block. The new settings example is the first end-to-end workflow to try.
 >
-> The portable token package and settings model are available now. Native components, device testing, and changes to the existing Apple catalog belong to a later milestone.
+> The Apple catalog now includes 67 component pages, 70 chart examples, 28 categorized blocks, six application examples, and shared foundations. Use the live previews and native source to compare the iPhone and macOS implementations with the web reference.
 
 ## Web reference · Install and use settings
 
@@ -86,6 +86,6 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
 12. **Pilot one native settings screen**
 
-    Pick a consuming app and its first device target. Install the packed token package, register Onest and IBM Plex Mono for that platform, and reuse the settings value model. Build native inputs, a selector, and a confirmation sheet against the web behavior checklist. The native host owns persistence, accessibility, focus, touch targets, and system text scaling.
+    Run Typography, Select and Provider Settings in the Apple catalog. Compare its type specimens with the web scale. Choose an option by touch on iPhone and by keyboard on Mac. Edit both settings, cancel, confirm, then relaunch. Install the packed components and token package in a separate consumer and repeat the save flow, including a failed write and retry.
 
-    **Done when** a real device passes edit, cancel, confirm, relaunch, and screen-reader checks. Use those results to decide whether to build more controls or target macOS. Until web sign-off, the native pilot and Apple catalog work stay parked.
+    **Done when** the iPhone and Mac builds pass the settings flow, selected values persist across relaunch, and the package runs in a separate consumer. Check VoiceOver navigation and the workflow on a physical iPhone before approving native adoption.

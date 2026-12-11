@@ -35,6 +35,15 @@ In a project that already has a shadcn `components.json`, add the namespace to i
 }
 ```
 
+## Run the native catalog
+
+The [Apple catalog](apps/native-catalog/README.md) runs the component, chart, block and example galleries on iPhone and macOS from one React Native app. It consumes [Vega Native](packages/vega-native/README.md) and the same tokens as the web catalog.
+
+```sh
+pnpm --filter @vega/native-catalog ios
+pnpm --filter @vega/native-catalog macos
+```
+
 ## Work on the registry
 
 Edit the [component and block sources](apps/v4/registry/bases/ui-sdk), [Vega recipes](apps/v4/registry/styles), and [docs demos](apps/v4/examples/ui-sdk). Rebuild with `pnpm registry:build` to update the preview sources and the [installable JSON](apps/v4/public/r/vega). Run `pnpm test` to verify the catalog and `pnpm build` for a production build.

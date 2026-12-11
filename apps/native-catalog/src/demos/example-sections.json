@@ -1,0 +1,3156 @@
+{
+  "accordion": [
+    {
+      "name": "accordion-basic",
+      "title": "Basic",
+      "prose": "A basic accordion that shows one item at a time. The first item is open by default.",
+      "previewClasses": "*:data-[slot=accordion]:max-w-sm h-[300px]",
+      "align": "start",
+      "hideCode": false
+    },
+    {
+      "name": "accordion-multiple",
+      "title": "Multiple",
+      "prose": "Use the `multiple` prop to allow multiple items to be open at the same time.",
+      "previewClasses": "*:data-[slot=accordion]:max-w-sm h-[450px]",
+      "align": "start",
+      "hideCode": false
+    },
+    {
+      "name": "accordion-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop on `AccordionItem` to disable individual items.",
+      "previewClasses": "*:data-[slot=accordion]:max-w-sm h-[300px]",
+      "align": "start",
+      "hideCode": false
+    },
+    {
+      "name": "accordion-borders",
+      "title": "Borders",
+      "prose": "Add `border` to the `Accordion` and `border-b last:border-b-0` to the `AccordionItem` to add borders to the items.",
+      "previewClasses": "*:data-[slot=accordion]:max-w-sm h-[300px]",
+      "align": "start",
+      "hideCode": false
+    },
+    {
+      "name": "accordion-card",
+      "title": "Card",
+      "prose": "Wrap the `Accordion` in a `Card` component.",
+      "previewClasses": "*:data-[slot=accordion]:max-w-sm h-[435px]",
+      "align": "start",
+      "hideCode": false
+    }
+  ],
+  "alert-dialog": [
+    {
+      "name": "alert-dialog-basic",
+      "title": "Basic",
+      "prose": "A basic alert dialog with a title, description, and cancel and continue buttons.",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-dialog-small",
+      "title": "Small",
+      "prose": "Use the `size=\"sm\"` prop to make the alert dialog smaller.",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-dialog-media",
+      "title": "Media",
+      "prose": "Use the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-dialog-small-media",
+      "title": "Small with Media",
+      "prose": "Use the `size=\"sm\"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-dialog-destructive",
+      "title": "Destructive",
+      "prose": "Use the `AlertDialogAction` component to add a destructive action button to the alert dialog.",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "alert": [
+    {
+      "name": "alert-basic",
+      "title": "Basic",
+      "prose": "A basic alert with an icon, title and description.",
+      "previewClasses": "h-auto sm:h-72 p-6",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-destructive",
+      "title": "Destructive",
+      "prose": "Use `variant=\"destructive\"` to create a destructive alert.",
+      "previewClasses": "h-auto sm:h-72 p-6",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-action",
+      "title": "Action",
+      "prose": "Use `AlertAction` to add a button or other action element to the alert.",
+      "previewClasses": "h-auto sm:h-72 p-6",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "alert-colors",
+      "title": "Custom Colors",
+      "prose": "You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert` component.",
+      "previewClasses": "h-auto sm:h-72 p-6",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "aspect-ratio": [
+    {
+      "name": "aspect-ratio-square",
+      "title": "Square",
+      "prose": "A square aspect ratio component using the `ratio={1 / 1}` prop. This is useful for displaying images in a square format.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "aspect-ratio-portrait",
+      "title": "Portrait",
+      "prose": "A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is useful for displaying images in a portrait format.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "attachment": [
+    {
+      "name": "attachment-image",
+      "title": "Image",
+      "prose": "Set `variant=\"image\"` on `AttachmentMedia` and render an `<img>` inside it. Use `orientation=\"vertical\"` to stack the media above the content.",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "attachment-states",
+      "title": "States",
+      "prose": "Set `state` to reflect the upload lifecycle. `uploading` and `processing` shimmer the title, and `error` switches to a destructive treatment.",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "attachment-sizes",
+      "title": "Sizes",
+      "prose": "Use `size` to switch between `default`, `sm`, and `xs`.",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "attachment-group",
+      "title": "Group",
+      "prose": "Wrap attachments in `AttachmentGroup` to lay them out in a horizontally scrollable, snapping row with an edge fade.",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "attachment-trigger",
+      "title": "Trigger",
+      "prose": "Add an `AttachmentTrigger` to make the whole card open a link or dialog. It fills the card behind the actions, so the actions stay clickable.",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "avatar": [
+    {
+      "name": "avatar-basic",
+      "title": "Basic",
+      "prose": "A basic avatar component with an image and a fallback.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-badge",
+      "title": "Badge",
+      "prose": "Use the `AvatarBadge` component to add a badge to the avatar. The badge is positioned at the bottom right of the avatar.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-badge-icon",
+      "title": "Badge with Icon",
+      "prose": "You can also use an icon inside `<AvatarBadge>`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-group",
+      "title": "Avatar Group",
+      "prose": "Use the `AvatarGroup` component to add a group of avatars.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-group-count",
+      "title": "Avatar Group Count",
+      "prose": "Use `<AvatarGroupCount>` to add a count to the group.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-group-count-icon",
+      "title": "Avatar Group with Icon",
+      "prose": "You can also use an icon inside `<AvatarGroupCount>`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-size",
+      "title": "Sizes",
+      "prose": "Use the `size` prop to change the size of the avatar.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "avatar-dropdown",
+      "title": "Dropdown",
+      "prose": "You can use the `Avatar` component as a trigger for a dropdown menu.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "badge": [
+    {
+      "name": "badge-variants",
+      "title": "Variants",
+      "prose": "Use the `variant` prop to change the variant of the badge.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "badge-icon",
+      "title": "With Icon",
+      "prose": "You can render an icon inside the badge. Use `data-icon=\"inline-start\"` to render the icon on the left and `data-icon=\"inline-end\"` to render the icon on the right.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "badge-spinner",
+      "title": "With Spinner",
+      "prose": "You can render a spinner inside the badge. Remember to add the `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` prop to the spinner.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "badge-link",
+      "title": "Link",
+      "prose": "Use the `render` prop to render a link as a badge.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "badge-colors",
+      "title": "Custom Colors",
+      "prose": "You can customize the colors of a badge by adding custom classes such as `bg-green-50 dark:bg-green-800` to the `Badge` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "breadcrumb": [
+    {
+      "name": "breadcrumb-basic",
+      "title": "Basic",
+      "prose": "A basic breadcrumb with a home link and a components link.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "breadcrumb-separator",
+      "title": "Custom separator",
+      "prose": "Use a custom component as `children` for `<BreadcrumbSeparator />` to create a custom separator.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "breadcrumb-dropdown",
+      "title": "Dropdown",
+      "prose": "You can compose `<BreadcrumbItem />` with a `<DropdownMenu />` to create a dropdown in the breadcrumb.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "breadcrumb-ellipsis",
+      "title": "Collapsed",
+      "prose": "We provide a `<BreadcrumbEllipsis />` component to show a collapsed state when the breadcrumb is too long.",
+      "previewClasses": "p-2",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "breadcrumb-link",
+      "title": "Link component",
+      "prose": "To use a custom link component from your routing library, you can use the `render` prop on `<BreadcrumbLink />`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "bubble": [
+    {
+      "name": "bubble-variants",
+      "title": "Variants",
+      "prose": "Use `variant` to change the visual treatment of the bubble.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-alignment",
+      "title": "Alignment",
+      "prose": "Use `align` on `Bubble` to align the bubble to the start or end of the conversation.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-group-demo",
+      "title": "Bubble Group",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-link-button",
+      "title": "Links and Buttons",
+      "prose": "You can turn a bubble into a link or button by using the `render` prop on `BubbleContent`.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-reactions",
+      "title": "Reactions",
+      "prose": "Use `BubbleReactions` for bubble reactions. You can use it to display reactions or quick action buttons. Use `side` and `align` to position the row — `side=\"top\"` anchors it to the upper edge. Reactions overlap the bubble edge, so leave vertical space between rows — the examples below use a larger `gap` for this reason.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-collapsible",
+      "title": "Show More / Collapsible",
+      "prose": "Long bubble content can be composed with `Collapsible` to allow for a show more or show less interaction. Use the `CollapsibleTrigger` component to trigger the collapsible content.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-tooltip",
+      "title": "Tooltip",
+      "prose": "Wrap a bubble in a `Tooltip` to reveal metadata on hover, such as when a message was read.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "bubble-popover",
+      "title": "Popover",
+      "prose": "Pair a bubble with a `Popover` to surface more information on demand, such as the full error message for a failed action.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "button-group": [
+    {
+      "name": "button-group-orientation",
+      "title": "Orientation",
+      "prose": "Set the `orientation` prop to change the button group layout.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-size",
+      "title": "Size",
+      "prose": "Control the size of buttons using the `size` prop on individual buttons.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-nested",
+      "title": "Nested",
+      "prose": "Nest `<ButtonGroup>` components to create button groups with spacing.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-separator",
+      "title": "Separator",
+      "prose": "The `ButtonGroupSeparator` component visually divides buttons within a group.\n Buttons with variant `outline` do not need a separator since they have a border. For other variants, a separator is recommended to improve the visual hierarchy.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-split",
+      "title": "Split",
+      "prose": "Create a split button group by adding two buttons separated by a `ButtonGroupSeparator`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-input",
+      "title": "Input",
+      "prose": "Wrap an `Input` component with buttons.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-input-group",
+      "title": "Input Group",
+      "prose": "Wrap an `InputGroup` component to create complex input layouts.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-dropdown",
+      "title": "Dropdown Menu",
+      "prose": "Create a split button group with a `DropdownMenu` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-select",
+      "title": "Select",
+      "prose": "Pair with a `Select` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-popover",
+      "title": "Popover",
+      "prose": "Use with a `Popover` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "button": [
+    {
+      "name": "button-size",
+      "title": "Size",
+      "prose": "Use the `size` prop to change the size of the button.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-default",
+      "title": "Default",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-outline",
+      "title": "Outline",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-secondary",
+      "title": "Secondary",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-ghost",
+      "title": "Ghost",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-destructive",
+      "title": "Destructive",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-link",
+      "title": "Link",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-icon",
+      "title": "Icon",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-with-icon",
+      "title": "With Icon",
+      "prose": "Remember to add the `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` attribute to the icon for the correct spacing.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-rounded",
+      "title": "Rounded",
+      "prose": "Use the `rounded-full` class to make the button rounded.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-spinner",
+      "title": "Spinner",
+      "prose": "Render a `<Spinner />` component inside the button to show a loading state. Remember to add the `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` attribute to the spinner for the correct spacing.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-group-demo",
+      "title": "Button Group",
+      "prose": "To create a button group, use the `ButtonGroup` component. See the Button Group documentation for more details.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "button-render",
+      "title": "As Link",
+      "prose": "You can use the `buttonVariants` helper to make a link look like a button.\n **Do not use `<Button render={<a />} nativeButton={false} />` for links.** The ui-sdk `Button` component always applies `role=\"button\"`, which overrides the semantic link role on `<a>` elements. Use `buttonVariants` with a plain `<a>` tag instead.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "calendar": [
+    {
+      "name": "calendar-basic",
+      "title": "Basic",
+      "prose": "",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-caption",
+      "title": "Month and year selectors",
+      "prose": "Use `captionLayout=\"dropdown\"` to select a month and year from the heading.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-range",
+      "title": "Range selection",
+      "prose": "",
+      "previewClasses": "h-[36rem] md:h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-presets",
+      "title": "Presets",
+      "prose": "",
+      "previewClasses": "h-auto min-h-[650px] px-4 sm:px-10",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-time",
+      "title": "Date and time",
+      "prose": "",
+      "previewClasses": "h-[600px]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-booked-dates",
+      "title": "Booked dates",
+      "prose": "",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-custom-days",
+      "title": "Custom cells",
+      "prose": "",
+      "previewClasses": "h-auto min-h-[560px] px-4 sm:px-10",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-week-numbers",
+      "title": "Week numbers",
+      "prose": "",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-hijri",
+      "title": "Persian calendar",
+      "prose": "",
+      "previewClasses": "h-[400px]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "calendar-rtl",
+      "title": "Right-to-left layout",
+      "prose": "",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "card": [
+    {
+      "name": "card-small",
+      "title": "Size",
+      "prose": "Use the `size=\"sm\"` prop to set the size of the card to small. The small size variant uses smaller spacing.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "card-spacing",
+      "title": "Spacing",
+      "prose": "In addition to the `size` prop, you can use the `--card-spacing` CSS variable to control the spacing between sections and the inset of card parts.",
+      "previewClasses": "h-[34rem]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "card-edge-to-edge",
+      "title": "Spacing",
+      "prose": "",
+      "previewClasses": "h-[24rem]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "card-image",
+      "title": "Image",
+      "prose": "Add an image before the card header to create a card with an image.",
+      "previewClasses": "h-[32rem]",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "carousel": [
+    {
+      "name": "carousel-size",
+      "title": "Sizes",
+      "prose": "To set the size of the items, you can use the `basis` utility class on the `<CarouselItem />`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "carousel-spacing",
+      "title": "Spacing",
+      "prose": "To set the spacing between the items, we use a `pl-[VALUE]` utility on the `<CarouselItem />` and a negative `-ml-[VALUE]` on the `<CarouselContent />`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "carousel-orientation",
+      "title": "Orientation",
+      "prose": "Use the `orientation` prop to set the orientation of the carousel.",
+      "previewClasses": "h-[32rem]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "carousel-api",
+      "title": "Controlled page",
+      "prose": "",
+      "previewClasses": "sm:h-[32rem]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "carousel-plugin",
+      "title": "Autoplay",
+      "prose": "Set `defaultPlaying` to start rotation and `interval` to set the delay in milliseconds. Put a `CarouselPlayToggle` before the slides so keyboard users can control rotation. Hover pauses it, keyboard navigation stops it, and visitors who prefer reduced motion can start it manually.",
+      "previewClasses": "sm:h-[32rem]",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "chart": [
+    {
+      "name": "chart-example",
+      "title": "Your First Chart",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "chart-example-grid",
+      "title": "Add a Grid",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "chart-example-axis",
+      "title": "Add an Axis",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "chart-example-tooltip",
+      "title": "Add Tooltip",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "chart-example-legend",
+      "title": "Add Legend",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "chart-tooltip",
+      "title": "Tooltip",
+      "prose": "A chart tooltip contains a label, name, indicator and value. You can use a combination of these to customize your tooltip.",
+      "previewClasses": "h-auto min-h-72 px-4 sm:px-10",
+      "align": "center",
+      "hideCode": true
+    }
+  ],
+  "checkbox": [
+    {
+      "name": "checkbox-invalid",
+      "title": "Invalid State",
+      "prose": "Set `aria-invalid` on the checkbox and `data-invalid` on the field wrapper to show the invalid styles.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "checkbox-basic",
+      "title": "Basic",
+      "prose": "Pair the checkbox with `Field` and `FieldLabel` for proper layout and labeling.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "checkbox-description",
+      "title": "Description",
+      "prose": "Use `FieldContent` and `FieldDescription` for helper text.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "checkbox-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop to prevent interaction and add the `data-disabled` attribute to the `<Field>` component for disabled styles.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "checkbox-group",
+      "title": "Group",
+      "prose": "Use multiple fields to create a checkbox list.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "checkbox-table",
+      "title": "Table",
+      "prose": "",
+      "previewClasses": "p-4 md:p-8",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "code-block": [
+    {
+      "name": "code-block-basic",
+      "title": "Basic",
+      "prose": "Pass a string to `CodeBlockContent`. It renders as one text node, so it stays cheap while output streams.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-header",
+      "title": "Header",
+      "prose": "`CodeBlockHeader` holds a `CodeBlockTitle` and `CodeBlockActions`. `CodeBlockCopyButton` copies its `value`.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-actions",
+      "title": "Actions",
+      "prose": "`CodeBlockActions` holds any number of buttons. For a wrap toggle, keep the state yourself and pass it to `wrap`.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-floating-actions",
+      "title": "Floating Actions",
+      "prose": "Without a header, put `CodeBlockActions` directly inside `CodeBlock`. The actions float at the top end and stay hidden until the block is hovered or focused. They always show on touch screens.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-line-numbers",
+      "title": "Line Numbers",
+      "prose": "Add `lineNumbers` to `CodeBlockContent`. A string child is split into lines, and the numbers are not copied with a selection.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-start-line",
+      "title": "Start Line",
+      "prose": "Set `startLine` to number lines from a given line, for a snippet from the middle of a file. The gutter grows to fit the widest number.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-wrap",
+      "title": "Wrap",
+      "prose": "Long lines scroll by default. Add `wrap` to wrap them, which suits tool output and error messages. To let the reader toggle it, see Actions.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-highlighted-lines",
+      "title": "Highlighted Lines",
+      "prose": "Render each line as a `CodeBlockLine` and set `variant=\"highlighted\"` on the lines to call out.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-diff",
+      "title": "Diff",
+      "prose": "Set `variant=\"added\"` or `variant=\"removed\"` on a `CodeBlockLine`. Each one adds a `+` or `−` marker.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-height",
+      "title": "Height",
+      "prose": "Cap the height with a `max-h-*` class on `CodeBlockContent`. The content scrolls inside the block.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-show-more",
+      "title": "Show More",
+      "prose": "`CodeBlockFooter` is a slot below the content. For Show More, cap the content while it is collapsed and put a ghost `xs` `Button` in the footer.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-show-more-scroll",
+      "title": "Max Height",
+      "prose": "To keep a long block from taking over the page, raise the cap instead of removing it. The expanded content scrolls, and the edges fade as you scroll.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-size",
+      "title": "Size",
+      "prose": "Use `size=\"sm\"` for tool and Trace output. It has tighter padding and `text-xs` text.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-destructive",
+      "title": "Destructive",
+      "prose": "Use `variant=\"destructive\"` for errors and failed output.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-trace",
+      "title": "Trace",
+      "prose": "Put a `CodeBlock` with `size=\"sm\"` in `TraceCollapsibleContent` for tool and terminal output. Add `wrap` and a `max-h-64` class to `CodeBlockContent` so long output wraps and scrolls inside the trace. The block sets its own text color, so `TraceCollapsibleContent` does not mute it.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-tabs",
+      "title": "Tabs",
+      "prose": "Show several files with Tabs, one `CodeBlock` in each `TabsContent`.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-chat",
+      "title": "Message",
+      "prose": "Put a `CodeBlock` between paragraphs inside a Message.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-typeset",
+      "title": "Typeset",
+      "prose": "A `CodeBlock` inside a `typeset` container keeps its own styles and gets the same space above as a paragraph.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-highlighting",
+      "title": "Syntax Highlighting",
+      "prose": "`useHighlightedCode` highlights with Shiki and returns one React node per line for `CodeBlockLine`.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-languages",
+      "title": "Languages",
+      "prose": "Each language loads the first time it is used. Edit the list in `lib/highlighter.tsx`. A language that is not in the list renders as plain text.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-ansi",
+      "title": "Terminal Output",
+      "prose": "Pass `\"ansi\"` as the language to render the colors in terminal output. Without it, escape codes show as text.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-streaming",
+      "title": "Streaming",
+      "prose": "While the code streams, the hook tokenizes only the new lines, starting where the last line left off. Lines that did not change keep the same nodes, so React skips them.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "code-block-markdown",
+      "title": "Markdown",
+      "prose": "Render the message with Streamdown and route fenced code to a `CodeBlock` with `components.code`. Streamdown sets `data-block` on fenced code only, so inline code stays inline.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "collapsible": [
+    {
+      "name": "collapsible-basic",
+      "title": "Basic",
+      "prose": "",
+      "previewClasses": "",
+      "align": "start",
+      "hideCode": false
+    },
+    {
+      "name": "collapsible-settings",
+      "title": "Settings Panel",
+      "prose": "Use a trigger button to reveal additional settings.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "collapsible-file-tree",
+      "title": "File Tree",
+      "prose": "Use nested collapsibles to build a file tree. In a conversation, this is the File Tree pattern.",
+      "previewClasses": "h-[36rem]",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "combobox": [
+    {
+      "name": "combobox-basic",
+      "title": "Basic",
+      "prose": "A simple combobox with a list of frameworks.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-multiple",
+      "title": "Multiple",
+      "prose": "A combobox with multiple selection using `multiple` and `ComboboxChips`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-clear",
+      "title": "Clear Button",
+      "prose": "Use the `showClear` prop to show a clear button.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-groups",
+      "title": "Groups",
+      "prose": "Use `ComboboxGroup` and `ComboboxSeparator` to group items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-custom",
+      "title": "Custom Items",
+      "prose": "You can render a custom component inside `ComboboxItem`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-invalid",
+      "title": "Invalid",
+      "prose": "Use the `aria-invalid` prop to make the combobox invalid.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop to disable the combobox.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-auto-highlight",
+      "title": "Auto Highlight",
+      "prose": "Use the `autoHighlight` prop to automatically highlight the first item on filter.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-popup",
+      "title": "Popup",
+      "prose": "You can trigger the combobox from a button or any other component by using the `render` prop. Move the `ComboboxInput` inside the `ComboboxContent`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "combobox-input-group",
+      "title": "Input Group",
+      "prose": "You can add an addon to the combobox by using the `InputGroupAddon` component inside the `ComboboxInput`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "command": [
+    {
+      "name": "command-basic",
+      "title": "Basic",
+      "prose": "A simple command menu in a dialog.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "command-shortcuts",
+      "title": "Shortcuts",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "command-groups",
+      "title": "Groups",
+      "prose": "A command menu with groups, icons and separators.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "command-scrollable",
+      "title": "Scrollable",
+      "prose": "Scrollable command menu with multiple items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "context-menu": [
+    {
+      "name": "context-menu-basic",
+      "title": "Basic",
+      "prose": "A simple context menu with a few actions.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-submenu",
+      "title": "Submenu",
+      "prose": "Use `ContextMenuSub` to nest secondary actions.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-shortcuts",
+      "title": "Shortcuts",
+      "prose": "Add `ContextMenuShortcut` to show keyboard hints.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-groups",
+      "title": "Groups",
+      "prose": "Group related actions and separate them with dividers.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-icons",
+      "title": "Icons",
+      "prose": "Combine icons with labels for quick scanning.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-checkboxes",
+      "title": "Checkboxes",
+      "prose": "Use `ContextMenuCheckboxItem` for toggles.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-radio",
+      "title": "Radio",
+      "prose": "Use `ContextMenuRadioItem` for exclusive choices.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-destructive",
+      "title": "Destructive",
+      "prose": "Use `variant=\"destructive\"` to style the menu item as destructive.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "context-menu-sides",
+      "title": "Sides",
+      "prose": "Control submenu placement with side and align props.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "date-picker": [
+    {
+      "name": "date-picker-basic",
+      "title": "Basic",
+      "prose": "A basic date picker component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "date-picker-range",
+      "title": "Range Picker",
+      "prose": "A date picker component for selecting a range of dates.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "date-picker-dob",
+      "title": "Date of Birth",
+      "prose": "A date picker component for selecting a date of birth. This component includes a dropdown caption layout for date and month selection.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "date-picker-input",
+      "title": "Input",
+      "prose": "A date picker component with an input field for selecting a date.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "date-picker-time",
+      "title": "Time Picker",
+      "prose": "A date picker component with a time input field for selecting a time.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "date-picker-natural-language",
+      "title": "Natural Language Picker",
+      "prose": "This component uses the `chrono-node` library to parse natural language dates.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "dialog": [
+    {
+      "name": "dialog-close-button",
+      "title": "Custom Close Button",
+      "prose": "Replace the default close control with your own button.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dialog-no-close-button",
+      "title": "No Close Button",
+      "prose": "Use `showCloseButton={false}` to hide the close button.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dialog-sticky-footer",
+      "title": "Sticky Footer",
+      "prose": "Keep actions visible while the content scrolls.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dialog-scrollable-content",
+      "title": "Scrollable Content",
+      "prose": "Long content can scroll while the header stays in view.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "drawer": [
+    {
+      "name": "drawer-sides",
+      "title": "Position",
+      "prose": "Use the `swipeDirection` prop to set the side of the drawer.\n Available options are `up`, `right`, `down`, and `left`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "drawer-swipe-handle",
+      "title": "Swipe Handle",
+      "prose": "Use `showSwipeHandle` on `Drawer` to render a swipe handle.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "drawer-nested",
+      "title": "Nested",
+      "prose": "Open drawers from inside another drawer. Parent drawers stay mounted and stack behind the frontmost drawer.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "drawer-non-modal",
+      "title": "Non Modal",
+      "prose": "Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. A non-modal drawer stays open when you press outside. Set `closeOnOutsidePress` to close it on an outside press. Use `modal=\"trap-focus\"` to keep focus inside the drawer while leaving scroll and pointer interaction unrestricted.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "drawer-snap-points",
+      "title": "Snap Points",
+      "prose": "Use `snapPoints` to snap a drawer to preset heights. Numbers between `0` and `1` represent fractions of the viewport. Numbers greater than `1` are treated as pixel values. String values can use `px`, `rem`, `%`, or `\"content\"` for the drawer’s own size.\n Track the active snap point with the controlled `snapPoint` and `onSnapPointChange` props. At the full snap point, the drawer gets a `data-expanded` attribute you can style with the `data-expanded:` variant.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "drawer-dialog",
+      "title": "Responsive",
+      "prose": "You can combine the `Dialog` and `Drawer` components to create a responsive dialog. This renders a `Dialog` component on desktop and a `Drawer` on mobile.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "dropdown-menu": [
+    {
+      "name": "dropdown-menu-basic",
+      "title": "Basic",
+      "prose": "A basic dropdown menu with labels and separators.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-submenu",
+      "title": "Submenu",
+      "prose": "Use `DropdownMenuSub` to nest secondary actions.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-shortcuts",
+      "title": "Shortcuts",
+      "prose": "Add `DropdownMenuShortcut` to show keyboard hints.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-icons",
+      "title": "Icons",
+      "prose": "Combine icons with labels for quick scanning.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-checkboxes",
+      "title": "Checkboxes",
+      "prose": "Use `DropdownMenuCheckboxItem` for toggles.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-checkboxes-icons",
+      "title": "Checkboxes Icons",
+      "prose": "Add icons to checkbox items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-radio-group",
+      "title": "Radio Group",
+      "prose": "Use `DropdownMenuRadioGroup` for exclusive choices.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-radio-icons",
+      "title": "Radio Icons",
+      "prose": "Show radio options with icons.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-destructive",
+      "title": "Destructive",
+      "prose": "Use `variant=\"destructive\"` for irreversible actions.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-avatar",
+      "title": "Avatar",
+      "prose": "An account switcher dropdown triggered by an avatar.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "dropdown-menu-complex",
+      "title": "Complex",
+      "prose": "A richer example combining groups, icons, and submenus.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "empty": [
+    {
+      "name": "empty-outline",
+      "title": "Outline",
+      "prose": "Use the `border` utility class to create an outline empty state.",
+      "previewClasses": "h-96 p-6 md:p-10",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "empty-background",
+      "title": "Background",
+      "prose": "Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty state.",
+      "previewClasses": "h-96 p-0",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "empty-avatar",
+      "title": "Avatar",
+      "prose": "Use the `EmptyMedia` component to display an avatar in the empty state.",
+      "previewClasses": "h-96 p-0",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "empty-avatar-group",
+      "title": "Avatar Group",
+      "prose": "Use the `EmptyMedia` component to display an avatar group in the empty state.",
+      "previewClasses": "h-96 p-0",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "empty-input-group",
+      "title": "InputGroup",
+      "prose": "You can add an `InputGroup` component to the `EmptyContent` component.",
+      "previewClasses": "h-96 p-0",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "field": [
+    {
+      "name": "field-input",
+      "title": "Input",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-textarea",
+      "title": "Textarea",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-select",
+      "title": "Select",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-slider",
+      "title": "Slider",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-fieldset",
+      "title": "Fieldset",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-checkbox",
+      "title": "Checkbox",
+      "prose": "",
+      "previewClasses": "h-[32rem]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-radio",
+      "title": "Radio",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-switch",
+      "title": "Switch",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-choice-card",
+      "title": "Choice Card",
+      "prose": "Wrap `Field` components inside `FieldLabel` to create selectable field groups. This works with `RadioItem`, `Checkbox` and `Switch` components.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-group",
+      "title": "Field Group",
+      "prose": "Stack `Field` components with `FieldGroup`. Add `FieldSeparator` to divide them.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "field-responsive",
+      "title": "Responsive Layout",
+      "prose": "- **Vertical fields:** Default orientation stacks label, control, and helper text—ideal for mobile-first layouts. - **Horizontal fields:** Set `orientation=\"horizontal\"` on `Field` to align the label and control side-by-side. Pair with `FieldContent` to keep descriptions aligned. - **Responsive fields:** Set `orientation=\"responsive\"` for automatic column layouts inside container-aware parents. Apply `@container/field-group` classes on `FieldGroup` to switch orientations at specific breakpoints.",
+      "previewClasses": "h-[650px] p-6 md:h-[500px] md:p-10",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "hover-card": [
+    {
+      "name": "hover-card-demo",
+      "title": "Basic",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "hover-card-sides",
+      "title": "Sides",
+      "prose": "",
+      "previewClasses": "h-[22rem]",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "input-group": [
+    {
+      "name": "input-group-inline-start",
+      "title": "inline-start",
+      "prose": "Use `align=\"inline-start\"` to position the addon at the start of the input. This is the default.",
+      "previewClasses": "h-48",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-inline-end",
+      "title": "inline-end",
+      "prose": "Use `align=\"inline-end\"` to position the addon at the end of the input.",
+      "previewClasses": "h-48",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-block-start",
+      "title": "block-start",
+      "prose": "Use `align=\"block-start\"` to position the addon above the input.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-block-end",
+      "title": "block-end",
+      "prose": "Use `align=\"block-end\"` to position the addon below the input.",
+      "previewClasses": "h-[26rem]",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-icon",
+      "title": "Icon",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-text",
+      "title": "Text",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-button",
+      "title": "Button",
+      "prose": "",
+      "previewClasses": "h-72",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-kbd",
+      "title": "Kbd",
+      "prose": "",
+      "previewClasses": "h-40",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-dropdown",
+      "title": "Dropdown",
+      "prose": "",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-spinner",
+      "title": "Spinner",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-textarea",
+      "title": "Textarea",
+      "prose": "",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-group-custom",
+      "title": "Custom Input",
+      "prose": "Add the `data-slot=\"input-group-control\"` attribute to your custom input for automatic focus state handling.\n Here's an example of a custom resizable textarea from a third-party library.",
+      "previewClasses": "h-56",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "input-otp": [
+    {
+      "name": "input-otp-pattern",
+      "title": "Pattern",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-separator",
+      "title": "Separator",
+      "prose": "Use the `<InputOTPSeparator />` component to add a separator between input groups.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop to disable the input.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-controlled",
+      "title": "Controlled",
+      "prose": "Use the `value` and `onValueChange` props to control the input value.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-invalid",
+      "title": "Invalid",
+      "prose": "Use `aria-invalid` on the slots to show an error state.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-four-digits",
+      "title": "Four Digits",
+      "prose": "A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` prop.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-alphanumeric",
+      "title": "Alphanumeric",
+      "prose": "Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-otp-form",
+      "title": "Form",
+      "prose": "",
+      "previewClasses": "h-auto min-h-[30rem] px-4 sm:px-10",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "input": [
+    {
+      "name": "input-basic",
+      "title": "Basic",
+      "prose": "",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-field",
+      "title": "Field",
+      "prose": "Use `Field`, `FieldLabel`, and `FieldDescription` to create an input with a label and description.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-fieldgroup",
+      "title": "Field Group",
+      "prose": "Use `FieldGroup` to show multiple `Field` blocks and to build forms.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop to disable the input. To style the disabled state, add the `data-disabled` attribute to the `Field` component.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-invalid",
+      "title": "Invalid",
+      "prose": "Use the `aria-invalid` prop to mark the input as invalid. To style the invalid state, add the `data-invalid` attribute to the `Field` component.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-file",
+      "title": "File",
+      "prose": "Use the `type=\"file\"` prop to create a file input.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-inline",
+      "title": "Inline",
+      "prose": "Use `Field` with `orientation=\"horizontal\"` to create an inline input. Pair with `Button` to create a search input with a button.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-grid",
+      "title": "Grid",
+      "prose": "Use a grid layout to place multiple inputs side by side.",
+      "previewClasses": "p-6",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-required",
+      "title": "Required",
+      "prose": "Use the `required` attribute to indicate required inputs.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-badge",
+      "title": "Badge",
+      "prose": "Use `Badge` in the label to highlight a recommended field.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-input-group",
+      "title": "Input Group",
+      "prose": "To add icons, text, or buttons inside an input, use the `InputGroup` component. See the Input Group component for more examples.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-button-group",
+      "title": "Button Group",
+      "prose": "To add buttons to an input, use the `ButtonGroup` component. See the Button Group component for more examples.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "input-form",
+      "title": "Form",
+      "prose": "A full form example with multiple inputs, a select, and a button.",
+      "previewClasses": "h-[32rem]",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "item": [
+    {
+      "name": "item-variant",
+      "title": "Variant",
+      "prose": "Use the `variant` prop to change the visual style of the item.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-size",
+      "title": "Size",
+      "prose": "Use the `size` prop to change the size of the item. Available sizes are `default`, `sm`, and `xs`.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-icon",
+      "title": "Icon",
+      "prose": "Use `ItemMedia` with `variant=\"icon\"` to display an icon.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-avatar",
+      "title": "Avatar",
+      "prose": "You can use `ItemMedia` with `variant=\"avatar\"` to display an avatar.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-image",
+      "title": "Image",
+      "prose": "Use `ItemMedia` with `variant=\"image\"` to display an image.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-group",
+      "title": "Group",
+      "prose": "Use `ItemGroup` to group related items together.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-header",
+      "title": "Header",
+      "prose": "Use `ItemHeader` to add a header above the item content.",
+      "previewClasses": "h-96",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-link",
+      "title": "Link",
+      "prose": "Use the `render` prop to render the item as a link. The hover and focus states will be applied to the anchor element.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "item-dropdown",
+      "title": "Dropdown",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "kbd": [
+    {
+      "name": "kbd-group",
+      "title": "Group",
+      "prose": "Use the `KbdGroup` component to group keyboard keys together.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "kbd-button",
+      "title": "Button",
+      "prose": "Use the `Kbd` component inside a `Button` component to display a keyboard key inside a button.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "kbd-tooltip",
+      "title": "Tooltip",
+      "prose": "You can use the `Kbd` component inside a `Tooltip` component to display a tooltip with a keyboard key.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "kbd-input-group",
+      "title": "Input Group",
+      "prose": "You can use the `Kbd` component inside a `InputGroupAddon` component to display a keyboard key inside an input group.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "label": [
+    {
+      "name": "field-demo",
+      "title": "Label in Field",
+      "prose": "",
+      "previewClasses": "h-auto min-h-[44rem] px-4 sm:px-10",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "marker": [
+    {
+      "name": "marker-variants",
+      "title": "Variants",
+      "prose": "Use `variant` to switch between an inline marker, bordered row, and labeled separator.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "marker-status",
+      "title": "Status",
+      "prose": "Set `role=\"status\"` and include a `Spinner` for streaming or in-progress markers so updates are announced.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "marker-shimmer",
+      "title": "Shimmer",
+      "prose": "Add the `shimmer` utility class to `MarkerContent` for an animated streaming-text effect. The utility ships with the `shadcn` package — see the shimmer docs for installation.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "marker-separator",
+      "title": "Separator",
+      "prose": "Use the `separator` variant for labeled dividers, such as dates or section breaks, in a conversation. A Checkpoint is a separator with a button that restores the thread to that point.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "marker-border",
+      "title": "Border",
+      "prose": "Use the `border` variant for status rows that should keep the default marker alignment while separating the next row.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "marker-icon",
+      "title": "With Icon",
+      "prose": "Use `MarkerIcon` to render an icon alongside the content. Use `flex-col` to stack the icon above the content.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "marker-link-button",
+      "title": "Links and Buttons",
+      "prose": "Turn a marker into a link or button with the `render` prop on `Marker`.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "menubar": [
+    {
+      "name": "menubar-checkbox",
+      "title": "Checkbox",
+      "prose": "Use `MenubarCheckboxItem` for toggleable options.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "menubar-radio",
+      "title": "Radio",
+      "prose": "Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "menubar-submenu",
+      "title": "Submenu",
+      "prose": "Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "menubar-icons",
+      "title": "With Icons",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "message-scroller": [
+    {
+      "name": "message-scroller-anchoring",
+      "title": "Anchoring Turns",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-scroller-group-chat",
+      "title": "Group Chat",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-scroller-previous-context",
+      "title": "Keeping Context Visible",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-scroller-streaming",
+      "title": "Following the Live Edge",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-scroller-opening-position",
+      "title": "Opening Saved Threads",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": true
+    },
+    {
+      "name": "message-scroller-load-history",
+      "title": "Loading Earlier Messages",
+      "prose": "Loading earlier messages should not move the conversation the reader is already looking at. When older rows are prepended above the current transcript, `MessageScrollerViewport` preserves the visible row so the reader stays in the same place while history loads above them.\n This is enabled by default through `preserveScrollOnPrepend`.",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-scroller-animation",
+      "title": "Animating New Messages",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-scroller-commands",
+      "title": "Jumping to Messages",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": true
+    },
+    {
+      "name": "message-scroller-visibility",
+      "title": "Tracking the Reader's Position",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": true
+    },
+    {
+      "name": "message-scroller-scrollable",
+      "title": "Reading Scroll State",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "message": [
+    {
+      "name": "message-avatar",
+      "title": "Avatar",
+      "prose": "Use `MessageAvatar` to render an avatar next to the message. Set `align=\"end\"` on the message to align the avatar to the end of the message.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-group",
+      "title": "Group",
+      "prose": "Use `MessageGroup` to stack consecutive messages from the same sender. Render an empty `MessageAvatar` on the earlier messages to keep them aligned with the avatar on the last one.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-header-footer",
+      "title": "Header and Footer",
+      "prose": "Use `MessageHeader` for a sender name and `MessageFooter` for metadata such as a delivery or read status.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-actions",
+      "title": "Actions",
+      "prose": "Place message-level actions in `MessageFooter`, such as copy, retry, or feedback buttons.",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "message-attachment",
+      "title": "Attachment",
+      "prose": "",
+      "previewClasses": "h-auto theme-blue",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "pagination": [
+    {
+      "name": "pagination-simple",
+      "title": "Simple",
+      "prose": "A simple pagination with only page numbers.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "pagination-icons-only",
+      "title": "Icons Only",
+      "prose": "Use just the previous and next buttons without page numbers. This is useful for data tables with a rows per page selector.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "popover": [
+    {
+      "name": "popover-basic",
+      "title": "Basic",
+      "prose": "A simple popover with a header, title, and description.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "popover-alignments",
+      "title": "Align",
+      "prose": "Use the `align` prop on `PopoverContent` to control the horizontal alignment.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "popover-form",
+      "title": "With Form",
+      "prose": "A popover with form fields inside.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "progress": [
+    {
+      "name": "progress-label",
+      "title": "Label",
+      "prose": "Use `ProgressLabel` and `ProgressValue` to add a label and value display.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "progress-controlled",
+      "title": "Controlled",
+      "prose": "A progress bar that can be controlled by a slider.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "questionnaire": [
+    {
+      "name": "questionnaire-multiple",
+      "title": "Multiple Selection",
+      "prose": "Use `multiple` for an item that accepts more than one fixed answer.",
+      "previewClasses": "min-h-[420px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-freeform",
+      "title": "Freeform Answer",
+      "prose": "Compose `QuestionnaireInput` with fixed choices when the user can provide another answer.",
+      "previewClasses": "min-h-[420px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-skip",
+      "title": "Explicit Skip",
+      "prose": "Add `QuestionnaireSkip` when an optional item may be intentionally left unanswered.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-shortcuts",
+      "title": "Shortcuts",
+      "prose": "Assign a letter or number key to each answer with `shortcuts`.",
+      "previewClasses": "min-h-[480px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-validation",
+      "title": "Custom Validation",
+      "prose": "Combine controlled navigation with an external schema such as Zod to return to an invalid item and present its error.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-controlled",
+      "title": "Controlled",
+      "prose": "Control the active item from host state, such as returning to an invalid step.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-resume",
+      "title": "Resume",
+      "prose": "Restore a saved active item and default answers, then reset changes back to that saved state.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-conditional",
+      "title": "Conditional Items",
+      "prose": "Disable items that do not apply to the user's earlier answers.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-navigation-state",
+      "title": "Navigation State",
+      "prose": "Read item status to opt into disabled navigation and custom action styling.",
+      "previewClasses": "min-h-[480px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-progress",
+      "title": "Custom Progress",
+      "prose": "Use the Progress render state to build a custom progress indicator.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-animated",
+      "title": "Animated Items",
+      "prose": "Animate the active item while keeping progress and navigation stationary.",
+      "previewClasses": "min-h-[520px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-card",
+      "title": "Card",
+      "prose": "Compose Questionnaire with Card slots while keeping the question title and description semantic.",
+      "previewClasses": "min-h-[560px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    },
+    {
+      "name": "questionnaire-dialog",
+      "title": "Dialog",
+      "prose": "Compose Questionnaire inside a Dialog while keeping cancellation and dismissal host-owned.",
+      "previewClasses": "min-h-[320px] p-4 sm:p-8",
+      "align": "end",
+      "hideCode": false
+    }
+  ],
+  "radio-group": [
+    {
+      "name": "radio-group-description",
+      "title": "Description",
+      "prose": "Radio group items with a description using the `Field` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "radio-group-choice-card",
+      "title": "Choice Card",
+      "prose": "Use `FieldLabel` to wrap the entire `Field` for a clickable card-style selection.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "radio-group-fieldset",
+      "title": "Fieldset",
+      "prose": "Use `FieldSet` and `FieldLegend` to group radio items with a label and description.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "radio-group-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop on `RadioGroup` to disable all items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "radio-group-invalid",
+      "title": "Invalid",
+      "prose": "Use `aria-invalid` on `RadioGroupItem` and `data-invalid` on `Field` to show validation errors.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "resizable": [
+    {
+      "name": "resizable-vertical",
+      "title": "Vertical",
+      "prose": "Use `orientation=\"vertical\"` for vertical resizing.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "resizable-handle",
+      "title": "Handle",
+      "prose": "Use the `withHandle` prop on `ResizableHandle` to show a visible handle.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "scroll-area": [
+    {
+      "name": "scroll-area-horizontal-demo",
+      "title": "Horizontal",
+      "prose": "Use `ScrollBar` with `orientation=\"horizontal\"` for horizontal scrolling.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "select": [
+    {
+      "name": "select-align-item",
+      "title": "Align Item With Trigger",
+      "prose": "`SelectContent` opens 4px below the trigger, aligned to its starting edge, and flips above when space is limited. Both grouped and ungrouped options have a 4px inset. Set `alignItemWithTrigger` to place the selected option over the trigger when space and input method allow.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "select-groups",
+      "title": "Groups",
+      "prose": "Use `SelectGroup`, `SelectLabel`, and `SelectSeparator` to organize items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "select-scrollable",
+      "title": "Scrollable",
+      "prose": "A select with many items that scrolls.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "select-disabled",
+      "title": "Disabled",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "select-invalid",
+      "title": "Invalid",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "separator": [
+    {
+      "name": "separator-vertical",
+      "title": "Vertical",
+      "prose": "Use `orientation=\"vertical\"` for a vertical separator.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "separator-menu",
+      "title": "Menu",
+      "prose": "Vertical separators between menu items with descriptions.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "separator-list",
+      "title": "List",
+      "prose": "Horizontal separators between list items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "sheet": [
+    {
+      "name": "sheet-side",
+      "title": "Side",
+      "prose": "Use the `side` prop on `SheetContent` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "sheet-no-close-button",
+      "title": "No Close Button",
+      "prose": "Use `showCloseButton={false}` on `SheetContent` to hide the close button.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "skeleton": [
+    {
+      "name": "skeleton-avatar",
+      "title": "Avatar",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "skeleton-card",
+      "title": "Card",
+      "prose": "",
+      "previewClasses": "h-80",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "skeleton-text",
+      "title": "Text",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "skeleton-form",
+      "title": "Form",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "skeleton-table",
+      "title": "Table",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "slider": [
+    {
+      "name": "slider-range",
+      "title": "Range",
+      "prose": "Use an array with two values for a range slider.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "slider-multiple",
+      "title": "Multiple Thumbs",
+      "prose": "Use an array with multiple values for multiple thumbs.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "slider-vertical",
+      "title": "Vertical",
+      "prose": "Use `orientation=\"vertical\"` for a vertical slider.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "slider-controlled",
+      "title": "Controlled",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "slider-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop to disable the slider.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "sonner": [
+    {
+      "name": "sonner-types",
+      "title": "Types",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "sonner-description",
+      "title": "Description",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "sonner-position",
+      "title": "Position",
+      "prose": "Use the `position` prop to change the position of the toast.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "spinner": [
+    {
+      "name": "spinner-custom",
+      "title": "Customization",
+      "prose": "You can replace the default spinner icon with any other icon by editing the `Spinner` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "spinner-size",
+      "title": "Size",
+      "prose": "Use the `size-*` utility class to change the size of the spinner.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "spinner-button",
+      "title": "Button",
+      "prose": "Add a spinner to a button to indicate a loading state. Place the `<Spinner />` before the label with `data-icon=\"inline-start\"` for a start position, or after the label with `data-icon=\"inline-end\"` for an end position.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "spinner-badge",
+      "title": "Badge",
+      "prose": "Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon=\"inline-start\"` for a start position, or after the label with `data-icon=\"inline-end\"` for an end position.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "spinner-input-group",
+      "title": "Input Group",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "spinner-empty",
+      "title": "Empty",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "switch": [
+    {
+      "name": "switch-description",
+      "title": "Description",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "switch-choice-card",
+      "title": "Choice Card",
+      "prose": "Card-style selection where `FieldLabel` wraps the entire `Field` for a clickable card pattern.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "switch-disabled",
+      "title": "Disabled",
+      "prose": "Add the `disabled` prop to the `Switch` component to disable the switch. Add the `data-disabled` prop to the `Field` component for styling.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "switch-invalid",
+      "title": "Invalid",
+      "prose": "Add the `aria-invalid` prop to the `Switch` component to indicate an invalid state. Add the `data-invalid` prop to the `Field` component for styling.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "switch-sizes",
+      "title": "Size",
+      "prose": "Use the `size` prop to change the size of the switch.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "table": [
+    {
+      "name": "table-footer",
+      "title": "Footer",
+      "prose": "Use the `<TableFooter />` component to add a footer to the table.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "table-actions",
+      "title": "Actions",
+      "prose": "A table showing actions for each row using a `<DropdownMenu />` component.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "textarea": [
+    {
+      "name": "textarea-field",
+      "title": "Field",
+      "prose": "Use `Field`, `FieldLabel`, and `FieldDescription` to create a textarea with a label and description.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "textarea-disabled",
+      "title": "Disabled",
+      "prose": "Use the `disabled` prop to disable the textarea. To style the disabled state, add the `data-disabled` attribute to the `Field` component.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "textarea-invalid",
+      "title": "Invalid",
+      "prose": "Use the `aria-invalid` prop to mark the textarea as invalid. To style the invalid state, add the `data-invalid` attribute to the `Field` component.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "textarea-button",
+      "title": "Button",
+      "prose": "Pair with `Button` to create a textarea with a submit button.",
+      "previewClasses": "*:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "toast": [
+    {
+      "name": "toast-types",
+      "title": "Types",
+      "prose": "Set the `type` option to render a status icon. The built-in renderer recognizes `success`, `info`, `warning`, `error`, and `loading`.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toast-promise",
+      "title": "Promise",
+      "prose": "Use `toast.promise` to update one toast as an asynchronous task moves through loading, success, and error states.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "toggle-group": [
+    {
+      "name": "toggle-group-outline",
+      "title": "Outline",
+      "prose": "Use `variant=\"outline\"` for an outline style.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-group-sizes",
+      "title": "Size",
+      "prose": "Use the `size` prop to change the size of the toggle group.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-group-spacing",
+      "title": "Spacing",
+      "prose": "Use `spacing` to add spacing between toggle group items.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-group-vertical",
+      "title": "Vertical",
+      "prose": "Use `orientation=\"vertical\"` for vertical toggle groups.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-group-disabled",
+      "title": "Disabled",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-group-font-weight-selector",
+      "title": "Custom",
+      "prose": "A custom toggle group example.",
+      "previewClasses": "*:data-[slot=field]:max-w-xs",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "toggle": [
+    {
+      "name": "toggle-outline",
+      "title": "Outline",
+      "prose": "Use `variant=\"outline\"` for an outline style.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-text",
+      "title": "With Text",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-sizes",
+      "title": "Size",
+      "prose": "Use the `size` prop to change the size of the toggle.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "toggle-disabled",
+      "title": "Disabled",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "tooltip": [
+    {
+      "name": "tooltip-sides",
+      "title": "Side",
+      "prose": "Use the `side` prop to change the position of the tooltip.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "tooltip-keyboard",
+      "title": "With Keyboard Shortcut",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "tooltip-disabled",
+      "title": "Disabled Button",
+      "prose": "Show a tooltip on a disabled button by wrapping it with a span.",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "trace": [
+    {
+      "name": "trace-static",
+      "title": "Trace Line",
+      "prose": "Use a `TraceLine` on its own for a step with no detail to show. It reads as plain text.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-status",
+      "title": "Status",
+      "prose": "Set `status` on `TraceLine` when a step is running, has failed or hasn't started yet.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-description",
+      "title": "Description",
+      "prose": "Put secondary text such as a diff stat, a duration or a count in a `TraceDescription` after the `TraceTitle`. It does not truncate.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-collapsible",
+      "title": "Collapsible",
+      "prose": "Wrap the line in a `TraceCollapsible` to show more detail when it expands. Put the `TraceLine` inside `TraceCollapsibleTrigger` and the detail in `TraceCollapsibleContent`.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-open",
+      "title": "Open State",
+      "prose": "Rows start closed. Use `defaultOpen` on `TraceCollapsible` to start open, or `open` with `onOpenChange` to control a row.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-link",
+      "title": "Link",
+      "prose": "Wrap the `TraceLine` in an anchor. For a new tab, use an arrow-up-right icon and sr-only \"(opens in a new tab)\".",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-dialog",
+      "title": "Dialog",
+      "prose": "Wrap the `TraceLine` in the dialog's trigger. The dialog owns its open state, Escape and focus return.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-sheet",
+      "title": "Sheet",
+      "prose": "The same shape as the dialog. Drawer and Popover work the same way.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-group",
+      "title": "Group",
+      "prose": "Put rows that sit next to each other in a `Trace`. It also styles any trigger or link that wraps a `TraceLine`.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-sources",
+      "title": "Sources",
+      "prose": "A collapsible row whose detail is a `Trace` of link rows.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-steps",
+      "title": "Chain of Thought",
+      "prose": "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-commit",
+      "title": "Commit",
+      "prose": "A commit is a collapsible row with a line for each changed file. Say what changed in the title, Added, Edited or Deleted, and put the line counts in the description. Each file opens its diff in a Sheet.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-turn",
+      "title": "Whole Turn",
+      "prose": "Three levels: the turn, a summary, and the rows. Text between steps sits between two `Trace` lists.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-thinking",
+      "title": "Reasoning",
+      "prose": "Render a `reasoning` part from the AI SDK. The row is a `TraceLine` until the first text arrives. See Open State.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "trace-tool-calls",
+      "title": "Tool",
+      "prose": "Render tool parts from the AI SDK. Map the tool part as in Tool.",
+      "previewClasses": "h-auto",
+      "align": "center",
+      "hideCode": false
+    }
+  ],
+  "typography": [
+    {
+      "name": "typography-h1",
+      "title": "h1",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-h2",
+      "title": "h2",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-h3",
+      "title": "h3",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-h4",
+      "title": "h4",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-p",
+      "title": "p",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-blockquote",
+      "title": "blockquote",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-table",
+      "title": "table",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-list",
+      "title": "list",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-inline-code",
+      "title": "Inline code",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-lead",
+      "title": "Lead",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-large",
+      "title": "Large",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-small",
+      "title": "Small",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    },
+    {
+      "name": "typography-muted",
+      "title": "Muted",
+      "prose": "",
+      "previewClasses": "",
+      "align": "center",
+      "hideCode": false
+    }
+  ]
+}

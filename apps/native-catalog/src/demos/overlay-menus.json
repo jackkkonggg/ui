@@ -1,0 +1,976 @@
+{
+  "dropdown-menu-basic": [
+    {
+      "label": "Open",
+      "items": [
+        {
+          "label": "Profile",
+          "group": "My Account"
+        },
+        {
+          "label": "Billing",
+          "group": "My Account"
+        },
+        {
+          "label": "Settings",
+          "group": "My Account"
+        },
+        {
+          "label": "GitHub",
+          "group": "#1"
+        },
+        {
+          "label": "Support",
+          "group": "#1"
+        },
+        {
+          "label": "API",
+          "group": "#1",
+          "disabled": true
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-submenu": [
+    {
+      "label": "Open",
+      "items": [
+        {
+          "label": "Team"
+        },
+        {
+          "label": "Invite users",
+          "children": [
+            {
+              "label": "Email"
+            },
+            {
+              "label": "Message"
+            },
+            {
+              "label": "More options",
+              "children": [
+                {
+                  "label": "Calendly"
+                },
+                {
+                  "label": "Slack"
+                },
+                {
+                  "label": "Webhook",
+                  "group": "#1"
+                }
+              ]
+            },
+            {
+              "label": "Advanced...",
+              "group": "#2"
+            }
+          ]
+        },
+        {
+          "label": "New Team",
+          "shortcut": "⌘+T"
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-shortcuts": [
+    {
+      "label": "Open",
+      "items": [
+        {
+          "label": "Profile",
+          "group": "My Account",
+          "shortcut": "⇧⌘P"
+        },
+        {
+          "label": "Billing",
+          "group": "My Account",
+          "shortcut": "⌘B"
+        },
+        {
+          "label": "Settings",
+          "group": "My Account",
+          "shortcut": "⌘S"
+        },
+        {
+          "label": "Log out",
+          "group": "#1",
+          "shortcut": "⇧⌘Q"
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-icons": [
+    {
+      "label": "Open",
+      "items": [
+        {
+          "label": "Profile",
+          "icon": "User"
+        },
+        {
+          "label": "Billing",
+          "icon": "CreditCard"
+        },
+        {
+          "label": "Settings",
+          "icon": "Gear"
+        },
+        {
+          "label": "Log out",
+          "group": "#1",
+          "icon": "SignOut",
+          "destructive": true
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-checkboxes": [
+    {
+      "label": "Open",
+      "width": 160,
+      "items": [
+        {
+          "label": "Status Bar",
+          "group": "Appearance",
+          "binding": "showStatusBar",
+          "checked": true
+        },
+        {
+          "label": "Activity Bar",
+          "group": "Appearance",
+          "disabled": true,
+          "binding": "showActivityBar",
+          "checked": false
+        },
+        {
+          "label": "Panel",
+          "group": "Appearance",
+          "binding": "showPanel",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-checkboxes-icons": [
+    {
+      "label": "Notifications",
+      "width": 192,
+      "items": [
+        {
+          "label": "Email notifications",
+          "group": "Notification Preferences",
+          "icon": "Envelope",
+          "binding": "notifications.email",
+          "checked": true
+        },
+        {
+          "label": "SMS notifications",
+          "group": "Notification Preferences",
+          "icon": "ChatCircle",
+          "binding": "notifications.sms",
+          "checked": false
+        },
+        {
+          "label": "Push notifications",
+          "group": "Notification Preferences",
+          "icon": "Bell",
+          "binding": "notifications.push",
+          "checked": true
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-radio-group": [
+    {
+      "label": "Open",
+      "width": 128,
+      "items": [
+        {
+          "label": "Top",
+          "group": "Panel Position",
+          "radio": "position",
+          "checked": false
+        },
+        {
+          "label": "Bottom",
+          "group": "Panel Position",
+          "radio": "position",
+          "checked": true
+        },
+        {
+          "label": "Right",
+          "group": "Panel Position",
+          "radio": "position",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-radio-icons": [
+    {
+      "label": "Payment Method",
+      "width": 224,
+      "items": [
+        {
+          "label": "Credit Card",
+          "group": "Select Payment Method",
+          "icon": "CreditCard",
+          "radio": "paymentMethod",
+          "checked": true
+        },
+        {
+          "label": "PayPal",
+          "group": "Select Payment Method",
+          "icon": "Wallet",
+          "radio": "paymentMethod",
+          "checked": false
+        },
+        {
+          "label": "Bank Transfer",
+          "group": "Select Payment Method",
+          "icon": "Bank",
+          "radio": "paymentMethod",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-destructive": [
+    {
+      "label": "Actions",
+      "items": [
+        {
+          "label": "Edit",
+          "icon": "Pencil"
+        },
+        {
+          "label": "Share",
+          "icon": "Share"
+        },
+        {
+          "label": "Delete",
+          "group": "#1",
+          "icon": "Trash",
+          "destructive": true
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-avatar": [
+    {
+      "label": "Open account menu",
+      "align": "end",
+      "items": [
+        {
+          "label": "Account",
+          "icon": "CheckCircle"
+        },
+        {
+          "label": "Billing",
+          "icon": "CreditCard"
+        },
+        {
+          "label": "Notifications",
+          "icon": "Bell"
+        },
+        {
+          "label": "Sign Out",
+          "group": "#1",
+          "icon": "SignOut"
+        }
+      ]
+    }
+  ],
+  "dropdown-menu-complex": [
+    {
+      "label": "Complex Menu",
+      "width": 176,
+      "items": [
+        {
+          "label": "New File",
+          "group": "File",
+          "icon": "File",
+          "shortcut": "⌘N"
+        },
+        {
+          "label": "New Folder",
+          "group": "File",
+          "icon": "Folder",
+          "shortcut": "⇧⌘N"
+        },
+        {
+          "label": "Open Recent",
+          "group": "File",
+          "icon": "FolderOpen",
+          "children": [
+            {
+              "label": "Project Alpha",
+              "group": "Recent Projects",
+              "icon": "FileCode"
+            },
+            {
+              "label": "Project Beta",
+              "group": "Recent Projects",
+              "icon": "FileCode"
+            },
+            {
+              "label": "More Projects",
+              "group": "Recent Projects",
+              "icon": "DotsThreeOutline",
+              "children": [
+                {
+                  "label": "Project Gamma",
+                  "icon": "FileCode"
+                },
+                {
+                  "label": "Project Delta",
+                  "icon": "FileCode"
+                }
+              ]
+            },
+            {
+              "label": "Browse...",
+              "group": "#1",
+              "icon": "MagnifyingGlass"
+            }
+          ]
+        },
+        {
+          "label": "Save",
+          "group": "#2",
+          "icon": "FloppyDisk",
+          "shortcut": "⌘S"
+        },
+        {
+          "label": "Export",
+          "group": "#2",
+          "icon": "Download",
+          "shortcut": "⇧⌘E"
+        },
+        {
+          "label": "Show Sidebar",
+          "group": "View",
+          "icon": "Eye",
+          "binding": "notifications.email",
+          "checked": true
+        },
+        {
+          "label": "Show Status Bar",
+          "group": "View",
+          "icon": "Layout",
+          "binding": "notifications.sms",
+          "checked": false
+        },
+        {
+          "label": "Theme",
+          "group": "View",
+          "icon": "Palette",
+          "children": [
+            {
+              "label": "Light",
+              "group": "Appearance",
+              "icon": "Sun",
+              "radio": "theme",
+              "checked": true
+            },
+            {
+              "label": "Dark",
+              "group": "Appearance",
+              "icon": "Moon",
+              "radio": "theme",
+              "checked": false
+            },
+            {
+              "label": "System",
+              "group": "Appearance",
+              "icon": "Monitor",
+              "radio": "theme",
+              "checked": false
+            }
+          ]
+        },
+        {
+          "label": "Profile",
+          "group": "Account",
+          "icon": "User",
+          "shortcut": "⇧⌘P"
+        },
+        {
+          "label": "Billing",
+          "group": "Account",
+          "icon": "CreditCard"
+        },
+        {
+          "label": "Settings",
+          "group": "Account",
+          "icon": "Gear",
+          "children": [
+            {
+              "label": "Keyboard Shortcuts",
+              "group": "Preferences",
+              "icon": "Keyboard"
+            },
+            {
+              "label": "Language",
+              "group": "Preferences",
+              "icon": "Translate"
+            },
+            {
+              "label": "Notifications",
+              "group": "Preferences",
+              "icon": "Bell",
+              "children": [
+                {
+                  "label": "Push Notifications",
+                  "group": "Notification Types",
+                  "icon": "Bell",
+                  "binding": "notifications.push",
+                  "checked": true
+                },
+                {
+                  "label": "Email Notifications",
+                  "group": "Notification Types",
+                  "icon": "Envelope",
+                  "binding": "notifications.email",
+                  "checked": true
+                }
+              ]
+            },
+            {
+              "label": "Privacy & Security",
+              "group": "#5",
+              "icon": "Shield"
+            }
+          ]
+        },
+        {
+          "label": "Help & Support",
+          "group": "#6",
+          "icon": "Question"
+        },
+        {
+          "label": "Documentation",
+          "group": "#6",
+          "icon": "FileText"
+        },
+        {
+          "label": "Sign Out",
+          "group": "#7",
+          "icon": "SignOut",
+          "shortcut": "⇧⌘Q",
+          "destructive": true
+        }
+      ]
+    }
+  ],
+  "context-menu-basic": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Back"
+        },
+        {
+          "label": "Forward",
+          "disabled": true
+        },
+        {
+          "label": "Reload"
+        }
+      ]
+    }
+  ],
+  "context-menu-submenu": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Copy",
+          "shortcut": "⌘C"
+        },
+        {
+          "label": "Cut",
+          "shortcut": "⌘X"
+        },
+        {
+          "label": "More Tools",
+          "children": [
+            {
+              "label": "Save Page..."
+            },
+            {
+              "label": "Create Shortcut..."
+            },
+            {
+              "label": "Name Window..."
+            },
+            {
+              "label": "Developer Tools",
+              "group": "#1"
+            },
+            {
+              "label": "Delete",
+              "group": "#2",
+              "destructive": true
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "context-menu-shortcuts": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Back",
+          "shortcut": "⌘["
+        },
+        {
+          "label": "Forward",
+          "shortcut": "⌘]",
+          "disabled": true
+        },
+        {
+          "label": "Reload",
+          "shortcut": "⌘R"
+        },
+        {
+          "label": "Save",
+          "group": "#1",
+          "shortcut": "⌘S"
+        },
+        {
+          "label": "Save As...",
+          "group": "#1",
+          "shortcut": "⇧⌘S"
+        }
+      ]
+    }
+  ],
+  "context-menu-groups": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "New File",
+          "group": "File",
+          "shortcut": "⌘N"
+        },
+        {
+          "label": "Open File",
+          "group": "File",
+          "shortcut": "⌘O"
+        },
+        {
+          "label": "Save",
+          "group": "File",
+          "shortcut": "⌘S"
+        },
+        {
+          "label": "Undo",
+          "group": "Edit",
+          "shortcut": "⌘Z"
+        },
+        {
+          "label": "Redo",
+          "group": "Edit",
+          "shortcut": "⇧⌘Z"
+        },
+        {
+          "label": "Cut",
+          "group": "#2",
+          "shortcut": "⌘X"
+        },
+        {
+          "label": "Copy",
+          "group": "#2",
+          "shortcut": "⌘C"
+        },
+        {
+          "label": "Paste",
+          "group": "#2",
+          "shortcut": "⌘V"
+        },
+        {
+          "label": "Delete",
+          "group": "#3",
+          "shortcut": "⌫",
+          "destructive": true
+        }
+      ]
+    }
+  ],
+  "context-menu-icons": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Copy",
+          "icon": "Copy"
+        },
+        {
+          "label": "Cut",
+          "icon": "Scissors"
+        },
+        {
+          "label": "Paste",
+          "icon": "Clipboard"
+        },
+        {
+          "label": "Delete",
+          "group": "#1",
+          "icon": "Trash",
+          "destructive": true
+        }
+      ]
+    }
+  ],
+  "context-menu-checkboxes": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Show Bookmarks Bar",
+          "checked": true
+        },
+        {
+          "label": "Show Full URLs",
+          "checked": false
+        },
+        {
+          "label": "Show Developer Tools",
+          "checked": true
+        }
+      ]
+    }
+  ],
+  "context-menu-radio": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Pedro Duarte",
+          "group": "People",
+          "radio": "user",
+          "checked": true
+        },
+        {
+          "label": "Colm Tuite",
+          "group": "People",
+          "radio": "user",
+          "checked": false
+        },
+        {
+          "label": "Light",
+          "group": "Theme",
+          "radio": "theme",
+          "checked": true
+        },
+        {
+          "label": "Dark",
+          "group": "Theme",
+          "radio": "theme",
+          "checked": false
+        },
+        {
+          "label": "System",
+          "group": "Theme",
+          "radio": "theme",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "context-menu-destructive": [
+    {
+      "label": "Right click here",
+      "items": [
+        {
+          "label": "Edit",
+          "icon": "Pencil"
+        },
+        {
+          "label": "Share",
+          "icon": "Share"
+        },
+        {
+          "label": "Delete",
+          "group": "#1",
+          "icon": "Trash",
+          "destructive": true
+        }
+      ]
+    }
+  ],
+  "context-menu-sides": [
+    {
+      "label": "Right click (top)",
+      "side": "top",
+      "items": [
+        {
+          "label": "Back"
+        },
+        {
+          "label": "Forward"
+        },
+        {
+          "label": "Reload"
+        }
+      ]
+    },
+    {
+      "label": "Right click (right)",
+      "side": "right",
+      "items": [
+        {
+          "label": "Back"
+        },
+        {
+          "label": "Forward"
+        },
+        {
+          "label": "Reload"
+        }
+      ]
+    },
+    {
+      "label": "Right click (bottom)",
+      "side": "bottom",
+      "items": [
+        {
+          "label": "Back"
+        },
+        {
+          "label": "Forward"
+        },
+        {
+          "label": "Reload"
+        }
+      ]
+    },
+    {
+      "label": "Right click (left)",
+      "side": "left",
+      "items": [
+        {
+          "label": "Back"
+        },
+        {
+          "label": "Forward"
+        },
+        {
+          "label": "Reload"
+        }
+      ]
+    }
+  ],
+  "menubar-checkbox": [
+    {
+      "label": "View",
+      "width": 256,
+      "items": [
+        {
+          "label": "Always Show Bookmarks Bar",
+          "checked": false
+        },
+        {
+          "label": "Always Show Full URLs",
+          "checked": true
+        },
+        {
+          "label": "Reload",
+          "group": "#1",
+          "shortcut": "⌘R",
+          "inset": true
+        },
+        {
+          "label": "Force Reload",
+          "group": "#1",
+          "shortcut": "⇧⌘R",
+          "disabled": true,
+          "inset": true
+        }
+      ]
+    },
+    {
+      "label": "Format",
+      "items": [
+        {
+          "label": "Strikethrough",
+          "checked": true
+        },
+        {
+          "label": "Code",
+          "checked": false
+        },
+        {
+          "label": "Superscript",
+          "checked": false
+        }
+      ]
+    }
+  ],
+  "menubar-radio": [
+    {
+      "label": "Profiles",
+      "items": [
+        {
+          "label": "Andy",
+          "radio": "user",
+          "checked": false
+        },
+        {
+          "label": "Benoit",
+          "radio": "user",
+          "checked": true
+        },
+        {
+          "label": "Luis",
+          "radio": "user",
+          "checked": false
+        },
+        {
+          "label": "Edit...",
+          "group": "#1",
+          "inset": true
+        },
+        {
+          "label": "Add Profile...",
+          "group": "#1",
+          "inset": true
+        }
+      ]
+    },
+    {
+      "label": "Theme",
+      "items": [
+        {
+          "label": "Light",
+          "radio": "theme",
+          "checked": false
+        },
+        {
+          "label": "Dark",
+          "radio": "theme",
+          "checked": false
+        },
+        {
+          "label": "System",
+          "radio": "theme",
+          "checked": true
+        }
+      ]
+    }
+  ],
+  "menubar-submenu": [
+    {
+      "label": "File",
+      "items": [
+        {
+          "label": "Share",
+          "children": [
+            {
+              "label": "Email link"
+            },
+            {
+              "label": "Messages"
+            },
+            {
+              "label": "Notes"
+            }
+          ]
+        },
+        {
+          "label": "Print...",
+          "group": "#1",
+          "shortcut": "⌘P"
+        }
+      ]
+    },
+    {
+      "label": "Edit",
+      "items": [
+        {
+          "label": "Undo",
+          "shortcut": "⌘Z"
+        },
+        {
+          "label": "Redo",
+          "shortcut": "⇧⌘Z"
+        },
+        {
+          "label": "Find",
+          "group": "#2",
+          "children": [
+            {
+              "label": "Find..."
+            },
+            {
+              "label": "Find Next"
+            },
+            {
+              "label": "Find Previous"
+            }
+          ]
+        },
+        {
+          "label": "Cut",
+          "group": "#3"
+        },
+        {
+          "label": "Copy",
+          "group": "#3"
+        },
+        {
+          "label": "Paste",
+          "group": "#3"
+        }
+      ]
+    }
+  ],
+  "menubar-icons": [
+    {
+      "label": "File",
+      "items": [
+        {
+          "label": "New File",
+          "icon": "File",
+          "shortcut": "⌘N"
+        },
+        {
+          "label": "Open Folder",
+          "icon": "Folder"
+        },
+        {
+          "label": "Save",
+          "group": "#1",
+          "icon": "FloppyDisk",
+          "shortcut": "⌘S"
+        }
+      ]
+    },
+    {
+      "label": "More",
+      "items": [
+        {
+          "label": "Settings",
+          "icon": "Gear"
+        },
+        {
+          "label": "Help",
+          "icon": "Question"
+        },
+        {
+          "label": "Delete",
+          "group": "#2",
+          "icon": "Trash",
+          "destructive": true
+        }
+      ]
+    }
+  ]
+}

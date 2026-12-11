@@ -1,0 +1,282 @@
+import { useState } from "react"
+import { Table, Text, usePalette } from "@jackkkonggg/vega-native"
+import { radii } from "@jackkkonggg/vega-tokens"
+import { View } from "react-native"
+
+import { CodeLine } from "./article-code"
+import { foundationLink, type Page } from "./catalog-model"
+import documents from "./foundation-docs.json"
+
+type FoundationSlug = keyof typeof documents
+type Open = (page: Page) => void
+
+export function isFoundationArticle(slug: string): slug is FoundationSlug {
+  return Object.hasOwn(documents, slug)
+}
+
+export function foundationMarkdown(slug: FoundationSlug) {
+  const { title, description, blocks } = documents[slug]
+  return ["# " + title, description, ...blocks].join("\n\n")
+}
+
+function Prose({
+  children,
+  open,
+  compact = false,
+}: {
+  children: string
+  open: Open
+  compact?: boolean
+}) {
+  const p = usePalette()
+  const fontSize = compact ? 14 : 15
+  const lineHeight = compact ? 22 : 25
+  const tokens = children.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
+  const links = [...children.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]
+  const text = (
+    <Text
+      accessible={links.length ? false : undefined}
+      style={{ fontSize, lineHeight }}
+    >
+      {tokens.map((token, i) => {
+        if (token.startsWith("`"))
+          return (
+            <Text
+              key={i}
+              type="metadata"
+              style={{
+                fontSize: fontSize - 1,
+                lineHeight,
+                backgroundColor: p.muted,
+              }}
+            >
+              {token.slice(1, -1)}
+            </Text>
+          )
+        if (token.startsWith("**"))
+          return (
+            <Text key={i} type="body-strong" style={{ fontSize, lineHeight }}>
+              {token.slice(2, -2)}
+            </Text>
+          )
+        const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
+        if (link) {
+          const destination = foundationLink(link[2])
+          if (destination)
+            return (
+              <Text
+                key={i}
+                accessibilityRole="link"
+                onPress={() => open(destination)}
+                style={{
+                  fontSize,
+                  lineHeight,
+                  textDecorationLine: "underline",
+                }}
+              >
+                {link[1]}
+              </Text>
+            )
+        }
+        return token
+      })}
+    </Text>
+  )
+  if (!links.length) return text
+  return (
+    <View
+      accessible
+      accessibilityRole="text"
+      accessibilityLabel={children
+        .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+        .replace(/\*\*|`/g, "")}
+      accessibilityActions={links.map(([, name, path]) => ({
+        name: path,
+        label: name,
+      }))}
+      onAccessibilityAction={(event) => {
+        const target = foundationLink(event.nativeEvent.actionName)
+        if (target) open(target)
+      }}
+    >
+      {text}
+    </View>
+  )
+}
+
+function ArticleTable({ block, open }: { block: string; open: Open }) {
+  const rows = block.split("\n").map((line) =>
+    line
+      .slice(1, -1)
+      .split("|")
+      .map((cell) => cell.trim())
+  )
+  const [headers, , ...body] = rows
+  const widths: Record<string, number> = {
+    Role: 70,
+    Default: 65,
+    Class: 105,
+    "Used for": 190,
+    Variable: 175,
+    "What you’re showing": 180,
+    "Web role": 190,
+    Example: 120,
+  }
+  return (
+    <Table
+      columns={headers.map((key) => ({
+        key,
+        label: key,
+        width: widths[key],
+        render: (row) => (
+          <Prose compact open={open}>
+            {String(row.cells[key])}
+          </Prose>
+        ),
+      }))}
+      rows={body.map((row, i) => ({
+        id: String(i),
+        cells: Object.fromEntries(headers.map((header, j) => [header, row[j]])),
+      }))}
+    />
+  )
+}
+
+function Swatches() {
+  const p = usePalette()
+  const [width, setWidth] = useState(0)
+  const surfaces = [
+    ["Background", p.background, p.foreground],
+    ["Card", p.card, p["card-foreground"]],
+    ["Muted", p.muted, p["muted-foreground"]],
+    ["Primary", p.primary, p["primary-foreground"]],
+  ] as const
+  const columns = width >= 480 ? 4 : 2
+  return (
+    <View
+      onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
+      style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}
+    >
+      {surfaces.map(([label, backgroundColor, color]) => (
+        <View
+          key={label}
+          style={{
+            width: width ? (width - (columns - 1) * 8) / columns : "45%",
+            borderColor: p.border,
+            borderWidth: 1,
+            borderRadius: radii.md,
+            paddingHorizontal: 12,
+            paddingVertical: 16,
+            backgroundColor,
+          }}
+        >
+          <Text type="body-sm" style={{ color }}>
+            {label}
+          </Text>
+        </View>
+      ))}
+    </View>
+  )
+}
+
+function TypeSample() {
+  const p = usePalette()
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        flexWrap: "wrap",
+        alignItems: "baseline",
+        columnGap: 24,
+        rowGap: 12,
+        backgroundColor: p.card,
+        borderColor: p.border,
+        borderWidth: 1,
+        borderRadius: radii.lg,
+        paddingHorizontal: 16,
+        paddingVertical: 12,
+      }}
+    >
+      <Text type="tag">On dark</Text>
+      <Text type="reading">Stereo</Text>
+      <Text type="metadata">2h 46min</Text>
+    </View>
+  )
+}
+
+export function FoundationArticle({
+  slug,
+  open,
+}: {
+  slug: FoundationSlug
+  open: Open
+}) {
+  return (
+    <View style={{ gap: 16 }}>
+      {documents[slug].blocks.map((block, index) => {
+        if (block.startsWith("## "))
+          return (
+            <Text
+              key={index}
+              type="heading"
+              accessibilityRole="header"
+              style={{
+                marginTop: 12,
+                fontSize: 19,
+                lineHeight: 26,
+                fontWeight: "600",
+              }}
+            >
+              {block.slice(3)}
+            </Text>
+          )
+        if (block.startsWith("|"))
+          return <ArticleTable key={index} block={block} open={open} />
+        if (block.startsWith("```"))
+          return (
+            <CodeLine
+              key={index}
+              name={slug + "-snippet-" + (index + 1)}
+              text={block.split("\n").slice(1, -1).join("\n")}
+            />
+          )
+        if (block.startsWith("<div "))
+          return block.includes("bg-background") ? (
+            <Swatches key={index} />
+          ) : (
+            <TypeSample key={index} />
+          )
+        if (block.startsWith("- "))
+          return (
+            <View key={index} style={{ gap: 6, paddingLeft: 6 }}>
+              {block.split("\n").map((line, i) => (
+                <View
+                  key={i}
+                  style={{
+                    flexDirection: "row",
+                    alignItems: "flex-start",
+                    gap: 10,
+                  }}
+                >
+                  <Text
+                    accessible={false}
+                    style={{ fontSize: 15, lineHeight: 25 }}
+                  >
+                    •
+                  </Text>
+                  <View style={{ flex: 1 }}>
+                    <Prose open={open}>{line.slice(2)}</Prose>
+                  </View>
+                </View>
+              ))}
+            </View>
+          )
+        return (
+          <Prose key={index} open={open}>
+            {block}
+          </Prose>
+        )
+      })}
+    </View>
+  )
+}

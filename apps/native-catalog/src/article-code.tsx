@@ -1,0 +1,90 @@
+import { useEffect, useState } from "react"
+import { Action, ChoiceMark, ScrollFadeView, Text, usePalette } from "@jackkkonggg/vega-native"
+import { radii } from "@jackkkonggg/vega-tokens"
+import { Clipboard, View } from "react-native"
+
+import { Glyph } from "./galleries/glyph"
+
+export function CopyGlyph({
+  copied,
+  size = 15,
+  color,
+}: {
+  copied: boolean
+  size?: number
+  color?: string
+}) {
+  return (
+    <View
+      accessible={false}
+      pointerEvents="none"
+      style={{ width: size, height: size }}
+    >
+      <ChoiceMark selected={!copied} smallScale={0.72}>
+        <Glyph name="Copy" size={size} color={color} />
+      </ChoiceMark>
+      <View style={{ position: "absolute", inset: 0 }}>
+        <ChoiceMark selected={copied} smallScale={0.72}>
+          <Glyph name="Check" size={size} color={color} />
+        </ChoiceMark>
+      </View>
+    </View>
+  )
+}
+export function CopyButton({ text, name }: { text: string; name: string }) {
+  const p = usePalette()
+  const [copied, setCopied] = useState(false)
+  useEffect(() => {
+    if (!copied) return
+    const reset = setTimeout(() => setCopied(false), 1600)
+    return () => clearTimeout(reset)
+  }, [copied, text])
+  return (
+    <Action
+      testID={"copy-" + name}
+      accessibilityLabel={copied ? "Copied " + name : "Copy " + name}
+      onPress={() => {
+        Clipboard.setString(text)
+        setCopied(true)
+      }}
+      style={{
+        width: 28,
+        minHeight: 28,
+        justifyContent: "center",
+        paddingHorizontal: 0,
+        paddingVertical: 0,
+      }}
+    >
+      <CopyGlyph copied={copied} color={p["muted-foreground"]} />
+    </Action>
+  )
+}
+
+export function CodeLine({ text, name }: { text: string; name: string }) {
+  const p = usePalette()
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        alignItems: "flex-start",
+        gap: 6,
+        padding: 12,
+        borderWidth: 1,
+        borderColor: p.border,
+        backgroundColor: p.card,
+        borderRadius: radii.lg,
+      }}
+    >
+      <ScrollFadeView fadeStart={false} fadeEnd={false} horizontal style={{ flex: 1 }}>
+        <Text
+          selectable
+          type="metadata"
+          style={{ fontSize: 13, lineHeight: 21 }}
+        >
+          {text}
+        </Text>
+      </ScrollFadeView>
+      <CopyButton text={text} name={name} />
+    </View>
+  )
+}

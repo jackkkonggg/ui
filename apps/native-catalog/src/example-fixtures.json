@@ -1,0 +1,651 @@
+{
+  "articles": [
+    {
+      "title": "The Future of Sustainable Architecture",
+      "wordProgress": "1.4k / 2.6k words",
+      "author": "Elena Rostova",
+      "issue": "Summer 2024",
+      "status": "in-revision",
+      "statusLabel": "In revision",
+      "progress": 45
+    },
+    {
+      "title": "Brutalism's Second Act",
+      "wordProgress": "2.1k / 2.5k words",
+      "author": "Marcus Chen",
+      "issue": "Summer 2024",
+      "status": "final-edit",
+      "statusLabel": "Final edit",
+      "progress": 90
+    },
+    {
+      "title": "The Typography of Public Spaces",
+      "wordProgress": "0.5k / 1.5k words",
+      "author": "Sarah Jenkins",
+      "issue": "Autumn 2024",
+      "status": "drafting",
+      "statusLabel": "Drafting",
+      "progress": 20
+    },
+    {
+      "title": "Rethinking Urban Canopies",
+      "wordProgress": "1.8k / 1.8k words",
+      "author": "David O'Connor",
+      "issue": "Summer 2024",
+      "status": "published",
+      "statusLabel": "Published",
+      "progress": 100
+    },
+    {
+      "title": "Light, Glass, and the Modern Museum",
+      "wordProgress": "1.2k / 2.0k words",
+      "author": "Amara Osei",
+      "issue": "Autumn 2024",
+      "status": "in-revision",
+      "statusLabel": "In revision",
+      "progress": 55
+    },
+    {
+      "title": "Concrete Utopias: Housing in the 21st Century",
+      "wordProgress": "3.0k / 3.0k words",
+      "author": "Tomás Herrera",
+      "issue": "Summer 2024",
+      "status": "published",
+      "statusLabel": "Published",
+      "progress": 100
+    },
+    {
+      "title": "Designing for Silence",
+      "wordProgress": "0.8k / 2.2k words",
+      "author": "Ingrid Solberg",
+      "issue": "Winter 2024",
+      "status": "drafting",
+      "statusLabel": "Drafting",
+      "progress": 30
+    },
+    {
+      "title": "The Invisible Infrastructure of Cities",
+      "wordProgress": "2.4k / 2.8k words",
+      "author": "James Whitfield",
+      "issue": "Autumn 2024",
+      "status": "final-edit",
+      "statusLabel": "Final edit",
+      "progress": 85
+    }
+  ],
+  "assets": [
+    {
+      "id": "1",
+      "name": "brutalism-facade-01.jpg",
+      "date": "Oct 24",
+      "size": "4.2 MB",
+      "type": "JPEG",
+      "dimensions": "4000 × 3000",
+      "uploadedBy": "Marcus Chen",
+      "uploadedByInitials": "MC",
+      "uploadedOn": "Oct 24, 2024",
+      "tags": [
+        "architecture",
+        "brutalism",
+        "exterior",
+        "summer-issue"
+      ],
+      "usedIn": [
+        {
+          "title": "Brutalism's Second Act",
+          "role": "Cover Image"
+        },
+        {
+          "title": "Autumn Sartorial Code",
+          "role": "Inline Gallery"
+        }
+      ]
+    },
+    {
+      "id": "2",
+      "name": "brutalism-interior-raw.jpg",
+      "date": "Oct 24",
+      "size": "3.8 MB",
+      "type": "JPEG",
+      "dimensions": "3800 × 2850",
+      "uploadedBy": "Marcus Chen",
+      "uploadedByInitials": "MC",
+      "uploadedOn": "Oct 24, 2024",
+      "tags": [
+        "architecture",
+        "brutalism",
+        "interior"
+      ],
+      "usedIn": [
+        {
+          "title": "Brutalism's Second Act",
+          "role": "Inline Gallery"
+        }
+      ]
+    },
+    {
+      "id": "3",
+      "name": "seattle-living-building-diagram.png",
+      "date": "Oct 22",
+      "size": "1.1 MB",
+      "type": "PNG",
+      "dimensions": "2000 × 1500",
+      "uploadedBy": "Sarah Jenkins",
+      "uploadedByInitials": "SJ",
+      "uploadedOn": "Oct 22, 2024",
+      "tags": [
+        "diagram",
+        "sustainability",
+        "seattle"
+      ],
+      "usedIn": [
+        {
+          "title": "The Future of Sustainable Architecture",
+          "role": "Diagram"
+        }
+      ]
+    },
+    {
+      "id": "4",
+      "name": "interview-sofia-coppola-clip1.mp4",
+      "date": "Oct 18",
+      "size": "45.0 MB",
+      "type": "MP4",
+      "dimensions": "1920 × 1080",
+      "duration": "0:45",
+      "uploadedBy": "Emma Ross",
+      "uploadedByInitials": "ER",
+      "uploadedOn": "Oct 18, 2024",
+      "tags": [
+        "video",
+        "interview",
+        "film"
+      ],
+      "usedIn": [
+        {
+          "title": "The Aesthetics of Isolation",
+          "role": "Featured Video"
+        }
+      ]
+    },
+    {
+      "id": "5",
+      "name": "kyoto-kilns-pottery-detail.jpg",
+      "date": "Oct 15",
+      "size": "5.6 MB",
+      "type": "JPEG",
+      "dimensions": "4500 × 3000",
+      "uploadedBy": "Marcus Chen",
+      "uploadedByInitials": "MC",
+      "uploadedOn": "Oct 15, 2024",
+      "tags": [
+        "ceramics",
+        "kyoto",
+        "craft"
+      ],
+      "usedIn": [
+        {
+          "title": "Kyoto's Oldest Kilns",
+          "role": "Hero Image"
+        }
+      ]
+    },
+    {
+      "id": "6",
+      "name": "copenhagen-design-week-street.jpg",
+      "date": "Oct 12",
+      "size": "3.2 MB",
+      "type": "JPEG",
+      "dimensions": "3600 × 2400",
+      "uploadedBy": "Noah Bennett",
+      "uploadedByInitials": "NB",
+      "uploadedOn": "Oct 12, 2024",
+      "tags": [
+        "copenhagen",
+        "design-week",
+        "street"
+      ],
+      "usedIn": [
+        {
+          "title": "Field Notes from Copenhagen",
+          "role": "Inline Gallery"
+        }
+      ]
+    },
+    {
+      "id": "7",
+      "name": "minimalist-chair-render.webp",
+      "date": "Oct 10",
+      "size": "0.8 MB",
+      "type": "WEBP",
+      "dimensions": "2400 × 1600",
+      "uploadedBy": "Claire Duval",
+      "uploadedByInitials": "CD",
+      "uploadedOn": "Oct 10, 2024",
+      "tags": [
+        "furniture",
+        "minimalism",
+        "render"
+      ],
+      "usedIn": [
+        {
+          "title": "The New Vanguard",
+          "role": "Product Shot"
+        }
+      ]
+    },
+    {
+      "id": "8",
+      "name": "autumn-issue-style-guide.pdf",
+      "date": "Oct 05",
+      "size": "12.4 MB",
+      "type": "PDF",
+      "dimensions": "N/A",
+      "uploadedBy": "Emma Ross",
+      "uploadedByInitials": "ER",
+      "uploadedOn": "Oct 05, 2024",
+      "tags": [
+        "guidelines",
+        "internal",
+        "autumn"
+      ],
+      "usedIn": [
+        {
+          "title": "Autumn Issue 2024",
+          "role": "Reference"
+        }
+      ]
+    },
+    {
+      "id": "9",
+      "name": "milan-lighting-studio-visit.jpg",
+      "date": "Oct 09",
+      "size": "6.1 MB",
+      "type": "JPEG",
+      "dimensions": "5200 × 3466",
+      "uploadedBy": "Claire Duval",
+      "uploadedByInitials": "CD",
+      "uploadedOn": "Oct 09, 2024",
+      "tags": [
+        "milan",
+        "lighting",
+        "studio"
+      ],
+      "usedIn": [
+        {
+          "title": "Milan's Most Elusive Lighting Designer",
+          "role": "Hero Image"
+        }
+      ]
+    },
+    {
+      "id": "10",
+      "name": "lisbon-culinary-scene-raw.webp",
+      "date": "Oct 14",
+      "size": "2.4 MB",
+      "type": "WEBP",
+      "dimensions": "3000 × 2000",
+      "uploadedBy": "Amara Iqbal",
+      "uploadedByInitials": "AI",
+      "uploadedOn": "Oct 14, 2024",
+      "tags": [
+        "lisbon",
+        "food",
+        "editorial"
+      ],
+      "usedIn": [
+        {
+          "title": "Lisbon's Quiet Culinary Renaissance",
+          "role": "Inline Gallery"
+        }
+      ]
+    },
+    {
+      "id": "11",
+      "name": "print-magazine-covers-mo...",
+      "date": "Sep 26",
+      "size": "8.9 MB",
+      "type": "PNG",
+      "dimensions": "3200 × 2400",
+      "uploadedBy": "Mina Okafor",
+      "uploadedByInitials": "MO",
+      "uploadedOn": "Sep 26, 2024",
+      "tags": [
+        "print",
+        "magazine",
+        "covers"
+      ],
+      "usedIn": [
+        {
+          "title": "The Return of Print",
+          "role": "Cover Image"
+        }
+      ]
+    },
+    {
+      "id": "12",
+      "name": "avant-garde-furniture-trailer.mp4",
+      "date": "Sep 30",
+      "size": "78.2 MB",
+      "type": "MP4",
+      "dimensions": "3840 × 2160",
+      "duration": "1:12",
+      "uploadedBy": "Tommy Rhodes",
+      "uploadedByInitials": "TR",
+      "uploadedOn": "Sep 30, 2024",
+      "tags": [
+        "video",
+        "furniture",
+        "trailer"
+      ],
+      "usedIn": [
+        {
+          "title": "Collecting the New Avant-Garde",
+          "role": "Featured Video"
+        }
+      ]
+    }
+  ],
+  "metrics": [
+    {
+      "label": "Total visitors",
+      "value": "248.5k",
+      "comparison": "12.4%",
+      "change": "vs last period",
+      "trend": "up"
+    },
+    {
+      "label": "Unique readers",
+      "value": "182.1k",
+      "comparison": "8.7%",
+      "change": "vs last period",
+      "trend": "up"
+    },
+    {
+      "label": "Avg. time on page",
+      "value": "3m 42s",
+      "comparison": "1.2%",
+      "change": "vs last period",
+      "trend": "down"
+    },
+    {
+      "label": "Bounce rate",
+      "value": "42.8%",
+      "comparison": "3.5%",
+      "change": "vs last period",
+      "trend": "down"
+    }
+  ],
+  "traffic": [
+    {
+      "date": "2025-10-01",
+      "views": 2600,
+      "unique": 1600
+    },
+    {
+      "date": "2025-10-04",
+      "views": 4500,
+      "unique": 3000
+    },
+    {
+      "date": "2025-10-08",
+      "views": 3500,
+      "unique": 2500
+    },
+    {
+      "date": "2025-10-10",
+      "views": 6400,
+      "unique": 4500
+    },
+    {
+      "date": "2025-10-13",
+      "views": 5400,
+      "unique": 4000
+    },
+    {
+      "date": "2025-10-15",
+      "views": 8300,
+      "unique": 6500
+    },
+    {
+      "date": "2025-10-17",
+      "views": 7400,
+      "unique": 6000
+    },
+    {
+      "date": "2025-10-18",
+      "views": 9240,
+      "unique": 7105
+    },
+    {
+      "date": "2025-10-22",
+      "views": 7700,
+      "unique": 6400
+    },
+    {
+      "date": "2025-10-26",
+      "views": 8800,
+      "unique": 7000
+    },
+    {
+      "date": "2025-10-29",
+      "views": 9800,
+      "unique": 8400
+    }
+  ],
+  "demographics": [
+    {
+      "age": "18 - 24",
+      "percentage": 22
+    },
+    {
+      "age": "25 - 34",
+      "percentage": 64
+    },
+    {
+      "age": "35 - 44",
+      "percentage": 12
+    },
+    {
+      "age": "45+",
+      "percentage": 2
+    }
+  ],
+  "topEditorials": [
+    {
+      "title": "The New Vanguard of Minimalist Architecture",
+      "author": "Elena Rostova",
+      "published": "2025-10-12",
+      "views": 45200,
+      "seconds": 255,
+      "shares": 524
+    },
+    {
+      "title": "Autumn Sartorial Code: Deconstructed Classics",
+      "author": "Julian Vance",
+      "published": "2025-10-05",
+      "views": 38900,
+      "seconds": 222,
+      "shares": 701
+    },
+    {
+      "title": "Interview: Director Sofia Coppola on The Aesthetics of Isolation",
+      "author": "Marcus Trent",
+      "published": "2025-09-28",
+      "views": 31400,
+      "seconds": 380,
+      "shares": 348
+    },
+    {
+      "title": "Sourcing Ceramics from Kyoto's Oldest Kilns",
+      "author": "Sarah Lin",
+      "published": "2025-10-18",
+      "views": 22100,
+      "seconds": 175,
+      "shares": 802
+    },
+    {
+      "title": "Field Notes from Copenhagen Design Week",
+      "author": "Noah Bennett",
+      "published": "2025-10-21",
+      "views": 19700,
+      "seconds": 198,
+      "shares": 281
+    },
+    {
+      "title": "A Studio Visit with Milan's Most Elusive Lighting Designer",
+      "author": "Claire Duval",
+      "published": "2025-10-09",
+      "views": 17400,
+      "seconds": 242,
+      "shares": 410
+    },
+    {
+      "title": "Collecting the New Avant-Garde in Contemporary Furniture",
+      "author": "Tommy Rhodes",
+      "published": "2025-09-30",
+      "views": 15900,
+      "seconds": 216,
+      "shares": 256
+    },
+    {
+      "title": "Inside Lisbon's Quiet Culinary Renaissance",
+      "author": "Amara Iqbal",
+      "published": "2025-10-14",
+      "views": 14200,
+      "seconds": 308,
+      "shares": 493
+    },
+    {
+      "title": "Why Slow Interiors Are Defining the Next Luxury Wave",
+      "author": "Henry Vale",
+      "published": "2025-10-03",
+      "views": 12700,
+      "seconds": 191,
+      "shares": 193
+    },
+    {
+      "title": "The Return of Print: Independent Magazine Covers to Watch",
+      "author": "Mina Okafor",
+      "published": "2025-09-26",
+      "views": 11300,
+      "seconds": 169,
+      "shares": 307
+    }
+  ],
+  "milestones": [
+    {
+      "name": "Outline & Commissioning",
+      "complete": true
+    },
+    {
+      "name": "First Draft Submitted",
+      "complete": true
+    },
+    {
+      "name": "Review & Revisions",
+      "complete": false,
+      "note": "Waiting on editor"
+    },
+    {
+      "name": "Final Copy Edit",
+      "complete": false
+    },
+    {
+      "name": "Art Direction & Layout",
+      "complete": false
+    }
+  ],
+  "issues": [
+    {
+      "label": "Spring Issue 2024",
+      "value": "spring-2024"
+    },
+    {
+      "label": "Summer Issue 2024",
+      "value": "summer-2024"
+    },
+    {
+      "label": "Autumn Issue 2024",
+      "value": "autumn-2024"
+    },
+    {
+      "label": "Winter Issue 2024",
+      "value": "winter-2024"
+    }
+  ],
+  "presets": [
+    {
+      "id": "9cb0e66a-9937-465d-a188-2c4c4ae2401f",
+      "name": "Grammatical Standard English"
+    },
+    {
+      "id": "61eb0e32-2391-4cd3-adc3-66efe09bc0b7",
+      "name": "Summarize for a 2nd grader"
+    },
+    {
+      "id": "a4e1fa51-f4ce-4e45-892c-224030a00bdd",
+      "name": "Text to command"
+    },
+    {
+      "id": "cc198b13-4933-43aa-977e-dcd95fa30770",
+      "name": "Q&A"
+    },
+    {
+      "id": "adfa95be-a575-45fd-a9ef-ea45386c64de",
+      "name": "English to other languages"
+    },
+    {
+      "id": "c569a06a-0bd6-43a7-adf9-bf68c09e7a79",
+      "name": "Parse unstructured data"
+    },
+    {
+      "id": "15ccc0d7-f37a-4f0a-8163-a37e162877dc",
+      "name": "Classification"
+    },
+    {
+      "id": "4641ef41-1c0f-421d-b4b2-70fe431081f3",
+      "name": "Natural language to Python"
+    },
+    {
+      "id": "48d34082-72f3-4a1b-a14d-f15aca4f57a0",
+      "name": "Explain code"
+    },
+    {
+      "id": "dfd42fd5-0394-4810-92c6-cc907d3bfd1a",
+      "name": "Chat"
+    }
+  ],
+  "models": [
+    {
+      "id": "c305f976-8e38-42b1-9fb7-d21b2e34f0da",
+      "name": "text-davinci-003",
+      "type": "GPT-3"
+    },
+    {
+      "id": "464a47c3-7ab5-44d7-b669-f9cb5a9e8465",
+      "name": "text-curie-001",
+      "type": "GPT-3"
+    },
+    {
+      "id": "ac0797b0-7e31-43b6-a494-da7e2ab43445",
+      "name": "text-babbage-001",
+      "type": "GPT-3"
+    },
+    {
+      "id": "be638fb1-973b-4471-a49c-290325085802",
+      "name": "text-ada-001",
+      "type": "GPT-3"
+    },
+    {
+      "id": "b43c0ea9-5ad4-456a-ae29-26cd77b6d0fb",
+      "name": "code-davinci-002",
+      "type": "Codex"
+    },
+    {
+      "id": "bbd57291-4622-4a21-9eed-dd6bd786fdd1",
+      "name": "code-cushman-001",
+      "type": "Codex"
+    }
+  ]
+}

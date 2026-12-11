@@ -1,0 +1,161 @@
+{
+  "textFeatures": [
+    {
+      "tag": "kern",
+      "name": "Kerning",
+      "description": "Tightens the gaps between pairs like AV and AT so the word looks evenly spaced.",
+      "sample": "AVATAR",
+      "defaultOn": true
+    },
+    {
+      "tag": "calt",
+      "name": "Contextual letterforms",
+      "description": "Changes a letter’s shape to fit its neighbors. In tattoo, the foot of each t curls upward.",
+      "sample": "tattoo",
+      "defaultOn": true
+    },
+    {
+      "tag": "case",
+      "name": "Uppercase punctuation",
+      "description": "Raises dashes and colons to align with capital letters. Watch the dashes beside LIVE.",
+      "sample": "— LIVE —",
+      "defaultOn": false
+    },
+    {
+      "tag": "sups",
+      "name": "Superscript digits",
+      "description": "Raises and shrinks the digits 2 and 3 for square and cubic units. Other digits stay on the baseline.",
+      "sample": "m2 · m3",
+      "defaultOn": false
+    },
+    {
+      "tag": "ordn",
+      "name": "Ordinal letters",
+      "description": "Raises an a or o after a number, as in Spanish ordinal abbreviations.",
+      "sample": "1a · 2o",
+      "defaultOn": false
+    },
+    {
+      "tag": "afrc",
+      "name": "Compact fractions",
+      "description": "Replaces common fractions like 1/2 and 3/4 with a single, compact character.",
+      "sample": "1/2 · 3/4",
+      "defaultOn": false
+    }
+  ],
+  "shapingFeatures": [
+    {
+      "tag": "ccmp",
+      "name": "Character composition",
+      "description": "Removes the dot from j when an acute accent sits above it, leaving room for the accent.",
+      "sample": "j́",
+      "defaultOn": true
+    },
+    {
+      "tag": "locl",
+      "name": "Language-specific forms",
+      "description": "In Romanian text, Onest draws a comma below these letters in place of a cedilla.",
+      "sample": "Şş",
+      "lang": "ro",
+      "defaultOn": true
+    },
+    {
+      "tag": "mark",
+      "name": "Accent placement",
+      "description": "Anchors the acute accent to the x so it sits over the letter.",
+      "sample": "x́",
+      "defaultOn": true
+    },
+    {
+      "tag": "mkmk",
+      "name": "Stacked accents",
+      "description": "Positions one accent relative to another. Watch the acute rise above the two dots.",
+      "sample": "ẍ́",
+      "defaultOn": true
+    }
+  ],
+  "letterExamples": [
+    {
+      "value": "original",
+      "label": "Original"
+    },
+    {
+      "value": "diagonal",
+      "label": "Diagonal y only"
+    },
+    {
+      "value": "ss01",
+      "label": "Stylistic set 1",
+      "tag": "ss01",
+      "hint": "Changes g as well as a, l and y."
+    },
+    {
+      "value": "ss02",
+      "label": "Stylistic set 2",
+      "tag": "ss02",
+      "hint": "Pairs the diagonal y with alternate a and l shapes."
+    },
+    {
+      "value": "salt",
+      "label": "Stylistic alternates",
+      "tag": "salt",
+      "hint": "Changes a, l and y while keeping the original g."
+    }
+  ],
+  "samples": {
+    "display": "Beyond the ordinary",
+    "page-title": "Your library",
+    "section-title": "Continue watching",
+    "panel-title": "Up next for you",
+    "heading": "Recently played",
+    "body-lg": "There’s always another story to discover.",
+    "body": "Your saved episodes are ready to watch offline.",
+    "body-strong": "Ready to play",
+    "body-sm": "Available on this device for 7 days.",
+    "label": "Play episode",
+    "label-strong": "Save to library",
+    "caption": "Last synced yesterday",
+    "card-title": "The night sky",
+    "card-meta": "Mystery",
+    "numeral": "08",
+    "numeral-lg": "12",
+    "eyebrow": "Episode groups",
+    "eyebrow-sm": "See all",
+    "label-caps": "Runtime",
+    "tag": "New season",
+    "metadata": "2h 46min",
+    "reading": "Stereo",
+    "stat": "81.2%"
+  },
+  "roleNames": {
+    "display": "display",
+    "page-title": "page-title",
+    "section-title": "section-title",
+    "panel-title": "panel-title",
+    "heading": "heading",
+    "body-lg": "body-lg",
+    "body": "body",
+    "body-strong": "body-strong",
+    "body-sm": "body-sm",
+    "label": "label",
+    "label-strong": "label-strong",
+    "caption": "caption",
+    "card-title": "card-title",
+    "card-meta": "card-meta",
+    "numeral": "numeral",
+    "numeral-lg": "numeral-lg",
+    "eyebrow": "section-label",
+    "eyebrow-sm": "label-sm",
+    "label-caps": "key",
+    "tag": "tag",
+    "metadata": "metadata",
+    "reading": "reading",
+    "stat": "stat"
+  },
+  "brand": {
+    "mark": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"-2 0 11.5 15\">\n  <g fill=\"currentColor\" transform=\"translate(0 7.5) skewX(-14) translate(0 -7.5)\">\n    <rect width=\"4\" height=\"15\"/>\n    <rect x=\"6\" width=\"1.5\" height=\"15\"/>\n  </g>\n</svg>",
+    "icon": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" fill=\"#18181b\"/><g fill=\"#fafafa\" transform=\"translate(0 16) skewX(-14) translate(0 -16)\"><rect x=\"12\" y=\"8\" width=\"4\" height=\"16\"/><rect x=\"18\" y=\"8\" width=\"2\" height=\"16\"/></g></svg>",
+    "icon-light": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"32\" height=\"32\" viewBox=\"0 0 32 32\"><rect width=\"32\" height=\"32\" fill=\"#f4f4f5\"/><g fill=\"#18181b\" transform=\"translate(0 16) skewX(-14) translate(0 -16)\"><rect x=\"12\" y=\"8\" width=\"4\" height=\"16\"/><rect x=\"18\" y=\"8\" width=\"2\" height=\"16\"/></g></svg>",
+    "wordmark": "<svg xmlns=\"http://www.w3.org/2000/svg\" width=\"82\" height=\"17\" viewBox=\"-2 -1 82 17\">\n  <title>Vega</title>\n  <g fill=\"currentColor\">\n    <g transform=\"translate(0 7.5) skewX(-14) translate(0 -7.5)\">\n      <rect width=\"4\" height=\"15\"/>\n      <rect x=\"6\" width=\"1.5\" height=\"15\"/>\n    </g>\n    <path transform=\"translate(17.5 13.5) scale(.018 -.018)\" d=\"M264.001 0 5.6 707.6H161.798L359.999 121.198L554.001 707.6H709.198L452.398 0Z\"/>\n    <path transform=\"translate(34.3125 13.5) scale(.018 -.018)\" d=\"M75 0V707.6H585.399V575.202H218.398V415.199H532.6V287.201H218.398V132.398H585.399V0Z\"/>\n    <path transform=\"translate(49.46875 13.5) scale(.018 -.018)\" d=\"M375.8 -8Q268.2 -8 192.1 37.3Q116 82.6 76 164.2Q36 245.8 36 354.6Q36 436.2 58.5 502.5Q81 568.8 124.6 616.8Q168.2 664.8 231.1 690.5Q294 716.2 374.2 716.2Q454.6 716.2 518.899 690.1Q583.199 664 625.499 612.3Q667.799 560.601 680.999 483.602H535.601Q528.001 516.802 507.101 538.402Q486.2 560.002 454.7 571.002Q423.2 582.002 382.799 582.002Q327.999 582.002 289.999 563.002Q251.999 544.002 228.498 511.502Q204.998 479.001 194.398 437.701Q183.798 396.401 183.798 351.8Q183.798 292.399 203.698 240.699Q223.599 188.998 266.899 157.598Q310.199 126.198 381.4 126.198Q427.801 126.198 464.401 140.798Q501.001 155.399 523.402 184.499Q545.802 213.6 548.802 256.401H355.8V379.199H695.999V339.998Q695.999 231.799 659.999 153.799Q623.999 75.8 552.999 33.9Q481.999 -8 375.8 -8Z\"/>\n    <path transform=\"translate(66.109375 13.5) scale(.018 -.018)\" d=\"M1 0 276.6 707.6H436.998L710.398 0H555.8L512.4 120.801H198.998L154.998 0ZM244.798 250.199H466.601L356.599 556.003Z\"/>\n  </g>\n</svg>"
+  }
+}

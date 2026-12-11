@@ -1,0 +1,46 @@
+import { execFileSync } from "node:child_process"
+import { existsSync } from "node:fs"
+import { join } from "node:path"
+
+export const simctl = (...args) =>
+  execFileSync("xcrun", ["simctl", ...args], { encoding: "utf8" }).trim()
+
+export function iPhone(preferred = process.env.VEGA_SIMULATOR_UDID) {
+  const { devices } = JSON.parse(
+    simctl("list", "devices", "available", "--json")
+  )
+  const phones = Object.entries(devices)
+    .filter(([runtime]) => runtime.includes(".iOS-"))
+    .flatMap(([runtime, devices]) =>
+      devices
+        .filter(
+          (device) =>
+            device.isAvailable &&
+            device.deviceTypeIdentifier.includes(".iPhone-")
+        )
+        .map((device) => ({ ...device, runtime }))
+    )
+  const phone = preferred
+    ? phones.find((device) => device.udid === preferred)
+    : (phones.find((device) => device.state === "Booted") ?? phones[0])
+  if (!phone)
+    throw new Error(
+      preferred
+        ? "No available iPhone simulator matches VEGA_SIMULATOR_UDID=" +
+          preferred
+        : "Install an iPhone simulator runtime before running the native catalog."
+    )
+  return phone
+}
+
+export function cocoaPodsEnvironment(root) {
+  const gems = join(root, "out", "cocoapods")
+  const bin = join(gems, "bin")
+  if (!existsSync(join(bin, "pod"))) return process.env
+  return {
+    ...process.env,
+    GEM_HOME: gems,
+    GEM_PATH: gems,
+    PATH: bin + ":" + process.env.PATH,
+  }
+}

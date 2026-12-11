@@ -1,0 +1,53 @@
+# Vega native catalog
+
+The iOS and macOS apps share the catalog in `src/`. Both embed the JavaScript bundle, images and fonts at build time, so you can relaunch them offline. macOS uses the AppKit renderer from `react-native-macos`.
+
+The catalog includes 67 component pages, 70 chart examples across seven families, 28 public blocks, six application examples and seven documentation pages covering Getting Started, Installation, Foundations, Branding, Colors, Typography and Typography rules. The Mac edition has a searchable documentation sidebar and live previews with their example source and supporting files. Both platforms use the shared light and dark palettes, Onest and IBM Plex Mono.
+
+## Run locally
+
+Use the repository’s Node version and pnpm on a Mac with Xcode, XcodeGen, CocoaPods and an installed iPhone simulator. The deployment targets are iOS 16 and macOS 15. From the repository root, run `pnpm install --frozen-lockfile`, then launch either app.
+
+```sh
+pnpm --filter @vega/native-catalog ios
+pnpm --filter @vega/native-catalog macos
+```
+
+The scripts generate a workspace and install the pods using the committed `Podfile.lock`. ReactCodegen and Hermes generate podspecs that include local paths. A first install in a different checkout can refresh their checksums in `Podfile.lock` while resolving the same versions. Subsequent installs in that checkout use CocoaPods deployment mode.
+
+On iOS the script picks a booted iPhone simulator when available. Set `VEGA_SIMULATOR_UDID` to choose one explicitly. Rerun the launch command after editing catalog code to rebuild the embedded bundle.
+
+If your shell has no `pod` executable, you can install CocoaPods locally with Ruby 3.1 or later. Run these commands from the repository root. The launch and test scripts detect this install automatically.
+
+```sh
+cd apps/native-catalog
+gem install cocoapods --version 1.17.0 --install-dir "$PWD/out/cocoapods" --no-document
+ln -sf "$(ruby -rrbconfig -e 'print RbConfig.ruby')" out/cocoapods/bin/ruby
+```
+
+For a physical iPhone, open `ios/VegaCatalog.xcworkspace` after generation, select a development team for the `VegaCatalog` target and run the scheme on the connected phone.
+
+## Verify the catalog
+
+```sh
+pnpm --filter @vega/native-catalog test:ios
+pnpm --filter @vega/native-catalog test:macos
+```
+
+The shared XCUITest suite drives the app on each platform. Open the resulting `.xcresult` under `out/<platform>/Logs/Test/` in Xcode to inspect the steps and their screenshots. Check VoiceOver navigation on a real iPhone and a Mac before signing off on assistive technology behavior.
+
+The first macOS UI test run can prompt for authorization to automate the desktop. Approve the macOS prompt during the test run to let XCTest start.
+
+## Refresh catalog content after a web merge
+
+From the root, run `pnpm --filter @vega/native-catalog sync:catalog` after updating component docs, examples, registry entries, or native source. Review the generated content and implement native behavior for new web components before shipping. `check:catalog` reports drift and verifies that each component page has a public native export, a matching live preview, and a usage example. It also checks the examples below the main preview against their web documentation, including repeated examples. The source viewer extracts the native demo and its supporting files. Edit the short package usage examples in `src/component-usage.tsx`.
+
+## Check a separate consumer
+
+From the repository root, run the package smoke check to install packed tarballs in a temporary project and bundle its Provider Settings screen for iOS and macOS.
+
+```sh
+node apps/native-catalog/scripts/check-consumer.mjs
+```
+
+On a Mac with the Apple build tools above, add `--test-ios` to compile and launch that independent consumer in a temporary iPhone simulator. The test changes the provider name and language, rejects the first write, retries, and verifies both values after relaunch. The script removes its simulator and saves the XCTest report under `apps/native-catalog/out/consumer-evidence/`.

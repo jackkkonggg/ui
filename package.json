@@ -33,7 +33,7 @@
     "lint": "turbo run lint",
     "lint:fix": "turbo run lint:fix",
     "preview": "turbo run preview",
-    "typecheck": "pnpm --filter=v4 typecheck",
+    "typecheck": "pnpm --filter=v4 typecheck && pnpm --filter @vega/native-catalog typecheck",
     "format:write": "turbo run format:write",
     "format:check": "turbo run format:check",
     "sync:templates": "./scripts/sync-templates.sh \"templates/*\"",
@@ -43,7 +43,7 @@
     "pub:rc": "cd packages/shadcn && pnpm pub:rc",
     "pub:release": "cd packages/shadcn && pnpm pub:release",
     "test:dev": "turbo run test --force --only",
-    "test": "pnpm --filter=v4 test && vitest run apps/v4",
+    "test": "pnpm --filter=v4 test && pnpm --filter @jackkkonggg/vega-native check:model && pnpm --filter @vega/native-catalog check:catalog && vitest run apps/v4",
     "validate:registries": "pnpm --filter=v4 validate:registries",
     "test:apps": "pnpm --filter=v4 test:apps",
     "start": "pnpm --filter=v4 start"
@@ -100,6 +100,9 @@
           "zod": "^3.25 || ^4"
         }
       }
+    },
+    "patchedDependencies": {
+      "react-native-macos@0.83.1": "packages/vega-native/patches/react-native-macos@0.83.1.patch"
     }
   }
 }

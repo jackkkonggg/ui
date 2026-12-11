@@ -1,0 +1,21 @@
+include:
+  - path: ../apple/target.yml
+    relativePaths: false
+options:
+  deploymentTarget:
+    macOS: "15.0"
+targets:
+  VegaCatalog:
+    templates: [Catalog]
+    platform: macOS
+    info:
+      path: Info.plist
+      properties:
+        CFBundleDisplayName: Vega Design
+        CFBundleURLTypes:
+          - CFBundleURLName: design.vega.nativecatalog
+            CFBundleURLSchemes: [vega-design]
+        NSPrincipalClass: NSApplication
+  CatalogUITests:
+    templates: [UITests]
+    platform: macOS

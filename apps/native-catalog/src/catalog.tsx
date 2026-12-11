@@ -1,0 +1,509 @@
+import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react"
+import {
+  Action,
+  OverlayHost,
+  Text,
+  TextField,
+  usePalette,
+  VegaAppearanceProvider,
+} from "@jackkkonggg/vega-native"
+import { radii, type ColorMode } from "@jackkkonggg/vega-tokens"
+import AsyncStorage from "@react-native-async-storage/async-storage"
+import {
+  Appearance,
+  DeviceEventEmitter,
+  Image,
+  Linking,
+  Keyboard,
+  Platform,
+  SafeAreaView,
+  ScrollView,
+  StatusBar,
+  StyleSheet,
+  useWindowDimensions,
+  View,
+} from "react-native"
+
+import { ResearchSummaryPreview, researchAttachmentLink } from "./attachment-preview"
+import { catalogHistory, home, indexOf, library, sectionLanding, type Page } from "./catalog-model"
+import {
+  Directory,
+  indexCopy,
+  SectionArrows,
+  Sidebar,
+} from "./catalog-navigation"
+import { Branding, Colors, Example } from "./collections"
+import {ExampleViewport, useExampleViewport} from "./example-viewport"
+import { ExampleFrame } from "./example-frame"
+import { CatalogSearch } from "./catalog-search"
+import { ArticleActions } from "./article-actions"
+import { articleMarkdown } from "./article-source"
+import { ComponentArticle } from "./component-article"
+import { FoundationArticle, foundationMarkdown, isFoundationArticle } from "./foundation-article"
+import { BlockGalleryPage, ChartGalleryPage } from "./galleries"
+import { Glyph } from "./galleries/glyph"
+import { GalleryDirectory } from "./gallery-directory"
+import { Home } from "./home"
+import { Installation } from "./installation"
+import { Typography } from "./pilot-pages"
+
+const headerSections = ["Foundations", "Components", "Blocks", "Charts", "Examples"] as const
+const appearanceKey = "vega.catalog.appearance"
+function Brand({ onPress }: { onPress: () => void }) {
+  const p = usePalette()
+  return (
+    <Action
+      testID="catalog-home"
+      accessibilityLabel="Vega Design home"
+      onPress={onPress}
+      style={{ paddingHorizontal: 0, gap: 10, minHeight: 44 }}
+    >
+      <Image
+        accessible={false}
+        resizeMode="contain"
+        source={require("./brand-wordmark.png")}
+        style={{ width: 80, height: 19, tintColor: p.foreground }}
+      />
+      <View style={{ width: 1, height: 16, backgroundColor: p.border }} />
+      <Text
+        accessible={false}
+        type="body"
+        style={{ color: p["muted-foreground"], fontSize: 15, fontWeight: "400", letterSpacing: 0.6 }}
+      >
+        DESIGN
+      </Text>
+    </Action>
+  )
+}
+function Content({ page, open }: { page: Page; open: (page: Page) => void }) {
+  switch (page.section) {
+    case "Charts":
+      return <ChartGalleryPage slug={page.slug} detail />
+    case "Blocks":
+      return <BlockGalleryPage slug={page.slug} />
+    case "Examples":
+      return <Example slug={page.slug} />
+    case "Components":
+      return <ComponentArticle slug={page.slug} open={open} />
+    case "Foundations":
+      if (isFoundationArticle(page.slug))
+        return <FoundationArticle slug={page.slug} open={open} />
+      if (page.slug === "installation")
+        return (
+          <Installation
+            openButton={() =>
+              open(library.Components.find((p) => p.slug === "button")!)
+            }
+          />
+        )
+      return page.slug === "typography" ? (
+        <Typography />
+      ) : page.slug === "colors" ? (
+        <Colors />
+      ) : (
+        <Branding />
+      )
+  }
+}
+
+function CatalogShell({
+  mode,
+  toggleTheme,
+}: {
+  mode: ColorMode
+  toggleTheme: () => void
+}) {
+  const [history, visit] = useReducer(catalogHistory, [home])
+  const page = history[history.length - 1]
+  const [browse, setBrowse] = useState(false)
+  const [query, search] = useState("")
+  const searchTrigger = useRef<View>(null),
+    [searchOpen, setSearchOpen] = useState(false)
+  const p = usePalette(),
+    { width } = useWindowDimensions(),
+    wide = Platform.OS === "macos" && width >= 840
+  const Frame = Platform.OS === "ios" ? SafeAreaView : View
+  const isHome = page.slug === "/",
+    isDetail = !!page.slug && !isHome
+  const foundationSlug = page.section === "Foundations" && isFoundationArticle(page.slug) ? page.slug : undefined
+  const documentPage = page.section === "Components" && isDetail || !!foundationSlug
+  const galleryDetail = (page.section === "Charts" || page.section === "Blocks") && isDetail
+  const exampleDetail = page.section === "Examples" && isDetail
+  const foundation = page.section==="Foundations" && isDetail && page.slug!=="installation" && !foundationSlug
+  const overview = !isHome && !isDetail && (page.section === "Charts" || page.section === "Blocks")
+  const scroll = useRef<ScrollView>(null)
+  const viewport = useExampleViewport(scroll)
+  const showSidebar = wide && !isHome && !overview && !exampleDetail && !galleryDetail && !foundation
+  const showDirectory = !isHome && !isDetail
+  function navigate(next: Page) {
+    visit(next)
+    setBrowse(false)
+    search("")
+    Keyboard.dismiss()
+  }
+  const [linkedPreview, setLinkedPreview] = useState(false)
+  const openAttachment = useEffectEvent((url: string | null) => {
+    if (url !== researchAttachmentLink) return
+    const attachment = library.Components.find((item) => item.slug === "attachment")
+    if (attachment) navigate(attachment)
+    setSearchOpen(false)
+    setLinkedPreview(true)
+  })
+  useEffect(() => {
+    let active = true
+    const subscription = Linking.addEventListener("url", ({url}) => openAttachment(url))
+    void Linking.getInitialURL().then((url) => { if (active) openAttachment(url) })
+    return () => { active = false; subscription.remove() }
+  }, [])
+  function back() {
+    visit("back")
+    search("")
+    Keyboard.dismiss()
+  }
+  const mac = Platform.OS === "macos"
+  useEffect(() => {
+    if (!mac) return
+    const search = DeviceEventEmitter.addListener("vegaCatalogSearch", () => setSearchOpen(true))
+    return () => search.remove()
+  }, [mac])
+  return (
+    <Frame style={{ flex: 1, backgroundColor: p.background }}>
+      {Platform.OS === "ios" && (
+        <StatusBar
+          barStyle={mode === "dark" ? "light-content" : "dark-content"}
+        />
+      )}
+      <OverlayHost>
+        <View style={{ flex: 1 }}>
+          <View
+            style={[
+              s.header,
+              { height: wide ? 64 : 54, paddingHorizontal: wide ? 24 : 12 },
+            ]}
+          >
+            <Brand onPress={() => navigate(home)} />
+            {wide ? (
+              <View style={s.sectionLinks}>
+                {headerSections.map((section) => (
+                  <Action
+                    key={section}
+                    testID={"section-" + section.toLowerCase()}
+                    accessibilityLabel={section === "Foundations" ? "Getting Started" : section}
+                    accessibilityState={{
+                      selected: !isHome && section === page.section,
+                    }}
+                    onPress={() => navigate(sectionLanding(section))}
+                    style={{
+                      minHeight: 32,
+                      paddingHorizontal: 7,
+                      paddingVertical: 3,
+                    }}
+                  >
+                    <Text
+                      accessible={false}
+                      type="label"
+                      style={{
+                        fontSize: 13,
+                        fontWeight:"500",
+                        color:
+                          !isHome && section === page.section
+                            ? p.foreground
+                            : p["muted-foreground"],
+                      }}
+                    >
+                      {section === "Foundations" ? "Getting Started" : section}
+                    </Text>
+                  </Action>
+                ))}
+              </View>
+            ) : (
+              <View style={{ flex: 1 }} />
+            )}
+            {mac && <Action testID="catalog-search" ref={searchTrigger} accessibilityLabel="Search catalog" onPress={()=>setSearchOpen(true)} style={{...s.search,backgroundColor:wide?p.card:"transparent",width:wide?160:34}}>
+              <Glyph name="MagnifyingGlass" size={16}/>
+              {wide && <Text accessible={false} type="label">Search</Text>}
+            </Action>}
+            {mac && searchOpen && <CatalogSearch close={()=>setSearchOpen(false)} open={navigate} trigger={searchTrigger}/>}
+            {wide && <Action accessibilityLabel="Vega on GitHub" onPress={() => { void Linking.openURL("https://github.com/jackkkonggg/ui") }} style={{width:32,minHeight:32,justifyContent:"center",paddingHorizontal:0}}>
+              <Glyph name="GithubLogo" size={17} color={p["muted-foreground"]}/>
+            </Action>}
+            {wide && <View style={{height:28,width:1,backgroundColor:p.border,marginHorizontal:2}}/>}
+            {!wide && (
+              <Action
+                testID="catalog-browse"
+                accessibilityLabel={browse ? "Close" : "Browse"}
+                accessibilityState={{ expanded: browse }}
+                onPress={() => {
+                  setBrowse(!browse)
+                  search("")
+                }}
+                style={{ minHeight: 36 }}
+              >
+                <Glyph name={browse ? "X" : "List"} size={18} />
+                <Text accessible={false} type="label">
+                  {browse ? "Close" : "Browse"}
+                </Text>
+              </Action>
+            )}
+            <Action
+              testID="catalog-theme"
+              accessibilityLabel={
+                "Switch to " + (mode === "dark" ? "light" : "dark") + " theme"
+              }
+              onPress={toggleTheme}
+              style={{
+                minHeight: 36,
+                width: 36,
+                paddingHorizontal: 8,
+                justifyContent: "center",
+              }}
+            >
+              <Glyph name="CircleHalf" size={18} />
+            </Action>
+          </View>
+          <View style={{ flex: 1, flexDirection: wide ? "row" : "column" }}>
+            {showSidebar && (
+              <View
+                style={[
+                  s.sidebar,
+                  { width: width >= 1024 ? 288 : 204, borderColor: p.border },
+                ]}
+              >
+                <Sidebar page={page} open={navigate} compact={false} />
+              </View>
+            )}
+            {!wide && browse && (
+              <View style={{ flex: 1 }}>
+                <Sidebar page={page} open={navigate} compact />
+              </View>
+            )}
+            <View
+              style={{ flex: 1, display: !wide && browse ? "none" : "flex" }}
+            >
+              <ExampleViewport.Provider value={viewport}>
+              <ScrollView
+                ref={scroll}
+                onLayout={viewport.refresh}
+                onScroll={viewport.onScroll}
+                onContentSizeChange={viewport.refresh}
+                scrollEventThrottle={64}
+                testID={"route-"+page.section.toLowerCase()+"-"+page.slug}
+                key={page.section + page.slug}
+                keyboardShouldPersistTaps="handled"
+                style={{ flex: 1 }}
+                contentContainerStyle={[
+                  s.scroll,
+                  {
+                    paddingHorizontal: isHome ? 0 : wide ? exampleDetail ? 40 : foundation ? 32 : 24 : 16,
+                    paddingTop: isHome || overview ? 0 : exampleDetail || galleryDetail ? 24 : wide ? 48 : 24,
+                  },
+                ]}
+              >
+                {isHome ? (
+                  <Home
+                    onComponents={() => navigate(indexOf("Components"))}
+                    onGetStarted={() => navigate(sectionLanding("Foundations"))}
+                  />
+                ) : exampleDetail ? (
+                  <ExampleFrame page={page} open={navigate}><Content page={page} open={navigate} /></ExampleFrame>
+                ) : overview ? (
+                  <View style={{width:"100%",maxWidth:1600}}>
+                    {!mac && <TextField label="Search catalog" testID="catalog-search" value={query} onChangeText={search} placeholder="Search" />}
+                    {!mac && query.trim() ? <Directory page={page} query={query} open={navigate}/> : <GalleryDirectory key={page.section} section={page.section as "Charts" | "Blocks"} open={navigate} browse={(y)=>scroll.current?.scrollTo({y,animated:true})}/>}
+                  </View>
+                ) : (
+                  <View
+                    style={[
+                      s.article,
+                      {
+                        maxWidth: galleryDetail ? 1536 : foundation ? 1088 : 640,
+                        ...(galleryDetail && {gap:16}),
+                        ...(foundation && {gap:8}),
+                        ...(foundationSlug && {gap:24}),
+                      },
+                    ]}
+                  >
+                    {isDetail && (!wide || galleryDetail) && (
+                      <View style={s.breadcrumb}>
+                        <Action
+                          accessibilityLabel="Back to catalog"
+                          testID="catalog-back"
+                          onPress={back}
+                          style={s.back}
+                        >
+                          <Glyph name="ArrowLeft" size={14} />
+                        </Action>
+                        <Action
+                          accessibilityLabel={"Browse " + page.section}
+                          onPress={() => navigate(indexOf(page.section))}
+                          style={{ minHeight: 28, paddingHorizontal: 4 }}
+                        >
+                          <Text
+                            accessible={false}
+                            type="label"
+                            style={{ color: p["muted-foreground"] }}
+                          >
+                            {page.section}
+                          </Text>
+                        </Action>
+                        <Glyph
+                          name="CaretRight"
+                          size={12}
+                          color={p["muted-foreground"]}
+                        />
+                        <Text type="label" testID={page.section === "Blocks" ? "page-title" : undefined}>{page.title}</Text>
+                        {galleryDetail && <View style={{flex:1}}/>}
+                        {wide && galleryDetail && <SectionArrows page={page} open={navigate}/>}
+                      </View>
+                    )}
+                    {!galleryDetail && <View style={{ gap: 8 }}>
+                      <View style={s.titleRow}>
+                        <View style={{ flex: 1 }}>
+                          <Text
+                            type="page-title"
+                            accessibilityRole="header"
+                            testID="page-title"
+                          >
+                            {page.title}
+                          </Text>
+                        </View>
+                        {documentPage && wide && width >= 1024 && <ArticleActions key={page.section + page.slug} getMarkdown={() => foundationSlug ? foundationMarkdown(foundationSlug) : articleMarkdown(page.slug)} />}
+                        {isDetail && !foundation && (
+                          <SectionArrows page={page} open={navigate} />
+                        )}
+                      </View>
+                      {(showDirectory || documentPage) && (
+                        <Text
+                          type="body"
+                          style={{
+                            color: p["muted-foreground"],
+                            maxWidth: wide ? "80%" : "100%",
+                          }}
+                        >
+                          {showDirectory
+                            ? indexCopy[page.section]
+                            : page.description}
+                        </Text>
+                      )}
+                    </View>}
+                    {showDirectory ? (
+                      <>
+                        {!mac && (
+                          <TextField
+                            label="Search catalog"
+                            testID="catalog-search"
+                            value={query}
+                            onChangeText={search}
+                            autoCorrect={false}
+                            autoCapitalize="none"
+                            returnKeyType="search"
+                            placeholder="Components, charts, blocks…"
+                          />
+                        )}
+                        <Directory page={page} query={query} open={navigate} />
+                      </>
+                    ) : (
+                      <Content page={page} open={navigate} />
+                    )}
+                  </View>
+                )}
+              </ScrollView>
+              </ExampleViewport.Provider>
+            </View>
+          </View>
+        </View>
+        {linkedPreview && <ResearchSummaryPreview returnFocus={searchTrigger} onDismiss={() => setLinkedPreview(false)} />}
+      </OverlayHost>
+    </Frame>
+  )
+}
+
+export default function Catalog() {
+  const [mode, setMode] = useState<ColorMode>("dark"),
+    changed = useRef(false)
+  useEffect(() => {
+    let mounted = true
+    AsyncStorage.getItem(appearanceKey)
+      .then((value) => {
+        if (
+          mounted &&
+          !changed.current &&
+          (value === "dark" || value === "light")
+        )
+          setMode(value)
+      })
+      .catch(() => {})
+    return () => {
+      mounted = false
+    }
+  }, [])
+  useEffect(() => {
+    Appearance.setColorScheme(mode)
+  }, [mode])
+  const toggle = () => {
+    changed.current = true
+    const next = mode === "dark" ? "light" : "dark"
+    setMode(next)
+    AsyncStorage.setItem(appearanceKey, next).catch(() => {})
+  }
+  return (
+    <VegaAppearanceProvider value={mode}>
+      <CatalogShell mode={mode} toggleTheme={toggle} />
+    </VegaAppearanceProvider>
+  )
+}
+
+const s = StyleSheet.create({
+  header: {
+    flexDirection: "row",
+    height: 54,
+    alignItems: "center",
+    gap: 8,
+
+  },
+  sectionLinks: {
+    flex: 1,
+    flexDirection: "row",
+    alignItems: "center",
+    marginLeft: 6,
+  },
+  search: {
+    width: 160,
+    height: 32,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 7,
+    paddingHorizontal: 9,
+    borderWidth: 0,
+    minHeight:32,
+    paddingVertical:0,
+    borderRadius: radii.md,
+  },
+  sidebar: { borderRightWidth: StyleSheet.hairlineWidth },
+  scroll: {
+    alignItems: "center",
+    paddingTop: 32,
+    paddingHorizontal: 32,
+    paddingBottom: 42,
+    flexGrow: 1,
+  },
+  article: { width: "100%", maxWidth: 640, gap: 40 },
+  titleRow: {
+    flexDirection: "row",
+    gap: 12,
+    alignItems: "flex-start",
+    justifyContent: "space-between",
+  },
+  breadcrumb: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 5,
+    flexWrap: "wrap",
+  },
+  back: {
+    minHeight: 28,
+    width: 28,
+    justifyContent: "center",
+    paddingHorizontal: 0,
+  },
+})
