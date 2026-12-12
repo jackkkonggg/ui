@@ -214,9 +214,9 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
             </ToggleGroupItem>
             <Separator orientation="vertical" className="h-4!" />
             <Button
-              size="icon"
+              size="icon-xs"
               variant="ghost"
-              className="size-6 rounded-sm p-0"
+              className="rounded-sm"
               render={
                 <Link
                   href={`/view/${styleName}/${item.name}`}
@@ -230,9 +230,9 @@ function BlockViewerToolbar({ styleName }: { styleName: Style["name"] }) {
             </Button>
             <Separator orientation="vertical" className="h-4!" />
             <Button
-              size="icon"
+              size="icon-xs"
               variant="ghost"
-              className="size-6 rounded-sm p-0"
+              className="rounded-sm"
               title="Refresh Preview"
               onClick={() => {
                 if (setIframeKey) {

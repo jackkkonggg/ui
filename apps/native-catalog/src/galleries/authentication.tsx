@@ -118,7 +118,7 @@ export function Authentication({ slug }: { slug: string }) {
       <Action
         accessibilityLabel={signup ? "Sign in" : "Sign up"}
         onPress={() => resetMode(!signup)}
-        style={{ minHeight: 22, paddingHorizontal: 0, paddingVertical: 0 }}
+        style={{ minHeight: 0, paddingHorizontal: 0, paddingVertical: 0 }}
       >
         <Text
           accessible={false}
@@ -163,46 +163,39 @@ export function Authentication({ slug }: { slug: string }) {
       <View style={{ height: 1, backgroundColor: p.border, flex: 1 }} />
     </View>
   )
+  const socialRow = variant === "04" || (variant === "05" && wide)
   const socialButtons = (
-    <View
-      style={{
-        gap: 8,
-        flexDirection:
-          variant === "04" || (variant === "05" && wide) ? "row" : "column",
-      }}
-    >
+    <View style={{ gap: 8, flexDirection: socialRow ? "row" : "column" }}>
       {social.map((provider) => {
         const prefix =
           variant === "05" ? "Continue" : signup ? "Sign up" : "Login"
         const label = prefix + " with " + provider
         return (
-          <Action
+          <Button
             key={provider}
-            framed
+            variant="outline"
             accessibilityLabel={label}
-            style={{
-              justifyContent: "center",
-              minHeight: 36,
-              ...(variant === "04" || (variant === "05" && wide)
-                ? { flex: 1 }
-                : {}),
-            }}
+            startIcon={
+              variant !== "01" && (
+                <Glyph
+                  name={
+                    provider === "GitHub" ? "GithubLogo" : provider + "Logo"
+                  }
+                  size={16}
+                />
+              )
+            }
+            style={
+              socialRow
+                ? { flex: 1, paddingHorizontal: 0 }
+                : { alignSelf: "stretch" }
+            }
             onPress={() =>
               setNotice(provider + " sign-in selected for this preview.")
             }
           >
-            {variant !== "01" && (
-              <Glyph
-                name={provider === "GitHub" ? "GithubLogo" : provider + "Logo"}
-                size={16}
-              />
-            )}
-            {variant !== "04" && (
-              <Text accessible={false} type="label">
-                {label}
-              </Text>
-            )}
-          </Action>
+            {variant === "04" ? "" : label}
+          </Button>
         )
       })}
     </View>
@@ -234,7 +227,7 @@ export function Authentication({ slug }: { slug: string }) {
         {!signup && (
           <Action
             accessibilityLabel="Forgot your password?"
-            style={{ minHeight: 18, paddingHorizontal: 0, paddingVertical: 0 }}
+            style={{ minHeight: 0, paddingHorizontal: 0, paddingVertical: 0 }}
             onPress={() => {
               setMode("recovery")
               setAttempt(false)
@@ -385,6 +378,7 @@ export function Authentication({ slug }: { slug: string }) {
     </View>
   )
   const cover = (variant === "02" || variant === "04") && wide
+  const panel = ["01", "03", "04"].includes(variant)
   const picture = cover && (
     <View
       style={{ width: "50%", alignSelf: "stretch", backgroundColor: "#000000" }}
@@ -410,12 +404,7 @@ export function Authentication({ slug }: { slug: string }) {
           variant === "02" && wide ? Math.max(540, height - 170) : undefined,
         overflow: "hidden",
         width: "100%",
-        maxWidth:
-          variant === "04" && cover
-            ? 896
-            : variant === "02" && wide
-              ? undefined
-              : 384,
+        maxWidth: panel || cover ? undefined : 384,
       }}
     >
       <View
@@ -436,7 +425,6 @@ export function Authentication({ slug }: { slug: string }) {
       {picture}
     </View>
   )
-  const panel = ["01", "03", "04"].includes(variant)
   return (
     <View
       onLayout={(e) =>

@@ -49,7 +49,7 @@ export function PresetShare({ settings }: { settings: PlaygroundSettings }) {
           <Label htmlFor="link" className="sr-only">
             Link
           </Label>
-          <Input id="link" value={link} readOnly className="h-9 pr-10" />
+          <Input id="link" value={link} readOnly className="pr-10" />
           <Button
             type="button"
             onClick={async () => {
@@ -58,9 +58,9 @@ export function PresetShare({ settings }: { settings: PlaygroundSettings }) {
                   "Could not copy the link. Select it to copy manually."
                 )
             }}
-            size="icon"
+            size="icon-sm"
             variant="ghost"
-            className="absolute top-1 right-1 size-7"
+            className="absolute inset-y-0 right-1 my-auto"
           >
             <span className="sr-only">Copy</span>
             {isCopied ? (

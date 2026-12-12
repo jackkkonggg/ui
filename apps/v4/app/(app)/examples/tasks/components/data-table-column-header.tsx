@@ -41,7 +41,7 @@ export function DataTableColumnHeader<TData extends RowData, TValue>({
             <Button
               variant="ghost"
               size="sm"
-              className="-ml-3 h-8 aria-expanded:bg-accent"
+              className="-ml-3 aria-expanded:bg-accent"
             />
           }
         >

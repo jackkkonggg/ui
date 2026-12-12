@@ -250,18 +250,13 @@ export function Calendar({
         styles.calendar,
         dayDetail && { maxWidth: 336 },
         renderWeekNumber && { maxWidth: 288 },
-        desktop && daySize
+        daySize
           ? { maxWidth: daySize * (renderWeekNumber ? 8 : 7) }
           : undefined,
         { direction: rtl ? "rtl" : "ltr" },
       ]}
     >
-      <View
-        style={[
-          styles.header,
-          desktop && daySize ? { marginBottom: 8 } : undefined,
-        ]}
-      >
+      <View style={[styles.header, daySize ? { marginBottom: 8 } : undefined]}>
         {panelPosition === "last" ? (
           <View style={{ width: 32 }} />
         ) : (
@@ -279,13 +274,19 @@ export function Calendar({
             style={{
               flexDirection: "row",
               alignItems: "center",
-              gap: 4,
+              gap: 6,
               flexShrink: 1,
             }}
           >
             <Select
               compact
               hideLabel
+              triggerStyle={{
+                minHeight: 32,
+                paddingLeft: 8,
+                paddingRight: 8,
+                gap: 6,
+              }}
               label="Month"
               value={cursor.slice(5, 7)}
               options={months}
@@ -298,6 +299,12 @@ export function Calendar({
             <Select
               compact
               hideLabel
+              triggerStyle={{
+                minHeight: 32,
+                paddingLeft: 8,
+                paddingRight: 8,
+                gap: 6,
+              }}
               label="Year"
               value={cursor.slice(0, 4)}
               options={years}
@@ -344,14 +351,17 @@ export function Calendar({
               type="caption"
               numberOfLines={1}
               accessibilityLabel={weekdayDescriptions[i]}
-              style={{ color: palette["muted-foreground"] }}
+              style={{
+                color: palette["muted-foreground"],
+                ...(daySize && { fontSize: 12.8, lineHeight: 22.4 }),
+              }}
             >
               {name}
             </Text>
           </View>
         ))}
       </View>
-      <View {...keys} style={{ gap: desktop ? (daySize ? 8 : 4) : 0 }}>
+      <View {...keys} style={{ gap: daySize ? 8 : desktop ? 4 : 0 }}>
         {weeks.map((week) => (
           <View key={week[0]} style={styles.week}>
             {renderWeekNumber && (
@@ -426,7 +436,7 @@ export function Calendar({
                     }}
                     style={{
                       ...styles.day,
-                      ...(desktop && daySize && { minHeight: daySize }),
+                      ...(daySize && { minHeight: daySize }),
                       ...(dayDetail && {
                         flexDirection: "column",
                         minHeight: 48,
@@ -482,11 +492,13 @@ export function Calendar({
 }
 
 export function DatePicker({
+  onClear,
   label,
   testID,
   hideLabel = false,
   ...props
 }: Omit<CalendarProps, "autoFocus"> & {
+  onClear?: () => void
   label: string
   testID?: string
   hideLabel?: boolean
@@ -543,6 +555,10 @@ export function DatePicker({
               {...props}
               autoFocus
               onValueChange={(date) => {
+                if (onClear && date === props.value) {
+                  onClear()
+                  return
+                }
                 props.onValueChange(date)
                 setOpen(false)
               }}

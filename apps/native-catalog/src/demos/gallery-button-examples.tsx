@@ -12,28 +12,21 @@ const right = {
   borderBottomLeftRadius: 0,
   marginLeft: -1,
 }
-const middle = { borderRadius: 0, marginLeft: -1 }
 const row = { flexDirection: "row" as const, alignItems: "center" as const }
 function VerticalGroup() {
   return (
-    <V.ButtonGroup style={{ flexDirection: "column", gap: 0 }}>
+    <V.ButtonGroup orientation="vertical">
       <V.Button
         accessibilityLabel="Increase"
         size="icon"
         variant="outline"
         icon="plus"
-        style={{ borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }}
       />
       <V.Button
         accessibilityLabel="Decrease"
         size="icon"
         variant="outline"
         icon="minus"
-        style={{
-          borderTopLeftRadius: 0,
-          borderTopRightRadius: 0,
-          marginTop: -1,
-        }}
       />
     </V.ButtonGroup>
   )
@@ -42,15 +35,10 @@ function GroupSizes() {
   return (
     <View style={{ gap: 32 }}>
       {(["sm", "default", "lg"] as const).map((size, i) => (
-        <V.ButtonGroup key={size} style={{ ...row, gap: 0 }}>
+        <V.ButtonGroup key={size}>
           {[["Small", "Default", "Large"][i], "Button", "Group"].map(
-            (label, j) => (
-              <V.Button
-                key={label}
-                size={size}
-                variant="outline"
-                style={j === 0 ? left : middle}
-              >
+            (label) => (
+              <V.Button key={label} size={size} variant="outline">
                 {label}
               </V.Button>
             )
@@ -66,7 +54,6 @@ function GroupSizes() {
             variant="outline"
             accessibilityLabel="Add"
             icon="plus"
-            style={right}
           />
         </V.ButtonGroup>
       ))}
@@ -74,31 +61,15 @@ function GroupSizes() {
   )
 }
 function GroupSplit({ clipboard = false }: { clipboard?: boolean }) {
-  const p = V.usePalette(),
-    size = clipboard ? "sm" : "default"
+  const size = clipboard ? "sm" : "default"
   return (
-    <V.ButtonGroup style={{ ...row, gap: 0 }}>
-      <V.Button size={size} style={left}>
-        {clipboard ? "Copy" : "Button"}
-      </V.Button>
-      <View
-        style={{
-          width: 1,
-          height: clipboard ? 32 : 38,
-          backgroundColor: p.border,
-        }}
-      />
+    <V.ButtonGroup>
+      <V.Button size={size}>{clipboard ? "Copy" : "Button"}</V.Button>
+      <V.Separator vertical />
       {clipboard ? (
-        <V.Button size={size} style={right}>
-          Paste
-        </V.Button>
+        <V.Button size={size}>Paste</V.Button>
       ) : (
-        <V.Button
-          size="icon"
-          icon="plus"
-          accessibilityLabel="Add"
-          style={right}
-        />
+        <V.Button size="icon" icon="plus" accessibilityLabel="Add" />
       )}
     </V.ButtonGroup>
   )
@@ -115,13 +86,13 @@ function GroupSearch() {
             style={left}
           />
         </View>
-        <V.Action
+        <V.Button
           accessibilityLabel="Search"
-          framed
-          style={{ ...right, minHeight: 38, paddingHorizontal: 14 }}
-        >
-          <Glyph name="MagnifyingGlass" />
-        </V.Action>
+          variant="outline"
+          size="icon"
+          icon="magnifying-glass"
+          style={{ ...right, paddingHorizontal: 14 }}
+        />
       </View>
     </DemoFrame>
   )
@@ -221,7 +192,7 @@ function GroupDropdown() {
       <V.DropdownMenu
         label="Conversation options"
         trigger={<Glyph name="CaretDown" size={16} />}
-        triggerStyle={{ ...right, paddingHorizontal: 9, minHeight: 38 }}
+        triggerStyle={{ ...right, paddingHorizontal: 9 }}
         align="end"
         menuWidth={192}
         actions={conversationActions.map(([label, name], i) => ({

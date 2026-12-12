@@ -3,7 +3,6 @@ import * as V from "@jackkkonggg/vega-native"
 import { Platform, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
-import { PanelTrigger } from "./overlay-panel"
 
 function Dimensions() {
   return (
@@ -207,15 +206,18 @@ export function CommandPreview() {
     </DemoFrame>
   )
 }
-function Menus({ slug }: { slug: string }) {
-  const [flags, change] = useState<string[]>(["Full URLs", "Show Bookmarks"]),
-    [person, set] = useState("Pedro Duarte"),
-    [profile, pick] = useState("Benoit")
-  const check = (label: string, group: string) => ({
+function OverlayFrame({ children }: { children: React.ReactNode }) {
+  return <View style={{ alignItems: "center", gap: 8 }}>{children}</View>
+}
+
+function useMenuCheck() {
+  const [flags, change] = useState<string[]>(["Full URLs", "Show Bookmarks"])
+  return (label: string, group: string) => ({
     label,
     value: label,
     group,
     checked: flags.includes(label),
+    checkRole: "checkbox" as const,
     onSelect: () =>
       change(
         flags.includes(label)
@@ -223,17 +225,26 @@ function Menus({ slug }: { slug: string }) {
           : [...flags, label]
       ),
   })
-  if (slug === "dropdown-menu")
-    return (
+}
+
+export function DropdownMenuDemo() {
+  return (
+    <OverlayFrame>
       <V.DropdownMenu
         menuWidth={160}
         label="Open"
         heading="My Account"
         actions={account}
       />
-    )
-  if (slug === "context-menu")
-    return (
+    </OverlayFrame>
+  )
+}
+
+export function ContextMenuDemo() {
+  const check = useMenuCheck()
+  const [person, set] = useState("Pedro Duarte")
+  return (
+    <OverlayFrame>
       <V.ContextMenu
         label={Platform.OS === "macos" ? "Right click here" : "Long press here"}
         actions={[
@@ -259,78 +270,166 @@ function Menus({ slug }: { slug: string }) {
             value: label,
             group: "People",
             checked: person === label,
+            checkRole: "radio" as const,
             onSelect: () => set(label),
           })),
         ]}
       />
-    )
-  return (
-    <V.Menubar
-      menus={[
-        {
-          label: "File",
-          actions: [
-            ...menu([
-              ["New Tab", "⌘T"],
-              ["New Window", "⌘N"],
-            ]),
-            { label: "New Incognito Window", value: "private", disabled: true },
-            sub("Share", ["Email link", "Messages", "Notes"], "#share"),
-            ...menu([["Print...", "⌘P"]], "#print"),
-          ],
-        },
-        {
-          label: "Edit",
-          actions: [
-            ...menu([
-              ["Undo", "⌘Z"],
-              ["Redo", "⇧⌘Z"],
-            ]),
-            sub(
-              "Find",
-              ["Search the web", "Find...", "Find Next", "Find Previous"],
-              "#find"
-            ),
-            ...menu(["Cut", "Copy", "Paste"], "#clipboard"),
-          ],
-        },
-        {
-          label: "View",
-          actions: [
-            check("Bookmarks Bar", "#display"),
-            check("Full URLs", "#display"),
-            ...menu([["Reload", "⌘R"]], "#reload"),
-            {
-              label: "Force Reload",
-              value: "force",
-              shortcut: "⇧⌘R",
-              disabled: true,
-              group: "#reload",
-            },
-            ...menu(["Toggle Fullscreen"], "#fullscreen"),
-            ...menu(["Hide Sidebar"], "#sidebar"),
-          ],
-        },
-        {
-          label: "Profiles",
-          actions: [
-            ...["Andy", "Benoit", "Luis"].map((label) => ({
-              label,
-              value: label,
-              checked: label === profile,
-              onSelect: () => pick(label),
-            })),
-            ...menu(["Edit..."], "#edit"),
-            ...menu(["Add Profile..."], "#add"),
-          ],
-        },
-      ]}
-    />
+    </OverlayFrame>
   )
 }
-export function OverlayPreview({ slug }: { slug: string }) {
-  const [delivery, choose] = useState(deliveries[0][0]),
-    [notices, setNotices] = useState<V.ToastMessage[]>([])
+
+export function MenubarDemo() {
+  const check = useMenuCheck()
+  const [profile, pick] = useState("Benoit")
+  return (
+    <OverlayFrame>
+      <V.Menubar
+        menus={[
+          {
+            label: "File",
+            actions: [
+              ...menu([
+                ["New Tab", "⌘T"],
+                ["New Window", "⌘N"],
+              ]),
+              {
+                label: "New Incognito Window",
+                value: "private",
+                disabled: true,
+              },
+              sub("Share", ["Email link", "Messages", "Notes"], "#share"),
+              ...menu([["Print...", "⌘P"]], "#print"),
+            ],
+          },
+          {
+            label: "Edit",
+            actions: [
+              ...menu([
+                ["Undo", "⌘Z"],
+                ["Redo", "⇧⌘Z"],
+              ]),
+              sub(
+                "Find",
+                ["Search the web", "Find...", "Find Next", "Find Previous"],
+                "#find"
+              ),
+              ...menu(["Cut", "Copy", "Paste"], "#clipboard"),
+            ],
+          },
+          {
+            label: "View",
+            actions: [
+              check("Bookmarks Bar", "#display"),
+              check("Full URLs", "#display"),
+              ...menu([["Reload", "⌘R"]], "#reload"),
+              {
+                label: "Force Reload",
+                value: "force",
+                shortcut: "⇧⌘R",
+                disabled: true,
+                group: "#reload",
+              },
+              ...menu(["Toggle Fullscreen"], "#fullscreen"),
+              ...menu(["Hide Sidebar"], "#sidebar"),
+            ],
+          },
+          {
+            label: "Profiles",
+            actions: [
+              ...["Andy", "Benoit", "Luis"].map((label) => ({
+                label,
+                value: label,
+                checked: label === profile,
+                checkRole: "radio" as const,
+                onSelect: () => pick(label),
+              })),
+              ...menu(["Edit..."], "#edit"),
+              ...menu(["Add Profile..."], "#add"),
+            ],
+          },
+        ]}
+      />
+    </OverlayFrame>
+  )
+}
+
+export function AlertDialogDemo() {
+  return (
+    <OverlayFrame>
+      <V.AlertDialog
+        trigger="Show Dialog"
+        title="Are you absolutely sure?"
+        description="This action cannot be undone. This will permanently delete your account from our servers."
+        confirmLabel="Continue"
+        onConfirm={() => {}}
+      />
+    </OverlayFrame>
+  )
+}
+
+export function PopoverDemo() {
+  return (
+    <OverlayFrame>
+      <V.Popover
+        trigger="Open popover"
+        title="Dimensions"
+        description="Set the dimensions for the layer."
+      >
+        {() => <Dimensions />}
+      </V.Popover>
+    </OverlayFrame>
+  )
+}
+
+export function TooltipDemo() {
+  return (
+    <OverlayFrame>
+      <V.Tooltip label="Hover" hint="Add to library" />
+    </OverlayFrame>
+  )
+}
+
+export function HoverCardDemo() {
+  return (
+    <OverlayFrame>
+      <V.HoverCard label="Hover Here">
+        <V.Text type="label-strong">@nextjs</V.Text>
+        <V.Text type="body-sm">
+          The React Framework – created and maintained by @vercel.
+        </V.Text>
+        <Hint>Joined December 2021</Hint>
+      </V.HoverCard>
+    </OverlayFrame>
+  )
+}
+
+function ProfileDialog({ kind }: { kind: "sheet" | "dialog" }) {
+  return (
+    <OverlayFrame>
+      <V.Dialog
+        trigger={kind === "sheet" ? "Open" : "Open Dialog"}
+        title="Edit profile"
+        description="Make changes to your profile here. Click save when you're done."
+        preferredWidth={384}
+        kind={kind}
+      >
+        {(close) => <Profile close={close} sheet={kind === "sheet"} />}
+      </V.Dialog>
+    </OverlayFrame>
+  )
+}
+
+export function SheetDemo() {
+  return <ProfileDialog kind="sheet" />
+}
+
+export function DialogDemo() {
+  return <ProfileDialog kind="dialog" />
+}
+
+function useNotices(variant: "toast" | "sonner") {
+  const [notices, setNotices] = useState<V.ToastMessage[]>([])
   const sequence = useRef(0)
   const dismiss = (id: string) =>
     setNotices((previous) => previous.filter((notice) => notice.id !== id))
@@ -348,111 +447,69 @@ export function OverlayPreview({ slug }: { slug: string }) {
       },
     ])
   }
-  let control: React.ReactNode
-  switch (slug) {
-    case "alert-dialog":
-      control = (
-        <V.AlertDialog
-          trigger="Show Dialog"
-          title="Are you absolutely sure?"
-          description="This action cannot be undone. This will permanently delete your account from our servers."
-          confirmLabel="Continue"
-          onConfirm={() => setNotices([])}
-        />
-      )
-      break
-    case "popover":
-      control = (
-        <V.Popover
-          trigger="Open popover"
-          title="Dimensions"
-          description="Set the dimensions for the layer."
-        >
-          {() => <Dimensions />}
-        </V.Popover>
-      )
-      break
-    case "sheet":
-    case "dialog":
-      control = (
-        <V.Dialog
-          trigger={slug === "sheet" ? "Open" : "Open Dialog"}
-          title="Edit profile"
-          description="Make changes to your profile here. Click save when you're done."
-          preferredWidth={384}
-          kind={slug}
-        >
-          {(close) => <Profile close={close} sheet={slug === "sheet"} />}
-        </V.Dialog>
-      )
-      break
-    case "drawer":
-      control = (
-        <PanelTrigger
-          label="Open Drawer"
-          variant="secondary"
-          kind="drawer"
-          side={Platform.OS === "macos" ? "right" : "bottom"}
-        >
-          {(close) => (
-            <Delivery
-              choose={choose}
-              selected={delivery}
-              close={close}
-              confirm={() => toast("Delivery time confirmed", delivery)}
-            />
-          )}
-        </PanelTrigger>
-      )
-      break
-    case "tooltip":
-      control = <V.Tooltip label="Hover" hint="Add to library" />
-      break
-    case "hover-card":
-      control = (
-        <V.HoverCard label="Hover Here">
-          <V.Text type="label-strong">@nextjs</V.Text>
-          <V.Text type="body-sm">
-            The React Framework – created and maintained by @vercel.
-          </V.Text>
-          <Hint>Joined December 2021</Hint>
-        </V.HoverCard>
-      )
-      break
-    case "toast":
-    case "sonner":
-      control = (
-        <V.Button
-          variant="outline"
-          onPress={() =>
-            toast(
-              slug === "toast" ? "Event created" : "Event has been created",
-              slug === "toast"
-                ? "Sunday, December 3 at 9:00 AM"
-                : "Sunday, December 03, 2023 at 9:00 AM",
-              true
-            )
-          }
-        >
-          Show Toast
-        </V.Button>
-      )
-      break
-    default:
-      control = <Menus slug={slug} />
-  }
+  const messages = notices.map((notice) => (
+    <V.Toast
+      key={notice.id}
+      floating
+      variant={variant}
+      message={notice}
+      onDismiss={() => dismiss(notice.id)}
+    />
+  ))
+  return { toast, messages }
+}
+
+export function DrawerDemo() {
+  const [delivery, choose] = useState(deliveries[0][0])
+  const { toast, messages } = useNotices("toast")
   return (
-    <View style={{ alignItems: "center", gap: 8 }}>
-      {control}
-      {notices.map((notice) => (
-        <V.Toast
-          key={notice.id}
-          floating
-          variant={slug === "sonner" ? "sonner" : "toast"}
-          message={notice}
-          onDismiss={() => dismiss(notice.id)}
-        />
-      ))}
-    </View>
+    <OverlayFrame>
+      <V.Drawer
+        trigger="Open Drawer"
+        triggerVariant="secondary"
+        side={Platform.OS === "macos" ? "right" : "bottom"}
+      >
+        {(close) => (
+          <Delivery
+            choose={choose}
+            selected={delivery}
+            close={close}
+            confirm={() => toast("Delivery time confirmed", delivery)}
+          />
+        )}
+      </V.Drawer>
+      {messages}
+    </OverlayFrame>
   )
+}
+
+function EventNotice({ variant }: { variant: "toast" | "sonner" }) {
+  const { toast, messages } = useNotices(variant)
+  return (
+    <OverlayFrame>
+      <V.Button
+        variant="outline"
+        onPress={() =>
+          toast(
+            variant === "toast" ? "Event created" : "Event has been created",
+            variant === "toast"
+              ? "Sunday, December 3 at 9:00 AM"
+              : "Sunday, December 03, 2023 at 9:00 AM",
+            true
+          )
+        }
+      >
+        Show Toast
+      </V.Button>
+      {messages}
+    </OverlayFrame>
+  )
+}
+
+export function ToastDemo() {
+  return <EventNotice variant="toast" />
+}
+
+export function SonnerDemo() {
+  return <EventNotice variant="sonner" />
 }

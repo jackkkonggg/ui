@@ -55,11 +55,7 @@ export default function ComboboxPopover() {
     <div className="flex items-center space-x-4">
       <p className="text-sm text-muted-foreground">Status</p>
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          render={
-            <Button variant="outline" className="w-[150px] justify-start" />
-          }
-        >
+        <PopoverTrigger render={<Button variant="outline" />}>
           {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
         </PopoverTrigger>
         <PopoverContent className="p-0" side="right" align="start">

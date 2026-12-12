@@ -23,11 +23,12 @@ export function UserNav() {
           <Button
             aria-label="Account menu"
             variant="ghost"
-            className="relative h-8 w-8 rounded-full"
+            size="icon-sm"
+            className="relative rounded-full"
           />
         }
       >
-        <Avatar className="h-9 w-9">
+        <Avatar>
           <AvatarImage src="/avatars/03.png" alt="@shadcn" />
           <AvatarFallback>SC</AvatarFallback>
         </Avatar>

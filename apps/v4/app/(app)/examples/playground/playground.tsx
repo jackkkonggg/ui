@@ -114,7 +114,7 @@ export function Playground() {
   }
   return (
     <div className="flex min-w-0 flex-1 flex-col">
-      <div className="container flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-center sm:gap-0 md:h-16">
+      <div className="container flex flex-col items-start justify-between gap-2 py-4 sm:flex-row sm:items-center sm:gap-0">
         <h2 className="pl-0.5 text-lg font-semibold">Playground</h2>
         <div className="ml-auto flex w-full flex-wrap gap-2 sm:justify-end">
           <PresetSelector
@@ -204,7 +204,7 @@ export function Playground() {
                     value={settings.prompt}
                     onChange={(event) => update({ prompt: event.target.value })}
                     placeholder="Write a tagline for an ice cream shop"
-                    className="min-h-[400px] flex-1 p-4 md:min-h-[700px] lg:min-h-[700px]"
+                    className="min-h-[400px] flex-1 p-4 md:min-h-[700px]"
                   />
                   <div className="flex items-center gap-2">
                     <Button>Submit</Button>
@@ -226,7 +226,7 @@ export function Playground() {
                       update({ insertion: event.target.value })
                     }
                     placeholder="We're writing to [inset]. Congrats from OpenAI!"
-                    className="h-full min-h-[300px] p-4 lg:min-h-[700px] xl:min-h-[700px]"
+                    className="h-full min-h-[300px] p-4 lg:min-h-[700px]"
                   />
                   <div className="rounded-md border bg-muted"></div>
                 </div>

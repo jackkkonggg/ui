@@ -1,18 +1,21 @@
 import React from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { View } from "react-native"
+import { useWindowDimensions, View } from "react-native"
 
 export function TypographyPreview() {
   const p = V.usePalette()
+  const { width } = useWindowDimensions()
+  const fontSize = width < 768 ? 18.9 : 15
+  const lineHeight = fontSize * 1.75
   return (
     <View>
-      <View style={{ marginTop: 0, maxWidth: 425 }}>
+      <View style={{ marginTop: 0 }}>
         <V.Text
           accessibilityRole="header"
           type="heading"
           style={{
             fontSize: 36,
-            lineHeight: 41,
+            lineHeight: 40,
             letterSpacing: -0.8,
             fontWeight: "800",
           }}
@@ -45,7 +48,7 @@ export function TypographyPreview() {
           type="heading"
           style={{
             fontSize: 30,
-            lineHeight: 35,
+            lineHeight: 36,
             letterSpacing: -0.8,
             fontWeight: "600",
           }}
@@ -53,10 +56,12 @@ export function TypographyPreview() {
           {"The King's Plan"}
         </V.Text>
       </View>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {"The king thought long and hard, and finally came up with "}
         <V.Text
           style={{
+            fontSize,
+            lineHeight: 28,
             color: p.primary,
             textDecorationLine: "underline",
             fontWeight: "500",
@@ -74,7 +79,7 @@ export function TypographyPreview() {
           paddingLeft: 24,
         }}
       >
-        <V.Text style={{ fontStyle: "italic", fontSize: 16, lineHeight: 24 }}>
+        <V.Text style={{ fontStyle: "italic", fontSize, lineHeight }}>
           {
             '"After all," he said, "everyone enjoys a good joke, so it\'s only fair that they should pay for the privilege."'
           }
@@ -86,7 +91,7 @@ export function TypographyPreview() {
           type="heading"
           style={{
             fontSize: 24,
-            lineHeight: 29,
+            lineHeight: 32,
             letterSpacing: -0.8,
             fontWeight: "600",
           }}
@@ -94,23 +99,23 @@ export function TypographyPreview() {
           {"The Joke Tax"}
         </V.Text>
       </View>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "The king's subjects were not amused. They grumbled and complained, but the king was firm:"
         }
       </V.Text>
       <View style={{ marginTop: 24, paddingLeft: 24, gap: 8 }}>
-        <V.Text style={{ fontSize: 16, lineHeight: 24 }}>
+        <V.Text style={{ fontSize, lineHeight }}>
           {"\u2022  1st level of puns: 5 gold coins"}
         </V.Text>
-        <V.Text style={{ fontSize: 16, lineHeight: 24 }}>
+        <V.Text style={{ fontSize, lineHeight }}>
           {"\u2022  2nd level of jokes: 10 gold coins"}
         </V.Text>
-        <V.Text style={{ fontSize: 16, lineHeight: 24 }}>
+        <V.Text style={{ fontSize, lineHeight }}>
           {"\u2022  3rd level of one-liners : 20 gold coins"}
         </V.Text>
       </View>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "As a result, people stopped telling jokes, and the kingdom fell into a gloom. But there was one person who refused to let the king's foolishness get him down: a court jester named Jokester."
         }
@@ -121,7 +126,7 @@ export function TypographyPreview() {
           type="heading"
           style={{
             fontSize: 24,
-            lineHeight: 29,
+            lineHeight: 32,
             letterSpacing: -0.8,
             fontWeight: "600",
           }}
@@ -129,12 +134,12 @@ export function TypographyPreview() {
           {"Jokester's Revolt"}
         </V.Text>
       </View>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "Jokester began sneaking into the castle in the middle of the night and leaving jokes all over the place: under the king's pillow, in his soup, even in the royal toilet. The king was furious, but he couldn't seem to stop Jokester."
         }
       </V.Text>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "And then, one day, the people of the kingdom discovered that the jokes left by Jokester were so funny that they couldn't help but laugh. And once they started laughing, they couldn't stop."
         }
@@ -145,7 +150,7 @@ export function TypographyPreview() {
           type="heading"
           style={{
             fontSize: 24,
-            lineHeight: 29,
+            lineHeight: 32,
             letterSpacing: -0.8,
             fontWeight: "600",
           }}
@@ -153,7 +158,7 @@ export function TypographyPreview() {
           {"The People's Rebellion"}
         </V.Text>
       </View>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "The people of the kingdom, feeling uplifted by the laughter, started to tell jokes and puns again, and soon the entire kingdom was in on the joke."
         }
@@ -161,8 +166,8 @@ export function TypographyPreview() {
       <View style={{ marginTop: 24 }}>
         <V.Table
           columns={[
-            { key: "treasury", label: "King's Treasury" },
-            { key: "happiness", label: "People's happiness" },
+            { key: "treasury", label: "King's Treasury", width: 137 },
+            { key: "happiness", label: "People's happiness", width: 162 },
           ]}
           rows={[
             {
@@ -177,12 +182,12 @@ export function TypographyPreview() {
           ]}
         />
       </View>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "The king, seeing how much happier his subjects were, realized the error of his ways and repealed the joke tax. Jokester was declared a hero, and the kingdom lived happily ever after."
         }
       </V.Text>
-      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize: 16 }}>
+      <V.Text style={{ marginTop: 24, lineHeight: 28, fontSize }}>
         {
           "The moral of the story is: never underestimate the power of a good laugh and always be careful of bad ideas."
         }

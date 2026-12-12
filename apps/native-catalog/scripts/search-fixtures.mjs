@@ -1,15 +1,9 @@
 import assert from "node:assert/strict"
 import ts from "typescript"
 
-// Capture only the label/choice/shortcut data. Native controls own their interaction.
-export function searchFixtures(read, icons) {
-  const file = (name) =>
-    ts.createSourceFile(
-      name + ".tsx",
-      read("examples/ui-sdk/" + name + ".tsx"),
-      ts.ScriptTarget.Latest,
-      true
-    )
+import { article, exampleSource, literal } from "./web-catalog.mjs"
+
+export function searchFixtures(icons) {
   function nodes(n, test) {
     const result = []
     function visit(node) {
@@ -44,21 +38,9 @@ export function searchFixtures(read, icons) {
       .replaceAll("&amp;", "&")
       .replaceAll("&apos;", "'")
   const declared = (name, key) => {
-    const init = nodes(file(name), ts.isVariableDeclaration).find(
+    const init = nodes(exampleSource(name), ts.isVariableDeclaration).find(
       (d) => d.name.getText() === key
     ).initializer
-    function literal(x) {
-      if (ts.isAsExpression(x)) return literal(x.expression)
-      if (ts.isArrayLiteralExpression(x)) return x.elements.map(literal)
-      if (ts.isObjectLiteralExpression(x))
-        return Object.fromEntries(
-          x.properties.map((p) => [p.name.getText(), literal(p.initializer)])
-        )
-      if (ts.isStringLiteral(x)) return x.text
-      if (x.kind === ts.SyntaxKind.TrueKeyword) return true
-      if (x.kind === ts.SyntaxKind.FalseKeyword) return false
-      throw new Error(x.getText())
-    }
     return literal(init)
   }
   const queries = {
@@ -69,13 +51,10 @@ export function searchFixtures(read, icons) {
   const commands = {},
     questions = {}
   for (const family of ["command", "questionnaire"]) {
-    const article = read("content/docs/components/ui-sdk/" + family + ".mdx")
-    for (const m of [
-      ...article.matchAll(/<ComponentPreview\b[^>]*?name="([^"]+)"/gs),
-    ].slice(family === "questionnaire" ? 0 : 1)) {
-      const name = m[1],
-        source = file(name),
-        kind = name.slice(family.length + 1)
+    const { previews, examples } = article(family)
+    for (const { name } of family === "questionnaire" ? previews : examples) {
+      const source = exampleSource(name)
+      const kind = name.slice(family.length + 1)
       if (family === "command") {
         const aliases = Object.fromEntries(
           nodes(source, ts.isImportSpecifier).map((p) => [

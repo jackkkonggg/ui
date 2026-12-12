@@ -1,6 +1,7 @@
 "use client"
 
 import { EnvelopeIcon, PlusCircleIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   SidebarGroup,
@@ -32,8 +33,8 @@ export function NavMain({
               <span>Quick Create</span>
             </SidebarMenuButton>
             <Button
-              size="icon"
-              className="size-8 group-data-[collapsible=icon]:opacity-0"
+              size="icon-sm"
+              className="group-data-[collapsible=icon]:opacity-0"
               variant="outline"
             >
               <EnvelopeIcon />

@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import {
-  StackSimpleIcon,
   BookOpenIcon,
   CaretRightIcon,
   CaretUpDownIcon,
@@ -11,6 +10,7 @@ import {
   GearIcon,
   MapTrifoldIcon,
   RobotIcon,
+  StackSimpleIcon,
   TerminalIcon,
 } from "@phosphor-icons/react/ssr"
 
@@ -204,7 +204,7 @@ export default function SidebarIconExample() {
                     />
                   }
                 >
-                  <Button size="icon-sm" render={<span />} className="size-8">
+                  <Button size="icon-sm" render={<span />}>
                     <StackSimpleIcon aria-hidden="true" />
                   </Button>
                   <div className="grid flex-1 text-left text-sm leading-tight">

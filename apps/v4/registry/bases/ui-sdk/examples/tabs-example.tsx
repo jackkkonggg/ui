@@ -240,7 +240,7 @@ function TabsWithDropdown() {
           </TabsList>
           <DropdownMenu>
             <DropdownMenuTrigger
-              render={<Button variant="ghost" size="icon" className="size-8" />}
+              render={<Button variant="ghost" size="icon-sm" />}
             >
               <DotsThreeOutlineIcon />
               <span className="sr-only">More options</span>

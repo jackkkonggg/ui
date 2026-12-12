@@ -208,9 +208,7 @@ export function DrawerRtl() {
           </RadioGroup>
         </div>
         <DrawerFooter>
-          <Button onClick={handleConfirm} className="h-[34px]">
-            {t.confirm}
-          </Button>
+          <Button onClick={handleConfirm}>{t.confirm}</Button>
           <DrawerClose render={<Button variant="outline" />}>
             {t.cancel}
           </DrawerClose>

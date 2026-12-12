@@ -171,7 +171,7 @@ export const columns = columnHelper.columns([
       return (
         <DropdownMenu>
           <DropdownMenuTrigger
-            render={<Button variant="ghost" className="h-8 w-8 p-0" />}
+            render={<Button variant="ghost" size="icon-sm" />}
           >
             <span className="sr-only">Open menu</span>
             <MoreHorizontal />

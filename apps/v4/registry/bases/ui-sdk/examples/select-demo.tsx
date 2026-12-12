@@ -13,7 +13,7 @@ import {
 export default function SelectDemo() {
   return (
     <Select>
-      <SelectTrigger aria-label="Fruit" className="w-[180px]">
+      <SelectTrigger aria-label="Fruit" className="w-full max-w-48">
         <SelectValue placeholder="Select a fruit" />
       </SelectTrigger>
       <SelectContent>

@@ -23,7 +23,7 @@ export default function DatePickerWithRange({
   ])
 
   return (
-    <div className={cn("grid gap-2", className)}>
+    <div className={cn("grid w-full max-w-[300px] gap-2", className)}>
       <Popover>
         <PopoverTrigger
           render={
@@ -31,7 +31,7 @@ export default function DatePickerWithRange({
               id="date"
               variant={"outline"}
               className={cn(
-                "w-[300px] justify-start text-left font-normal",
+                "justify-start text-left font-normal",
                 !date && "text-muted-foreground"
               )}
             />

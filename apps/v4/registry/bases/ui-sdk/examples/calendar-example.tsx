@@ -326,7 +326,7 @@ function DatePickerSimple() {
 
   return (
     <Example title="Date Picker Simple">
-      <Field className="mx-auto w-72">
+      <Field className="mx-auto w-full max-w-72">
         <FieldLabel htmlFor="date-picker-simple">Date</FieldLabel>
         <Popover>
           <PopoverTrigger
@@ -370,7 +370,7 @@ function DatePickerWithRange() {
 
   return (
     <Example title="Date Picker Range">
-      <Field className="mx-auto w-72">
+      <Field className="mx-auto w-full max-w-72">
         <FieldLabel htmlFor="date-picker-range">Date Picker Range</FieldLabel>
         <Popover>
           <PopoverTrigger
@@ -413,7 +413,7 @@ function DataPickerWithDropdowns() {
 
   return (
     <Example title="Date Picker with Dropdowns">
-      <Field className="mx-auto w-72">
+      <Field className="mx-auto w-full max-w-72">
         <Popover open={open} onOpenChange={setOpen}>
           <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">
             Date

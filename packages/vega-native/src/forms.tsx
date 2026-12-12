@@ -1,17 +1,29 @@
-import React, { useEffect, useRef, useState } from "react";
-import { colors, radii } from "@jackkkonggg/vega-tokens";
-import { AccessibilityInfo, Animated, Platform, Pressable, StyleSheet, TextInput, View, type TextInputProps, type ViewStyle } from "react-native";
+import React, { useEffect, useRef, useState } from "react"
+import { colors, radii } from "@jackkkonggg/vega-tokens"
+import {
+  AccessibilityInfo,
+  Animated,
+  Platform,
+  Pressable,
+  StyleSheet,
+  TextInput,
+  View,
+  type TextInputProps,
+  type ViewStyle,
+} from "react-native"
 
-
-
-import { RadioGroup, type Choice } from "./choices";
-import { Button, TextField } from "./controls";
-import { Progress } from "./display";
-import { invalidOutline, macCursor, macFocusOutline, vegaFocusProps } from "./focus";
-import { inputTextStyle, Text, usePalette } from "./foundations";
-import { motion, useMotionLoop, useMotionValue } from "./motion";
-import { NotificationViewport, type NoticePosition } from "./overlay";
-
+import { RadioGroup, type Choice } from "./choices"
+import { Button, TextField } from "./controls"
+import { Progress } from "./display"
+import {
+  invalidOutline,
+  macCursor,
+  macFocusOutline,
+  vegaFocusProps,
+} from "./focus"
+import { inputTextStyle, Text, usePalette } from "./foundations"
+import { motion, useMotionLoop, useMotionValue } from "./motion"
+import { NotificationViewport, type NoticePosition } from "./overlay"
 
 export { TextField as Input }
 export function Textarea(props: React.ComponentProps<typeof TextField>) {
@@ -19,7 +31,14 @@ export function Textarea(props: React.ComponentProps<typeof TextField>) {
     <TextField
       {...props}
       multiline
-      style={[{ minHeight: 64, textAlignVertical: "top" }, props.style]}
+      style={[
+        {
+          minHeight: 64,
+          paddingVertical: Platform.OS === "macos" ? 3 : 6,
+          textAlignVertical: "top",
+        },
+        props.style,
+      ]}
     />
   )
 }
@@ -36,11 +55,16 @@ export function Field({
 }) {
   const p = usePalette()
   return (
-    <View style={{ gap: 6 }}>
-      <Text type="label-strong">{label}</Text>
+    <View style={{ gap: 12 }}>
+      <Text type="label" style={{ lineHeight: 19 }}>
+        {label}
+      </Text>
       {children}
       {!!description && (
-        <Text type="caption" style={{ color: p["muted-foreground"] }}>
+        <Text
+          type="body-sm"
+          style={{ color: p["muted-foreground"], lineHeight: 21 }}
+        >
           {description}
         </Text>
       )}
@@ -64,6 +88,7 @@ export function InputGroup({
   bottom,
   hideLabel,
   containerStyle,
+  wrap = false,
   ref,
   ...props
 }: TextInputProps & {
@@ -74,6 +99,7 @@ export function InputGroup({
   end?: React.ReactNode
   top?: React.ReactNode
   bottom?: React.ReactNode
+  wrap?: boolean
   containerStyle?: ViewStyle
 }) {
   const p = usePalette(),
@@ -91,7 +117,7 @@ export function InputGroup({
             gap: block ? 4 : 0,
             paddingHorizontal: block ? 12 : 16,
             paddingVertical: block ? 8 : 0,
-            minHeight: Platform.OS === "macos" ? 38 : 44,
+            minHeight: 38,
             justifyContent: "center",
             borderWidth: 1,
             borderColor: tint.interpolate({
@@ -116,7 +142,10 @@ export function InputGroup({
           focusable={false}
           onPress={() => editor.current?.focus()}
           disabled={props.editable === false}
-          style={[StyleSheet.absoluteFill, props.editable !== false && macCursor("text")]}
+          style={[
+            StyleSheet.absoluteFill,
+            props.editable !== false && macCursor("text"),
+          ]}
         />
         {top}
         <View
@@ -124,7 +153,8 @@ export function InputGroup({
           style={{
             flexDirection: "row",
             alignItems: props.multiline ? "flex-start" : "center",
-            gap: 8,
+            gap: wrap ? 4 : 8,
+            flexWrap: wrap ? "wrap" : "nowrap",
           }}
         >
           {start}
@@ -313,16 +343,12 @@ export function InputOTP({
                         flexShrink: 1,
                         zIndex: focus && i === insertion ? 1 : 0,
                         width: size === "lg" ? 44 : 36,
-                        minHeight:
-                          size === "lg"
-                            ? 48
-                            : Platform.OS === "macos"
-                              ? 36
-                              : 44,
+                        minHeight: size === "lg" ? 48 : 36,
                         alignItems: "center",
                         justifyContent: "center",
                         borderWidth: 1,
-                        marginLeft: i % perGroup ? -1 : 0,
+                        borderLeftWidth:
+                          i % perGroup && !(focus && i === insertion) ? 0 : 1,
                         borderTopLeftRadius: i % perGroup === 0 ? radii.md : 0,
                         borderBottomLeftRadius:
                           i % perGroup === 0 ? radii.md : 0,

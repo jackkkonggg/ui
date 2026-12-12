@@ -2,7 +2,11 @@ import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
 import { resolve } from "node:path"
 
-import { cocoaPodsEnvironment, iPhone } from "./apple-environment.mjs"
+import {
+  buildCatalog,
+  cocoaPodsEnvironment,
+  iPhone,
+} from "./apple-environment.mjs"
 
 const [platform, action = "run"] = process.argv.slice(2)
 if (
@@ -14,7 +18,6 @@ if (
 
 const root = resolve(import.meta.dirname, "..")
 const cwd = resolve(root, platform)
-const derivedData = resolve(root, "out", platform)
 const run = (command, args, env = process.env) =>
   execFileSync(command, args, { cwd, env, stdio: "inherit" })
 
@@ -29,23 +32,10 @@ if (phone && action !== "build") {
   run("xcrun", ["simctl", "bootstatus", phone.udid, "-b"])
 }
 
-run("xcodebuild", [
-  "-workspace",
-  "VegaCatalog.xcworkspace",
-  "-scheme",
-  "VegaCatalog",
-  "-configuration",
-  "Debug",
-  "-derivedDataPath",
-  derivedData,
-  "-destination",
-  phone ? `platform=iOS Simulator,id=${phone.udid}` : "platform=macOS",
-  "-jobs",
-  "4",
-  "-parallel-testing-enabled",
-  "NO",
-  action === "test" ? "test" : "build",
-])
+const derivedData = buildCatalog({
+  phone,
+  action: action === "test" ? "test" : "build",
+})
 
 if (action === "run") {
   const app = resolve(

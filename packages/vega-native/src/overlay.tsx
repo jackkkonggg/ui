@@ -241,6 +241,7 @@ const overlayKeys = new WeakMap<React.RefObject<View | null>, string>()
 
 export function Overlay({
   anchor,
+  anchorHeight,
   anchorEditor,
   triggerRegion,
   optionList = false,
@@ -259,6 +260,7 @@ export function Overlay({
   children,
 }: {
   anchor?: React.RefObject<View | null>
+  anchorHeight?: number
   anchorEditor?: React.ReactNode
   triggerRegion?: React.RefObject<View | null>
   optionList?: boolean
@@ -288,6 +290,7 @@ export function Overlay({
   const content = (
     <LayerPanel
       anchor={anchor}
+      anchorHeight={anchorHeight}
       anchorEditor={anchorEditor}
       triggerRegion={triggerRegion}
       optionList={optionList}
@@ -340,6 +343,7 @@ export function Overlay({
 
 function LayerPanel({
   anchor,
+  anchorHeight,
   anchorEditor,
   triggerRegion,
   optionList = false,
@@ -357,6 +361,7 @@ function LayerPanel({
   children,
 }: {
   anchor?: React.RefObject<View | null>
+  anchorHeight?: number
   anchorEditor?: React.ReactNode
   triggerRegion?: React.RefObject<View | null>
   optionList?: boolean
@@ -407,6 +412,7 @@ function LayerPanel({
   }, [
     anchored,
     anchor,
+    anchorHeight,
     triggerRegion,
     host,
     preferredWidth,
@@ -416,18 +422,42 @@ function LayerPanel({
     window.height,
     window.fontScale,
   ])
+  const [inset, setInset] = useState(0)
+  useLayoutEffect(() => {
+    if (Platform.OS !== "ios") return
+    let revision = 0
+    function update(top?: number) {
+      const current = ++revision
+      if (top === undefined || !host.current) return setInset(0)
+      measure(host.current, (bounds) => {
+        if (current === revision)
+          setInset(Math.max(0, bounds.y + bounds.height - top))
+      })
+    }
+    update(Keyboard.metrics()?.screenY)
+    const frame = Keyboard.addListener("keyboardWillChangeFrame", (event) =>
+      update(event.endCoordinates.screenY)
+    )
+    const hide = Keyboard.addListener("keyboardWillHide", () => update())
+    return () => {
+      revision++
+      frame.remove()
+      hide.remove()
+    }
+  }, [host, window.width, window.height])
   const floating = anchored &&
     place && {
       position: "absolute" as const,
       ...anchoredFrame(
-        place.bounds,
+        { ...place.bounds, height: place.bounds.height - inset },
         place.trigger,
         panelHeight,
         preferredWidth,
         side,
         align,
         anchorOffsetY,
-        placement === "navigation" ? 8 : 4
+        placement === "navigation" ? 8 : 4,
+        inset
       ),
     }
   const edge =
@@ -546,6 +576,7 @@ function LayerPanel({
       style={[
         StyleSheet.absoluteFill,
         styles.layer,
+        !anchored && inset > 0 && { bottom: inset },
         ((Platform.OS !== "macos" && placement !== "dialog") ||
           placement === "drawer") &&
           styles.phone,
@@ -763,6 +794,7 @@ export function ConfirmationSheet({
           </Text>
           <View style={styles.confirmActions}>
             <Button
+              variant="outline"
               ref={cancel}
               onFocus={() => {
                 current.current = "cancel"

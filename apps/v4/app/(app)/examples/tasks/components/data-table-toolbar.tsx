@@ -44,7 +44,7 @@ export function DataTableToolbar<TData extends RowData>({
           onChange={(event) =>
             table.getColumn("title")?.setFilterValue(event.target.value)
           }
-          className="h-8 w-[150px] lg:w-[250px]"
+          className="h-8 sm:max-w-64 sm:flex-auto sm:basis-36"
         />
         {table.getColumn("status") && (
           <DataTableFacetedFilter

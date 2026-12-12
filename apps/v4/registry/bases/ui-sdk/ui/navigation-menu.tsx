@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import * as NavigationMenuPrimitive from "@ui-sdk/react/navigation-menu"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
@@ -98,7 +98,7 @@ function NavigationMenuContent({
     <NavigationMenuPrimitive.NavigationMenuContent
       data-vega-motion="navigation-panel"
       className={cn(
-        "cn-navigation-menu-content h-full w-auto **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
+        "cn-navigation-menu-content absolute start-0 top-0 max-h-(--panel-height) w-max max-w-(--panel-width) overflow-y-auto **:data-[slot=navigation-menu-link]:focus:ring-0 **:data-[slot=navigation-menu-link]:focus:outline-none",
         className
       )}
       {...props}
@@ -126,7 +126,7 @@ function NavigationMenuPositioner({
       align={align}
       alignOffset={alignOffset}
       className={cn(
-        "cn-navigation-menu-popup relative h-(--viewport-height) w-(--viewport-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden",
+        "cn-navigation-menu-popup relative h-(--viewport-height) w-(--viewport-width) max-w-(--available-width) origin-(--transform-origin) overflow-hidden [--panel-height:var(--available-height)] [--panel-width:var(--available-width)]",
         className
       )}
       {...props}

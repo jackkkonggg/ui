@@ -16,7 +16,7 @@ export function DatePickerSimple() {
   const [date, setDate] = React.useState<string | null>(null)
 
   return (
-    <Field className="mx-auto w-44">
+    <Field className="mx-auto w-full max-w-44">
       <FieldLabel htmlFor="date-picker-simple">Date</FieldLabel>
       <Popover>
         <PopoverTrigger

@@ -7,6 +7,9 @@ import { Icon, Text, usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 
+const choiceLineHeight = 19.25
+const indicatorSize = 16
+
 export function QuestionnaireChoice({
   label,
   description,
@@ -64,9 +67,9 @@ export function QuestionnaireChoice({
       />
       <Animated.View
         style={{
-          width: 16,
-          marginTop: 2,
-          height: 16,
+          width: indicatorSize,
+          marginTop: (choiceLineHeight - indicatorSize) / 2,
+          height: indicatorSize,
           borderRadius: multiple ? radii.sm : 8,
           borderWidth: 1,
           borderColor: selection.interpolate({
@@ -90,9 +93,9 @@ export function QuestionnaireChoice({
           ) : (
             <View
               style={{
-                width: 8,
-                height: 8,
-                borderRadius: 4,
+                width: 6,
+                height: 6,
+                borderRadius: 3,
                 backgroundColor: p["primary-foreground"],
               }}
             />
@@ -100,14 +103,21 @@ export function QuestionnaireChoice({
         </ChoiceMark>
       </Animated.View>
       <View style={{ flex: 1, gap: 4 }}>
-        <Text accessible={false} type="label">
+        <Text
+          accessible={false}
+          type="label"
+          style={{ lineHeight: choiceLineHeight }}
+        >
           {label}
         </Text>
         {!!description && (
           <Text
             accessible={false}
             type="body-sm"
-            style={{ color: p["muted-foreground"] }}
+            style={{
+              color: p["muted-foreground"],
+              lineHeight: choiceLineHeight,
+            }}
           >
             {description}
           </Text>

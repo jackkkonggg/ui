@@ -46,10 +46,7 @@ export default function IndexPage() {
         <PageHeaderHeading className="max-w-4xl">{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button
-            render={<Link href="/docs/installation" />}
-            className="h-[35px]"
-          >
+          <Button render={<Link href="/docs/installation" />}>
             Get Started
           </Button>
           <Button render={<Link href="/docs/components" />} variant="secondary">

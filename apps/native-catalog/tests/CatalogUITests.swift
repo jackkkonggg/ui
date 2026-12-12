@@ -1,6 +1,8 @@
 import XCTest
 #if os(macOS)
 import AppKit
+#elseif os(iOS)
+import UIKit
 #endif
 
 final class CatalogUITests: XCTestCase {
@@ -63,6 +65,14 @@ final class CatalogUITests: XCTestCase {
         #endif
     }
 
+    func testHomeActionsHaveEqualHeights() {
+        let start = element("home-get-started")
+        let components = element("home-view-components")
+        XCTAssertTrue(start.waitForExistence(timeout: 5))
+        XCTAssertTrue(components.waitForExistence(timeout: 5))
+        XCTAssertEqual(start.frame.height, components.frame.height, accuracy: 0.5)
+    }
+
     #if os(macOS)
     func testSidebarSettingsAndGalleryBackHistory() {
         func title(_ title: String) -> XCUIElement {
@@ -73,6 +83,8 @@ final class CatalogUITests: XCTestCase {
 
         activate("section-components")
         XCTAssertTrue(title("Components").waitForExistence(timeout: 5))
+        XCTAssertLessThan(element("catalog-search").frame.maxX, title("Components").frame.minX)
+        snapshot("Desktop component directory")
         searchCatalog("sidebar-13")
         activate("entry-blocks-sidebar-13")
         XCTAssertTrue(title("Sidebar 13").waitForExistence(timeout: 5))
@@ -281,6 +293,247 @@ final class CatalogUITests: XCTestCase {
     #endif
 
     #if os(iOS)
+    func testInlineChipAndTimezoneEditors() {
+        activate("mobile-search")
+        let input = element("catalog-search-input")
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.typeText("Combobox")
+        activate("entry-components-combobox")
+        let article = element("route-components-combobox")
+        func reveal(_ id: String) -> XCUIElement {
+            let field = app.textFields[id].firstMatch
+            for _ in 0..<16 {
+                if field.exists && field.isHittable && field.frame.midY < app.frame.height * 0.72 { break }
+                article.swipeUp(velocity: .slow)
+            }
+            XCTAssertTrue(field.isHittable, "Missing inline editor \(id)")
+            return field
+        }
+        let frameworks = reveal("combo-multiple")
+        frameworks.tap()
+        frameworks.typeText("Rem")
+        activate("combo-multiple-option-Remix")
+        let chip = app.buttons["Remove Remix"].firstMatch
+        XCTAssertTrue(chip.waitForExistence(timeout: 3))
+        let initialY = frameworks.frame.minY
+        activate("combo-multiple-option-SvelteKit")
+        activate("combo-multiple-option-Nuxt.js")
+        XCTAssertTrue(app.buttons["Remove Nuxt.js"].waitForExistence(timeout: 3))
+        XCTAssertGreaterThan(frameworks.frame.minY, initialY)
+        let first = element("combo-multiple-option-Next.js")
+        let last = element("combo-multiple-option-Astro")
+        XCTAssertTrue(first.frame.minY >= frameworks.frame.maxY || last.frame.maxY <= chip.frame.minY)
+        snapshot("Inline chips")
+        chip.tap()
+        XCTAssertFalse(chip.exists)
+        app.coordinate(withNormalizedOffset: CGVector(dx: 0.06, dy: 0.18)).tap()
+        let zone = reveal("combo-input-group")
+        zone.tap()
+        zone.typeText("Tokyo")
+        snapshot("Inline timezone search")
+        activate("combo-input-group-option-(GMT+9) Tokyo")
+        XCTAssertEqual(zone.value as? String, "(GMT+9) Tokyo")
+        zone.tap()
+        XCTAssertTrue(element("combo-input-group-option-(GMT+0) London").waitForExistence(timeout: 3))
+    }
+
+    #if targetEnvironment(simulator)
+    func testCaptureComponentPreviews() throws {
+        let request = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+            .appendingPathComponent("../out/ios/preview-request.json")
+        try XCTSkipUnless(FileManager.default.fileExists(atPath: request.path), "Run scripts/capture-ios.mjs")
+        struct Capture: Decodable {
+            let output: URL
+            let slugs: [String]
+        }
+        let capture = try JSONDecoder().decode(Capture.self, from: Data(contentsOf: request))
+        let screen = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
+        let scale = CGFloat(screen.width) / app.frame.width
+        for slug in capture.slugs {
+            let route = element("route-components-" + slug)
+            element("mobile-search").tap()
+            let field = element("catalog-search-input")
+            field.typeText(slug)
+            element("entry-components-" + slug).tap()
+            XCTAssertTrue(route.waitForExistence(timeout: 5), "Missing component \(slug)")
+            let preview = element("component-preview")
+            XCTAssertTrue(preview.waitForExistence(timeout: 3), "Missing preview \(slug)")
+            let viewport = route.frame
+            let frame = preview.frame
+            if frame.maxY > viewport.maxY {
+                let start = route.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.85))
+                let distance = min(frame.minY - viewport.minY - 5, viewport.height * 0.75)
+                start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -distance)),
+                            withVelocity: .slow, thenHoldForDuration: 0.2)
+            }
+            let bounds = preview.frame
+            let image: Data
+            if viewport.contains(bounds) {
+                image = preview.screenshot().pngRepresentation
+            } else {
+                image = captureTallPreview(preview, in: route, scale: scale)
+            }
+            let pixels = try XCTUnwrap(UIImage(data: image)?.cgImage)
+            XCTAssertEqual(CGFloat(pixels.width), (bounds.width * scale).rounded(), accuracy: 1, slug)
+            XCTAssertEqual(CGFloat(pixels.height), (bounds.height * scale).rounded(), accuracy: 1, slug)
+            let output = capture.output.appendingPathComponent(slug + ".png")
+            try image.write(to: output, options: .atomic)
+            print("Captured \(slug) \(bounds) on \(app.frame) @\(scale)x")
+        }
+    }
+
+    private func captureTallPreview(_ preview: XCUIElement, in route: XCUIElement, scale: CGFloat) -> Data {
+        let viewport = route.frame
+        let bounds = preview.frame
+        let size = CGSize(width: (bounds.width * scale).rounded() / scale,
+                          height: (bounds.height * scale).rounded() / scale)
+        let format = UIGraphicsImageRendererFormat()
+        format.scale = scale
+        format.opaque = true
+        var offset: CGFloat = 0
+        let renderer = UIGraphicsImageRenderer(size: size, format: format)
+        let screenSize = app.frame.size
+        let image = renderer.pngData { rendererContext in
+            let context = rendererContext.cgContext
+            while offset < size.height - 0.5 {
+                let frame = preview.frame
+                let visible = viewport.intersection(frame)
+                let top = visible.minY - frame.minY
+                let bottom = visible.maxY - frame.minY
+                guard top <= offset + 0.5, bottom > offset + 1 else { break }
+                let screen = XCUIScreen.main.screenshot().image
+                context.saveGState()
+                context.clip(to: CGRect(x: 0, y: offset, width: size.width, height: bottom - offset))
+                screen.draw(in: CGRect(origin: CGPoint(x: -frame.minX, y: -frame.minY), size: screenSize))
+                context.restoreGState()
+                offset = bottom
+                if offset < size.height - 0.5 {
+                    let start = route.coordinate(withNormalizedOffset: CGVector(dx: 0.02, dy: 0.85))
+                    let distance = min(size.height - offset + 40, viewport.height * 0.65)
+                    start.press(forDuration: 0.1, thenDragTo: start.withOffset(CGVector(dx: 0, dy: -distance)),
+                                withVelocity: .slow, thenHoldForDuration: 0.2)
+                }
+            }
+        }
+        XCTAssertEqual(offset, size.height, accuracy: 0.5, "Could not capture the entire preview")
+        return image
+    }
+    #endif
+
+    func testMobileSearchOpensComponentAboveKeyboard() {
+        activate("mobile-search")
+        let input = element("catalog-search-input")
+        XCTAssertTrue(input.waitForExistence(timeout: 5))
+        input.typeText("Toggle Group")
+        let result = element("entry-components-toggle-group")
+        XCTAssertTrue(result.waitForExistence(timeout: 5))
+        let close = app.buttons["Close search"].firstMatch
+        XCTAssertTrue(close.isHittable)
+        if let keyboard = app.keyboards.allElementsBoundByIndex.first {
+            XCTAssertLessThanOrEqual(close.frame.maxY, keyboard.frame.minY)
+        }
+        snapshot("Mobile catalog search")
+        result.tap()
+        XCTAssertTrue(app.buttons["Toggle bold"].waitForExistence(timeout: 5))
+    }
+
+    func testAdjacentHomeChoicesHandleEdgeTaps() {
+        let email = app.descendants(matching: .any)["Enable email alerts"].firstMatch
+        let compact = app.descendants(matching: .any)["Enable compact notifications"].firstMatch
+        XCTAssertTrue(email.waitForExistence(timeout: 5))
+        for _ in 0..<4 where !email.isHittable { app.swipeUp() }
+        XCTAssertTrue(email.isHittable && compact.isHittable)
+        let initial = compact.value as? String
+        XCTAssertNotNil(initial)
+        email.coordinate(withNormalizedOffset: CGVector(dx: 0.95, dy: 0.5)).tap()
+        XCTAssertEqual(compact.value as? String, initial)
+        compact.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.5)).tap()
+        XCTAssertNotEqual(compact.value as? String, initial)
+    }
+
+    func testFormattingTogglesKeepTheirSpacingWhenSelected() {
+        activate("section-components")
+        searchCatalog("Toggle Group")
+        activate("entry-components-toggle-group")
+        let bold = app.buttons["Toggle bold"].firstMatch
+        let italic = app.buttons["Toggle italic"].firstMatch
+        let underline = app.buttons["Toggle underline"].firstMatch
+        XCTAssertTrue(underline.waitForExistence(timeout: 5))
+
+        func assertSpacing() {
+            XCTAssertEqual(italic.frame.minX - bold.frame.maxX, 8, accuracy: 0.5)
+            XCTAssertEqual(underline.frame.minX - italic.frame.maxX, 8, accuracy: 0.5)
+        }
+        snapshot("Formatting toggles at rest")
+        assertSpacing()
+        bold.tap()
+        italic.tap()
+        XCTAssertTrue(bold.isSelected && italic.isSelected)
+        XCTAssertFalse(underline.isSelected)
+        assertSpacing()
+        snapshot("Bold and italic selected")
+        bold.tap()
+        XCTAssertTrue(italic.isSelected)
+        XCTAssertFalse(bold.isSelected)
+    }
+
+    func testProfileInputCentersTextDuringEditingAndSelection() throws {
+        func checkField(_ field: XCUIElement, _ state: String, sample: Range<CGFloat> = 44..<62,
+                        selected: Bool = false) throws {
+            let screen = field.screenshot()
+            let image = try XCTUnwrap(screen.image.cgImage)
+            let width = image.width, height = image.height
+            let scale = CGFloat(height) / field.frame.height
+            let pixels = try XCTUnwrap(CGContext(data: nil, width: width, height: height,
+                bitsPerComponent: 8, bytesPerRow: width, space: CGColorSpaceCreateDeviceGray(),
+                bitmapInfo: CGImageAlphaInfo.none.rawValue))
+            pixels.draw(image, in: CGRect(x: 0, y: 0, width: width, height: height))
+            let bytes = try XCTUnwrap(pixels.data).assumingMemoryBound(to: UInt8.self)
+            let columns = Int(sample.lowerBound * scale)..<Int(sample.upperBound * scale)
+            var ink = [Int](), highlight = [Int]()
+            for y in 0..<height {
+                let row = bytes.advanced(by: y * width)
+                let values = columns.map { Int(row[$0]) }
+                let darkest = try XCTUnwrap(values.min()), lightest = try XCTUnwrap(values.max())
+                // Inside the word, glyphs vary across a row and the selection tint spans it.
+                if lightest - darkest > 60 { ink.append(y) }
+                let background = Int(row[width - Int(8 * scale)])
+                if selected && (darkest > background + 30 || lightest < background - 30) { highlight.append(y) }
+            }
+            func assertCentered(_ rows: [Int], _ label: String) throws {
+                let first = try XCTUnwrap(rows.first, label), last = try XCTUnwrap(rows.last, label)
+                let offset = CGFloat(first + last + 1 - height) / (2 * scale)
+                XCTAssertEqual(offset, 0, accuracy: 2, label)
+            }
+            try assertCentered(ink, state)
+            if selected { try assertCentered(highlight, "Native selection highlight") }
+        }
+
+        activate("section-components")
+        let search = element("catalog-search")
+        try checkField(search, "Search placeholder capital C", sample: 19..<28)
+        search.tap()
+        try checkField(search, "Focused placeholder capital C", sample: 19..<28)
+        search.typeText("dialog\n")
+        activate("entry-components-dialog")
+        app.buttons["Open Dialog"].firstMatch.tap()
+        let name = app.textFields["Name"].firstMatch
+        let username = app.textFields["Username"].firstMatch
+        XCTAssertTrue(name.waitForExistence(timeout: 5))
+        XCTAssertTrue(username.waitForExistence(timeout: 5))
+
+        try checkField(username, "Unfocused username")
+        username.tap()
+        try checkField(name, "Unfocused name")
+        try checkField(username, "Focused username")
+        username.coordinate(withNormalizedOffset: CGVector(dx: 0.15, dy: 0.5)).doubleTap()
+        snapshot("Edit profile selection")
+        try checkField(username, "Selected username", selected: true)
+        username.typeText("Martin")
+        XCTAssertTrue(["Martin", "@Martin"].contains(username.value as? String ?? ""))
+        try checkField(username, "Edited username")
+    }
+
     func testChartTooltipFollowsTaps() {
         activate("section-charts")
         searchCatalog("chart-bar-default")
@@ -304,7 +557,9 @@ final class CatalogUITests: XCTestCase {
         XCTAssertTrue(search.waitForExistence(timeout: 5))
         search.tap()
         search.typeText("Rem")
+        snapshot("Inline framework filtering")
         activate("demo-combobox-option-Remix")
+        XCTAssertEqual(element("demo-combobox").value as? String, "Remix")
         XCTAssertTrue(element("demo-combobox").waitForExistence(timeout: 5))
         activate("section-charts")
         searchCatalog("chart-bar-negative")

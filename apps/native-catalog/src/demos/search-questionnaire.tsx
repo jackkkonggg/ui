@@ -1,6 +1,12 @@
 import React, { useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { Animated, Easing, Platform, View } from "react-native"
+import {
+  Animated,
+  Easing,
+  Platform,
+  useWindowDimensions,
+  View,
+} from "react-native"
 
 import { DemoFrame, DemoRow, Hint } from "./layout"
 import { PanelTrigger } from "./overlay-panel"
@@ -157,6 +163,8 @@ function Questions({
   notify: (title: string, description?: string) => void
   close?: () => void
 }) {
+  const compact = useWindowDimensions().width < 640
+  const actionStyle = compact ? { minHeight: 44 } : undefined
   const def: Definition = fixtures.questions[kind]
   const [current, go] = useState(def.initial),
     [answers, answer] = useState<Answers>(() => defaults(def, kind)),
@@ -278,7 +286,7 @@ function Questions({
       <V.Text
         accessibilityLiveRegion="polite"
         type="caption"
-        style={{ color: p["muted-foreground"] }}
+        style={{ color: p["muted-foreground"], lineHeight: 16 }}
       >
         {kind === "validation"
           ? index + 1 + " / " + steps.length
@@ -291,9 +299,8 @@ function Questions({
   )
   const question = (
     <View style={{ gap: 20 }}>
-      {!card && kind !== "animated" && progress}
       <View style={{ flexDirection: "row", gap: 12, alignItems: "flex-start" }}>
-        <View style={{ gap: 5, flex: 1 }}>
+        <View style={{ flex: 1 }}>
           <V.Text
             accessibilityRole="header"
             type="label-strong"
@@ -320,6 +327,11 @@ function Questions({
         ))}
         {item.input && (
           <V.Input
+            style={{
+              minHeight: compact ? 44 : 36,
+              paddingHorizontal: 10,
+              paddingVertical: 4,
+            }}
             label={item.input.label}
             hideLabel
             value={freeform}
@@ -343,7 +355,7 @@ function Questions({
   )
   const content = (
     <View {...hotkeys} style={{ gap: 24 }}>
-      {kind === "animated" && progress}
+      {!card && progress}
       {kind === "animated" ? (
         <StepTransition step={current}>{question}</StepTransition>
       ) : (
@@ -360,25 +372,30 @@ function Questions({
       >
         <DemoRow>
           {!!close && (
-            <V.Button variant="outline" onPress={close}>
+            <V.Button variant="outline" style={actionStyle} onPress={close}>
               Cancel
             </V.Button>
           )}
           {index > 0 && (
-            <V.Button variant="outline" onPress={() => step(index - 1)}>
+            <V.Button
+              variant="outline"
+              style={actionStyle}
+              onPress={() => step(index - 1)}
+            >
               Previous
             </V.Button>
           )}
         </DemoRow>
         <DemoRow>
           {kind === "resume" && (
-            <V.Button variant="outline" onPress={reset}>
+            <V.Button variant="outline" style={actionStyle} onPress={reset}>
               Reset changes
             </V.Button>
           )}
           {(kind === "skip" || kind === "demo") && !item.required && (
             <V.Button
               variant="outline"
+              style={actionStyle}
               onPress={() => {
                 write([])
                 skip(item.name)
@@ -389,6 +406,7 @@ function Questions({
             </V.Button>
           )}
           <V.Button
+            style={actionStyle}
             disabled={kind === "navigation-state" && !values.length}
             variant={
               kind === "navigation-state" && !last ? "secondary" : "default"

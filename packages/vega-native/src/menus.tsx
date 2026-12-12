@@ -1,12 +1,18 @@
 import React, { useEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
 import { fuzzyScore } from "@ui-sdk/core/text-match"
-import { Platform, ScrollView, View } from "react-native"
+import { Platform, ScrollView, TextInput, View } from "react-native"
 
 import { Action } from "./action"
 import type { Choice } from "./choices"
-import { Button, TextField, type ButtonProps } from "./controls"
+import {
+  Button,
+  JoinedButtonGroup,
+  TextField,
+  type ButtonProps,
+} from "./controls"
 import { focusControl, invalidOutline, macKeys } from "./focus"
+import { InputGroup } from "./forms"
 import { Icon, Text, usePalette } from "./foundations"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
@@ -66,10 +72,12 @@ function Menu({
   searchPlaceholder,
   keepOpen,
   invalidAtAnchor = false,
+  fieldStart,
   caret = true,
 }: {
   invalidAtAnchor?: boolean
   caret?: boolean
+  fieldStart?: React.ReactNode
   mode?: MenuMode
   selected?: string
   placeholder?: string
@@ -79,8 +87,14 @@ function Menu({
     [point, setPoint] = useState<{ x: number; y: number } | null>(null),
     [open, setOpen] = useState(defaultOpen)
   const p = usePalette()
-  const editAtAnchor =
-    Platform.OS === "macos" && mode === "combobox" && !searchInside
+  const joined = React.useContext(JoinedButtonGroup)
+  const input = useRef<TextInput>(null)
+  const [editorHeight, setEditorHeight] = useState(0)
+  const editAtAnchor = mode === "combobox" && !searchInside
+  function closeMenu() {
+    setOpen(false)
+    if (editAtAnchor) input.current?.blur()
+  }
   const openAtTrigger = () => {
     setPoint(null)
     setOpen(true)
@@ -90,7 +104,9 @@ function Menu({
   })
   return (
     <>
-      {!bare && !trigger && (mode === "command" || mode === "menu") ? (
+      {editAtAnchor ? null : !bare &&
+        !trigger &&
+        (mode === "command" || mode === "menu") ? (
         <Button
           {...menuKeys}
           variant="outline"
@@ -120,9 +136,10 @@ function Menu({
                   ...triggerStyle,
                 }
               : {
-                  minHeight: Platform.OS === "macos" ? 38 : 44,
+                  minHeight: 38,
                   alignSelf: mode === "combobox" ? "stretch" : "flex-start",
                   paddingHorizontal: 14,
+                  ...joined,
                   ...triggerStyle,
                 }
           }
@@ -189,7 +206,7 @@ function Menu({
           )}
         </Action>
       )}
-      {open && (
+      {(open || editAtAnchor) && (
         <MenuList
           label={label}
           actions={actions}
@@ -204,28 +221,63 @@ function Menu({
           autoHighlight={autoHighlight}
           emptyLabel={emptyLabel}
           keepOpen={keepOpen}
-          editAtAnchor={editAtAnchor}
+          field={
+            editAtAnchor
+              ? {
+                  input,
+                  open,
+                  openAtTrigger,
+                  caret,
+                  disabled,
+                  defaultOpen,
+                  start: fieldStart,
+                }
+              : undefined
+          }
           invalidAtAnchor={invalidAtAnchor}
-          close={() => setOpen(false)}
+          close={closeMenu}
           present={(list, editor) => (
-            <Overlay
-              optionList={mode !== "command"}
-              side={side}
-              align={align}
-              preferredWidth={
-                menuWidth ??
-                (mode === "menu" || mode === "context" ? 224 : undefined)
-              }
-              trapFocus={mode === "command" || mode === "combobox"}
-              anchor={
-                mode === "command" ? undefined : point ? pointAnchor : anchor
-              }
-              anchorEditor={editor}
-              returnFocus={anchor}
-              onDismiss={() => setOpen(false)}
-            >
-              {list}
-            </Overlay>
+            <>
+              {editAtAnchor && (
+                <View
+                  ref={anchor}
+                  collapsable={false}
+                  onLayout={({ nativeEvent }) =>
+                    setEditorHeight(nativeEvent.layout.height)
+                  }
+                >
+                  {editor}
+                </View>
+              )}
+              {open && (
+                <Overlay
+                  optionList={mode !== "command"}
+                  side={side}
+                  align={align}
+                  preferredWidth={
+                    menuWidth ??
+                    (mode === "menu" || mode === "context" ? 224 : undefined)
+                  }
+                  trapFocus={
+                    !editAtAnchor && (mode === "command" || mode === "combobox")
+                  }
+                  modal={editAtAnchor ? false : undefined}
+                  anchorHeight={editorHeight}
+                  triggerRegion={editAtAnchor ? anchor : undefined}
+                  anchor={
+                    mode === "command"
+                      ? undefined
+                      : point
+                        ? pointAnchor
+                        : anchor
+                  }
+                  returnFocus={anchor}
+                  onDismiss={closeMenu}
+                >
+                  {list}
+                </Overlay>
+              )}
+            </>
           )}
         />
       )}
@@ -242,7 +294,7 @@ function MenuList({
   close,
   inline = false,
   placeholder,
-  editAtAnchor = false,
+  field,
   invalidAtAnchor = false,
   autoHighlight = true,
   emptyLabel,
@@ -250,7 +302,15 @@ function MenuList({
   returnToParent,
   present,
 }: MenuProps & {
-  editAtAnchor?: boolean
+  field?: {
+    start?: React.ReactNode
+    input: React.RefObject<TextInput | null>
+    open: boolean
+    openAtTrigger: () => void
+    caret: boolean
+    disabled?: boolean
+    defaultOpen: boolean
+  }
   invalidAtAnchor?: boolean
   returnToParent?: () => void
   present?: (list: React.ReactNode, editor?: React.ReactNode) => React.ReactNode
@@ -261,6 +321,7 @@ function MenuList({
   close: () => void
 }) {
   const p = usePalette()
+  const editAtAnchor = !!field
   const [parents, setParents] = useState<MenuAction[]>([])
   const options = parents.at(-1)?.children ?? actions
   const desktopMenu =
@@ -277,6 +338,13 @@ function MenuList({
       selected ||
         (autoHighlight ? actions.find((x) => !x.disabled)?.value : undefined)
     )
+  const fieldOpen = field?.open
+  useEffect(() => {
+    if (fieldOpen === false) {
+      change("")
+      activate(selected || undefined)
+    }
+  }, [fieldOpen, selected])
   const viewport = useOptionListViewport<string>()
   const started = useRef(false)
   const search = mode === "command" || mode === "combobox"
@@ -323,6 +391,7 @@ function MenuList({
       return
     }
     if (!keepOpen) close()
+    else if (field) change("")
     item.onSelect?.()
   }
   function back() {
@@ -367,30 +436,84 @@ function MenuList({
       if (!editAtAnchor) focusControl(viewport.nodeFor(next.value))
     }
   )
+  const command = mode === "command"
+  const Editor =
+    command || (field && (field.start || keepOpen)) ? InputGroup : TextField
   const editor = search && (
-    <TextField
+    <Editor
+      {...(Editor === InputGroup
+        ? {
+            start: command ? (
+              <Icon
+                name="magnifying-glass"
+                size={16}
+                color={p["muted-foreground"]}
+              />
+            ) : (
+              field?.start
+            ),
+            wrap: keepOpen,
+            containerStyle: {
+              paddingHorizontal: keepOpen ? 6 : 12,
+              paddingRight: field?.caret ? 34 : 6,
+              paddingVertical: keepOpen ? 4 : 0,
+              ...(command && {
+                minHeight: 32,
+                paddingHorizontal: 8,
+                marginHorizontal: 4,
+                marginTop: 4,
+              }),
+              ...(invalidAtAnchor && {
+                borderColor: p.destructive,
+                ...invalidOutline(p),
+              }),
+            },
+          }
+        : { invalid: editAtAnchor && invalidAtAnchor })}
       label={label}
-      testID={testID && testID + "-input"}
+      testID={field ? testID : testID && testID + "-input"}
+      ref={field?.input}
+      editable={!field?.disabled}
+      accessibilityState={field ? { expanded: field.open } : undefined}
+      onFocus={field?.openAtTrigger}
+      onPressIn={field?.disabled ? undefined : field?.openAtTrigger}
+      autoCorrect={false}
+      autoCapitalize="none"
       {...(editAtAnchor ? arrows : {})}
-      invalid={editAtAnchor && invalidAtAnchor}
       style={
-        editAtAnchor
+        Editor === InputGroup
           ? {
-              paddingRight: 34,
-              ...(invalidAtAnchor && { borderColor: p.destructive }),
+              minWidth: 48,
+              flexBasis: 48,
+              flexGrow: 1,
+              ...(command && { height: 30 }),
             }
-          : undefined
+          : editAtAnchor
+            ? {
+                paddingRight: 34,
+                ...(invalidAtAnchor && { borderColor: p.destructive }),
+              }
+            : undefined
       }
       hideLabel
-      autoFocus={!inline}
+      autoFocus={field ? field.defaultOpen : !inline}
       placeholder={placeholder ?? "Search…"}
-      value={query}
+      value={
+        field && !field.open
+          ? (actions.find((item) => item.value === selected)?.label ?? "")
+          : query
+      }
       onChangeText={(text) => {
+        if (field && !field.open) field.openAtTrigger()
         change(text)
         activate(undefined)
       }}
+      submitBehavior={keepOpen ? "submit" : "blurAndSubmit"}
       returnKeyType="go"
-      onSubmitEditing={() => choose(valid.find((x) => x.value === effective))}
+      onSubmitEditing={() => {
+        if (field && !field.open) field.openAtTrigger()
+        else choose(valid.find((x) => x.value === effective))
+      }}
     />
   )
   const list = (
@@ -425,8 +548,9 @@ function MenuList({
         style={{
           flexShrink: 1,
           flexGrow: 0,
-          maxHeight: mode === "command" ? 300 : undefined,
+          maxHeight: command ? 266 : undefined,
         }}
+        contentContainerStyle={command ? { padding: 4 } : undefined}
         {...viewport.scrollProps()}
         keyboardShouldPersistTaps="handled"
       >
@@ -447,6 +571,7 @@ function MenuList({
                     style={{
                       paddingHorizontal: 8,
                       paddingVertical: 6,
+                      ...(command && { lineHeight: 16 }),
                       color: p["muted-foreground"],
                     }}
                   >
@@ -482,8 +607,8 @@ function MenuList({
                       : undefined
               }
               style={
-                Platform.OS === "macos"
-                  ? { minHeight: 32, paddingVertical: 4, paddingHorizontal: 7 }
+                command || Platform.OS === "macos"
+                  ? { minHeight: 32, paddingVertical: 3, paddingHorizontal: 7 }
                   : undefined
               }
               active={item.value === effective}
@@ -521,6 +646,7 @@ function MenuList({
                   type="body-sm"
                   accessible={false}
                   style={{
+                    ...(command && { lineHeight: 20 }),
                     color: item.destructive ? p.destructive : p.foreground,
                   }}
                 >
@@ -565,31 +691,49 @@ function MenuList({
         )}
       </ScrollView>
       {!inline &&
-        (Platform.OS !== "macos" || (!valid.length && !editAtAnchor)) && (
-          <Button onPress={close}>Cancel</Button>
+        !editAtAnchor &&
+        (Platform.OS !== "macos" || !valid.length) && (
+          <Button variant="outline" onPress={close}>
+            Cancel
+          </Button>
         )}
     </View>
   )
-  const anchorEditor = editAtAnchor ? (
+  const anchorEditor = field ? (
     <View>
       {editor}
-      <View style={{ position: "absolute", right: 4, top: 4 }}>
-        <Action
-          accessibilityLabel="Close options"
-          onPress={close}
+      {field.caret && (
+        <View
           style={{
-            minHeight: 30,
-            width: 30,
-            paddingHorizontal: 0,
-            paddingVertical: 0,
-            justifyContent: "center",
+            position: "absolute",
+            right: 4,
+            top: Platform.OS === "macos" ? 4 : 7,
           }}
         >
-          <DisclosureCaret open>
-            <Icon name="caret-down" size={14} />
-          </DisclosureCaret>
-        </Action>
-      </View>
+          <Action
+            disabled={field.disabled}
+            accessibilityLabel={field.open ? "Close options" : "Open options"}
+            onPress={() => {
+              if (field.open) close()
+              else {
+                field.openAtTrigger()
+                field.input.current?.focus()
+              }
+            }}
+            style={{
+              minHeight: 30,
+              width: 30,
+              paddingHorizontal: 0,
+              paddingVertical: 0,
+              justifyContent: "center",
+            }}
+          >
+            <DisclosureCaret open={field.open}>
+              <Icon name="caret-down" size={14} />
+            </DisclosureCaret>
+          </Action>
+        </View>
+      )}
     </View>
   ) : undefined
   const content =
@@ -702,52 +846,35 @@ export function Combobox(props: ComboboxProps) {
   }
   const labelFor = (value: string) =>
     options.find((o) => o.value === value)?.label ?? value
-  const trigger =
-    props.multiple || startIcon ? (
-      <View
-        style={{
-          flex: 1,
-          flexDirection: "row",
-          alignItems: "center",
-          flexWrap: "wrap",
-          gap: 4,
-        }}
-      >
-        {startIcon}
-        {props.multiple && selected.length ? (
-          selected.map((value) => (
-            <Action
-              key={value}
-              accessibilityLabel={"Remove " + labelFor(value)}
-              onPress={(e) => {
-                e.stopPropagation()
-                toggle(value)
-              }}
-              style={{
-                minHeight: 24,
-                borderRadius: radii.sm,
-                backgroundColor: p.muted,
-                paddingVertical: 1,
-                paddingHorizontal: 6,
-                gap: 4,
-              }}
-            >
-              <Text type="caption">{labelFor(value)}</Text>
-              <Icon name="close" size={12} />
-            </Action>
-          ))
-        ) : (
-          <Text
-            type="body-sm"
-            style={{
-              color: selected.length ? p.foreground : p["muted-foreground"],
-            }}
-          >
-            {selected.length ? labelFor(selected[0]) : placeholder}
-          </Text>
-        )}
-      </View>
-    ) : undefined
+  const fieldStart = props.multiple ? (
+    <>
+      {startIcon}
+      {selected.map((value) => (
+        <Action
+          key={value}
+          disabled={disabled}
+          accessibilityLabel={"Remove " + labelFor(value)}
+          onPress={(e) => {
+            e.stopPropagation()
+            toggle(value)
+          }}
+          style={{
+            minHeight: 24,
+            borderRadius: radii.sm,
+            backgroundColor: p.muted,
+            paddingVertical: 1,
+            paddingHorizontal: 6,
+            gap: 4,
+          }}
+        >
+          <Text type="caption">{labelFor(value)}</Text>
+          <Icon name="close" size={12} />
+        </Action>
+      ))}
+    </>
+  ) : (
+    startIcon
+  )
   return (
     <View style={{ gap: 6 }}>
       {!hideLabel && <Text type="label">{label}</Text>}
@@ -756,7 +883,27 @@ export function Combobox(props: ComboboxProps) {
           label={label}
           disabled={disabled}
           autoHighlight={autoHighlight}
-          trigger={trigger}
+          fieldStart={fieldStart}
+          trigger={
+            searchInside && (props.multiple || startIcon) ? (
+              <View
+                style={{
+                  flexDirection: "row",
+                  flexWrap: "wrap",
+                  gap: 4,
+                  flex: 1,
+                  alignItems: "center",
+                }}
+              >
+                {fieldStart}
+                {(!props.multiple || !selected.length) && (
+                  <Text type="body-sm">
+                    {selected.length ? labelFor(selected[0]) : placeholder}
+                  </Text>
+                )}
+              </View>
+            ) : undefined
+          }
           invalidAtAnchor={invalid}
           caret={!props.multiple && !(showClear && selected.length)}
           triggerStyle={{
@@ -827,18 +974,23 @@ export function Menubar({
         maxWidth: "100%",
         alignItems: "center",
         flexWrap: "wrap",
-        gap: 2,
+        gap: 4,
         borderWidth: 1,
         borderColor: p.border,
         borderRadius: radii.md,
-        padding: 2,
+        paddingVertical: 3,
+        paddingHorizontal: 4,
       }}
     >
       {menus.map((menu) => (
         <DropdownMenu
           key={menu.label}
           bare
-          triggerStyle={{ minHeight: 30, paddingVertical: 2 }}
+          triggerStyle={{
+            minHeight: 28,
+            paddingVertical: 1,
+            paddingHorizontal: 7,
+          }}
           {...menu}
         />
       ))}

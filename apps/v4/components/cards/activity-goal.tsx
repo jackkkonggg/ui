@@ -81,8 +81,8 @@ export function CardsActivityGoal() {
         <div className="flex items-center justify-center gap-4">
           <Button
             variant="outline"
-            size="icon"
-            className="size-7 rounded-full"
+            size="icon-sm"
+            className="rounded-full"
             onClick={() => onClick(-10)}
             disabled={goal <= 200}
           >
@@ -99,8 +99,8 @@ export function CardsActivityGoal() {
           </div>
           <Button
             variant="outline"
-            size="icon"
-            className="size-7 rounded-full"
+            size="icon-sm"
+            className="rounded-full"
             onClick={() => onClick(10)}
             disabled={goal >= 400}
           >

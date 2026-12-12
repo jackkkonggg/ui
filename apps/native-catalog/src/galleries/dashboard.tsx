@@ -5,15 +5,16 @@ import {
   Chart,
   Panel,
   Select,
-  Table,
   Text,
-  TextField,
+  ToggleGroup,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
+import { DashboardTable, useDocuments } from "./dashboard-table"
 import { Glyph } from "./glyph"
-import { charts, datasets, documents } from "./registry.generated"
+import { charts, datasets } from "./registry.generated"
+import { visitorRange, visitorRanges } from "./visitor-range"
 
 const metrics = [
   [
@@ -45,26 +46,12 @@ const metrics = [
     "Meets growth projections",
   ],
 ]
-type DocumentRow = {
-  id: number
-  header: string
-  type: string
-  status: string
-  reviewer: string
-  target: string
-  limit: string
-}
-
 export function Dashboard({ example = false }: { example?: boolean }) {
   const p = usePalette()
-  const [search, setSearch] = useState(""),
-    [page, setPage] = useState(0),
-    [open, setOpen] = useState<number | null>(null)
-  const [records, setRecords] = useState<readonly DocumentRow[]>(documents)
-  const [filter, setFilter] = useState("All")
+  const table = useDocuments()
   const [compactNav, showNav] = useState(false),
     [width, resize] = useState(0),
-    [range, setRange] = useState("7"),
+    [selectedRange, setRange] = useState<string>(),
     [section, setSection] = useState("Dashboard")
   const wide = width >= 768
   const navWidth = wide ? 256 : width - 2
@@ -76,12 +63,7 @@ export function Dashboard({ example = false }: { example?: boolean }) {
     0,
     Math.floor((gridWidth - (columns - 1) * 16) / columns)
   )
-  const filtered = records.filter(
-    (row) =>
-      row.header.toLowerCase().includes(search.toLowerCase()) &&
-      (filter === "All" || row.status === filter)
-  )
-  const end = Math.max(0, Math.ceil(filtered.length / 6) - 1)
+  const range = selectedRange ?? (wide ? "90" : "7")
   const trendData =
     datasets[
       charts.find((chart) => chart.slug === "chart-area-interactive")!.dataIndex
@@ -203,27 +185,10 @@ export function Dashboard({ example = false }: { example?: boolean }) {
             <Button
               size="sm"
               icon="plus-circle"
-              style={{ minHeight: 28, paddingVertical: 0 }}
               variant="primary"
               onPress={() => {
-                const id = Math.max(...records.map((row) => row.id)) + 1
-                setRecords([
-                  {
-                    id,
-                    header: "Untitled document",
-                    type: "Draft",
-                    status: "In Process",
-                    reviewer: "Assign reviewer",
-                    target: "0",
-                    limit: "0",
-                  },
-                  ...records,
-                ])
-                setFilter("All")
-                setSearch("")
-                setPage(0)
                 setSection("Data Library")
-                setOpen(id)
+                table.add()
               }}
             >
               Quick Create
@@ -359,27 +324,38 @@ export function Dashboard({ example = false }: { example?: boolean }) {
                         type="body-sm"
                         style={{ color: p["muted-foreground"] }}
                       >
-                        Total for the last 3 months
+                        {gridWidth >= 540
+                          ? "Total for the last 3 months"
+                          : "Last 3 months"}
                       </Text>
                     </View>
-                    <View style={{ width: 156 }}>
-                      <Select
+                    {gridWidth >= 767 ? (
+                      <ToggleGroup
                         hideLabel
                         label="Date range"
-                        value={range}
-                        options={[
-                          { value: "90", label: "Last 3 months" },
-                          { value: "30", label: "Last 30 days" },
-                          { value: "7", label: "Last 7 days" },
-                        ]}
-                        onValueChange={setRange}
+                        multiple={false}
+                        spacing={0}
+                        value={[range]}
+                        options={visitorRanges}
+                        onValueChange={(values) => setRange(values[0] ?? "90")}
                       />
-                    </View>
+                    ) : (
+                      <View style={{ width: 156 }}>
+                        <Select
+                          hideLabel
+                          compact
+                          label="Date range"
+                          value={range}
+                          options={visitorRanges}
+                          onValueChange={setRange}
+                        />
+                      </View>
+                    )}
                   </View>
                   <Chart
                     label="Total visitors"
                     kind="area"
-                    data={trendData.slice(-Number(range))}
+                    data={visitorRange(trendData, range)}
                     series={[
                       { key: "mobile", label: "Mobile", color: p.primary },
                       { key: "desktop", label: "Desktop", color: p.primary },
@@ -391,110 +367,13 @@ export function Dashboard({ example = false }: { example?: boolean }) {
               </>
             )}
             {section !== "Analytics" && (
-              <Panel>
-                <Text type="heading">Documents</Text>
-                <TextField
-                  label="Search documents"
-                  value={search}
-                  onChangeText={(s) => {
-                    setSearch(s)
-                    setPage(0)
-                  }}
-                />
-                <Select
-                  label="Status"
-                  value={filter}
-                  options={["All", "Done", "In Process"].map((value) => ({
-                    value,
-                    label: value,
-                  }))}
-                  onValueChange={(v) => {
-                    setFilter(v)
-                    setPage(0)
-                  }}
-                />
-                <Table
-                  columns={[
-                    { key: "header", label: "Document", width: 155 },
-                    { key: "type", label: "Section type", width: 110 },
-                    { key: "status", label: "Status" },
-                    { key: "reviewer", label: "Reviewer", width: 135 },
-                  ]}
-                  rows={filtered.slice(page * 6, page * 6 + 6).map((row) => ({
-                    id: String(row.id),
-                    cells: {
-                      header: row.header,
-                      type: row.type,
-                      status: row.status,
-                      reviewer: row.reviewer,
-                    },
-                  }))}
-                />
-                {filtered.length > 0 && (
-                  <Select
-                    label="Inspect document"
-                    value={open === null ? "" : String(open)}
-                    options={filtered
-                      .slice(page * 6, page * 6 + 6)
-                      .map((row) => ({
-                        label: row.header,
-                        value: String(row.id),
-                      }))}
-                    onValueChange={(id) => setOpen(Number(id))}
-                  />
-                )}
-                {filtered
-                  .slice(page * 6, page * 6 + 6)
-                  .filter((row) => row.id === open)
-                  .map((row) => (
-                    <View key={row.id} style={{ gap: 6 }}>
-                      <Text type="heading">{row.header}</Text>
-                      <Text type="body-sm">
-                        {row.reviewer} · Target {row.target} · Limit {row.limit}
-                      </Text>
-                      <Button
-                        onPress={() => {
-                          setRecords(
-                            records.map((d) =>
-                              d.id === row.id
-                                ? {
-                                    ...d,
-                                    status:
-                                      d.status === "Done"
-                                        ? "In Process"
-                                        : "Done",
-                                  }
-                                : d
-                            )
-                          )
-                          setPage(0)
-                        }}
-                      >
-                        {row.status === "Done"
-                          ? "Reopen document"
-                          : "Mark done"}
-                      </Button>
-                    </View>
-                  ))}
-                {!filtered.length && <Text>No matching documents.</Text>}
-                <Text type="caption">
-                  {filtered.length} documents · Page {page + 1} of {end + 1}
-                </Text>
-                <View style={{ flexDirection: "row", gap: 6 }}>
-                  <Button
-                    disabled={page === 0}
-                    onPress={() => setPage(page - 1)}
-                  >
-                    Previous
-                  </Button>
-                  <Button
-                    disabled={page >= end}
-                    onPress={() => setPage(page + 1)}
-                  >
-                    Next
-                  </Button>
-                </View>
-              </Panel>
+              <DashboardTable
+                table={table}
+                width={gridWidth}
+                desktop={width >= 1024}
+                searchable={tableOnly}
+                wide={wide}
+              />
             )}
           </View>
         </View>

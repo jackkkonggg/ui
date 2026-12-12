@@ -195,10 +195,8 @@ function Outline({
   return (
     <V.HoverCard
       label="Open transcript outline"
-      preferredWidth={256}
       side="left"
       triggerStyle={{
-        height: 36,
         width: 36,
         padding: 0,
         minHeight: 36,

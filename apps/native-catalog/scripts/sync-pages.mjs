@@ -1,69 +1,43 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
 import ts from "typescript"
 
 import { syncJson } from "./catalog-artifact.mjs"
 import { foundationDocuments } from "./foundation-docs.mjs"
+import {
+  article,
+  componentDocs,
+  literal,
+  readWeb as read,
+  webSource,
+} from "./web-catalog.mjs"
 
-const web = new URL("../../v4/", import.meta.url)
-const read = (path) => readFileSync(new URL(path, web), "utf8")
-const componentRoot = "content/docs/components/ui-sdk/"
 const exampleRoot = "app/(app)/examples/"
 const editorial = exampleRoot + "editorial/"
 const playground = exampleRoot + "playground/"
 const typography = "app/(app)/typography/typography-workbench.tsx"
-const componentPages = JSON.parse(read(componentRoot + "meta.json")).pages.map(
-  (slug) => {
-    const mdx = read(componentRoot + slug + ".mdx")
-    const metadata = mdx.split("---")[1]
-    const title = metadata.match(/^title: (.+)$/m)?.[1]
-    const description = metadata.match(/^description: (.+)$/m)?.[1]
-    assert.ok(title && description, "Missing component metadata for " + slug)
-    const tag = mdx.match(/<ComponentPreview\b([\s\S]*?)\/>/)?.[1] ?? ""
-    const classes = tag.match(/previewClassName="([^"]*)"/)?.[1] ?? ""
-    const container = tag.match(/(?:^|\s)className="([^"]*)"/)?.[1] ?? ""
-    const overrides = [...container.matchAll(/\[&_\.preview\]:([^\s!]+)/g)].map(
-      (match) => match[1]
-    )
-    return {
-      slug,
-      title,
-      description,
-      previewClasses: [classes, ...overrides].filter(Boolean).join(" "),
-      align: tag.match(/\balign="(start|center|end)"/)?.[1] ?? "center",
-      hideCode: /\bhideCode\b/.test(tag),
-    }
+const componentPages = JSON.parse(
+  read(new URL("meta.json", componentDocs))
+).pages.map((slug) => {
+  const {
+    mdx,
+    previews: [preview],
+  } = article(slug)
+  const metadata = mdx.split("---")[1]
+  const title = metadata.match(/^title: (.+)$/m)?.[1]
+  const description = metadata.match(/^description: (.+)$/m)?.[1]
+  assert.ok(title && description, "Missing component metadata for " + slug)
+  return {
+    slug,
+    title,
+    description,
+    previewClasses: preview?.previewClasses ?? "",
+    align: preview?.align ?? "center",
+    hideCode: preview?.hideCode ?? false,
   }
-)
-
-function literal(node) {
-  if (ts.isSatisfiesExpression(node) || ts.isAsExpression(node))
-    return literal(node.expression)
-  if (ts.isArrayLiteralExpression(node)) return node.elements.map(literal)
-  if (ts.isObjectLiteralExpression(node))
-    return Object.fromEntries(
-      node.properties.map((property) => {
-        assert.ok(
-          ts.isPropertyAssignment(property),
-          "Expected a static property in a shared fixture"
-        )
-        return [property.name.text, literal(property.initializer)]
-      })
-    )
-  if (ts.isStringLiteralLike(node)) return node.text
-  if (ts.isNumericLiteral(node)) return Number(node.text)
-  if (node.kind === ts.SyntaxKind.TrueKeyword) return true
-  if (node.kind === ts.SyntaxKind.FalseKeyword) return false
-  throw Error("Expected a static web fixture, received " + node.getText())
-}
+})
 
 function fixture(path, name) {
-  const source = ts.createSourceFile(
-    path,
-    read(path),
-    ts.ScriptTarget.Latest,
-    true
-  )
+  const source = webSource(path)
   const declaration = source.statements
     .filter(ts.isVariableStatement)
     .flatMap((statement) => [...statement.declarationList.declarations])

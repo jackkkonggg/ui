@@ -3,7 +3,7 @@ import { Field, FieldGroup, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
 
 export function CheckboxInvalid() {
   return (
-    <FieldGroup className="mx-auto w-56">
+    <FieldGroup className="mx-auto w-full max-w-56">
       <Field orientation="horizontal" data-invalid>
         <Checkbox
           id="terms-checkbox-invalid"

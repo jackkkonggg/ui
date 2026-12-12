@@ -38,6 +38,25 @@ The shared XCUITest suite drives the app on each platform. Open the resulting `.
 
 The first macOS UI test run can prompt for authorization to automate the desktop. Approve the macOS prompt during the test run to let XCTest start.
 
+## Compare native previews with web
+
+Run the local docs site and launch both catalogs as above. Use a booted 402 × 874 pt iPhone simulator at 3× and a 2× Mac display that fits a 1240 × 1290 pt window. Keep Vega Design in front during Mac capture. The terminal needs Accessibility and Screen Recording access. Web capture uses Google Chrome and the workspace Playwright installation. The comparison requires Python 3 with Pillow.
+
+From `apps/native-catalog`, use a fresh directory per run and substitute your local docs origin.
+
+```sh
+run=$(mktemp -d "$PWD/out/pixels.XXXXXX")
+node scripts/capture-web.mjs "$run" http://127.0.0.1:3186
+node scripts/capture-ios.mjs "$run/ios"
+swift scripts/capture-macos.swift "$run/macos"
+python3 scripts/compare-pixels.py "$run"
+open "$run/index.html"
+```
+
+Each row compares the first dark component preview with its mobile or desktop web reference. The 418 × 874 mobile web viewport accounts for the docs margins, giving both web and the 402 pt iPhone a 368 pt preview at 3×. The 1440 px desktop viewport and 1240 pt Mac window give both a 638 pt preview at 2×. The captures exclude navigation and preserve component padding and height differences. The report centers both images without scaling and highlights pixels where any RGB channel differs by more than 16. Use `--threshold 0` for exact comparisons. `results.json` includes exact counts at every threshold. Review the images for font rendering, changing content and animation timing before interpreting the scores. Open menus, interaction states and secondary examples need separate checks.
+
+To refresh individual native captures, append component slugs such as `radio-group badge` to either native command and rerun the comparison. Missing images, blank images and unequal preview widths fail the comparison. To audit the original page margins, pass `402` after the docs origin and run the comparison with `--allow-width-mismatch`.
+
 ## Refresh catalog content after a web merge
 
 From the root, run `pnpm --filter @vega/native-catalog sync:catalog` after updating component docs, examples, registry entries, or native source. Review the generated content and implement native behavior for new web components before shipping. `check:catalog` reports drift and verifies that each component page has a public native export, a matching live preview, and a usage example. It also checks the examples below the main preview against their web documentation, including repeated examples. The source viewer extracts the native demo and its supporting files. Edit the short package usage examples in `src/component-usage.tsx`.

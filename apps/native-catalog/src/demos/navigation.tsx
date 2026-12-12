@@ -1,12 +1,11 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
-import { View } from "react-native"
+import { useWindowDimensions, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
-import { NavigationMenuDemo } from "./navigation-menu"
 
-function Order() {
+export function Order() {
   const [open, toggle] = useState(false),
     p = V.usePalette()
   const panel = {
@@ -50,10 +49,20 @@ function Order() {
     </DemoFrame>
   )
 }
-function Panels() {
+export function Panels() {
+  const { width } = useWindowDimensions()
   const center = (name: string) => (
-    <View style={{ flex: 1, alignItems: "center", justifyContent: "center" }}>
-      <V.Text type="label-strong">{name}</V.Text>
+    <View
+      style={{
+        flex: 1,
+        maxHeight: name === "One" ? 200 : undefined,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      <V.Text type="label-strong" style={{ fontSize: width < 768 ? 18.9 : 15 }}>
+        {name}
+      </V.Text>
     </View>
   )
   return (
@@ -74,7 +83,7 @@ function Panels() {
     </DemoFrame>
   )
 }
-function Tags() {
+export function Tags() {
   const p = V.usePalette()
   return (
     <DemoFrame width={192}>
@@ -83,26 +92,29 @@ function Tags() {
           borderColor: p.border,
           borderWidth: 1,
           borderRadius: radii.md,
-          height: 288,
-          padding: 16,
+          overflow: "hidden",
         }}
       >
-        <V.ScrollArea height={254}>
-          <V.Text type="label" style={{ marginBottom: 12 }}>
-            Tags
-          </V.Text>
-          {Array.from({ length: 50 }, (_, i) => (
-            <View key={i} style={{ gap: 8, paddingBottom: 3 }}>
-              <V.Text type="body-sm">v1.2.0-beta.{50 - i}</V.Text>
-              <V.Separator />
-            </View>
-          ))}
+        <V.ScrollArea height={286}>
+          <View style={{ padding: 16 }}>
+            <V.Text type="label" style={{ marginBottom: 16, lineHeight: 14 }}>
+              Tags
+            </V.Text>
+            {Array.from({ length: 50 }, (_, i) => (
+              <View key={i} style={{ gap: 8, paddingBottom: 8 }}>
+                <V.Text type="body-sm" style={{ lineHeight: 20 }}>
+                  v1.2.0-beta.{50 - i}
+                </V.Text>
+                <V.Separator />
+              </View>
+            ))}
+          </View>
         </V.ScrollArea>
       </View>
     </DemoFrame>
   )
 }
-function SidebarSample() {
+export function SidebarSample() {
   const [open, toggle] = useState(false),
     [width, resize] = useState(0),
     [section, change] = useState("Playground"),
@@ -117,7 +129,7 @@ function SidebarSample() {
   ]
   return (
     <View
-      style={{ minHeight: 384, flexDirection: "row" }}
+      style={{ flex: 1, flexDirection: "row" }}
       onLayout={(e) => resize(e.nativeEvent.layout.width)}
     >
       <V.SidebarPanel open={open} width={Math.min(220, width * 0.78)}>
@@ -184,7 +196,9 @@ function SidebarSample() {
           ))}
         </View>
       </V.SidebarPanel>
-      <View style={{ padding: 12, gap: 16, flex: 1 }}>
+      <View
+        style={{ paddingHorizontal: 16, paddingVertical: 8, gap: 16, flex: 1 }}
+      >
         <V.Action
           accessibilityLabel="Toggle sidebar"
           accessibilityState={{ expanded: open }}
@@ -204,61 +218,25 @@ function SidebarSample() {
     </View>
   )
 }
-function MenuDemos({ slug }: { slug: string }) {
-  const [, pick] = useState(""),
-    [page, go] = useState(2)
+export function PaginationDemo() {
+  const [page, go] = useState(2)
+  return <V.Pagination page={page} count={10} onPageChange={go} />
+}
+
+function useMenuActions() {
+  const [, pick] = useState("")
   const actions = (names: string[]) =>
     names.map((label) => ({ label, value: label, onSelect: () => pick(label) }))
-  if (slug === "pagination") {
-    const first = Math.max(1, Math.min(8, page - 1))
-    return (
-      <DemoRow gap={4}>
-        <V.Button
-          variant="ghost"
-          icon="caret-left"
-          disabled={page === 1}
-          onPress={() => go(page - 1)}
-        >
-          Previous
-        </V.Button>
-        {[first, first + 1, first + 2].map((n) => (
-          <V.Button
-            key={n}
-            variant={n === page ? "outline" : "ghost"}
-            accessibilityState={{ selected: n === page }}
-            onPress={() => go(n)}
-          >
-            {String(n)}
-          </V.Button>
-        ))}
-        {first < 8 && (
-          <V.Action
-            accessibilityLabel="More pages"
-            onPress={() => go(Math.min(10, page + 3))}
-          >
-            <DemoIcon name="DotsThree" />
-          </V.Action>
-        )}
-        <V.Button
-          variant="ghost"
-          endIcon={<DemoIcon name="CaretRight" />}
-          disabled={page === 10}
-          onPress={() => go(page + 1)}
-        >
-          Next
-        </V.Button>
-      </DemoRow>
-    )
-  }
-  if (slug === "button-group") {
-    const left = { borderTopRightRadius: 0, borderBottomRightRadius: 0 },
-      right = {
-        borderTopLeftRadius: 0,
-        borderBottomLeftRadius: 0,
-        marginLeft: -1,
-      }
-    return (
-      <DemoRow gap={8}>
+  return { actions, pick }
+}
+
+export function ButtonGroupDemo() {
+  const { width } = useWindowDimensions()
+  const [mailLabel, setMailLabel] = useState("Personal")
+  const { actions, pick } = useMenuActions()
+  return (
+    <DemoRow gap={8}>
+      {width >= 640 && (
         <V.Button
           size="icon"
           variant="outline"
@@ -266,116 +244,110 @@ function MenuDemos({ slug }: { slug: string }) {
           accessibilityLabel="Go Back"
           onPress={() => pick("Go Back")}
         />
-        <V.ButtonGroup style={{ gap: 0 }}>
-          <V.Button
-            variant="outline"
-            style={left}
-            onPress={() => pick("Archive")}
-          >
-            Archive
-          </V.Button>
-          <V.Button
-            variant="outline"
-            style={right}
-            onPress={() => pick("Report")}
-          >
-            Report
-          </V.Button>
-        </V.ButtonGroup>
-        <V.ButtonGroup style={{ gap: 0 }}>
-          <V.Button
-            variant="outline"
-            style={left}
-            onPress={() => pick("Snooze")}
-          >
-            Snooze
-          </V.Button>
-          <V.DropdownMenu
-            triggerStyle={{
-              ...right,
-              width: 38,
-              paddingHorizontal: 0,
-              justifyContent: "center",
-            }}
-            label="More Options"
-            trigger={<DemoIcon name="DotsThree" />}
-            actions={actions([
-              "Mark as Read",
-              "Archive",
-              "Snooze",
-              "Add to Calendar",
-              "Add to List",
-              "Label As...",
-              "Trash",
-            ])}
-          />
-        </V.ButtonGroup>
-      </DemoRow>
-    )
-  }
-  if (slug === "breadcrumb") {
-    return (
-      <DemoRow gap={4}>
-        <V.Action onPress={() => pick("Home")} accessibilityRole="link">
-          <Hint>Home</Hint>
-        </V.Action>
-        <DemoIcon name="CaretRight" size={14} muted />
+      )}
+      <V.ButtonGroup>
+        <V.Button variant="outline" onPress={() => pick("Archive")}>
+          Archive
+        </V.Button>
+        <V.Button variant="outline" onPress={() => pick("Report")}>
+          Report
+        </V.Button>
+      </V.ButtonGroup>
+      <V.ButtonGroup>
+        <V.Button variant="outline" onPress={() => pick("Snooze")}>
+          Snooze
+        </V.Button>
         <V.DropdownMenu
-          bare
-          label="Toggle menu"
+          triggerStyle={{
+            width: 38,
+            paddingHorizontal: 0,
+            justifyContent: "center",
+          }}
+          label="More Options"
           trigger={<DemoIcon name="DotsThree" />}
-          actions={actions(["Documentation", "Themes", "GitHub"])}
+          align="end"
+          actions={[
+            ...actions(["Mark as Read", "Archive"]),
+            ...actions(["Snooze", "Add to Calendar", "Add to List"]).map(
+              (item) => ({ ...item, group: "#organize" })
+            ),
+            {
+              value: "label",
+              label: "Label As...",
+              group: "#organize",
+              children: ["Personal", "Work", "Other"].map((label) => ({
+                value: label,
+                label,
+                checked: mailLabel === label,
+                checkRole: "radio" as const,
+                onSelect: () => setMailLabel(label),
+              })),
+            },
+            {
+              value: "trash",
+              label: "Trash",
+              group: "#trash",
+              destructive: true,
+              onSelect: () => pick("Trash"),
+            },
+          ]}
         />
-        <DemoIcon name="CaretRight" size={14} muted />
-        <V.Action onPress={() => pick("Components")} accessibilityRole="link">
-          <Hint>Components</Hint>
-        </V.Action>
-        <DemoIcon name="CaretRight" size={14} muted />
-        <V.Text type="body-sm">Breadcrumb</V.Text>
-      </DemoRow>
-    )
-  }
-  return <NavigationMenuDemo />
+      </V.ButtonGroup>
+    </DemoRow>
+  )
 }
-export function NavPreview({ slug }: { slug: string }) {
-  switch (slug) {
-    case "collapsible":
-      return <Order />
-    case "resizable":
-      return <Panels />
-    case "scroll-area":
-      return <Tags />
-    case "sidebar":
-      return <SidebarSample />
-    case "carousel":
-      return (
-        <DemoFrame width={416}>
-          <V.Carousel
-            label="Numbered slides"
-            slides={Array.from({ length: 5 }, (_, i) => ({
-              id: String(i + 1),
-              content: (
-                <V.Card
-                  style={{
-                    aspectRatio: 1,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    padding: 24,
-                  }}
-                >
-                  <V.Text
-                    type="heading"
-                    style={{ fontSize: 36, lineHeight: 40 }}
-                  >
-                    {i + 1}
-                  </V.Text>
-                </V.Card>
-              ),
-            }))}
-          />
-        </DemoFrame>
-      )
-    default:
-      return <MenuDemos slug={slug} />
-  }
+
+export function BreadcrumbDemo() {
+  const { actions, pick } = useMenuActions()
+  return (
+    <V.Breadcrumb
+      items={[
+        { label: "Home", onPress: () => pick("Home") },
+        {
+          label: "Toggle menu",
+          actions: actions(["Documentation", "Themes", "GitHub"]),
+        },
+        { label: "Components", onPress: () => pick("Components") },
+        { label: "Breadcrumb" },
+      ]}
+    />
+  )
+}
+
+export function CarouselDemo() {
+  return (
+    <DemoFrame width={416}>
+      <V.Carousel
+        gap={8}
+        label="Numbered slides"
+        slides={Array.from({ length: 5 }, (_, i) => ({
+          id: String(i + 1),
+          content: (
+            <V.Card
+              style={{
+                borderWidth: 0,
+                alignItems: "center",
+                justifyContent: "center",
+                paddingVertical: 24,
+                paddingHorizontal: 0,
+              }}
+            >
+              <View
+                style={{
+                  width: "100%",
+                  aspectRatio: 1,
+                  alignItems: "center",
+                  justifyContent: "center",
+                }}
+              >
+                <V.Text type="heading" style={{ fontSize: 36, lineHeight: 40 }}>
+                  {i + 1}
+                </V.Text>
+              </View>
+            </V.Card>
+          ),
+        }))}
+      />
+    </DemoFrame>
+  )
 }

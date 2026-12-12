@@ -20,7 +20,7 @@ export default function ItemAvatar() {
     <div className="flex w-full max-w-lg flex-col gap-6">
       <Item variant="outline">
         <ItemMedia>
-          <Avatar className="size-10">
+          <Avatar size="lg">
             <AvatarImage src="https://github.com/evilrabbit.png" />
             <AvatarFallback>ER</AvatarFallback>
           </Avatar>

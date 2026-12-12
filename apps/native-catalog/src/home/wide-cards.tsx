@@ -175,7 +175,7 @@ export function AccountAccess() {
           <Action
             accessibilityLabel="Forgot password"
             onPress={() => tell("Enter the email address for your account.")}
-            style={{ minHeight: 20, paddingVertical: 0, paddingHorizontal: 0 }}
+            style={{ minHeight: 0, paddingVertical: 0, paddingHorizontal: 0 }}
           >
             <Text accessible={false} type="caption">
               FORGOT?

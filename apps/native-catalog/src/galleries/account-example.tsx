@@ -1,11 +1,5 @@
 import React, { useEffect, useRef, useState } from "react"
-import {
-  Action,
-  Button,
-  InputGroup,
-  Text,
-  usePalette,
-} from "@jackkkonggg/vega-native"
+import { Button, InputGroup, Text, usePalette } from "@jackkkonggg/vega-native"
 import { TextInput, useWindowDimensions, View } from "react-native"
 
 import { Glyph } from "./glyph"
@@ -118,16 +112,15 @@ export function AccountExample() {
             </Text>
             <View style={{ height: 1, backgroundColor: p.border, flex: 1 }} />
           </View>
-          <Action
-            framed
-            accessibilityLabel="GitHub"
+          <Button
+            variant="outline"
+            startIcon={<Glyph name="GithubLogo" size={16} />}
             onPress={() => signIn("GitHub")}
             disabled={busy}
-            style={{ justifyContent: "center" }}
+            style={{ alignSelf: "stretch" }}
           >
-            <Glyph name="GithubLogo" size={16} />
-            <Text type="label">GitHub</Text>
-          </Action>
+            GitHub
+          </Button>
           <Text type="body-sm" style={[muted, { textAlign: "center" }]}>
             This example simulates signing in.
           </Text>

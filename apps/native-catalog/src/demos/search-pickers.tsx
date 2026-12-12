@@ -39,6 +39,7 @@ export function ComboExample({
     return (
       <DemoFrame width={320}>
         <V.Combobox
+          testID="combo-multiple"
           label="Frameworks"
           hideLabel
           multiple
@@ -55,6 +56,7 @@ export function ComboExample({
       width={name === "popup" ? 256 : name === "input-group" ? 216 : 202}
     >
       <V.Combobox
+        testID={"combo-" + name}
         label={country ? "Country" : zonesList ? "Timezone" : "Framework"}
         value={value}
         onValueChange={select}

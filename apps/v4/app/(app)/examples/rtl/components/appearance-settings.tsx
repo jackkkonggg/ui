@@ -130,12 +130,12 @@ export function AppearanceSettings() {
                 id="rtl-gpu-count"
                 value={String(gpuCount)}
                 onChange={handleGpuInputChange}
-                className="h-7 w-14! font-mono"
+                className="w-14! font-mono"
                 maxLength={3}
               />
               <Button
                 variant="outline"
-                size="icon-sm"
+                size="icon"
                 type="button"
                 aria-label={t.decrement}
                 onClick={() => handleGpuAdjustment(-1)}
@@ -145,7 +145,7 @@ export function AppearanceSettings() {
               </Button>
               <Button
                 variant="outline"
-                size="icon-sm"
+                size="icon"
                 type="button"
                 aria-label={t.increment}
                 onClick={() => handleGpuAdjustment(1)}

@@ -1,47 +1,13 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
 import ts from "typescript"
 
 import { syncJson } from "./catalog-artifact.mjs"
+import { exampleIds, exampleSource, literal } from "./web-catalog.mjs"
 
-const names = [
-  "anchoring",
-  "group-chat",
-  "previous-context",
-  "streaming",
-  "opening-position",
-  "load-history",
-  "animation",
-  "commands",
-  "visibility",
-  "scrollable",
-]
-function literal(node) {
-  if (ts.isSatisfiesExpression(node)) return literal(node.expression)
-  if (ts.isStringLiteralLike(node)) return node.text
-  if (ts.isObjectLiteralExpression(node))
-    return Object.fromEntries(
-      node.properties.map((p) => [p.name.text, literal(p.initializer)])
-    )
-  if (ts.isArrayLiteralExpression(node)) return node.elements.map(literal)
-  if (node.kind === ts.SyntaxKind.TrueKeyword) return true
-  throw Error("Unsupported fixture " + node.getText())
-}
+const names = exampleIds("message-scroller")
 function extract(name) {
-  const text = readFileSync(
-    new URL(
-      "../../v4/examples/ui-sdk/message-scroller-" + name + ".tsx",
-      import.meta.url
-    ),
-    "utf8"
-  )
-  const source = ts.createSourceFile(
-    name + ".tsx",
-    text,
-    ts.ScriptTarget.Latest,
-    true,
-    ts.ScriptKind.TSX
-  )
+  const source = exampleSource("message-scroller-" + name)
+  const text = source.text
   const declarations = source.statements
     .filter(ts.isVariableStatement)
     .flatMap((v) => [...v.declarationList.declarations])

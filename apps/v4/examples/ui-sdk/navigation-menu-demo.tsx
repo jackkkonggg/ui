@@ -59,11 +59,11 @@ const components: { title: string; href: string; description: string }[] = [
 export default function NavigationMenuDemo() {
   return (
     <NavigationMenu>
-      <NavigationMenuList>
+      <NavigationMenuList className="flex-wrap">
         <NavigationMenuItem>
           <NavigationMenuTrigger>Getting started</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="w-96">
+            <ul className="w-96 max-w-full">
               <ListItem href="/docs" title="Introduction">
                 Re-usable components built with Tailwind CSS.
               </ListItem>
@@ -79,7 +79,7 @@ export default function NavigationMenuDemo() {
         <NavigationMenuItem className="hidden md:flex">
           <NavigationMenuTrigger>Components</NavigationMenuTrigger>
           <NavigationMenuContent>
-            <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            <ul className="grid w-[500px] grid-cols-2 gap-2 lg:w-[600px]">
               {components.map((component) => (
                 <ListItem
                   key={component.title}

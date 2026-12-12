@@ -19,51 +19,71 @@ export function PaymentFields() {
     })
   return (
     <DemoFrame width={448} gap={24}>
-      <View key={version} style={{ gap: 24 }}>
-        <View style={{ gap: 4 }}>
-          <V.Text type="heading">Payment Method</V.Text>
+      <View key={version} style={{ gap: 28 }}>
+        <View style={{ gap: 6 }}>
+          <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
+            Payment Method
+          </V.Text>
           <Hint>All transactions are secure and encrypted</Hint>
         </View>
-        <V.Input label="Name on Card" placeholder="Evil Rabbit" />
-        <View style={{ gap: 6 }}>
-          <V.Input
+        <View style={{ gap: 28 }}>
+          <V.Field label="Name on Card">
+            <V.Input hideLabel label="Name on Card" placeholder="Evil Rabbit" />
+          </V.Field>
+          <V.Field
             label="Card Number"
-            placeholder="1234 5678 9012 3456"
-            keyboardType="number-pad"
-          />
-          <Hint>Enter your 16-digit card number</Hint>
-        </View>
-        <View style={{ flexDirection: "row", gap: 12 }}>
-          <View style={{ flex: 1 }}>
-            <V.Select
-              label="Month"
-              value={month}
-              options={options(1, 12)}
-              onValueChange={m}
-              placeholder="MM"
-            />
-          </View>
-          <View style={{ flex: 1 }}>
-            <V.Select
-              label="Year"
-              value={year}
-              options={options(2024, 6)}
-              onValueChange={y}
-              placeholder="YYYY"
-            />
-          </View>
-          <View style={{ flex: 1 }}>
+            description="Enter your 16-digit card number"
+          >
             <V.Input
-              label="CVV"
-              placeholder="123"
-              maxLength={4}
+              hideLabel
+              label="Card Number"
+              placeholder="1234 5678 9012 3456"
               keyboardType="number-pad"
             />
+          </V.Field>
+          <View style={{ flexDirection: "row", gap: 16 }}>
+            <View style={{ flex: 1 }}>
+              <V.Field label="Month">
+                <V.Select
+                  hideLabel
+                  label="Month"
+                  value={month}
+                  options={options(1, 12)}
+                  onValueChange={m}
+                  placeholder="MM"
+                />
+              </V.Field>
+            </View>
+            <View style={{ flex: 1 }}>
+              <V.Field label="Year">
+                <V.Select
+                  hideLabel
+                  label="Year"
+                  value={year}
+                  options={options(2024, 6)}
+                  onValueChange={y}
+                  placeholder="YYYY"
+                />
+              </V.Field>
+            </View>
+            <View style={{ flex: 1 }}>
+              <V.Field label="CVV">
+                <V.Input
+                  hideLabel
+                  label="CVV"
+                  placeholder="123"
+                  maxLength={4}
+                  keyboardType="number-pad"
+                />
+              </V.Field>
+            </View>
           </View>
         </View>
         <V.Separator />
-        <View style={{ gap: 4 }}>
-          <V.Text type="heading">Billing Address</V.Text>
+        <View style={{ gap: 6 }}>
+          <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
+            Billing Address
+          </V.Text>
           <Hint>The billing address associated with your payment method</Hint>
         </View>
         <V.Checkbox
@@ -71,11 +91,14 @@ export function PaymentFields() {
           checked={same}
           onCheckedChange={toggle}
         />
-        <V.Textarea
-          label="Comments"
-          placeholder="Add any additional comments"
-        />
-        <DemoRow style={{ justifyContent: "flex-start" }}>
+        <V.Field label="Comments">
+          <V.Textarea
+            hideLabel
+            label="Comments"
+            placeholder="Add any additional comments"
+          />
+        </V.Field>
+        <DemoRow gap={12} style={{ justifyContent: "flex-start" }}>
           <V.Button
             variant="default"
             onPress={() => say("Sample payment details submitted.")}
@@ -124,19 +147,21 @@ export function ProfileForm() {
           </V.Text>
           <Hint>Update your profile information below.</Hint>
         </View>
-        <View style={{ gap: 8 }}>
-          <V.Input
+        <View style={{ gap: 12 }}>
+          <V.Field
             label="Username"
-            placeholder="shadcn"
-            autoCapitalize="none"
-            value={username}
-            error={(submitted && error) || undefined}
-            onChangeText={write}
-          />
-          <Hint>
-            This is your public display name. Must be between 3 and 10
-            characters. Must only contain letters, numbers, and underscores.
-          </Hint>
+            description="This is your public display name. Must be between 3 and 10 characters. Must only contain letters, numbers, and underscores."
+          >
+            <V.Input
+              hideLabel
+              label="Username"
+              placeholder="shadcn"
+              autoCapitalize="none"
+              value={username}
+              error={(submitted && error) || undefined}
+              onChangeText={write}
+            />
+          </V.Field>
         </View>
         <DemoRow style={{ justifyContent: "flex-start" }}>
           <V.Button

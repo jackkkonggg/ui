@@ -412,7 +412,7 @@ function SelectMultiple() {
   return (
     <Example title="Multiple Selection">
       <Select items={items} multiple defaultValue={[]}>
-        <SelectTrigger aria-label="Fruits" className="w-72">
+        <SelectTrigger aria-label="Fruits" className="w-full max-w-72">
           <SelectValue>
             {({ value }) => {
               const values = value as string[]

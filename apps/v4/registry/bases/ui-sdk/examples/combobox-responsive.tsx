@@ -61,11 +61,7 @@ export default function ComboBoxResponsive() {
   if (isDesktop) {
     return (
       <Popover open={open} onOpenChange={setOpen}>
-        <PopoverTrigger
-          render={
-            <Button variant="outline" className="w-[150px] justify-start" />
-          }
-        >
+        <PopoverTrigger render={<Button variant="outline" />}>
           {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
         </PopoverTrigger>
         <PopoverContent className="w-[200px] p-0" align="start">
@@ -77,11 +73,7 @@ export default function ComboBoxResponsive() {
 
   return (
     <Drawer open={open} onOpenChange={setOpen}>
-      <DrawerTrigger
-        render={
-          <Button variant="outline" className="w-[150px] justify-start" />
-        }
-      >
+      <DrawerTrigger render={<Button variant="outline" />}>
         {selectedStatus ? <>{selectedStatus.label}</> : <>+ Set status</>}
       </DrawerTrigger>
       <DrawerContent>

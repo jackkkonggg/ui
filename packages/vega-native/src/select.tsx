@@ -75,7 +75,7 @@ export function Select<Value extends string>({
   const selected = options.find((option) => option.value === value)
   const inactive = disabled || options.every((option) => option.disabled)
   return (
-    <View style={styles.field}>
+    <View style={[styles.field, compact && { flexShrink: 1 }]}>
       {!hideLabel && (
         <Text
           type="label"
@@ -85,6 +85,7 @@ export function Select<Value extends string>({
         </Text>
       )}
       <Pressable
+        hitSlop={Platform.OS === "ios" ? 3 : undefined}
         {...vegaFocusProps}
         ref={trigger}
         onLayout={(e) => setTriggerHeight(e.nativeEvent.layout.height)}
@@ -133,6 +134,7 @@ export function Select<Value extends string>({
       >
         <Text
           accessible={false}
+          numberOfLines={compact ? 1 : undefined}
           type="body-sm"
           style={[
             styles.grow,
@@ -323,7 +325,11 @@ function Options<Value extends string>({
         ))}
       </ScrollView>
       {Platform.OS !== "macos" && (
-        <Button onPress={onDismiss} testID={testID && testID + "-cancel"}>
+        <Button
+          variant="outline"
+          onPress={onDismiss}
+          testID={testID && testID + "-cancel"}
+        >
           Cancel
         </Button>
       )}
@@ -341,7 +347,7 @@ const styles = StyleSheet.create({
     paddingLeft: 16,
     paddingRight: 12,
     paddingVertical: 7,
-    minHeight: Platform.OS === "macos" ? 38 : 44,
+    minHeight: 38,
     borderWidth: 1,
     borderRadius: radii.md,
   },

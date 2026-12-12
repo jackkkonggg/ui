@@ -481,6 +481,7 @@ export function ToggleGroupUsage() {
   return (
     <V.ToggleGroup
       label="Visible views"
+      multiple
       options={views}
       value={selected}
       onValueChange={choose}

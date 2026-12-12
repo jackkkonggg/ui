@@ -1,0 +1,696 @@
+import React, { useRef, useState } from "react"
+import {
+  Action,
+  Badge,
+  Button,
+  Chart,
+  DropdownMenu,
+  Icon,
+  Overlay,
+  Select,
+  Table,
+  Tabs,
+  Text,
+  TextField,
+  usePalette,
+  type TableColumn,
+  type TableRow,
+} from "@jackkkonggg/vega-native"
+import { ScrollView, View } from "react-native"
+
+import { Glyph } from "./glyph"
+import { charts, datasets, documents } from "./registry.generated"
+
+type DocumentRow = {
+  [K in keyof (typeof documents)[number]]: K extends "id" ? number : string
+}
+const options = (labels: string[]) =>
+  labels.map((label) => ({ label, value: label }))
+const views = options([
+  "Outline",
+  "Past Performance",
+  "Key Personnel",
+  "Focus Documents",
+])
+const reviewers = options(["Eddie Lake", "Jamik Tashpulatov"])
+const editorReviewers = options([
+  ...new Set([
+    "Eddie Lake",
+    "Jamik Tashpulatov",
+    "Emily Whalen",
+    ...documents.map((row) => row.reviewer),
+  ]),
+])
+const statuses = options(["Done", "In Process", "In Progress", "Not Started"])
+const types = options([...new Set<string>(documents.map((row) => row.type))])
+const pageSizes = options(["10", "20", "30", "40", "50"])
+const rowStyle = { flexDirection: "row", alignItems: "center", gap: 8 } as const
+
+export function useDocuments() {
+  const [records, setRecords] = useState<readonly DocumentRow[]>(documents)
+  const [draft, edit] = useState<DocumentRow | null>(null)
+  const [view, setView] = useState("Outline")
+  const [page, setPage] = useState(0)
+  const [search, setSearch] = useState("")
+  const [status, setStatus] = useState("All")
+  const [selected, setSelected] = useState(new Set<string>())
+  function add(source?: DocumentRow) {
+    const id = Math.max(0, ...records.map((row) => row.id)) + 1
+    setView("Outline")
+    setPage(0)
+    setSearch("")
+    setStatus("All")
+    edit(
+      source
+        ? { ...source, id, header: `${source.header} (copy)` }
+        : {
+            id,
+            header: "Untitled document",
+            type: "Narrative",
+            status: "In Process",
+            reviewer: "Assign reviewer",
+            target: "0",
+            limit: "0",
+          }
+    )
+  }
+  function save(item: DocumentRow) {
+    setRecords((current) =>
+      current.some((row) => row.id === item.id)
+        ? current.map((row) => (row.id === item.id ? item : row))
+        : [item, ...current]
+    )
+  }
+  function change(ids: string[], checked: boolean) {
+    setSelected((current) => {
+      const next = new Set(current)
+      for (const id of ids) {
+        if (checked) next.add(id)
+        else next.delete(id)
+      }
+      return next
+    })
+  }
+  function reorder(from: string, to: string) {
+    setRecords((current) => {
+      const next = [...current]
+      const start = next.findIndex((row) => row.id === Number(from))
+      const end = next.findIndex((row) => row.id === Number(to))
+      if (start < 0 || end < 0) return current
+      const [moving] = next.splice(start, 1)
+      next.splice(end, 0, moving)
+      return next
+    })
+  }
+  return {
+    records,
+    setRecords,
+    draft,
+    edit,
+    add,
+    save,
+    view,
+    setView,
+    page,
+    setPage,
+    selected,
+    change,
+    reorder,
+    search,
+    setSearch,
+    status,
+    setStatus,
+  }
+}
+
+type Documents = ReturnType<typeof useDocuments>
+
+export function DashboardTable({
+  table,
+  width,
+  desktop,
+  searchable,
+  wide,
+}: {
+  table: Documents
+  width: number
+  desktop: boolean
+  searchable: boolean
+  wide: boolean
+}) {
+  const p = usePalette()
+  const [hidden, setHidden] = useState<string[]>([])
+  const [favorites, setFavorites] = useState<number[]>([])
+  const [size, setSize] = useState(10)
+  const anchor = useRef<View>(null)
+  const {
+    records,
+    edit,
+    add,
+    save,
+    view,
+    setView,
+    setPage,
+    selected,
+    change,
+    reorder,
+  } = table
+  const filtered = searchable
+    ? records.filter(
+        (row) =>
+          row.header.toLowerCase().includes(table.search.toLowerCase()) &&
+          (table.status === "All" || row.status === table.status)
+      )
+    : records
+  const count = Math.max(1, Math.ceil(filtered.length / size))
+  const page = Math.min(table.page, count - 1)
+  const visible = filtered.slice(page * size, (page + 1) * size)
+  const itemFor = (row: TableRow) =>
+    visible.find((item) => item.id === Number(row.id))!
+  const columns: TableColumn[] = [
+    {
+      key: "header",
+      label: "Header",
+      width: 235,
+      render: (row) => (
+        <Action
+          onPress={() => edit(itemFor(row))}
+          style={{ paddingHorizontal: 0, paddingVertical: 0, minHeight: 32 }}
+        >
+          {favorites.includes(Number(row.id)) && (
+            <Glyph name="Star" size={14} />
+          )}
+          <Text type="label" numberOfLines={1} style={{ flexShrink: 1 }}>
+            {row.cells.header}
+          </Text>
+        </Action>
+      ),
+    },
+    {
+      key: "type",
+      label: "Section Type",
+      width: 165,
+      render: (row) => (
+        <Badge tone="outline" textColor={p["muted-foreground"]}>
+          {String(row.cells.type)}
+        </Badge>
+      ),
+    },
+    {
+      key: "status",
+      label: "Status",
+      width: 125,
+      render: (row) => (
+        <Badge
+          tone="outline"
+          textColor={p["muted-foreground"]}
+          start={
+            row.cells.status === "Done" ? (
+              <Glyph name="CheckCircle" color="#22c55e" size={13} />
+            ) : (
+              <Icon name="spinner" size={13} />
+            )
+          }
+        >
+          {String(row.cells.status)}
+        </Badge>
+      ),
+    },
+    ...(["target", "limit"] as const).map((key) => ({
+      key,
+      label: key === "target" ? "Target" : "Limit",
+      align: "right" as const,
+      width: 80,
+      fixed: true,
+      render: (row: TableRow) => (
+        <TextField
+          hideLabel
+          label={`${row.cells.header} ${key}`}
+          value={String(row.cells[key])}
+          style={{
+            width: 64,
+            minHeight: 32,
+            paddingVertical: 4,
+            paddingHorizontal: 6,
+            textAlign: "right",
+            backgroundColor: "transparent",
+            borderColor: "transparent",
+          }}
+          onChangeText={(value) => save({ ...itemFor(row), [key]: value })}
+        />
+      ),
+    })),
+    {
+      key: "reviewer",
+      label: "Reviewer",
+      width: 182,
+      render: (row) =>
+        row.cells.reviewer === "Assign reviewer" ? (
+          <View style={{ width: "100%" }}>
+            <Select
+              hideLabel
+              compact
+              label={`Reviewer for ${row.cells.header}`}
+              value=""
+              placeholder="Assign reviewer"
+              options={reviewers}
+              onValueChange={(reviewer) => save({ ...itemFor(row), reviewer })}
+            />
+          </View>
+        ) : (
+          <Text type="body-sm">{row.cells.reviewer}</Text>
+        ),
+    },
+  ]
+  const control = {
+    label: "View",
+    hideLabel: true,
+    value: view,
+    onValueChange: setView,
+    options: views,
+  }
+  const navigation = [
+    {
+      label: "first",
+      icon: "CaretDoubleLeft",
+      target: 0,
+      disabled: page === 0,
+    },
+    {
+      label: "previous",
+      icon: "CaretLeft",
+      target: page - 1,
+      disabled: page === 0,
+    },
+    {
+      label: "next",
+      icon: "CaretRight",
+      target: page + 1,
+      disabled: page === count - 1,
+    },
+    {
+      label: "last",
+      icon: "CaretDoubleRight",
+      target: count - 1,
+      disabled: page === count - 1,
+    },
+  ]
+  return (
+    <View style={{ gap: 24, width }}>
+      <View
+        style={[
+          rowStyle,
+          { justifyContent: "space-between", flexWrap: "wrap" },
+        ]}
+      >
+        {width >= 864 ? (
+          <Tabs
+            {...control}
+            options={views.map((option, index) => ({
+              ...option,
+              icon:
+                index === 1 || index === 2 ? (
+                  <>
+                    <Text type="label">{option.label}</Text>
+                    <Badge
+                      tone="neutral"
+                      style={{
+                        borderRadius: 10,
+                        paddingHorizontal: 5,
+                        alignSelf: "center",
+                      }}
+                    >
+                      {index === 1 ? "3" : "2"}
+                    </Badge>
+                  </>
+                ) : undefined,
+            }))}
+          />
+        ) : (
+          <View
+            style={{ width: view === "Outline" ? 108 : 164, flexShrink: 1 }}
+          >
+            <Select {...control} compact menuWidth={180} />
+          </View>
+        )}
+        <View style={rowStyle}>
+          <DropdownMenu
+            label="Columns"
+            align="end"
+            menuWidth={162}
+            triggerStyle={{
+              minHeight: 32,
+              paddingVertical: 4,
+              paddingHorizontal: 8,
+            }}
+            trigger={
+              <>
+                <Glyph name="Table" size={15} />
+                <Text type="label">Columns</Text>
+                <Glyph name="CaretDown" size={14} />
+              </>
+            }
+            actions={columns.slice(1).map(({ key, label }) => ({
+              label,
+              value: key,
+              checked: !hidden.includes(key),
+              onSelect: () =>
+                setHidden((current) =>
+                  current.includes(key)
+                    ? current.filter((item) => item !== key)
+                    : [...current, key]
+                ),
+            }))}
+          />
+          {desktop ? (
+            <Button
+              ref={anchor}
+              size="sm"
+              variant="outline"
+              icon="plus"
+              onPress={() => add()}
+            >
+              Add Section
+            </Button>
+          ) : (
+            <Button
+              ref={anchor}
+              size="icon-sm"
+              variant="outline"
+              icon="plus"
+              accessibilityLabel="Add Section"
+              onPress={() => add()}
+            />
+          )}
+        </View>
+      </View>
+      {view === "Outline" ? (
+        <View style={{ gap: 16 }}>
+          {searchable && (
+            <View style={rowStyle}>
+              <View style={{ flex: 1 }}>
+                <TextField
+                  label="Search documents"
+                  value={table.search}
+                  onChangeText={(value) => {
+                    table.setSearch(value)
+                    setPage(0)
+                  }}
+                />
+              </View>
+              <View style={{ width: 130 }}>
+                <Select
+                  label="Status"
+                  value={table.status}
+                  options={[{ label: "All", value: "All" }, ...statuses]}
+                  onValueChange={(value) => {
+                    table.setStatus(value)
+                    setPage(0)
+                  }}
+                />
+              </View>
+            </View>
+          )}
+          <View
+            style={{
+              overflow: "hidden",
+              borderRadius: 8,
+              borderColor: p.border,
+              borderWidth: 1,
+            }}
+          >
+            <Table
+              columns={columns.filter(({ key }) => !hidden.includes(key))}
+              rows={visible.map(({ id, ...cells }) => ({
+                id: String(id),
+                cells,
+              }))}
+              headerStyle={{ backgroundColor: p.muted }}
+              selection={{ ids: selected, change }}
+              onReorder={reorder}
+              renderRowActions={(row) => {
+                const item = itemFor(row)
+                const favorite = favorites.includes(item.id)
+                return (
+                  <DropdownMenu
+                    bare
+                    label={`Actions for ${item.header}`}
+                    align="end"
+                    menuWidth={150}
+                    trigger={
+                      <View style={{ transform: [{ rotate: "90deg" }] }}>
+                        <Glyph name="DotsThree" size={18} />
+                      </View>
+                    }
+                    triggerStyle={{
+                      width: 32,
+                      minHeight: 32,
+                      paddingHorizontal: 0,
+                      justifyContent: "center",
+                    }}
+                    actions={[
+                      {
+                        value: "edit",
+                        label: "Edit",
+                        onSelect: () => edit(item),
+                      },
+                      {
+                        value: "copy",
+                        label: "Make a copy",
+                        onSelect: () => add(item),
+                      },
+                      {
+                        value: "favorite",
+                        label: "Favorite",
+                        checked: favorite,
+                        onSelect: () =>
+                          setFavorites(
+                            favorite
+                              ? favorites.filter((id) => id !== item.id)
+                              : [...favorites, item.id]
+                          ),
+                      },
+                      {
+                        value: "delete",
+                        label: "Delete",
+                        destructive: true,
+                        group: "#delete",
+                        onSelect: () => {
+                          table.setRecords((current) =>
+                            current.filter((entry) => entry.id !== item.id)
+                          )
+                          change([row.id], false)
+                          setFavorites((current) =>
+                            current.filter((id) => id !== item.id)
+                          )
+                          setPage(
+                            Math.min(
+                              page,
+                              Math.max(
+                                0,
+                                Math.ceil((filtered.length - 1) / size) - 1
+                              )
+                            )
+                          )
+                        },
+                      },
+                    ]}
+                  />
+                )
+              }}
+            />
+            {!filtered.length && (
+              <Text style={{ padding: 24, textAlign: "center" }}>
+                No results.
+              </Text>
+            )}
+          </View>
+          <View
+            style={[
+              rowStyle,
+              {
+                paddingHorizontal: 12,
+                justifyContent: "space-between",
+                flexWrap: "wrap",
+              },
+            ]}
+          >
+            {desktop && (
+              <>
+                <Text type="body-sm" style={{ color: p["muted-foreground"] }}>
+                  {
+                    filtered.filter((item) => selected.has(String(item.id)))
+                      .length
+                  }{" "}
+                  of {filtered.length} row(s) selected.
+                </Text>
+                <View style={rowStyle}>
+                  <Text type="label">Rows per page</Text>
+                  <View style={{ width: 80 }}>
+                    <Select
+                      compact
+                      hideLabel
+                      label="Rows per page"
+                      options={pageSizes}
+                      value={String(size)}
+                      onValueChange={(value) => {
+                        setPage(Math.floor((page * size) / Number(value)))
+                        setSize(Number(value))
+                      }}
+                    />
+                  </View>
+                </View>
+              </>
+            )}
+            <Text type="label">
+              Page {page + 1} of {count}
+            </Text>
+            <View style={rowStyle}>
+              {(desktop ? navigation : navigation.slice(1, 3)).map(
+                ({ label, icon, target, disabled }) => (
+                  <Action
+                    key={label}
+                    framed
+                    disabled={disabled}
+                    accessibilityLabel={`Go to ${label} page`}
+                    onPress={() => setPage(target)}
+                    style={{
+                      width: 32,
+                      minHeight: 32,
+                      justifyContent: "center",
+                      paddingHorizontal: 0,
+                    }}
+                  >
+                    <Glyph name={icon} size={16} />
+                  </Action>
+                )
+              )}
+            </View>
+          </View>
+        </View>
+      ) : (
+        <View
+          style={{
+            width: "100%",
+            aspectRatio: 16 / 9,
+            borderRadius: 8,
+            borderWidth: 1,
+            borderStyle: "dashed",
+            borderColor: p.border,
+          }}
+        />
+      )}
+      {table.draft && (
+        <Overlay
+          returnFocus={anchor}
+          trapFocus
+          placement={wide ? "sheet" : "drawer"}
+          side={wide ? "right" : "bottom"}
+          onDismiss={() => edit(null)}
+        >
+          <DocumentEditor item={table.draft} desktop={wide} table={table} />
+        </Overlay>
+      )}
+    </View>
+  )
+}
+
+function DocumentEditor({
+  item,
+  desktop,
+  table,
+}: {
+  item: DocumentRow
+  desktop: boolean
+  table: Documents
+}) {
+  const p = usePalette()
+  const chart = charts.find((entry) => entry.slug === "chart-area-stacked")
+  return (
+    <ScrollView
+      keyboardShouldPersistTaps="handled"
+      contentContainerStyle={{ gap: 16, padding: 16 }}
+    >
+      <View style={{ gap: 4 }}>
+        <Text type="heading">{item.header}</Text>
+        <Text type="body-sm" style={{ color: p["muted-foreground"] }}>
+          Showing total visitors for the last 6 months
+        </Text>
+      </View>
+      {desktop && chart && (
+        <>
+          <Chart
+            label="Total visitors"
+            kind="area"
+            variant="stacked"
+            data={datasets[chart.dataIndex]}
+            height={150}
+            showXAxis={false}
+            series={[
+              { key: "mobile", label: "Mobile" },
+              { key: "desktop", label: "Desktop" },
+            ]}
+          />
+          <Text type="label">Trending up by 5.2% this month</Text>
+        </>
+      )}
+      <TextField
+        label="Header"
+        value={item.header}
+        onChangeText={(header) => table.edit({ ...item, header })}
+      />
+      <View style={rowStyle}>
+        <View style={{ flex: 1 }}>
+          <Select
+            label="Type"
+            value={item.type}
+            options={types}
+            onValueChange={(type) => table.edit({ ...item, type })}
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <Select
+            label="Status"
+            value={item.status}
+            options={statuses}
+            onValueChange={(status) => table.edit({ ...item, status })}
+          />
+        </View>
+      </View>
+      <View style={rowStyle}>
+        <View style={{ flex: 1 }}>
+          <TextField
+            label="Target"
+            value={item.target}
+            onChangeText={(target) => table.edit({ ...item, target })}
+          />
+        </View>
+        <View style={{ flex: 1 }}>
+          <TextField
+            label="Limit"
+            value={item.limit}
+            onChangeText={(limit) => table.edit({ ...item, limit })}
+          />
+        </View>
+      </View>
+      <Select
+        label="Reviewer"
+        value={item.reviewer}
+        options={editorReviewers}
+        onValueChange={(reviewer) => table.edit({ ...item, reviewer })}
+      />
+      <Button
+        disabled={!item.header.trim()}
+        onPress={() => {
+          table.save(item)
+          table.edit(null)
+        }}
+      >
+        Submit
+      </Button>
+      <Button variant="outline" onPress={() => table.edit(null)}>
+        Done
+      </Button>
+    </ScrollView>
+  )
+}

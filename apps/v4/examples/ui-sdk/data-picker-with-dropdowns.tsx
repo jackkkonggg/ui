@@ -18,7 +18,7 @@ export function DataPickerWithDropdowns() {
   const [open, setOpen] = React.useState(false)
 
   return (
-    <Field className="mx-auto w-72">
+    <Field className="mx-auto w-full max-w-72">
       <Popover open={open} onOpenChange={setOpen}>
         <FieldLabel htmlFor="date-picker-with-dropdowns-desktop">
           Date

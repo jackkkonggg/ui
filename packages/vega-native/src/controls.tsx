@@ -1,16 +1,42 @@
-import React, { createContext, useContext, useState } from "react";
-import { colors, radii } from "@jackkkonggg/vega-tokens";
-import { Animated, Platform, StyleSheet, TextInput, useWindowDimensions, View } from "react-native";
-import type { PressableProps, TextInputProps, TextStyle, ViewStyle } from "react-native";
+import React, { createContext, useContext, useState } from "react"
+import { colors, radii } from "@jackkkonggg/vega-tokens"
+import {
+  Animated,
+  Platform,
+  StyleSheet,
+  TextInput,
+  useWindowDimensions,
+  View,
+} from "react-native"
+import type {
+  PressableProps,
+  TextInputProps,
+  TextStyle,
+  ViewStyle,
+} from "react-native"
 
+import {
+  invalidBorder,
+  invalidOutline,
+  macCursor,
+  macFocusOutline,
+  vegaFocusProps,
+} from "./focus"
+import {
+  Icon,
+  inputTextStyle,
+  Text,
+  TextDirection,
+  usePalette,
+} from "./foundations"
+import {
+  AnimatedPressable,
+  motion,
+  useMotionValue,
+  useReducedMotion,
+} from "./motion"
 
-
-import { invalidBorder, invalidOutline, macCursor, macFocusOutline, vegaFocusProps } from "./focus";
-import { Icon, inputTextStyle, Text, usePalette } from "./foundations";
-import { AnimatedPressable, motion, useMotionValue, useReducedMotion } from "./motion";
-
-
-export const JoinedButtonGroup = createContext(false)
+export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
 
 type ButtonVariant =
   | "primary"
@@ -114,7 +140,7 @@ function buttonColors(
 }
 
 export function Button({
-  variant = "secondary",
+  variant = "primary",
   size = "default",
   icon,
   startIcon,
@@ -208,6 +234,7 @@ export function Button({
           transform: [{ scale }],
           opacity: disabled ? 0.5 : 1,
         },
+        joined,
         style,
         macFocusOutline(focused && !disabled, focusColor),
       ]}
@@ -248,19 +275,26 @@ export function TextField({
   onBlur,
   ...props
 }: TextInputProps & {
+  ref?: React.Ref<TextInput>
   label: string
   invalid?: boolean
   error?: string
   hideLabel?: boolean
 }) {
   const palette = usePalette()
+  const joined = useContext(JoinedButtonGroup)
+  const direction = useContext(TextDirection)
   const hasError = invalid || !!error
   const { width } = useWindowDimensions()
   const [focused, setFocused] = useState(false)
   const tint = useMotionValue(Number(focused), motion.snap)
   return (
     <View style={styles.field}>
-      {!hideLabel && <Text type="label">{label}</Text>}
+      {!hideLabel && (
+        <Text type="label" style={{ lineHeight: 14 }}>
+          {label}
+        </Text>
+      )}
       <AnimatedTextInput
         {...props}
         {...vegaFocusProps}
@@ -288,6 +322,7 @@ export function TextField({
             width
           ),
           styles.input,
+          direction && { textAlign: direction === "rtl" ? "right" : "left" },
           Platform.OS === "macos" && !props.multiline && { paddingVertical: 9 },
           {
             color: palette.foreground,
@@ -311,6 +346,7 @@ export function TextField({
           hasError
             ? invalidOutline(palette)
             : macFocusOutline(focused, palette.ring),
+          joined,
           style,
         ]}
       />
@@ -323,7 +359,6 @@ export function TextField({
   )
 }
 
-const minHeight = Platform.OS === "macos" ? 38 : 44
 const styles = StyleSheet.create({
   button: {
     alignSelf: "flex-start",
@@ -334,9 +369,9 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  field: { gap: 6 },
+  field: { gap: 8 },
   input: {
-    minHeight,
+    minHeight: 38,
     borderWidth: 1,
     borderRadius: radii.md,
     paddingHorizontal: 16,

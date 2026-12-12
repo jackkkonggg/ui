@@ -23,17 +23,17 @@ export default function BadgeDemo() {
           <BadgeCheckIcon />
           Verified
         </Badge>
-        <Badge className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums">
+        <Badge className="min-w-5 rounded-full px-1 font-mono tabular-nums">
           8
         </Badge>
         <Badge
-          className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
+          className="min-w-5 rounded-full px-1 font-mono tabular-nums"
           variant="destructive"
         >
           99
         </Badge>
         <Badge
-          className="h-5 min-w-5 rounded-full px-1 font-mono tabular-nums"
+          className="min-w-5 rounded-full px-1 font-mono tabular-nums"
           variant="outline"
         >
           20+

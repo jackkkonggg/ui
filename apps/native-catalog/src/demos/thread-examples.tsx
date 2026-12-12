@@ -164,7 +164,6 @@ function BubbleRow({
             style={{
               paddingHorizontal: 0,
               paddingVertical: 0,
-              minHeight: 24,
               gap: 4,
             }}
             endIcon={

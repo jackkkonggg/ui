@@ -44,11 +44,18 @@ export function ChartPreview() {
   return (
     <V.Card
       onLayout={(e) => measure(e.nativeEvent.layout.width)}
-      style={{ gap: 0, padding: 0, overflow: "hidden" }}
+      style={{
+        gap: 24,
+        padding: 0,
+        paddingBottom: 16,
+        borderWidth: 0,
+        overflow: "hidden",
+      }}
     >
       <View
         style={{
           flexDirection: wide ? "row" : "column",
+          gap: 4,
           borderBottomWidth: 1,
           borderColor: p.border,
         }}
@@ -57,12 +64,16 @@ export function ChartPreview() {
           style={{
             flex: wide ? 1 : undefined,
             paddingHorizontal: 24,
-            paddingVertical: 16,
+            paddingTop: wide ? 0 : 16,
+            paddingBottom: wide ? 0 : 12,
             justifyContent: "center",
             gap: 4,
           }}
         >
-          <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
+          <V.Text
+            type="label"
+            style={{ fontSize: 16, lineHeight: 24, fontWeight: "600" }}
+          >
             Bar Chart - Interactive
           </V.Text>
           <Hint>Showing total visitors for the last 3 months</Hint>
@@ -71,30 +82,45 @@ export function ChartPreview() {
           {(["desktop", "mobile"] as const).map((key) => (
             <V.Action
               key={key}
-              active={key === active}
+              restingBackgroundColor={
+                key === active ? p.muted + "80" : "transparent"
+              }
               accessibilityLabel={key}
               accessibilityState={{ selected: key === active }}
               onPress={() => set(key)}
               style={{
-                flexGrow: 1,
+                flex: wide ? undefined : 1,
                 flexDirection: "column",
                 alignItems: "flex-start",
                 justifyContent: "center",
                 gap: 4,
                 borderRadius: 0,
                 borderWidth: 0,
-                borderLeftWidth: 1,
+                borderTopWidth: wide ? 0 : 1,
+                borderLeftWidth: wide || key === "mobile" ? 1 : 0,
                 borderColor: p.border,
-                paddingHorizontal: wide ? 32 : 20,
-                paddingVertical: 24,
+                paddingHorizontal: wide ? 32 : 24,
+                paddingVertical: wide ? 24 : 16,
               }}
             >
-              <V.Text type="caption" style={{ color: p["muted-foreground"] }}>
+              <V.Text
+                type="caption"
+                style={{
+                  color: p["muted-foreground"],
+                  fontSize: 12,
+                  lineHeight: 16,
+                }}
+              >
                 {key === "desktop" ? "Desktop" : "Mobile"}
               </V.Text>
               <V.Text
                 type="heading"
-                style={{ fontSize: wide ? 30 : 20, lineHeight: wide ? 36 : 26 }}
+                style={{
+                  fontSize: wide ? 30 : 18,
+                  lineHeight: wide ? 30 : 18,
+                  fontWeight: "700",
+                  color: p.foreground + "cc",
+                }}
               >
                 {april
                   .reduce((total, d) => total + d.values[key], 0)
@@ -104,7 +130,12 @@ export function ChartPreview() {
           ))}
         </View>
       </View>
-      <View style={{ paddingHorizontal: wide ? 24 : 8, paddingVertical: 24 }}>
+      <View
+        style={{
+          paddingHorizontal: wide ? 24 : 8,
+          paddingVertical: wide ? 24 : 0,
+        }}
+      >
         <V.Chart
           kind="bar"
           variant="interactive"
@@ -117,6 +148,7 @@ export function ChartPreview() {
               color: p[active === "desktop" ? "chart-2" : "chart-1"],
             },
           ]}
+          valueMax={600}
           height={250}
         />
       </View>

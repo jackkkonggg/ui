@@ -3,6 +3,7 @@ import {
   AlertDialog,
   Badge,
   Button,
+  ButtonGroup,
   Checkbox,
   DropdownMenu,
   InputGroup,
@@ -92,13 +93,12 @@ export function UIElements({
           placeholder="Message"
           value={message}
           onChangeText={setMessage}
-          style={{ height: 64, minHeight: 64 }}
         />
       </View>
       <View style={[layout.between, { flexWrap: "wrap" }]}>
         <View style={layout.row}>
           <Badge tone="primary">Badge</Badge>
-          <Badge>Secondary</Badge>
+          <Badge tone="neutral">Secondary</Badge>
           {extraWide && <Badge tone="outline">Outline</Badge>}
         </View>
         <View style={layout.row}>
@@ -143,12 +143,8 @@ export function UIElements({
           cancelLabel="Don't allow"
           onConfirm={() => tell("Accessory allowed in this example.")}
         />
-        <View style={{ flexDirection: "row", alignItems: "center" }}>
-          <Button
-            variant="outline"
-            style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
-            onPress={() => tell("Group selected.")}
-          >
+        <ButtonGroup>
+          <Button variant="outline" onPress={() => tell("Group selected.")}>
             Group
           </Button>
           <DropdownMenu
@@ -160,12 +156,8 @@ export function UIElements({
             menuWidth={160}
             triggerStyle={{
               width: 38,
-              minHeight: 38,
-              marginLeft: -1,
               paddingHorizontal: 0,
               justifyContent: "center",
-              borderTopLeftRadius: 0,
-              borderBottomLeftRadius: 0,
             }}
             actions={quick.map((label) => ({
               value: label,
@@ -177,7 +169,7 @@ export function UIElements({
               onSelect: () => tell(label + " selected."),
             }))}
           />
-        </View>
+        </ButtonGroup>
         {extraWide && (
           <Switch
             hideLabel

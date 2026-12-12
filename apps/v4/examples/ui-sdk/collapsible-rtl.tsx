@@ -61,14 +61,12 @@ export function CollapsibleRtl() {
     <Collapsible
       open={isOpen}
       onOpenChange={setIsOpen}
-      className="flex w-[350px] flex-col gap-2"
+      className="flex w-full max-w-[350px] flex-col gap-2"
       dir={dir}
     >
       <div className="flex items-center justify-between gap-4 px-4">
         <h4 className="text-sm font-semibold">{t.orderNumber}</h4>
-        <CollapsibleTrigger
-          render={<Button variant="ghost" size="icon" className="size-8" />}
-        >
+        <CollapsibleTrigger render={<Button variant="ghost" size="icon-sm" />}>
           <ChevronsUpDown />
           <span className="sr-only">Toggle details</span>
         </CollapsibleTrigger>

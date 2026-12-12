@@ -148,8 +148,8 @@ function DragHandle({ id }: { id: number }) {
       {...attributes}
       {...listeners}
       variant="ghost"
-      size="icon"
-      className="size-7 text-muted-foreground hover:bg-transparent"
+      size="icon-sm"
+      className="text-muted-foreground hover:bg-transparent"
     >
       <DotsSixVerticalIcon className="size-3 text-muted-foreground" />
       <span className="sr-only">Drag to reorder</span>
@@ -312,8 +312,8 @@ const columns = columnHelper.columns([
           render={
             <Button
               variant="ghost"
-              className="flex size-8 text-muted-foreground data-open:bg-muted"
-              size="icon"
+              className="flex text-muted-foreground data-open:bg-muted"
+              size="icon-sm"
             />
           }
         >
@@ -592,7 +592,8 @@ export function DataTable({
             <div className="ml-auto flex items-center gap-2 lg:ml-0">
               <Button
                 variant="outline"
-                className="hidden h-8 w-8 p-0 lg:flex"
+                className="hidden lg:flex"
+                size="icon-sm"
                 onClick={() => table.setPageIndex(0)}
                 disabled={!table.getCanPreviousPage()}
               >
@@ -601,8 +602,7 @@ export function DataTable({
               </Button>
               <Button
                 variant="outline"
-                className="size-8"
-                size="icon"
+                size="icon-sm"
                 onClick={() => table.previousPage()}
                 disabled={!table.getCanPreviousPage()}
               >
@@ -611,8 +611,7 @@ export function DataTable({
               </Button>
               <Button
                 variant="outline"
-                className="size-8"
-                size="icon"
+                size="icon-sm"
                 onClick={() => table.nextPage()}
                 disabled={!table.getCanNextPage()}
               >
@@ -621,8 +620,8 @@ export function DataTable({
               </Button>
               <Button
                 variant="outline"
-                className="hidden size-8 lg:flex"
-                size="icon"
+                className="hidden lg:flex"
+                size="icon-sm"
                 onClick={() => table.setPageIndex(table.getPageCount() - 1)}
                 disabled={!table.getCanNextPage()}
               >

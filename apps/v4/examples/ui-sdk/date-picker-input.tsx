@@ -35,7 +35,7 @@ export function DatePickerInput() {
   const [value, setValue] = React.useState(dateLabel(date))
 
   return (
-    <Field className="mx-auto w-48">
+    <Field className="mx-auto w-full max-w-48">
       <FieldLabel htmlFor="date-required">Subscription Date</FieldLabel>
       <InputGroup>
         <InputGroupInput

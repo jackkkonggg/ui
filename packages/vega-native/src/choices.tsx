@@ -4,6 +4,7 @@ import {
   Animated,
   I18nManager,
   Platform,
+  ScrollView,
   View,
   type LayoutRectangle,
   type ViewStyle,
@@ -36,6 +37,7 @@ type CheckPresentation = {
 }
 function Check({
   kind,
+  indeterminate = false,
   label,
   hideLabel,
   checked,
@@ -49,7 +51,11 @@ function Check({
   invalid = false,
   trailing = false,
   size = "default",
-}: CheckProps & CheckPresentation & { kind: "switch" | "checkbox" }) {
+}: CheckProps &
+  CheckPresentation & {
+    kind: "switch" | "checkbox"
+    indeterminate?: boolean
+  }) {
   const p = usePalette()
   const toggle = kind === "switch"
   const fill = checkedColor ?? p.primary
@@ -60,23 +66,25 @@ function Check({
     motion.release,
     motion.spring
   )
-  const tint = useMotionValue(Number(checked), motion.snap)
+  const tint = useMotionValue(Number(checked || indeterminate), motion.snap)
   return (
     <Action
+      hitSlop={Platform.OS === "ios" ? 4 : undefined}
       testID={testID}
       disabled={disabled}
       accessibilityRole={kind}
-      accessibilityState={{ checked }}
+      accessibilityState={{ checked: indeterminate ? "mixed" : checked }}
       accessibilityLabel={label}
       accessibilityHint={description}
-      onPress={() => onCheckedChange(!checked)}
+      onPress={() => onCheckedChange(indeterminate || !checked)}
       style={{
         alignSelf: trailing ? "stretch" : "flex-start",
         flexDirection: trailing ? "row-reverse" : "row",
         justifyContent: trailing ? "space-between" : "flex-start",
         maxWidth: "100%",
         gap: toggle ? 8 : 12,
-        minHeight: Platform.OS === "macos" ? 20 : 44,
+        minHeight: 16,
+        borderWidth: 0,
         paddingHorizontal: 0,
         paddingVertical: 0,
         alignItems: description ? "flex-start" : "center",
@@ -92,7 +100,7 @@ function Check({
           borderRadius: toggle ? 10 : radii.sm,
           borderWidth: 1,
           borderColor:
-            checked && !toggle
+            (checked || indeterminate) && !toggle
               ? fill
               : invalid
                 ? invalidBorder(p)
@@ -128,9 +136,9 @@ function Check({
             }}
           />
         ) : (
-          <ChoiceMark selected={checked}>
+          <ChoiceMark selected={checked || indeterminate}>
             <Icon
-              name="check"
+              name={indeterminate ? "minus" : "check"}
               size={14}
               color={checkedForeground ?? p["primary-foreground"]}
             />
@@ -138,12 +146,12 @@ function Check({
         )}
       </Animated.View>
       {!hideLabel && (
-        <View style={{ flexShrink: 1, gap: description ? 6 : 0 }}>
+        <View style={{ flexShrink: 1, gap: description ? 4 : 0 }}>
           <Text
             accessible={false}
             type="label"
             style={{
-              lineHeight: 20,
+              lineHeight: description || disabled ? 20 : 16,
               color: invalid ? p.destructive : p.foreground,
             }}
           >
@@ -153,7 +161,7 @@ function Check({
             <Text
               accessible={false}
               type="body-sm"
-              style={{ color: p["muted-foreground"], lineHeight: 20 }}
+              style={{ color: p["muted-foreground"], lineHeight: 21 }}
             >
               {description}
             </Text>
@@ -163,7 +171,9 @@ function Check({
     </Action>
   )
 }
-export function Checkbox(props: CheckProps & CheckPresentation) {
+export function Checkbox(
+  props: CheckProps & CheckPresentation & { indeterminate?: boolean }
+) {
   return <Check {...props} kind="checkbox" />
 }
 export function Switch(props: CheckProps & CheckPresentation) {
@@ -176,7 +186,7 @@ export function Toggle({
   disabled,
   testID,
   children,
-  variant = "outline",
+  variant = "default",
   size = "default",
 }: CheckProps & {
   children?: React.ReactNode
@@ -191,7 +201,8 @@ export function Toggle({
         minHeight: size === "sm" ? 32 : size === "lg" ? 44 : 38,
         paddingHorizontal: size === "sm" ? 12 : size === "lg" ? 20 : 14,
         justifyContent: "center",
-        gap: 6,
+        borderRadius: radii.md,
+        gap: 4,
       }}
       active={checked}
       accessibilityLabel={label}
@@ -360,8 +371,10 @@ export function RadioGroup({
             paddingHorizontal: cards ? 12 : 0,
             paddingVertical: cards ? 12 : 0,
             gap: 12,
-            minHeight: Platform.OS === "macos" ? 20 : 44,
+            minHeight: 16,
+            borderWidth: cards ? 1 : 0,
           }}
+          hitSlop={Platform.OS === "ios" && !cards ? 6 : undefined}
           accessibilityRole="radio"
           accessibilityLabel={item.label}
           accessibilityHint={item.description}
@@ -377,7 +390,7 @@ export function RadioGroup({
                 type="label"
                 style={{
                   color: invalid ? p.destructive : p.foreground,
-                  lineHeight: 20,
+                  lineHeight: cards || item.description ? 20 : 16,
                 }}
               >
                 {item.label}
@@ -398,19 +411,64 @@ export function RadioGroup({
     </View>
   )
 }
+function joinedStyle(
+  index: number,
+  count: number,
+  vertical: boolean
+): ViewStyle {
+  const before = index > 0
+  const after = index < count - 1
+  if (vertical)
+    return {
+      ...(before && {
+        borderTopLeftRadius: 0,
+        borderTopRightRadius: 0,
+        marginTop: -1,
+      }),
+      ...(after && { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }),
+    }
+  return {
+    ...(before && {
+      borderTopStartRadius: 0,
+      borderBottomStartRadius: 0,
+      marginStart: -1,
+    }),
+    ...(after && { borderTopEndRadius: 0, borderBottomEndRadius: 0 }),
+  }
+}
 export function ButtonGroup({
   children,
   style,
+  orientation = "horizontal",
 }: {
   children: React.ReactNode
   style?: ViewStyle
+  orientation?: Orientation
 }) {
+  const items = React.Children.toArray(children)
+  const vertical = style?.flexDirection
+    ? style.flexDirection === "column"
+    : orientation === "vertical"
   return (
-    <JoinedButtonGroup.Provider value>
-      <View style={[{ flexDirection: "row", flexWrap: "wrap", gap: 3 }, style]}>
-        {children}
-      </View>
-    </JoinedButtonGroup.Provider>
+    <View
+      style={[
+        {
+          flexDirection: vertical ? "column" : "row",
+          alignItems: "stretch",
+          maxWidth: "100%",
+        },
+        style,
+      ]}
+    >
+      {items.map((item, index) => (
+        <JoinedButtonGroup.Provider
+          key={React.isValidElement(item) ? item.key : index}
+          value={joinedStyle(index, items.length, vertical)}
+        >
+          {item}
+        </JoinedButtonGroup.Provider>
+      ))}
+    </View>
   )
 }
 type ToggleGroupOption = Choice & {
@@ -424,10 +482,10 @@ export function ToggleGroup({
   value,
   onValueChange,
   hideLabel = false,
-  multiple = true,
+  multiple = false,
   orientation = "horizontal",
-  spacing = 8,
-  variant = "outline",
+  spacing = 2,
+  variant = "default",
   size = "default",
   disabled = false,
 }: {
@@ -476,7 +534,7 @@ export function ToggleGroup({
         style={{
           flexDirection: vertical ? "column" : "row",
           flexWrap: "wrap",
-          gap: spacing,
+          gap: spacing * 4,
           alignItems: vertical ? "stretch" : "center",
         }}
       >
@@ -484,20 +542,7 @@ export function ToggleGroup({
           const checked = value.includes(o.value),
             blocked = disabled || o.disabled,
             joined = spacing === 0
-          const corner: ViewStyle = joined
-            ? {
-                ...(i > 0 && { borderTopLeftRadius: 0 }),
-                ...((vertical ? i < options.length - 1 : i > 0) && {
-                  borderBottomLeftRadius: 0,
-                }),
-                ...((vertical ? i > 0 : i < options.length - 1) && {
-                  borderTopRightRadius: 0,
-                }),
-                ...(i < options.length - 1 && { borderBottomRightRadius: 0 }),
-                ...(i > 0 &&
-                  (vertical ? { marginTop: -1 } : { marginLeft: -1 })),
-              }
-            : {}
+          const corner = joined ? joinedStyle(i, options.length, vertical) : {}
           return (
             <Action
               key={o.value}
@@ -523,7 +568,13 @@ export function ToggleGroup({
                   checked
                     ? value.filter((v) => v !== o.value)
                     : multiple
-                      ? [...value, o.value]
+                      ? options
+                          .filter(
+                            (item) =>
+                              item.value === o.value ||
+                              value.includes(item.value)
+                          )
+                          .map((item) => item.value)
                       : [o.value]
                 )
               }}
@@ -538,6 +589,8 @@ export function ToggleGroup({
                       ? 20
                       : 14,
                 justifyContent: "center",
+                borderRadius: radii.md,
+                gap: 4,
                 ...corner,
                 ...o.style,
               }}
@@ -678,6 +731,18 @@ export function Tabs({
   const [frames, setFrames] = useState<Record<string, LayoutRectangle>>({})
   const [hovered, setHovered] = useState<string | null>(null)
   const active = frames[value]
+  const strip = useRef<ScrollView>(null)
+  const scrollX = useRef(0)
+  const [visibleWidth, setVisibleWidth] = useState(0)
+  const reducedMotion = useReducedMotion()
+  useLayoutEffect(() => {
+    if (!strip.current || !active || !visibleWidth) return
+    // Include the tab list's three-point inset at both edges.
+    const end = active.x + active.width + 6
+    const x = Math.min(active.x, Math.max(scrollX.current, end - visibleWidth))
+    if (x !== scrollX.current)
+      strip.current.scrollTo({ x, animated: !reducedMotion })
+  }, [active, visibleWidth, reducedMotion])
   const vertical = orientation === "vertical"
   const line = variant === "line"
   const selectedValue = options.some(
@@ -685,6 +750,102 @@ export function Tabs({
   )
     ? value
     : options.find((item) => !item.disabled)?.value
+  const list = (
+    <View
+      accessibilityRole="tablist"
+      accessibilityLabel={label}
+      testID={testID}
+      style={{
+        alignSelf: stretch && !vertical ? "stretch" : "flex-start",
+        maxWidth: stretch || vertical ? "100%" : undefined,
+        padding: 3,
+        borderRadius: line ? 0 : radii.lg,
+        backgroundColor: line ? "transparent" : p.muted,
+      }}
+    >
+      <View
+        {...keys}
+        style={{
+          flexDirection: vertical ? "column" : "row",
+          gap: line ? 4 : 0,
+        }}
+      >
+        {active && (
+          <TabIndicator
+            key={orientation}
+            value={value}
+            frame={active}
+            vertical={vertical}
+            line={line}
+            testID={testID && testID + "-indicator"}
+          />
+        )}
+        {options.map((item) => {
+          const selected = item.value === value
+          const color =
+            selected || (!item.disabled && hovered === item.value)
+              ? p.foreground
+              : p["muted-foreground"]
+          return (
+            <Action
+              key={item.value}
+              ref={(node) => {
+                if (node) refs.current.set(item.value, node)
+                else refs.current.delete(item.value)
+              }}
+              onLayout={({ nativeEvent: { layout } }) =>
+                setFrames((prev) => {
+                  const old = prev[item.value]
+                  return old &&
+                    old.x === layout.x &&
+                    old.y === layout.y &&
+                    old.width === layout.width &&
+                    old.height === layout.height
+                    ? prev
+                    : { ...prev, [item.value]: layout }
+                })
+              }
+              accessibilityRole="tab"
+              accessibilityLabel={item.label}
+              accessibilityState={{ selected }}
+              disabled={item.disabled}
+              focusable={
+                Platform.OS === "macos"
+                  ? item.value === selectedValue
+                  : undefined
+              }
+              testID={testID && testID + "-" + item.value}
+              onHoverIn={() => setHovered(item.value)}
+              onHoverOut={() =>
+                setHovered((current) =>
+                  current === item.value ? null : current
+                )
+              }
+              onPress={() => select(item.value)}
+              style={{
+                minHeight: 30,
+                flexShrink: stretch || vertical ? 1 : 0,
+                flexGrow: stretch && !vertical ? 1 : 0,
+                flexBasis: stretch && !vertical ? 0 : undefined,
+                backgroundColor: "transparent",
+                gap: 6,
+                justifyContent: vertical ? "flex-start" : "center",
+                paddingHorizontal: 8,
+                paddingVertical: 0,
+              }}
+            >
+              {item.startIcon?.(color)}
+              {item.icon ?? (
+                <Text accessible={false} type="label" style={{ color }}>
+                  {item.label}
+                </Text>
+              )}
+            </Action>
+          )
+        })}
+      </View>
+    </View>
+  )
   return (
     <View
       style={{
@@ -693,100 +854,23 @@ export function Tabs({
         maxWidth: "100%",
       }}
     >
-      <View
-        accessibilityRole="tablist"
-        accessibilityLabel={label}
-        testID={testID}
-        style={{
-          alignSelf: stretch && !vertical ? "stretch" : "flex-start",
-          maxWidth: "100%",
-          padding: 3,
-          borderRadius: line ? 0 : radii.lg,
-          backgroundColor: line ? "transparent" : p.muted,
-        }}
-      >
-        <View
-          {...keys}
-          style={{
-            flexDirection: vertical ? "column" : "row",
-            gap: line ? 4 : 0,
+      {vertical || stretch ? (
+        list
+      ) : (
+        <ScrollView
+          ref={strip}
+          onLayout={(event) => setVisibleWidth(event.nativeEvent.layout.width)}
+          onScroll={(event) => {
+            scrollX.current = event.nativeEvent.contentOffset.x
           }}
+          scrollEventThrottle={16}
+          horizontal
+          showsHorizontalScrollIndicator={false}
+          style={{ flexGrow: 0 }}
         >
-          {active && (
-            <TabIndicator
-              key={orientation}
-              value={value}
-              frame={active}
-              vertical={vertical}
-              line={line}
-              testID={testID && testID + "-indicator"}
-            />
-          )}
-          {options.map((item) => {
-            const selected = item.value === value
-            const color =
-              selected || (!item.disabled && hovered === item.value)
-                ? p.foreground
-                : p["muted-foreground"]
-            return (
-              <Action
-                key={item.value}
-                ref={(node) => {
-                  if (node) refs.current.set(item.value, node)
-                  else refs.current.delete(item.value)
-                }}
-                onLayout={({ nativeEvent: { layout } }) =>
-                  setFrames((prev) => {
-                    const old = prev[item.value]
-                    return old &&
-                      old.x === layout.x &&
-                      old.y === layout.y &&
-                      old.width === layout.width &&
-                      old.height === layout.height
-                      ? prev
-                      : { ...prev, [item.value]: layout }
-                  })
-                }
-                accessibilityRole="tab"
-                accessibilityLabel={item.label}
-                accessibilityState={{ selected }}
-                disabled={item.disabled}
-                focusable={
-                  Platform.OS === "macos"
-                    ? item.value === selectedValue
-                    : undefined
-                }
-                testID={testID && testID + "-" + item.value}
-                onHoverIn={() => setHovered(item.value)}
-                onHoverOut={() =>
-                  setHovered((current) =>
-                    current === item.value ? null : current
-                  )
-                }
-                onPress={() => select(item.value)}
-                style={{
-                  minHeight: Platform.OS === "macos" ? 30 : 38,
-                  flexShrink: 1,
-                  flexGrow: stretch && !vertical ? 1 : 0,
-                  flexBasis: stretch && !vertical ? 0 : undefined,
-                  backgroundColor: "transparent",
-                  gap: 6,
-                  justifyContent: vertical ? "flex-start" : "center",
-                  paddingHorizontal: 8,
-                  paddingVertical: 0,
-                }}
-              >
-                {item.startIcon?.(color)}
-                {item.icon ?? (
-                  <Text accessible={false} type="label" style={{ color }}>
-                    {item.label}
-                  </Text>
-                )}
-              </Action>
-            )
-          })}
-        </View>
-      </View>
+          {list}
+        </ScrollView>
+      )}
       {children && (
         <View style={vertical ? { flex: 1 } : undefined}>{children}</View>
       )}

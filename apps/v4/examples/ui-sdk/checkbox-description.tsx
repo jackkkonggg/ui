@@ -9,7 +9,7 @@ import {
 
 export function CheckboxDescription() {
   return (
-    <FieldGroup className="mx-auto w-72">
+    <FieldGroup className="mx-auto w-full max-w-72">
       <Field orientation="horizontal">
         <Checkbox
           id="terms-checkbox-desc"

@@ -116,7 +116,8 @@ export function ChartPieInteractive() {
           }}
         >
           <SelectTrigger
-            className="ml-auto h-7 w-[130px] rounded-lg pl-2.5"
+            size="sm"
+            className="ml-auto rounded-lg"
             aria-label="Select a value"
           >
             <SelectValue placeholder="Select month" />

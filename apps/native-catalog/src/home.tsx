@@ -94,15 +94,14 @@ export function Home({
             flexWrap: "wrap",
           }}
         >
-          <Button
-            variant="default"
-            testID="home-get-started"
-            onPress={onGetStarted}
-            style={{ minHeight: 35 }}
-          >
+          <Button testID="home-get-started" onPress={onGetStarted}>
             Get Started
           </Button>
-          <Button testID="home-view-components" onPress={onComponents}>
+          <Button
+            variant="secondary"
+            testID="home-view-components"
+            onPress={onComponents}
+          >
             View Components
           </Button>
         </View>

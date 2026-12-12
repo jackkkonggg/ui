@@ -13,7 +13,7 @@ import {
 
 export function MenubarSubmenu() {
   return (
-    <Menubar className="w-72">
+    <Menubar className="w-full max-w-72">
       <MenubarMenu>
         <MenubarTrigger>File</MenubarTrigger>
         <MenubarContent>

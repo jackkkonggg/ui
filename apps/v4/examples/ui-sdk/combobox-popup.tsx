@@ -83,7 +83,7 @@ export function ComboboxPopup() {
         render={
           <Button
             variant="outline"
-            className="w-64 justify-between font-normal"
+            className="w-full max-w-64 justify-between font-normal"
           />
         }
       >

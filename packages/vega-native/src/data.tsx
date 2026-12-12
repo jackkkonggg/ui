@@ -1,17 +1,19 @@
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
 import {
   Animated,
-  Clipboard,
+  PanResponder,
   ScrollView,
   View,
+  type LayoutRectangle,
+  type ViewProps,
   type ViewStyle,
 } from "react-native"
 
 import { Action } from "./action"
 import { Checkbox } from "./choices"
 import { Button, TextField } from "./controls"
-import { hoverEvents } from "./focus"
+import { hoverEvents, macCursor, macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { DropdownMenu } from "./menus"
 import { motion, useMotionValue } from "./motion"
@@ -40,14 +42,79 @@ type TableProps = {
   sortable?: string
   sort?: { key: string; descending: boolean }
   selection?: Selection
+  headerStyle?: ViewStyle
+  onReorder?: (from: string, to: string) => void
   renderRowActions?: (row: TableRow) => React.ReactNode
+}
+
+function DragHandle({
+  move,
+  offset,
+}: {
+  move: (direction: number) => void
+  offset: (dy: number, drop: boolean) => void
+}) {
+  const palette = usePalette()
+  const onDrag = useRef(offset)
+  onDrag.current = offset
+  const [responder] = useState(() =>
+    PanResponder.create({
+      onStartShouldSetPanResponder: () => true,
+      onPanResponderMove: (_, { dy }) => onDrag.current(dy, false),
+      onPanResponderRelease: (_, { dy }) => onDrag.current(dy, true),
+      onPanResponderTerminationRequest: () => false,
+      onPanResponderTerminate: () => onDrag.current(0, true),
+    })
+  )
+  return (
+    <View
+      {...responder.panHandlers}
+      {...macKeys(["ArrowUp", "ArrowDown"], (key) =>
+        move(key === "ArrowUp" ? -1 : 1)
+      )}
+      accessible
+      focusable
+      accessibilityRole="adjustable"
+      accessibilityLabel="Drag to reorder"
+      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+      onAccessibilityAction={({ nativeEvent }) =>
+        move(nativeEvent.actionName === "increment" ? 1 : -1)
+      }
+      style={{
+        width: 32,
+        height: 32,
+        alignItems: "center",
+        justifyContent: "center",
+        ...macCursor("pointer"),
+      }}
+    >
+      <View
+        pointerEvents="none"
+        style={{ width: 8, gap: 2, flexDirection: "row", flexWrap: "wrap" }}
+      >
+        {[0, 1, 2, 3, 4, 5].map((i) => (
+          <View
+            key={i}
+            style={{
+              width: 3,
+              height: 3,
+              borderRadius: 2,
+              backgroundColor: palette["muted-foreground"],
+            }}
+          />
+        ))}
+      </View>
+    </View>
+  )
 }
 function TableRowSurface({
   selected = false,
+  onLayout,
   style,
   children,
 }: {
   selected?: boolean
+  onLayout?: ViewProps["onLayout"]
   style: ViewStyle
   children: React.ReactNode
 }) {
@@ -60,14 +127,15 @@ function TableRowSurface({
   return (
     <Animated.View
       {...events}
+      onLayout={onLayout}
       style={[
-        style,
         {
           backgroundColor: shade.interpolate({
             inputRange: [0, 1],
             outputRange: [p.muted.slice(0, 7) + "00", p.muted],
           }),
         },
+        style,
       ]}
     >
       {children}
@@ -82,34 +150,60 @@ export function Table({
   sortable,
   sort,
   selection,
+  headerStyle,
+  onReorder,
   renderRowActions,
 }: TableProps) {
   const p = usePalette(),
     [width, measure] = useState(0)
-  const defaultActions = selection && selection.showDefaultActions !== false
+  const checkWidth = onReorder ? 42 : 24
+  const actionWidth = 40
   const total = columns.reduce(
     (n, col) => n + (col.width ?? 110),
-    (selection ? 42 : 0) + (defaultActions || renderRowActions ? 40 : 0)
+    (selection ? checkWidth : 0) +
+      (renderRowActions ? actionWidth : 0) +
+      (onReorder ? 32 : 0)
   )
+  const layouts = useRef(new Map<string, LayoutRectangle>())
+  const [drag, setDrag] = useState<{ id: string; dy: number } | null>(null)
+  function reorder(id: string, dy: number, drop: boolean) {
+    if (!drop) return setDrag({ id, dy })
+    setDrag(null)
+    const source = layouts.current.get(id)
+    if (!source || !dy) return
+    const y = source.y + source.height / 2 + dy
+    const target =
+      rows.find((row) => {
+        const layout = layouts.current.get(row.id)
+        return layout && y < layout.y + layout.height
+      }) ?? rows[rows.length - 1]
+    if (target && target.id !== id) onReorder?.(id, target.id)
+  }
   const rowStyle = {
     flexDirection: "row" as const,
     alignItems: "center" as const,
     borderBottomWidth: 1,
     borderColor: p.border,
-    minHeight: 40,
+    minHeight: 37,
   }
   const checkStyle = {
-      width: 42,
+      width: checkWidth,
+      flexGrow: onReorder ? 0 : checkWidth,
+      paddingLeft: onReorder ? 12 : 8,
       justifyContent: "center" as const,
-      alignItems: "center" as const,
     },
-    all = rows.length > 0 && rows.every((r) => selection?.ids.has(r.id))
-  function cell(col: TableColumn) {
+    selectedCount = rows.filter((row) => selection?.ids.has(row.id)).length,
+    all = selectedCount > 0 && selectedCount === rows.length
+  const actionStyle = {
+    width: actionWidth,
+    flexGrow: onReorder ? 0 : actionWidth,
+  }
+  function cell(col: TableColumn, header = false) {
     return {
       flexGrow: col.fixed ? 0 : (col.width ?? 110),
-      flexBasis: col.fixed ? (col.width ?? 110) : 0,
+      flexBasis: col.width ?? 110,
       paddingHorizontal: 8,
-      paddingVertical: 8,
+      paddingVertical: header ? 0 : 8,
       alignItems:
         col.align === "right"
           ? ("flex-end" as const)
@@ -122,13 +216,18 @@ export function Table({
     <View onLayout={(e) => measure(e.nativeEvent.layout.width)}>
       <ScrollView horizontal keyboardShouldPersistTaps="handled">
         <View style={{ width: Math.max(width, total) }}>
-          <TableRowSurface style={rowStyle}>
+          <TableRowSurface
+            style={{ ...rowStyle, minHeight: 40, ...headerStyle }}
+          >
+            {onReorder && <View style={{ width: 32 }} />}
             {selection && (
               <View style={checkStyle}>
                 <Checkbox
                   hideLabel
+                  style={{ minHeight: 38, borderWidth: 0 }}
                   label="Select all rows"
                   checked={all}
+                  indeterminate={selectedCount > 0 && !all}
                   onCheckedChange={(yes) =>
                     selection.change(
                       rows.map((r) => r.id),
@@ -139,7 +238,7 @@ export function Table({
               </View>
             )}
             {columns.map((col) => (
-              <View key={col.key} style={cell(col)}>
+              <View key={col.key} style={cell(col, true)}>
                 {onSort &&
                 col.sortable !== false &&
                 (!sortable || col.key === sortable) ? (
@@ -147,12 +246,16 @@ export function Table({
                     accessibilityLabel={"Sort by " + col.label}
                     onPress={() => onSort(col.key)}
                     style={{
-                      minHeight: 22,
+                      minHeight: 38,
                       paddingVertical: 0,
-                      paddingHorizontal: 0,
+                      paddingHorizontal: 14,
                     }}
                   >
-                    <Text accessible={false} type="label">
+                    <Text
+                      accessible={false}
+                      type="label"
+                      style={{ lineHeight: 20 }}
+                    >
                       {col.label}
                     </Text>
                     {sort?.key === col.key ? (
@@ -160,28 +263,58 @@ export function Table({
                         {sort.descending ? "↓" : "↑"}
                       </Text>
                     ) : (
-                      <Icon name="caret-down" size={12} />
+                      <View
+                        style={{ flexDirection: "row", alignItems: "center" }}
+                      >
+                        <View style={{ transform: [{ rotate: "180deg" }] }}>
+                          <Icon name="arrow-up" size={10} />
+                        </View>
+                        <Icon name="arrow-up" size={10} />
+                      </View>
                     )}
                   </Action>
                 ) : (
-                  <Text type="label">{col.label}</Text>
+                  <Text type="label" style={{ lineHeight: 20 }}>
+                    {col.label}
+                  </Text>
                 )}
               </View>
             ))}
-            {(defaultActions || renderRowActions) && (
-              <View style={{ width: 40 }} />
-            )}
+            {renderRowActions && <View style={actionStyle} />}
           </TableRowSurface>
-          {rows.map((row) => (
+          {rows.map((row, index) => (
             <TableRowSurface
               key={row.id}
-              style={rowStyle}
-              selected={selection?.ids.has(row.id)}
+              onLayout={
+                onReorder &&
+                ((event) =>
+                  layouts.current.set(row.id, event.nativeEvent.layout))
+              }
+              style={
+                drag?.id === row.id
+                  ? {
+                      ...rowStyle,
+                      zIndex: 1,
+                      transform: [{ translateY: drag.dy }],
+                    }
+                  : rowStyle
+              }
+              selected={selection?.ids.has(row.id) || drag?.id === row.id}
             >
+              {onReorder && (
+                <DragHandle
+                  move={(delta) => {
+                    const target = rows[index + delta]
+                    if (target) onReorder(row.id, target.id)
+                  }}
+                  offset={(dy, drop) => reorder(row.id, dy, drop)}
+                />
+              )}
               {selection && (
                 <View style={checkStyle}>
                   <Checkbox
                     hideLabel
+                    style={{ minHeight: 38, borderWidth: 0 }}
                     label={"Select " + row.id}
                     checked={selection.ids.has(row.id)}
                     onCheckedChange={(yes) => selection.change([row.id], yes)}
@@ -195,6 +328,7 @@ export function Table({
                   ) : (
                     <Text
                       type="body-sm"
+                      style={{ lineHeight: 20 }}
                       accessibilityLabel={
                         col.label + ", " + (row.cells[col.key] ?? "")
                       }
@@ -204,53 +338,8 @@ export function Table({
                   )}
                 </View>
               ))}
-              {renderRowActions ? (
-                <View style={{ width: 40 }}>{renderRowActions(row)}</View>
-              ) : (
-                defaultActions && (
-                  <View style={{ width: 40 }}>
-                    <DropdownMenu
-                      bare
-                      label={"Actions for " + row.id}
-                      trigger={<Text accessibilityElementsHidden>···</Text>}
-                      triggerStyle={{
-                        width: 32,
-                        justifyContent: "center",
-                        minHeight: 32,
-                        paddingHorizontal: 0,
-                        paddingVertical: 0,
-                      }}
-                      heading="Actions"
-                      actions={[
-                        {
-                          label: "Copy payment ID",
-                          value: "copy",
-                          onSelect: () => Clipboard.setString(row.id),
-                        },
-                        {
-                          label: "View customer",
-                          value: "customer",
-                          group: "#details",
-                          children: [
-                            {
-                              label: String(row.cells.email ?? row.id),
-                              value: "email",
-                            },
-                          ],
-                        },
-                        {
-                          label: "View payment details",
-                          value: "payment",
-                          group: "#details",
-                          children: columns.map((c) => ({
-                            label: c.label + ": " + row.cells[c.key],
-                            value: c.key,
-                          })),
-                        },
-                      ]}
-                    />
-                  </View>
-                )
+              {renderRowActions && (
+                <View style={actionStyle}>{renderRowActions(row)}</View>
               )}
             </TableRowSurface>
           ))}
@@ -267,6 +356,7 @@ export function DataTable({
   filterColumn,
   filterPlaceholder = "Search…",
   selectable = false,
+  renderRowActions,
 }: {
   columns: readonly TableColumn[]
   rows: readonly TableRow[]
@@ -274,6 +364,7 @@ export function DataTable({
   filterColumn?: string
   filterPlaceholder?: string
   selectable?: boolean
+  renderRowActions?: TableProps["renderRowActions"]
 }) {
   const p = usePalette(),
     [query, change] = useState(""),
@@ -314,13 +405,13 @@ export function DataTable({
     })
   }
   return (
-    <View style={{ gap: 12 }}>
+    <View style={selectable ? { gap: 16, paddingVertical: 16 } : { gap: 12 }}>
       <View
         style={{
           flexDirection: "row",
           alignItems: "center",
           justifyContent: "space-between",
-          gap: 8,
+          gap: selectable ? 0 : 8,
         }}
       >
         <View style={{ flex: 1, maxWidth: selectable ? 384 : undefined }}>
@@ -338,11 +429,12 @@ export function DataTable({
         {selectable && (
           <DropdownMenu
             label="Columns"
+            triggerStyle={{ minHeight: 38 }}
             align="end"
             trigger={
               <>
                 <Text type="label">Columns</Text>
-                <Icon name="caret-down" size={14} />
+                <Icon name="caret-down" size={16} />
               </>
             }
             actions={columns.map((c) => ({
@@ -378,6 +470,7 @@ export function DataTable({
           sort={sort}
           sortable={filterColumn}
           selection={selectable ? { ids: selected, change: toggle } : undefined}
+          renderRowActions={renderRowActions}
           onSort={(key) => {
             setSort({ key, descending: sort?.key === key && !sort.descending })
             go(1)
@@ -393,11 +486,17 @@ export function DataTable({
             flexDirection: "row",
             alignItems: "center",
             justifyContent: "space-between",
-            gap: 6,
-            flexWrap: "wrap",
+            gap: 8,
           }}
         >
-          <Text type="body-sm" style={{ color: p["muted-foreground"] }}>
+          <Text
+            type="body-sm"
+            style={{
+              flexShrink: 1,
+              lineHeight: 20,
+              color: p["muted-foreground"],
+            }}
+          >
             {filtered.filter((row) => selected.has(row.id)).length} of{" "}
             {filtered.length} row(s) selected.
           </Text>

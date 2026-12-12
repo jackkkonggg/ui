@@ -322,12 +322,7 @@ function ButtonGroupWithLike() {
         <Button variant="outline">
           <HeartIcon data-icon="inline-start" /> Like
         </Button>
-        <Button
-          variant="outline"
-          size="icon"
-          className="w-12"
-          render={<span />}
-        >
+        <Button variant="outline" render={<span />}>
           1.2K
         </Button>
       </ButtonGroup>

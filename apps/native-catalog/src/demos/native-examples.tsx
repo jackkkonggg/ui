@@ -141,7 +141,7 @@ export function NativeExamples({
               <DeferredExample
                 testID={"example-" + row.name}
                 style={[
-                  previewLayout(slug, width, row),
+                  previewLayout(row, width),
                   tutorial !== null && { height: 320, paddingVertical: 0 },
                   { alignItems: "center" },
                 ]}

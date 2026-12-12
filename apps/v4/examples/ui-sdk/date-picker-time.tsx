@@ -19,8 +19,8 @@ export function DatePickerTime() {
   const [date, setDate] = React.useState<string | null>(null)
 
   return (
-    <FieldGroup className="mx-auto max-w-xs flex-row">
-      <Field>
+    <FieldGroup className="mx-auto max-w-xs flex-row flex-wrap">
+      <Field className="w-auto flex-auto">
         <FieldLabel htmlFor="date-picker-optional">Date</FieldLabel>
         <Popover open={open} onOpenChange={setOpen}>
           <PopoverTrigger
@@ -28,7 +28,7 @@ export function DatePickerTime() {
               <Button
                 variant="outline"
                 id="date-picker-optional"
-                className="w-32 justify-between font-normal"
+                className="justify-between font-normal"
               />
             }
           >
@@ -52,7 +52,7 @@ export function DatePickerTime() {
           </PopoverContent>
         </Popover>
       </Field>
-      <Field className="w-32">
+      <Field className="w-auto flex-auto">
         <FieldLabel htmlFor="time-picker-optional">Time</FieldLabel>
         <Input
           type="time"

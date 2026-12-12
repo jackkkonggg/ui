@@ -261,20 +261,14 @@ function RadiusSettings() {
             {fields(0)}
             <V.DisclosurePanel open={open}>{fields(2)}</V.DisclosurePanel>
           </View>
-          <V.Action
-            framed
+          <V.Button
+            variant="outline"
+            size="icon"
+            icon={open ? "minus" : "plus"}
             accessibilityLabel="Additional radius settings"
             accessibilityState={{ expanded: open }}
             onPress={() => set(!open)}
-            style={{
-              width: 38,
-              minHeight: 38,
-              justifyContent: "center",
-              paddingHorizontal: 0,
-            }}
-          >
-            <Glyph name={open ? "Minus" : "Plus"} />
-          </V.Action>
+          />
         </View>
       </V.Card>
     </DemoFrame>

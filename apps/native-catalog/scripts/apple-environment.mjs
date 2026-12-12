@@ -44,3 +44,32 @@ export function cocoaPodsEnvironment(root) {
     PATH: bin + ":" + process.env.PATH,
   }
 }
+
+export function buildCatalog({ phone, action, jobs = 4, onlyTesting }) {
+  const platform = phone ? "ios" : "macos"
+  const root = join(import.meta.dirname, "..")
+  const derivedData = join(root, "out", platform)
+  execFileSync(
+    "xcodebuild",
+    [
+      "-workspace",
+      "VegaCatalog.xcworkspace",
+      "-scheme",
+      "VegaCatalog",
+      "-configuration",
+      "Debug",
+      "-derivedDataPath",
+      derivedData,
+      "-destination",
+      phone ? `platform=iOS Simulator,id=${phone.udid}` : "platform=macOS",
+      "-jobs",
+      String(jobs),
+      "-parallel-testing-enabled",
+      "NO",
+      ...(onlyTesting ? [`-only-testing:${onlyTesting}`] : []),
+      action,
+    ],
+    { cwd: join(root, platform), stdio: "inherit" }
+  )
+  return derivedData
+}

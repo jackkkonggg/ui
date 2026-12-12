@@ -145,7 +145,7 @@ export function MenubarRtl() {
   const [profile, setProfile] = React.useState("benoit")
 
   return (
-    <Menubar className="w-72" dir={dir}>
+    <Menubar className="w-full max-w-72" dir={dir}>
       <MenubarMenu>
         <MenubarTrigger>{t.file}</MenubarTrigger>
         <MenubarContent dir={dir} align={dir === "rtl" ? "end" : "start"}>

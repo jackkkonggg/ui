@@ -294,7 +294,7 @@ export function Tasks() {
           align="end"
           heading="shadcn · m@example.com"
           menuWidth={224}
-          triggerStyle={{ ...iconButton, width: 38, minHeight: 38 }}
+          triggerStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}
           trigger={
             <V.Avatar
               name="shadcn"

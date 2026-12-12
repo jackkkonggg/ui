@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
-import { Image, View } from "react-native"
+import { Clipboard, Image, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
 
@@ -84,8 +84,8 @@ export function AvatarPreview() {
 export function BadgePreview() {
   return (
     <DemoRow>
-      <V.Badge tone="primary">Badge</V.Badge>
-      <V.Badge>Secondary</V.Badge>
+      <V.Badge>Badge</V.Badge>
+      <V.Badge tone="neutral">Secondary</V.Badge>
       <V.Badge tone="destructive">Destructive</V.Badge>
       <V.Badge tone="outline">Outline</V.Badge>
     </DemoRow>
@@ -160,9 +160,13 @@ export function CardPreview({
   return (
     <DemoFrame width={384}>
       <V.Direction direction={rtl ? "rtl" : "ltr"}>
-        <V.Card style={{ padding: 24, gap: 24 }}>
+        <V.Card style={{ padding: 23, gap: 24 }}>
           <View
-            style={{ flexDirection: "row", gap: 4, alignItems: "flex-start" }}
+            style={{
+              flexDirection: "row",
+              gap: rtl ? 16 : 4,
+              alignItems: "flex-start",
+            }}
           >
             <View style={{ flex: 1, gap: 4 }}>
               <V.Text
@@ -173,11 +177,7 @@ export function CardPreview({
               </V.Text>
               <Hint>{t[1]}</Hint>
             </View>
-            <V.Button
-              variant="link"
-              size="sm"
-              onPress={() => tell("Sign-up selected.")}
-            >
+            <V.Button variant="link" onPress={() => tell("Sign-up selected.")}>
               {t[2]}
             </V.Button>
           </View>
@@ -201,6 +201,7 @@ export function CardPreview({
               <V.Action
                 style={{
                   minHeight: 20,
+                  borderWidth: 0,
                   paddingHorizontal: 0,
                   paddingVertical: 0,
                 }}
@@ -239,37 +240,50 @@ export function CardPreview({
     </DemoFrame>
   )
 }
-export function DirectionPreview() {
-  const [language, choose] = useState<keyof typeof labels>("ar"),
-    p = V.usePalette()
+export function DirectionPreview({
+  language: selected,
+}: { language?: keyof typeof labels } = {}) {
+  const [language, choose] = useState<keyof typeof labels>("ar")
+  if (selected) return <CardPreview language={selected} />
   return (
     <View style={{ gap: 32 }}>
-      <View
-        style={{
-          flexDirection: "row",
-          paddingHorizontal: 12,
-          paddingVertical: 8,
-          borderBottomWidth: 1,
-          borderColor: p.border,
-        }}
-      >
-        <V.Select
-          compact
-          hideLabel
-          label="Preview language"
-          options={[
-            { label: "English", value: "en" },
-            { label: "Arabic (العربية)", value: "ar" },
-            { label: "Hebrew (עברית)", value: "he" },
-          ]}
-          value={language}
-          onValueChange={(value) => {
-            if (value === "en" || value === "ar" || value === "he")
-              choose(value)
-          }}
-        />
-      </View>
+      <LanguagePicker language={language} choose={choose} />
       <CardPreview language={language} />
+    </View>
+  )
+}
+export function LanguagePicker({
+  language,
+  choose,
+}: {
+  language: keyof typeof labels
+  choose: (value: keyof typeof labels) => void
+}) {
+  const p = V.usePalette()
+  return (
+    <View
+      style={{
+        flexDirection: "row",
+        paddingHorizontal: 12,
+        paddingVertical: 8,
+        borderBottomWidth: 1,
+        borderColor: p.border,
+      }}
+    >
+      <V.Select
+        compact
+        hideLabel
+        label="Preview language"
+        options={[
+          { label: "English", value: "en" },
+          { label: "Arabic (العربية)", value: "ar" },
+          { label: "Hebrew (עברית)", value: "he" },
+        ]}
+        value={language}
+        onValueChange={(value) => {
+          if (value === "en" || value === "ar" || value === "he") choose(value)
+        }}
+      />
     </View>
   )
 }
@@ -318,34 +332,27 @@ export function EmptyPreview() {
   )
 }
 export function ItemPreview() {
-  const [selected, set] = useState(false),
-    p = V.usePalette()
+  const [selected, set] = useState(false)
   return (
     <DemoFrame width={448} gap={24}>
-      <View
-        style={{
-          paddingHorizontal: 16,
-          paddingVertical: 6,
-          borderWidth: 1,
-          borderColor: p.border,
-          borderRadius: radii.md,
-        }}
-      >
-        <V.Item
-          title="Basic Item"
-          description="A simple item with title and description."
-          trailing={
-            <V.Button
-              variant="outline"
-              size="sm"
-              onPress={() => set(!selected)}
-            >
-              {selected ? "Done" : "Action"}
-            </V.Button>
-          }
-        />
-      </View>
       <V.Item
+        variant="outline"
+        title="Basic Item"
+        description="A simple item with title and description."
+        trailing={
+          <V.Button
+            variant="outline"
+            size="sm"
+            style={{ alignSelf: "center" }}
+            onPress={() => set(!selected)}
+          >
+            {selected ? "Done" : "Action"}
+          </V.Button>
+        }
+      />
+      <V.Item
+        variant="outline"
+        size="sm"
         title="Your profile has been verified."
         leading={<DemoIcon name="CheckCircle" size={20} />}
         trailing={<DemoIcon name="CaretRight" />}
@@ -360,31 +367,22 @@ export function SkeletonPreview() {
       <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
         <V.Skeleton width={48} height={48} round />
         <View style={{ flex: 1, gap: 8 }}>
-          <V.Skeleton height={16} />
-          <V.Skeleton height={16} width="80%" />
+          <V.Skeleton />
+          <V.Skeleton width="80%" />
         </View>
       </View>
     </DemoFrame>
   )
 }
 export function SpinnerPreview() {
-  const p = V.usePalette()
   return (
     <DemoFrame width={320}>
-      <View
-        style={{
-          borderRadius: radii.lg,
-          backgroundColor: p.muted,
-          paddingHorizontal: 16,
-          paddingVertical: 6,
-        }}
-      >
-        <V.Item
-          title="Processing payment..."
-          leading={<V.Spinner label="Processing payment" />}
-          trailing={<V.Text type="body-sm">$100.00</V.Text>}
-        />
-      </View>
+      <V.Item
+        variant="muted"
+        title="Processing payment..."
+        leading={<V.Spinner label="Processing payment" size={16} />}
+        trailing={<V.Text type="body-sm">$100.00</V.Text>}
+      />
     </DemoFrame>
   )
 }
@@ -407,61 +405,134 @@ const invoices = [
 }))
 export function TablePreview() {
   const p = V.usePalette()
+  const [width, measure] = useState(0)
   return (
-    <View style={{ gap: 0 }}>
+    <View onLayout={(event) => measure(event.nativeEvent.layout.width)}>
       <V.Table
         columns={[
-          { key: "invoice", label: "Invoice", width: 80 },
-          { key: "status", label: "Status", width: 76 },
-          { key: "method", label: "Method", width: 110 },
-          { key: "amount", label: "Amount", width: 84, align: "right" },
+          {
+            key: "invoice",
+            label: "Invoice",
+            width: Math.max(68, Math.min(100, width - 264)),
+            fixed: true,
+            render: ({ cells }) => (
+              <V.Text type="label" style={{ lineHeight: 20 }}>
+                {cells.invoice}
+              </V.Text>
+            ),
+          },
+          { key: "status", label: "Status", width: 70 },
+          { key: "method", label: "Method", width: 108 },
+          { key: "amount", label: "Amount", width: 86, align: "right" },
         ]}
         rows={invoices}
+        footer={
+          <>
+            <View
+              style={{
+                flexDirection: "row",
+                justifyContent: "space-between",
+                backgroundColor: p.muted,
+                paddingHorizontal: 8,
+                paddingVertical: 8,
+              }}
+            >
+              <V.Text type="label" style={{ lineHeight: 20 }}>
+                Total
+              </V.Text>
+              <V.Text type="label" style={{ lineHeight: 20 }}>
+                $2,500.00
+              </V.Text>
+            </View>
+            <V.Text
+              type="body-sm"
+              style={{
+                textAlign: "center",
+                lineHeight: 20,
+                marginTop: 16,
+                color: p["muted-foreground"],
+              }}
+            >
+              A list of your recent invoices.
+            </V.Text>
+          </>
+        }
       />
-      <View
-        style={{
-          flexDirection: "row",
-          justifyContent: "space-between",
-          backgroundColor: p.muted,
-          paddingHorizontal: 8,
-          paddingVertical: 8,
-        }}
-      >
-        <V.Text type="label">Total</V.Text>
-        <V.Text type="label">$2,500.00</V.Text>
-      </View>
-      <V.Text
-        type="body-sm"
-        style={{
-          textAlign: "center",
-          marginTop: 16,
-          color: p["muted-foreground"],
-        }}
-      >
-        A list of your recent invoices.
-      </V.Text>
     </View>
   )
 }
-const payments = [
-  ["Success", "ken99@example.com", 316],
-  ["Success", "abe45@example.com", 242],
-  ["Processing", "monserrat44@example.com", 837],
-  ["Success", "silas22@example.com", 874],
-  ["Failed", "carmella@example.com", 721],
-].map(([status, email, amount]) => ({
-  id: String(email),
-  cells: { status, email, amount: "$" + Number(amount).toFixed(2) },
+const payments = (
+  [
+    ["m5gr84i9", "Success", "ken99@example.com", 316],
+    ["3u1reuv4", "Success", "Abe45@example.com", 242],
+    ["derv1ws0", "Processing", "Monserrat44@example.com", 837],
+    ["5kma53ae", "Success", "Silas22@example.com", 874],
+    ["bhqecj4p", "Failed", "carmella@example.com", 721],
+  ] as const
+).map(([id, status, email, amount]) => ({
+  id,
+  cells: { status, email, amount: "$" + amount.toFixed(2) },
 }))
 export function DataTablePreview() {
   return (
     <V.DataTable
       columns={[
-        { key: "status", label: "Status", width: 80 },
-        { key: "email", label: "Email", width: 182 },
-        { key: "amount", label: "Amount", align: "right", width: 80 },
+        { key: "status", label: "Status", width: 89 },
+        {
+          key: "email",
+          label: "Email",
+          width: 200,
+          render: ({ cells }) => (
+            <V.Text
+              type="body-sm"
+              style={{ textTransform: "lowercase", lineHeight: 20 }}
+            >
+              {cells.email}
+            </V.Text>
+          ),
+        },
+        { key: "amount", label: "Amount", align: "right", width: 73 },
       ]}
       rows={payments}
+      renderRowActions={({ id, cells }) => (
+        <V.DropdownMenu
+          bare
+          align="end"
+          label={"Actions for " + id}
+          trigger={<DemoIcon name="DotsThree" size={12} />}
+          triggerStyle={{
+            width: 40,
+            justifyContent: "center",
+            minHeight: 40,
+            paddingHorizontal: 0,
+            paddingVertical: 0,
+          }}
+          heading="Actions"
+          actions={[
+            {
+              label: "Copy payment ID",
+              value: "copy",
+              onSelect: () => Clipboard.setString(id),
+            },
+            {
+              label: "View customer",
+              value: "customer",
+              group: "#details",
+              children: [{ label: String(cells.email), value: "email" }],
+            },
+            {
+              label: "View payment details",
+              value: "payment",
+              group: "#details",
+              children: [
+                { label: `Status: ${cells.status}`, value: "status" },
+                { label: `Email: ${cells.email}`, value: "email" },
+                { label: `Amount: ${cells.amount}`, value: "amount" },
+              ],
+            },
+          ]}
+        />
+      )}
       filterPlaceholder="Filter emails..."
       filterColumn="email"
       selectable

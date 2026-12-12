@@ -12,6 +12,7 @@ import { View } from "react-native"
 
 import { Glyph } from "./glyph"
 import { charts, datasets } from "./registry.generated"
+import { visitorRange, visitorRanges } from "./visitor-range"
 
 const colors = ["chart-1", "chart-2", "chart-3", "chart-4", "chart-5"] as const
 const titleCase = (s: string) => s.charAt(0).toUpperCase() + s.slice(1)
@@ -50,7 +51,7 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
   const [index, setIndex] = useState(firstSelected)
   const data: ChartProps["data"] = datasets[entry.dataIndex]
   const rows =
-    isInteractive && entry.kind === "area" ? data.slice(-Number(period)) : data
+    isInteractive && entry.kind === "area" ? visitorRange(data, period) : data
   const toggles = isInteractive && ["bar", "line"].includes(entry.kind)
   const keys: readonly string[] = entry.keys
   const series = keys
@@ -149,11 +150,7 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
                 hideLabel
                 testID="chart-range"
                 value={period}
-                options={[
-                  { value: "90", label: "Last 3 months" },
-                  { value: "30", label: "Last 30 days" },
-                  { value: "7", label: "Last 7 days" },
-                ]}
+                options={visitorRanges}
                 onValueChange={(value) => {
                   setPeriod(value)
                   setIndex(-1)
@@ -205,8 +202,15 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
                 <Text accessible={false} type="caption" style={description}>
                   {titleCase(key)}
                 </Text>
-                <Text accessible={false} type="body-strong"
-                  style={{ fontSize: rowHeader ? 30 : 18, lineHeight: rowHeader ? 30 : 18, fontWeight: "700" }}>
+                <Text
+                  accessible={false}
+                  type="body-strong"
+                  style={{
+                    fontSize: rowHeader ? 30 : 18,
+                    lineHeight: rowHeader ? 30 : 18,
+                    fontWeight: "700",
+                  }}
+                >
                   {data
                     .reduce((v, r) => v + (r.values[key] ?? 0), 0)
                     .toLocaleString("en-US")}
@@ -229,7 +233,10 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
               data={rows}
               series={series}
               variant={entry.variant}
-              height={Math.max(72, height - (entry.legend ? entry.kind === "pie" ? 54 : 28 : 0))}
+              height={Math.max(
+                72,
+                height - (entry.legend ? (entry.kind === "pie" ? 54 : 28) : 0)
+              )}
               legend={entry.legend}
               selectedIndex={index}
               onSelectedIndexChange={setIndex}

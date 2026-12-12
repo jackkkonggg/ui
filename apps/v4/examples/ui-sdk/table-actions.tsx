@@ -34,9 +34,7 @@ export function TableActions() {
           <TableCell className="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={
-                  <Button variant="ghost" size="icon" className="size-8" />
-                }
+                render={<Button variant="ghost" size="icon-sm" />}
               >
                 <MoreHorizontalIcon />
                 <span className="sr-only">Open menu</span>
@@ -58,9 +56,7 @@ export function TableActions() {
           <TableCell className="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={
-                  <Button variant="ghost" size="icon" className="size-8" />
-                }
+                render={<Button variant="ghost" size="icon-sm" />}
               >
                 <MoreHorizontalIcon />
                 <span className="sr-only">Open menu</span>
@@ -82,9 +78,7 @@ export function TableActions() {
           <TableCell className="text-right">
             <DropdownMenu>
               <DropdownMenuTrigger
-                render={
-                  <Button variant="ghost" size="icon" className="size-8" />
-                }
+                render={<Button variant="ghost" size="icon-sm" />}
               >
                 <MoreHorizontalIcon />
                 <span className="sr-only">Open menu</span>

@@ -166,14 +166,14 @@ export function NavigationMenuRtl() {
 
   return (
     <NavigationMenu dir={dir} align={dir === "rtl" ? "end" : "start"}>
-      <NavigationMenuList>
+      <NavigationMenuList className="flex-wrap">
         <NavigationMenuItem>
           <NavigationMenuTrigger>{t.gettingStarted}</NavigationMenuTrigger>
           <NavigationMenuContent
             dir={dir}
             data-lang={dir === "rtl" ? language : undefined}
           >
-            <ul className="w-96">
+            <ul className="w-96 max-w-full">
               <ListItem href="/docs" title={t.introduction}>
                 {t.introductionDesc}
               </ListItem>
@@ -192,7 +192,7 @@ export function NavigationMenuRtl() {
             dir={dir}
             data-lang={dir === "rtl" ? language : undefined}
           >
-            <ul className="grid w-[400px] gap-2 md:w-[500px] md:grid-cols-2 lg:w-[600px]">
+            <ul className="grid w-[500px] grid-cols-2 gap-2 lg:w-[600px]">
               {components.map((component) => (
                 <ListItem
                   key={component.titleKey}

@@ -48,7 +48,7 @@ export function DataTableFacetedFilter<TData extends RowData, TValue>({
     <Popover>
       <PopoverTrigger
         render={
-          <Button variant="outline" size="sm" className="h-8 border-dashed" />
+          <Button variant="outline" size="sm" className="border-dashed" />
         }
       >
         <PlusCircle />

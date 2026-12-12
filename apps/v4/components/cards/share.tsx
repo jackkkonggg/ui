@@ -71,10 +71,9 @@ export function CardsShare() {
           <Input
             id="link"
             value="http://example.com/link/to/document"
-            className="h-8"
             readOnly
           />
-          <Button size="sm" variant="outline" className="shadow-none">
+          <Button variant="outline" className="shadow-none">
             Copy Link
           </Button>
         </div>

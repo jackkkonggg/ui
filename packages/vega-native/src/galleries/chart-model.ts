@@ -92,7 +92,13 @@ export function linePath(points: Point[], curve: keyof typeof curves) {
 }
 
 export function shortLabel(label: string) {
-  return /^\d{4}-\d{2}-\d{2}$/.test(label) ? label.slice(5) : label.slice(0, 3)
+  if (/^\d{4}-\d{2}-\d{2}$/.test(label)) {
+    return new Date(label + "T12:00:00").toLocaleDateString("en-US", {
+      month: "short",
+      day: "numeric",
+    })
+  }
+  return /^[A-Za-z]{3} \d{1,2}$/.test(label) ? label : label.slice(0, 3)
 }
 
 export function total(row: ChartDatum, series: readonly ChartSeries[]) {
@@ -159,6 +165,16 @@ export function polarLayout(
   }
 }
 
+export function axisInsets(variant: string, kind: PlotProps["kind"]) {
+  if (variant === "negative" || variant === "grouped")
+    return { left: 5, right: 5 }
+  if (variant === "interactive") {
+    const inset = kind === "bar" ? 12 : 24
+    return { left: inset, right: inset }
+  }
+  return { left: variant === "axes" ? 42 : 16, right: 16 }
+}
+
 export function hitIndex(p: PlotProps, x: number, y: number) {
   const { kind, variant, width, height, data, series } = p
   const n = data.length
@@ -192,9 +208,7 @@ export function hitIndex(p: PlotProps, x: number, y: number) {
       0,
       Math.min(n - 1, Math.floor(((y - 12) / (height - 24)) * n))
     )
-  const compactMargin = variant === "negative" || variant === "grouped"
-  const left = variant === "axes" ? 42 : compactMargin ? 5 : 16
-  const right = compactMargin ? 5 : 16
+  const { left, right } = axisInsets(variant, kind)
   const xRatio = (x - left) / Math.max(1, width - left - right)
   return Math.min(
     n - 1,

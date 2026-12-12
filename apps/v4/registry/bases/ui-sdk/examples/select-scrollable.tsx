@@ -13,7 +13,7 @@ import {
 export default function SelectScrollable() {
   return (
     <Select>
-      <SelectTrigger aria-label="Timezone" className="w-[280px]">
+      <SelectTrigger aria-label="Timezone" className="w-full max-w-64">
         <SelectValue placeholder="Select a timezone" />
       </SelectTrigger>
       <SelectContent>

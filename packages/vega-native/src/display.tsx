@@ -14,7 +14,7 @@ import Svg, { Defs, Path, Pattern, Rect } from "react-native-svg"
 
 import { Action } from "./action"
 import { Button } from "./controls"
-import { Icon, Panel, Text, usePalette } from "./foundations"
+import { Icon, Panel, Text, TextDirection, usePalette } from "./foundations"
 import {
   motion,
   useMotionLoop,
@@ -26,7 +26,7 @@ import { ScrollFadeView } from "./scroll-fade"
 export { Panel as Card, Text as Typography }
 export function Badge({
   children,
-  tone = "neutral",
+  tone = "primary",
   start,
   end,
   style,
@@ -229,6 +229,7 @@ export function Alert({
         <Text
           type="label"
           style={{
+            lineHeight: 20,
             color: textColor ?? (destructive ? p.destructive : p.foreground),
           }}
         >
@@ -357,8 +358,12 @@ export function Item({
   const content = (
     <>
       {leading}
-      <View style={{ flex: 1, gap: 2 }}>
-        <Text type={variant ? "label" : "label-strong"} accessible={!onPress}>
+      <View style={{ flex: 1, gap: 4 }}>
+        <Text
+          style={{ lineHeight: 19 }}
+          type={variant ? "label" : "label-strong"}
+          accessible={!onPress}
+        >
           {titleContent ?? title}
         </Text>
         {description && (
@@ -367,6 +372,7 @@ export function Item({
             type="body-sm"
             style={{
               color: p["muted-foreground"],
+              lineHeight: 21,
               ...(size === "xs" && { fontSize: 12, lineHeight: 16 }),
             }}
           >
@@ -650,5 +656,9 @@ export function Direction({
   direction: "ltr" | "rtl"
   children: React.ReactNode
 }) {
-  return <View style={{ direction }}>{children}</View>
+  return (
+    <TextDirection.Provider value={direction}>
+      <View style={{ direction }}>{children}</View>
+    </TextDirection.Provider>
+  )
 }

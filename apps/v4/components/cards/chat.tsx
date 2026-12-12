@@ -118,9 +118,9 @@ export function CardsChat() {
             <TooltipTrigger
               render={
                 <Button
-                  size="icon"
+                  size="icon-sm"
                   variant="secondary"
-                  className="ml-auto size-8 rounded-full"
+                  className="ml-auto rounded-full"
                   onClick={() => setOpen(true)}
                 />
               }

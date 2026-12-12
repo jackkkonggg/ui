@@ -48,7 +48,7 @@ export function DatePickerRtl() {
           <Button
             variant={"outline"}
             data-empty={!date}
-            className="w-[212px] justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
+            className="w-full max-w-[212px] justify-between text-left font-normal data-[empty=true]:text-muted-foreground"
             dir={dir}
           />
         }

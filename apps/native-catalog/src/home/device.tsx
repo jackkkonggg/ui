@@ -89,7 +89,7 @@ export function Payments() {
       <View style={layout.row}>
         <Action
           onPress={() => setNotice("")}
-          style={{ minHeight: 28, paddingHorizontal: 0 }}
+          style={{ minHeight: 0, paddingHorizontal: 0, paddingVertical: 0 }}
         >
           Home
         </Action>

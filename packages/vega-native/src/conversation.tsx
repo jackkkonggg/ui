@@ -4,23 +4,136 @@ import { View } from "react-native"
 
 import { Action } from "./action"
 import { Button } from "./controls"
-import { Badge, Item, Separator } from "./display"
+import { Badge, Card, Item, Separator, Spinner } from "./display"
 import { Icon, Text, usePalette } from "./foundations"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
 import { Collapsible } from "./navigation"
 import { ShimmerText } from "./shimmer-text"
 
 export function Attachment({
+  preview,
+  icon,
+  uploading = false,
   filename,
   detail,
   onOpen,
   onRemove,
 }: {
+  preview?: React.ReactNode
+  icon?: React.ReactNode
+  uploading?: boolean
   filename: string
   detail?: string
   onOpen?: () => void
   onRemove?: () => void
 }) {
+  const palette = usePalette()
+  if (preview || icon || uploading) {
+    const content = (
+      <>
+        {preview ? (
+          <View
+            style={{
+              width: "100%",
+              aspectRatio: 1,
+              overflow: "hidden",
+              borderRadius: radii.md,
+            }}
+          >
+            {preview}
+          </View>
+        ) : (
+          <View
+            style={{
+              width: 40,
+              height: 40,
+              borderRadius: radii.lg,
+              alignItems: "center",
+              justifyContent: "center",
+              backgroundColor: palette.muted,
+            }}
+          >
+            {uploading ? <Spinner /> : icon}
+          </View>
+        )}
+        <View
+          style={
+            preview ? { gap: 2, paddingHorizontal: 4 } : { flex: 1, gap: 2 }
+          }
+        >
+          {uploading ? (
+            <View style={{ height: 20, justifyContent: "center" }}>
+              <ShimmerText type="label" color={palette.foreground}>
+                {filename}
+              </ShimmerText>
+            </View>
+          ) : (
+            <Text type="label" numberOfLines={1} style={{ lineHeight: 17.5 }}>
+              {filename}
+            </Text>
+          )}
+          {detail && (
+            <Text
+              type="caption"
+              style={{ color: palette["muted-foreground"], lineHeight: 16 }}
+            >
+              {detail}
+            </Text>
+          )}
+        </View>
+      </>
+    )
+    return (
+      <Card
+        style={
+          preview
+            ? { padding: 8, gap: 8, width: 120 }
+            : {
+                padding: 8,
+                gap: 8,
+                flexDirection: "row",
+                alignItems: "center",
+              }
+        }
+      >
+        {onOpen ? (
+          <Action
+            accessibilityLabel={filename}
+            onPress={onOpen}
+            style={{
+              flexDirection: preview ? "column" : "row",
+              gap: 8,
+              paddingHorizontal: 0,
+              paddingVertical: 0,
+              ...(!preview && { flex: 1 }),
+            }}
+          >
+            {content}
+          </Action>
+        ) : (
+          content
+        )}
+        {onRemove && (
+          <Action
+            accessibilityLabel={
+              uploading ? "Cancel upload" : "Remove attachment"
+            }
+            onPress={onRemove}
+            hitSlop={10}
+            style={{
+              width: 24,
+              minHeight: 24,
+              paddingHorizontal: 0,
+              paddingVertical: 0,
+              justifyContent: "center",
+            }}
+          >
+            <Icon name="close" size={12} color={palette["muted-foreground"]} />
+          </Action>
+        )}
+      </Card>
+    )
+  }
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
       <View style={{ flex: 1 }}>
@@ -84,7 +197,7 @@ export function Bubble({
         <Text
           type="body-sm"
           style={{
-            lineHeight: 22,
+            lineHeight: 22.75,
             color:
               variant === "default"
                 ? p["primary-foreground"]
@@ -124,12 +237,18 @@ export function Message({
   )
 }
 export function Marker({ children }: { children: string }) {
+  const p = usePalette()
   return (
-    <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 12 }}>
       <View style={{ flex: 1 }}>
         <Separator />
       </View>
-      <Text type="caption">{children}</Text>
+      <Text
+        type="body-sm"
+        style={{ color: p["muted-foreground"], lineHeight: 20 }}
+      >
+        {children}
+      </Text>
       <View style={{ flex: 1 }}>
         <Separator />
       </View>
@@ -249,7 +368,13 @@ export function TraceDisclosure({
         }}
         trailing={
           <DisclosureCaret open={open} closedAngle={-90} openAngle={0}>
-            <Icon name="caret-down" color={p["muted-foreground"]} size={14} />
+            <Icon
+              name="caret-down"
+              color={
+                line.status === "error" ? p.destructive : p["muted-foreground"]
+              }
+              size={16}
+            />
           </DisclosureCaret>
         }
       />

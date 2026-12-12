@@ -6,7 +6,7 @@ import ts from "typescript"
 
 import { checkOnly, syncJson } from "./catalog-artifact.mjs"
 import { checkSourceExamples } from "./check-source-examples.mjs"
-import { excerpt, previewEntries, previewTarget } from "./demo-source.mjs"
+import { excerpt, previewEntries } from "./demo-source.mjs"
 import { createSourceArchive } from "./source-archive.mjs"
 
 const directory = fileURLToPath(new URL("../src/", import.meta.url))
@@ -42,6 +42,20 @@ const archive = createSourceArchive(directory, (json) =>
   JSON.stringify(JSON.parse(json), null, 2)
 )
 
+// These examples demonstrate a composition built from smaller parts.
+const composedPreviews = {
+  "code-block": "ScrollFadeView",
+  collapsible: "DisclosurePanel",
+  form: "Field",
+  label: "Checkbox",
+  message: "Bubble",
+  questionnaire: "QuestionnaireExample",
+  sheet: "Dialog",
+  sidebar: "SidebarPanel",
+  sonner: "Toast",
+  trace: "TraceDisclosure",
+}
+
 for (const { slug } of pages) {
   const name =
     { "input-otp": "InputOTP", typography: "Text" }[slug] ??
@@ -50,7 +64,7 @@ for (const { slug } of pages) {
       .map((w) => w[0].toUpperCase() + w.slice(1))
       .join("")
   assert(names.has(name), "Missing native public export for " + slug)
-  const target = previewTarget(previews.get(slug), slug)
+  const target = previews.get(slug)
   const files = await archive.collect(
     new Map([[target.path, new Set([target.name])]]),
     {
@@ -62,8 +76,14 @@ for (const { slug } of pages) {
     name + "Usage",
   ])
   assert(
-    usage.code.includes("<V." + name),
+    new RegExp(`<V\\.${name}(?=[\\s/>])`).test(usage.code),
     "Usage must render the public component for " + slug
+  )
+  const expected = composedPreviews[slug] ?? name
+  const element = new RegExp(`<(?:V\\.)?${expected}(?=[\\s/>])`)
+  assert(
+    files.some((id) => element.test(archive.files[id].code)),
+    `The live ${slug} preview must render ${expected}`
   )
   components[slug] = { name, files, usage: usage.code }
 }

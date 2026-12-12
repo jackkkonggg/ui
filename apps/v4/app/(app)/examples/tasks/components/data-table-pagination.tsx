@@ -39,7 +39,7 @@ export function DataTablePagination<TData extends RowData>({
               table.setPageSize(Number(value))
             }}
           >
-            <SelectTrigger aria-label="Rows per page" className="h-8 w-[70px]">
+            <SelectTrigger aria-label="Rows per page" size="sm">
               <SelectValue
                 placeholder={String(table.state.pagination.pageSize)}
               />
@@ -53,7 +53,7 @@ export function DataTablePagination<TData extends RowData>({
             </SelectContent>
           </Select>
         </div>
-        <div className="flex w-[100px] items-center justify-center text-sm font-medium">
+        <div className="text-sm font-medium tabular-nums">
           {table.getPageCount()
             ? `Page ${table.state.pagination.pageIndex + 1} of ${table.getPageCount()}`
             : "No pages"}
@@ -61,8 +61,8 @@ export function DataTablePagination<TData extends RowData>({
         <div className="flex items-center space-x-2">
           <Button
             variant="outline"
-            size="icon"
-            className="hidden size-8 lg:flex"
+            size="icon-sm"
+            className="hidden lg:flex"
             onClick={() => table.setPageIndex(0)}
             disabled={!table.getCanPreviousPage()}
           >
@@ -71,8 +71,7 @@ export function DataTablePagination<TData extends RowData>({
           </Button>
           <Button
             variant="outline"
-            size="icon"
-            className="size-8"
+            size="icon-sm"
             onClick={() => table.previousPage()}
             disabled={!table.getCanPreviousPage()}
           >
@@ -81,8 +80,7 @@ export function DataTablePagination<TData extends RowData>({
           </Button>
           <Button
             variant="outline"
-            size="icon"
-            className="size-8"
+            size="icon-sm"
             onClick={() => table.nextPage()}
             disabled={!table.getCanNextPage()}
           >
@@ -91,8 +89,8 @@ export function DataTablePagination<TData extends RowData>({
           </Button>
           <Button
             variant="outline"
-            size="icon"
-            className="hidden size-8 lg:flex"
+            size="icon-sm"
+            className="hidden lg:flex"
             onClick={() => table.setPageIndex(table.getPageCount() - 1)}
             disabled={!table.getCanNextPage()}
           >

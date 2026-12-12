@@ -5,7 +5,6 @@ import {
   CheckIcon as IconCheck,
   CopyIcon as IconCopy,
 } from "@phosphor-icons/react/ssr"
-import { cn } from "cn"
 
 import { trackEvent, type Event } from "@/lib/events"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
@@ -19,7 +18,6 @@ export function ChartCopyButton({
   event,
   name,
   code,
-  className,
   ...props
 }: {
   event: Event["name"]
@@ -39,12 +37,8 @@ export function ChartCopyButton({
       <TooltipTrigger
         render={
           <Button
-            size="icon"
+            size="icon-sm"
             variant="ghost"
-            className={cn(
-              "[&_svg]-h-3.5 h-7 w-7 rounded-[6px] [&_svg]:w-3.5",
-              className
-            )}
             onClick={() => {
               navigator.clipboard.writeText(code)
               trackEvent({

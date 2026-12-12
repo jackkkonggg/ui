@@ -126,7 +126,7 @@ export function MenuExample({ name }: { name: keyof typeof menus }) {
       spec.width ?? (context ? 160 : name.startsWith("menubar") ? 200 : 144),
     actions: actions(spec.items, spec.label),
   }))
-  if (name.startsWith("menubar")) return <V.Menubar width={288} menus={items} />
+  if (name.startsWith("menubar")) return <V.Menubar menus={items} />
   if (grid)
     return (
       <DemoFrame width={384} gap={16}>
@@ -157,8 +157,6 @@ export function MenuExample({ name }: { name: keyof typeof menus }) {
         triggerStyle={{
           alignSelf: "center",
           width: 38,
-          height: 38,
-          minHeight: 38,
           paddingHorizontal: 0,
           paddingVertical: 0,
           borderRadius: 19,

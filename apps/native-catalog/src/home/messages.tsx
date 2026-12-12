@@ -129,7 +129,7 @@ export function ChatPreview() {
             </Text>
           </View>
         ) : (
-          <MessageScroller height={276}>
+          <MessageScroller fill>
             {turns.slice(0, count).map((message, i) => (
               <Bubble key={i} outgoing={i % 2 === 0}>
                 {message}
@@ -160,7 +160,12 @@ export function ChatPreview() {
               "No messages queued. Reset the conversation."}
           </Text>
         </View>
-        <View style={[layout.between, { height: 44, paddingHorizontal: 10 }]}>
+        <View
+          style={[
+            layout.between,
+            { paddingVertical: 6, paddingHorizontal: 10 },
+          ]}
+        >
           <DropdownMenu
             label="Add files"
             trigger={<Glyph name="Plus" size={16} />}

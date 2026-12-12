@@ -9,9 +9,11 @@ import { Button } from "./controls"
 import { Separator } from "./display"
 import { macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { DropdownMenu, type MenuAction } from "./menus"
 import { motion, useReducedMotion } from "./motion"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
 import { OverlayBackground } from "./overlay-background"
+import { PanelMenu, type PanelMenuProps } from "./panel-menu"
 
 export function Collapsible({
   title,
@@ -38,7 +40,7 @@ export function Collapsible({
     <View>
       <Action
         style={{
-          minHeight: 48,
+          minHeight: underlineOnHover ? 54 : 48,
           paddingHorizontal: 0,
           paddingVertical: underlineOnHover ? 16 : 12,
           ...(underlineOnHover ? { backgroundColor: "transparent" } : {}),
@@ -132,13 +134,11 @@ type NavProps = {
   value: string
   onValueChange: (next: string) => void
 }
-export function NavigationMenu({
-  label,
-  items,
-  value,
-  onValueChange,
-  vertical = false,
-}: NavProps & { vertical?: boolean }) {
+export function NavigationMenu(
+  props: (NavProps & { vertical?: boolean }) | PanelMenuProps
+) {
+  if ("groups" in props) return <PanelMenu {...props} />
+  const { label, items, value, onValueChange, vertical = false } = props
   return (
     <View
       accessibilityLabel={label}
@@ -166,23 +166,48 @@ export function NavigationMenu({
 export function Breadcrumb({
   items,
 }: {
-  items: readonly { label: string; onPress?: () => void }[]
+  items: readonly {
+    label: string
+    onPress?: () => void
+    actions?: readonly MenuAction[]
+  }[]
 }) {
+  const p = usePalette()
   return (
     <View
-      style={{ flexDirection: "row", alignItems: "center", flexWrap: "wrap" }}
+      accessibilityLabel="Breadcrumb"
+      style={{
+        flexDirection: "row",
+        alignItems: "center",
+        flexWrap: "wrap",
+        gap: 6,
+      }}
     >
       {items.map((item, i) => (
         <React.Fragment key={i}>
-          {i > 0 && <Text type="caption">/</Text>}
-          {item.onPress ? (
-            <Action accessibilityRole="link" onPress={item.onPress}>
-              {item.label}
+          {i > 0 && (
+            <Icon name="caret-right" size={14} color={p["muted-foreground"]} />
+          )}
+          {item.actions ? (
+            <DropdownMenu
+              bare
+              label={item.label}
+              trigger={<Text>…</Text>}
+              triggerStyle={{ paddingHorizontal: 4, minHeight: 28 }}
+              actions={item.actions}
+            />
+          ) : item.onPress ? (
+            <Action
+              accessibilityRole="link"
+              style={{ paddingHorizontal: 0 }}
+              onPress={item.onPress}
+            >
+              <Text type="body-sm" style={{ color: p["muted-foreground"] }}>
+                {item.label}
+              </Text>
             </Action>
           ) : (
-            <Text type="label-strong" style={{ paddingHorizontal: 8 }}>
-              {item.label}
-            </Text>
+            <Text type="body-sm">{item.label}</Text>
           )}
         </React.Fragment>
       ))}
@@ -198,24 +223,76 @@ export function Pagination({
   count: number
   onPageChange: (next: number) => void
 }) {
+  const [width, measure] = useState(0)
+  const first = Math.max(1, Math.min(count - 2, page - 1))
+  const compact = width < 390
+  const previous = {
+    disabled: page <= 1,
+    onPress: () => onPageChange(page - 1),
+  }
+  const next = {
+    disabled: page >= count,
+    onPress: () => onPageChange(page + 1),
+  }
   return (
     <View
+      accessibilityLabel="Pagination"
+      onLayout={(e) => measure(e.nativeEvent.layout.width)}
       style={{
+        width: "100%",
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: "space-between",
-        gap: 6,
+        justifyContent: "center",
+        gap: 4,
+        flexWrap: "wrap",
       }}
     >
-      <Button disabled={page <= 1} onPress={() => onPageChange(page - 1)}>
-        Previous
-      </Button>
-      <Text type="metadata">
-        {page} / {count}
-      </Text>
-      <Button disabled={page >= count} onPress={() => onPageChange(page + 1)}>
-        Next
-      </Button>
+      {compact ? (
+        <Button
+          {...previous}
+          variant="ghost"
+          size="icon"
+          icon="caret-left"
+          accessibilityLabel="Previous"
+        />
+      ) : (
+        <Button {...previous} variant="ghost" icon="caret-left">
+          Previous
+        </Button>
+      )}
+      {first > 1 && <Text accessible={false}>…</Text>}
+      {Array.from(
+        { length: Math.min(3, Math.max(0, count)) },
+        (_, i) => first + i
+      ).map((n) => (
+        <Button
+          key={n}
+          variant={n === page ? "outline" : "ghost"}
+          style={{ minWidth: 38, paddingHorizontal: 4 }}
+          accessibilityState={{ selected: n === page }}
+          onPress={() => onPageChange(n)}
+        >
+          {String(n)}
+        </Button>
+      ))}
+      {first + 2 < count && <Text accessible={false}>…</Text>}
+      {compact ? (
+        <Button
+          {...next}
+          variant="ghost"
+          size="icon"
+          icon="caret-right"
+          accessibilityLabel="Next"
+        />
+      ) : (
+        <Button
+          {...next}
+          variant="ghost"
+          endIcon={<Icon name="caret-right" size={16} />}
+        >
+          Next
+        </Button>
+      )}
     </View>
   )
 }
@@ -290,7 +367,7 @@ export function Carousel({
       style={{
         flexDirection: vertical ? "column" : "row",
         alignItems: "center",
-        gap: 8,
+        gap: 16,
       }}
       {...macKeys(keys, (k) => move(current + (k === keys[1] ? 1 : -1)))}
     >

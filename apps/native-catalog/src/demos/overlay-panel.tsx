@@ -2,7 +2,6 @@ import React, { useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import {
-  Pressable,
   ScrollView,
   useWindowDimensions,
   View,
@@ -43,6 +42,22 @@ export function PanelTrigger({
   const [open, set] = useState(false),
     anchor = useRef<View>(null)
   const close = () => set(false)
+  if (kind === "drawer")
+    return (
+      <V.Drawer
+        trigger={label}
+        triggerStyle={{ alignSelf: "center" }}
+        triggerVariant={variant}
+        triggerSize={small ? "sm" : "default"}
+        side={side}
+        modal={modal}
+        preferredWidth={width}
+        panelStyle={panelStyle}
+        drawerStops={drawerStops}
+      >
+        {children}
+      </V.Drawer>
+    )
   return (
     <>
       <V.Button
@@ -66,7 +81,6 @@ export function PanelTrigger({
           align={align}
           preferredWidth={width}
           panelStyle={panelStyle}
-          drawerStops={drawerStops}
           onDismiss={close}
         >
           {children(close)}
@@ -457,56 +471,6 @@ export function Alignments() {
     </DemoRow>
   )
 }
-function DrawerHandle({
-  snap,
-  expanded,
-  resize,
-  close,
-}: {
-  snap: boolean
-  expanded: boolean
-  resize: (value: boolean) => void
-  close: () => void
-}) {
-  const p = V.usePalette()
-  return (
-    <View style={{ alignSelf: "stretch", alignItems: "center" }}>
-      <Pressable
-        accessibilityRole={snap ? "adjustable" : "button"}
-        accessibilityLabel={snap ? "Drawer height" : "Dismiss drawer"}
-        accessibilityValue={
-          snap ? { text: expanded ? "Expanded" : "Compact" } : undefined
-        }
-        accessibilityActions={
-          snap ? [{ name: "increment" }, { name: "decrement" }] : undefined
-        }
-        onAccessibilityAction={(e) =>
-          resize(e.nativeEvent.actionName === "increment")
-        }
-        onPress={() => {
-          if (snap) resize(!expanded)
-          else close()
-        }}
-        style={{
-          ...V.macCursor("pointer"),
-          height: 22,
-          width: 96,
-          alignItems: "center",
-          justifyContent: "center",
-        }}
-      >
-        <View
-          style={{
-            width: 48,
-            height: 4,
-            borderRadius: 2,
-            backgroundColor: p["muted-foreground"],
-          }}
-        />
-      </Pressable>
-    </View>
-  )
-}
 const drawerText = {
   sides: ["Open Left Drawer", "Move Goal", "Set your daily activity goal."],
   "swipe-handle": ["Open Drawer", "Drawer", "Drawer with a swipe handle."],
@@ -596,14 +560,6 @@ export function DrawerExample({
     >
       {(close) => (
         <View style={{ flex: 1, padding: 16, gap: 16 }}>
-          {bottom && (
-            <DrawerHandle
-              snap={snap}
-              expanded={expanded}
-              resize={resize}
-              close={close}
-            />
-          )}
           <Heading title={title} description={description} />
           <View
             style={{

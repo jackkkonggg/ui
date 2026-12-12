@@ -42,13 +42,11 @@ export function nativeTextStyle(role: TypeRole, width = 0) {
 
 export function inputTextStyle(role: TypeRole, multiline = false, width = 0) {
   const typography = nativeTextStyle(role, width)
-  // AppKit gives its field editor and attributed placeholder different baselines
-  // when a paragraph line height is imposed on a single line.
-  if (Platform.OS === "macos" && !multiline)
-    return { ...typography, lineHeight: undefined }
-  return typography
+  // Single-line Apple editors use the font metrics to position text and selection.
+  return multiline ? typography : { ...typography, lineHeight: undefined }
 }
 
+export const TextDirection = createContext<"rtl" | "ltr" | undefined>(undefined)
 const InsideText = createContext(false)
 
 export function Text({
@@ -59,6 +57,7 @@ export function Text({
   const palette = usePalette()
   const { width } = useWindowDimensions()
   const nested = useContext(InsideText)
+  const direction = useContext(TextDirection)
   const clickable =
     !!(props.onPress || props.onLongPress) &&
     !props.disabled &&
@@ -75,6 +74,11 @@ export function Text({
         style={[
           nativeTextStyle(type, width),
           { color: palette.foreground },
+          direction &&
+            !nested && {
+              writingDirection: direction,
+              textAlign: "auto",
+            },
           clickable && macCursor("pointer"),
           wrapped ? paragraph : style,
         ]}
@@ -104,6 +108,8 @@ const images = {
   "caret-down": require("../assets/icons/caret-down.png"),
 }
 const paths = {
+  "magnifying-glass":
+    "M229.66,218.34l-50.07-50.06a88.11,88.11,0,1,0-11.31,11.31l50.06,50.07a8,8,0,0,0,11.32-11.32ZM40,112a72,72,0,1,1,72,72A72.08,72.08,0,0,1,40,112Z",
   "circle-notch":
     "M232,128a104,104,0,0,1-208,0c0-41,23.81-78.36,60.66-95.27a8,8,0,0,1,6.68,14.54C60.15,61.59,40,93.27,40,128a88,88,0,0,0,176,0c0-34.73-20.15-66.41-51.34-80.73a8,8,0,0,1,6.68-14.54C208.19,49.64,232,87,232,128Z",
   spinner:

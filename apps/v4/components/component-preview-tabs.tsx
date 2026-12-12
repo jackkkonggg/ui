@@ -60,11 +60,7 @@ export function ComponentPreviewTabs({
             <Popover>
               <PopoverTrigger
                 render={
-                  <Button
-                    variant="ghost"
-                    size="icon-sm"
-                    className="ml-auto size-7"
-                  >
+                  <Button variant="ghost" size="icon-sm" className="ml-auto">
                     <IconAlertCircle />
                     <span className="sr-only">Toggle</span>
                   </Button>

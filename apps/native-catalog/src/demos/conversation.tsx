@@ -35,91 +35,45 @@ const photos = [
     image: require("./assets/office.jpg"),
   },
 ]
-function Attachments() {
+export function Attachments() {
   const [upload, setUpload] = useState(true),
-    [code, setCode] = useState(true),
-    p = V.usePalette()
+    [code, setCode] = useState(true)
   return (
     <DemoFrame width={384}>
       <View style={{ gap: 12, paddingVertical: 48 }}>
         <V.ScrollFadeView
           horizontal
+          fadeStart={false}
+          fadeEnd={false}
           showsHorizontalScrollIndicator={false}
           contentContainerStyle={{ gap: 12, paddingVertical: 4 }}
         >
           {photos.map((photo) => (
-            <V.Card
+            <V.Attachment
               key={photo.name}
-              style={{ padding: 8, gap: 8, width: 120 }}
-            >
-              <View
-                style={{
-                  width: "100%",
-                  aspectRatio: 1,
-                  overflow: "hidden",
-                  borderRadius: radii.md,
-                }}
-              >
+              filename={photo.name}
+              detail={photo.meta}
+              preview={
                 <AttachmentPhoto source={photo.image} label={photo.alt} />
-              </View>
-              <View style={{ gap: 2, paddingHorizontal: 3 }}>
-                <V.Text type="label" numberOfLines={1}>
-                  {photo.name}
-                </V.Text>
-                <V.Text type="caption" style={{ color: p["muted-foreground"] }}>
-                  {photo.meta}
-                </V.Text>
-              </View>
-            </V.Card>
+              }
+            />
           ))}
         </V.ScrollFadeView>
-        {[upload, code].map(
-          (visible, i) =>
-            visible && (
-              <V.Card
-                key={i}
-                style={{
-                  flexDirection: "row",
-                  alignItems: "center",
-                  gap: 12,
-                  padding: 8,
-                }}
-              >
-                <View
-                  style={{
-                    width: 40,
-                    height: 40,
-                    borderRadius: radii.lg,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    backgroundColor: p.muted,
-                  }}
-                >
-                  {i ? <DemoIcon name="FileCode" /> : <V.Spinner />}
-                </View>
-                <View style={{ flex: 1, gap: 2 }}>
-                  {i ? (
-                    <V.Text type="label">message-renderer.tsx</V.Text>
-                  ) : (
-                    <V.ShimmerText type="label" color={p.foreground}>
-                      sales-dashboard.pdf
-                    </V.ShimmerText>
-                  )}
-                  <V.Text
-                    type="caption"
-                    style={{ color: p["muted-foreground"] }}
-                  >
-                    {i ? "TypeScript · 12 KB" : "Uploading · 64%"}
-                  </V.Text>
-                </View>
-                <V.Action
-                  accessibilityLabel={i ? "Remove attachment" : "Cancel upload"}
-                  onPress={() => (i ? setCode(false) : setUpload(false))}
-                >
-                  <DemoIcon name="X" size={14} />
-                </V.Action>
-              </V.Card>
-            )
+        {upload && (
+          <V.Attachment
+            filename="sales-dashboard.pdf"
+            detail="Uploading · 64%"
+            uploading
+            onRemove={() => setUpload(false)}
+          />
+        )}
+        {code && (
+          <V.Attachment
+            filename="message-renderer.tsx"
+            detail="TypeScript · 12 KB"
+            icon={<DemoIcon name="FileCode" />}
+            onRemove={() => setCode(false)}
+          />
         )}
       </View>
     </DemoFrame>
@@ -140,7 +94,6 @@ function ChatBubble({
       style={{
         alignSelf: outgoing ? "flex-end" : "flex-start",
         maxWidth: "80%",
-        marginBottom: reaction ? 7 : 0,
       }}
     >
       <V.Bubble outgoing={outgoing}>{text}</V.Bubble>
@@ -148,22 +101,25 @@ function ChatBubble({
         <View
           style={{
             position: "absolute",
-            right: 4,
-            bottom: -12,
-            backgroundColor: p.popover,
-            borderWidth: 1,
-            borderColor: p.border,
-            borderRadius: 12,
-            paddingHorizontal: 5,
+            right: 9,
+            bottom: -21,
+            backgroundColor: p.muted,
+            borderWidth: 3,
+            borderColor: p.card,
+            borderRadius: 16,
+            paddingHorizontal: 6,
+            paddingVertical: 2,
           }}
         >
-          <V.Text type="caption">{reaction}</V.Text>
+          <V.Text type="body-sm" style={{ lineHeight: 20 }}>
+            {reaction}
+          </V.Text>
         </View>
       )}
     </View>
   )
 }
-function Bubbles() {
+export function Bubbles() {
   return (
     <DemoFrame width={384}>
       <View style={{ gap: 32, paddingVertical: 48 }}>
@@ -184,7 +140,7 @@ function Bubbles() {
     </DemoFrame>
   )
 }
-function Messages() {
+export function Messages() {
   const p = V.usePalette()
   return (
     <DemoFrame width={384}>
@@ -205,15 +161,17 @@ function Messages() {
                 alignItems: "flex-end",
               }}
             >
-              <V.Avatar
-                size={28}
-                source={
-                  mine
-                    ? require("./assets/avatar-10.jpg")
-                    : require("./assets/avatar-02.jpg")
-                }
-                name={mine ? "@me" : "@rabbit"}
-              />
+              <View style={{ marginBottom: i === 2 ? 32 : 0 }}>
+                <V.Avatar
+                  size={32}
+                  source={
+                    mine
+                      ? require("./assets/avatar-10.jpg")
+                      : require("./assets/avatar-02.jpg")
+                  }
+                  name={mine ? "@me" : "@rabbit"}
+                />
+              </View>
               <View
                 style={{
                   flex: 1,
@@ -221,37 +179,51 @@ function Messages() {
                   alignItems: mine ? "flex-end" : "flex-start",
                 }}
               >
-                {messages.map((text) => (
-                  <V.Bubble key={text} outgoing={mine}>
-                    {text}
-                  </V.Bubble>
+                {messages.map((text, index) => (
+                  <ChatBubble
+                    key={text}
+                    outgoing={mine}
+                    text={text}
+                    reaction={
+                      i === 3 && index === messages.length - 1
+                        ? "👍"
+                        : undefined
+                    }
+                  />
                 ))}
                 {i === 2 && (
                   <V.Text
                     type="caption"
-                    style={{ color: p["muted-foreground"] }}
+                    style={{
+                      color: p["muted-foreground"],
+                      lineHeight: 16,
+                      fontWeight: "500",
+                      marginTop: 2,
+                      paddingHorizontal: 12,
+                    }}
                   >
                     Delivered
-                  </V.Text>
-                )}
-                {i === 3 && (
-                  <V.Text
-                    type="caption"
-                    style={{ alignSelf: "flex-end", marginTop: -13 }}
-                  >
-                    👍
                   </V.Text>
                 )}
               </View>
             </View>
           )
         })}
-        <Hint>Oliver is typing...</Hint>
+        <View
+          accessible
+          accessibilityLiveRegion="polite"
+          accessibilityLabel="Oliver is typing..."
+          style={{ height: 20, justifyContent: "center" }}
+        >
+          <V.ShimmerText accessible={false} color={p["muted-foreground"]}>
+            Oliver is typing...
+          </V.ShimmerText>
+        </View>
       </View>
     </DemoFrame>
   )
 }
-function Markers() {
+export function Markers() {
   return (
     <DemoFrame width={384}>
       <View style={{ gap: 32, paddingVertical: 48 }}>
@@ -274,7 +246,9 @@ function Markers() {
                 />
               )}
               {i === 1 ? (
-                <V.ShimmerText>{label}</V.ShimmerText>
+                <View style={{ height: 20, justifyContent: "center" }}>
+                  <V.ShimmerText>{label}</V.ShimmerText>
+                </View>
               ) : (
                 <Hint>{label}</Hint>
               )}
@@ -315,7 +289,7 @@ const reasoningWords = steps[0][1].match(/\S+\s*/g) ?? []
 const answerWords = answer.match(/\S+\s*/g) ?? []
 const stageDelays = [40, 700, 900, 1200, 1000, 20]
 
-function TraceSteps() {
+export function TraceSteps() {
   const p = V.usePalette()
   const [open, setOpen] = useState<Record<number, boolean>>({})
   const [replay, setReplay] = useState({ stage: 6, words: 0 })
@@ -338,12 +312,12 @@ function TraceSteps() {
   return (
     <DemoFrame width={384}>
       <View style={{ gap: 16, paddingVertical: 24 }}>
-        <View style={{ alignSelf: "flex-end" }}>
+        <View style={{ alignSelf: "flex-end", maxWidth: "80%" }}>
           <V.Bubble outgoing variant="muted">
             {question}
           </V.Bubble>
         </View>
-        <View style={{ gap: 2 }}>
+        <View style={{ gap: 8 }}>
           {steps.slice(0, stage + 1).map(([label, description], i) => {
             const running = stage === i
             const title = running ? runningTitles[i] : label
@@ -355,7 +329,7 @@ function TraceSteps() {
                 name={
                   i === 3 ? "WarningCircle" : i === 4 ? "Globe" : "CheckCircle"
                 }
-                size={14}
+                size={16}
                 color={i === 3 ? p.destructive : p["muted-foreground"]}
               />
             )
@@ -408,9 +382,12 @@ function TraceSteps() {
                       i === 0
                         ? undefined
                         : {
-                            padding: 10,
-                            backgroundColor: p.muted,
-                            borderRadius: radii.md,
+                            padding: 12,
+                            borderWidth: 1,
+                            borderColor: p.input,
+                            backgroundColor:
+                              p === colors.dark ? "#ffffff0b" : "transparent",
+                            borderRadius: radii.lg,
                           }
                     }
                   >
@@ -418,8 +395,8 @@ function TraceSteps() {
                       selectable
                       type={i === 0 ? "body-sm" : "metadata"}
                       style={{
-                        fontSize: 13,
-                        lineHeight: 20,
+                        fontSize: i === 0 ? 14 : 12,
+                        lineHeight: i === 0 ? 22.75 : 19.5,
                         color: i === 3 ? p.destructive : p.foreground,
                       }}
                     >
@@ -458,7 +435,7 @@ function TraceSteps() {
 const code = lines
   .map((line) => line.map((token) => token[0]).join(""))
   .join("\n")
-function CodeSample() {
+export function CodeSample() {
   const p = V.usePalette(),
     dark = p === colors.dark,
     [wrap, set] = useState(false),
@@ -479,23 +456,24 @@ function CodeSample() {
     }
   }
   const body = (
-    <View style={{ minWidth: "100%", paddingVertical: 12 }}>
+    <View style={{ minWidth: "100%", paddingTop: 8, paddingBottom: 16 }}>
       {lines.map((line, i) => (
         <View
           key={i}
           style={{
             flexDirection: "row",
-            paddingHorizontal: 12,
-            gap: 16,
-            backgroundColor: i >= 5 && i <= 9 ? p.accent : "transparent",
+            paddingHorizontal: 16,
+            gap: 12,
+            backgroundColor: i >= 5 && i <= 9 ? p.muted : "transparent",
           }}
         >
           <V.Text
             accessible={false}
             type="metadata"
             style={{
-              width: 20,
-              lineHeight: 22,
+              width: 24,
+              fontSize: 14,
+              lineHeight: 22.75,
               textAlign: "right",
               color: p["muted-foreground"],
             }}
@@ -505,14 +483,19 @@ function CodeSample() {
           <V.Text
             selectable
             type="metadata"
-            style={{ lineHeight: 22, fontSize: 13, flexShrink: wrap ? 1 : 0 }}
+            style={{
+              lineHeight: 22.75,
+              fontSize: 14,
+              flexShrink: wrap ? 1 : 0,
+            }}
           >
             {line.map(([content, light, night], j) => (
               <V.Text
                 key={j}
                 type="metadata"
                 style={{
-                  fontSize: 13,
+                  fontSize: 14,
+                  lineHeight: 22.75,
                   color: (dark ? night : light) ?? p.foreground,
                 }}
               >
@@ -526,21 +509,35 @@ function CodeSample() {
   )
   return (
     <DemoFrame width={512}>
-      <V.Card style={{ padding: 0, gap: 0, overflow: "hidden" }}>
+      <V.Card
+        style={{
+          padding: 0,
+          gap: 0,
+          overflow: "hidden",
+          borderColor: p.input,
+          backgroundColor: dark ? "#ffffff0b" : "transparent",
+        }}
+      >
         <View
           style={{
-            borderBottomWidth: 1,
-            borderColor: p.border,
             flexDirection: "row",
-            gap: 6,
+            gap: 4,
             alignItems: "center",
-            paddingHorizontal: 12,
-            height: 46,
+            paddingLeft: 16,
+            paddingRight: 10,
+            paddingTop: 16,
+            height: 36,
           }}
         >
-          <DemoIcon name="FileCode" size={16} muted />
+          <DemoIcon name="FileCode" size={16} />
           <View style={{ flex: 1 }}>
-            <V.Text type="metadata">app/api/chat/route.ts</V.Text>
+            <V.Text
+              type="label"
+              numberOfLines={1}
+              style={{ lineHeight: 20, marginLeft: 2 }}
+            >
+              app/api/chat/route.ts
+            </V.Text>
           </View>
           {(
             [
@@ -570,14 +567,19 @@ function CodeSample() {
                 paddingVertical: 2,
               }}
             >
-              <DemoIcon name={name} size={14} color={p["muted-foreground"]} />
+              <DemoIcon name={name} size={12} color={p["muted-foreground"]} />
             </V.Action>
           ))}
         </View>
         {wrap ? (
           body
         ) : (
-          <V.ScrollFadeView horizontal contentContainerStyle={{ flexGrow: 1 }}>
+          <V.ScrollFadeView
+            horizontal
+            fadeStart={false}
+            fadeEnd={false}
+            contentContainerStyle={{ flexGrow: 1 }}
+          >
             {body}
           </V.ScrollFadeView>
         )}
@@ -586,23 +588,21 @@ function CodeSample() {
     </DemoFrame>
   )
 }
-export function ChatComponents({ slug }: { slug: string }) {
-  switch (slug) {
-    case "attachment":
-      return <Attachments />
-    case "bubble":
-      return <Bubbles />
-    case "marker":
-      return <Markers />
-    case "message":
-      return <Messages />
-    case "trace":
-      return <TraceSteps />
-    case "message-scroller":
-      return <ChatPreview />
-    case "code-block":
-      return <CodeSample />
-    default:
-      return null
-  }
+export function MessageScrollerDemo() {
+  const p = V.usePalette()
+  return (
+    <DemoFrame width={384} gap={16}>
+      <ChatPreview />
+      <V.Text
+        type="caption"
+        style={{
+          textAlign: "center",
+          lineHeight: 16,
+          color: p["muted-foreground"],
+        }}
+      >
+        Demo is read only. Press send to send messages.
+      </V.Text>
+    </DemoFrame>
+  )
 }

@@ -40,8 +40,8 @@ export default function AuthenticationPage() {
           </blockquote>
         </div>
       </div>
-      <div className="flex items-center justify-center lg:h-[1000px] lg:p-8">
-        <div className="mx-auto flex w-full flex-col justify-center gap-6 sm:w-[350px]">
+      <div className="flex items-center justify-center lg:px-8 lg:py-24">
+        <div className="mx-auto flex w-full max-w-sm flex-col justify-center gap-6">
           <div className="flex flex-col gap-2 text-center">
             <h1 className="text-2xl font-semibold tracking-tight">
               Create an account

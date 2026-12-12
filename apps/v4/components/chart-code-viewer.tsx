@@ -35,9 +35,9 @@ export function ChartCodeViewer({
 
   const button = (
     <Button
-      size="sm"
+      size="xs"
       variant="outline"
-      className="h-6 rounded-[6px] border bg-transparent px-2 text-xs text-foreground shadow-none hover:bg-muted dark:text-foreground"
+      className="border bg-transparent text-foreground shadow-none hover:bg-muted dark:text-foreground"
     >
       View Code
     </Button>

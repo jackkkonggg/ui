@@ -49,17 +49,15 @@ const fruits = ["Apple", "Banana", "Blueberry", "Grapes", "Pineapple"].map(
 export function SelectDemo() {
   const [value, choose] = useState("")
   return (
-    <View style={{ width: "100%", maxWidth: 192, alignSelf: "center" }}>
-      <Select
-        label="Fruit"
-        hideLabel
-        groupLabel="Fruits"
-        testID="fruit-select"
-        placeholder="Select a fruit"
-        options={fruits}
-        value={value}
-        onValueChange={choose}
-      />
-    </View>
+    <Select
+      label="Fruit"
+      hideLabel
+      groupLabel="Fruits"
+      testID="fruit-select"
+      placeholder="Select a fruit"
+      options={fruits}
+      value={value}
+      onValueChange={choose}
+    />
   )
 }

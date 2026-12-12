@@ -25,9 +25,7 @@ export default function ChartsLayout({
         <PageHeaderHeading>{title}</PageHeaderHeading>
         <PageHeaderDescription>{description}</PageHeaderDescription>
         <PageActions>
-          <Button render={<a href="#charts" />} className="h-[35px]">
-            Browse Charts
-          </Button>
+          <Button render={<a href="#charts" />}>Browse Charts</Button>
           <Button
             render={<Link href="/docs/components/chart" />}
             variant="secondary"

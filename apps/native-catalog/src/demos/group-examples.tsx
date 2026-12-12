@@ -8,7 +8,7 @@ const positions = ["Top", "Bottom", "Left", "Right"]
 function Positions({
   labels = positions,
   size = "default",
-  spacing = 8,
+  spacing = 2,
 }: {
   labels?: string[]
   size?: "sm" | "default"
@@ -18,6 +18,7 @@ function Positions({
   return (
     <V.ToggleGroup
       label="Position"
+      variant="outline"
       hideLabel
       multiple={false}
       value={value}
@@ -32,25 +33,28 @@ function Positions({
     />
   )
 }
-function FormatGroup({
+export function FormatGroup({
   disabled = false,
   vertical = false,
+  variant = "default",
 }: {
   disabled?: boolean
   vertical?: boolean
+  variant?: "default" | "outline"
 }) {
   const [value, set] = useState(vertical ? ["bold", "italic"] : [])
   const names = ["TextB", "TextItalic", "TextUnderline"] as const
   return (
     <V.ToggleGroup
       label="Formatting"
+      multiple
       hideLabel
       value={value}
       onValueChange={set}
       disabled={disabled}
-      variant="default"
+      variant={variant}
       orientation={vertical ? "vertical" : "horizontal"}
-      spacing={vertical ? 4 : 8}
+      spacing={vertical ? 1 : undefined}
       options={["bold", "italic", "underline"].map((v, i) => ({
         value: v,
         label: v,
@@ -71,7 +75,7 @@ function FontWeights() {
         hideLabel
         multiple={false}
         size="lg"
-        spacing={8}
+        variant="outline"
         value={value}
         onValueChange={set}
         options={["Light", "Normal", "Medium", "Bold"].map((label, i) => ({
@@ -82,7 +86,7 @@ function FontWeights() {
             width: 64,
             paddingHorizontal: 0,
             paddingVertical: 0,
-            borderRadius: 12,
+            borderRadius: 8,
             flexDirection: "column",
             gap: 1,
           },
@@ -150,7 +154,7 @@ export const groupExamples = {
       <Positions />
     </View>
   ),
-  "toggle-group-spacing": () => <Positions size="sm" spacing={8} />,
+  "toggle-group-spacing": () => <Positions size="sm" spacing={2} />,
   "toggle-group-vertical": () => <FormatGroup vertical />,
   "toggle-group-disabled": () => <FormatGroup disabled />,
   "toggle-group-font-weight-selector": FontWeights,

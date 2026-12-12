@@ -106,12 +106,7 @@ export function NavActions() {
       <div className="hidden font-medium text-muted-foreground md:inline-block">
         Edit Oct 08
       </div>
-      <Button
-        aria-label="Favorite page"
-        variant="ghost"
-        size="icon"
-        className="h-7 w-7"
-      >
+      <Button aria-label="Favorite page" variant="ghost" size="icon-sm">
         <StarIcon />
       </Button>
       <Popover open={isOpen} onOpenChange={setIsOpen}>
@@ -120,8 +115,8 @@ export function NavActions() {
           render={
             <Button
               variant="ghost"
-              size="icon"
-              className="h-7 w-7 data-open:bg-accent"
+              size="icon-sm"
+              className="data-open:bg-accent"
             />
           }
         >

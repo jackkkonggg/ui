@@ -10,7 +10,13 @@ import {
   Text,
 } from "react-native-svg"
 
-import { isHorizontal, shortLabel, total, type PlotProps } from "./chart-model"
+import {
+  axisInsets,
+  isHorizontal,
+  shortLabel,
+  total,
+  type PlotProps,
+} from "./chart-model"
 import { ChartClip, CurveSeries, GrowingBar } from "./chart-motion"
 
 export function Cartesian(p: PlotProps) {
@@ -31,6 +37,7 @@ export function Cartesian(p: PlotProps) {
   const n = data.length
   const bar = kind === "bar" || kind === "tooltip"
   const grouped = kind === "bar" && variant === "grouped"
+  const interactiveBar = kind === "bar" && variant === "interactive"
   const horizontal = isHorizontal(p)
   const expanded = variant === "stacked-expand"
   const gradient =
@@ -45,18 +52,19 @@ export function Cartesian(p: PlotProps) {
         ? 12
         : grouped
           ? 35
-          : 28)
-  const left = horizontal
-    ? variant === "label-custom"
-      ? 8
-      : 66
-    : variant === "axes"
-      ? 42
-      : variant === "negative" || grouped
+          : interactiveBar
+            ? 30
+            : 28)
+  const { left, right } = horizontal
+    ? { left: variant === "label-custom" ? 8 : 66, right: 16 }
+    : axisInsets(variant, kind)
+  const top = interactiveBar
+    ? 0
+    : variant.startsWith("label")
+      ? 21
+      : grouped
         ? 5
-        : 16
-  const right = variant === "negative" || grouped ? 5 : 16
-  const top = variant.startsWith("label") ? 21 : grouped ? 5 : 7
+        : 7
   const span = Math.max(
     1,
     width - left - (horizontal && variant === "label-custom" ? 38 : right)
@@ -85,8 +93,23 @@ export function Cartesian(p: PlotProps) {
   const ticks = [0, 1, 2, 3, 4]
   const labelEvery = Math.max(
     1,
-    Math.ceil(n / Math.max(2, Math.floor(span / 48)))
+    Math.ceil(
+      n / Math.max(2, Math.floor(span / (variant === "interactive" ? 60 : 48)))
+    )
   )
+  const tickPositions = new Map<number, number>()
+  if (interactiveBar && p.showXAxis !== false) {
+    // Preserve the last date and work backwards with the web axis's 32pt gap.
+    let edge = width
+    for (let i = n - 1; i >= 0; i--) {
+      const halfWidth = shortLabel(data[i].label).length * 3
+      const center = i === n - 1 ? Math.min(x(i), width - halfWidth) : x(i)
+      if (center + halfWidth <= edge && center >= halfWidth) {
+        tickPositions.set(i, center)
+        edge = center - halfWidth - 32
+      }
+    }
+  }
   const seriesColor = (i: number) =>
     series[i]?.color ?? colors[i % colors.length]
   const lines = (i: number) =>
@@ -190,6 +213,7 @@ export function Cartesian(p: PlotProps) {
                 y1={y(v)}
                 y2={y(v)}
                 stroke={grid}
+                strokeOpacity={interactiveBar ? 0.5 : 1}
               />
               {variant === "axes" && (
                 <Text {...font} x={left - 6} y={y(v) + 4} textAnchor="end">
@@ -203,12 +227,13 @@ export function Cartesian(p: PlotProps) {
         (row, i) =>
           p.showXAxis !== false &&
           variant !== "negative" &&
-          i % labelEvery === 0 && (
+          (interactiveBar ? tickPositions.has(i) : i % labelEvery === 0) && (
             <Text
               key={row.label}
               {...font}
-              x={x(i)}
-              y={height - 5}
+              x={tickPositions.get(i) ?? x(i)}
+              y={height - (interactiveBar ? 7 : 5)}
+              fillOpacity={interactiveBar ? 0.56 : 1}
               textAnchor="middle"
             >
               {kind === "tooltip"
@@ -232,12 +257,17 @@ export function Cartesian(p: PlotProps) {
                 const magnitude = data[i].values[s.key] ?? 0
                 const count = stacked ? 1 : series.length
                 const groupWidth =
-                  step * (variant === "negative" || grouped ? 0.8 : 0.72)
+                  step *
+                  (variant === "negative" || grouped || interactiveBar
+                    ? 0.8
+                    : 0.72)
                 const gap =
                   grouped && count > 1 ? Math.min(4, groupWidth / count / 2) : 0
                 const barWidth = Math.max(
                   0.5,
-                  (groupWidth - (count - 1) * gap) / count
+                  interactiveBar
+                    ? Math.floor(groupWidth / count)
+                    : (groupWidth - (count - 1) * gap) / count
                 )
                 const bx =
                   pt.x - groupWidth / 2 + (stacked ? 0 : k * (barWidth + gap))

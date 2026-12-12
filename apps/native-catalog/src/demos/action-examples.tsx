@@ -5,7 +5,7 @@ import { Pressable, useWindowDimensions, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
-import { NavPreview } from "./navigation"
+import { ButtonGroupDemo } from "./navigation"
 
 function ButtonSizes() {
   const sizes = ["xs", "sm", "default", "lg"] as const
@@ -314,11 +314,11 @@ export const actionExamples = {
     </DemoRow>
   ),
   "button-spinner": ButtonLoading,
-  "button-group-demo": () => <NavPreview slug="button-group" />,
+  "button-group-demo": () => <ButtonGroupDemo />,
   "badge-variants": () => (
     <DemoRow>
       <V.Badge tone="primary">Default</V.Badge>
-      <V.Badge>Secondary</V.Badge>
+      <V.Badge tone="neutral">Secondary</V.Badge>
       <V.Badge tone="destructive">Destructive</V.Badge>
       <V.Badge tone="outline">Outline</V.Badge>
       <V.Badge tone="ghost">Ghost</V.Badge>

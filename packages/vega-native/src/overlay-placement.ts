@@ -10,7 +10,8 @@ export function anchoredFrame(
   side: OverlaySide = "bottom",
   align: OverlayAlign = "start",
   anchorOffsetY?: number,
-  gap = 4
+  gap = 4,
+  bottomInset = 0
 ) {
   const margin = 8
   const width = Math.max(1, Math.min(preferredWidth, bounds.width - margin * 2))
@@ -62,7 +63,9 @@ export function anchoredFrame(
   return {
     left,
     width,
-    ...(opensAbove ? { bottom: bounds.height - above - margin } : { top }),
+    ...(opensAbove
+      ? { bottom: bounds.height + bottomInset - above - margin }
+      : { top }),
     maxHeight: Math.max(
       1,
       panelHeight ? (opensAbove ? above : below) : Math.max(above, below)

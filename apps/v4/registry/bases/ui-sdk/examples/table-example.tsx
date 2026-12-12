@@ -267,9 +267,7 @@ function TableWithActions() {
             <TableCell className="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  render={
-                    <Button variant="ghost" size="icon" className="size-8" />
-                  }
+                  render={<Button variant="ghost" size="icon-sm" />}
                 >
                   <DotsThreeOutlineIcon />
                   <span className="sr-only">Open menu</span>
@@ -291,9 +289,7 @@ function TableWithActions() {
             <TableCell className="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  render={
-                    <Button variant="ghost" size="icon" className="size-8" />
-                  }
+                  render={<Button variant="ghost" size="icon-sm" />}
                 >
                   <DotsThreeOutlineIcon />
                   <span className="sr-only">Open menu</span>
@@ -315,9 +311,7 @@ function TableWithActions() {
             <TableCell className="text-right">
               <DropdownMenu>
                 <DropdownMenuTrigger
-                  render={
-                    <Button variant="ghost" size="icon" className="size-8" />
-                  }
+                  render={<Button variant="ghost" size="icon-sm" />}
                 >
                   <DotsThreeOutlineIcon />
                   <span className="sr-only">Open menu</span>

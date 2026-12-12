@@ -10,7 +10,7 @@ export function SiteHeader() {
         <SidebarTrigger className="md:hidden" />
         <h1 className="text-base font-medium">Documents</h1>
         <div className="ml-auto flex items-center gap-2">
-          <Button size="sm" className="hidden h-7 sm:flex">
+          <Button size="sm" className="hidden sm:flex">
             <IconCirclePlusFilled />
             <span>Quick Create</span>
           </Button>

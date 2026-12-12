@@ -67,204 +67,70 @@ function relativeModule(path, moduleName) {
   return [base + ".tsx", base + ".ts", base].find(existsSync)
 }
 
-function resolveFunction(path, name) {
-  const { imported, declarations } = readModule(path)
-  const binding = imported.get(name)
-  if (binding) {
-    const target = relativeModule(path, binding.node.moduleSpecifier.text)
-    if (target) return resolveFunction(target, binding.name)
+function importedSymbol(path, binding) {
+  const target = relativeModule(path, binding.node.moduleSpecifier.text)
+  assert(
+    target,
+    `Missing local module ${binding.node.moduleSpecifier.text} in ${path}`
+  )
+  return { path: target, name: binding.name }
+}
+
+function registryObject(path, name) {
+  const { source, declarations, imported } = readModule(path)
+  const statement = declarations.get(name)
+  const registry = statement?.declarationList.declarations.find(
+    (item) => item.name.getText() === name
+  )?.initializer
+  assert(
+    registry && ts.isObjectLiteralExpression(registry),
+    `${path} must define ${name} as an object`
+  )
+  return { registry, source, declarations, imported }
+}
+
+export function exampleRegistries(path, name, found = new Map()) {
+  const module = registryObject(path, name)
+  for (const prop of module.registry.properties) {
+    if (ts.isPropertyAssignment(prop)) {
+      found.set(path, module)
+      continue
+    }
+    assert(
+      ts.isSpreadAssignment(prop) && ts.isIdentifier(prop.expression),
+      `Unsupported registration in ${path}: ${prop.getText()}`
+    )
+    const binding = module.imported.get(prop.expression.text)
+    assert(binding, "Unresolved registration " + prop.expression.text)
+    const child = importedSymbol(path, binding)
+    exampleRegistries(child.path, child.name, found)
   }
-  const node = declarations.get(name)
-  if (node && ts.isFunctionDeclaration(node)) return { path, name, node }
+  return found
 }
 
 export function previewEntries(directory) {
   const path = resolve(directory, "component-demos.tsx")
-  const { source } = readModule(path)
+  const { registry, imported } = registryObject(path, "componentDemos")
   const entries = new Map()
-  function add(slug, name, entry = path) {
+  for (const property of registry.properties) {
+    assert(
+      ts.isPropertyAssignment(property) &&
+        ts.isIdentifier(property.initializer),
+      `Expected a named preview in componentDemos: ${property.getText()}`
+    )
+    const slug = property.name.text
+    const name = property.initializer.text
     assert(!entries.has(slug), "Duplicate native preview for " + slug)
-    const target = resolveFunction(entry, name)
-    assert(target, "Missing native preview " + name)
+    const binding = imported.get(name)
+    const target = binding ? importedSymbol(path, binding) : { path, name }
+    const declaration = readModule(target.path).declarations.get(target.name)
+    assert(
+      declaration && ts.isFunctionDeclaration(declaration),
+      "Missing native preview " + name
+    )
     entries.set(slug, target)
   }
-  for (const node of source.statements) {
-    if (ts.isForOfStatement(node) && ts.isAsExpression(node.expression)) {
-      for (const row of node.expression.expression.elements) {
-        const [component, slugs] = row.elements
-        for (const slug of slugs.text.split(" ")) add(slug, component.text)
-      }
-    }
-    if (
-      !ts.isExpressionStatement(node) ||
-      !ts.isBinaryExpression(node.expression)
-    )
-      continue
-    const { left, right } = node.expression
-    if (left.expression?.getText() !== "componentDemos") continue
-    const slug = ts.isPropertyAccessExpression(left)
-      ? left.name.text
-      : left.argumentExpression.text
-    const component = ts.isArrowFunction(right) ? right.body.tagName : right
-    add(slug, component.text)
-  }
-  add("select", "SelectDemo", resolve(directory, "pilot-pages.tsx"))
   return entries
-}
-
-// Shared preview functions route using literal slug comparisons and switch cases.
-function specialize(node, slug) {
-  if (
-    !node.parameters?.some((param) =>
-      /\b(slug|picker)\b/.test(param.name.getText())
-    )
-  )
-    return node
-  const props = { slug, picker: slug === "date-picker" }
-  function condition(expr) {
-    if (ts.isIdentifier(expr) && expr.text === "picker") return props.picker
-    if (
-      ts.isBinaryExpression(expr) &&
-      expr.operatorToken.kind === ts.SyntaxKind.EqualsEqualsEqualsToken &&
-      ts.isIdentifier(expr.left) &&
-      expr.left.text === "slug" &&
-      ts.isStringLiteral(expr.right)
-    )
-      return props.slug === expr.right.text
-  }
-  const transformed = ts.transform(node.body, [
-    (context) => {
-      function visit(child) {
-        if (ts.isBlock(child)) {
-          const statements = []
-          for (const original of child.statements) {
-            const reduced = visit(original)
-            const addition = Array.isArray(reduced)
-              ? reduced
-              : reduced
-                ? [reduced]
-                : []
-            statements.push(...addition)
-            if (addition.some(ts.isReturnStatement)) break
-          }
-          return factory.updateBlock(child, statements)
-        }
-        if (
-          ts.isSwitchStatement(child) &&
-          child.expression.getText() === "slug"
-        ) {
-          const clauses = child.caseBlock.clauses
-          let index = clauses.findIndex(
-            (c) => ts.isCaseClause(c) && c.expression.text === slug
-          )
-          if (index < 0) index = clauses.findIndex(ts.isDefaultClause)
-          if (index < 0) return []
-          while (
-            !clauses[index].statements.length &&
-            index < clauses.length - 1
-          )
-            index++
-          return clauses[index].statements
-            .filter((s) => !ts.isBreakStatement(s))
-            .flatMap(visit)
-        }
-        if (ts.isIfStatement(child) || ts.isConditionalExpression(child)) {
-          const branch = condition(
-            ts.isIfStatement(child) ? child.expression : child.condition
-          )
-          if (branch !== undefined) {
-            const selected = ts.isIfStatement(child)
-              ? branch
-                ? child.thenStatement
-                : child.elseStatement
-              : branch
-                ? child.whenTrue
-                : child.whenFalse
-            return selected ? visit(selected) : undefined
-          }
-        }
-        if (ts.isBinaryExpression(child)) {
-          const value = condition(child)
-          if (value !== undefined)
-            return value ? factory.createTrue() : factory.createFalse()
-        }
-        if (ts.isReturnStatement(child) && !child.expression)
-          return factory.createReturnStatement(
-            factory.createIdentifier("undefined")
-          )
-        if (ts.isJsxAttribute(child) && child.name.getText() === "slug")
-          return undefined
-        if (ts.isIdentifier(child) && child.text === "slug")
-          return factory.createStringLiteral(slug)
-        if (ts.isIdentifier(child) && child.text === "picker")
-          return props.picker ? factory.createTrue() : factory.createFalse()
-        return ts.visitEachChild(child, visit, context)
-      }
-      return (root) => ts.visitNode(root, visit)
-    },
-  ])
-  const body = transformed.transformed[0]
-  const statements = []
-  for (const statement of body.statements) {
-    const branch = ts.isBlock(statement) ? statement.statements : [statement]
-    statements.push(...branch)
-    if (branch.some(ts.isReturnStatement)) break
-  }
-  // A shared dispatcher can initialize controls for several independent previews.
-  const kept = []
-  const used = new Set()
-  for (const statement of statements.reverse()) {
-    let remaining = statement
-    if (ts.isVariableStatement(statement)) {
-      const selected = [...statement.declarationList.declarations]
-        .reverse()
-        .filter((declaration) => {
-          if (![...namesIn(declaration.name)].some((name) => used.has(name)))
-            return false
-          if (declaration.initializer)
-            for (const name of namesIn(declaration.initializer)) used.add(name)
-          return true
-        })
-        .reverse()
-      if (!selected.length) continue
-      remaining = factory.updateVariableStatement(
-        statement,
-        statement.modifiers,
-        factory.updateVariableDeclarationList(
-          statement.declarationList,
-          selected
-        )
-      )
-    }
-    for (const name of namesIn(remaining)) used.add(name)
-    kept.unshift(remaining)
-  }
-  const result = factory.updateFunctionDeclaration(
-    node,
-    node.modifiers,
-    node.asteriskToken,
-    node.name,
-    node.typeParameters,
-    [],
-    node.type,
-    factory.createBlock(kept, true)
-  )
-  transformed.dispose()
-  return result
-}
-
-function forwarded(node) {
-  const statements = node.body?.statements
-  if (statements?.length !== 1 || !ts.isReturnStatement(statements[0])) return
-  let expr = statements[0].expression
-  while (expr && ts.isParenthesizedExpression(expr)) expr = expr.expression
-  if (
-    expr &&
-    ts.isJsxSelfClosingElement(expr) &&
-    ts.isIdentifier(expr.tagName) &&
-    !expr.attributes.properties.length
-  )
-    return expr.tagName.text
 }
 
 export function relevantImport(node, names) {
@@ -306,7 +172,7 @@ export function importedDependency(path, statement) {
   if (child.endsWith(".json")) return [child, []]
 }
 
-export async function excerpt(path, names, slug, entry = false) {
+export async function excerpt(path, names, entry = false) {
   const { source, declarations } = readModule(path)
   const pending = [...names]
   const selected = new Map()
@@ -333,12 +199,8 @@ export async function excerpt(path, names, slug, entry = false) {
   while (pending.length) {
     const name = pending.pop()
     if (selected.has(name)) continue
-    const original = declarations.get(name)
-    assert(original, "Missing " + name + " in " + path)
-    const node =
-      slug && ts.isFunctionDeclaration(original)
-        ? specialize(original, slug)
-        : original
+    const node = declarations.get(name)
+    assert(node, "Missing " + name + " in " + path)
     selected.set(name, node)
     const names = namesIn(node)
     for (const statement of initializers.get(name) ?? []) {
@@ -407,18 +269,5 @@ export async function excerpt(path, names, slug, entry = false) {
       })
     ).trimEnd(),
     dependencies,
-  }
-}
-
-export function previewTarget(initial, slug) {
-  let target = initial
-  const seen = new Set()
-  while (true) {
-    assert(!seen.has(target.node), "Circular preview dispatcher for " + slug)
-    seen.add(target.node)
-    const name = forwarded(specialize(target.node, slug))
-    const next = name && resolveFunction(target.path, name)
-    if (!next) return target
-    target = next
   }
 }

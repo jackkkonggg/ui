@@ -5,8 +5,8 @@ import { pathToFileURL } from "node:url"
 import ts from "typescript"
 
 import { syncJson } from "./catalog-artifact.mjs"
+import { exampleIds, exampleSource, literal, web } from "./web-catalog.mjs"
 
-const web = new URL("../../v4/", import.meta.url)
 const requireWeb = createRequire(new URL("package.json", web))
 const { createHighlighter } = await import(
   pathToFileURL(requireWeb.resolve("shiki"))
@@ -15,41 +15,7 @@ const highlighter = await createHighlighter({
   themes: ["github-light", "github-dark"],
   langs: ["typescript", "tsx", "css", "python", "json", "shellscript"],
 })
-const file = new URL("content/docs/components/ui-sdk/code-block.mdx", web)
-const ids = [
-  ...readFileSync(file, "utf8").matchAll(
-    /<ComponentPreview\b[\s\S]*?name="code-block-([^"]+)"[\s\S]*?\/>/g
-  ),
-]
-  .map((match) => match[1])
-  .slice(1)
-function literal(node, values) {
-  if (ts.isStringLiteralLike(node)) return node.text
-  if (ts.isNumericLiteral(node)) return Number(node.text)
-  if (node.kind === ts.SyntaxKind.TrueKeyword) return true
-  if (node.kind === ts.SyntaxKind.FalseKeyword) return false
-  if (ts.isArrayLiteralExpression(node))
-    return node.elements.map((child) => literal(child, values))
-  if (ts.isObjectLiteralExpression(node))
-    return Object.fromEntries(
-      node.properties.map((prop) => [
-        prop.name.text,
-        literal(prop.initializer, values),
-      ])
-    )
-  if (ts.isIdentifier(node) && Object.hasOwn(values, node.text))
-    return values[node.text]
-  if (ts.isTemplateExpression(node))
-    return (
-      node.head.text +
-      node.templateSpans
-        .map((span) => literal(span.expression, values) + span.literal.text)
-        .join("")
-    )
-  throw new Error(
-    "Unexpected fixture expression: " + node.getText().slice(0, 70)
-  )
-}
+const ids = exampleIds("code-block")
 function tokens(input, language) {
   return highlighter
     .codeToTokens(input, {
@@ -67,17 +33,8 @@ function tokens(input, language) {
 }
 const samples = {}
 for (const id of ids) {
-  const raw = readFileSync(
-    new URL("examples/ui-sdk/code-block-" + id + ".tsx", web),
-    "utf8"
-  )
-  const ast = ts.createSourceFile(
-    id,
-    raw,
-    ts.ScriptTarget.ESNext,
-    true,
-    ts.ScriptKind.TSX
-  )
+  const ast = exampleSource("code-block-" + id)
+  const raw = ast.text
   const values = {}
   for (const statement of ast.statements.filter(ts.isVariableStatement))
     for (const declaration of statement.declarationList.declarations)

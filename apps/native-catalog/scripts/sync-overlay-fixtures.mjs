@@ -4,21 +4,15 @@ import ts from "typescript"
 
 import { syncJson } from "./catalog-artifact.mjs"
 import { searchFixtures } from "./search-fixtures.mjs"
+import { article, exampleSource, readWeb } from "./web-catalog.mjs"
 
-const web = new URL("../../v4/", import.meta.url)
 const target = new URL("../src/demos/", import.meta.url)
-const read = (path) => readFileSync(new URL(path, web), "utf8")
 const rows = {}
 const icons = new Set(["Bluetooth", "PlusCircle"])
 const join = (text) => text.join(" ").replace(/\s+/g, " ").trim()
 function extract(name, family) {
-  const code = read("examples/ui-sdk/" + name + ".tsx")
-  const file = ts.createSourceFile(
-    name + ".tsx",
-    code,
-    ts.ScriptTarget.Latest,
-    true
-  )
+  const file = exampleSource(name)
+  const code = file.text
   const iconNames = {}
   for (const statement of file.statements) {
     if (
@@ -171,19 +165,16 @@ function extract(name, family) {
   })
 }
 for (const family of ["dropdown-menu", "context-menu", "menubar"]) {
-  const doc = read("content/docs/components/ui-sdk/" + family + ".mdx")
-  for (const match of [
-    ...doc.matchAll(/<ComponentPreview\b[^>]*?name="([^"]+)"/gs),
-  ].slice(1)) {
-    rows[match[1]] = extract(match[1], family)
+  for (const { name } of article(family).examples) {
+    rows[name] = extract(name, family)
   }
 }
-const search = searchFixtures(read, icons)
+const search = searchFixtures(icons)
 const shared = JSON.parse(readFileSync(new URL("glyphs.json", target), "utf8"))
 const glyphs = {}
 for (const icon of [...icons].sort()) {
   if (icon in shared) continue
-  const defs = read(
+  const defs = readWeb(
     "node_modules/@phosphor-icons/react/dist/defs/" + icon + ".es.js"
   )
     .split('"regular"')[1]

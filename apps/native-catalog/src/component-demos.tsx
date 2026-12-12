@@ -1,10 +1,19 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
-import { View } from "react-native"
+import { useWindowDimensions, View } from "react-native"
 
+import type { Page } from "./catalog-model"
 import { ChartPreview } from "./demos/chart"
-import { ChatComponents } from "./demos/conversation"
+import {
+  Attachments,
+  Bubbles,
+  CodeSample,
+  Markers,
+  Messages,
+  MessageScrollerDemo,
+  TraceSteps,
+} from "./demos/conversation"
 import {
   AlertPreview,
   AspectPreview,
@@ -20,89 +29,123 @@ import {
   TablePreview,
 } from "./demos/display"
 import { PaymentFields, ProfileForm, QuestionnairePreview } from "./demos/forms"
+import { FormatGroup } from "./demos/group-examples"
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./demos/layout"
-import { NavPreview } from "./demos/navigation"
-import { CommandPreview, OverlayPreview } from "./demos/overlays"
+import {
+  BreadcrumbDemo,
+  ButtonGroupDemo,
+  CarouselDemo,
+  Order,
+  PaginationDemo,
+  Panels,
+  SidebarSample,
+  Tags,
+} from "./demos/navigation"
+import { NavigationMenuDemo } from "./demos/navigation-menu"
+import {
+  AlertDialogDemo,
+  CommandPreview,
+  ContextMenuDemo,
+  DialogDemo,
+  DrawerDemo,
+  DropdownMenuDemo,
+  HoverCardDemo,
+  MenubarDemo,
+  PopoverDemo,
+  SheetDemo,
+  SonnerDemo,
+  ToastDemo,
+  TooltipDemo,
+} from "./demos/overlays"
 import { TypographyPreview } from "./demos/typography"
+import { SelectDemo } from "./pilot-pages"
 
 const option = (label: string) => ({ label, value: label })
-function FieldDemo({ slug }: { slug: string }) {
-  const [value, set] = useState(slug === "input-otp" ? "123456" : ""),
-    [checked, toggle] = useState(false)
-  switch (slug) {
-    case "input":
-      return (
-        <View style={{ gap: 8 }}>
-          <V.Input
-            label="API Key"
-            secureTextEntry
-            placeholder="sk-..."
-            value={value}
-            onChangeText={set}
-          />
-          <Hint>Your API key is encrypted and stored securely.</Hint>
-        </View>
-      )
-    case "label":
-      return (
-        <DemoRow>
-          <V.Checkbox
-            label="Accept terms and conditions"
-            checked={checked}
-            onCheckedChange={toggle}
-          />
-        </DemoRow>
-      )
-    case "field":
-      return <PaymentFields />
-    case "textarea":
-      return (
-        <V.Textarea
-          hideLabel
-          label="Message"
-          placeholder="Type your message here."
-          value={value}
-          onChangeText={set}
-        />
-      )
-    case "input-group":
-      return (
-        <DemoFrame width={320}>
-          <V.InputGroup
-            hideLabel
-            label="Search"
-            placeholder="Search..."
-            value={value}
-            onChangeText={set}
-            start={<DemoIcon name="MagnifyingGlass" muted />}
-            end={<Hint>12 results</Hint>}
-          />
-        </DemoFrame>
-      )
-    case "input-otp":
-      return (
-        <DemoRow>
-          <V.InputOTP
-            hideLabel
-            label="Verification code"
-            value={value}
-            onValueChange={set}
-          />
-        </DemoRow>
-      )
-    default:
-      return <ProfileForm />
-  }
+function InputDemo() {
+  const [value, set] = useState("")
+  return (
+    <V.Field
+      label="API Key"
+      description="Your API key is encrypted and stored securely."
+    >
+      <V.Input
+        hideLabel
+        label="API Key"
+        secureTextEntry
+        placeholder="sk-..."
+        value={value}
+        onChangeText={set}
+      />
+    </V.Field>
+  )
 }
+
+function LabelDemo() {
+  const [checked, toggle] = useState(false)
+  return (
+    <DemoRow>
+      <V.Checkbox
+        style={{ gap: 8 }}
+        label="Accept terms and conditions"
+        checked={checked}
+        onCheckedChange={toggle}
+      />
+    </DemoRow>
+  )
+}
+
+function TextareaDemo() {
+  const [value, set] = useState("")
+  return (
+    <V.Textarea
+      hideLabel
+      label="Message"
+      placeholder="Type your message here."
+      value={value}
+      onChangeText={set}
+    />
+  )
+}
+
+function InputGroupDemo() {
+  const [value, set] = useState("")
+  return (
+    <DemoFrame width={320}>
+      <V.InputGroup
+        hideLabel
+        containerStyle={{ paddingHorizontal: 8 }}
+        label="Search"
+        placeholder="Search..."
+        value={value}
+        onChangeText={set}
+        start={<DemoIcon name="MagnifyingGlass" muted />}
+        end={<Hint>12 results</Hint>}
+      />
+    </DemoFrame>
+  )
+}
+
+function InputOtpDemo() {
+  const [value, set] = useState("123456")
+  return (
+    <DemoRow>
+      <V.InputOTP
+        hideLabel
+        label="Verification code"
+        value={value}
+        onValueChange={set}
+      />
+    </DemoRow>
+  )
+}
+
 function CheckboxDemo() {
   const p = V.usePalette(),
     [terms, setTerms] = useState(false),
     [confirmed, setConfirmed] = useState(true),
     [notifications, setNotifications] = useState(false)
   return (
-    <View
-      style={{ gap: 28, width: "100%", maxWidth: 384, alignSelf: "center" }}
-    >
+    <View style={{ gap: 28 }}>
       <V.Checkbox
         label="Accept terms and conditions"
         checked={terms}
@@ -126,9 +169,11 @@ function CheckboxDemo() {
         checked={notifications}
         onCheckedChange={setNotifications}
         style={{
-          width: "100%",
+          alignSelf: "stretch",
           borderRadius: radii.lg,
-          padding: 12,
+          paddingHorizontal: 12,
+          paddingVertical: 12,
+          borderWidth: 1,
           borderColor: notifications ? p.primary : p.border,
         }}
       />
@@ -167,26 +212,30 @@ const tabPages = [
   },
 ]
 function ProjectTabs() {
+  // Let the tab strip use the trailing preview gutter on narrow screens.
+  const overhang = useWindowDimensions().width < 480 ? 24 : 0
   const [page, set] = useState("overview"),
     tab = tabPages.find((x) => x.value === page)!
   return (
     <DemoFrame width={400}>
-      <V.Tabs
-        label="Project"
-        options={tabPages}
-        value={page}
-        onValueChange={set}
-      >
-        <V.Card style={{ padding: 16, gap: 16 }}>
-          <View style={{ gap: 4 }}>
-            <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
-              {tab.label}
-            </V.Text>
-            <Hint>{tab.description}</Hint>
-          </View>
-          <Hint>{tab.summary}</Hint>
-        </V.Card>
-      </V.Tabs>
+      <View style={{ marginEnd: -overhang }}>
+        <V.Tabs
+          label="Project"
+          options={tabPages}
+          value={page}
+          onValueChange={set}
+        >
+          <V.Card style={{ padding: 15, gap: 16, marginEnd: overhang }}>
+            <View style={{ gap: 4 }}>
+              <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
+                {tab.label}
+              </V.Text>
+              <Hint>{tab.description}</Hint>
+            </View>
+            <Hint>{tab.summary}</Hint>
+          </V.Card>
+        </V.Tabs>
+      </View>
     </DemoFrame>
   )
 }
@@ -197,114 +246,92 @@ function ProgressDemo() {
     return () => clearTimeout(timer)
   }, [])
   return (
-    <View style={{ width: "100%", maxWidth: 335, alignSelf: "center" }}>
+    <View style={{ width: "60%", alignSelf: "center" }}>
       <V.Progress value={amount} />
     </View>
   )
 }
-function ChoiceDemo({ slug }: { slug: string }) {
-  const [value, set] = useState(slug === "radio-group" ? "Comfortable" : ""),
-    [checked, toggle] = useState(false),
-    [styles, choose] = useState<string[]>([]),
-    [amount, adjust] = useState(75)
-  switch (slug) {
-    case "checkbox":
-      return <CheckboxDemo />
-    case "switch":
-      return (
-        <DemoRow>
-          <V.Switch
-            label="Airplane Mode"
-            checked={checked}
-            onCheckedChange={toggle}
-          />
-        </DemoRow>
-      )
-    case "toggle":
-      return (
-        <DemoRow>
-          <V.Toggle
-            label="Toggle bookmark"
-            checked={checked}
-            onCheckedChange={toggle}
-          >
-            <DemoIcon name="Bookmark" color={checked ? "#3b82f6" : undefined} />
-            <V.Text type="label" accessible={false}>
-              Bookmark
-            </V.Text>
-          </V.Toggle>
-        </DemoRow>
-      )
-    case "toggle-group":
-      return (
-        <DemoRow gap={0}>
-          {(["TextB", "TextItalic", "TextUnderline"] as const).map(
-            (name, i) => (
-              <V.Toggle
-                key={name}
-                label={"Toggle " + ["bold", "italic", "underline"][i]}
-                checked={styles.includes(name)}
-                onCheckedChange={(yes) =>
-                  choose((prev) =>
-                    yes ? [...prev, name] : prev.filter((t) => t !== name)
-                  )
-                }
-              >
-                <DemoIcon name={name} />
-              </V.Toggle>
-            )
-          )}
-        </DemoRow>
-      )
-    case "radio-group":
-      return (
-        <View style={{ alignSelf: "center" }}>
-          <V.RadioGroup
-            hideLabel
-            label="Density"
-            options={["Default", "Comfortable", "Compact"].map(option)}
-            value={value}
-            onValueChange={set}
-          />
-        </View>
-      )
-    case "combobox":
-      return (
-        <DemoFrame width={256}>
-          <V.Combobox
-            label="Framework"
-            hideLabel
-            placeholder="Select a framework"
-            testID="demo-combobox"
-            options={["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"].map(
-              option
-            )}
-            value={value}
-            onValueChange={set}
-          />
-        </DemoFrame>
-      )
-    case "slider":
-      return (
-        <DemoFrame width={335}>
-          <V.Slider
-            hideLabel
-            label="Value"
-            value={amount}
-            onValueChange={adjust}
-          />
-        </DemoFrame>
-      )
-    case "progress":
-      return <ProgressDemo />
-    default:
-      return <QuestionnairePreview />
-  }
+function SwitchDemo() {
+  const [checked, toggle] = useState(false)
+  return (
+    <DemoRow>
+      <V.Switch
+        label="Airplane Mode"
+        checked={checked}
+        onCheckedChange={toggle}
+      />
+    </DemoRow>
+  )
 }
-function DateDemo({ picker = false }: { picker?: boolean }) {
+
+function ToggleDemo() {
+  const [checked, toggle] = useState(false)
+  return (
+    <DemoRow>
+      <V.Toggle
+        label="Toggle bookmark"
+        size="sm"
+        variant="outline"
+        checked={checked}
+        onCheckedChange={toggle}
+      >
+        <DemoIcon name={checked ? "BookmarkFill" : "Bookmark"} />
+        <V.Text type="label" accessible={false}>
+          Bookmark
+        </V.Text>
+      </V.Toggle>
+    </DemoRow>
+  )
+}
+
+function ToggleGroupDemo() {
+  return <FormatGroup variant="outline" />
+}
+
+function RadioGroupDemo() {
+  const [value, set] = useState("Comfortable")
+  return (
+    <View style={{ alignSelf: "center" }}>
+      <V.RadioGroup
+        hideLabel
+        label="Density"
+        options={["Default", "Comfortable", "Compact"].map(option)}
+        value={value}
+        onValueChange={set}
+      />
+    </View>
+  )
+}
+
+function ComboboxDemo() {
+  const [value, set] = useState("")
+  return (
+    <V.Combobox
+      label="Framework"
+      hideLabel
+      placeholder="Select a framework"
+      testID="demo-combobox"
+      options={["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"].map(
+        option
+      )}
+      value={value}
+      onValueChange={set}
+    />
+  )
+}
+
+function SliderDemo() {
+  const [amount, adjust] = useState(75)
+  return (
+    <DemoFrame width={336}>
+      <V.Slider hideLabel label="Value" value={amount} onValueChange={adjust} />
+    </DemoFrame>
+  )
+}
+
+function CalendarDemo() {
   const p = V.usePalette(),
     [value, set] = useState<string | undefined>(() => {
-      if (picker) return
       const now = new Date()
       return [
         now.getFullYear(),
@@ -312,18 +339,6 @@ function DateDemo({ picker = false }: { picker?: boolean }) {
         String(now.getDate()).padStart(2, "0"),
       ].join("-")
     })
-  if (picker)
-    return (
-      <DemoFrame width={212}>
-        <V.DatePicker
-          hideLabel
-          label="Release date"
-          testID="demo-date-picker"
-          value={value}
-          onValueChange={set}
-        />
-      </DemoFrame>
-    )
   return (
     <DemoFrame width={277}>
       <View
@@ -335,6 +350,7 @@ function DateDemo({ picker = false }: { picker?: boolean }) {
         }}
       >
         <V.Calendar
+          daySize={36}
           captionLayout="dropdown"
           value={value}
           onValueChange={set}
@@ -343,6 +359,23 @@ function DateDemo({ picker = false }: { picker?: boolean }) {
     </DemoFrame>
   )
 }
+
+function DatePickerDemo() {
+  const [value, set] = useState<string>()
+  return (
+    <DemoFrame width={212}>
+      <V.DatePicker
+        hideLabel
+        label="Release date"
+        testID="demo-date-picker"
+        onClear={() => set(undefined)}
+        value={value}
+        onValueChange={set}
+      />
+    </DemoFrame>
+  )
+}
+
 const shipping = [
   [
     "shipping",
@@ -360,34 +393,23 @@ const shipping = [
     "Reach us via email, live chat, or phone. We respond within 24 hours during business days.",
   ],
 ]
-function NavDemo({ slug }: { slug: string }) {
-  if (slug === "accordion")
-    return (
-      <DemoFrame width={512}>
-        <V.Accordion
-          defaultValue={["shipping"]}
-          items={shipping.map(([id, title, copy]) => ({
-            id,
-            title,
-            content: (
-              <V.Text type="body-sm" style={{ lineHeight: 20 }}>
-                {copy}
-              </V.Text>
-            ),
-          }))}
-        />
-      </DemoFrame>
-    )
-  if (slug === "tabs") return <ProjectTabs />
-  return <NavPreview slug={slug} />
-}
-function OverlayDemo({ slug }: { slug: string }) {
-  return slug === "command" ? (
-    <CommandPreview />
-  ) : (
-    <OverlayPreview slug={slug} />
+function AccordionDemo() {
+  return (
+    <V.Accordion
+      defaultValue={["shipping"]}
+      items={shipping.map(([id, title, copy]) => ({
+        id,
+        title,
+        content: (
+          <V.Text type="body-sm" style={{ lineHeight: 20 }}>
+            {copy}
+          </V.Text>
+        ),
+      }))}
+    />
   )
 }
+
 function ButtonDemo() {
   const [count, set] = useState(0)
   return (
@@ -409,132 +431,115 @@ function ButtonDemo() {
     </DemoRow>
   )
 }
-export function ButtonExamples() {
-  const [count, set] = useState(0)
+function KbdDemo() {
   return (
-    <View style={{ gap: 12 }}>
-      <DemoRow>
-        {(
-          [
-            "default",
-            "secondary",
-            "outline",
-            "ghost",
-            "destructive",
-            "link",
-          ] as const
-        ).map((v) => (
-          <V.Button key={v} variant={v} onPress={() => set(count + 1)}>
-            {v[0].toUpperCase() + v.slice(1)}
-          </V.Button>
+    <View style={{ gap: 16 }}>
+      <DemoRow gap={4}>
+        {["⌘", "⇧", "⌥", "⌃"].map((k) => (
+          <V.Kbd key={k}>{k}</V.Kbd>
         ))}
       </DemoRow>
-      <DemoRow>
-        {(["xs", "sm", "default", "lg"] as const).map((size, i) => (
-          <V.Button
-            key={size}
-            size={size}
-            variant="outline"
-            onPress={() => set(count + 1)}
-          >
-            {["Extra small", "Small", "Default", "Large"][i]}
-          </V.Button>
-        ))}
-        <V.Button variant="outline" disabled>
-          Disabled
-        </V.Button>
+      <DemoRow gap={4}>
+        <V.Kbd>Ctrl</V.Kbd>
+        <V.Text>+</V.Text>
+        <V.Kbd>B</V.Kbd>
       </DemoRow>
-      {count > 0 && <Hint>{count} actions</Hint>}
     </View>
   )
 }
-function ContentDemo({ slug }: { slug: string }) {
-  switch (slug) {
-    case "alert":
-      return <AlertPreview />
-    case "aspect-ratio":
-      return <AspectPreview />
-    case "avatar":
-      return <AvatarPreview />
-    case "badge":
-      return <BadgePreview />
-    case "button":
-      return <ButtonDemo />
-    case "card":
-      return <CardPreview />
-    case "empty":
-      return <EmptyPreview />
-    case "item":
-      return <ItemPreview />
-    case "kbd":
-      return (
-        <View style={{ gap: 16 }}>
-          <DemoRow gap={4}>
-            {["⌘", "⇧", "⌥", "⌃"].map((k) => (
-              <V.Kbd key={k}>{k}</V.Kbd>
-            ))}
-          </DemoRow>
-          <DemoRow gap={4}>
-            <V.Kbd>Ctrl</V.Kbd>
-            <V.Text>+</V.Text>
-            <V.Kbd>B</V.Kbd>
-          </DemoRow>
-        </View>
-      )
-    case "separator":
-      return (
-        <DemoFrame width={384} gap={16}>
-          <View style={{ gap: 6 }}>
-            <V.Text type="label">shadcn/ui</V.Text>
-            <Hint>The Foundation for your Design System</Hint>
-          </View>
-          <V.Separator />
-          <V.Text type="body-sm">
-            A set of beautifully designed components that you can customize,
-            extend, and build on.
-          </V.Text>
-        </DemoFrame>
-      )
-    case "skeleton":
-      return <SkeletonPreview />
-    case "spinner":
-      return <SpinnerPreview />
-    case "direction":
-      return <DirectionPreview />
-    case "table":
-      return <TablePreview />
-    case "data-table":
-      return <DataTablePreview />
-    case "chart":
-      return <ChartPreview />
-    default:
-      return <ChatComponents slug={slug} />
-  }
+
+function SeparatorDemo() {
+  return (
+    <DemoFrame width={384} gap={16}>
+      <View style={{ gap: 6 }}>
+        <V.Text type="label" style={{ lineHeight: 14 }}>
+          shadcn/ui
+        </V.Text>
+        <Hint>The Foundation for your Design System</Hint>
+      </View>
+      <V.Separator />
+      <V.Text type="body-sm" style={{ lineHeight: 20 }}>
+        A set of beautifully designed components that you can customize, extend,
+        and build on.
+      </V.Text>
+    </DemoFrame>
+  )
 }
-export const componentDemos: Record<string, () => React.ReactNode> = {}
-for (const [render, slugs] of [
-  [FieldDemo, "input label field textarea input-group input-otp form"],
-  [
-    ChoiceDemo,
-    "checkbox switch toggle toggle-group radio-group combobox slider progress questionnaire",
-  ],
-  [
-    OverlayDemo,
-    "dialog drawer sheet popover alert-dialog dropdown-menu command context-menu menubar hover-card tooltip toast sonner",
-  ],
-  [
-    NavDemo,
-    "accordion collapsible tabs navigation-menu sidebar pagination breadcrumb carousel resizable scroll-area button-group",
-  ],
-  [
-    ContentDemo,
-    "alert aspect-ratio avatar badge button card code-block empty item kbd separator skeleton spinner direction table data-table chart attachment bubble marker message message-scroller trace",
-  ],
-] as const)
-  for (const slug of slugs.split(" ")) {
-    const Demo = render
-    componentDemos[slug] = () => <Demo slug={slug} />
-  }
-componentDemos.typography = TypographyPreview
-componentDemos.calendar = () => <DateDemo />
-componentDemos["date-picker"] = () => <DateDemo picker />
+
+type PreviewProps = {
+  open: (page: Page) => void
+  language?: "ar" | "en" | "he"
+}
+
+export const componentDemos: Record<
+  string,
+  React.ComponentType<PreviewProps>
+> = {
+  accordion: AccordionDemo,
+  alert: AlertPreview,
+  "alert-dialog": AlertDialogDemo,
+  "aspect-ratio": AspectPreview,
+  attachment: Attachments,
+  avatar: AvatarPreview,
+  badge: BadgePreview,
+  breadcrumb: BreadcrumbDemo,
+  bubble: Bubbles,
+  button: ButtonDemo,
+  "button-group": ButtonGroupDemo,
+  calendar: CalendarDemo,
+  card: CardPreview,
+  carousel: CarouselDemo,
+  chart: ChartPreview,
+  checkbox: CheckboxDemo,
+  "code-block": CodeSample,
+  collapsible: Order,
+  combobox: ComboboxDemo,
+  command: CommandPreview,
+  "context-menu": ContextMenuDemo,
+  "data-table": DataTablePreview,
+  "date-picker": DatePickerDemo,
+  dialog: DialogDemo,
+  direction: DirectionPreview,
+  drawer: DrawerDemo,
+  "dropdown-menu": DropdownMenuDemo,
+  empty: EmptyPreview,
+  field: PaymentFields,
+  form: ProfileForm,
+  "hover-card": HoverCardDemo,
+  input: InputDemo,
+  "input-group": InputGroupDemo,
+  "input-otp": InputOtpDemo,
+  item: ItemPreview,
+  kbd: KbdDemo,
+  label: LabelDemo,
+  marker: Markers,
+  menubar: MenubarDemo,
+  message: Messages,
+  "message-scroller": MessageScrollerDemo,
+  "navigation-menu": NavigationMenuDemo,
+  pagination: PaginationDemo,
+  popover: PopoverDemo,
+  progress: ProgressDemo,
+  questionnaire: QuestionnairePreview,
+  "radio-group": RadioGroupDemo,
+  resizable: Panels,
+  "scroll-area": Tags,
+  select: SelectDemo,
+  separator: SeparatorDemo,
+  sheet: SheetDemo,
+  sidebar: SidebarSample,
+  skeleton: SkeletonPreview,
+  sonner: SonnerDemo,
+  slider: SliderDemo,
+  spinner: SpinnerPreview,
+  switch: SwitchDemo,
+  table: TablePreview,
+  tabs: ProjectTabs,
+  textarea: TextareaDemo,
+  toast: ToastDemo,
+  toggle: ToggleDemo,
+  "toggle-group": ToggleGroupDemo,
+  tooltip: TooltipDemo,
+  trace: TraceSteps,
+  typography: TypographyPreview,
+}

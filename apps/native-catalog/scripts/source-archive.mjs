@@ -20,7 +20,7 @@ export function createSourceArchive(directory, formatJson) {
       if (!result) {
         result = path.endsWith(".json")
           ? { code: formatJson(readFileSync(path, "utf8")), dependencies: [] }
-          : await excerpt(path, names, slug, Boolean(slug))
+          : await excerpt(path, names, Boolean(slug))
         cache.set(id, result)
         files[id] = { path: file, code: result.code }
       }

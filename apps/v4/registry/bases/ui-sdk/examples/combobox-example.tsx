@@ -911,7 +911,7 @@ function ComboboxInPopup() {
           render={
             <Button
               variant="outline"
-              className="w-64 justify-between font-normal"
+              className="w-full max-w-64 justify-between font-normal"
             />
           }
         >
@@ -1277,7 +1277,10 @@ function ComboboxWithOtherInputs() {
   return (
     <Example title="With Other Inputs">
       <Combobox>
-        <ComboboxInput placeholder="Select a framework" className="w-52" />
+        <ComboboxInput
+          placeholder="Select a framework"
+          className="w-full max-w-52"
+        />
         <ComboboxContent>
           <ComboboxEmpty>No items found.</ComboboxEmpty>
           <ComboboxList>
@@ -1290,7 +1293,7 @@ function ComboboxWithOtherInputs() {
         </ComboboxContent>
       </Combobox>
       <Select>
-        <SelectTrigger aria-label="Framework" className="w-52">
+        <SelectTrigger aria-label="Framework" className="w-full max-w-52">
           <SelectValue placeholder="Select a framework" />
         </SelectTrigger>
         <SelectContent>
@@ -1309,13 +1312,13 @@ function ComboboxWithOtherInputs() {
       </Select>
       <Button
         variant="outline"
-        className="w-52 justify-between font-normal text-muted-foreground"
+        className="w-full max-w-52 justify-between font-normal text-muted-foreground"
       >
         Select a framework
         <CaretDownIcon />
       </Button>
-      <Input placeholder="Select a framework" className="w-52" />
-      <InputGroup className="w-52">
+      <Input placeholder="Select a framework" className="w-full max-w-52" />
+      <InputGroup className="w-full max-w-52">
         <InputGroupInput placeholder="Select a framework" />
         <InputGroupAddon align="inline-end">
           <CaretDownIcon />

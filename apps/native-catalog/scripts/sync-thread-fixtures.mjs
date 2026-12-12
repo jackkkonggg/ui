@@ -1,11 +1,9 @@
 import assert from "node:assert/strict"
-import { readFileSync } from "node:fs"
 import ts from "typescript"
 
 import { syncJson } from "./catalog-artifact.mjs"
+import { article, exampleSource } from "./web-catalog.mjs"
 
-const web = new URL("../../v4/", import.meta.url)
-const read = (path) => readFileSync(new URL(path, web), "utf8")
 function tag(n) {
   return ts.isJsxElement(n)
     ? n.openingElement.tagName.getText()
@@ -67,19 +65,9 @@ function bubbles(n, longText) {
 }
 const result = { bubbles: {}, markers: {}, messages: {}, attachments: {} }
 for (const family of ["bubble", "marker", "message", "attachment"]) {
-  const mdx = read("content/docs/components/ui-sdk/" + family + ".mdx")
-  const examples = [
-    ...mdx.matchAll(/<ComponentPreview\b[^>]*?name="([^"]+)"/gs),
-  ].slice(1)
-  for (const [, id] of examples) {
-    const raw = read("examples/ui-sdk/" + id + ".tsx")
-    const ast = ts.createSourceFile(
-      id,
-      raw,
-      ts.ScriptTarget.Latest,
-      true,
-      ts.ScriptKind.TSX
-    )
+  for (const { name: id } of article(family).examples) {
+    const ast = exampleSource(id)
+    const raw = ast.text
     if (family === "bubble")
       result.bubbles[id] = bubbles(
         ast,

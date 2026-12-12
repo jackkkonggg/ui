@@ -6,7 +6,13 @@ import { macCursor, macFocusOutline, macKeys, vegaFocusProps } from "../focus"
 import { Text, usePalette } from "../foundations"
 import { Cartesian } from "./cartesian"
 import { ChartHover } from "./chart-hover"
-import { hitIndex, total, type ChartProps, type PlotProps } from "./chart-model"
+import {
+  hitIndex,
+  shortLabel,
+  total,
+  type ChartProps,
+  type PlotProps,
+} from "./chart-model"
 import { MovingTooltip } from "./chart-motion"
 import { Polar } from "./polar"
 
@@ -246,7 +252,9 @@ export function Chart({
                           "en-US",
                           { weekday: "short" }
                         )
-                      : row.label}
+                      : variant === "interactive" && /^\d{4}-/.test(row.label)
+                        ? shortLabel(row.label)
+                        : row.label}
               </Text>
             )}
             {series.map((s, i) => (
