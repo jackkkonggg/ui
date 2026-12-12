@@ -95,26 +95,26 @@ To set the size of the items, you can use the `basis` utility class on the `<Car
 
 ## Spacing
 
-To set the spacing between the items, we use a `pl-[VALUE]` utility on the `<CarouselItem />` and a negative `-ml-[VALUE]` on the `<CarouselContent />`.
+With the default start alignment, put the gap after each slide. Use `pe-4` on `CarouselItem` and `-me-4` on `CarouselContent` to keep the first item flush in both reading directions. For a vertical carousel, use `pb-4` and `-mb-4`.
 
 <ComponentPreview styleName="ui-sdk-vega" name="carousel-spacing" />
 
-```tsx showLineNumbers /-ml-4/ /pl-4/
+```tsx showLineNumbers /-me-4/ /pe-4/
 <Carousel>
-  <CarouselContent className="-ml-4">
-    <CarouselItem className="pl-4">...</CarouselItem>
-    <CarouselItem className="pl-4">...</CarouselItem>
-    <CarouselItem className="pl-4">...</CarouselItem>
+  <CarouselContent className="-me-4">
+    <CarouselItem className="pe-4">...</CarouselItem>
+    <CarouselItem className="pe-4">...</CarouselItem>
+    <CarouselItem className="pe-4">...</CarouselItem>
   </CarouselContent>
 </Carousel>
 ```
 
-```tsx showLineNumbers /-ml-2/ /pl-2/ /md:-ml-4/ /md:pl-4/
+```tsx showLineNumbers /-me-2/ /pe-2/ /md:-me-4/ /md:pe-4/
 <Carousel>
-  <CarouselContent className="-ml-2 md:-ml-4">
-    <CarouselItem className="pl-2 md:pl-4">...</CarouselItem>
-    <CarouselItem className="pl-2 md:pl-4">...</CarouselItem>
-    <CarouselItem className="pl-2 md:pl-4">...</CarouselItem>
+  <CarouselContent className="-me-2 md:-me-4">
+    <CarouselItem className="pe-2 md:pe-4">...</CarouselItem>
+    <CarouselItem className="pe-2 md:pe-4">...</CarouselItem>
+    <CarouselItem className="pe-2 md:pe-4">...</CarouselItem>
   </CarouselContent>
 </Carousel>
 ```

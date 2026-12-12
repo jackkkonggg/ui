@@ -4,7 +4,7 @@
   "title": "Provider settings",
   "description": "A settings form with a language select and save confirmation.",
   "dependencies": [
-    "@ui-sdk/core@0.1.0-beta.23"
+    "@ui-sdk/core@0.1.0-beta.24"
   ],
   "registryDependencies": [
     "@vega/button",

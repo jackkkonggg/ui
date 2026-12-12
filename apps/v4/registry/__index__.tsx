@@ -7,7 +7,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "accordion",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -54,7 +54,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "alert-dialog",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/button",
@@ -100,7 +100,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "avatar",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -124,7 +124,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -147,7 +147,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "breadcrumb",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -172,7 +172,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -197,7 +197,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/separator",
@@ -221,7 +221,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "calendar",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -269,7 +269,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "carousel",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -318,7 +318,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "checkbox",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -341,7 +341,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "collapsible": {
       "name": "collapsible",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -364,7 +364,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "combobox",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -391,7 +391,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "command",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -418,7 +418,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "context-menu",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -442,7 +442,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "dialog",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -468,7 +468,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "drawer",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -491,7 +491,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "dropdown-menu",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -565,7 +565,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "hover-card",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -588,7 +588,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "input",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -637,7 +637,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "input-otp",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -662,7 +662,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/separator",
@@ -708,7 +708,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "menubar",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -734,7 +734,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -782,7 +782,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "popover",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -805,7 +805,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "progress",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -828,7 +828,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "radio-group",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -851,7 +851,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "resizable",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -874,7 +874,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "scroll-area",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -897,7 +897,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "select",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -922,7 +922,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "separator",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -945,7 +945,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "sheet",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -971,7 +971,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -1024,7 +1024,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "slider",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1070,7 +1070,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "switch",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1116,7 +1116,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1162,7 +1162,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "toast",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23",
+        "@ui-sdk/react@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -1188,7 +1188,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1212,7 +1212,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/toggle",
@@ -1236,7 +1236,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "tooltip",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1283,7 +1283,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/button",
@@ -1303,7 +1303,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1368,7 +1368,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -1834,7 +1834,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "title": "Calendar",
       "dependencies": [
         "date-fns@^4.1.0",
-        "@ui-sdk/core@0.1.0-beta.23",
+        "@ui-sdk/core@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -3753,7 +3753,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "calendar-demo": {
       "name": "calendar-demo",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.23"
+        "@ui-sdk/core@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/calendar",
@@ -4122,7 +4122,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "date-fns@^4.1.0",
         "cn@^0.2.2",
-        "@ui-sdk/core@0.1.0-beta.23",
+        "@ui-sdk/core@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -4145,7 +4145,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "date-fns@^4.1.0",
         "cn@^0.2.2",
-        "@ui-sdk/core@0.1.0-beta.23",
+        "@ui-sdk/core@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -4169,7 +4169,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "dependencies": [
         "date-fns@^4.1.0",
         "cn@^0.2.2",
-        "@ui-sdk/core@0.1.0-beta.23",
+        "@ui-sdk/core@0.1.0-beta.24",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -7449,7 +7449,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "touch-click": {
       "name": "touch-click",
       "dependencies": [
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/theme"
@@ -9179,7 +9179,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "title": "Provider settings",
       "description": "A settings form with a language select and save confirmation.",
       "dependencies": [
-        "@ui-sdk/core@0.1.0-beta.23"
+        "@ui-sdk/core@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/button",
@@ -9439,7 +9439,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "react-qr-code@^2.0.18",
         "@phosphor-icons/react@^2.1.10",
         "recharts@3.8.0",
-        "@ui-sdk/react@0.1.0-beta.23"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/accordion",
@@ -10608,7 +10608,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "description": "A sidebar with a calendar.",
       "dependencies": [
         "@phosphor-icons/react@^2.1.10",
-        "@ui-sdk/core@0.1.0-beta.23"
+        "@ui-sdk/core@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/sidebar",
@@ -10718,7 +10718,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "description": "A left and right sidebar.",
       "dependencies": [
         "@phosphor-icons/react@^2.1.10",
-        "@ui-sdk/core@0.1.0-beta.23"
+        "@ui-sdk/core@0.1.0-beta.24"
       ],
       "registryDependencies": [
         "@vega/sidebar",

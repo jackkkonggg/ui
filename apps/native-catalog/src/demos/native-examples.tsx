@@ -46,6 +46,7 @@ function NativeExample({ name }: { name: string }) {
   return Example ? <Example /> : null
 }
 const nativeProse: Record<string, string> = {
+  "carousel-spacing": "Set the `gap` prop to adjust the space between slides.",
   "button-with-icon": "Pass an icon at the start or end of a button label.",
   "button-rounded": "A large border radius rounds the ends of the button.",
   "button-spinner":

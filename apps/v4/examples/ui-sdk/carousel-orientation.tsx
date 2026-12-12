@@ -16,9 +16,9 @@ export default function CarouselOrientation() {
       orientation="vertical"
       className="mx-auto my-12 w-full max-w-xs"
     >
-      <CarouselContent className="-mt-1 h-[270px]">
+      <CarouselContent className="-mb-1 h-72">
         {Array.from({ length: 5 }).map((_, index) => (
-          <CarouselItem key={index} className="basis-1/2 pt-1">
+          <CarouselItem key={index} className="basis-1/2 pb-1">
             <div className="p-1">
               <Card>
                 <CardContent className="flex items-center justify-center p-6">

@@ -709,7 +709,7 @@
     {
       "name": "carousel-spacing",
       "title": "Spacing",
-      "prose": "To set the spacing between the items, we use a `pl-[VALUE]` utility on the `<CarouselItem />` and a negative `-ml-[VALUE]` on the `<CarouselContent />`.",
+      "prose": "With the default start alignment, put the gap after each slide. Use `pe-4` on `CarouselItem` and `-me-4` on `CarouselContent` to keep the first item flush in both reading directions. For a vertical carousel, use `pb-4` and `-mb-4`.",
       "previewClasses": "",
       "align": "center",
       "hideCode": false

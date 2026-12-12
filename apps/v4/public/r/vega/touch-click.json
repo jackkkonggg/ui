@@ -2,7 +2,7 @@
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
   "name": "touch-click",
   "dependencies": [
-    "@ui-sdk/react@0.1.0-beta.23"
+    "@ui-sdk/react@0.1.0-beta.24"
   ],
   "registryDependencies": [
     "@vega/theme"

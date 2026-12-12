@@ -5,7 +5,7 @@
   "description": "A sidebar with a calendar.",
   "dependencies": [
     "@phosphor-icons/react@^2.1.10",
-    "@ui-sdk/core@0.1.0-beta.23"
+    "@ui-sdk/core@0.1.0-beta.24"
   ],
   "registryDependencies": [
     "@vega/sidebar",

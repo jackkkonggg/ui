@@ -5,8 +5,8 @@
       "class-variance-authority@^0.7.1",
       "cn@^0.2.2",
       "@phosphor-icons/react@^2.1.10",
-      "@ui-sdk/react@0.1.0-beta.23",
-      "@ui-sdk/core@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24"
     ],
     "devDependencies": [
       "tw-animate-css",
@@ -38,8 +38,8 @@
       "class-variance-authority@^0.7.1",
       "cn@^0.2.2",
       "@phosphor-icons/react@^2.1.10",
-      "@ui-sdk/react@0.1.0-beta.23",
-      "@ui-sdk/core@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24",
+      "@ui-sdk/core@0.1.0-beta.24"
     ],
     "devDependencies": [
       "tw-animate-css",
@@ -69,7 +69,7 @@
     "name": "accordion",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -102,7 +102,7 @@
     "name": "alert-dialog",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/button",
@@ -134,7 +134,7 @@
     "name": "avatar",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -151,7 +151,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -167,7 +167,7 @@
     "name": "breadcrumb",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -185,7 +185,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -203,7 +203,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/separator",
@@ -220,7 +220,7 @@
     "name": "calendar",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -254,7 +254,7 @@
     "name": "carousel",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -289,7 +289,7 @@
     "name": "checkbox",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -305,7 +305,7 @@
   {
     "name": "collapsible",
     "dependencies": [
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -321,7 +321,7 @@
     "name": "combobox",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -341,7 +341,7 @@
     "name": "command",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -361,7 +361,7 @@
     "name": "context-menu",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -378,7 +378,7 @@
     "name": "dialog",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -397,7 +397,7 @@
     "name": "drawer",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -413,7 +413,7 @@
     "name": "dropdown-menu",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -466,7 +466,7 @@
     "name": "hover-card",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -482,7 +482,7 @@
     "name": "input",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -517,7 +517,7 @@
     "name": "input-otp",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -535,7 +535,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/separator",
@@ -567,7 +567,7 @@
     "name": "menubar",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -586,7 +586,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -620,7 +620,7 @@
     "name": "popover",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -636,7 +636,7 @@
     "name": "progress",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -652,7 +652,7 @@
     "name": "radio-group",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -668,7 +668,7 @@
     "name": "resizable",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -684,7 +684,7 @@
     "name": "scroll-area",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -700,7 +700,7 @@
     "name": "select",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -718,7 +718,7 @@
     "name": "separator",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -734,7 +734,7 @@
     "name": "sheet",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -753,7 +753,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -792,7 +792,7 @@
     "name": "slider",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -824,7 +824,7 @@
     "name": "switch",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -856,7 +856,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -888,7 +888,7 @@
     "name": "toast",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -907,7 +907,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -924,7 +924,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/toggle",
@@ -941,7 +941,7 @@
     "name": "tooltip",
     "dependencies": [
       "cn@^0.2.2",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -974,7 +974,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/button",
@@ -987,7 +987,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -1031,7 +1031,7 @@
     "dependencies": [
       "cn@^0.2.2",
       "class-variance-authority@^0.7.1",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -1350,7 +1350,7 @@
     "title": "Calendar",
     "dependencies": [
       "date-fns@^4.1.0",
-      "@ui-sdk/core@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -2618,7 +2618,7 @@
   {
     "name": "calendar-demo",
     "dependencies": [
-      "@ui-sdk/core@0.1.0-beta.23"
+      "@ui-sdk/core@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/calendar",
@@ -2840,7 +2840,7 @@
     "dependencies": [
       "date-fns@^4.1.0",
       "cn@^0.2.2",
-      "@ui-sdk/core@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -2856,7 +2856,7 @@
     "dependencies": [
       "date-fns@^4.1.0",
       "cn@^0.2.2",
-      "@ui-sdk/core@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -2873,7 +2873,7 @@
     "dependencies": [
       "date-fns@^4.1.0",
       "cn@^0.2.2",
-      "@ui-sdk/core@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.24",
       "@phosphor-icons/react@^2.1.10"
     ],
     "registryDependencies": [
@@ -4894,7 +4894,7 @@
   {
     "name": "touch-click",
     "dependencies": [
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/theme"
@@ -6108,7 +6108,7 @@
     "title": "Provider settings",
     "description": "A settings form with a language select and save confirmation.",
     "dependencies": [
-      "@ui-sdk/core@0.1.0-beta.23"
+      "@ui-sdk/core@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/button",
@@ -6179,7 +6179,7 @@
       "react-qr-code@^2.0.18",
       "@phosphor-icons/react@^2.1.10",
       "recharts@3.8.0",
-      "@ui-sdk/react@0.1.0-beta.23"
+      "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/accordion",
@@ -6720,7 +6720,7 @@
     "description": "A sidebar with a calendar.",
     "dependencies": [
       "@phosphor-icons/react@^2.1.10",
-      "@ui-sdk/core@0.1.0-beta.23"
+      "@ui-sdk/core@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/sidebar",
@@ -6779,7 +6779,7 @@
     "description": "A left and right sidebar.",
     "dependencies": [
       "@phosphor-icons/react@^2.1.10",
-      "@ui-sdk/core@0.1.0-beta.23"
+      "@ui-sdk/core@0.1.0-beta.24"
     ],
     "registryDependencies": [
       "@vega/sidebar",
@@ -8638,8 +8638,8 @@
     "name": "vega-base",
     "description": "Vega with ui-sdk and Phosphor icons.",
     "dependencies": [
-      "@ui-sdk/core@0.1.0-beta.23",
-      "@ui-sdk/react@0.1.0-beta.23",
+      "@ui-sdk/core@0.1.0-beta.24",
+      "@ui-sdk/react@0.1.0-beta.24",
       "@phosphor-icons/react"
     ],
     "registryDependencies": [

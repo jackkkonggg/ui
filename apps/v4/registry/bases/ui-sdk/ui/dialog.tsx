@@ -32,7 +32,10 @@ function DialogOverlay({
   return (
     <DialogPrimitive.DialogBackdrop
       data-vega-motion="backdrop"
-      className={cn("cn-dialog-overlay fixed inset-0", className)}
+      className={cn(
+        "cn-dialog-overlay fixed inset-0 data-closed:fill-mode-forwards",
+        className
+      )}
       {...props}
     />
   )
@@ -56,7 +59,7 @@ function DialogContent({
       <DialogPrimitive.DialogContent
         data-vega-motion="dialog"
         className={cn(
-          "cn-dialog-content fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none",
+          "cn-dialog-content fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
           className
         )}
         {...props}

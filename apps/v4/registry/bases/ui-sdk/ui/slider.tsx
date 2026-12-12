@@ -20,6 +20,7 @@ function Slider({
   return (
     <SliderRoot
       className={cn("data-horizontal:w-full data-vertical:h-full", className)}
+      thumbAlignment="edge"
       {...props}
     >
       <SliderControl className="cn-slider relative flex w-full touch-none items-center select-none data-disabled:opacity-50 data-vertical:h-full data-vertical:w-auto data-vertical:flex-col">

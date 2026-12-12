@@ -77,7 +77,7 @@ function SelectContent({
       alignItemWithTrigger={alignItemWithTrigger}
       data-align-trigger={alignItemWithTrigger}
       className={cn(
-        "vega-option-panel cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto",
+        "vega-option-panel cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none data-[align-trigger=true]:animate-none",
         className
       )}
       {...props}
@@ -113,7 +113,7 @@ function SelectItem({
       {...props}
     >
       <SelectPrimitive.SelectItemText className="cn-select-item-text min-w-0 wrap-anywhere whitespace-normal">
-        {children}
+        {typeof children === "string" ? children : () => children}
       </SelectPrimitive.SelectItemText>
       <SelectPrimitive.SelectItemIndicator className="cn-select-item-indicator">
         <CheckIcon className="cn-select-item-indicator-icon pointer-events-none" />

@@ -1,3 +1,4 @@
+import { dependencies } from "@/package.json"
 import { describe, expect, it, vi } from "vitest"
 
 import { DEFAULT_CONFIG } from "@/registry/config"
@@ -97,12 +98,13 @@ describe("buildV0Payload", () => {
     expect(payload.dependencies).toContainEqual(
       expect.stringMatching(/^react-qr-code@/)
     )
-    expect(payload.dependencies).toContain("@ui-sdk/react@0.1.0-beta.23")
+    const version = dependencies["@ui-sdk/react"]
+    expect(payload.dependencies).toContain(`@ui-sdk/react@${version}`)
     const manifest = payload.files?.find(
       (file) => file.target === "package.json"
     )
     expect(JSON.parse(manifest!.content!).dependencies["@ui-sdk/react"]).toBe(
-      "0.1.0-beta.23"
+      version
     )
   })
 })

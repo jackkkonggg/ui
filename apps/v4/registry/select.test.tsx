@@ -45,3 +45,30 @@ it.each([
     }
   }
 )
+
+it("preserves non-string option content inside the selected item", () => {
+  const host = document.body.appendChild(document.createElement("div"))
+  const root = createRoot(host)
+  try {
+    flushSync(() =>
+      root.render(
+        <Select defaultOpen defaultValue="reports" items={["reports"]}>
+          <SelectTrigger aria-label="Folder">
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="reports">
+              <strong>Reports</strong> ({3})
+            </SelectItem>
+          </SelectContent>
+        </Select>
+      )
+    )
+    const item = document.querySelector('[role="option"][aria-selected="true"]')
+    expect(item?.querySelector("strong")?.textContent).toBe("Reports")
+    expect(item?.textContent).toBe("Reports (3)")
+  } finally {
+    root.unmount()
+    host.remove()
+  }
+})
