@@ -1,10 +1,16 @@
 import assert from "node:assert/strict"
-import { readdirSync, readFileSync } from "node:fs"
+import { readdirSync } from "node:fs"
 import { relative } from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
 
+import {
+  exampleCode,
+  tabId,
+  examples as tabs,
+} from "../src/demos/tab-source.ts"
 import { checkOnly, syncJson } from "./catalog-artifact.mjs"
+import { highlight, highlighter, palette } from "./code-highlighter.mjs"
 import {
   exampleRegistries,
   importedDependency,
@@ -95,12 +101,11 @@ for (const path of [...registries.keys()].sort()) {
 let total = 0,
   covered = 0
 const omitted = []
-const tabExamples = new Set(
-  [
-    ...readFileSync(new URL("tab-examples.tsx", target), "utf8").matchAll(
-      /title: "(Line|Vertical|Disabled|Icons)"/g
-    ),
-  ].map(([, name]) => "tabs-" + name.toLowerCase())
+const tabExamples = Object.fromEntries(
+  tabs.map((tab) => {
+    const id = tabId(tab)
+    return [id, { path: id + ".tsx", ...highlight(exampleCode(tab)) }]
+  })
 )
 for (const file of readdirSync(componentDocs).filter((f) =>
   f.endsWith(".mdx")
@@ -110,7 +115,10 @@ for (const file of readdirSync(componentDocs).filter((f) =>
   const entries = []
   for (const { name, index, previewClasses, align, hideCode } of previews) {
     total++
-    if (!examples[name] && !(slug === "tabs" && tabExamples.has(name))) {
+    if (
+      !examples[name] &&
+      !(slug === "tabs" && Object.hasOwn(tabExamples, name))
+    ) {
       omitted.push(name)
       continue
     }
@@ -148,11 +156,21 @@ for (const name of Object.keys(examples))
     Object.values(articles).some((rows) => rows.some((r) => r.name === name)),
     name + " is not referenced by a web article"
   )
+const sections = Object.fromEntries(
+  Object.entries(sourceSections).map(([id, code]) => [id, highlight(code)])
+)
+highlighter.dispose()
 for (const [file, data] of [
   ["example-sections.json", articles],
   [
     "example-source.json",
-    { examples, sourceSections, supportingFiles: archive.files },
+    {
+      palette,
+      examples,
+      sections,
+      supportingFiles: archive.files,
+      tabExamples,
+    },
   ],
 ]) {
   syncJson(new URL(file, target), data)

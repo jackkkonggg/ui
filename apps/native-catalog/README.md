@@ -2,7 +2,7 @@
 
 The iOS and macOS apps share the catalog in `src/`. Both embed the JavaScript bundle, images and fonts at build time, so you can relaunch them offline. macOS uses the AppKit renderer from `react-native-macos`.
 
-The catalog includes 67 component pages, 70 chart examples across seven families, 28 public blocks, six application examples and seven documentation pages covering Getting Started, Installation, Foundations, Branding, Colors, Typography and Typography rules. The Mac edition has a searchable documentation sidebar and live previews with their example source and supporting files. Both platforms use the shared light and dark palettes, Onest and IBM Plex Mono.
+The catalog includes 67 component pages, 70 chart examples across seven families, 28 public blocks, six application examples and six documentation pages covering Getting Started, Installation, Foundations, Colors, Typography and Typography rules. The Mac edition has a searchable documentation sidebar and live previews with their example source and supporting files. Both platforms use the shared light and dark palettes, Onest and IBM Plex Mono.
 
 ## Run locally
 
@@ -34,7 +34,11 @@ pnpm --filter @vega/native-catalog test:ios
 pnpm --filter @vega/native-catalog test:macos
 ```
 
+Run `pnpm --filter @vega/native-catalog check:catalog` on any platform to check generated sources and syntax colors. It decodes the same spans the app uses, checks both themes, and compares the displayed text with the source used for copying.
+
 The shared XCUITest suite drives the app on each platform. Open the resulting `.xcresult` under `out/<platform>/Logs/Test/` in Xcode to inspect the steps and their screenshots. Check VoiceOver navigation on a real iPhone and a Mac before signing off on assistive technology behavior.
+
+Run the Apple tests on both platforms after changing controls or article rendering. `testCalendarKeepsPreviousDatesReadable` selects several dates and revisits the first one. It checks selection state, the fill behind each day, and the contrast of the number. `testArticleCodeHighlightsSyntax` checks the expanded source and Usage pixels and switches themes. A passing preview comparison alone misses these states.
 
 The first macOS UI test run can prompt for authorization to automate the desktop. Approve the macOS prompt during the test run to let XCTest start.
 
@@ -53,7 +57,7 @@ python3 scripts/compare-pixels.py "$run"
 open "$run/index.html"
 ```
 
-Each row compares the first dark component preview with its mobile or desktop web reference. The 418 × 874 mobile web viewport accounts for the docs margins, giving both web and the 402 pt iPhone a 368 pt preview at 3×. The 1440 px desktop viewport and 1240 pt Mac window give both a 638 pt preview at 2×. The captures exclude navigation and preserve component padding and height differences. The report centers both images without scaling and highlights pixels where any RGB channel differs by more than 16. Use `--threshold 0` for exact comparisons. `results.json` includes exact counts at every threshold. Review the images for font rendering, changing content and animation timing before interpreting the scores. Open menus, interaction states and secondary examples need separate checks.
+Each row compares the first dark component preview with its mobile or desktop web reference. The 418 × 874 mobile web viewport accounts for the docs margins, giving both web and the 402 pt iPhone a 368 pt preview at 3×. The 1440 px desktop viewport and 1240 pt Mac window give both a 638 pt preview at 2×. The captures exclude navigation and preserve component padding and height differences. Before saving each preview, the iOS sweep also scrolls to Usage, compares its accessible text with the full snippet, and checks the rendered syntax colors. The report centers both images without scaling and highlights pixels where any RGB channel differs by more than 16. Use `--threshold 0` for exact comparisons. `results.json` includes exact counts at every threshold. Review the images for font rendering, changing content and animation timing before interpreting the scores. Open menus, interaction states and secondary examples need separate checks.
 
 To refresh individual native captures, append component slugs such as `radio-group badge` to either native command and rerun the comparison. Missing images, blank images and unequal preview widths fail the comparison. To audit the original page margins, pass `402` after the docs origin and run the comparison with `--allow-width-mismatch`.
 

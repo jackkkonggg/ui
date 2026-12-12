@@ -19,14 +19,11 @@ export function SiteHeader() {
             aria-label="Vega Design home"
             className="me-3 inline-flex h-11 shrink-0 items-center gap-2 rounded-sm whitespace-nowrap text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring sm:me-4 sm:gap-2.5"
           >
-            <span
-              aria-hidden="true"
-              className="inline-flex h-[11px] -skew-x-[14deg] gap-[1.5px] sm:h-[15px] sm:gap-0.5"
-            >
-              <span className="w-[3px] bg-current sm:w-1" />
-              <span className="w-[1.5px] bg-current" />
-            </span>
-            <span className="text-base font-bold tracking-[0.22em] sm:text-lg">
+            <span className="inline-flex items-baseline gap-2 text-base font-bold tracking-[0.22em] sm:gap-2.5 sm:text-lg">
+              <span
+                aria-hidden="true"
+                className="aspect-[51/24] h-[1cap] bg-current mask-[url(/ds.svg)] mask-contain mask-center mask-no-repeat"
+              />
               VEGA
             </span>
             <span className="border-s border-border ps-2 text-sm leading-none font-light tracking-[0.04em] text-muted-foreground sm:ps-2.5 sm:text-base">

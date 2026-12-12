@@ -1,19 +1,52 @@
+import type { Snippet, SourceFile } from "./code-runs"
 import pages from "./component-pages.json"
+import demos from "./demos/example-source.json"
 import source from "./native-source.json"
 
-export type SourceFile = { path: string; code: string }
-
-export const installCommand =
-  "pnpm add '@jackkkonggg/vega-native@workspace:*' react-native-svg@15.16.2"
-
-const components: Record<string, { files: string[]; usage: string }> =
+type FileEntry = Snippet & { path: string }
+const components: Record<string, { files: string[]; usage: Snippet }> =
   source.components
-const sourceFiles: Record<string, SourceFile> = source.files
+const files: Record<string, FileEntry> = source.files
+const fences: Record<string, Snippet> = source.fences
+const examples: Record<
+  string,
+  { path: string; sections: string[]; files: string[] }
+> = demos.examples
+const sections: Record<string, Snippet> = demos.sections
+const supportingFiles: Record<string, FileEntry> = demos.supportingFiles
+const tabs: Record<string, FileEntry> = demos.tabExamples
+
+export const installation = { ...source.installation, palette: source.palette }
+
+export function foundationCode(block: string) {
+  return { ...fences[block], palette: source.palette }
+}
 
 export function componentArticle(slug: string) {
   const page = pages.find((entry) => entry.slug === slug)!
-  const { files, usage } = components[slug]
-  return { ...page, usage, files: files.map((key) => sourceFiles[key]) }
+  const component = components[slug]
+  const { palette } = source
+  return {
+    ...page,
+    usage: { ...component.usage, palette },
+    files: component.files.map((id) => ({ ...files[id], palette })),
+  }
+}
+
+export function exampleFiles(name: string): SourceFile[] {
+  const { palette } = demos
+  if (Object.hasOwn(tabs, name)) return [{ ...tabs[name], palette }]
+  const example = examples[name]
+  const parts = example.sections.map((id) => sections[id])
+  return [
+    {
+      path: example.path,
+      code: parts.map((part) => part.code).join("\n\n"),
+      runs: parts.map((part) => part.runs).join("\n\n"),
+      palette,
+    },
+    ...example.files.map((id) => ({ ...supportingFiles[id], palette })),
+  ]
 }
 
 export function articleMarkdown(slug: string) {
@@ -24,9 +57,9 @@ export function articleMarkdown(slug: string) {
     "# " + title,
     description,
     "## Installation",
-    fenced("sh", installCommand),
+    fenced("sh", installation.code),
     "## Usage",
-    fenced("tsx", usage),
+    fenced("tsx", usage.code),
     "## Preview source",
     ...files.flatMap((file) => [
       "### " + file.path,

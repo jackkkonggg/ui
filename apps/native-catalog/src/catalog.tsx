@@ -45,7 +45,7 @@ import {
   Sidebar,
 } from "./catalog-navigation"
 import { CatalogSearch } from "./catalog-search"
-import { Branding, Colors, Example } from "./collections"
+import { Colors, Example } from "./collections"
 import { ComponentArticle } from "./component-article"
 import { ExampleFrame } from "./example-frame"
 import { ExampleViewport, useExampleViewport } from "./example-viewport"
@@ -76,13 +76,18 @@ function Brand({ onPress }: { onPress: () => void }) {
       testID="catalog-home"
       accessibilityLabel="Vega Design home"
       onPress={onPress}
-      style={{ paddingHorizontal: 0, gap: 10, minHeight: 44 }}
+      style={{ paddingHorizontal: 0, gap: 10, minHeight: 44, flexShrink: 1 }}
     >
       <Image
         accessible={false}
         resizeMode="contain"
-        source={require("./brand-wordmark.png")}
-        style={{ width: 80, height: 19, tintColor: p.foreground }}
+        source={require("./catalog-wordmark.png")}
+        style={{
+          width: 96,
+          height: 17,
+          flexShrink: 1,
+          tintColor: p.foreground,
+        }}
       />
       <View style={{ width: 1, height: 16, backgroundColor: p.border }} />
       <Text
@@ -121,13 +126,8 @@ function Content({ page, open }: { page: Page; open: (page: Page) => void }) {
             }
           />
         )
-      return page.slug === "typography" ? (
-        <Typography />
-      ) : page.slug === "colors" ? (
-        <Colors />
-      ) : (
-        <Branding />
-      )
+      if (page.slug === "typography") return <Typography />
+      return page.slug === "colors" ? <Colors /> : null
   }
 }
 

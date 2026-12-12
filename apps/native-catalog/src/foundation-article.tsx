@@ -4,6 +4,7 @@ import { radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
 import { CodeLine } from "./article-code"
+import { foundationCode } from "./article-source"
 import { foundationLink, type Page } from "./catalog-model"
 import documents from "./foundation-docs.json"
 
@@ -237,7 +238,7 @@ export function FoundationArticle({
             <CodeLine
               key={index}
               name={slug + "-snippet-" + (index + 1)}
-              text={block.split("\n").slice(1, -1).join("\n")}
+              snippet={foundationCode(block)}
             />
           )
         if (block.startsWith("<div "))

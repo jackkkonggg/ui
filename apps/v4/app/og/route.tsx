@@ -7,7 +7,7 @@ import { siteConfig } from "@/lib/config"
 const assets = Promise.all([
   readFile(join(process.cwd(), "app/og/Onest-Regular.ttf")),
   readFile(join(process.cwd(), "app/og/Onest-Bold.ttf")),
-  readFile(join(process.cwd(), "public/brand/vega-wordmark.svg"), "utf8").then(
+  readFile(join(process.cwd(), "public/ds.svg"), "utf8").then(
     (svg) =>
       "data:image/svg+xml;base64," +
       Buffer.from(svg.replaceAll("currentColor", "#fafafa")).toString("base64")
@@ -21,7 +21,7 @@ export async function GET(request: Request) {
   const description =
     searchParams.get("description")?.trim().slice(0, 360) ||
     siteConfig.description
-  const [regular, bold, wordmark] = await assets
+  const [regular, bold, mark] = await assets
 
   return new ImageResponse(
     (
@@ -46,7 +46,12 @@ export async function GET(request: Request) {
             borderBottom: "1px solid #35353a",
           }}
         >
-          <img alt="Vega" height={36} src={wordmark} />
+          <img alt="" width={68} height={32} src={mark} />
+          <span
+            style={{ fontSize: 44, fontWeight: 700, letterSpacing: "0.22em" }}
+          >
+            VEGA
+          </span>
           <span
             style={{
               paddingLeft: 22,

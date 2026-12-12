@@ -50,7 +50,6 @@ export const library: Record<Section, Page[]> = {
     ...Object.entries(foundationDocs).map(([slug, { title, description }]) => ({
       slug, title, description, group: "Getting started",
     })),
-    { slug: "branding", title: "Branding" },
     { slug: "colors", title: "Colors" },
     { slug: "typography", title: "Typography" },
   ]),
@@ -85,7 +84,7 @@ export const foundationPage = (slug: string) =>
   library.Foundations.find((item) => item.slug === slug)!
 
 export const gettingStarted = [
-  ...["overview", "installation", "theming", "branding", "typography", "typography-rules"].map(foundationPage),
+  ...["overview", "installation", "theming", "typography", "typography-rules"].map(foundationPage),
   library.Components.find((item) => item.slug === "form")!,
   foundationPage("colors"),
 ]

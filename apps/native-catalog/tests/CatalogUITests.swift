@@ -73,6 +73,71 @@ final class CatalogUITests: XCTestCase {
         XCTAssertEqual(start.frame.height, components.frame.height, accuracy: 0.5)
     }
 
+    private func openComponent(_ slug: String) {
+        #if os(macOS)
+        searchCatalog(slug)
+        #else
+        element("mobile-search").tap()
+        element("catalog-search-input").typeText(slug)
+        #endif
+        activate("entry-components-" + slug)
+    }
+
+    private func revealCode(_ id: String) -> XCUIElement {
+        let code = element(id)
+        XCTAssertTrue(code.exists, id)
+        let article = app.scrollViews.containing(.any, identifier: id).firstMatch
+        let viewport = article.frame
+        let margin = article.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.8))
+        for _ in 0..<8 {
+            if code.frame.minY + 48 <= viewport.maxY { break }
+            #if os(macOS)
+            margin.scroll(byDeltaX: 0, deltaY: -240)
+            #else
+            margin.press(forDuration: 0.1, thenDragTo: margin.withOffset(CGVector(dx: 0, dy: -300)),
+                         withVelocity: .slow, thenHoldForDuration: 0.2)
+            #endif
+        }
+        let top = code.frame.minY
+        XCTAssertGreaterThanOrEqual(top, viewport.minY, id)
+        XCTAssertLessThanOrEqual(top + 36, viewport.maxY, id)
+        return code
+    }
+
+    func testArticleCodeHighlightsSyntax() throws {
+        openComponent("calendar")
+        activate("view-native-source")
+        try assertHighlighted(revealCode("code-source"), "Calendar source")
+        activate("view-native-source")
+        try assertHighlighted(revealCode("code-usage"), "Calendar usage")
+        activate("catalog-theme")
+        defer { activate("catalog-theme") }
+        try assertHighlighted(revealCode("code-usage"), "Calendar usage after theme change")
+    }
+
+    func testCalendarKeepsPreviousDatesReadable() throws {
+        openComponent("calendar")
+        let days = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@", "day-"))
+        let cells = [9, 17, 23].map { days.element(boundBy: $0) }
+        XCTAssertTrue(cells[2].waitForExistence(timeout: 5))
+        for index in [0, 1, 2, 0] {
+            #if os(macOS)
+            cells[index].click()
+            #else
+            cells[index].tap()
+            #endif
+            let samples = try cells.map { try Pixels($0) }
+            for (i, cell) in cells.enumerated() {
+                let pixels = samples[i]
+                XCTAssertGreaterThan(pixels.contrast, 120, "Unreadable day number on \(cell.identifier)")
+                XCTAssertEqual(cell.isSelected, i == index, cell.identifier)
+                if i != index {
+                    XCTAssertGreaterThan(abs(pixels.background - samples[index].background), 120, "Stale selection on \(cell.identifier)")
+                }
+            }
+        }
+    }
+
     #if os(macOS)
     func testSidebarSettingsAndGalleryBackHistory() {
         func title(_ title: String) -> XCUIElement {
@@ -345,6 +410,7 @@ final class CatalogUITests: XCTestCase {
         struct Capture: Decodable {
             let output: URL
             let slugs: [String]
+            let usage: [String: String]
         }
         let capture = try JSONDecoder().decode(Capture.self, from: Data(contentsOf: request))
         let screen = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
@@ -377,6 +443,9 @@ final class CatalogUITests: XCTestCase {
             XCTAssertEqual(CGFloat(pixels.width), (bounds.width * scale).rounded(), accuracy: 1, slug)
             XCTAssertEqual(CGFloat(pixels.height), (bounds.height * scale).rounded(), accuracy: 1, slug)
             let output = capture.output.appendingPathComponent(slug + ".png")
+            let usage = revealCode("code-usage")
+            XCTAssertEqual(usage.label, capture.usage[slug], "Incorrect Usage text for \(slug)")
+            try assertHighlighted(usage, slug + " usage")
             try image.write(to: output, options: .atomic)
             print("Captured \(slug) \(bounds) on \(app.frame) @\(scale)x")
         }
@@ -705,4 +774,49 @@ final class CatalogUITests: XCTestCase {
         XCTAssertTrue((language.value as? String)?.contains(expectedLanguage) == true)
         snapshot("Settings after relaunch")
     }
+}
+
+private struct Pixels {
+    let contrast: Int
+    let background: Int
+    let warm: Int
+    let cool: Int
+
+    init(_ element: XCUIElement) throws {
+        let screenshot = element.screenshot()
+        #if os(macOS)
+        let image = try XCTUnwrap(screenshot.image.cgImage(forProposedRect: nil, context: nil, hints: nil))
+        #else
+        let image = try XCTUnwrap(screenshot.image.cgImage)
+        #endif
+        let w = image.width, h = image.height
+        let context = try XCTUnwrap(CGContext(data: nil, width: w, height: h,
+            bitsPerComponent: 8, bytesPerRow: w * 4, space: CGColorSpaceCreateDeviceRGB(),
+            bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.draw(image, in: CGRect(x: 0, y: 0, width: w, height: h))
+        let bytes = try XCTUnwrap(context.data).assumingMemoryBound(to: UInt8.self)
+        var low = 255, high = 0, red = 0, blue = 0
+        for y in 0..<h {
+            for x in 0..<w {
+                let offset = (y * w + x) * 4
+                let r = Int(bytes[offset]), b = Int(bytes[offset + 2])
+                if r - b > 38 { red += 1 }
+                if b - r > 38 { blue += 1 }
+                if x >= w / 4 && x < 3 * w / 4 && y >= h / 4 && y < 3 * h / 4 {
+                    low = min(low, r)
+                    high = max(high, r)
+                }
+            }
+        }
+        contrast = high - low
+        background = Int(bytes[(h / 2 * w + w / 8) * 4])
+        warm = red
+        cool = blue
+    }
+}
+
+private func assertHighlighted(_ code: XCUIElement, _ name: String) throws {
+    let pixels = try Pixels(code)
+    XCTAssertGreaterThan(pixels.warm, 10, "Missing keyword color in \(name)")
+    XCTAssertGreaterThan(pixels.cool, 10, "Missing string color in \(name)")
 }

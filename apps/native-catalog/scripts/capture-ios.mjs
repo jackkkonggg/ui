@@ -9,6 +9,7 @@ import {
 import { resolve } from "node:path"
 import { pathToFileURL } from "node:url"
 
+import source from "../src/native-source.json" with { type: "json" }
 import { buildCatalog, iPhone } from "./apple-environment.mjs"
 
 const [directory, ...requested] = process.argv.slice(2)
@@ -33,7 +34,13 @@ mkdirSync(output, { recursive: true })
 mkdirSync(derivedData, { recursive: true })
 writeFileSync(
   request,
-  JSON.stringify({ output: pathToFileURL(output), slugs }),
+  JSON.stringify({
+    output: pathToFileURL(output),
+    slugs,
+    usage: Object.fromEntries(
+      slugs.map((slug) => [slug, source.components[slug].usage.code])
+    ),
+  }),
   { flag: "wx" }
 )
 let started

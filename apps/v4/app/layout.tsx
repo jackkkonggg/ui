@@ -29,18 +29,7 @@ export const metadata: Metadata = {
       { url: "/favicon.ico", sizes: "16x16 32x32 48x48 64x64" },
       { url: "/favicon-16x16.png", sizes: "16x16", type: "image/png" },
       { url: "/favicon-32x32.png", sizes: "32x32", type: "image/png" },
-      {
-        url: "/brand/vega-icon-light.svg",
-        type: "image/svg+xml",
-        sizes: "any",
-        media: "(prefers-color-scheme: light)",
-      },
-      {
-        url: "/brand/vega-icon.svg",
-        type: "image/svg+xml",
-        sizes: "any",
-        media: "(prefers-color-scheme: dark)",
-      },
+      { url: "/icon.svg", type: "image/svg+xml", sizes: "any" },
     ],
     apple: {
       url: "/apple-touch-icon.png",

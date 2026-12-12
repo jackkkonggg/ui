@@ -2,7 +2,7 @@ import { useState } from "react"
 import { Action, CodeBlock, Text, usePalette } from "@jackkkonggg/vega-native"
 import { Clipboard, View } from "react-native"
 
-import { installCommand } from "./article-source"
+import { installation } from "./article-source"
 import { Glyph } from "./galleries/glyph"
 
 const sample = `import { Button, OverlayHost } from "@jackkkonggg/vega-native"
@@ -34,7 +34,7 @@ export function Installation({ openButton }: { openButton: () => void }) {
         </Text>
         <CodeBlock
           language="Terminal · workspace app"
-          code={installCommand + "\ncd ios && pod install"}
+          code={installation.code + "\ncd ios && pod install"}
         />
       </View>
       <View style={{ gap: 8 }}>

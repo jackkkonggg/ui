@@ -1,8 +1,16 @@
 import { useEffect, useState } from "react"
-import { Action, ChoiceMark, ScrollFadeView, Text, usePalette } from "@jackkkonggg/vega-native"
+import {
+  Action,
+  ChoiceMark,
+  ScrollFadeView,
+  Text,
+  usePalette,
+} from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import { Clipboard, View } from "react-native"
 
+import type { HighlightedCode } from "./code-runs"
+import { CodeSyntax } from "./code-syntax"
 import { Glyph } from "./galleries/glyph"
 
 export function CopyGlyph({
@@ -60,7 +68,13 @@ export function CopyButton({ text, name }: { text: string; name: string }) {
   )
 }
 
-export function CodeLine({ text, name }: { text: string; name: string }) {
+export function CodeLine({
+  snippet,
+  name,
+}: {
+  snippet: HighlightedCode
+  name: string
+}) {
   const p = usePalette()
   return (
     <View
@@ -75,16 +89,22 @@ export function CodeLine({ text, name }: { text: string; name: string }) {
         borderRadius: radii.lg,
       }}
     >
-      <ScrollFadeView fadeStart={false} fadeEnd={false} horizontal style={{ flex: 1 }}>
+      <ScrollFadeView
+        fadeStart={false}
+        fadeEnd={false}
+        horizontal
+        style={{ flex: 1 }}
+      >
         <Text
+          testID={"code-" + name}
           selectable
           type="metadata"
           style={{ fontSize: 13, lineHeight: 21 }}
         >
-          {text}
+          <CodeSyntax {...snippet} />
         </Text>
       </ScrollFadeView>
-      <CopyButton text={text} name={name} />
+      <CopyButton text={snippet.code} name={name} />
     </View>
   )
 }

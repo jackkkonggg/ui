@@ -10,5 +10,9 @@
     "skipLibCheck": true,
     "types": ["node", "react"]
   },
-  "include": ["./**/*.tsx", "../../../packages/vega-native/src"]
+  "include": [
+    "./**/*.tsx",
+    "../scripts/check-article-code.ts",
+    "../../../packages/vega-native/src"
+  ]
 }

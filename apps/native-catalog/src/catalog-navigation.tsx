@@ -22,8 +22,7 @@ export const indexCopy = {
   Blocks:
     "Browse page layouts for dashboards, authentication, sidebars, and settings.",
   Examples: "Try complete workflows built with Vega components.",
-  Foundations:
-    "The brand, color system, and typography shared across Vega products.",
+  Foundations: "The color system and typography shared across Vega products.",
 }
 
 export function Directory({

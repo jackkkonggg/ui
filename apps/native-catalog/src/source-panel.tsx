@@ -9,7 +9,8 @@ import { radii } from "@jackkkonggg/vega-tokens"
 import { ScrollView, StyleSheet, View } from "react-native"
 
 import { CopyButton } from "./article-code"
-import type { SourceFile } from "./article-source"
+import { previewLines, type SourceFile } from "./code-runs"
+import { CodeSyntax } from "./code-syntax"
 
 export function SourcePanel({
   files,
@@ -21,8 +22,7 @@ export function SourcePanel({
   const p = usePalette()
   const [expanded, expand] = useState(false)
   const [selected, select] = useState(0)
-  const { code } = files[selected]
-  const lines = files[0].code.trimStart().split("\n").slice(0, 3)
+  const file = files[expanded ? selected : 0]
   return (
     <View
       style={{
@@ -98,10 +98,11 @@ export function SourcePanel({
           >
             <Text
               type="metadata"
+              testID={"code-" + name}
               selectable
               style={{ fontSize: 13, lineHeight: 22 }}
             >
-              {code.trimEnd()}
+              <CodeSyntax {...file} />
             </Text>
           </ScrollFadeView>
         </ScrollView>
@@ -118,7 +119,7 @@ export function SourcePanel({
             paddingTop: 15,
           }}
         >
-          {lines.map((line, i) => (
+          {previewLines(file).map((line, i) => (
             <View
               key={i}
               style={{
@@ -146,7 +147,7 @@ export function SourcePanel({
                 numberOfLines={1}
                 style={{ color: p.foreground, lineHeight: 25 }}
               >
-                {line}
+                <CodeSyntax {...line} />
               </Text>
             </View>
           ))}
@@ -184,11 +185,7 @@ export function SourcePanel({
         </Action>
       </View>
       <View style={{ position: "absolute", right: 9, top: 9 }}>
-        <CopyButton
-          key={expanded ? files[selected].path : files[0].path}
-          text={expanded ? code : files[0].code}
-          name={name}
-        />
+        <CopyButton key={file.path} text={file.code} name={name} />
       </View>
     </View>
   )

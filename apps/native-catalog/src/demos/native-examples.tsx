@@ -4,7 +4,7 @@ import { radii } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View } from "react-native"
 
 import { previewLayout } from "../article-layout"
-import type { SourceFile } from "../article-source"
+import { exampleFiles } from "../article-source"
 import type { Page } from "../catalog-model"
 import { ExampleNavigation } from "../example-navigation"
 import { DeferredExample } from "../example-viewport"
@@ -17,7 +17,6 @@ import { controlExamples } from "./control-examples"
 import { dateExamples } from "./date-examples"
 import { displayExamples } from "./display-examples"
 import articles from "./example-sections.json"
-import source from "./example-source.json"
 import { fieldExamples } from "./field-examples"
 import { galleryExamples } from "./gallery-registry"
 import { groupExamples } from "./group-examples"
@@ -69,21 +68,6 @@ const nativeProse: Record<string, string> = {
   "switch-choice-card": "The entire card toggles the switch.",
   "radio-group-choice-card": "Select a plan by pressing anywhere on its card.",
 }
-const examples: Record<
-  string,
-  { path: string; sections: string[]; files: string[] }
-> = source.examples
-const sourceSections: Record<string, string> = source.sourceSections
-const supportingFiles: Record<string, SourceFile> = source.supportingFiles
-
-function exampleFiles(name: string): SourceFile[] {
-  const { path, sections, files } = examples[name]
-  return [
-    { path, code: sections.map((id) => sourceSections[id]).join("\n\n") },
-    ...files.map((id) => supportingFiles[id]),
-  ]
-}
-
 function Description({ text }: { text: string }) {
   const p = usePalette()
   return (

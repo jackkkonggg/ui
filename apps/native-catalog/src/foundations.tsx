@@ -1,7 +1,6 @@
 import React, { useState } from "react"
 import {
   Accordion,
-  Button,
   nativeTextStyle,
   Panel,
   Select,
@@ -20,11 +19,9 @@ import {
   type ColorRole,
   type TypeRole,
 } from "@jackkkonggg/vega-tokens"
-import { Image, StyleSheet, useColorScheme, View } from "react-native"
-import { SvgXml } from "react-native-svg"
+import { StyleSheet, useColorScheme, View } from "react-native"
 
 import fixtures from "./foundation-fixtures.json"
-import { exportText } from "./galleries/export-text"
 
 function Note({ children }: { children: React.ReactNode }) {
   const p = usePalette()
@@ -314,155 +311,6 @@ export function Typography() {
   )
 }
 
-export function Branding() {
-  const p = usePalette(),
-    [notice, tell] = useState(""),
-    [width, resize] = useState(0)
-  function asset(name: keyof typeof fixtures.brand, label: string) {
-    return (
-      <Button
-        size="sm"
-        variant="outline"
-        onPress={async () => {
-          try {
-            await exportText(fixtures.brand[name], "vega-" + name + ".svg")
-            tell("")
-          } catch {
-            tell("Couldn’t export the SVG. Try again.")
-          }
-        }}
-      >
-        {label}
-      </Button>
-    )
-  }
-  return (
-    <View
-      style={[styles.sections, { gap: width >= 625 ? 32 : 20 }]}
-      onLayout={(event) => resize(event.nativeEvent.layout.width)}
-    >
-      <Text style={{ color: p["muted-foreground"], maxWidth: 640 }}>
-        Vega’s wordmark, aperture mark, and app icons. Download the original
-        artwork for use on light and dark surfaces.
-      </Text>
-      <Panel style={{ padding: 0, gap: 0, overflow: "hidden" }}>
-        <View style={styles.split}>
-          {[
-            { name: "On dark", bg: "#18181b", fg: "#fafafa" },
-            { name: "On light", bg: "#f4f4f5", fg: "#18181b" },
-          ].map(({ name, bg, fg }) => (
-            <View
-              key={name}
-              style={[
-                styles.brandTile,
-                {
-                  backgroundColor: bg,
-                  minHeight: width >= 860 ? 256 : width >= 560 ? 224 : 160,
-                },
-              ]}
-            >
-              <Image
-                accessible
-                accessibilityLabel={"Vega wordmark " + name.toLowerCase()}
-                resizeMode="contain"
-                source={require("./brand-wordmark.png")}
-                style={{
-                  width: "80%",
-                  maxWidth: 288,
-                  height: 64,
-                  tintColor: fg,
-                }}
-              />
-              <View style={{ position: "absolute", left: 16, bottom: 12 }}>
-                <Text type="tag" style={{ color: fg }}>
-                  {name}
-                </Text>
-              </View>
-            </View>
-          ))}
-        </View>
-        <View
-          style={[
-            styles.inset,
-            { borderColor: p.border, borderTopWidth: StyleSheet.hairlineWidth },
-          ]}
-        >
-          <View
-            style={{
-              flexDirection: "row",
-              alignItems: "center",
-              flexWrap: "wrap",
-              gap: 16,
-              justifyContent: "space-between",
-            }}
-          >
-            <View style={{ gap: 4, flexGrow: 1, flexBasis: 270, minWidth: 0 }}>
-              <Text accessibilityRole="header" type="heading">
-                Wordmark
-              </Text>
-              <Note>
-                The aperture sits beside VEGA, set in uppercase Onest Bold (700)
-                with 0.22em letter spacing. The SVG includes the letter
-                outlines.
-              </Note>
-            </View>
-            {asset("wordmark", "Wordmark SVG")}
-          </View>
-        </View>
-      </Panel>
-      <View style={styles.cards}>
-        <Panel style={styles.assetCard}>
-          <SvgXml
-            accessibilityLabel="Aperture mark"
-            xml={fixtures.brand.mark.replaceAll("currentColor", p.foreground)}
-            width={43}
-            height={56}
-          />
-          <Text type="heading">Aperture mark</Text>
-          <Note>
-            Two bars lean 14° from vertical, like a projector beam through a
-            curtain. Use the mark on its own where space is tight.
-          </Note>
-          {asset("mark", "Mark SVG")}
-        </Panel>
-        <Panel style={styles.assetCard}>
-          <View style={{ flexDirection: "row", gap: 8 }}>
-            {(["icon", "icon-light"] as const).map((key) => (
-              <View
-                key={key}
-                style={{ borderRadius: radii.lg, overflow: "hidden" }}
-              >
-                <SvgXml
-                  xml={fixtures.brand[key]}
-                  accessibilityLabel={
-                    key === "icon" ? "Dark app icon" : "Light app icon"
-                  }
-                  width={56}
-                  height={56}
-                />
-              </View>
-            ))}
-          </View>
-          <Text type="heading">App icons</Text>
-          <Note>
-            The square icon keeps the aperture legible in browser tabs,
-            bookmarks, and home screens. Each SVG includes its background.
-          </Note>
-          <View style={{ flexDirection: "row", gap: 8, flexWrap: "wrap" }}>
-            {asset("icon", "Dark icon SVG")}
-            {asset("icon-light", "Light icon SVG")}
-          </View>
-        </Panel>
-      </View>
-      {!!notice && (
-        <Text type="body-sm" accessibilityLiveRegion="polite">
-          {notice}
-        </Text>
-      )}
-    </View>
-  )
-}
-
 const colorGroups: { name: string; includes: (role: ColorRole) => boolean }[] =
   [
     {
@@ -602,15 +450,5 @@ const styles = StyleSheet.create({
   },
   metric: { width: "22%", minWidth: 65, gap: 2 },
   playground: { minHeight: 90, justifyContent: "center" },
-  split: { flexDirection: "row", flexWrap: "wrap" },
-  brandTile: {
-    flexGrow: 1,
-    flexBasis: 240,
-    minHeight: 172,
-    justifyContent: "center",
-    alignItems: "center",
-  },
-  inset: { padding: 20, gap: 6 },
   cards: { flexDirection: "row", flexWrap: "wrap", gap: 12 },
-  assetCard: { flexGrow: 1, flexBasis: 240, minWidth: 0 },
 })

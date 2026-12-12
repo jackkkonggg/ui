@@ -1,36 +1,12 @@
 import assert from "node:assert/strict"
 import { readFileSync } from "node:fs"
-import { createRequire } from "node:module"
-import { pathToFileURL } from "node:url"
 import ts from "typescript"
 
 import { syncJson } from "./catalog-artifact.mjs"
-import { exampleIds, exampleSource, literal, web } from "./web-catalog.mjs"
+import { highlighter, tokens } from "./code-highlighter.mjs"
+import { exampleIds, exampleSource, literal } from "./web-catalog.mjs"
 
-const requireWeb = createRequire(new URL("package.json", web))
-const { createHighlighter } = await import(
-  pathToFileURL(requireWeb.resolve("shiki"))
-)
-const highlighter = await createHighlighter({
-  themes: ["github-light", "github-dark"],
-  langs: ["typescript", "tsx", "css", "python", "json", "shellscript"],
-})
 const ids = exampleIds("code-block")
-function tokens(input, language) {
-  return highlighter
-    .codeToTokens(input, {
-      lang: language,
-      themes: { light: "github-light", dark: "github-dark" },
-      defaultColor: false,
-    })
-    .tokens.map((line) =>
-      line.map((token) => [
-        token.content,
-        token.htmlStyle?.["--shiki-light"],
-        token.htmlStyle?.["--shiki-dark"],
-      ])
-    )
-}
 const samples = {}
 for (const id of ids) {
   const ast = exampleSource("code-block-" + id)

@@ -12,7 +12,7 @@ pnpm registry:build
 pnpm dev
 ```
 
-Open [the docs](http://localhost:3000/docs), [charts](http://localhost:3000/charts), [blocks](http://localhost:3000/blocks), [examples](http://localhost:3000/examples), or the [v2 plan](http://localhost:3000/v2-plan.html). Visit [Branding](http://localhost:3000/branding) for the Vega artwork. See [Typography](http://localhost:3000/typography) for the web type scale and [Foundations](http://localhost:3000/docs/theming) for the 4px detail, 6px control, and 8px panel corners.
+Open [the docs](http://localhost:3000/docs), [charts](http://localhost:3000/charts), [blocks](http://localhost:3000/blocks), [examples](http://localhost:3000/examples), or the [v2 plan](http://localhost:3000/v2-plan.html). See [Typography](http://localhost:3000/typography) for the web type scale and [Foundations](http://localhost:3000/docs/theming) for the 4px detail, 6px control, and 8px panel corners.
 
 Set `NEXT_PUBLIC_APP_URL` to the public site origin before building and starting a deployment. The sitemap, canonical URLs, and social previews share this origin.
 

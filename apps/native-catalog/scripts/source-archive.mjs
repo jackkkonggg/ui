@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs"
 import { relative } from "node:path"
 
+import { highlight } from "./code-highlighter.mjs"
 import { excerpt } from "./demo-source.mjs"
 
 export function createSourceArchive(directory, formatJson) {
@@ -22,7 +23,12 @@ export function createSourceArchive(directory, formatJson) {
           ? { code: formatJson(readFileSync(path, "utf8")), dependencies: [] }
           : await excerpt(path, names, Boolean(slug))
         cache.set(id, result)
-        files[id] = { path: file, code: result.code }
+        const language = path.endsWith(".json")
+          ? "json"
+          : path.endsWith(".ts")
+            ? "typescript"
+            : "tsx"
+        files[id] = { path: file, ...highlight(result.code, language) }
       }
       ids.set(path, id)
       for (const [child, required] of result.dependencies) {

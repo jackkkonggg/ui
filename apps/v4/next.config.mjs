@@ -61,6 +61,7 @@ const nextConfig = {
         ["/docs/new", "/docs/installation"],
         ["/themes", "/docs/theming"],
         ["/colors", "/docs/theming"],
+        ["/branding", "/docs/theming"],
         ["/docs/dark-mode/:path*", "/docs/theming"],
         ["/typeset", "/typography"],
         ["/docs/typeset", "/typography"],

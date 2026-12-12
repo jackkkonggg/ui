@@ -10,7 +10,7 @@
     "test:ios": "node scripts/apple.mjs ios test",
     "test:macos": "node scripts/apple.mjs macos test",
     "sync:catalog": "node scripts/sync-catalog.mjs",
-    "check:catalog": "node scripts/sync-catalog.mjs --check"
+    "check:catalog": "node scripts/sync-catalog.mjs --check && node --import tsx scripts/check-article-code.ts"
   },
   "dependencies": {
     "@babel/runtime": "7.29.17",

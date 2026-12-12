@@ -79,12 +79,6 @@ const foundations = {
   roleNames: Object.fromEntries(
     design.roles.map(({ name, webName }) => [name, webName])
   ),
-  brand: Object.fromEntries(
-    ["mark", "icon", "icon-light", "wordmark"].map((name) => [
-      name,
-      read("public/brand/vega-" + name + ".svg").trim(),
-    ])
-  ),
 }
 const targets = {
   "component-pages": componentPages,

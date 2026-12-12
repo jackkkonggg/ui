@@ -7,7 +7,7 @@ import { Dashboard } from "./galleries/dashboard"
 import { Tasks } from "./galleries/tasks"
 import { Playground } from "./playground"
 
-export { Branding, Colors } from "./foundations"
+export { Colors } from "./foundations"
 
 export function Example({ slug }: { slug: string }) {
   if (slug === "dashboard") return <Dashboard example />

@@ -8,10 +8,7 @@ export function SiteFooter() {
       <div className="container-wrapper px-4 xl:px-6">
         <div className="flex h-(--footer-height) items-center justify-between">
           <div className="w-full px-1 text-center text-xs leading-loose text-muted-foreground sm:text-sm">
-            <Link
-              href="/branding"
-              className="font-medium underline underline-offset-4"
-            >
+            <Link href="/" className="font-medium underline underline-offset-4">
               {siteConfig.name}
             </Link>{" "}
             is based on{" "}

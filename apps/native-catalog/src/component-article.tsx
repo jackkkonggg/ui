@@ -6,7 +6,7 @@ import { useWindowDimensions, View } from "react-native"
 import { CodeLine } from "./article-code"
 import { previewContent, previewLayout } from "./article-layout"
 import { ArticleNote } from "./article-notes"
-import { componentArticle, installCommand } from "./article-source"
+import { componentArticle, installation } from "./article-source"
 import { library, type Page } from "./catalog-model"
 import { componentDemos } from "./component-demos"
 import { LanguagePicker } from "./demos/display"
@@ -102,7 +102,7 @@ export function ComponentArticle({
           ))}
         </View>
         {method === "Command" ? (
-          <CodeLine text={installCommand} name="installation" />
+          <CodeLine snippet={installation} name="installation" />
         ) : (
           <>
             <Text type="body-sm">
@@ -127,7 +127,7 @@ export function ComponentArticle({
       </View>
       <View style={{ gap: 12 }}>
         <ArticleHeading>Usage</ArticleHeading>
-        <CodeLine text={usage} name="usage" />
+        <CodeLine snippet={usage} name="usage" />
       </View>
       {slug === "tabs" && (
         <View style={{ gap: 16 }}>

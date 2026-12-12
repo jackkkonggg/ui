@@ -30,7 +30,7 @@ export function checkSourceExamples(directory, components, files) {
         writeFileSync(file, code)
       }
       const example = join(root, "Usage.tsx")
-      writeFileSync(example, usage)
+      writeFileSync(example, usage.code)
       entries.push(join(root, files[documents[0]].path), example)
     }
     const program = ts.createProgram(entries, {

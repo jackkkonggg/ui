@@ -4,8 +4,10 @@ import { resolve } from "node:path"
 import { fileURLToPath } from "node:url"
 import ts from "typescript"
 
+import documents from "../src/foundation-docs.json" with { type: "json" }
 import { checkOnly, syncJson } from "./catalog-artifact.mjs"
 import { checkSourceExamples } from "./check-source-examples.mjs"
+import { highlight, highlighter, palette } from "./code-highlighter.mjs"
 import { excerpt, previewEntries } from "./demo-source.mjs"
 import { createSourceArchive } from "./source-archive.mjs"
 
@@ -85,9 +87,25 @@ for (const { slug } of pages) {
     files.some((id) => element.test(archive.files[id].code)),
     `The live ${slug} preview must render ${expected}`
   )
-  components[slug] = { name, files, usage: usage.code }
+  components[slug] = { name, files, usage: highlight(usage.code) }
 }
+const installCommand =
+  "pnpm add '@jackkkonggg/vega-native@workspace:*' react-native-svg@15.16.2"
+
+const fences = {}
+for (const { blocks } of Object.values(documents)) {
+  for (const block of blocks) {
+    if (!block.startsWith("```")) continue
+    const lines = block.split("\n")
+    fences[block] = highlight(lines.slice(1, -1).join("\n"), lines[0].slice(3))
+  }
+}
+const installation = highlight(installCommand, "shellscript")
+highlighter.dispose()
 syncJson(resolve(directory, "native-source.json"), {
+  palette,
+  installation,
+  fences,
   components,
   files: archive.files,
 })

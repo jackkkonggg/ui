@@ -10,7 +10,7 @@
       "## Browse the catalog",
       "- [Components](/docs/components) has individual controls with interactive previews, source, and usage examples.\n- [Blocks](/blocks) has complete interfaces, including the Settings form and Dashboard.\n- [Charts](/charts/area) has chart previews and source grouped by chart type.",
       "## Use the Vega theme",
-      "[Foundations](/docs/theming) explains the colors, fonts, icons, and corner sizes used across the catalog. Open [Typography](/typography) to preview Vega’s text styles and change Onest’s letterforms and digits. Visit [Branding](/branding) to download the Vega wordmark, aperture mark, and app icons."
+      "[Foundations](/docs/theming) explains the colors, fonts, icons, and corner sizes used across the catalog. Open [Typography](/typography) to preview Vega’s text styles and change Onest’s letterforms and digits."
     ]
   },
   "theming": {
@@ -47,7 +47,7 @@
       "| What you’re showing | Web role | Example |\n| --- | --- | --- |\n| A hero, page, section, or panel title | `display`, `page-title`, `section-title`, or `panel-title` | Library |\n| A mid-page heading or a title on a card | `heading` or `card-title` | Recently played |\n| An introduction, description, hint, or compact card detail | `body`, `body-sm`, `caption`, or `card-meta` | Your download is ready. |\n| A group, field, compact column label, or key | `section-label`, `label`, `label-sm`, or `key` | Runtime |\n| A measurement or code | `metadata` | 2h 46min |\n| A format or short state in a line | `reading` | Stereo |\n| A short stamp on artwork, a row, or a badge | `tag` | On dark |\n| A headline figure or a prominent episode number | `stat`, `numeral`, or `numeral-lg` | 04 |",
       "Choose the heading role for its place in the hierarchy. Give a page one hero or page title and place counts, time windows, or status details beside or below it. Use a sentence-case label to introduce a group of fields. Emphasize body copy with a weight step at the same size, such as `body-strong` or `label-strong`.",
       "## Capitals and measurements",
-      "Write words in sentence case. The `reading` role draws inline words in capitals. The smaller `tag` role does the same for stamps, including the labels on the [Branding page](/branding). Keep the written case of digits and units in `metadata`, such as `1080p`, `12 ms`, and `S01E04`.",
+      "Write words in sentence case. The `reading` role draws inline words in capitals. The smaller `tag` role does the same for stamps. Keep the written case of digits and units in `metadata`, such as `1080p`, `12 ms`, and `S01E04`.",
       "<div data-not-typeset className=\"flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-lg border bg-card px-4 py-3\">\n  <span data-vega-type=\"tag\">On dark</span>\n  <span data-vega-type=\"reading\">Stereo</span>\n  <span data-vega-type=\"metadata\">2h 46min</span>\n</div>",
       "Apply the role to its semantic element. A caption stamped on artwork uses the same markup as the logo specimens.",
       "```tsx\n<figcaption data-vega-type=\"tag\">On dark</figcaption>\n```",

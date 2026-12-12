@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 64 64">
+  <title>Vega Design System · DS Link · Open</title>
+  <style>
+    @media (prefers-color-scheme: dark) {
+      g { fill: #f5f5f5; }
+    }
+  </style>
+  <g fill="#171719" fill-rule="evenodd" transform="translate(32 32) scale(0.78168210) skewX(-12) translate(-31.75 -32)">
+    <path d="M9 20H22C29 20 33 25 33 32S29 44 22 44H9V29H15V38.5H22C25.5 38.5 27.5 36 27.5 32S25.5 25.5 22 25.5H9Z"/>
+    <path d="M54.5 20H38.5A7.3125 7.3125 0 0 0 38.5 34.625H46.5A2.0625 2.0625 0 0 1 46.5 38.75H34.5L30 44H46.5A7.3125 7.3125 0 0 0 46.5 29.375H38.5A2.0625 2.0625 0 0 1 38.5 25.25H54.5Z"/>
+  </g>
+</svg>

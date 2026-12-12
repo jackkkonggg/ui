@@ -434,6 +434,9 @@ export function Calendar({
                       focusDate(day)
                       onValueChange(day)
                     }}
+                    restingBackgroundColor={
+                      !within && day === today ? palette.accent : undefined
+                    }
                     style={{
                       ...styles.day,
                       ...(daySize && { minHeight: daySize }),
@@ -442,15 +445,21 @@ export function Calendar({
                         minHeight: 48,
                         gap: 0,
                       }),
-                      ...(selected
-                        ? { backgroundColor: palette.primary }
-                        : within
-                          ? { borderRadius: 0, ...rangeCorners }
-                          : day === today
-                            ? { backgroundColor: palette.accent }
-                            : {}),
+                      ...(within &&
+                        !selected && { borderRadius: 0, ...rangeCorners }),
                     }}
                   >
+                    {selected && (
+                      <View
+                        pointerEvents="none"
+                        style={{
+                          position: "absolute",
+                          inset: -1,
+                          borderRadius: radii.md,
+                          backgroundColor: palette.primary,
+                        }}
+                      />
+                    )}
                     <Text
                       type="body-sm"
                       accessible={false}
