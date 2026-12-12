@@ -1,0 +1,5 @@
+credentials-file: /etc/cloudflared/credentials.json
+ingress:
+  - hostname: ui.jackkkonggg.xyz
+    service: http://web:3000
+  - service: http_status:404

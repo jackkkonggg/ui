@@ -1,0 +1,35 @@
+name: vega-ui
+services:
+  web:
+    image: ${VEGA_UI_IMAGE:?Set the locally loaded release image}
+    pull_policy: never
+    restart: unless-stopped
+    init: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    environment:
+      NEXT_PUBLIC_APP_URL: https://ui.jackkkonggg.xyz
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/').then(r => process.exit(r.ok ? 0 : 1)).catch(() => process.exit(1))"]
+      interval: 30s
+      timeout: 8s
+      start_period: 20s
+      retries: 3
+    logging:
+      driver: local
+  tunnel:
+    image: cloudflare/cloudflared:2026.12.0@sha256:cfe98613e211b393c5dd7dfd7adc4d302a16d87d7601b5f193edf343cc1e0254
+    restart: unless-stopped
+    user: "65532:65532"
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    depends_on:
+      web:
+        condition: service_healthy
+    command: ["tunnel", "--no-autoupdate", "--config", "/etc/cloudflared/config.yml", "run", "${VEGA_UI_TUNNEL_ID:?Set the named tunnel ID}"]
+    volumes:
+      - ./cloudflared.yml:/etc/cloudflared/config.yml:ro
+      - /etc/vega-ui/tunnel.json:/etc/cloudflared/credentials.json:ro
+    logging:
+      driver: local

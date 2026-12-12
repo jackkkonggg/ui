@@ -13,6 +13,7 @@ if (
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  ...(process.env.VEGA_STANDALONE === "1" && { output: "standalone" }),
   devIndicators: false,
   allowedDevOrigins: process.env.VEGA_DEV_HOST
     ? [process.env.VEGA_DEV_HOST]
