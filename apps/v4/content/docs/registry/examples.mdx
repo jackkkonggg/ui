@@ -1009,18 +1009,18 @@ Here's an example of a registry item that installs custom Cursor rules for _pyth
 }
 ```
 
-Here's another example for installing a custom ESLint config:
+Here's another example for installing a custom Oxlint config:
 
-```json title=".eslintrc.json" showLineNumbers {9}
+```json title=".oxlintrc.json" showLineNumbers {9}
 {
   "$schema": "https://ui.shadcn.com/schema/registry-item.json",
-  "name": "my-eslint-config",
+  "name": "my-oxlint-config",
   "type": "registry:item",
   "files": [
     {
-      "path": "/path/to/your/registry/default/custom-eslint.json",
+      "path": "/path/to/your/registry/default/custom-oxlint.json",
       "type": "registry:file",
-      "target": "~/.eslintrc.json",
+      "target": "~/.oxlintrc.json",
       "content": "..."
     }
   ]

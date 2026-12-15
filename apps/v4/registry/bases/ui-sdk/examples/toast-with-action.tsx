@@ -1,7 +1,7 @@
 "use client"
 
-import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
+import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 export default function ToastWithAction() {
   return (

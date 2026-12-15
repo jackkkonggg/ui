@@ -98,7 +98,7 @@ export function ReportBug() {
         </FieldGroup>
       </CardContent>
       <CardFooter>
-        <Field orientation="horizontal" className="justify-end ">
+        <Field orientation="horizontal" className="justify-end">
           <Button variant="outline" className="">
             Attach File
           </Button>

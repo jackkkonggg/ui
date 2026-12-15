@@ -1,13 +1,7 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
-import {
-  Animated,
-  Easing,
-  Platform,
-  useWindowDimensions,
-  View,
-} from "react-native"
+import { Animated, Easing, useWindowDimensions, View } from "react-native"
 
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, Hint } from "./layout"

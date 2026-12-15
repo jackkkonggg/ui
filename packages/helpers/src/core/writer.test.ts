@@ -129,6 +129,7 @@ describe("createEventWriter", () => {
     const events: ChatEvent<TestData, TestTools>[] = []
     const writer = createEventWriter(events, createWriterContext())
 
+    // oxlint-disable-next-line no-constant-condition -- Invalid calls must be type-checked without running them.
     if (false) {
       writer.tool("getWeather", {
         // @ts-expect-error getWeather input requires a string city.

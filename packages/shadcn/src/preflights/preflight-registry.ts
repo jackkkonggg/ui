@@ -1,10 +1,10 @@
-import path from "path"
 import { buildOptionsSchema } from "@/src/commands/build"
 import * as ERRORS from "@/src/utils/errors"
 import { getConfig } from "@shadcn/registry/internal/get-config"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
 import fs from "fs-extra"
+import path from "path"
 import { z } from "zod"
 
 export async function preFlightRegistryBuild(
@@ -49,7 +49,7 @@ export async function preFlightRegistryBuild(
       config: config!,
       resolvePaths,
     }
-  } catch (error) {
+  } catch {
     logger.break()
     logger.error(
       `An invalid ${highlighter.info(

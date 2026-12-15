@@ -1,7 +1,7 @@
 "use client"
 
-import { SidebarIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { SidebarIcon } from "@phosphor-icons/react/ssr"
 import {
   mergeProps,
   renderElement,

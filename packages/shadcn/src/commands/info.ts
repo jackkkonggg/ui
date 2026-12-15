@@ -1,5 +1,3 @@
-import { existsSync } from "fs"
-import path from "path"
 import { resolveProjectPreset } from "@/src/preset/resolve"
 import { handleError } from "@/src/utils/handle-error"
 import { getBase, getConfig } from "@shadcn/registry/internal/get-config"
@@ -17,6 +15,8 @@ import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
 import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { Command } from "commander"
+import { existsSync } from "fs"
+import path from "path"
 
 const CODE_BASE = `${SHADCN_URL}/code/apps/v4/registry/bases`
 

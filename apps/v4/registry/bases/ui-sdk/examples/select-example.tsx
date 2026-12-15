@@ -384,21 +384,6 @@ function SelectDisabled() {
   )
 }
 
-const plans = [
-  {
-    name: "Starter",
-    description: "Perfect for individuals getting started.",
-  },
-  {
-    name: "Professional",
-    description: "Ideal for growing teams and businesses.",
-  },
-  {
-    name: "Enterprise",
-    description: "Advanced features for large organizations.",
-  },
-]
-
 function SelectMultiple() {
   const items = [
     { label: "Apple", value: "apple" },

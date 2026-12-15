@@ -1,6 +1,7 @@
 "use client"
 
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
+
 import { Label } from "@/registry/bases/ui-sdk/ui/label"
 import {
   SidebarGroup,

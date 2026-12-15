@@ -1,8 +1,6 @@
 import { CopyIcon, TrashIcon } from "@phosphor-icons/react/dist/ssr"
 
-import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Field, FieldGroup, FieldLabel } from "@/styles/ui-sdk-vega/ui/field"
-import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import {
   InputGroup,
   InputGroupAddon,

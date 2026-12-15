@@ -1,4 +1,3 @@
-import path from "path"
 import { handleError } from "@/src/utils/handle-error"
 import { getBase, getConfig } from "@shadcn/registry/internal/get-config"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
@@ -11,6 +10,7 @@ import {
 import { getShadcnRegistryIndex } from "@shadcn/registry/internal/registry/api"
 import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { Command } from "commander"
+import path from "path"
 
 const SHADCN_BASE_URL = "https://ui.shadcn.com"
 

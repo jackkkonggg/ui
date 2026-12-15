@@ -1,6 +1,6 @@
+import { fontFamilies } from "@jackkkonggg/vega-tokens"
 import { mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises"
 import path from "node:path"
-import { fontFamilies } from "@jackkkonggg/vega-tokens"
 import postcss from "postcss"
 import {
   registryItemSchema,

@@ -1,7 +1,7 @@
 "use client"
 
-import { MinusIcon, PlusIcon, RowsIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { MinusIcon, PlusIcon, RowsIcon } from "@phosphor-icons/react/ssr"
 
 import { SearchForm } from "@/registry/bases/ui-sdk/blocks/sidebar-05/components/search-form"
 import {

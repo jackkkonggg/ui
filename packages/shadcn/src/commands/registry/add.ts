@@ -1,4 +1,3 @@
-import path from "path"
 import { handleError } from "@/src/utils/handle-error"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
@@ -7,6 +6,7 @@ import { BUILTIN_REGISTRIES } from "@shadcn/registry/internal/registry/constants
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { Command } from "commander"
 import fs from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
 

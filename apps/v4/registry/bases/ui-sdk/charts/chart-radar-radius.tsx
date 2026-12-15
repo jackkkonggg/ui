@@ -1,13 +1,7 @@
 "use client"
 
 import { TrendUpIcon as TrendingUp } from "@phosphor-icons/react/ssr"
-import {
-  PolarAngleAxis,
-  PolarGrid,
-  PolarRadiusAxis,
-  Radar,
-  RadarChart,
-} from "recharts"
+import { PolarGrid, PolarRadiusAxis, Radar, RadarChart } from "recharts"
 
 import {
   Card,

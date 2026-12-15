@@ -64,9 +64,9 @@ function InputGroupAddon({
           return
         }
         e.currentTarget.parentElement
-          ?.querySelector<
-            HTMLInputElement | HTMLTextAreaElement
-          >('input:not([type="hidden"]), textarea')
+          ?.querySelector<HTMLInputElement | HTMLTextAreaElement>(
+            'input:not([type="hidden"]), textarea'
+          )
           ?.focus()
       }}
       {...props}

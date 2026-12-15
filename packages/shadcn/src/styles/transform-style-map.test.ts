@@ -70,15 +70,15 @@ function Input({ className, ...props }: React.ComponentProps<typeof InputPrimiti
     const result = await applyTransform(source, baseStyleMap)
 
     expect(result).toMatchInlineSnapshot(`
-      "import * as React from \"react\"
-      import { composeRenderProps, Input as InputPrimitive } from \"react-aria-components\"
-      import { cn } from \"@/lib/utils\"
+      "import * as React from "react"
+      import { composeRenderProps, Input as InputPrimitive } from "react-aria-components"
+      import { cn } from "@/lib/utils"
 
       function Input({ className, ...props }: React.ComponentProps<typeof InputPrimitive>) {
         return (
           <InputPrimitive
             className={composeRenderProps(className, (className) =>
-              cn(\"bg-background gap-4 rounded-xl existing-class\", className)
+              cn("bg-background gap-4 rounded-xl existing-class", className)
             )}
             {...props}
           />

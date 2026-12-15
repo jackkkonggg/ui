@@ -34,7 +34,10 @@ export function CodeBlockAnsi() {
             Terminal
           </CodeBlockTitle>
           <CodeBlockActions>
-            <CodeBlockCopyButton value={output.replace(/\x1b\[[\d;]*m/g, "")} />
+            <CodeBlockCopyButton
+              // oxlint-disable-next-line no-control-regex -- Strip ANSI escape sequences from copied terminal text.
+              value={output.replace(/\x1b\[[\d;]*m/g, "")}
+            />
           </CodeBlockActions>
         </CodeBlockHeader>
         <CodeBlockContent wrap>

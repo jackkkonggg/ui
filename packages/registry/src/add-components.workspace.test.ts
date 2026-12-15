@@ -1,5 +1,3 @@
-import os from "os"
-import path from "path"
 import { addComponents } from "@/src/add-components"
 import type { Config } from "@/src/get-config"
 import { findPackageRoot, getWorkspaceConfig } from "@/src/get-config"
@@ -9,6 +7,8 @@ import { updateFiles } from "@/src/updaters/update-files"
 import { updateFonts } from "@/src/updaters/update-fonts"
 import { updateTailwindConfig } from "@/src/updaters/update-tailwind-config"
 import fs from "fs-extra"
+import os from "os"
+import path from "path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 // Mock all external dependencies. Unlike the sibling add-components.test.ts,

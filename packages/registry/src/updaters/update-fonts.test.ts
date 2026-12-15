@@ -1,9 +1,9 @@
-import { promises as fs } from "fs"
-import os from "os"
-import path from "path"
 import { getProjectInfo, ProjectInfo } from "@/src/get-project-info"
 import { logger } from "@/src/logger"
 import { spinner } from "@/src/spinner"
+import { promises as fs } from "fs"
+import os from "os"
+import path from "path"
 import {
   afterEach,
   beforeEach,

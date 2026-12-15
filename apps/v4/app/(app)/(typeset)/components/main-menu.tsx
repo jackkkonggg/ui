@@ -5,6 +5,7 @@ import { ListIcon as Menu09Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
 import { isShortcutInput } from "@/lib/keyboard-shortcuts"
+import { useMounted } from "@/hooks/use-mounted"
 import {
   Picker,
   PickerContent,
@@ -24,16 +25,12 @@ const APPLE_PLATFORM_REGEX = /Mac|iPhone|iPad|iPod/
 export function TypesetMainMenu({
   className,
 }: React.ComponentProps<typeof Button>) {
-  const [isMac, setIsMac] = React.useState(false)
+  const isMac =
+    useMounted() &&
+    APPLE_PLATFORM_REGEX.test(navigator.platform || navigator.userAgent)
   const { canGoBack, canGoForward, goBack, goForward } = useHistory()
   const { toggleTheme } = useThemeToggle()
   const { shuffle, reset } = useShuffle()
-
-  React.useEffect(() => {
-    const platform = navigator.platform
-    const userAgent = navigator.userAgent
-    setIsMac(APPLE_PLATFORM_REGEX.test(platform || userAgent))
-  }, [])
 
   // R shuffles, ⇧R resets (matches /create). Undo/Redo (⌘Z) and Light/Dark (D)
   // are bound in their own hooks.

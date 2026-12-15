@@ -1,7 +1,7 @@
 "use client"
 
 import { XIcon } from "@phosphor-icons/react/ssr"
-import { Bar, BarChart, XAxis } from "recharts"
+import { Bar, BarChart } from "recharts"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {

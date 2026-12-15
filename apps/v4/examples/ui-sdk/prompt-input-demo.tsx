@@ -104,13 +104,7 @@ export function PromptInputDemo() {
   return (
     <div className="mx-auto w-full max-w-lg py-6">
       <form ref={formRef} onSubmit={onSubmit}>
-        <input
-          ref={inputRef}
-          type="file"
-          multiple
-          hidden
-          onChange={onAttach}
-        />
+        <input ref={inputRef} type="file" multiple hidden onChange={onAttach} />
         <InputGroup>
           {files.length > 0 && (
             <InputGroupAddon align="block-start" className="flex-wrap">

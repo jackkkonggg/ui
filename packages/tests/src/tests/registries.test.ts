@@ -1,6 +1,5 @@
-/* eslint-disable turbo/no-undeclared-env-vars */
-import path from "path"
 import fs from "fs-extra"
+import path from "path"
 import { afterAll, beforeAll, describe, expect, it } from "vitest"
 
 import {
@@ -1045,11 +1044,7 @@ describe("registries", () => {
       "@one": "http://localhost:4444/r/{name}",
     })
 
-    const output = await npxShadcn(fixturePath, [
-      "add",
-      "@one/foo-theme",
-      "--yes",
-    ])
+    await npxShadcn(fixturePath, ["add", "@one/foo-theme", "--yes"])
 
     const globalCssContent = await fs.readFile(
       path.join(fixturePath, "app/globals.css"),

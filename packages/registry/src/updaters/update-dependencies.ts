@@ -1,4 +1,3 @@
-import path from "path"
 import { Config } from "@/src/get-config"
 import { getPackageInfo } from "@/src/get-package-info"
 import { getPackageManager } from "@/src/get-package-manager"
@@ -8,6 +7,7 @@ import { RegistryItem } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
 import { execa } from "execa"
 import fsExtra from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 
 // npm runs an audit and a funding check after every install and uninstall.
@@ -241,9 +241,9 @@ function hasDeclaredDependency(
 ) {
   return Boolean(
     packageInfo?.dependencies?.[dependency] ??
-      packageInfo?.devDependencies?.[dependency] ??
-      packageInfo?.optionalDependencies?.[dependency] ??
-      packageInfo?.peerDependencies?.[dependency]
+    packageInfo?.devDependencies?.[dependency] ??
+    packageInfo?.optionalDependencies?.[dependency] ??
+    packageInfo?.peerDependencies?.[dependency]
   )
 }
 

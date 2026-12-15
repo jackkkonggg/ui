@@ -12,7 +12,7 @@ import {
 } from "@/styles/ui-sdk-vega/ui/trace"
 
 const LINT_OUTPUT = `> acme-chat@0.1.0 lint
-> eslint .
+> oxlint .
 
 app/api/chat/route.ts
   14:7  error  'model' is assigned a value but never used  no-unused-vars
@@ -20,7 +20,7 @@ app/api/chat/route.ts
 components/chat.tsx
   42:5  error  React Hook useEffect has a missing dependency: 'messages'  react-hooks/exhaustive-deps
 
-✖ 2 problems (2 errors, 0 warnings)
+Found 0 warnings and 2 errors.
 
  ELIFECYCLE  Command failed with exit code 1.`
 

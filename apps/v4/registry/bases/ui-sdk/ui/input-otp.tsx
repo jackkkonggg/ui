@@ -1,7 +1,7 @@
 "use client"
 
-import { MinusIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { MinusIcon } from "@phosphor-icons/react/ssr"
 import * as OTPInputPrimitive from "@ui-sdk/react/otp-input"
 import { cn } from "cn"
 

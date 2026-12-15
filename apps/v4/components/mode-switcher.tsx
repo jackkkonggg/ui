@@ -1,16 +1,12 @@
 "use client"
 
 import * as React from "react"
-import Script from "next/script"
 import { CircleHalfIcon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 import { useTheme } from "next-themes"
 
-import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"
 import { useMetaColor } from "@/hooks/use-meta-color"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
-
-export const DARK_MODE_FORWARD_TYPE = "dark-mode-forward"
 
 export function ModeSwitcher({
   variant = "ghost",
@@ -40,40 +36,5 @@ export function ModeSwitcher({
       <CircleHalfIcon className="size-4.5" />
       <span className="sr-only">Toggle theme</span>
     </Button>
-  )
-}
-
-export function DarkModeScript() {
-  return (
-    // eslint-disable-next-line @next/next/no-before-interactive-script-outside-document
-    <Script
-      id="dark-mode-listener"
-      strategy="beforeInteractive"
-      dangerouslySetInnerHTML={{
-        __html: `
-            (function() {
-              // Forward D key
-              document.addEventListener('keydown', function(e) {
-                if ((e.key === 'd' || e.key === 'D') && !e.metaKey && !e.ctrlKey && !e.altKey) {
-                  if (
-                    e.target instanceof HTMLElement &&
-                    (e.target.isContentEditable || e.target.closest(${JSON.stringify(shortcutInputSelector)}))
-                  ) {
-                    return;
-                  }
-                  e.preventDefault();
-                  if (window.parent && window.parent !== window) {
-                    window.parent.postMessage({
-                      type: '${DARK_MODE_FORWARD_TYPE}',
-                      key: e.key
-                    }, '*');
-                  }
-                }
-              });
-
-            })();
-          `,
-      }}
-    />
   )
 }

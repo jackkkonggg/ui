@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   CalendarIcon,
   ChatCircleIcon,
@@ -13,7 +14,6 @@ import {
   TrayIcon,
   WaveformIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { NavFavorites } from "@/registry/bases/ui-sdk/blocks/sidebar-15/components/nav-favorites"
 import { NavMain } from "@/registry/bases/ui-sdk/blocks/sidebar-15/components/nav-main"

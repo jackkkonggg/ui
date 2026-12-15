@@ -1,12 +1,12 @@
-import { promises as fs, readFileSync } from "fs"
-import os from "os"
-import path from "path"
 import { SyntaxErrorInsertedError } from "@/src/codemod/edits"
 import { parseModule } from "@/src/codemod/parse"
 import { highlighter } from "@/src/highlighter"
 import { logger } from "@/src/logger"
 import { spinner } from "@/src/spinner"
 import { types as t } from "@babel/core"
+import { promises as fs, readFileSync } from "fs"
+import os from "os"
+import path from "path"
 import {
   afterEach,
   beforeEach,

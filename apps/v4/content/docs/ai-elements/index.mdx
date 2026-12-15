@@ -222,8 +222,8 @@ For example, the [Queue](/docs/ai-elements/ui-sdk/queue#migrating-from-ai-sdk-el
 
 Each file from AI SDK Elements, and the shadcn/ui pattern or component that replaces it.
 
-| AI SDK Elements        | shadcn/ui                                                   |
-| ---------------------- | ----------------------------------------------------------- |
+| AI SDK Elements        | shadcn/ui                                                     |
+| ---------------------- | ------------------------------------------------------------- |
 | `agent.tsx`            | [Subagent](/docs/ai-elements/ui-sdk/subagent)                 |
 | `attachments.tsx`      | [Attachment](/docs/components/ui-sdk/attachment)              |
 | `chain-of-thought.tsx` | [Chain of Thought](/docs/ai-elements/ui-sdk/chain-of-thought) |
@@ -242,7 +242,7 @@ Each file from AI SDK Elements, and the shadcn/ui pattern or component that repl
 | `question.tsx`         | [Questionnaire](/docs/components/ui-sdk/questionnaire)        |
 | `queue.tsx`            | [Queue](/docs/ai-elements/ui-sdk/queue)                       |
 | `reasoning.tsx`        | [Reasoning](/docs/ai-elements/ui-sdk/reasoning)               |
-| `shimmer.tsx`          | [shimmer](/docs/utils/shimmer)                              |
+| `shimmer.tsx`          | [shimmer](/docs/utils/shimmer)                                |
 | `sources.tsx`          | [Sources](/docs/ai-elements/ui-sdk/sources)                   |
 | `stack-trace.tsx`      | [Stack Trace](/docs/ai-elements/ui-sdk/stack-trace)           |
 | `suggestion.tsx`       | [Suggestion](/docs/ai-elements/ui-sdk/suggestion)             |
@@ -257,24 +257,24 @@ We did not rebuild these elements. We looked at how often each one is used, and 
 
 Your copy keeps working. If you still need one of these, [open an issue](https://github.com/shadcn-ui/ui/issues/new?template=feature_request.yml) and we will help you build it.
 
-| AI SDK Elements                                                                                       | Build it with                                                                                                                             |
-| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------- |
+| AI SDK Elements                                                                                       | Build it with                                                                                                                                   |
+| ----------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------- |
 | `artifact.tsx`                                                                                        | [Card](/docs/components/ui-sdk/card), [Button](/docs/components/ui-sdk/button) and [Tooltip](/docs/components/ui-sdk/tooltip)                   |
-| `audio-player.tsx`                                                                                    | An `audio` element, with [Button Group](/docs/components/ui-sdk/button-group) and [Slider](/docs/components/ui-sdk/slider)                    |
-| `canvas.tsx`, `connection.tsx`, `controls.tsx`, `edge.tsx`, `node.tsx`, `panel.tsx` and `toolbar.tsx` | [React Flow](https://reactflow.dev), with [Card](/docs/components/ui-sdk/card) and [Button Group](/docs/components/ui-sdk/button-group)       |
+| `audio-player.tsx`                                                                                    | An `audio` element, with [Button Group](/docs/components/ui-sdk/button-group) and [Slider](/docs/components/ui-sdk/slider)                      |
+| `canvas.tsx`, `connection.tsx`, `controls.tsx`, `edge.tsx`, `node.tsx`, `panel.tsx` and `toolbar.tsx` | [React Flow](https://reactflow.dev), with [Card](/docs/components/ui-sdk/card) and [Button Group](/docs/components/ui-sdk/button-group)         |
 | `environment-variables.tsx`                                                                           | [Item](/docs/components/ui-sdk/item), [Badge](/docs/components/ui-sdk/badge) and [Switch](/docs/components/ui-sdk/switch)                       |
-| `image.tsx`                                                                                           | An `img` element                                                                                                                          |
-| `jsx-preview.tsx`                                                                                     | A JSX parser, like [react-jsx-parser](https://github.com/TroyAlford/react-jsx-parser)                                                     |
-| `mic-selector.tsx` and `voice-selector.tsx`                                                           | [Combobox](/docs/components/ui-sdk/combobox)                                                                                                |
-| `open-in-chat.tsx`                                                                                    | [Dropdown Menu](/docs/components/ui-sdk/dropdown-menu)                                                                                      |
-| `package-info.tsx`                                                                                    | [Item](/docs/components/ui-sdk/item) and [Badge](/docs/components/ui-sdk/badge)                                                               |
-| `persona.tsx`                                                                                         | A [Rive](https://rive.app) animation                                                                                                      |
+| `image.tsx`                                                                                           | An `img` element                                                                                                                                |
+| `jsx-preview.tsx`                                                                                     | A JSX parser, like [react-jsx-parser](https://github.com/TroyAlford/react-jsx-parser)                                                           |
+| `mic-selector.tsx` and `voice-selector.tsx`                                                           | [Combobox](/docs/components/ui-sdk/combobox)                                                                                                    |
+| `open-in-chat.tsx`                                                                                    | [Dropdown Menu](/docs/components/ui-sdk/dropdown-menu)                                                                                          |
+| `package-info.tsx`                                                                                    | [Item](/docs/components/ui-sdk/item) and [Badge](/docs/components/ui-sdk/badge)                                                                 |
+| `persona.tsx`                                                                                         | A [Rive](https://rive.app) animation                                                                                                            |
 | `sandbox.tsx`                                                                                         | [Trace](/docs/components/ui-sdk/trace), [Tabs](/docs/components/ui-sdk/tabs) and [Code Block](/docs/components/ui-sdk/code-block)               |
 | `schema-display.tsx`                                                                                  | [Collapsible](/docs/components/ui-sdk/collapsible), [Badge](/docs/components/ui-sdk/badge) and [Code Block](/docs/components/ui-sdk/code-block) |
-| `snippet.tsx`                                                                                         | [Input Group](/docs/components/ui-sdk/input-group)                                                                                          |
-| `speech-input.tsx`                                                                                    | [Button](/docs/components/ui-sdk/button) and [Spinner](/docs/components/ui-sdk/spinner), with the Web Speech API                              |
-| `transcription.tsx`                                                                                   | A [Button](/docs/components/ui-sdk/button) for each segment, to seek to it                                                                  |
-| `web-preview.tsx`                                                                                     | An `iframe`, with [Input Group](/docs/components/ui-sdk/input-group) for the address bar                                                    |
+| `snippet.tsx`                                                                                         | [Input Group](/docs/components/ui-sdk/input-group)                                                                                              |
+| `speech-input.tsx`                                                                                    | [Button](/docs/components/ui-sdk/button) and [Spinner](/docs/components/ui-sdk/spinner), with the Web Speech API                                |
+| `transcription.tsx`                                                                                   | A [Button](/docs/components/ui-sdk/button) for each segment, to seek to it                                                                      |
+| `web-preview.tsx`                                                                                     | An `iframe`, with [Input Group](/docs/components/ui-sdk/input-group) for the address bar                                                        |
 
 ### New projects
 

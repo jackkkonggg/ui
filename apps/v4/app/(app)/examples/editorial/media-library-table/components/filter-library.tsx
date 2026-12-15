@@ -1,11 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  CalendarBlankIcon as CalendarIcon,
-  FunnelIcon as FilterIcon,
-  XIcon,
-} from "@phosphor-icons/react/ssr"
+import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/ssr"
 import { addDays, format, startOfMonth } from "date-fns"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"

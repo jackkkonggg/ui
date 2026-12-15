@@ -38,6 +38,7 @@ export function PresetSelector({
   ...props
 }: PresetSelectorProps) {
   const [open, setOpen] = React.useState(false)
+  const popupId = React.useId()
 
   return (
     <Popover open={open} onOpenChange={setOpen} {...props}>
@@ -46,6 +47,8 @@ export function PresetSelector({
           <Button
             variant="outline"
             role="combobox"
+            aria-haspopup="dialog"
+            aria-controls={open ? popupId : undefined}
             aria-label="Load a preset..."
             aria-expanded={open}
             className="flex-1 justify-between md:max-w-[200px] lg:max-w-[300px]"
@@ -55,7 +58,7 @@ export function PresetSelector({
         {selectedPreset ? selectedPreset.name : "Load a preset..."}
         <ChevronsUpDown className="opacity-50" />
       </PopoverTrigger>
-      <PopoverContent className="w-[300px] p-0">
+      <PopoverContent id={popupId} className="w-[300px] p-0">
         <Command>
           <CommandInput placeholder="Search presets..." />
           <CommandList>

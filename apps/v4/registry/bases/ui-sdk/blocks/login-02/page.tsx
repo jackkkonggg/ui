@@ -1,6 +1,7 @@
 "use client"
 
 import { RowsIcon } from "@phosphor-icons/react/ssr"
+
 import { LoginForm } from "@/registry/bases/ui-sdk/blocks/login-02/components/login-form"
 
 export default function LoginPage() {
@@ -24,7 +25,7 @@ export default function LoginPage() {
       <div className="relative hidden bg-muted lg:block">
         <img
           src="/placeholder.svg"
-          alt="Image"
+          alt=""
           className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </div>

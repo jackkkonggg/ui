@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   BookOpenIcon,
   ChartPieIcon,
@@ -12,7 +13,6 @@ import {
   RobotIcon,
   TerminalIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { NavMain } from "@/registry/bases/ui-sdk/blocks/sidebar-08/components/nav-main"
 import { NavProjects } from "@/registry/bases/ui-sdk/blocks/sidebar-08/components/nav-projects"

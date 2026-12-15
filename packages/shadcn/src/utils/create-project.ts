@@ -1,10 +1,10 @@
-import path from "path"
 import { initOptionsSchema } from "@/src/commands/init"
 import { resolveTemplate, templates } from "@/src/templates/index"
 import { getPackageManager } from "@shadcn/registry/internal/get-package-manager"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
 import fs from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
 
@@ -79,7 +79,7 @@ export async function createProject(
   // Check if path is writable.
   try {
     await fs.access(options.cwd, fs.constants.W_OK)
-  } catch (error) {
+  } catch {
     logger.break()
     logger.error(`The path ${highlighter.info(options.cwd)} is not writable.`)
     logger.error(

@@ -10,7 +10,7 @@ import {
   PickerRadioItem,
   PickerTrigger,
 } from "@/components/customizer-picker"
-import { STYLES, type Preset } from "@/registry/config"
+import type { Preset } from "@/registry/config"
 import { useDesignSystemSearchParams } from "@/app/(app)/(create)/lib/search-params"
 
 export function PresetPicker({
@@ -102,7 +102,6 @@ export function PresetPicker({
         >
           <PickerGroup>
             {currentBasePresets.map((preset) => {
-              const style = STYLES.find((s) => s.name === preset.style)
               return (
                 <PickerRadioItem
                   key={preset.title}

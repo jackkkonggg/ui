@@ -1,4 +1,3 @@
-import path from "path"
 import { handleError } from "@/src/utils/handle-error"
 import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { loadEnvFiles } from "@shadcn/registry/internal/env-loader"
@@ -10,6 +9,7 @@ import { validateRegistryConfigForItems } from "@shadcn/registry/internal/regist
 import { rawConfigSchema } from "@shadcn/registry/schema"
 import { Command } from "commander"
 import fsExtra from "fs-extra"
+import path from "path"
 import { z } from "zod"
 
 const viewOptionsSchema = z.object({

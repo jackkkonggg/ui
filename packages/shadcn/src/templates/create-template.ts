@@ -1,5 +1,3 @@
-import os from "os"
-import path from "path"
 import { handleError } from "@/src/utils/handle-error"
 import type { Config } from "@shadcn/registry/internal/get-config"
 import { parsePnpmWorkspacePackages } from "@shadcn/registry/internal/get-monorepo-info"
@@ -7,6 +5,8 @@ import type { RegistryItem } from "@shadcn/registry/internal/registry/schema"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { execa } from "execa"
 import fs from "fs-extra"
+import os from "os"
+import path from "path"
 
 const GITHUB_REPO_URL =
   process.env.SHADCN_GITHUB_URL ?? "https://github.com/shadcn-ui/ui.git"

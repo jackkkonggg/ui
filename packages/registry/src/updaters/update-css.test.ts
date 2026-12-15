@@ -385,7 +385,7 @@ describe("transformCss", () => {
     expect(result).toMatchInlineSnapshot(`
       "@import "tailwindcss";
 
-      @plugin \"foo\";"
+      @plugin "foo";"
     `)
   })
 
@@ -415,8 +415,8 @@ describe("transformCss", () => {
     expect(result).toMatchInlineSnapshot(`
       "@import "tailwindcss";
 
-      @plugin \"foo\";
-      @plugin \"bar\";
+      @plugin "foo";
+      @plugin "bar";
 
       @layer base {
         body {
@@ -479,7 +479,7 @@ describe("transformCss", () => {
 
     expect(result).toMatchInlineSnapshot(`
       "
-      @plugin \"foo\";
+      @plugin "foo";
 
       @layer base {
         body {
@@ -500,8 +500,8 @@ describe("transformCss", () => {
     expect(result).toMatchInlineSnapshot(`
       "@import "tailwindcss";
 
-      @plugin \"@tailwindcss/typography\";
-      @plugin \"./custom-plugin.js\";"
+      @plugin "@tailwindcss/typography";
+      @plugin "./custom-plugin.js";"
     `)
   })
 
@@ -516,8 +516,8 @@ describe("transformCss", () => {
     expect(result).toMatchInlineSnapshot(`
       "@import "tailwindcss";
 
-      @plugin \"tailwindcss/plugin\";
-      @plugin \"@headlessui/tailwindcss\";"
+      @plugin "tailwindcss/plugin";
+      @plugin "@headlessui/tailwindcss";"
     `)
   })
 
@@ -534,8 +534,8 @@ describe("transformCss", () => {
       "@import "tailwindcss";
       @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 
-      @plugin \"foo\";
-      @plugin \"bar\";"
+      @plugin "foo";
+      @plugin "bar";"
     `)
   })
 
@@ -566,10 +566,10 @@ describe("transformCss", () => {
     expect(result).toMatchInlineSnapshot(`
       "@import "tailwindcss";
 
-      @plugin \"existing-plugin\";
-      @plugin \"another-existing\";
-      @plugin \"new-plugin\";
-      @plugin \"final-plugin\";"
+      @plugin "existing-plugin";
+      @plugin "another-existing";
+      @plugin "new-plugin";
+      @plugin "final-plugin";"
     `)
   })
 
@@ -639,8 +639,8 @@ describe("transformCss", () => {
     })
 
     expect(result).toMatchInlineSnapshot(`
-      "@import \"tailwindcss\";
-      @import \"./styles/base.css\";"
+      "@import "tailwindcss";
+      @import "./styles/base.css";"
     `)
   })
 
@@ -854,8 +854,8 @@ describe("transformCss", () => {
       "@import "tailwindcss";
       @import url("fonts.css");
 
-      @plugin \"@tailwindcss/typography\";
-      @plugin \"./custom\";
+      @plugin "@tailwindcss/typography";
+      @plugin "./custom";
 
       @layer base {
         * {

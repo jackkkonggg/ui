@@ -1,5 +1,5 @@
-import { existsSync, promises as fs } from "fs"
 import type { Config } from "@/src/get-config"
+import { existsSync, promises as fs } from "fs"
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest"
 
 import { updateEnvVars } from "./update-env-vars"

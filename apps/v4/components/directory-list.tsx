@@ -101,6 +101,7 @@ type DirectoryPaginationLinkProps = React.ComponentProps<"a"> & {
 }
 
 function DirectoryPaginationLink({
+  children,
   className,
   isActive,
   size = "icon",
@@ -120,7 +121,9 @@ function DirectoryPaginationLink({
         className
       )}
       {...props}
-    />
+    >
+      {children}
+    </a>
   )
 }
 

@@ -10,7 +10,9 @@
     "test:ios": "node scripts/apple.mjs ios test",
     "test:macos": "node scripts/apple.mjs macos test",
     "sync:catalog": "node scripts/sync-catalog.mjs",
-    "check:catalog": "node scripts/sync-catalog.mjs --check && node --import tsx scripts/check-article-code.ts"
+    "check:catalog": "node scripts/sync-catalog.mjs --check && node --import tsx scripts/check-article-code.ts",
+    "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
   },
   "dependencies": {
     "@babel/runtime": "7.29.17",
@@ -28,6 +30,7 @@
     "@react-native-community/cli": "20.1.3",
     "@react-native/babel-preset": "0.83.10",
     "@react-native/metro-config": "0.83.10",
-    "@types/react": "19.2.2"
+    "@types/react": "19.2.2",
+    "oxfmt": "^0.82.0"
   }
 }

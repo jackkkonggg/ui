@@ -1,6 +1,5 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
 import { DemoFrame, DemoRow, Hint } from "./layout"

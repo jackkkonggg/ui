@@ -4,7 +4,7 @@ import { colors } from "@jackkkonggg/vega-tokens"
 import { Pressable, useWindowDimensions, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"
-import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { DemoFrame, DemoIcon, DemoRow } from "./layout"
 import { ButtonGroupDemo } from "./navigation"
 
 function ButtonSizes() {

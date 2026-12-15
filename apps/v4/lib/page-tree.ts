@@ -22,7 +22,7 @@ export function getAllPagesFromFolder(folder: PageTreeFolder): PageTreePage[] {
 // Get the pages from a folder, handling nested base folders (radix/base).
 export function getPagesFromFolder(
   folder: PageTreeFolder,
-  currentBase: string
+  _currentBase: string
 ): PageTreePage[] {
   // For the components and AI Elements folders, find the base subfolder.
   if (

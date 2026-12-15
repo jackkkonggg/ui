@@ -1,6 +1,5 @@
 "use client"
 
-import * as React from "react"
 import {
   ArrowBendUpLeftIcon,
   ArrowBendUpRightIcon,
@@ -97,10 +96,6 @@ const data = [
   ],
 ]
 export function NavActions() {
-  const [isOpen, setIsOpen] = React.useState(false)
-  React.useEffect(() => {
-    setIsOpen(true)
-  }, [])
   return (
     <div className="flex items-center gap-2 text-sm">
       <div className="hidden font-medium text-muted-foreground md:inline-block">
@@ -109,7 +104,7 @@ export function NavActions() {
       <Button aria-label="Favorite page" variant="ghost" size="icon-sm">
         <StarIcon />
       </Button>
-      <Popover open={isOpen} onOpenChange={setIsOpen}>
+      <Popover defaultOpen>
         <PopoverTrigger
           aria-label="Page actions"
           render={

@@ -7,7 +7,7 @@
   "files": [
     {
       "path": "hooks/use-media-query.ts",
-      "content": "import * as React from \"react\"\n\nexport function useMediaQuery(query: string) {\n  const [value, setValue] = React.useState(false)\n\n  React.useEffect(() => {\n    function onChange(event: MediaQueryListEvent) {\n      setValue(event.matches)\n    }\n\n    const result = matchMedia(query)\n    result.addEventListener(\"change\", onChange)\n    setValue(result.matches)\n\n    return () => result.removeEventListener(\"change\", onChange)\n  }, [query])\n\n  return value\n}\n",
+      "content": "import * as React from \"react\"\n\nexport function useMediaQuery(query: string) {\n  const media = React.useMemo(\n    () => (typeof window === \"undefined\" ? null : window.matchMedia(query)),\n    [query]\n  )\n  const subscribe = React.useCallback(\n    (notify: () => void) => {\n      media?.addEventListener(\"change\", notify)\n      return () => media?.removeEventListener(\"change\", notify)\n    },\n    [media]\n  )\n\n  return React.useSyncExternalStore(\n    subscribe,\n    () => media?.matches ?? false,\n    () => false\n  )\n}\n",
       "type": "registry:hook",
       "target": "@hooks/use-media-query.ts"
     }

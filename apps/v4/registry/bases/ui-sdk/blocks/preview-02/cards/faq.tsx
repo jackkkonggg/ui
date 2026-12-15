@@ -7,14 +7,7 @@ import {
   AccordionTrigger,
 } from "@/registry/bases/ui-sdk/ui/accordion"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
-import {
-  Card,
-  CardContent,
-  CardDescription,
-  CardFooter,
-  CardHeader,
-  CardTitle,
-} from "@/registry/bases/ui-sdk/ui/card"
+import { Card, CardContent, CardFooter } from "@/registry/bases/ui-sdk/ui/card"
 import {
   Tabs,
   TabsContent,

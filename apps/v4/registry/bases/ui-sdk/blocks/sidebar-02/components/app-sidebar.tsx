@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 
 import { SearchForm } from "@/registry/bases/ui-sdk/blocks/sidebar-02/components/search-form"
 import { VersionSwitcher } from "@/registry/bases/ui-sdk/blocks/sidebar-02/components/version-switcher"

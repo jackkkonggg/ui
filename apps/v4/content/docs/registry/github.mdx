@@ -329,7 +329,7 @@ describe.
 ```txt
 registry.json
 config
-├── prettier.config.mjs
+├── .oxfmtrc.json
 └── registry.json
 rules
 ├── agent.md
@@ -396,7 +396,7 @@ address.
       "type": "registry:item",
       "registryDependencies": [
         "acme/toolkit/agent-rules",
-        "acme/toolkit/prettier-config",
+        "acme/toolkit/oxfmt-config",
         "acme/toolkit/tsconfig"
       ],
       "files": [
@@ -448,7 +448,7 @@ install separately.
       "name": "ci-setup",
       "type": "registry:item",
       "registryDependencies": [
-        "acme/toolkit/prettier-config",
+        "acme/toolkit/oxfmt-config",
         "acme/toolkit/vitest-setup"
       ],
       "files": [
@@ -479,7 +479,7 @@ registry that owns the dependency.
       "type": "registry:item",
       "registryDependencies": [
         "@acme/tsconfig",
-        "contoso/devtools/prettier-config"
+        "contoso/devtools/oxfmt-config"
       ],
       "files": [
         {

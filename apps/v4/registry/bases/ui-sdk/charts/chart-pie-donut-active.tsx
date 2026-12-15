@@ -1,7 +1,7 @@
 "use client"
 
 import { TrendUpIcon as TrendingUp } from "@phosphor-icons/react/ssr"
-import { Label, Pie, PieChart, Sector } from "recharts"
+import { Pie, PieChart, Sector } from "recharts"
 import type { PieSectorShapeProps } from "recharts/types/polar/Pie"
 
 import {

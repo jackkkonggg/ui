@@ -3085,8 +3085,6 @@
       "name": "message-example",
       "title": "Message",
       "dependencies": [
-        "ai@7.0.0-canary.159",
-        "@shadcn/helpers",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -5492,9 +5490,6 @@
     },
     {
       "name": "hover-card-demo",
-      "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
-      ],
       "registryDependencies": [
         "@vega/hover-card",
         "@vega/theme",
@@ -6730,9 +6725,6 @@
     },
     {
       "name": "tabs-demo",
-      "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
-      ],
       "registryDependencies": [
         "@vega/tabs",
         "@vega/theme",
@@ -7438,8 +7430,8 @@
       "name": "toast-demo",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7454,8 +7446,8 @@
       "name": "toast-destructive",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7470,8 +7462,8 @@
       "name": "toast-simple",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7486,8 +7478,8 @@
       "name": "toast-with-action",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7502,8 +7494,8 @@
       "name": "toast-with-title",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -10931,6 +10923,7 @@
     {
       "name": "use-mobile",
       "registryDependencies": [
+        "@vega/use-media-query",
         "@vega/theme"
       ],
       "files": [

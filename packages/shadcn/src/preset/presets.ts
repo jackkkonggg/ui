@@ -6,12 +6,8 @@ import { type PresetBase } from "@shadcn/registry/internal/preset/preset"
 import { getRegistryItems } from "@shadcn/registry/internal/registry/api"
 import { buildUrlAndHeadersForRegistryItem } from "@shadcn/registry/internal/registry/builder"
 import { configWithDefaults } from "@shadcn/registry/internal/registry/config"
-import {
-  REGISTRY_URL,
-  SHADCN_URL,
-} from "@shadcn/registry/internal/registry/constants"
+import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { type registryConfigSchema } from "@shadcn/registry/internal/registry/schema"
-import { isUrl } from "@shadcn/registry/internal/registry/utils"
 import open from "open"
 import prompts from "prompts"
 import { type z } from "zod"

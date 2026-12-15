@@ -6,7 +6,6 @@ import type {
   ReasoningUIPart,
   SourceDocumentUIPart,
   SourceUrlUIPart,
-  StepStartUIPart,
   TextUIPart,
   ToolUIPart,
   UIDataTypes,

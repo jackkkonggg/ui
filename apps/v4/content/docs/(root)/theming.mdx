@@ -45,11 +45,11 @@ export function SearchButton({ onSearch }: { onSearch: () => void }) {
 
 ## Corner radius
 
-| Role | Default | Class | Used for |
-| --- | --- | --- | --- |
-| Detail | 4px | `rounded-sm` | Badges, menu items, keyboard keys |
-| Control | 6px | `rounded-md` | Buttons, inputs, Select triggers |
-| Panel | 8px | `rounded-lg` | Cards, dialogs, popovers, Select menus |
+| Role    | Default | Class        | Used for                               |
+| ------- | ------- | ------------ | -------------------------------------- |
+| Detail  | 4px     | `rounded-sm` | Badges, menu items, keyboard keys      |
+| Control | 6px     | `rounded-md` | Buttons, inputs, Select triggers       |
+| Panel   | 8px     | `rounded-lg` | Cards, dialogs, popovers, Select menus |
 
 The same three corner sizes apply in light and dark mode. Avatars, radio dots, and switches use round or pill shapes.
 
@@ -59,11 +59,11 @@ Press a button to see it compress slightly, or change a switch to see its thumb 
 
 The theme installs these timings with each component. Override the CSS variables on your app root to tune them.
 
-| Variable | Default | Used for |
-| --- | --- | --- |
-| `--vega-motion-press` | 70ms | Button press |
-| `--vega-motion-snap` | 150ms | Color changes, fades, and dismissal |
-| `--vega-motion-release` | 300ms | Spring return, switch travel, and picker carets |
-| `--vega-motion-ui` | 300ms | Disclosures and selection indicators |
+| Variable                | Default | Used for                                        |
+| ----------------------- | ------- | ----------------------------------------------- |
+| `--vega-motion-press`   | 70ms    | Button press                                    |
+| `--vega-motion-snap`    | 150ms   | Color changes, fades, and dismissal             |
+| `--vega-motion-release` | 300ms   | Spring return, switch travel, and picker carets |
+| `--vega-motion-ui`      | 300ms   | Disclosures and selection indicators            |
 
 With the system’s **Reduce Motion** preference enabled, controls settle in place, popups fade, and indeterminate progress uses a static striped fill.

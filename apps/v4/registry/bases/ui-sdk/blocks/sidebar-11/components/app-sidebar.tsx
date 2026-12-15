@@ -57,7 +57,7 @@ const data = {
     ],
     ["lib", ["util.ts"]],
     ["public", "favicon.ico", "vercel.svg"],
-    ".eslintrc.json",
+    ".oxlintrc.json",
     ".gitignore",
     "next.config.js",
     "tailwind.config.js",

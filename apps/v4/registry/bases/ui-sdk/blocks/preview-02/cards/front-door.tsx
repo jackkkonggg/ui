@@ -1,4 +1,5 @@
 import { LockKeyIcon } from "@phosphor-icons/react/ssr"
+
 import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
 import {
   Card,

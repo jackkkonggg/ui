@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import {
   addElement,
   insertElement,
@@ -36,6 +34,8 @@ import { registryItemTailwindSchema } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
 import { types as t } from "@babel/core"
 import deepmerge from "deepmerge"
+import { promises as fs } from "fs"
+import path from "path"
 import objectToString from "stringify-object"
 import { z } from "zod"
 
@@ -416,15 +416,15 @@ function addTailwindConfigTheme(
       arrayMerge: (dst, src) => src,
     })
     const resultString = objectToString(result)
-      .replace(/\'\.\.\.(.*)\'/g, "...$1") // Remove quote around spread element
-      .replace(/\'\"/g, "'") // Replace `\" with "
-      .replace(/\"\'/g, "'") // Replace `\" with "
-      .replace(/\'\[/g, "[") // Replace `[ with [
-      .replace(/\]\'/g, "]") // Replace `] with ]
-      .replace(/\'\\\'/g, "'") // Replace `\' with '
-      .replace(/\\\'/g, "'") // Replace \' with '
-      .replace(/\\\'\'/g, "'")
-      .replace(/\'\'/g, "'")
+      .replace(/'\.\.\.(.*)'/g, "...$1") // Remove quote around spread element
+      .replace(/'"/g, "'") // Replace `\" with "
+      .replace(/"'/g, "'") // Replace `\" with "
+      .replace(/'\[/g, "[") // Replace `[ with [
+      .replace(/\]'/g, "]") // Replace `] with ]
+      .replace(/'\\'/g, "'") // Replace `\' with '
+      .replace(/\\'/g, "'") // Replace \' with '
+      .replace(/\\''/g, "'")
+      .replace(/''/g, "'")
     code = replaceWithText(code, themeInitializer, resultString, options)
   }
 
@@ -713,7 +713,7 @@ function parseObjectLiteralExpression(code: string, node: t.ObjectExpression) {
   const result: { [key: string]: ThemeValue } = {}
   for (const property of node.properties) {
     if (isPropertyAssignment(property)) {
-      const name = getPropertyName(code, property)!.replace(/\'/g, "")
+      const name = getPropertyName(code, property)!.replace(/'/g, "")
       result[name] = parseValue(code, property.value)
     }
   }

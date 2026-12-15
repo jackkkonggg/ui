@@ -1,7 +1,7 @@
 import assert from "node:assert/strict"
 import { existsSync, readFileSync } from "node:fs"
 import { dirname, resolve } from "node:path"
-import { format } from "prettier"
+import { format } from "oxfmt"
 import ts from "typescript"
 
 const factory = ts.factory
@@ -260,14 +260,15 @@ export async function excerpt(path, names, entry = false) {
   const code = [imports.map(print).join("\n"), ...definitions.map(print)].join(
     "\n\n"
   )
-  return {
-    code: (
-      await format(code, {
-        parser: "typescript",
-        semi: false,
-        trailingComma: "es5",
-      })
-    ).trimEnd(),
-    dependencies,
-  }
+  const formatted = await format("example.tsx", code, {
+    printWidth: 80,
+    semi: false,
+    trailingComma: "es5",
+  })
+  assert.equal(
+    formatted.errors.length,
+    0,
+    formatted.errors.map((error) => error.message).join("\n")
+  )
+  return { code: formatted.code.trimEnd(), dependencies }
 }

@@ -1,7 +1,5 @@
-import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardHeader,
@@ -18,7 +16,7 @@ export function IndexInvesting() {
         </CardDescription>
       </CardHeader>
       <CardContent>
-        <CardDescription className="mt-3 text-sm leading-relaxed ">
+        <CardDescription className="mt-3 text-sm leading-relaxed">
           <a
             href="#"
             className="underline underline-offset-4 hover:text-primary"

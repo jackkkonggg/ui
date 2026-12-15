@@ -1,4 +1,3 @@
-import path from "path"
 import { runInit } from "@/src/commands/init"
 import { getFixturesDir, withTempDir } from "@/src/test-helpers"
 import { createProject } from "@/src/utils/create-project"
@@ -13,6 +12,7 @@ import { clearRegistryCache } from "@shadcn/registry/internal/registry/fetcher"
 import fs from "fs-extra"
 import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
+import path from "path"
 import prompts from "prompts"
 import {
   afterAll,

@@ -4,6 +4,7 @@ import {
   GlobeIcon,
   PlusCircleIcon,
 } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
@@ -77,7 +78,7 @@ export function SocialLinks() {
           </Field>
         </FieldGroup>
       </CardContent>
-      <CardFooter className="justify-end gap-2 ">
+      <CardFooter className="justify-end gap-2">
         <Button variant="secondary" className="">
           Discard
         </Button>

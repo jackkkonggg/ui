@@ -16,17 +16,25 @@ module.exports = mergeConfig(getDefaultConfig(__dirname), {
   ],
   serializer: {
     getModulesRunBeforeMainModule: () => [
-      realpathSync(path.join(appModules, renderer, "Libraries/Core/InitializeCore.js")),
+      realpathSync(
+        path.join(appModules, renderer, "Libraries/Core/InitializeCore.js")
+      ),
     ],
   },
   resolver: {
     platforms: ["ios", "macos", "native"],
     nodeModulesPaths: [appModules],
-    blockList: [/[/\\]apps[/\\]native-catalog[/\\](?:out|(?:ios|macos)[/\\](?:Pods|build))[/\\]/],
+    blockList: [
+      /[/\\]apps[/\\]native-catalog[/\\](?:out|(?:ios|macos)[/\\](?:Pods|build))[/\\]/,
+    ],
     resolveRequest(context, name, targetPlatform) {
       const library = name.replace(/^react-native(?=\/|$)/, renderer)
       if (/^(?:react|react-native|react-native-macos)(?:\/|$)/.test(library)) {
-        return context.resolveRequest({ ...context, originModulePath: entry }, library, targetPlatform)
+        return context.resolveRequest(
+          { ...context, originModulePath: entry },
+          library,
+          targetPlatform
+        )
       }
       return context.resolveRequest(context, name, targetPlatform)
     },

@@ -1,6 +1,7 @@
 "use client"
 
 import { RowsIcon } from "@phosphor-icons/react/ssr"
+
 import { LoginForm } from "@/registry/bases/ui-sdk/blocks/login-03/components/login-form"
 
 export default function LoginPage() {

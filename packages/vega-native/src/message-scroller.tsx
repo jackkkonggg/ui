@@ -4,20 +4,14 @@ import React, {
   useRef,
   useState,
 } from "react"
-import {
-  Animated,
-  Platform,
-  ScrollView,
-  View,
-  type ViewStyle,
-} from "react-native"
+import { Animated, ScrollView, View, type ViewStyle } from "react-native"
 
-import { ScrollFadeView } from "./scroll-fade"
 import { Button } from "./controls"
 import { usePalette } from "./foundations"
+import { MessageBlur } from "./message-blur"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
 import { OverlayBackground } from "./overlay-background"
-import { MessageBlur } from "./message-blur"
+import { ScrollFadeView } from "./scroll-fade"
 
 export function MessageEntrySurface({
   blur,

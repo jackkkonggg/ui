@@ -1,4 +1,3 @@
-import path from "path"
 import {
   RegistryItemNotFoundError,
   RegistryParseError,
@@ -12,6 +11,7 @@ import {
   type RegistryItem,
 } from "@/src/registry/schema"
 import { isUrl } from "@/src/registry/utils"
+import path from "path"
 import { z } from "zod"
 
 type RegistryChunk = z.infer<typeof registryChunkSchema>

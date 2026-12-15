@@ -1,7 +1,7 @@
 "use client"
 
-import { PlusIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { PlusIcon } from "@phosphor-icons/react/ssr"
 
 import { Calendars } from "@/registry/bases/ui-sdk/blocks/sidebar-12/components/calendars"
 import { DatePicker } from "@/registry/bases/ui-sdk/blocks/sidebar-12/components/date-picker"

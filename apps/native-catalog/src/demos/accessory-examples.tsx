@@ -465,7 +465,12 @@ function OtpForm() {
     <DemoFrame width={448}>
       <V.Card style={{ padding: 24, gap: 20 }}>
         <View style={{ gap: 4 }}>
-          <V.Text type="body-strong" style={{ fontSize: 16, lineHeight: 20, fontWeight: "500" }}>Verify your login</V.Text>
+          <V.Text
+            type="body-strong"
+            style={{ fontSize: 16, lineHeight: 20, fontWeight: "500" }}
+          >
+            Verify your login
+          </V.Text>
           <Hint>
             Enter the verification code we sent to your email address:{" "}
             <V.Text type="label">m@example.com</V.Text>.
@@ -514,10 +519,7 @@ function OtpForm() {
         >
           Verify
         </V.Button>
-        <V.Text
-          type="body-sm"
-          style={{ color: p["muted-foreground"] }}
-        >
+        <V.Text type="body-sm" style={{ color: p["muted-foreground"] }}>
           Having trouble signing in?{" "}
           <V.Text
             accessibilityRole="link"
@@ -552,7 +554,9 @@ function KbdTooltips() {
               {hint}
             </V.Text>
             {(keys as string[]).map((k) => (
-              <V.Kbd key={k} inverse>{k}</V.Kbd>
+              <V.Kbd key={k} inverse>
+                {k}
+              </V.Kbd>
             ))}
           </DemoRow>
         </V.HoverCard>

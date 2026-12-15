@@ -1,6 +1,7 @@
 "use client"
 
 import { RowsIcon } from "@phosphor-icons/react/ssr"
+
 import { SignupForm } from "@/registry/bases/ui-sdk/blocks/signup-03/components/signup-form"
 
 export default function SignupPage() {

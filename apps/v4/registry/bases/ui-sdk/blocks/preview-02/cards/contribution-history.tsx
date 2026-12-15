@@ -2,11 +2,9 @@
 
 import { Bar, BarChart, XAxis } from "recharts"
 
-import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,

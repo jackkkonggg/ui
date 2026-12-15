@@ -147,6 +147,7 @@ describe("createChatRuntime", () => {
   it("requires counts for get and message transcripts for next", () => {
     const chat = createTestChat()
 
+    // oxlint-disable-next-line no-constant-condition -- Invalid calls must be type-checked without running them.
     if (false) {
       // @ts-expect-error get accepts a count, not an options object.
       chat.get({ count: 1 })

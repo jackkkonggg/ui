@@ -1,8 +1,6 @@
-import { Badge } from "@/styles/ui-sdk-vega/ui/badge"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardFooter,

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useMounted } from "@/hooks/use-mounted"
 import { Icons } from "@/components/icons"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
@@ -17,16 +18,11 @@ import {
 const STORAGE_KEY = "shadcn-create-welcome-dialog"
 
 export function WelcomeDialog() {
-  const [isOpen, setIsOpen] = React.useState(false)
+  const mounted = useMounted()
+  const [isOpen, setIsOpen] = React.useState(
+    () => typeof window !== "undefined" && !localStorage.getItem(STORAGE_KEY)
+  )
 
-  React.useEffect(() => {
-    const dismissed = localStorage.getItem(STORAGE_KEY)
-    if (!dismissed) {
-      setIsOpen(true)
-    }
-  }, [])
-
-  // Stable callback — avoids re-creation on every render. (rerender-functional-setstate)
   const handleOpenChange = React.useCallback((open: boolean) => {
     setIsOpen(open)
     if (!open) {
@@ -35,7 +31,7 @@ export function WelcomeDialog() {
   }, [])
 
   return (
-    <Dialog open={isOpen} onOpenChange={handleOpenChange}>
+    <Dialog open={mounted && isOpen} onOpenChange={handleOpenChange}>
       <DialogContent
         showCloseButton={false}
         className="dialog-ring max-w-92 min-w-0 gap-0 overflow-hidden rounded-xl p-0 sm:max-w-sm dark:bg-neutral-900"

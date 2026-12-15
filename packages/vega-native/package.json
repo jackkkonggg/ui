@@ -42,6 +42,8 @@
   "scripts": {
     "generate:model": "node scripts/sync-settings-model.mjs",
     "check:model": "node scripts/sync-settings-model.mjs --check",
-    "prepack": "node scripts/sync-settings-model.mjs --check"
+    "prepack": "node scripts/sync-settings-model.mjs --check",
+    "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
   }
 }

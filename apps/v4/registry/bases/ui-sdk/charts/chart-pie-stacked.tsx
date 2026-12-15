@@ -2,7 +2,7 @@
 
 import * as React from "react"
 import { TrendUpIcon as TrendingUp } from "@phosphor-icons/react/ssr"
-import { Label, Pie, PieChart } from "recharts"
+import { Pie, PieChart } from "recharts"
 
 import {
   Card,

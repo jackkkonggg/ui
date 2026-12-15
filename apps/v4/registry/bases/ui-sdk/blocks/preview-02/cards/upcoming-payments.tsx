@@ -18,7 +18,6 @@ import {
   ItemContent,
   ItemDescription,
   ItemGroup,
-  ItemMedia,
   ItemTitle,
 } from "@/registry/bases/ui-sdk/ui/item"
 
@@ -38,7 +37,7 @@ export function UpcomingPayments() {
           <Calendar
             value={date}
             onValueChange={setDate}
-            className="w-full [--cell-size:--spacing(8)] md:[--cell-size:--spacing(10)] "
+            className="w-full [--cell-size:--spacing(8)] md:[--cell-size:--spacing(10)]"
           />
         </Item>
         <ItemGroup className="w-full">

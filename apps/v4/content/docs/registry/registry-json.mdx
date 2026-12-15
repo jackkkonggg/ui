@@ -36,7 +36,6 @@ The `registry.json` schema is used to define your custom component registry.
 You can also organize a large registry across multiple `registry.json` files
 using `include`.
 
-{/* prettier-ignore */}
 ```json title="registry.json" showLineNumbers
 {
   "$schema": "https://ui.shadcn.com/schema/registry.json",
@@ -93,7 +92,6 @@ The homepage of your registry. This is used for data attributes and other metada
 The `include` property is used to compose a registry from other `registry.json`
 files.
 
-{/* prettier-ignore */}
 ```json title="registry.json" showLineNumbers
 {
   "include": [
@@ -106,7 +104,6 @@ files.
 Each include path must be a relative path to an explicit `registry.json` file.
 Folder shorthand is not supported.
 
-{/* prettier-ignore */}
 ```json title="registry.json" showLineNumbers
 {
   "include": [

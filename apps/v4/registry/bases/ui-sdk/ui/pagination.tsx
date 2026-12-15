@@ -1,9 +1,9 @@
+import * as React from "react"
 import {
   CaretLeftIcon,
   CaretRightIcon,
   DotsThreeIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"

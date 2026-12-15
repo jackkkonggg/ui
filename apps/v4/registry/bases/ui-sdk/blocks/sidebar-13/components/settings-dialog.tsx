@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   BellIcon,
   ChatCircleIcon,
@@ -14,7 +15,6 @@ import {
   PaletteIcon,
   VideoIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import {
   Breadcrumb,

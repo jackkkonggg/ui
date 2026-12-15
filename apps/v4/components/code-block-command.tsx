@@ -16,11 +16,6 @@ import {
   TabsList,
   TabsTrigger,
 } from "@/styles/ui-sdk-vega/ui/tabs"
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipTrigger,
-} from "@/styles/ui-sdk-vega/ui/tooltip"
 
 export function CodeBlockCommand({
   __npm__,

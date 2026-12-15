@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { Config } from "@shadcn/registry/internal/get-config"
 import { getPackageInfo } from "@shadcn/registry/internal/get-package-info"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
@@ -7,6 +5,8 @@ import { logger } from "@shadcn/registry/internal/logger"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { updateDependencies } from "@shadcn/registry/internal/updaters/update-dependencies"
 import fg from "fast-glob"
+import { promises as fs } from "fs"
+import path from "path"
 import prompts from "prompts"
 
 function toPascalCase(str: string): string {
@@ -261,7 +261,7 @@ export async function migrateRadix(
     } else {
       packageSpinner.succeed("No packages found in source files.")
     }
-  } catch (error) {
+  } catch {
     packageSpinner.fail("Failed to update package.json")
     logger.warn(
       "You may need to manually replace @radix-ui/react-* packages with radix-ui"

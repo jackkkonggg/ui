@@ -1,6 +1,7 @@
 "use client"
 
 import { MagnifyingGlassIcon } from "@phosphor-icons/react/ssr"
+
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 import { Card, CardContent } from "@/registry/bases/ui-sdk/ui/card"
 import {

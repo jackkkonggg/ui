@@ -1,7 +1,7 @@
 "use client"
 
-import { CheckIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CheckIcon } from "@phosphor-icons/react/ssr"
 import * as MenuPrimitive from "@ui-sdk/react/menu"
 import { Menubar as MenubarPrimitive } from "@ui-sdk/react/menubar"
 import { cn } from "cn"

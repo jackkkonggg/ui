@@ -332,21 +332,18 @@ function buildPackageJson(dependencies: string[]) {
         dev: "next dev --turbopack",
         build: "next build",
         start: "next start",
-        lint: "eslint",
-        format: 'prettier --write "**/*.{ts,tsx}"',
+        lint: "oxlint",
+        format: 'oxfmt --write "**/*.{ts,tsx}"',
         typecheck: "tsc --noEmit",
       },
       dependencies: baseDependencies,
       devDependencies: {
-        "@eslint/eslintrc": "^3",
         "@tailwindcss/postcss": "^4.1.18",
         "@types/node": "^25.1.0",
         "@types/react": "^19.2.10",
         "@types/react-dom": "^19.2.3",
-        eslint: "^9.39.2",
-        "eslint-config-next": "16.1.6",
-        prettier: "^3.8.1",
-        "prettier-plugin-tailwindcss": "^0.7.2",
+        oxfmt: "^0.82.0",
+        oxlint: "^1.97.0",
         postcss: "^8",
         tailwindcss: "^4.1.18",
         "tw-animate-css": "^1.3.4",
@@ -443,15 +440,15 @@ async function buildComponentFiles(
       const content = file.content.replaceAll("cn-font-heading", "font-heading")
       files.set(target, { ...file, target, content })
       if (name === selected && i === 0) {
-        const module = `@/${target.replace(/\.tsx?$/, "")}`
+        const modulePath = `@/${target.replace(/\.tsx?$/, "")}`
         if (/export default /.test(content))
-          pageImport = `import Preview from "${module}"`
+          pageImport = `import Preview from "${modulePath}"`
         else {
           const component = content.match(
             /export (?:async )?function ([A-Z]\w*)/
           )?.[1]
           if (component)
-            pageImport = `import { ${component} as Preview } from "${module}"`
+            pageImport = `import { ${component} as Preview } from "${modulePath}"`
         }
       }
     }

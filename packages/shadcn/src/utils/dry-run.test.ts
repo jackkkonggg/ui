@@ -1,5 +1,3 @@
-import { existsSync, promises as fs } from "fs"
-import path from "path"
 import { getFixturesDir } from "@/src/test-helpers"
 import type { Config } from "@shadcn/registry/internal/get-config"
 import { getConfig } from "@shadcn/registry/internal/get-config"
@@ -15,6 +13,8 @@ import { transformMenu } from "@shadcn/registry/internal/transformers/transform-
 import { transformRsc } from "@shadcn/registry/internal/transformers/transform-rsc"
 import { transformRtl } from "@shadcn/registry/internal/transformers/transform-rtl"
 import { transformTwPrefixes } from "@shadcn/registry/internal/transformers/transform-tw-prefix"
+import { existsSync, promises as fs } from "fs"
+import path from "path"
 import { afterEach, describe, expect, it, vi } from "vitest"
 
 import { dryRunComponents } from "./dry-run"

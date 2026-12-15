@@ -1,4 +1,3 @@
-import path from "path"
 import { ensureRegistriesInConfig } from "@/src/utils/registries"
 import { addComponents } from "@shadcn/registry/internal/add-components"
 import { resolveConfigPaths } from "@shadcn/registry/internal/get-config"
@@ -15,6 +14,7 @@ import { rawConfigSchema } from "@shadcn/registry/schema"
 import dedent from "dedent"
 import deepmerge from "deepmerge"
 import fs from "fs-extra"
+import path from "path"
 
 import { createTemplate } from "./create-template"
 

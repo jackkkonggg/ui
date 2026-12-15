@@ -1,4 +1,3 @@
-import path from "path"
 import { runInit } from "@/src/commands/init"
 import { preFlightApply } from "@/src/preflights/preflight-apply"
 import {
@@ -41,6 +40,7 @@ import { registryConfigSchema } from "@shadcn/registry/internal/registry/schema"
 import { isUrl } from "@shadcn/registry/internal/registry/utils"
 import { Command } from "commander"
 import fs from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
 

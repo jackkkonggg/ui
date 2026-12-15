@@ -1,6 +1,6 @@
+import { ImageResponse } from "next/og"
 import { readFile } from "node:fs/promises"
 import { join } from "node:path"
-import { ImageResponse } from "next/og"
 
 import { siteConfig } from "@/lib/config"
 
@@ -24,85 +24,83 @@ export async function GET(request: Request) {
   const [regular, bold, mark] = await assets
 
   return new ImageResponse(
-    (
+    <div
+      style={{
+        display: "flex",
+        flexDirection: "column",
+        width: "100%",
+        height: "100%",
+        padding: "56px 72px",
+        background: "#111114",
+        color: "#fafafa",
+        fontFamily: "Onest",
+      }}
+    >
       <div
         style={{
           display: "flex",
+          alignItems: "center",
+          gap: 22,
+          paddingBottom: 32,
+          borderBottom: "1px solid #35353a",
+        }}
+      >
+        <img alt="" width={68} height={32} src={mark} />
+        <span
+          style={{ fontSize: 44, fontWeight: 700, letterSpacing: "0.22em" }}
+        >
+          VEGA
+        </span>
+        <span
+          style={{
+            paddingLeft: 22,
+            borderLeft: "2px solid #53535b",
+            fontSize: 28,
+            lineHeight: 1.1,
+            color: "#c3c3ca",
+          }}
+        >
+          Design
+        </span>
+      </div>
+      <div
+        style={{
+          display: "flex",
+          flex: 1,
           flexDirection: "column",
-          width: "100%",
-          height: "100%",
-          padding: "56px 72px",
-          background: "#111114",
-          color: "#fafafa",
-          fontFamily: "Onest",
+          justifyContent: "center",
+          gap: 20,
         }}
       >
         <div
           style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 22,
-            paddingBottom: 32,
-            borderBottom: "1px solid #35353a",
+            display: "block",
+            fontSize: title.length > 44 ? 65 : 84,
+            fontWeight: 700,
+            lineHeight: 1.08,
+            letterSpacing: "-0.045em",
+            lineClamp: 2,
+            overflow: "hidden",
+            wordBreak: "break-word",
           }}
         >
-          <img alt="" width={68} height={32} src={mark} />
-          <span
-            style={{ fontSize: 44, fontWeight: 700, letterSpacing: "0.22em" }}
-          >
-            VEGA
-          </span>
-          <span
-            style={{
-              paddingLeft: 22,
-              borderLeft: "2px solid #53535b",
-              fontSize: 28,
-              lineHeight: 1.1,
-              color: "#c3c3ca",
-            }}
-          >
-            Design
-          </span>
+          {title}
         </div>
         <div
           style={{
-            display: "flex",
-            flex: 1,
-            flexDirection: "column",
-            justifyContent: "center",
-            gap: 20,
+            display: "block",
+            fontSize: 32,
+            lineHeight: 1.35,
+            color: "#b7b7c0",
+            lineClamp: 3,
+            overflow: "hidden",
+            wordBreak: "break-word",
           }}
         >
-          <div
-            style={{
-              display: "block",
-              fontSize: title.length > 44 ? 65 : 84,
-              fontWeight: 700,
-              lineHeight: 1.08,
-              letterSpacing: "-0.045em",
-              lineClamp: 2,
-              overflow: "hidden",
-              wordBreak: "break-word",
-            }}
-          >
-            {title}
-          </div>
-          <div
-            style={{
-              display: "block",
-              fontSize: 32,
-              lineHeight: 1.35,
-              color: "#b7b7c0",
-              lineClamp: 3,
-              overflow: "hidden",
-              wordBreak: "break-word",
-            }}
-          >
-            {description}
-          </div>
+          {description}
         </div>
       </div>
-    ),
+    </div>,
     {
       width: 1200,
       height: 630,

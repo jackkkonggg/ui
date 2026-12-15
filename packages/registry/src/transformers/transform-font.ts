@@ -1,4 +1,3 @@
-import { promises as fs } from "fs"
 import {
   getJsxAttributes,
   removeJsxAttributes,
@@ -12,6 +11,7 @@ import {
 import { StringLiterals, type Literal } from "@/src/codemod/string-literals"
 import { type Transformer } from "@/src/transformers"
 import { type types as t } from "@babel/core"
+import { promises as fs } from "fs"
 
 const FONT_MARKERS = [
   {

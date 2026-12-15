@@ -1,6 +1,5 @@
 "use client"
 
-import { TrendUpIcon as TrendingUpIcon } from "@phosphor-icons/react/ssr"
 import {
   CartesianGrid,
   Line,
@@ -10,10 +9,8 @@ import {
   YAxis,
 } from "recharts"
 
-import { Badge } from "@/styles/ui-sdk-vega/ui/badge"
 import {
   Card,
-  CardAction,
   CardContent,
   CardDescription,
   CardHeader,

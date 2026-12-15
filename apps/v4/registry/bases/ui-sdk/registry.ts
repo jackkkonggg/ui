@@ -2,8 +2,8 @@ import { registryItemSchema, type Registry } from "shadcn/schema"
 
 import { fonts } from "@/registry/fonts"
 
-import { charts } from "./charts/_registry"
 import { blocks } from "./blocks/_registry"
+import { charts } from "./charts/_registry"
 import { components } from "./components/_registry"
 import { examples } from "./examples/_registry"
 import { hooks } from "./hooks/_registry"

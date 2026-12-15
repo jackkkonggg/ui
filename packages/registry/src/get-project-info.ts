@@ -1,5 +1,3 @@
-import { promises as fsPromises } from "fs"
-import path from "path"
 import { Framework, FRAMEWORKS } from "@/src/frameworks"
 import { Config, getConfig, resolveConfigPaths } from "@/src/get-config"
 import { getPackageInfo } from "@/src/get-package-info"
@@ -8,10 +6,11 @@ import {
   getPackageImportPrefix,
 } from "@/src/package-imports"
 import { getShadcnRegistryIndex } from "@/src/registry/api"
-import { SHADCN_URL } from "@/src/registry/constants"
 import { rawConfigSchema } from "@/src/registry/schema"
 import fg from "fast-glob"
+import { promises as fsPromises } from "fs"
 import fs from "fs-extra"
+import path from "path"
 import { loadConfig } from "tsconfig-paths"
 import { z } from "zod"
 
@@ -260,22 +259,17 @@ export async function getTailwindCssFile(cwd: string, configCssFile?: string) {
     }
   }
 
-  const [files, tailwindVersion] = await Promise.all([
-    fg.glob(["**/*.css", "**/*.scss"], {
-      cwd,
-      deep: 5,
-      ignore: PROJECT_SHARED_IGNORE,
-      suppressErrors: true,
-    }),
-    getTailwindVersion(cwd),
-  ])
+  const files = await fg.glob(["**/*.css", "**/*.scss"], {
+    cwd,
+    deep: 5,
+    ignore: PROJECT_SHARED_IGNORE,
+    suppressErrors: true,
+  })
 
   if (!files.length) {
     return null
   }
 
-  const needle =
-    tailwindVersion === "v4" ? `@import "tailwindcss"` : "@tailwind base"
   for (const file of files) {
     const contents = await fs.readFile(path.resolve(cwd, file), "utf8")
     if (

@@ -1,6 +1,5 @@
 import { REGISTRY_URL } from "@/src/registry/constants"
 import {
-  RegistryFetchError,
   RegistryForbiddenError,
   RegistryGoneError,
   RegistryNotFoundError,

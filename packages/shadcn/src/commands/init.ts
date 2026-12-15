@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { preFlightInit } from "@/src/preflights/preflight-init"
 import {
   DEFAULT_PRESETS,
@@ -31,7 +29,6 @@ import {
   DEFAULT_COMPONENTS,
   DEFAULT_TAILWIND_CONFIG,
   DEFAULT_TAILWIND_CSS,
-  DEFAULT_UTILS,
   explorer,
   getBase,
   getConfig,
@@ -74,7 +71,9 @@ import {
 } from "@shadcn/registry/schema"
 import { Command } from "commander"
 import deepmerge from "deepmerge"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
 

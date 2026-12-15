@@ -1,11 +1,11 @@
-import { promises as fs } from "fs"
-import { tmpdir } from "os"
-import path from "path"
 import { FRAMEWORKS } from "@/src/frameworks"
 import { getConfig, resolveConfigPaths } from "@/src/get-config"
 import { getShadcnRegistryIndex } from "@/src/registry/api"
 import { getFixturesDir } from "@/src/test-helpers"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import { tmpdir } from "os"
+import path from "path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 import {

@@ -1,4 +1,3 @@
-import path from "path"
 import { getSupportedFontMarkers } from "@/src/font-markers"
 import {
   findCommonRoot,
@@ -26,6 +25,7 @@ import { updateEnvVars } from "@/src/updaters/update-env-vars"
 import { updateFiles } from "@/src/updaters/update-files"
 import { massageTreeForFonts, updateFonts } from "@/src/updaters/update-fonts"
 import { updateTailwindConfig } from "@/src/updaters/update-tailwind-config"
+import path from "path"
 import { z } from "zod"
 
 export interface AddComponentsOptions {

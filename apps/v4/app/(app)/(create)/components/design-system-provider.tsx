@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useMounted } from "@/hooks/use-mounted"
 import { usePreviewSettings } from "@/hooks/use-preview-settings"
 import {
   buildRegistryTheme,
@@ -68,7 +69,7 @@ export function DesignSystemProvider({
 }) {
   const [urlSettings] = useDesignSystemSearchParams()
   const searchParams = usePreviewSettings("design-system-params", urlSettings)
-  const [isReady, setIsReady] = React.useState(false)
+  const isReady = useMounted()
   const {
     style,
     theme,
@@ -154,8 +155,6 @@ export function DesignSystemProvider({
         selectedHeadingFont.font.style.fontFamily
       )
     }
-
-    setIsReady(true)
   }, [
     style,
     theme,
@@ -290,7 +289,7 @@ export function DesignSystemProvider({
     }
   }, [menuColor])
 
-  if (!isReady) {
+  if (!isReady || !style || !theme || !font || !baseColor) {
     return null
   }
 

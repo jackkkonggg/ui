@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   CameraIcon,
   ChartBarIcon,
@@ -16,7 +17,6 @@ import {
   SquaresFourIcon,
   UsersIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { NavDocuments } from "@/registry/bases/ui-sdk/blocks/dashboard-01/components/nav-documents"
 import { NavMain } from "@/registry/bases/ui-sdk/blocks/dashboard-01/components/nav-main"

@@ -9,7 +9,6 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/styles/ui-sdk-vega/ui/field"
-import { Label } from "@/styles/ui-sdk-vega/ui/label"
 import {
   Select,
   SelectContent,

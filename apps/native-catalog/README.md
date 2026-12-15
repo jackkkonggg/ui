@@ -63,7 +63,7 @@ To refresh individual native captures, append component slugs such as `radio-gro
 
 ## Refresh catalog content after a web merge
 
-From the root, run `pnpm --filter @vega/native-catalog sync:catalog` after updating component docs, examples, registry entries, or native source. Review the generated content and implement native behavior for new web components before shipping. `check:catalog` reports drift and verifies that each component page has a public native export, a matching live preview, and a usage example. It also checks the examples below the main preview against their web documentation, including repeated examples. The source viewer extracts the native demo and its supporting files. Edit the short package usage examples in `src/component-usage.tsx`.
+From the root, run `pnpm --filter @vega/native-catalog sync:catalog` after updating component docs, examples, registry entries, or native source. Review the generated content and implement native behavior for new web components before shipping. `check:catalog` reports drift and verifies that each component page has a public native export, a matching live preview, and a usage example. It also checks the examples below the main preview against their web documentation, including repeated examples. Pages marked `platform: web` and individual previews marked `data-platform="web"` belong only to the web registry. Remove those markers when adding the corresponding native implementation. The source viewer extracts the native demo and its supporting files. Edit the short package usage examples in `src/component-usage.tsx`.
 
 ## Check a separate consumer
 

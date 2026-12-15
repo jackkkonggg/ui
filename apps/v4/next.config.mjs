@@ -1,6 +1,6 @@
 import { existsSync } from "fs"
-import path from "path"
 import { createMDX } from "fumadocs-mdx/next"
+import path from "path"
 
 if (
   process.env.NODE_ENV === "development" &&

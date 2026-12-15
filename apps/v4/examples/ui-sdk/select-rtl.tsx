@@ -4,7 +4,6 @@ import * as React from "react"
 
 import {
   useTranslation,
-  type Language,
   type Translations,
 } from "@/components/language-selector"
 import {

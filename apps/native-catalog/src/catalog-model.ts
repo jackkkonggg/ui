@@ -27,7 +27,12 @@ export const sections: Section[] = [
 ]
 function pages(
   section: Section,
-  items: readonly { slug: string; title: string; group?: string; description?: string }[]
+  items: readonly {
+    slug: string
+    title: string
+    group?: string
+    description?: string
+  }[]
 ): Page[] {
   return items.map((i) => ({ ...i, section, group: i.group ?? section }))
 }
@@ -48,7 +53,10 @@ export const library: Record<Section, Page[]> = {
   Foundations: pages("Foundations", [
     { slug: "installation", title: "Installation", group: "Getting started" },
     ...Object.entries(foundationDocs).map(([slug, { title, description }]) => ({
-      slug, title, description, group: "Getting started",
+      slug,
+      title,
+      description,
+      group: "Getting started",
     })),
     { slug: "colors", title: "Colors" },
     { slug: "typography", title: "Typography" },
@@ -84,13 +92,21 @@ export const foundationPage = (slug: string) =>
   library.Foundations.find((item) => item.slug === slug)!
 
 export const gettingStarted = [
-  ...["overview", "installation", "theming", "typography", "typography-rules"].map(foundationPage),
+  ...[
+    "overview",
+    "installation",
+    "theming",
+    "typography",
+    "typography-rules",
+  ].map(foundationPage),
   library.Components.find((item) => item.slug === "form")!,
   foundationPage("colors"),
 ]
 
 export function sectionLanding(section: Section) {
-  return section === "Foundations" ? foundationPage("overview") : indexOf(section)
+  return section === "Foundations"
+    ? foundationPage("overview")
+    : indexOf(section)
 }
 
 export function foundationLink(path: string): Page | undefined {
@@ -111,7 +127,9 @@ export const home: Page = {
 export function catalogHistory(history: Page[], next: Page | "back"): Page[] {
   const current = history[history.length - 1]
   if (next === "back") {
-    return history.length > 1 ? history.slice(0, -1) : [indexOf(current.section)]
+    return history.length > 1
+      ? history.slice(0, -1)
+      : [indexOf(current.section)]
   }
   if (next.section === current.section && next.slug === current.slug) {
     return next === current ? history : [...history.slice(0, -1), next]

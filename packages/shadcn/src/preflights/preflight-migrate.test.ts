@@ -1,7 +1,7 @@
+import * as ERRORS from "@/src/utils/errors"
 import { promises as fs } from "fs"
 import { tmpdir } from "os"
 import path from "path"
-import * as ERRORS from "@/src/utils/errors"
 import { afterEach, beforeEach, describe, expect, it } from "vitest"
 
 import { preFlightMigrate } from "./preflight-migrate"

@@ -49,7 +49,9 @@
     "typecheck": "tsc --noEmit",
     "clean": "rimraf dist",
     "test": "vitest run",
-    "test:browser": "vitest run -c vitest.browser.config.ts"
+    "test:browser": "vitest run -c vitest.browser.config.ts",
+    "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
   },
   "peerDependencies": {
     "@types/react": ">=19",

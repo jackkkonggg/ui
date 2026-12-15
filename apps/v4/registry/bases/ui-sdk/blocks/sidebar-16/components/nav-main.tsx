@@ -1,6 +1,7 @@
 "use client"
 
 import { CaretRightIcon } from "@phosphor-icons/react/ssr"
+
 import {
   Collapsible,
   CollapsibleContent,

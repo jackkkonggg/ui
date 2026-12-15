@@ -1,7 +1,7 @@
 "use client"
 
-import { RowsIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { RowsIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Sidebar,

@@ -1,8 +1,4 @@
-import {
-  WarningCircleIcon as AlertCircleIcon,
-  CheckCircleIcon as BadgeCheckIcon,
-  CheckIcon,
-} from "@phosphor-icons/react/ssr"
+import { CheckCircleIcon as BadgeCheckIcon } from "@phosphor-icons/react/ssr"
 
 import { Badge } from "@/registry/bases/ui-sdk/ui/badge"
 

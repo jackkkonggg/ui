@@ -1,7 +1,3 @@
-import { randomBytes } from "crypto"
-import { promises as fs } from "fs"
-import { tmpdir } from "os"
-import path from "path"
 import {
   getIconModuleSpecifier,
   parseImportTemplate,
@@ -16,8 +12,12 @@ import { logger } from "@shadcn/registry/internal/logger"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { updateDependencies } from "@shadcn/registry/internal/updaters/update-dependencies"
 import { iconsSchema } from "@shadcn/registry/schema"
+import { randomBytes } from "crypto"
 import fg from "fast-glob"
+import { promises as fs } from "fs"
 import fsExtra from "fs-extra"
+import { tmpdir } from "os"
+import path from "path"
 import prompts from "prompts"
 import {
   JsxOpeningElement,

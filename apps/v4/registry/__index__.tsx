@@ -3017,8 +3017,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "message-example",
       "title": "Message",
       "dependencies": [
-        "ai@7.0.0-canary.159",
-        "@shadcn/helpers",
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
@@ -5424,9 +5422,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "hover-card-demo": {
       "name": "hover-card-demo",
-      "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
-      ],
       "registryDependencies": [
         "@vega/hover-card",
         "@vega/theme",
@@ -6662,9 +6657,6 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "tabs-demo": {
       "name": "tabs-demo",
-      "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
-      ],
       "registryDependencies": [
         "@vega/tabs",
         "@vega/theme",
@@ -7370,8 +7362,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "toast-demo",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7386,8 +7378,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "toast-destructive",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7402,8 +7394,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "toast-simple",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7418,8 +7410,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "toast-with-action",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -7434,8 +7426,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "toast-with-title",
       "registryDependencies": [
         "@vega/theme",
-        "@vega/button",
-        "@vega/toast"
+        "@vega/toast",
+        "@vega/button"
       ],
       "files": [
         {
@@ -10863,6 +10855,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "use-mobile": {
       "name": "use-mobile",
       "registryDependencies": [
+        "@vega/use-media-query",
         "@vega/theme"
       ],
       "files": [

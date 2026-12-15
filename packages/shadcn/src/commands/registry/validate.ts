@@ -1,5 +1,3 @@
-import * as fs from "fs/promises"
-import * as path from "path"
 import { handleError } from "@/src/utils/handle-error"
 import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
@@ -8,6 +6,8 @@ import { validateGitHubRegistrySource } from "@shadcn/registry/internal/registry
 import { validateRegistry } from "@shadcn/registry/internal/registry/validate"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { Command } from "commander"
+import * as fs from "fs/promises"
+import * as path from "path"
 import { z } from "zod"
 
 const validateOptionsSchema = z.object({

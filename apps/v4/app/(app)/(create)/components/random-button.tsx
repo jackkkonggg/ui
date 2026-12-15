@@ -1,7 +1,6 @@
 "use client"
 
 import Script from "next/script"
-import { DiceFiveIcon as DiceFaces05Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
 import { shortcutInputSelector } from "@/lib/keyboard-shortcuts"

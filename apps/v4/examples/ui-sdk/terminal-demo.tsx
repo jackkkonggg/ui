@@ -42,7 +42,7 @@ const COMMANDS = [
   {
     id: "lint",
     command: "pnpm lint",
-    output: ["> acme-chat@0.1.0 lint", "> eslint ."],
+    output: ["> acme-chat@0.1.0 lint", "> oxlint ."],
   },
   {
     id: "test",

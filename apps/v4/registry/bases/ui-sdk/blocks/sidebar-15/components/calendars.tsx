@@ -1,7 +1,7 @@
 "use client"
 
-import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Collapsible,

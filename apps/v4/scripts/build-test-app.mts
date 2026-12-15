@@ -62,7 +62,7 @@ try {
   const builtRegistries = await buildBasesWithStyle(Array.from(BASES))
 
   // Process each base.
-  for (const { base, registryItems, styleMap } of builtRegistries) {
+  for (const { base, styleMap } of builtRegistries) {
     const testAppDir = path.join(resolvedTestAppsPath, `next-${base.name}`)
 
     // Check if test app exists.
@@ -221,7 +221,6 @@ async function buildBasesWithStyle(bases: Base[]) {
   // Load registries for each base.
   const results: Array<{
     base: Base
-    registryItems: Array<{ name: string; files?: Array<{ path: string }> }>
     styleMap: Record<string, string>
   }> = []
 
@@ -235,10 +234,7 @@ async function buildBasesWithStyle(bases: Base[]) {
       console.error(result.error.format())
       throw new Error(`Invalid registry schema for ${base.name}`)
     }
-    const registryItems = result.data.items.filter(
-      (item) => item.type !== "registry:internal"
-    )
-    results.push({ base, registryItems, styleMap })
+    results.push({ base, styleMap })
     console.log(`   ✅ Loaded ${base.name} registry`)
   }
 

@@ -17,6 +17,7 @@ function PageHeader({
 }
 
 function PageHeaderHeading({
+  children,
   className,
   ...props
 }: React.ComponentProps<"h1">) {
@@ -25,7 +26,9 @@ function PageHeaderHeading({
       data-vega-type="page-title"
       className={cn("max-w-3xl text-balance text-primary", className)}
       {...props}
-    />
+    >
+      {children}
+    </h1>
   )
 }
 

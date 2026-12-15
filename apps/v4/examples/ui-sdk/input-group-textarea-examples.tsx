@@ -12,7 +12,6 @@ import {
   FieldGroup,
   FieldLabel,
 } from "@/styles/ui-sdk-vega/ui/field"
-import { Input } from "@/styles/ui-sdk-vega/ui/input"
 import {
   InputGroup,
   InputGroupAddon,

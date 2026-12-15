@@ -1,5 +1,5 @@
-import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import {
   AccordionHeader as AccordionHeaderPrimitive,
   AccordionItem as AccordionItemPrimitive,

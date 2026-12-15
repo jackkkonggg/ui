@@ -3,7 +3,6 @@
 import * as React from "react"
 
 import { Bubble, BubbleContent } from "@/styles/ui-sdk-vega/ui/bubble"
-import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
   Card,
   CardContent,

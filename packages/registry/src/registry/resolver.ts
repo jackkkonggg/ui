@@ -1,5 +1,3 @@
-import { createHash } from "crypto"
-import path from "path"
 import { Config, getTargetStyleFromConfig } from "@/src/get-config"
 import { getProjectTailwindVersionFromConfig } from "@/src/get-project-info"
 import { isGitHubItemAddress, resolveItemAddress } from "@/src/registry/address"
@@ -34,7 +32,9 @@ import {
   isUrl,
 } from "@/src/registry/utils"
 import { buildTailwindThemeColorsFromCssVars } from "@/src/tailwind-theme-colors"
+import { createHash } from "crypto"
 import deepmerge from "deepmerge"
+import path from "path"
 import { z } from "zod"
 
 type RegistryFetchOptions = {
@@ -509,7 +509,7 @@ async function resolveDependenciesRecursively(
             items.push(...nested.items)
             registryNames.push(...nested.registryNames)
           }
-        } catch (error) {
+        } catch {
           // If we can't fetch the registry item, that's okay - we'll still
           // include the name.
         }

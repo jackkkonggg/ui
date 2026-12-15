@@ -8,7 +8,12 @@ import {
 } from "react-native"
 
 const Mask = requireNativeComponent<
-  ViewProps & { horizontal: boolean; scrollLocked: boolean; startDepth?: number; endDepth?: number }
+  ViewProps & {
+    horizontal: boolean
+    scrollLocked: boolean
+    startDepth?: number
+    endDepth?: number
+  }
 >("VegaScrollFade")
 const reveal = Easing.bezier(0.42, 0, 0.58, 1)
 

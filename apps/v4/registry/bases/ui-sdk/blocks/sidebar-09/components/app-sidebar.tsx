@@ -1,5 +1,6 @@
 "use client"
 
+import * as React from "react"
 import {
   ArchiveIcon,
   CommandIcon,
@@ -8,7 +9,6 @@ import {
   TrashIcon,
   TrayIcon,
 } from "@phosphor-icons/react/ssr"
-import * as React from "react"
 
 import { NavUser } from "@/registry/bases/ui-sdk/blocks/sidebar-09/components/nav-user"
 import { Label } from "@/registry/bases/ui-sdk/ui/label"

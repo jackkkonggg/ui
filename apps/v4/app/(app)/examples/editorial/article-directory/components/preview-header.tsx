@@ -5,8 +5,6 @@ import {
   BreadcrumbItem,
   BreadcrumbLink,
   BreadcrumbList,
-  BreadcrumbPage,
-  BreadcrumbSeparator,
 } from "@/styles/ui-sdk-vega/ui/breadcrumb"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { ButtonGroup } from "@/styles/ui-sdk-vega/ui/button-group"

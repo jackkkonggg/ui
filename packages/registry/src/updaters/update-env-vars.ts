@@ -1,5 +1,3 @@
-import { existsSync, promises as fs } from "fs"
-import path from "path"
 import {
   findExistingEnvFile,
   getNewEnvKeys,
@@ -10,6 +8,8 @@ import { highlighter } from "@/src/highlighter"
 import { logger } from "@/src/logger"
 import { registryItemEnvVarsSchema } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
+import { existsSync, promises as fs } from "fs"
+import path from "path"
 import { z } from "zod"
 
 export async function updateEnvVars(

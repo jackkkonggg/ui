@@ -59,9 +59,11 @@ function createAudioAnalyser(
   mediaStream: MediaStream,
   options: AudioAnalyserOptions = {}
 ) {
-  const audioContext = new (window.AudioContext ||
+  const audioContext = new (
+    window.AudioContext ||
     (window as unknown as { webkitAudioContext: typeof AudioContext })
-      .webkitAudioContext)()
+      .webkitAudioContext
+  )()
   const source = audioContext.createMediaStreamSource(mediaStream)
   const analyser = audioContext.createAnalyser()
 
@@ -110,20 +112,17 @@ function useMultibandVolume(
     options.analyserOptions?.maxDecibels ??
     multibandDefaults.analyserOptions?.maxDecibels
 
-  const [frequencyBands, setFrequencyBands] = React.useState<number[]>(() =>
-    new Array(bands).fill(0)
-  )
-  const bandsRef = React.useRef<number[]>(new Array(bands).fill(0))
+  const emptyBands = React.useMemo(() => new Array(bands).fill(0), [bands])
+  const [sample, setSample] = React.useState<{
+    stream: MediaStream
+    values: number[]
+  } | null>(null)
   const frameId = React.useRef<number | undefined>(undefined)
 
   React.useEffect(() => {
-    if (!mediaStream) {
-      const emptyBands = new Array(bands).fill(0)
-      bandsRef.current = emptyBands
-      setFrequencyBands(emptyBands)
-      return
-    }
+    if (!mediaStream) return
 
+    let previous: number[] | undefined
     const { analyser, cleanup } = createAudioAnalyser(mediaStream, {
       fftSize,
       smoothingTimeConstant,
@@ -162,15 +161,15 @@ function useMultibandVolume(
 
         let hasChanged = false
         for (let i = 0; i < chunks.length; i++) {
-          if (Math.abs(chunks[i] - bandsRef.current[i]) > 0.01) {
+          if (!previous || Math.abs(chunks[i] - previous[i]) > 0.01) {
             hasChanged = true
             break
           }
         }
 
         if (hasChanged) {
-          bandsRef.current = chunks
-          setFrequencyBands(chunks)
+          previous = chunks
+          setSample({ stream: mediaStream, values: chunks })
         }
 
         lastUpdate = timestamp
@@ -199,7 +198,11 @@ function useMultibandVolume(
     updateInterval,
   ])
 
-  return frequencyBands
+  return sample &&
+    sample.stream === mediaStream &&
+    sample.values.length === bands
+    ? sample.values
+    : emptyBands
 }
 
 const generateConnectingSequenceBar = (columns: number): number[][] => {
@@ -221,10 +224,6 @@ const useBarAnimator = (
   columns: number,
   interval: number
 ): number[] => {
-  const indexRef = React.useRef(0)
-  const [currentFrame, setCurrentFrame] = React.useState<number[]>([])
-  const animationFrameId = React.useRef<number | null>(null)
-
   const sequence = React.useMemo(() => {
     if (state === "thinking" || state === "listening") {
       return generateListeningSequenceBar(columns)
@@ -237,36 +236,32 @@ const useBarAnimator = (
     }
   }, [state, columns])
 
-  React.useEffect(() => {
-    indexRef.current = 0
-    setCurrentFrame(sequence[0] || [])
-  }, [sequence])
+  const [frame, setFrame] = React.useState({ sequence, index: 0 })
 
   React.useEffect(() => {
+    if (sequence.length < 2) return
+    let index = 0
+    let frameId: number
     let startTime = performance.now()
 
     const animate = (time: DOMHighResTimeStamp) => {
       const timeElapsed = time - startTime
 
       if (timeElapsed >= interval) {
-        indexRef.current = (indexRef.current + 1) % sequence.length
-        setCurrentFrame(sequence[indexRef.current] || [])
+        index = (index + 1) % sequence.length
+        setFrame({ sequence, index })
         startTime = time
       }
 
-      animationFrameId.current = requestAnimationFrame(animate)
+      frameId = requestAnimationFrame(animate)
     }
 
-    animationFrameId.current = requestAnimationFrame(animate)
+    frameId = requestAnimationFrame(animate)
 
-    return () => {
-      if (animationFrameId.current !== null) {
-        cancelAnimationFrame(animationFrameId.current)
-      }
-    }
+    return () => cancelAnimationFrame(frameId)
   }, [interval, sequence])
 
-  return currentFrame
+  return sequence[frame.sequence === sequence ? frame.index : 0] ?? []
 }
 
 // Memoized Bar component to prevent unnecessary re-renders.
@@ -326,26 +321,19 @@ const BarVisualizerComponent = React.forwardRef<
       hiPass: 200,
     })
 
-    const fakeVolumeBandsRef = React.useRef<number[]>(
-      new Array(barCount).fill(0.2)
+    const idleBands = React.useMemo(
+      () => new Array(barCount).fill(0.2),
+      [barCount]
     )
-    const [fakeVolumeBands, setFakeVolumeBands] = React.useState<number[]>(() =>
-      new Array(barCount).fill(0.2)
-    )
-    const fakeAnimationRef = React.useRef<number | undefined>(undefined)
+    const [fakeVolumeBands, setFakeVolumeBands] =
+      React.useState<number[]>(idleBands)
+    const animateDemo = demo && (state === "speaking" || state === "listening")
 
     React.useEffect(() => {
-      if (!demo) {
-        return
-      }
+      if (!animateDemo) return
 
-      if (state !== "speaking" && state !== "listening") {
-        const bands = new Array(barCount).fill(0.2)
-        fakeVolumeBandsRef.current = bands
-        setFakeVolumeBands(bands)
-        return
-      }
-
+      let previous = idleBands
+      let frameId: number
       let lastUpdate = 0
       const updateInterval = 50
       const startTime = Date.now() / 1000
@@ -364,36 +352,33 @@ const BarVisualizerComponent = React.forwardRef<
 
           let hasChanged = false
           for (let i = 0; i < barCount; i++) {
-            if (Math.abs(newBands[i] - fakeVolumeBandsRef.current[i]) > 0.05) {
+            if (Math.abs(newBands[i] - previous[i]) > 0.05) {
               hasChanged = true
               break
             }
           }
 
           if (hasChanged) {
-            fakeVolumeBandsRef.current = newBands
+            previous = newBands
             setFakeVolumeBands(newBands)
           }
 
           lastUpdate = timestamp
         }
 
-        fakeAnimationRef.current = requestAnimationFrame(updateFakeVolume)
+        frameId = requestAnimationFrame(updateFakeVolume)
       }
 
-      fakeAnimationRef.current = requestAnimationFrame(updateFakeVolume)
+      frameId = requestAnimationFrame(updateFakeVolume)
 
-      return () => {
-        if (fakeAnimationRef.current) {
-          cancelAnimationFrame(fakeAnimationRef.current)
-        }
-      }
-    }, [demo, state, barCount])
+      return () => cancelAnimationFrame(frameId)
+    }, [animateDemo, state, barCount, idleBands])
 
-    const volumeBands = React.useMemo(
-      () => (demo ? fakeVolumeBands : realVolumeBands),
-      [demo, fakeVolumeBands, realVolumeBands]
-    )
+    const volumeBands = !demo
+      ? realVolumeBands
+      : animateDemo && fakeVolumeBands.length === barCount
+        ? fakeVolumeBands
+        : idleBands
 
     const highlightedIndices = useBarAnimator(
       state,

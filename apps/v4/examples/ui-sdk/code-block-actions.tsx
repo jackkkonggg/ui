@@ -19,10 +19,10 @@ import {
 
 const output = `$ pnpm lint
 apps/web/components/message-list.tsx
-  18:22  error  'messages' is possibly 'undefined'. Add a guard before calling map  @typescript-eslint/no-unsafe-call
+  18:22  error  'messages' is declared but never used  no-unused-vars
   42:7   warning  React Hook React.useEffect has a missing dependency: 'scrollToBottom'  react-hooks/exhaustive-deps
 
-✖ 2 problems (1 error, 1 warning)`
+Found 1 warning and 1 error.`
 
 function download(value: string, filename: string) {
   const url = URL.createObjectURL(new Blob([value], { type: "text/plain" }))

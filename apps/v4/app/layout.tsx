@@ -9,7 +9,6 @@ import { TailwindIndicator } from "@/components/tailwind-indicator"
 import { ThemeProvider } from "@/components/theme-provider"
 import { Toaster as SonnerToaster } from "@/styles/ui-sdk-vega/ui/sonner"
 import { Toaster } from "@/styles/ui-sdk-vega/ui/toast"
-
 import "@/app/globals.css"
 import "@/app/(app)/(typeset)/typeset.css"
 

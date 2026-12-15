@@ -1,4 +1,3 @@
-import path from "path"
 import { getProjectInfo } from "@/src/get-project-info"
 import { highlighter } from "@/src/highlighter"
 import { createJsonConfigExplorer } from "@/src/json-config"
@@ -11,6 +10,7 @@ import {
 } from "@/src/registry/schema"
 import { resolveImportWithMetadata } from "@/src/resolve-import"
 import fg from "fast-glob"
+import path from "path"
 import { loadConfig, type ConfigLoaderSuccessResult } from "tsconfig-paths"
 import { z } from "zod"
 

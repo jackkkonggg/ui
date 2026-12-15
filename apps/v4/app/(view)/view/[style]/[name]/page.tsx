@@ -1,4 +1,3 @@
-/* eslint-disable react-hooks/static-components */
 import * as React from "react"
 import { type Metadata } from "next"
 import { notFound } from "next/navigation"

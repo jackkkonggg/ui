@@ -1,0 +1,131 @@
+{
+  "$schema": "./node_modules/oxfmt/configuration_schema.json",
+  "printWidth": 80,
+  "semi": false,
+  "trailingComma": "es5",
+  "sortPackageJson": false,
+  "sortImports": {
+    "newlinesBetween": false,
+    "customGroups": [
+      {
+        "groupName": "react",
+        "elementNamePattern": ["react", "react/**"]
+      },
+      {
+        "groupName": "next",
+        "elementNamePattern": ["next", "next/**"]
+      },
+      {
+        "groupName": "workspace",
+        "elementNamePattern": ["@workspace/**"]
+      },
+      {
+        "groupName": "types",
+        "elementNamePattern": ["types", "@/types/**"]
+      },
+      {
+        "groupName": "config",
+        "elementNamePattern": ["@/config/**"]
+      },
+      {
+        "groupName": "lib",
+        "elementNamePattern": ["@/lib/**"]
+      },
+      {
+        "groupName": "hooks",
+        "elementNamePattern": ["@/hooks/**"]
+      },
+      {
+        "groupName": "ui",
+        "elementNamePattern": ["@/components/ui/**"]
+      },
+      {
+        "groupName": "components",
+        "elementNamePattern": ["@/components/**"]
+      },
+      {
+        "groupName": "registry",
+        "elementNamePattern": ["@/registry/**"]
+      },
+      {
+        "groupName": "styles",
+        "elementNamePattern": ["@/styles/**"]
+      },
+      {
+        "groupName": "app",
+        "elementNamePattern": ["@/app/**"]
+      },
+      {
+        "groupName": "www",
+        "elementNamePattern": ["@/www/**"]
+      }
+    ],
+    "internalPattern": [],
+    "groups": [
+      "react",
+      "next",
+      ["builtin", "external", "internal", "subpath"],
+      {
+        "newlinesBetween": true
+      },
+      "workspace",
+      {
+        "newlinesBetween": true
+      },
+      "types",
+      "config",
+      "lib",
+      "hooks",
+      "ui",
+      "components",
+      "registry",
+      "styles",
+      "app",
+      "www",
+      {
+        "newlinesBetween": true
+      },
+      ["parent", "sibling", "index"],
+      "unknown"
+    ]
+  },
+  "ignorePatterns": [
+    "**/dist/**",
+    "**/build/**",
+    "**/tsup.config.bundled_*.mjs",
+    "**/.next/**",
+    "**/.source/**",
+    "apps/.*/**",
+    "apps/v4/styles/**",
+    "apps/v4/public/r/**",
+    "apps/v4/registry/__index__.tsx",
+    "apps/v4/registry/styles/**/*.css",
+    "packages/registry/test/**",
+    "packages/shadcn/test/**",
+    "packages/tests/temp/**",
+    "templates/**",
+    "pnpm-lock.yaml",
+    "packages/**/fixtures/**",
+    "apps/native-catalog/fixtures/**",
+    "apps/native-catalog/src/galleries/registry.generated.ts",
+    "packages/vega-tokens/index.d.ts",
+    "packages/vega-tokens/tokens.js"
+  ],
+  "overrides": [
+    {
+      "files": ["**/*.mdx"],
+      "options": {
+        "embeddedLanguageFormatting": "off"
+      }
+    },
+    {
+      "files": ["apps/v4/**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,css}"],
+      "options": {
+        "sortTailwindcss": {
+          "stylesheet": "./apps/v4/app/globals.css",
+          "functions": ["cn", "cva"]
+        }
+      }
+    }
+  ]
+}

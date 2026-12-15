@@ -18,6 +18,7 @@ import {
   TrashIcon,
   WarningCircleIcon,
 } from "@phosphor-icons/react/ssr"
+
 import { Card, CardContent } from "@/registry/bases/ui-sdk/ui/card"
 
 const PREVIEW_ICONS = [

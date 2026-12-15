@@ -1,6 +1,7 @@
 "use client"
 
 import { RowsIcon } from "@phosphor-icons/react/ssr"
+
 import { SignupForm } from "@/registry/bases/ui-sdk/blocks/signup-02/components/signup-form"
 
 export default function SignupPage() {
@@ -24,7 +25,7 @@ export default function SignupPage() {
       <div className="relative hidden bg-muted lg:block">
         <img
           src="/placeholder.svg"
-          alt="Image"
+          alt=""
           className="absolute inset-0 h-full w-full object-cover dark:brightness-[0.2] dark:grayscale"
         />
       </div>

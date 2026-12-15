@@ -4,12 +4,7 @@ import { describe, expect, expectTypeOf, it } from "vitest"
 import { testChatContract } from "../test/chat-contract"
 import { createChat } from "./index"
 import { getMessageText } from "./parts"
-import {
-  artifact,
-  weatherLoading,
-  weatherOutput,
-  weatherSuccess,
-} from "./test-utils"
+import { weatherLoading, weatherOutput, weatherSuccess } from "./test-utils"
 import type { DataParts, TestMessage, Tools } from "./test-utils"
 
 testChatContract("AI SDK", () =>

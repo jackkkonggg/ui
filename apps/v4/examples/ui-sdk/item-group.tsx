@@ -14,7 +14,6 @@ import {
   ItemDescription,
   ItemGroup,
   ItemMedia,
-  ItemSeparator,
   ItemTitle,
 } from "@/styles/ui-sdk-vega/ui/item"
 
@@ -39,7 +38,7 @@ const people = [
 export function ItemGroupExample() {
   return (
     <ItemGroup className="max-w-sm">
-      {people.map((person, index) => (
+      {people.map((person) => (
         <Item key={person.username} variant="outline">
           <ItemMedia>
             <Avatar>

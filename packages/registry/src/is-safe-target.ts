@@ -49,12 +49,12 @@ export function isSafeTarget(targetPath: string, cwd: string): boolean {
   const cleanDecoded = cleanPath(decodedPath)
 
   const suspiciousPatterns = [
-    /\.\.[\/\\]/, // ../ or ..\
-    /[\/\\]\.\./, // /.. or \..
+    /\.\.[/\\]/, // ../ or ..\
+    /[/\\]\.\./, // /.. or \..
     /\.\./, // .. anywhere
     /\.\.%/, // URL encoded traversal
-    /\x00/, // null byte
-    /[\x01-\x1f]/, // control characters
+    // oxlint-disable-next-line no-control-regex -- Reject NUL and other C0 controls in file paths.
+    /[\x00-\x1f]/,
   ]
 
   if (
@@ -74,7 +74,7 @@ export function isSafeTarget(targetPath: string, cwd: string): boolean {
   }
 
   // Check for Windows drive letters (even on non-Windows systems for safety).
-  const driveLetterRegex = /^[a-zA-Z]:[\/\\]/
+  const driveLetterRegex = /^[a-zA-Z]:[/\\]/
   if (driveLetterRegex.test(decodedPath)) {
     // On Windows, check if it starts with the project root.
     if (process.platform === "win32") {

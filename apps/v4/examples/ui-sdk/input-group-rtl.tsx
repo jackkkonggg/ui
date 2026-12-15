@@ -75,7 +75,7 @@ export function InputGroupRtl() {
   const { dir, t } = useTranslation(translations, "ar")
 
   return (
-    <div className="grid w-full max-w-sm gap-6">
+    <div dir={dir} className="grid w-full max-w-sm gap-6">
       <InputGroup className="max-w-xs">
         <InputGroupInput placeholder={t.placeholder} />
         <InputGroupAddon>

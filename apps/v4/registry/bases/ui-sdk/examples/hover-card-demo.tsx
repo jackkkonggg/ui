@@ -1,5 +1,3 @@
-import { CalendarBlankIcon as CalendarIcon } from "@phosphor-icons/react/ssr"
-
 import {
   Avatar,
   AvatarFallback,

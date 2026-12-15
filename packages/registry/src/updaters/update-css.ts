@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { Config } from "@/src/get-config"
 import { TailwindVersion } from "@/src/get-project-info"
 import { highlighter } from "@/src/highlighter"
@@ -11,6 +9,8 @@ import {
 import { spinner } from "@/src/spinner"
 import { transformCssVars } from "@/src/updaters/update-css-vars"
 import { twMerge } from "cn"
+import { promises as fs } from "fs"
+import path from "path"
 import postcss from "postcss"
 import AtRule from "postcss/lib/at-rule"
 import Declaration from "postcss/lib/declaration"
@@ -404,9 +404,8 @@ function updateCssPlugin(css: z.infer<typeof registryItemCssSchema>) {
                       raws: { semicolon: true, before: "\n    " },
                     })
 
-                    existingDecl
-                      ? existingDecl.replaceWith(decl)
-                      : utilityAtRule.append(decl)
+                    if (existingDecl) existingDecl.replaceWith(decl)
+                    else utilityAtRule.append(decl)
                   } else if (
                     prop.startsWith("@") &&
                     typeof value === "object" &&
@@ -583,7 +582,8 @@ function processRule(parent: Root | AtRule, selector: string, properties: any) {
             node.type === "decl" && node.prop === prop
         )
 
-        existingDecl ? existingDecl.replaceWith(decl) : rule.append(decl)
+        if (existingDecl) existingDecl.replaceWith(decl)
+        else rule.append(decl)
       } else if (typeof value === "object") {
         // Nested selector (including & selectors).
         const nestedSelector = prop.startsWith("&")

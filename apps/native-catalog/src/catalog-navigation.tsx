@@ -1,5 +1,11 @@
 import React, { useRef, useState } from "react"
-import { Action, Empty, ScrollFadeView, Text, usePalette } from "@jackkkonggg/vega-native"
+import {
+  Action,
+  Empty,
+  ScrollFadeView,
+  Text,
+  usePalette,
+} from "@jackkkonggg/vega-native"
 import { Platform, ScrollView, View } from "react-native"
 
 import {
@@ -127,7 +133,8 @@ function SidebarItem({
       active={active}
       onPress={() => open(item)}
       style={{
-        alignSelf: "flex-start",maxWidth:"100%",
+        alignSelf: "flex-start",
+        maxWidth: "100%",
         minHeight: Platform.OS === "macos" ? 32 : 44,
         paddingHorizontal: 10,
         paddingVertical: 3,
@@ -179,8 +186,13 @@ export function Sidebar({
   const detail = page.slug !== "/"
   const foundationDocs = page.section === "Foundations"
   const groups = foundationDocs
-    ? [["Getting Started", gettingStarted], ["Components", library.Components]] as const
-    : page.section === "Components" ? [["Components", library.Components] as const] : groupPages(library[page.section])
+    ? ([
+        ["Getting Started", gettingStarted],
+        ["Components", library.Components],
+      ] as const)
+    : page.section === "Components"
+      ? [["Components", library.Components] as const]
+      : groupPages(library[page.section])
   const activeRow = useRef<View | null>(null),
     bounds = useRef<View | null>(null)
   // Sidebar clicks keep their scroll position. Direct links reveal their active row.
@@ -236,23 +248,28 @@ export function Sidebar({
             ))}
           </View>
         )}
-        {(compact || !foundationDocs) && <View>
-          <GroupLabel>Quick access</GroupLabel>
-          {shortcuts.map((item) => (
-            <SidebarItem
-              key={item.slug}
-              item={item}
-              testID={"nav-" + item.slug}
-              active={page.slug === item.slug && page.section === item.section}
-              open={open}
-            />
-          ))}
-        </View>}
+        {(compact || !foundationDocs) && (
+          <View>
+            <GroupLabel>Quick access</GroupLabel>
+            {shortcuts.map((item) => (
+              <SidebarItem
+                key={item.slug}
+                item={item}
+                testID={"nav-" + item.slug}
+                active={
+                  page.slug === item.slug && page.section === item.section
+                }
+                open={open}
+              />
+            ))}
+          </View>
+        )}
         {groups.map(([title, items]) => (
           <View key={title}>
             <GroupLabel>{title}</GroupLabel>
             {items.map((item) => {
-              const active = item.slug === page.slug && page.section === item.section
+              const active =
+                item.slug === page.slug && page.section === item.section
               return (
                 <View
                   key={item.section + item.slug}
@@ -261,11 +278,22 @@ export function Sidebar({
                 >
                   <SidebarItem
                     item={item}
-                    title={title === "Getting Started" && item.slug === "overview" ? "Overview" : title === "Getting Started" && item.slug === "form" ? "Forms" : item.title}
+                    title={
+                      title === "Getting Started" && item.slug === "overview"
+                        ? "Overview"
+                        : title === "Getting Started" && item.slug === "form"
+                          ? "Forms"
+                          : item.title
+                    }
                     active={active}
                     open={open}
                     testID={
-                      title === "Getting Started" && item.slug === "form" ? "sidebar-foundations-forms" : "sidebar-" + item.section.toLowerCase() + "-" + item.slug
+                      title === "Getting Started" && item.slug === "form"
+                        ? "sidebar-foundations-forms"
+                        : "sidebar-" +
+                          item.section.toLowerCase() +
+                          "-" +
+                          item.slug
                     }
                   />
                 </View>
@@ -285,7 +313,8 @@ export function SectionArrows({
   page: Page
   open: (p: Page) => void
 }) {
-  const items = page.section === "Foundations" ? gettingStarted : library[page.section],
+  const items =
+      page.section === "Foundations" ? gettingStarted : library[page.section],
     index = items.findIndex((item) => item.slug === page.slug),
     p = usePalette()
   return (
@@ -303,8 +332,8 @@ export function SectionArrows({
             style={{
               width: 28,
               minHeight: 28,
-              paddingVertical:0,
-              borderColor:p.input,
+              paddingVertical: 0,
+              borderColor: p.input,
               paddingHorizontal: 0,
               justifyContent: "center",
               backgroundColor: p.secondary,

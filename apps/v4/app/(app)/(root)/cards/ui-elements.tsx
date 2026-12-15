@@ -40,12 +40,6 @@ import {
 } from "@/styles/ui-sdk-vega/ui/input-group"
 import { RadioGroup, RadioGroupItem } from "@/styles/ui-sdk-vega/ui/radio-group"
 import { Switch } from "@/styles/ui-sdk-vega/ui/switch"
-import {
-  Tabs,
-  TabsContent,
-  TabsList,
-  TabsTrigger,
-} from "@/styles/ui-sdk-vega/ui/tabs"
 import { Textarea } from "@/styles/ui-sdk-vega/ui/textarea"
 
 export function UIElements() {

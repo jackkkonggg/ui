@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { useOrigin } from "@/hooks/use-origin"
 import {
   CopyIcon as Copy01Icon,
   GlobeIcon as Globe02Icon,
@@ -11,6 +10,7 @@ import {
 import { cn } from "cn"
 
 import { useConfig } from "@/hooks/use-config"
+import { useOrigin } from "@/hooks/use-origin"
 import { copyToClipboardWithMeta } from "@/components/copy-button"
 import {
   BASES,
@@ -200,11 +200,11 @@ export function ProjectForm({
 
   const commands = React.useMemo(() => {
     return {
-          pnpm: `pnpm dlx shadcn${SHADCN_VERSION} init${initFlags}`,
-          npm: `npx shadcn${SHADCN_VERSION} init${initFlags}`,
-          yarn: `yarn dlx shadcn${SHADCN_VERSION} init${initFlags}`,
-          bun: `bunx --bun shadcn${SHADCN_VERSION} init${initFlags}`,
-        }
+      pnpm: `pnpm dlx shadcn${SHADCN_VERSION} init${initFlags}`,
+      npm: `npx shadcn${SHADCN_VERSION} init${initFlags}`,
+      yarn: `yarn dlx shadcn${SHADCN_VERSION} init${initFlags}`,
+      bun: `bunx --bun shadcn${SHADCN_VERSION} init${initFlags}`,
+    }
   }, [initFlags])
 
   const command = commands[packageManager]
@@ -237,11 +237,11 @@ export function ProjectForm({
     const flags = `${presetFlag}${onlyFlag}`
 
     return {
-          pnpm: `pnpm dlx shadcn${SHADCN_VERSION} apply${flags}`,
-          npm: `npx shadcn${SHADCN_VERSION} apply${flags}`,
-          yarn: `yarn dlx shadcn${SHADCN_VERSION} apply${flags}`,
-          bun: `bunx --bun shadcn${SHADCN_VERSION} apply${flags}`,
-        }
+      pnpm: `pnpm dlx shadcn${SHADCN_VERSION} apply${flags}`,
+      npm: `npx shadcn${SHADCN_VERSION} apply${flags}`,
+      yarn: `yarn dlx shadcn${SHADCN_VERSION} apply${flags}`,
+      bun: `bunx --bun shadcn${SHADCN_VERSION} apply${flags}`,
+    }
   }, [applyMode, origin, presetCode])
 
   const applyCommand = applyCommands[packageManager]

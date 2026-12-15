@@ -1,4 +1,3 @@
-import path from "path"
 import { addComponents } from "@/src/add-components"
 import { loadEnvFiles } from "@/src/env-loader"
 import { type Config } from "@/src/get-config"
@@ -8,6 +7,7 @@ import { ConfigParseError } from "@/src/registry/errors"
 import { resolveRegistryTree } from "@/src/registry/resolver"
 import { configSchema } from "@/src/registry/schema"
 import { getTargetAliasKey } from "@/src/target-aliases"
+import path from "path"
 
 export async function addRegistryItems(
   items: string[],

@@ -29,7 +29,6 @@ import { QrConnect as SkeletonQrConnect } from "./skeleton/qr-connect"
 import { SavingsTargets as SkeletonSavingsTargets } from "./skeleton/savings-targets"
 import { TransferFunds as SkeletonTransferFunds } from "./skeleton/transfer-funds"
 import { UIElements as SkeletonUIElements } from "./skeleton/ui-elements"
-import { TransferFunds } from "./transfer-funds"
 import { UIElements } from "./ui-elements"
 
 function CardsSkeletonRails() {

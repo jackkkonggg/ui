@@ -1,4 +1,3 @@
-import path from "path"
 import { initOptionsSchema } from "@/src/commands/init"
 import * as ERRORS from "@/src/utils/errors"
 import {
@@ -12,6 +11,7 @@ import { logger } from "@shadcn/registry/internal/logger"
 import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import fs from "fs-extra"
+import path from "path"
 import { z } from "zod"
 
 export async function preFlightInit(

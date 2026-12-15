@@ -62,7 +62,7 @@ export const UI_COMPONENTS = [
   "toggle",
   "toggle-group",
   "tooltip",
-  "trace"
+  "trace",
 ] as const
 
 export type UIComponent = (typeof UI_COMPONENTS)[number]

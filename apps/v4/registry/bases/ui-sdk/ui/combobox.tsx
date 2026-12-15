@@ -22,7 +22,7 @@ function ComboboxValue({
   React.ComponentProps<typeof ComboboxPrimitive.ComboboxValue>,
   "children"
 > & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any -- The SDK supplies the item type through context.
   children?: React.ReactNode | ((value: any) => React.ReactNode)
 }) {
   return (
@@ -185,7 +185,7 @@ function ComboboxList({
   React.ComponentProps<typeof ComboboxPrimitive.ComboboxList>,
   "children"
 > & {
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  // oxlint-disable-next-line typescript/no-explicit-any -- The SDK supplies the item type through context.
   children?: React.ReactNode | ((item: any, index: number) => React.ReactNode)
 }) {
   return (

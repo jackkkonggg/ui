@@ -1,6 +1,3 @@
-import { promises as fs } from "fs"
-import { tmpdir } from "os"
-import path from "path"
 import { getConfig } from "@/src/get-config"
 import { BUILTIN_REGISTRIES, REGISTRY_URL } from "@/src/registry/constants"
 import {
@@ -17,8 +14,11 @@ import {
   RegistryValidationError,
 } from "@/src/registry/errors"
 import { getFixturesDir, withTempDir, writeFiles } from "@/src/test-helpers"
+import { promises as fs } from "fs"
 import { http, HttpResponse } from "msw"
 import { setupServer } from "msw/node"
+import { tmpdir } from "os"
+import path from "path"
 import {
   afterAll,
   afterEach,

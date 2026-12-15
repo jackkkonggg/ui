@@ -1,13 +1,12 @@
-import path from "path"
 import { getPackageInfo } from "@/src/get-package-info"
 import {
   getImportTargetEmitMode,
   resolveImportEntryMatch,
   resolveLocalPathTarget,
-  type ImportEmitMode,
   type ImportResolutionEntry,
   type ImportResolutionMatch,
 } from "@/src/import-matcher"
+import path from "path"
 
 export type { ImportEmitMode } from "@/src/import-matcher"
 export type PackageImportEntry = ImportResolutionEntry

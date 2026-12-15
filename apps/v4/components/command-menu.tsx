@@ -115,19 +115,12 @@ export function CommandMenu({
     [setSearch, trackSearchQuery]
   )
 
-  // Cleanup timeout on unmount.
+  if (!open && renderDelayedGroups) setRenderDelayedGroups(false)
+
   React.useEffect(() => {
-    if (open) {
-      const frame = requestAnimationFrame(() => {
-        setRenderDelayedGroups(true)
-      })
-
-      return () => {
-        cancelAnimationFrame(frame)
-      }
-    }
-
-    setRenderDelayedGroups(false)
+    if (!open) return
+    const frame = requestAnimationFrame(() => setRenderDelayedGroups(true))
+    return () => cancelAnimationFrame(frame)
   }, [open])
 
   React.useEffect(() => {

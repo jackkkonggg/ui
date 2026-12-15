@@ -1,8 +1,8 @@
-import path from "path"
 import { createTemplate } from "@/src/templates/create-template"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { execa } from "execa"
 import fs from "fs-extra"
+import path from "path"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest"
 
 vi.mock("fs-extra")
@@ -39,7 +39,6 @@ function setupMocks() {
 
 describe("defaultScaffold", () => {
   const originalEnv = { ...process.env }
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
   let mockExit: any
 
   beforeEach(() => {

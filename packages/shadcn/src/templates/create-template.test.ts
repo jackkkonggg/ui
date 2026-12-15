@@ -1,7 +1,7 @@
-import path from "path"
 import { withTempDir } from "@/src/test-helpers"
 import { execa } from "execa"
 import fs from "fs-extra"
+import path from "path"
 import { describe, expect, it, vi } from "vitest"
 
 import {

@@ -374,14 +374,12 @@ export function Tasks() {
                   <V.Text type="label">View</V.Text>
                 </>
               }
-              actions={columns
-                .slice(1)
-                .map((c) => ({
-                  value: c.key,
-                  label: c.label,
-                  checked: !hidden.includes(c.key),
-                  onSelect: () => hide((prev) => toggle(prev, c.key)),
-                }))}
+              actions={columns.slice(1).map((c) => ({
+                value: c.key,
+                label: c.label,
+                checked: !hidden.includes(c.key),
+                onSelect: () => hide((prev) => toggle(prev, c.key)),
+              }))}
             />
             <V.Button
               ref={trigger}

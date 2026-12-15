@@ -1,4 +1,3 @@
-import path from "path"
 import { runInit } from "@/src/commands/init"
 import { preFlightAdd } from "@/src/preflights/preflight-add"
 import {
@@ -41,6 +40,7 @@ import { registryItemTypeSchema } from "@shadcn/registry/internal/registry/schem
 import { isUniversalRegistryItem } from "@shadcn/registry/internal/registry/utils"
 import { spinner } from "@shadcn/registry/internal/spinner"
 import { Command } from "commander"
+import path from "path"
 import prompts from "prompts"
 import { z } from "zod"
 
@@ -117,7 +117,6 @@ export const add = new Command()
       }
 
       let itemType: z.infer<typeof registryItemTypeSchema> | undefined
-      let shouldInstallStyleIndex = true
       const shouldResolveInitialItem =
         components.length > 0 &&
         (hasExistingConfig ||
@@ -130,10 +129,6 @@ export const add = new Command()
           config: initialConfig,
         })
         itemType = registryItem?.type
-        shouldInstallStyleIndex =
-          itemType !== "registry:theme" &&
-          itemType !== "registry:style" &&
-          itemType !== "registry:base"
 
         if (isUniversalRegistryItem(registryItem) && !isDryRun) {
           await addComponents(components, initialConfig, options)

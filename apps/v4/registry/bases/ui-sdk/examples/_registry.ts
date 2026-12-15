@@ -394,13 +394,7 @@ export const examples: RegistryItem[] = [
   {
     name: "input-example",
     title: "Input",
-    registryDependencies: [
-      "button",
-      "field",
-      "input",
-      "select",
-      "example",
-    ],
+    registryDependencies: ["button", "field", "input", "select", "example"],
     files: [
       {
         path: "examples/input-example.tsx",

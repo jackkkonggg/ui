@@ -49,7 +49,6 @@ export async function ComponentSource({
   }
 
   code = await formatCode(code, styleName)
-  code = code.replaceAll("/* eslint-disable react/no-children-prop */\n", "")
 
   // Truncate code if maxLines is set.
   if (maxLines) {

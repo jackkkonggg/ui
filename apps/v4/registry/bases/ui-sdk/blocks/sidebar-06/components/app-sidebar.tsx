@@ -1,7 +1,7 @@
 "use client"
 
-import { RowsIcon } from "@phosphor-icons/react/ssr"
 import * as React from "react"
+import { RowsIcon } from "@phosphor-icons/react/ssr"
 
 import { NavMain } from "@/registry/bases/ui-sdk/blocks/sidebar-06/components/nav-main"
 import { SidebarOptInForm } from "@/registry/bases/ui-sdk/blocks/sidebar-06/components/sidebar-opt-in-form"

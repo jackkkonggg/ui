@@ -1,5 +1,3 @@
-import { promises as fs } from "fs"
-import path from "path"
 import { Config } from "@/src/get-config"
 import { TailwindVersion } from "@/src/get-project-info"
 import { highlighter } from "@/src/highlighter"
@@ -8,6 +6,8 @@ import {
   registryItemTailwindSchema,
 } from "@/src/registry/schema"
 import { spinner } from "@/src/spinner"
+import { promises as fs } from "fs"
+import path from "path"
 import postcss from "postcss"
 import AtRule from "postcss/lib/at-rule"
 import Root from "postcss/lib/root"
@@ -281,7 +281,8 @@ function addOrUpdateVars(
         node.type === "decl" && node.prop === prop
     )
 
-    existingDecl ? existingDecl.replaceWith(newDecl) : ruleNode?.append(newDecl)
+    if (existingDecl) existingDecl.replaceWith(newDecl)
+    else ruleNode?.append(newDecl)
   })
 }
 
@@ -539,50 +540,6 @@ function addCustomVariant({ params }: { params: string }) {
         }
 
         root.insertBefore(variantNode, postcss.comment({ text: "---break---" }))
-      }
-    },
-  }
-}
-
-function addCustomImport({ params }: { params: string }) {
-  return {
-    postcssPlugin: "add-custom-import",
-    Once(root: Root) {
-      const importNodes = root.nodes.filter(
-        (node): node is AtRule =>
-          node.type === "atrule" && node.name === "import"
-      )
-
-      // Find custom variant node (to ensure we insert before it).
-      const customVariantNode = root.nodes.find(
-        (node): node is AtRule =>
-          node.type === "atrule" && node.name === "custom-variant"
-      )
-
-      const hasImport = importNodes.some(
-        (node) => node.params.replace(/["']/g, "") === params
-      )
-
-      if (!hasImport) {
-        const importNode = postcss.atRule({
-          name: "import",
-          params: `"${params}"`,
-          raws: { semicolon: true, before: "\n" },
-        })
-
-        if (importNodes.length > 0) {
-          const lastImport = importNodes[importNodes.length - 1]
-          root.insertAfter(lastImport, importNode)
-        } else if (customVariantNode) {
-          root.insertBefore(customVariantNode, importNode)
-          root.insertBefore(
-            customVariantNode,
-            postcss.comment({ text: "---break---" })
-          )
-        } else {
-          root.prepend(importNode)
-          root.insertAfter(importNode, postcss.comment({ text: "---break---" }))
-        }
       }
     },
   }

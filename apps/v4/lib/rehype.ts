@@ -1,6 +1,6 @@
+import { ExamplesIndex } from "@/examples/__index__"
 import fs from "fs"
 import path from "path"
-import { ExamplesIndex } from "@/examples/__index__"
 import { u } from "unist-builder"
 import { visit } from "unist-util-visit"
 

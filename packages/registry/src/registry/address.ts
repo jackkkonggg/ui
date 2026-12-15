@@ -6,6 +6,7 @@ const GITHUB_OWNER_PATTERN =
   /^(?!.*--)[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,37}[a-zA-Z0-9])?$/
 const GITHUB_REPO_PATTERN = /^[a-zA-Z0-9._-]+$/
 const INVALID_GITHUB_REPO_NAMES = new Set([".", ".."])
+// oxlint-disable-next-line no-control-regex -- Reject ASCII controls in registry addresses.
 const CONTROL_CHARACTER_PATTERN = /[\x00-\x1F\x7F]/
 const WHITESPACE_PATTERN = /\s/
 const GITHUB_REF_OPTION_PATTERN = /^-/

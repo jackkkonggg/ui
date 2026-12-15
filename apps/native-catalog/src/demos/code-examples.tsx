@@ -1,13 +1,7 @@
 import React, { useEffect, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { colors } from "@jackkkonggg/vega-tokens"
-import {
-  Animated,
-  Clipboard,
-  Easing,
-  Platform,
-  View,
-} from "react-native"
+import { Animated, Clipboard, Easing, Platform, View } from "react-native"
 
 import { CopyGlyph } from "../article-code"
 import { exportText } from "../galleries/export-text"
@@ -167,6 +161,7 @@ function CodePane({
             .map((line) => line.slice(1))
             .join("\n")
         : sample.code)
+    // oxlint-disable-next-line no-control-regex -- Strip ANSI color codes before copying.
     Clipboard.setString(original.replace(/\u001b\[[\d;]*m/g, ""))
     mark(true)
   }

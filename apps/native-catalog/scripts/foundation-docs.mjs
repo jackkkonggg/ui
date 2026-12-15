@@ -5,7 +5,7 @@ import assert from "node:assert/strict"
 function paragraphs(markdown) {
   const lines = markdown.trim().split("\n")
   const result = []
-  for (let start = 0; start < lines.length; ) {
+  for (let start = 0; start < lines.length;) {
     if (!lines[start].trim()) {
       start++
       continue

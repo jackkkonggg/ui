@@ -103,8 +103,13 @@ describe("buildV0Payload", () => {
     const manifest = payload.files?.find(
       (file) => file.target === "package.json"
     )
-    expect(JSON.parse(manifest!.content!).dependencies["@ui-sdk/react"]).toBe(
-      version
-    )
+    const project = JSON.parse(manifest!.content!)
+    expect(project.dependencies["@ui-sdk/react"]).toBe(version)
+    expect(project.scripts.lint).toBe("oxlint")
+    expect(project.scripts.format).toMatch(/^oxfmt --write /)
+    expect(project.devDependencies).toMatchObject({
+      oxlint: expect.any(String),
+      oxfmt: expect.any(String),
+    })
   })
 })

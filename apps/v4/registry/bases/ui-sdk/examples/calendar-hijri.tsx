@@ -1,9 +1,7 @@
 "use client"
 
 import * as React from "react"
-
 import "@fontsource-variable/vazirmatn"
-
 import {
   CaretDownIcon as ChevronDownIcon,
   CaretLeftIcon as ChevronLeftIcon,
@@ -13,7 +11,7 @@ import { cn } from "cn"
 import { getDefaultClassNames, type DayButton } from "react-day-picker"
 import { DayPicker } from "react-day-picker/persian"
 
-import { Button, buttonVariants } from "@/registry/bases/ui-sdk/ui/button"
+import { buttonVariants, type Button } from "@/registry/bases/ui-sdk/ui/button"
 
 export default function CalendarHijri() {
   const [date, setDate] = React.useState<Date | undefined>(

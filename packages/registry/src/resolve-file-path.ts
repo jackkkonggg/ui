@@ -1,8 +1,8 @@
-import path from "path"
 import { Config } from "@/src/get-config"
 import { ProjectInfo } from "@/src/get-project-info"
 import { registryItemFileSchema } from "@/src/registry/schema"
 import { isTargetAliasKey } from "@/src/target-aliases"
+import path from "path"
 import { z } from "zod"
 
 export function resolveFilePath(

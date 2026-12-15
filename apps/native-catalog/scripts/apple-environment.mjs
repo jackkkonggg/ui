@@ -27,7 +27,7 @@ export function iPhone(preferred = process.env.VEGA_SIMULATOR_UDID) {
     throw new Error(
       preferred
         ? "No available iPhone simulator matches VEGA_SIMULATOR_UDID=" +
-          preferred
+            preferred
         : "Install an iPhone simulator runtime before running the native catalog."
     )
   return phone

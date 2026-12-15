@@ -1,5 +1,3 @@
-import path from "path"
-import { addOptionsSchema } from "@/src/commands/add"
 import { migrateOptionsSchema } from "@/src/commands/migrate"
 import * as ERRORS from "@/src/utils/errors"
 import { getConfig } from "@shadcn/registry/internal/get-config"
@@ -7,6 +5,7 @@ import { highlighter } from "@shadcn/registry/internal/highlighter"
 import { logger } from "@shadcn/registry/internal/logger"
 import { SHADCN_URL } from "@shadcn/registry/internal/registry/constants"
 import fs from "fs-extra"
+import path from "path"
 import { z } from "zod"
 
 export async function preFlightMigrate(
@@ -43,7 +42,7 @@ export async function preFlightMigrate(
       errors,
       config: config!,
     }
-  } catch (error) {
+  } catch {
     logger.break()
     logger.error(
       `An invalid ${highlighter.info(

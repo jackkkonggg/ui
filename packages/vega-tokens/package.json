@@ -26,7 +26,9 @@
   "scripts": {
     "generate": "node generate.mjs",
     "check": "node generate.mjs --check",
-    "test": "node generate.mjs --check && node --test test.mjs"
+    "test": "node generate.mjs --check && node --test test.mjs",
+    "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
   },
   "devDependencies": {
     "@asamuzakjp/css-color": "5.1.11",

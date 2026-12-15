@@ -17,7 +17,13 @@ export function OpenInV0Button({
   return (
     <Button
       size="sm"
-      render={<a href={`https://v0.dev/chat/api/open?${query}`} target="_blank" rel="noopener noreferrer" />}
+      render={
+        <a
+          href={`https://v0.dev/chat/api/open?${query}`}
+          target="_blank"
+          rel="noopener noreferrer"
+        />
+      }
       className={cn("h-[1.8rem] gap-1", className)}
       {...props}
     >

@@ -2,6 +2,7 @@
 
 import * as React from "react"
 
+import { useMounted } from "@/hooks/use-mounted"
 import { usePreviewSettings } from "@/hooks/use-preview-settings"
 import { findFont } from "@/app/(app)/(typeset)/lib/fonts"
 import {
@@ -35,7 +36,7 @@ export function TypesetPreviewProvider({
 }) {
   const [urlSettings] = useTypesetSearchParams()
   const params = usePreviewSettings(TYPESET_PARAMS_MESSAGE, urlSettings)
-  const [isReady, setIsReady] = React.useState(false)
+  const isReady = useMounted()
 
   // Applies the vars before paint so the gate below never reveals unstyled
   // content (same pattern as create's DesignSystemProvider).
@@ -49,8 +50,6 @@ export function TypesetPreviewProvider({
         style.removeProperty(name)
       }
     }
-
-    setIsReady(true)
   }, [params])
 
   if (!isReady) {

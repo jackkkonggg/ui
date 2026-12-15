@@ -9,7 +9,7 @@ import {
   weatherOutput,
   weatherSuccess,
 } from "./test-utils"
-import type { DataParts, TestMessage, Tools } from "./test-utils"
+import type { TestMessage } from "./test-utils"
 
 describe("AI SDK parts", () => {
   it("creates typed messages with explicit parts", () => {

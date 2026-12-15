@@ -41,6 +41,7 @@ describe("TanStack chat", () => {
           .tool("getWeather", { input: { city: "San Francisco" } })
           .output(weatherOutput)
 
+        // oxlint-disable-next-line no-constant-condition -- Invalid calls must be type-checked without running them.
         if (false) {
           // @ts-expect-error TanStack's AG-UI transport has no data-part equivalent.
           writer.data({ type: "data-weather", data: {} })
@@ -71,6 +72,7 @@ describe("TanStack chat", () => {
       name: "getWeather",
     })
 
+    // oxlint-disable-next-line no-constant-condition -- Invalid calls must be type-checked without running them.
     if (false) {
       // @ts-expect-error TanStack AI does not expose source parts.
       createChat({ sourceIdPrefix: "source" })

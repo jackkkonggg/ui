@@ -12,7 +12,9 @@ describe("parsePresetInput", () => {
   })
 
   it("accepts a copied Vega preset URL", () => {
-    expect(parsePresetInput('--preset "https://example.test/init?preset=b0"')).toBe("b0")
+    expect(
+      parsePresetInput('--preset "https://example.test/init?preset=b0"')
+    ).toBe("b0")
   })
 
   it("rejects invalid preset input", () => {

@@ -46,6 +46,7 @@ export function ModelSelector({
   ...props
 }: ModelSelectorProps) {
   const [open, setOpen] = React.useState(false)
+  const popupId = React.useId()
   const [peekedModel, setPeekedModel] = React.useState<Model>(models[0])
 
   return (
@@ -69,6 +70,8 @@ export function ModelSelector({
             <Button
               variant="outline"
               role="combobox"
+              aria-haspopup="dialog"
+              aria-controls={open ? popupId : undefined}
               aria-expanded={open}
               aria-label="Select a model"
               className="w-full justify-between"
@@ -78,7 +81,7 @@ export function ModelSelector({
           {selectedModel ? selectedModel.name : "Select a model..."}
           <ChevronsUpDown className="text-muted-foreground" />
         </PopoverTrigger>
-        <PopoverContent align="end" className="w-[250px] p-0">
+        <PopoverContent id={popupId} align="end" className="w-[250px] p-0">
           <HoverCard>
             <HoverCardContent
               side="left"

@@ -33,7 +33,7 @@ export function TypographySpecimen() {
         <div className="text-xs font-medium text-muted-foreground uppercase">
           Onest
         </div>
-        <p className="cn-font-heading text-2xl font-medium ">
+        <p className="cn-font-heading text-2xl font-medium">
           Designing with rhythm and hierarchy.
         </p>
         <p className="text-sm leading-relaxed text-muted-foreground">

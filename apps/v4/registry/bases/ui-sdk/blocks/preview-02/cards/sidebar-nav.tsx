@@ -20,6 +20,7 @@ import {
   UserIcon,
   WalletIcon,
 } from "@phosphor-icons/react/ssr"
+
 import { Card } from "@/registry/bases/ui-sdk/ui/card"
 import {
   Sidebar,

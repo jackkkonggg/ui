@@ -2,6 +2,8 @@
 
 import * as React from "react"
 
+import { useMounted } from "@/hooks/use-mounted"
+
 type Layout = "fixed" | "full"
 
 interface LayoutProviderProps {
@@ -130,11 +132,7 @@ const Layout = ({
     applyLayout(currentLayout)
   }, [forcedLayout, layout, applyLayout])
 
-  // Prevent layout changes during hydration
-  const [isHydrated, setIsHydrated] = React.useState(false)
-  React.useEffect(() => {
-    setIsHydrated(true)
-  }, [])
+  const isHydrated = useMounted()
 
   const providerValue = React.useMemo(
     () => ({

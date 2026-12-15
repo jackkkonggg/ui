@@ -1,5 +1,5 @@
-import fs from "fs"
 import { ExamplesIndex } from "@/examples/__index__"
+import fs from "fs"
 
 import { PAGES_NEW } from "@/lib/docs"
 import { getPagesFromFolder, type PageTreeFolder } from "@/lib/page-tree"

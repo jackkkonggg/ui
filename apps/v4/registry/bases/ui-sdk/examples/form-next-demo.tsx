@@ -44,7 +44,11 @@ export default function FormNextDemo() {
     errors: null,
     success: false,
   })
-  const [descriptionLength, setDescriptionLength] = React.useState(0)
+  const [draft, setDraft] = React.useState({ formState, length: 0 })
+  const descriptionLength =
+    draft.formState === formState
+      ? draft.length
+      : formState.values.description.length
 
   React.useEffect(() => {
     if (formState.success) {
@@ -53,10 +57,6 @@ export default function FormNextDemo() {
       })
     }
   }, [formState.success])
-
-  React.useEffect(() => {
-    setDescriptionLength(formState.values.description.length)
-  }, [formState.values.description])
 
   return (
     <Card className="w-full max-w-md">
@@ -96,7 +96,9 @@ export default function FormNextDemo() {
                   className="min-h-24 resize-none"
                   disabled={pending}
                   aria-invalid={!!formState.errors?.description?.length}
-                  onChange={(e) => setDescriptionLength(e.target.value.length)}
+                  onChange={(e) =>
+                    setDraft({ formState, length: e.target.value.length })
+                  }
                 />
                 <InputGroupAddon align="block-end">
                   <InputGroupText className="tabular-nums">

@@ -4,6 +4,7 @@ import * as React from "react"
 import { ListIcon as Menu09Icon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
+import { useMounted } from "@/hooks/use-mounted"
 import {
   Picker,
   PickerContent,
@@ -24,19 +25,15 @@ import { useThemeToggle } from "@/app/(app)/(create)/hooks/use-theme-toggle"
 const APPLE_PLATFORM_REGEX = /Mac|iPhone|iPad|iPod/
 
 export function MainMenu({ className }: React.ComponentProps<typeof Button>) {
-  const [isMac, setIsMac] = React.useState(false)
+  const isMac =
+    useMounted() &&
+    APPLE_PLATFORM_REGEX.test(navigator.platform || navigator.userAgent)
   const { canGoBack, canGoForward, goBack, goForward } = useHistory()
   const { openActionMenu } = useActionMenuTrigger()
   const { openPreset } = useOpenPresetTrigger()
   const { randomize } = useRandom()
   const { toggleTheme } = useThemeToggle()
   const { setShowResetDialog } = useReset()
-
-  React.useEffect(() => {
-    const platform = navigator.platform
-    const userAgent = navigator.userAgent
-    setIsMac(APPLE_PLATFORM_REGEX.test(platform || userAgent))
-  }, [])
 
   return (
     <React.Fragment>

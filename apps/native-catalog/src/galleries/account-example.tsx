@@ -51,7 +51,12 @@ export function AccountExample() {
         >
           <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
             <Glyph name="Command" size={24} />
-            <Text type="heading" style={{fontSize:18,lineHeight:26,fontWeight:"500"}}>Acme Inc</Text>
+            <Text
+              type="heading"
+              style={{ fontSize: 18, lineHeight: 26, fontWeight: "500" }}
+            >
+              Acme Inc
+            </Text>
           </View>
           <Text>
             “This library has saved me countless hours of work and helped me
@@ -131,8 +136,16 @@ export function AccountExample() {
           )}
         </View>
       </View>
-      <View style={{position:"absolute",right:wide ? 32 : 16,top:wide ? 32 : 16}}>
-        <Button variant="ghost" onPress={()=>field.current?.focus()}>Login</Button>
+      <View
+        style={{
+          position: "absolute",
+          right: wide ? 32 : 16,
+          top: wide ? 32 : 16,
+        }}
+      >
+        <Button variant="ghost" onPress={() => field.current?.focus()}>
+          Login
+        </Button>
       </View>
     </View>
   )

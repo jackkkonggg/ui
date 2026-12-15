@@ -1,19 +1,21 @@
 import * as React from "react"
 
 export function useMediaQuery(query: string) {
-  const [value, setValue] = React.useState(false)
+  const media = React.useMemo(
+    () => (typeof window === "undefined" ? null : window.matchMedia(query)),
+    [query]
+  )
+  const subscribe = React.useCallback(
+    (notify: () => void) => {
+      media?.addEventListener("change", notify)
+      return () => media?.removeEventListener("change", notify)
+    },
+    [media]
+  )
 
-  React.useEffect(() => {
-    function onChange(event: MediaQueryListEvent) {
-      setValue(event.matches)
-    }
-
-    const result = matchMedia(query)
-    result.addEventListener("change", onChange)
-    setValue(result.matches)
-
-    return () => result.removeEventListener("change", onChange)
-  }, [query])
-
-  return value
+  return React.useSyncExternalStore(
+    subscribe,
+    () => media?.matches ?? false,
+    () => false
+  )
 }
