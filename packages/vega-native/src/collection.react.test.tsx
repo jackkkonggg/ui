@@ -104,5 +104,27 @@ for (const strict of [false, true]) {
       await act(async () => setOrder(["c", "a", "b"]))
       expect(seen).toEqual(["c", "a", "b"])
     })
+
+    it("settles when parts render outside their scope", async () => {
+      await mount(
+        wrap(
+          <UnscopedList>
+            <Sorter initial={["a", "b", "c"]} />
+          </UnscopedList>
+        )
+      )
+      await act(async () => setOrder(["c", "a", "b"]))
+      const before = unscopedRenders
+      await act(async () => {})
+      expect(unscopedRenders).toBe(before)
+    })
   })
+}
+
+let unscopedRenders = 0
+/** A root whose parts sit outside `CollectionScope`, as a misplaced part would. */
+function UnscopedList({ children }: { children?: React.ReactNode }) {
+  const collection = useCollection<string>()
+  unscopedRenders++
+  return <Root value={collection}>{children}</Root>
 }

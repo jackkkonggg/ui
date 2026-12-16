@@ -99,6 +99,8 @@ export function createRegistry<T>(
       // The part re-rendered without its root. A new part asks the root for a pass to find its place.
       if (known === undefined) return refresh()
       if (changed) republish()
+      // A part outside `CollectionScope` never joins a pass, so a root pass couldn't place it and would only repeat.
+      if (!pass) return
       // Several known parts re-rendering together, say under a parent that sorts them, may have moved. Their effects
       // run in tree order within one commit, so if that order disagrees with the list, a root pass settles it.
       if (!rerendered) {
