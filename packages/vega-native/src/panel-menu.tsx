@@ -5,8 +5,8 @@ import { Action } from "./action"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { DisclosureCaret } from "./motion-parts"
-import { NavigationMenuViewport } from "./navigation-viewport"
 import { Overlay } from "./overlay"
+import { PanelMenuViewport } from "./panel-menu-viewport"
 
 type Entry = {
   label: string
@@ -286,7 +286,7 @@ export function PanelMenu({ label, groups, links }: PanelMenuProps) {
           panelStyle={desktop ? { width: "auto" } : undefined}
           onDismiss={() => dismiss(true)}
         >
-          <NavigationMenuViewport
+          <PanelMenuViewport
             panels={panels}
             index={active}
             onPointerEnter={() => clearTimeout(timer.current)}

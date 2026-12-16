@@ -906,7 +906,6 @@ export function MenuSubContent({ children }: MenuSubContentProps) {
       anchor={sub.trigger}
       returnFocus={sub.trigger}
       modal={false}
-      staysAnchored={desktop}
       closeOnOutsidePress={false}
       side="right"
       align="start"

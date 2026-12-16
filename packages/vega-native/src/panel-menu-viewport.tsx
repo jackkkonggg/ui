@@ -7,7 +7,7 @@ import { OverlayBackground } from "./overlay-background"
 
 type NavigationPanel = { width: number; content: React.ReactNode }
 
-export function NavigationMenuViewport({
+export function PanelMenuViewport({
   panels,
   index,
   onPointerEnter,

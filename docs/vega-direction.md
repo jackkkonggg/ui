@@ -696,8 +696,8 @@ decision before more components follow.
 35. **Native Slider keys.** Native moved only on the arrows, Home and End, and ignored right-to-left. It now follows the
     model: Page Up, Page Down and Shift with an arrow move a large step, right-to-left swaps Left and Right on a
     horizontal slider, and Home and End respect `minStepsBetweenThumbs`, a new prop with `largeStep`, `defaultValue` and
-    `onValueCommit`. `label` stays as a native-only visible label (as decision 3), and the contract's `aria-label`
-    names the thumbs when given.
+    `onValueCommit`. Native's built-in `label` is gone (decision 3): a visible label composes in a `Field`, and the
+    contract's `aria-label` names the thumbs when given.
 36. **When a native slider commits.** Web commits once per key, on key-up, so a held key commits once. Native
     committed on every key that changed the value, because `macKeys` delivered no key-up. `keyboardProps` now takes
     an `onKeyUp` (react-native-macos Fabric emits key-up from the first responder, `RCTViewComponentView.mm`), and

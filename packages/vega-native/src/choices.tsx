@@ -39,8 +39,6 @@ export type Choice = { value: string; label: string; disabled?: boolean }
 type CheckPresentation = {
   testID?: string
   style?: ViewStyle
-  checkedColor?: string
-  checkedForeground?: string
   "aria-invalid"?: boolean
   size?: "sm" | "default"
 }
@@ -58,8 +56,6 @@ function Check({
   "aria-label": ariaLabel,
   testID,
   style,
-  checkedColor,
-  checkedForeground,
   "aria-invalid": ariaInvalid = false,
   size = "default",
 }: CheckPresentation &
@@ -83,7 +79,7 @@ function Check({
   })
   const invalid = ariaInvalid || field.invalid
   const toggle = kind === "switch"
-  const fill = checkedColor ?? p.primary
+  const fill = p.primary
   const small = toggle && size === "sm"
   const dark = p === colors.dark
   const travel = useMotionValue(
@@ -161,7 +157,7 @@ function Check({
             <Icon
               name={indeterminate ? "minus" : "check"}
               size={14}
-              color={checkedForeground ?? p["primary-foreground"]}
+              color={p["primary-foreground"]}
             />
           </ChoiceMark>
         )}
