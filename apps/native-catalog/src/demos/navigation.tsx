@@ -232,7 +232,43 @@ export function SidebarSample() {
 }
 export function PaginationDemo() {
   const [page, go] = useState(2)
-  return <V.Pagination page={page} count={10} onPageChange={go} />
+  const count = 10
+  const first = Math.max(1, Math.min(count - 2, page - 1))
+  return (
+    <V.Pagination>
+      <V.PaginationContent>
+        <V.PaginationItem>
+          <V.PaginationPrevious
+            disabled={page === 1}
+            onClick={() => go(page - 1)}
+          />
+        </V.PaginationItem>
+        {first > 1 && (
+          <V.PaginationItem>
+            <V.PaginationEllipsis />
+          </V.PaginationItem>
+        )}
+        {[first, first + 1, first + 2].map((n) => (
+          <V.PaginationItem key={n}>
+            <V.PaginationLink isActive={n === page} onClick={() => go(n)}>
+              {n}
+            </V.PaginationLink>
+          </V.PaginationItem>
+        ))}
+        {first + 2 < count && (
+          <V.PaginationItem>
+            <V.PaginationEllipsis />
+          </V.PaginationItem>
+        )}
+        <V.PaginationItem>
+          <V.PaginationNext
+            disabled={page === count}
+            onClick={() => go(page + 1)}
+          />
+        </V.PaginationItem>
+      </V.PaginationContent>
+    </V.Pagination>
+  )
 }
 
 function useMenuActions() {
@@ -319,21 +355,41 @@ export function ButtonGroupDemo() {
 export function BreadcrumbDemo() {
   const { actions, pick } = useMenuActions()
   return (
-    <V.Breadcrumb
-      items={[
-        { label: "Home", onPress: () => pick("Home") },
-        {
-          label: "Toggle menu",
-          menu: (
-            <DemoMenuItems
-              items={actions(["Documentation", "Themes", "GitHub"])}
-            />
-          ),
-        },
-        { label: "Components", onPress: () => pick("Components") },
-        { label: "Breadcrumb" },
-      ]}
-    />
+    <V.Breadcrumb>
+      <V.BreadcrumbList>
+        <V.BreadcrumbItem>
+          <V.BreadcrumbLink onClick={() => pick("Home")}>Home</V.BreadcrumbLink>
+        </V.BreadcrumbItem>
+        <V.BreadcrumbSeparator />
+        <V.BreadcrumbItem>
+          <V.DropdownMenu>
+            <V.DropdownMenuTrigger
+              variant="ghost"
+              size="sm"
+              aria-label="Toggle menu"
+              style={{ paddingHorizontal: 4, minHeight: 28 }}
+            >
+              <V.BreadcrumbEllipsis />
+            </V.DropdownMenuTrigger>
+            <V.DropdownMenuContent>
+              <DemoMenuItems
+                items={actions(["Documentation", "Themes", "GitHub"])}
+              />
+            </V.DropdownMenuContent>
+          </V.DropdownMenu>
+        </V.BreadcrumbItem>
+        <V.BreadcrumbSeparator />
+        <V.BreadcrumbItem>
+          <V.BreadcrumbLink onClick={() => pick("Components")}>
+            Components
+          </V.BreadcrumbLink>
+        </V.BreadcrumbItem>
+        <V.BreadcrumbSeparator />
+        <V.BreadcrumbItem>
+          <V.BreadcrumbPage>Breadcrumb</V.BreadcrumbPage>
+        </V.BreadcrumbItem>
+      </V.BreadcrumbList>
+    </V.Breadcrumb>
   )
 }
 

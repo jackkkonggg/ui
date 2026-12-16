@@ -327,11 +327,15 @@ function EmptyThread({ kind }: { kind: Kind }) {
   const meta = fixture[kind]
   return (
     <View style={{ flex: 1, justifyContent: "center" }}>
-      <V.Empty
-        title={meta.emptyTitle}
-        description={meta.emptyDescription}
-        icon={<Glyph name="ChatCircleDots" size={24} />}
-      />
+      <V.Empty>
+        <V.EmptyHeader>
+          <V.EmptyMedia variant="icon">
+            <Glyph name="ChatCircleDots" size={24} />
+          </V.EmptyMedia>
+          <V.EmptyTitle>{meta.emptyTitle}</V.EmptyTitle>
+          <V.EmptyDescription>{meta.emptyDescription}</V.EmptyDescription>
+        </V.EmptyHeader>
+      </V.Empty>
     </View>
   )
 }

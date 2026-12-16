@@ -162,15 +162,17 @@ export function Messages() {
               }}
             >
               <View style={{ marginBottom: i === 2 ? 32 : 0 }}>
-                <V.Avatar
-                  size={32}
-                  source={
-                    mine
-                      ? require("./assets/avatar-10.jpg")
-                      : require("./assets/avatar-02.jpg")
-                  }
-                  name={mine ? "@me" : "@rabbit"}
-                />
+                <V.Avatar>
+                  <V.AvatarImage
+                    src={
+                      mine
+                        ? require("./assets/avatar-10.jpg")
+                        : require("./assets/avatar-02.jpg")
+                    }
+                    alt={mine ? "@me" : "@rabbit"}
+                  />
+                  <V.AvatarFallback>{mine ? "ME" : "ER"}</V.AvatarFallback>
+                </V.Avatar>
               </View>
               <View
                 style={{

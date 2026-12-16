@@ -2,6 +2,8 @@ import React, { useState } from "react"
 import {
   Action,
   Avatar,
+  AvatarFallback,
+  AvatarImage,
   Button,
   Calendar,
   Checkbox,
@@ -505,11 +507,10 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
     <View
       style={{ flexDirection: "row", alignItems: "center", gap: 8, padding: 6 }}
     >
-      <Avatar
-        name="shadcn"
-        size={32}
-        source={require("../demos/assets/shadcn.jpg")}
-      />
+      <Avatar>
+        <AvatarImage src={require("../demos/assets/shadcn.jpg")} alt="shadcn" />
+        <AvatarFallback>CN</AvatarFallback>
+      </Avatar>
       <View style={{ gap: 1 }}>
         <Text type="label-strong">shadcn</Text>
         <Text type="caption" style={{ color: p["muted-foreground"] }}>

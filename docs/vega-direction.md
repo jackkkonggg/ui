@@ -203,33 +203,31 @@ first three close gaps Vega needs now.
   - Arrow keys, first-letter typeahead, Home and End, and cascading submenus on every client.
   - On web they wrap ui-sdk's menu.
   - The keyboard contract and model are in `packages/vega-ui/src/menu` (see the pilot). Native DropdownMenu,
-    ContextMenu and Menubar follow the model on macOS, including typeahead; touch keeps its drill-down stack, and native
-    still takes data props (`actions`) where the contract has compound parts.
+    ContextMenu and Menubar follow the model on macOS, including typeahead; touch keeps its drill-down stack. Native
+    composes the contract's parts.
 - **Select, Combobox and Command.**
   - One option-list model (`packages/vega-ui/src/listbox`) plus a model per component (`src/select`, `src/combobox`,
     `src/command`); see the pilot.
   - On web they wrap ui-sdk's select, combobox and command.
-  - Native Select, Combobox and Command follow the models on macOS; they still take data props (`options`, `actions`)
-    where the contracts have compound parts.
+  - Native Select, Combobox and Command follow the models on macOS and compose the contracts' parts.
 - **Dialog, Sheet, Drawer, AlertDialog, Popover, Tooltip and HoverCard.**
   - One overlay model (`packages/vega-ui/src/overlay`) decides dismissal, focus, Tab and hover timing for all seven;
     each has its own prop contract (`src/dialog`, `src/sheet` and the rest). See the pilot.
   - On web they wrap ui-sdk's dialog, alert dialog, drawer, popover, tooltip and hover card.
-  - Native AlertDialog, HoverCard and Tooltip take their dismissal and timing from the model; native still takes data
-    props (`trigger`, `title`, `label`) where the contracts have compound parts.
+  - All seven native overlays take their dismissal, initial focus and timing from the model and compose the
+    contracts' parts.
 - **Accordion, Collapsible, Slider and InputOTP.**
   - A disclosure model (`packages/vega-ui/src/disclosure`) shared by `src/accordion` and `src/collapsible`, a slider
     model (`src/slider`) and a one-time-code model (`src/input-otp`); see the pilot.
   - On web they wrap ui-sdk's accordion, collapsible, slider and OTP input.
-  - Native Accordion, Slider and InputOTP take their open state, keys and edits from the models. Native Slider takes
-    the contract; native Accordion, Collapsible and InputOTP still take data props (`items`, `title`) or draw their own
-    parts where the contracts have compound parts.
+  - Native Accordion, Collapsible, Slider and InputOTP take their open state, keys and edits from the models and
+    compose the contracts' parts.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
   - Optional timed advance that pauses on hover and focus.
   - The keyboard contract and model are in `packages/vega-ui/src/carousel` (see the pilot). Native Carousel follows the
-    model on macOS; it still takes `slides` where the contract has compound parts.
+    model on macOS and composes the contract's parts.
 - **Calendar, NavigationMenu and Resizable.**
   - A calendar model with its own date maths (`packages/vega-ui/src/calendar`), a navigation menu model
     (`src/navigation-menu`) and a layout model (`src/resizable`); see the pilot.
@@ -489,8 +487,7 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   key names; only `keys.macos.ts` wires it to the platform. iPad hardware keyboards and a tvOS remote (select as
   "Enter", menu as "Escape") need their own `keys.<platform>.ts`.
 - **Menus (rules 1, 2 and 5).**
-  - The contract is web's compound parts; native still takes `actions` data props, so the native menus aren't
-    type-checked against it (decision 13).
+  - Native composes the contract's parts and is type-checked against it (decision 13).
   - The native harness replays the dropdown and menubar cases but not the context menu, which opens from a secondary
     click or the context menu key.
   - The web ContextMenu cases that end with Tab check only that the menu closed, not where focus went.
@@ -585,10 +582,12 @@ decision before more components follow.
    well as Space. Native now blocks Enter. Alternative: let Enter toggle on both, which needs a web override.
 6. **Uncontrolled controls.** Native Checkbox, Switch and Toggle now accept `defaultChecked`/`defaultPressed`, as web
    does; they were controlled-only. Existing controlled callers behave as before.
-7. **Compound parts for composite components.** Alert, Avatar, Breadcrumb, Empty, Field, Item and Pagination contracts
-   use web's compound parts, following Tabs. Native Field now composes the same parts and is type-checked; Alert,
-   Avatar, Breadcrumb, Empty, Item and Pagination still take data props (`title`, `description`, `items`,
-   `page`/`count`) until they migrate.
+7. **Compound parts for composite components (done).** Alert, Avatar, Breadcrumb, Empty, Field, Item and Pagination
+   contracts use web's compound parts, following Tabs, and native composes the same parts, type-checked by the
+   conformance file. Native keeps a few extras: Alert's `textColor` and `style`, a numeric Avatar `size` and a bundled
+   `AvatarImage` `src`, Item's `onPress` and `aria-label`, and `disabled` on the pagination links, where web sets
+   `aria-disabled` through a class. Alert sorts its children by part into web's grid: an icon first, the title and
+   description beside it, the action last.
 8. **Button (done).** Native Button takes the contract: `ReactNode` children, `onClick` and `aria-label`, and is
    type-checked. Icons are children, as on web (`<Button><Icon name="plus" />Add</Button>`); the button gives them its
    text colour and icon size through a `Foreground` context that `Text`, `Icon` and `Spinner` read, which replaces the

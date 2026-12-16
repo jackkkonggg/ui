@@ -745,11 +745,10 @@ function MessageExample({ id }: { id: keyof typeof fixtures.messages }) {
             {r.reserve && (
               <View style={{ width: 32 }}>
                 {r.avatar && (
-                  <V.Avatar
-                    size={32}
-                    name="Avatar"
-                    source={avatars[r.avatar]}
-                  />
+                  <V.Avatar>
+                    <V.AvatarImage src={avatars[r.avatar]} alt="Avatar" />
+                    <V.AvatarFallback>A</V.AvatarFallback>
+                  </V.Avatar>
                 )}
               </View>
             )}

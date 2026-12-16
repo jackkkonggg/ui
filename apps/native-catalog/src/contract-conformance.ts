@@ -78,9 +78,12 @@ import type {
   ToggleGroupItem,
 } from "@jackkkonggg/vega-native"
 import type * as AccordionContract from "@jackkkonggg/vega-ui/accordion"
+import type * as AlertContract from "@jackkkonggg/vega-ui/alert"
 import type * as AlertDialogContract from "@jackkkonggg/vega-ui/alert-dialog"
 import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
+import type * as AvatarContract from "@jackkkonggg/vega-ui/avatar"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
+import type * as BreadcrumbContract from "@jackkkonggg/vega-ui/breadcrumb"
 import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
 import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
 import type { CalendarProps } from "@jackkkonggg/vega-ui/calendar"
@@ -112,6 +115,7 @@ import type {
 import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import type * as DialogContract from "@jackkkonggg/vega-ui/dialog"
 import type * as DrawerContract from "@jackkkonggg/vega-ui/drawer"
+import type * as EmptyContract from "@jackkkonggg/vega-ui/empty"
 import type {
   FieldContentProps,
   FieldDescriptionProps,
@@ -123,6 +127,7 @@ import type {
 import type * as HoverCardContract from "@jackkkonggg/vega-ui/hover-card"
 import type { InputProps } from "@jackkkonggg/vega-ui/input"
 import type * as InputOTPContract from "@jackkkonggg/vega-ui/input-otp"
+import type * as ItemContract from "@jackkkonggg/vega-ui/item"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
 import type {
@@ -143,6 +148,7 @@ import type {
   MenuSubTriggerProps,
   MenuTriggerProps,
 } from "@jackkkonggg/vega-ui/menu"
+import type * as PaginationContract from "@jackkkonggg/vega-ui/pagination"
 import type * as PopoverContract from "@jackkkonggg/vega-ui/popover"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
 import type {
@@ -674,6 +680,194 @@ export type NativeLayoutsMeetContracts = [
     Conforms<
       ComponentProps<typeof Native.ResizableHandle>,
       ResizableContract.ResizableHandleProps
+    >
+  >,
+]
+
+/** Decision 7: the display and navigation components compose web's parts. */
+export type NativePartsMeetContracts = [
+  Expect<
+    Conforms<ComponentProps<typeof Native.Alert>, AlertContract.AlertProps>
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertTitle>,
+      AlertContract.AlertTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDescription>,
+      AlertContract.AlertDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertAction>,
+      AlertContract.AlertActionProps
+    >
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof Native.Avatar>, AvatarContract.AvatarProps>
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AvatarImage>,
+      AvatarContract.AvatarImageProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AvatarFallback>,
+      AvatarContract.AvatarFallbackProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Breadcrumb>,
+      BreadcrumbContract.BreadcrumbProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.BreadcrumbList>,
+      BreadcrumbContract.BreadcrumbListProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.BreadcrumbItem>,
+      BreadcrumbContract.BreadcrumbItemProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.BreadcrumbLink>,
+      BreadcrumbContract.BreadcrumbLinkProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.BreadcrumbPage>,
+      BreadcrumbContract.BreadcrumbPageProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.BreadcrumbSeparator>,
+      BreadcrumbContract.BreadcrumbSeparatorProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.BreadcrumbEllipsis>,
+      BreadcrumbContract.BreadcrumbEllipsisProps
+    >
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof Native.Empty>, EmptyContract.EmptyProps>
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.EmptyHeader>,
+      EmptyContract.EmptyHeaderProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.EmptyMedia>,
+      EmptyContract.EmptyMediaProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.EmptyTitle>,
+      EmptyContract.EmptyTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.EmptyDescription>,
+      EmptyContract.EmptyDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.EmptyContent>,
+      EmptyContract.EmptyContentProps
+    >
+  >,
+  Expect<Conforms<ComponentProps<typeof Native.Item>, ItemContract.ItemProps>>,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ItemMedia>,
+      ItemContract.ItemMediaProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ItemContent>,
+      ItemContract.ItemContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ItemTitle>,
+      ItemContract.ItemTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ItemDescription>,
+      ItemContract.ItemDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ItemActions>,
+      ItemContract.ItemActionsProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Pagination>,
+      PaginationContract.PaginationProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PaginationContent>,
+      PaginationContract.PaginationContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PaginationItem>,
+      PaginationContract.PaginationItemProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PaginationLink>,
+      PaginationContract.PaginationLinkProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PaginationPrevious>,
+      PaginationContract.PaginationPreviousProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PaginationNext>,
+      PaginationContract.PaginationNextProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PaginationEllipsis>,
+      PaginationContract.PaginationEllipsisProps
     >
   >,
 ]

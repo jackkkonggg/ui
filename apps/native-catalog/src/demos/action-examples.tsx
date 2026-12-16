@@ -140,31 +140,32 @@ function ColorAlert() {
   return (
     <DemoFrame width={448}>
       <V.Alert
-        icon={<DemoIcon name="Warning" color={color} />}
-        title="Your subscription will expire in 3 days."
         textColor={color}
         style={{
           backgroundColor: dark ? "#451a03" : "#fffbeb",
           borderColor: dark ? "#78350f" : "#fde68a",
         }}
       >
-        Renew now to avoid service interruption or upgrade to a paid plan to
-        continue using the service.
+        <DemoIcon name="Warning" />
+        <V.AlertTitle>Your subscription will expire in 3 days.</V.AlertTitle>
+        <V.AlertDescription>
+          Renew now to avoid service interruption or upgrade to a paid plan to
+          continue using the service.
+        </V.AlertDescription>
       </V.Alert>
     </DemoFrame>
   )
 }
 function FailedPayment() {
-  const p = V.usePalette()
   return (
     <DemoFrame width={448}>
-      <V.Alert
-        destructive
-        icon={<DemoIcon name="WarningCircle" color={p.destructive} />}
-        title="Payment failed"
-      >
-        Your payment could not be processed. Please check your payment method
-        and try again.
+      <V.Alert variant="destructive">
+        <DemoIcon name="WarningCircle" />
+        <V.AlertTitle>Payment failed</V.AlertTitle>
+        <V.AlertDescription>
+          Your payment could not be processed. Please check your payment method
+          and try again.
+        </V.AlertDescription>
       </V.Alert>
     </DemoFrame>
   )
@@ -334,12 +335,13 @@ export const actionExamples = {
   "badge-colors": ColorBadges,
   "alert-basic": () => (
     <DemoFrame width={448}>
-      <V.Alert
-        title="Account updated successfully"
-        icon={<DemoIcon name="CheckCircle" />}
-      >
-        Your profile information has been saved. Changes will be reflected
-        immediately.
+      <V.Alert>
+        <DemoIcon name="CheckCircle" />
+        <V.AlertTitle>Account updated successfully</V.AlertTitle>
+        <V.AlertDescription>
+          Your profile information has been saved. Changes will be reflected
+          immediately.
+        </V.AlertDescription>
       </V.Alert>
     </DemoFrame>
   ),
@@ -347,15 +349,16 @@ export const actionExamples = {
   "alert-colors": ColorAlert,
   "alert-action": () => (
     <DemoFrame width={448}>
-      <V.Alert
-        title="Dark mode is now available"
-        action={
+      <V.Alert>
+        <V.AlertTitle>Dark mode is now available</V.AlertTitle>
+        <V.AlertDescription>
+          Enable it under your profile settings to get started.
+        </V.AlertDescription>
+        <V.AlertAction>
           <V.Button size="xs" variant="default">
             Enable
           </V.Button>
-        }
-      >
-        Enable it under your profile settings to get started.
+        </V.AlertAction>
       </V.Alert>
     </DemoFrame>
   ),
@@ -370,14 +373,21 @@ export const actionExamples = {
   "spinner-button": SpinnerButtons,
   "spinner-badge": SpinnerBadges,
   "spinner-empty": () => (
-    <V.Empty
-      title="Processing your request"
-      icon={<V.Spinner />}
-      description="Please wait while we process your request. Do not refresh the page."
-    >
-      <V.Button size="sm" variant="outline" style={{ alignSelf: "center" }}>
-        Cancel
-      </V.Button>
+    <V.Empty>
+      <V.EmptyHeader>
+        <V.EmptyMedia variant="icon">
+          <V.Spinner />
+        </V.EmptyMedia>
+        <V.EmptyTitle>Processing your request</V.EmptyTitle>
+        <V.EmptyDescription>
+          Please wait while we process your request. Do not refresh the page.
+        </V.EmptyDescription>
+      </V.EmptyHeader>
+      <V.EmptyContent>
+        <V.Button size="sm" variant="outline">
+          Cancel
+        </V.Button>
+      </V.EmptyContent>
     </V.Empty>
   ),
   "toggle-outline": () => (

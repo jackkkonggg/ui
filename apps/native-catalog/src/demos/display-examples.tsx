@@ -21,11 +21,13 @@ function Portrait({
   size?: number
 }) {
   return (
-    <V.Avatar
-      name={"@" + (id === "shadcnColor" ? "shadcn" : id)}
-      source={portraits[id]}
-      size={size}
-    />
+    <V.Avatar size={size}>
+      <V.AvatarImage
+        src={portraits[id]}
+        alt={"@" + (id === "shadcnColor" ? "shadcn" : id)}
+      />
+      <V.AvatarFallback>{id.slice(0, 2).toUpperCase()}</V.AvatarFallback>
+    </V.Avatar>
   )
 }
 function AvatarGroup({ count }: { count?: boolean | "icon" }) {

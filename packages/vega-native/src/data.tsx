@@ -23,7 +23,15 @@ import { hoverEvents, macCursor } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
-import { Pagination } from "./navigation"
+import {
+  Pagination,
+  PaginationContent,
+  PaginationEllipsis,
+  PaginationItem,
+  PaginationLink,
+  PaginationNext,
+  PaginationPrevious,
+} from "./pagination"
 
 export type TableColumn = {
   key: string
@@ -523,8 +531,60 @@ export function DataTable({
           </View>
         </View>
       ) : (
-        <Pagination page={current} count={count} onPageChange={go} />
+        <PageControls page={current} count={count} go={go} />
       )}
     </View>
+  )
+}
+
+/** Three page numbers around the current page, with an ellipsis where pages are left out. */
+function PageControls({
+  page,
+  count,
+  go,
+}: {
+  page: number
+  count: number
+  go: (next: number) => void
+}) {
+  const first = Math.max(1, Math.min(count - 2, page - 1))
+  const shown = Array.from(
+    { length: Math.min(3, Math.max(0, count)) },
+    (_, i) => first + i
+  )
+  return (
+    <Pagination>
+      <PaginationContent>
+        <PaginationItem>
+          <PaginationPrevious
+            disabled={page <= 1}
+            onClick={() => go(page - 1)}
+          />
+        </PaginationItem>
+        {first > 1 && (
+          <PaginationItem>
+            <PaginationEllipsis />
+          </PaginationItem>
+        )}
+        {shown.map((n) => (
+          <PaginationItem key={n}>
+            <PaginationLink isActive={n === page} onClick={() => go(n)}>
+              {String(n)}
+            </PaginationLink>
+          </PaginationItem>
+        ))}
+        {first + 2 < count && (
+          <PaginationItem>
+            <PaginationEllipsis />
+          </PaginationItem>
+        )}
+        <PaginationItem>
+          <PaginationNext
+            disabled={page >= count}
+            onClick={() => go(page + 1)}
+          />
+        </PaginationItem>
+      </PaginationContent>
+    </Pagination>
   )
 }

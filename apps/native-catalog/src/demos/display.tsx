@@ -31,13 +31,15 @@ export function AvatarPreview() {
   const p = V.usePalette()
   return (
     <DemoRow gap={48}>
-      <V.Avatar name="@shadcn" size={32} source={avatarPhotos.shadcn} />
+      <V.Avatar>
+        <V.AvatarImage src={avatarPhotos.shadcn} alt="@shadcn" />
+        <V.AvatarFallback>CN</V.AvatarFallback>
+      </V.Avatar>
       <View>
-        <V.Avatar
-          name="@evilrabbit"
-          size={32}
-          source={avatarPhotos.evilrabbit}
-        />
+        <V.Avatar>
+          <V.AvatarImage src={avatarPhotos.evilrabbit} alt="@evilrabbit" />
+          <V.AvatarFallback>ER</V.AvatarFallback>
+        </V.Avatar>
         <View
           style={{
             position: "absolute",
@@ -72,7 +74,12 @@ export function AvatarPreview() {
               {id === "count" ? (
                 <V.Text type="caption">+3</V.Text>
               ) : (
-                <V.Avatar name={"@" + id} size={30} source={avatarPhotos[id]} />
+                <V.Avatar size={30}>
+                  <V.AvatarImage src={avatarPhotos[id]} alt={"@" + id} />
+                  <V.AvatarFallback>
+                    {id.slice(0, 2).toUpperCase()}
+                  </V.AvatarFallback>
+                </V.Avatar>
               )}
             </View>
           )
@@ -94,16 +101,21 @@ export function BadgePreview() {
 export function AlertPreview() {
   return (
     <DemoFrame width={448} gap={16}>
-      <V.Alert
-        title="Payment successful"
-        icon={<DemoIcon name="CheckCircle" />}
-      >
-        Your payment of $29.99 has been processed. A receipt has been sent to
-        your email address.
+      <V.Alert>
+        <DemoIcon name="CheckCircle" />
+        <V.AlertTitle>Payment successful</V.AlertTitle>
+        <V.AlertDescription>
+          Your payment of $29.99 has been processed. A receipt has been sent to
+          your email address.
+        </V.AlertDescription>
       </V.Alert>
-      <V.Alert title="New feature available" icon={<DemoIcon name="Info" />}>
-        We've added dark mode support. You can enable it in your account
-        settings.
+      <V.Alert>
+        <DemoIcon name="Info" />
+        <V.AlertTitle>New feature available</V.AlertTitle>
+        <V.AlertDescription>
+          We've added dark mode support. You can enable it in your account
+          settings.
+        </V.AlertDescription>
       </V.Alert>
     </DemoFrame>
   )
@@ -300,30 +312,42 @@ export function EmptyPreview() {
   if (selected && selected !== "help")
     return (
       <DemoFrame width={384}>
-        <V.Item
-          title={selected === "new" ? "Untitled project" : "Imported project"}
-          trailing={
+        <V.Item>
+          <V.ItemContent>
+            <V.ItemTitle>
+              {selected === "new" ? "Untitled project" : "Imported project"}
+            </V.ItemTitle>
+          </V.ItemContent>
+          <V.ItemActions>
             <V.Button variant="outline" size="sm" onClick={() => set("")}>
               Back
             </V.Button>
-          }
-        />
+          </V.ItemActions>
+        </V.Item>
       </DemoFrame>
     )
   return (
-    <V.Empty
-      icon={<DemoIcon name="FolderSimple" size={24} />}
-      title="No Projects Yet"
-      description="You haven't created any projects yet. Get started by creating your first project."
-    >
-      <DemoRow>
-        <V.Button variant="default" onClick={() => set("new")}>
-          Create Project
-        </V.Button>
-        <V.Button variant="outline" onClick={() => set("import")}>
-          Import Project
-        </V.Button>
-      </DemoRow>
+    <V.Empty>
+      <V.EmptyHeader>
+        <V.EmptyMedia variant="icon">
+          <DemoIcon name="FolderSimple" />
+        </V.EmptyMedia>
+        <V.EmptyTitle>No Projects Yet</V.EmptyTitle>
+        <V.EmptyDescription>
+          You haven't created any projects yet. Get started by creating your
+          first project.
+        </V.EmptyDescription>
+      </V.EmptyHeader>
+      <V.EmptyContent>
+        <DemoRow>
+          <V.Button variant="default" onClick={() => set("new")}>
+            Create Project
+          </V.Button>
+          <V.Button variant="outline" onClick={() => set("import")}>
+            Import Project
+          </V.Button>
+        </DemoRow>
+      </V.EmptyContent>
       <V.Button
         size="sm"
         variant="link"
@@ -343,29 +367,30 @@ export function ItemPreview() {
   const [selected, set] = useState(false)
   return (
     <DemoFrame width={448} gap={24}>
-      <V.Item
-        variant="outline"
-        title="Basic Item"
-        description="A simple item with title and description."
-        trailing={
-          <V.Button
-            variant="outline"
-            size="sm"
-            style={{ alignSelf: "center" }}
-            onClick={() => set(!selected)}
-          >
+      <V.Item variant="outline">
+        <V.ItemContent>
+          <V.ItemTitle>Basic Item</V.ItemTitle>
+          <V.ItemDescription>
+            A simple item with title and description.
+          </V.ItemDescription>
+        </V.ItemContent>
+        <V.ItemActions>
+          <V.Button variant="outline" size="sm" onClick={() => set(!selected)}>
             {selected ? "Done" : "Action"}
           </V.Button>
-        }
-      />
-      <V.Item
-        variant="outline"
-        size="sm"
-        title="Your profile has been verified."
-        leading={<DemoIcon name="CheckCircle" size={20} />}
-        trailing={<DemoIcon name="CaretRight" />}
-        onPress={() => set(!selected)}
-      />
+        </V.ItemActions>
+      </V.Item>
+      <V.Item variant="outline" size="sm" onPress={() => set(!selected)}>
+        <V.ItemMedia>
+          <DemoIcon name="CheckCircle" size={20} />
+        </V.ItemMedia>
+        <V.ItemContent>
+          <V.ItemTitle>Your profile has been verified.</V.ItemTitle>
+        </V.ItemContent>
+        <V.ItemActions>
+          <DemoIcon name="CaretRight" />
+        </V.ItemActions>
+      </V.Item>
     </DemoFrame>
   )
 }
@@ -385,12 +410,17 @@ export function SkeletonPreview() {
 export function SpinnerPreview() {
   return (
     <DemoFrame width={320}>
-      <V.Item
-        variant="muted"
-        title="Processing payment..."
-        leading={<V.Spinner aria-label="Processing payment" size={16} />}
-        trailing={<V.Text type="body-sm">$100.00</V.Text>}
-      />
+      <V.Item variant="muted">
+        <V.ItemMedia>
+          <V.Spinner aria-label="Processing payment" size={16} />
+        </V.ItemMedia>
+        <V.ItemContent>
+          <V.ItemTitle>Processing payment...</V.ItemTitle>
+        </V.ItemContent>
+        <V.ItemActions>
+          <V.Text type="body-sm">$100.00</V.Text>
+        </V.ItemActions>
+      </V.Item>
     </DemoFrame>
   )
 }

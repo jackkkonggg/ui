@@ -342,10 +342,14 @@ function ArticleDirectory({
         ))}
       </View>
       {!visible.length && (
-        <V.Empty
-          title="No matching articles"
-          description="Try another title, author, or issue."
-        />
+        <V.Empty>
+          <V.EmptyHeader>
+            <V.EmptyTitle>No matching articles</V.EmptyTitle>
+            <V.EmptyDescription>
+              Try another title, author, or issue.
+            </V.EmptyDescription>
+          </V.EmptyHeader>
+        </V.Empty>
       )}
     </V.Panel>
   )
@@ -533,10 +537,14 @@ function MediaLibrary({ table }: { table: boolean }) {
         </View>
       </V.Panel>
       {!assets.length ? (
-        <V.Empty
-          title="No matching files"
-          description="Try another file type or search."
-        />
+        <V.Empty>
+          <V.EmptyHeader>
+            <V.EmptyTitle>No matching files</V.EmptyTitle>
+            <V.EmptyDescription>
+              Try another file type or search.
+            </V.EmptyDescription>
+          </V.EmptyHeader>
+        </V.Empty>
       ) : table ? (
         <V.Panel>
           <V.Table
@@ -636,11 +644,12 @@ function MediaLibrary({ table }: { table: boolean }) {
               <V.Separator />
               <V.Text type="label-strong">Used in</V.Text>
               {selected.usedIn.map((item) => (
-                <V.Item
-                  key={item.title + item.role}
-                  title={item.title}
-                  description={item.role}
-                />
+                <V.Item key={item.title + item.role}>
+                  <V.ItemContent>
+                    <V.ItemTitle>{item.title}</V.ItemTitle>
+                    <V.ItemDescription>{item.role}</V.ItemDescription>
+                  </V.ItemContent>
+                </V.Item>
               ))}
             </V.Panel>
           )}
@@ -737,11 +746,16 @@ export function Editorial() {
           notice={notice}
         />
       ) : page === "Empty directory" ? (
-        <V.Empty
-          title="A blank canvas"
-          description="Start your publication’s next issue by drafting the first piece."
-        >
-          <V.Button onClick={() => edit(null)}>Create first article</V.Button>
+        <V.Empty>
+          <V.EmptyHeader>
+            <V.EmptyTitle>A blank canvas</V.EmptyTitle>
+            <V.EmptyDescription>
+              Start your publication’s next issue by drafting the first piece.
+            </V.EmptyDescription>
+          </V.EmptyHeader>
+          <V.EmptyContent>
+            <V.Button onClick={() => edit(null)}>Create first article</V.Button>
+          </V.EmptyContent>
         </V.Empty>
       ) : (
         <MediaLibrary table={page === "Media table"} />

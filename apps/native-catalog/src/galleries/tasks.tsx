@@ -312,11 +312,13 @@ export function Tasks() {
             style={{ paddingHorizontal: 0, paddingVertical: 0 }}
           >
             {
-              <V.Avatar
-                name="shadcn"
-                size={36}
-                source={require("../demos/assets/tasks-avatar.png")}
-              />
+              <V.Avatar size={36}>
+                <V.AvatarImage
+                  src={require("../demos/assets/tasks-avatar.png")}
+                  alt="shadcn"
+                />
+                <V.AvatarFallback>CN</V.AvatarFallback>
+              </V.Avatar>
             }
           </V.DropdownMenuTrigger>
           <V.DropdownMenuContent align="end" width={224}>

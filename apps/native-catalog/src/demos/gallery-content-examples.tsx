@@ -74,11 +74,23 @@ function FaceStack({
             borderColor: p.background,
           }}
         >
-          <V.Avatar name={person.name} size={size} source={person.image} />
+          <V.Avatar size={size}>
+            <V.AvatarImage src={person.image} alt={person.name} />
+            <V.AvatarFallback>{initials(person.name)}</V.AvatarFallback>
+          </V.Avatar>
         </View>
       ))}
     </View>
   )
+}
+/** Up to two capitals from a name, for an avatar's fallback. */
+function initials(name: string) {
+  return name
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((word) => word[0])
+    .join("")
+    .toUpperCase()
 }
 function ItemLooks({ sizes = false }: { sizes?: boolean }) {
   const descriptions = sizes
@@ -100,14 +112,19 @@ function ItemLooks({ sizes = false }: { sizes?: boolean }) {
       ).map((title, i) => (
         <V.Item
           key={title}
-          title={title}
-          description={descriptions[i]}
           variant={
             sizes ? "outline" : (["default", "outline", "muted"] as const)[i]
           }
           size={sizes ? (["default", "sm", "xs"] as const)[i] : "default"}
-          leading={<Glyph name="Tray" size={18} />}
-        />
+        >
+          <V.ItemMedia>
+            <Glyph name="Tray" size={18} />
+          </V.ItemMedia>
+          <V.ItemContent>
+            <V.ItemTitle>{title}</V.ItemTitle>
+            <V.ItemDescription>{descriptions[i]}</V.ItemDescription>
+          </V.ItemContent>
+        </V.Item>
       ))}
     </DemoFrame>
   )
@@ -115,31 +132,40 @@ function ItemLooks({ sizes = false }: { sizes?: boolean }) {
 function IconItem() {
   return (
     <DemoFrame width={512}>
-      <V.Item
-        variant="outline"
-        leading={<Glyph name="ShieldWarning" size={18} />}
-        title="Security Alert"
-        description="New login detected from unknown device."
-        trailing={
+      <V.Item variant="outline">
+        <V.ItemMedia>
+          <Glyph name="ShieldWarning" size={18} />
+        </V.ItemMedia>
+        <V.ItemContent>
+          <V.ItemTitle>Security Alert</V.ItemTitle>
+          <V.ItemDescription>
+            New login detected from unknown device.
+          </V.ItemDescription>
+        </V.ItemContent>
+        <V.ItemActions>
           <V.Button size="sm" variant="outline">
             Review
           </V.Button>
-        }
-      />
+        </V.ItemActions>
+      </V.Item>
     </DemoFrame>
   )
 }
 function AvatarItems() {
   return (
     <DemoFrame width={512} gap={24}>
-      <V.Item
-        variant="outline"
-        leading={
-          <V.Avatar name="Evil Rabbit" source={people[2].image} size={40} />
-        }
-        title="Evil Rabbit"
-        description="Last seen 5 months ago"
-        trailing={
+      <V.Item variant="outline">
+        <V.ItemMedia>
+          <V.Avatar size="lg">
+            <V.AvatarImage src={people[2].image} alt="Evil Rabbit" />
+            <V.AvatarFallback>ER</V.AvatarFallback>
+          </V.Avatar>
+        </V.ItemMedia>
+        <V.ItemContent>
+          <V.ItemTitle>Evil Rabbit</V.ItemTitle>
+          <V.ItemDescription>Last seen 5 months ago</V.ItemDescription>
+        </V.ItemContent>
+        <V.ItemActions>
           <V.Button
             aria-label="Invite"
             size="icon-sm"
@@ -148,19 +174,24 @@ function AvatarItems() {
           >
             <V.Icon name="plus" />
           </V.Button>
-        }
-      />
-      <V.Item
-        variant="outline"
-        leading={<FaceStack compact />}
-        title="No Team Members"
-        description="Invite your team to collaborate on this project."
-        trailing={
+        </V.ItemActions>
+      </V.Item>
+      <V.Item variant="outline">
+        <V.ItemMedia>
+          <FaceStack compact />
+        </V.ItemMedia>
+        <V.ItemContent>
+          <V.ItemTitle>No Team Members</V.ItemTitle>
+          <V.ItemDescription>
+            Invite your team to collaborate on this project.
+          </V.ItemDescription>
+        </V.ItemContent>
+        <V.ItemActions>
           <V.Button variant="outline" size="sm">
             Invite
           </V.Button>
-        }
-      />
+        </V.ItemActions>
+      </V.Item>
     </DemoFrame>
   )
 }
@@ -169,28 +200,27 @@ function MusicItems() {
   return (
     <DemoFrame width={448} gap={16}>
       {music.map((song) => (
-        <V.Item
-          variant="outline"
-          key={song.title}
-          title={song.title + " - " + song.album}
-          titleContent={
-            <>
-              {song.title} -{" "}
-              <V.Text type="label" style={{ color: p["muted-foreground"] }}>
-                {song.album}
-              </V.Text>
-            </>
-          }
-          description={song.artist}
-          leading={
+        <V.Item variant="outline" key={song.title}>
+          <V.ItemMedia>
             <Image
               source={song.image}
               accessibilityLabel={song.title}
               style={{ width: 32, height: 32, borderRadius: radii.sm }}
             />
-          }
-          trailing={<Hint>{song.duration}</Hint>}
-        />
+          </V.ItemMedia>
+          <V.ItemContent>
+            <V.ItemTitle>
+              {song.title} -{" "}
+              <V.Text type="label" style={{ color: p["muted-foreground"] }}>
+                {song.album}
+              </V.Text>
+            </V.ItemTitle>
+            <V.ItemDescription>{song.artist}</V.ItemDescription>
+          </V.ItemContent>
+          <V.ItemActions>
+            <Hint>{song.duration}</Hint>
+          </V.ItemActions>
+        </V.Item>
       ))}
     </DemoFrame>
   )
@@ -199,15 +229,18 @@ function PeopleItems() {
   return (
     <DemoFrame width={384}>
       {people.map((person) => (
-        <V.Item
-          key={person.name}
-          variant="outline"
-          leading={
-            <V.Avatar name={person.name} source={person.image} size={32} />
-          }
-          title={person.name}
-          description={person.name + "@vercel.com"}
-          trailing={
+        <V.Item key={person.name} variant="outline">
+          <V.ItemMedia>
+            <V.Avatar>
+              <V.AvatarImage src={person.image} alt={person.name} />
+              <V.AvatarFallback>{initials(person.name)}</V.AvatarFallback>
+            </V.Avatar>
+          </V.ItemMedia>
+          <V.ItemContent>
+            <V.ItemTitle>{person.name}</V.ItemTitle>
+            <V.ItemDescription>{person.name + "@vercel.com"}</V.ItemDescription>
+          </V.ItemContent>
+          <V.ItemActions>
             <V.Button
               aria-label={"Add " + person.name}
               variant="ghost"
@@ -216,8 +249,8 @@ function PeopleItems() {
             >
               <V.Icon name="plus" />
             </V.Button>
-          }
-        />
+          </V.ItemActions>
+        </V.Item>
       ))}
     </DemoFrame>
   )
@@ -264,20 +297,28 @@ function ItemLinks() {
   const top = useArticleTop()
   return (
     <DemoFrame width={448} gap={16}>
-      <V.Item
-        variant="default"
-        title="Visit our documentation"
-        description="Learn how to get started with our components."
-        trailing={<Glyph name="CaretRight" />}
-        onPress={top}
-      />
-      <V.Item
-        variant="outline"
-        title="External resource"
-        description="Opens in a new tab with security attributes."
-        trailing={<Glyph name="ArrowSquareOut" />}
-        onPress={top}
-      />
+      <V.Item variant="default" onPress={top}>
+        <V.ItemContent>
+          <V.ItemTitle>Visit our documentation</V.ItemTitle>
+          <V.ItemDescription>
+            Learn how to get started with our components.
+          </V.ItemDescription>
+        </V.ItemContent>
+        <V.ItemActions>
+          <Glyph name="CaretRight" />
+        </V.ItemActions>
+      </V.Item>
+      <V.Item variant="outline" onPress={top}>
+        <V.ItemContent>
+          <V.ItemTitle>External resource</V.ItemTitle>
+          <V.ItemDescription>
+            Opens in a new tab with security attributes.
+          </V.ItemDescription>
+        </V.ItemContent>
+        <V.ItemActions>
+          <Glyph name="ArrowSquareOut" />
+        </V.ItemActions>
+      </V.Item>
     </DemoFrame>
   )
 }
@@ -314,7 +355,10 @@ function PeopleMenu() {
                 onPress={() => setOpen(false)}
                 style={{ gap: 8, padding: 8 }}
               >
-                <V.Avatar name={person.name} source={person.image} size={26} />
+                <V.Avatar size={26}>
+                  <V.AvatarImage src={person.image} alt={person.name} />
+                  <V.AvatarFallback>{initials(person.name)}</V.AvatarFallback>
+                </V.Avatar>
                 <View style={{ flex: 1 }}>
                   <V.Text type="label">{person.name}</V.Text>
                   <V.Text type="caption">{person.name}@vercel.com</V.Text>
@@ -596,16 +640,6 @@ function EmptyStates({ kind }: { kind: EmptyKind }) {
       style={{ width: "100%", flexGrow: kind === "background" ? 1 : undefined }}
     >
       <V.Empty
-        title={meta.title}
-        description={meta.copy}
-        icon={icon ? <Glyph name={icon} size={24} /> : undefined}
-        media={
-          kind === "group" ? (
-            <FaceStack size={48} />
-          ) : kind === "avatar" ? (
-            <V.Avatar size={48} name="shadcn" source={people[0].image} />
-          ) : undefined
-        }
         style={{
           borderRadius: radii.lg,
           paddingHorizontal: width < 640 ? 24 : 48,
@@ -622,58 +656,80 @@ function EmptyStates({ kind }: { kind: EmptyKind }) {
               : {}),
         }}
       >
-        {kind === "input" ? (
-          <View
-            style={{
-              width: "100%",
-              maxWidth: width >= 640 ? 288 : 384,
-              alignItems: "center",
-              gap: 12,
-            }}
-          >
-            <View style={stretch}>
-              <V.InputGroup>
-                <V.InputGroupInput
-                  aria-label="Search pages"
-                  placeholder="Try searching for pages..."
-                />
-                <V.InputGroupAddon>
-                  <Glyph name="MagnifyingGlass" />
-                </V.InputGroupAddon>
-                <V.InputGroupAddon align="inline-end">
-                  {<V.Kbd>/</V.Kbd>}
-                </V.InputGroupAddon>
-              </V.InputGroup>
+        <V.EmptyHeader>
+          {icon ? (
+            <V.EmptyMedia variant="icon">
+              <Glyph name={icon} size={24} />
+            </V.EmptyMedia>
+          ) : kind === "group" ? (
+            <V.EmptyMedia>
+              <FaceStack size={48} />
+            </V.EmptyMedia>
+          ) : kind === "avatar" ? (
+            <V.EmptyMedia>
+              <V.Avatar size={48}>
+                <V.AvatarImage src={people[0].image} alt="shadcn" />
+                <V.AvatarFallback>CN</V.AvatarFallback>
+              </V.Avatar>
+            </V.EmptyMedia>
+          ) : null}
+          <V.EmptyTitle>{meta.title}</V.EmptyTitle>
+          <V.EmptyDescription>{meta.copy}</V.EmptyDescription>
+        </V.EmptyHeader>
+        <V.EmptyContent>
+          {kind === "input" ? (
+            <View
+              style={{
+                width: "100%",
+                maxWidth: width >= 640 ? 288 : 384,
+                alignItems: "center",
+                gap: 12,
+              }}
+            >
+              <View style={stretch}>
+                <V.InputGroup>
+                  <V.InputGroupInput
+                    aria-label="Search pages"
+                    placeholder="Try searching for pages..."
+                  />
+                  <V.InputGroupAddon>
+                    <Glyph name="MagnifyingGlass" />
+                  </V.InputGroupAddon>
+                  <V.InputGroupAddon align="inline-end">
+                    {<V.Kbd>/</V.Kbd>}
+                  </V.InputGroupAddon>
+                </V.InputGroup>
+              </View>
+              <DemoRow gap={4}>
+                <Hint>Need help?</Hint>
+                <V.Text
+                  type="body-sm"
+                  accessibilityRole="link"
+                  onPress={goTop}
+                  style={{
+                    color: p["muted-foreground"],
+                    textDecorationLine: "underline",
+                  }}
+                >
+                  Contact support
+                </V.Text>
+              </DemoRow>
             </View>
-            <DemoRow gap={4}>
-              <Hint>Need help?</Hint>
-              <V.Text
-                type="body-sm"
-                accessibilityRole="link"
-                onPress={goTop}
-                style={{
-                  color: p["muted-foreground"],
-                  textDecorationLine: "underline",
-                }}
-              >
-                Contact support
-              </V.Text>
-            </DemoRow>
-          </View>
-        ) : (
-          <V.Button
-            variant={icon ? "outline" : "default"}
-            size={kind === "background" ? "default" : "sm"}
-            style={{ alignSelf: "center", marginTop: 4 }}
-          >
-            {kind === "background" ? (
-              <Glyph name="ArrowClockwise" />
-            ) : kind === "group" ? (
-              <Glyph name="Plus" color={p["primary-foreground"]} />
-            ) : undefined}
-            {meta.action}
-          </V.Button>
-        )}
+          ) : (
+            <V.Button
+              variant={icon ? "outline" : "default"}
+              size={kind === "background" ? "default" : "sm"}
+              style={{ alignSelf: "center", marginTop: 4 }}
+            >
+              {kind === "background" ? (
+                <Glyph name="ArrowClockwise" />
+              ) : kind === "group" ? (
+                <Glyph name="Plus" color={p["primary-foreground"]} />
+              ) : undefined}
+              {meta.action}
+            </V.Button>
+          )}
+        </V.EmptyContent>
       </V.Empty>
     </View>
   )

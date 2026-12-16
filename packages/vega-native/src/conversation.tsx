@@ -9,8 +9,9 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "./disclosure"
-import { Badge, Card, Item, Separator, Spinner } from "./display"
+import { Badge, Card, Separator, Spinner } from "./display"
 import { Icon, Text, usePalette } from "./foundations"
+import { Item, ItemContent, ItemDescription, ItemTitle } from "./item"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
 import { ShimmerText } from "./shimmer-text"
 
@@ -141,7 +142,15 @@ export function Attachment({
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
       <View style={{ flex: 1 }}>
-        <Item title={filename} description={detail} onPress={onOpen} />
+        <Item
+          aria-label={[filename, detail].filter(Boolean).join(", ")}
+          onPress={onOpen}
+        >
+          <ItemContent>
+            <ItemTitle>{filename}</ItemTitle>
+            {detail && <ItemDescription>{detail}</ItemDescription>}
+          </ItemContent>
+        </Item>
       </View>
       {onRemove && (
         <Button

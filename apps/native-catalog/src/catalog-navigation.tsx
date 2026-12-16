@@ -2,6 +2,9 @@ import React, { useRef, useState } from "react"
 import {
   Action,
   Empty,
+  EmptyDescription,
+  EmptyHeader,
+  EmptyTitle,
   ScrollFadeView,
   Text,
   usePalette,
@@ -102,10 +105,14 @@ export function Directory({
         </View>
       ))}
       {!items.length && (
-        <Empty
-          title="No matches"
-          description="Try a component, chart, or block name."
-        />
+        <Empty>
+          <EmptyHeader>
+            <EmptyTitle>No matches</EmptyTitle>
+            <EmptyDescription>
+              Try a component, chart, or block name.
+            </EmptyDescription>
+          </EmptyHeader>
+        </Empty>
       )}
     </View>
   )

@@ -21,7 +21,12 @@ export function AccordionUsage() {
   )
 }
 export function AlertUsage() {
-  return <V.Alert title="Changes saved">Your profile is up to date.</V.Alert>
+  return (
+    <V.Alert>
+      <V.AlertTitle>Changes saved</V.AlertTitle>
+      <V.AlertDescription>Your profile is up to date.</V.AlertDescription>
+    </V.Alert>
+  )
 }
 export function AlertDialogUsage() {
   const [archived, setArchived] = useState(false)
@@ -60,13 +65,29 @@ export function AttachmentUsage() {
   return <V.Attachment filename="invoice.pdf" detail="PDF · 48 KB" />
 }
 export function AvatarUsage() {
-  return <V.Avatar name="Alex Chen" size={32} />
+  return (
+    <V.Avatar>
+      <V.AvatarFallback>AC</V.AvatarFallback>
+    </V.Avatar>
+  )
 }
 export function BadgeUsage() {
   return <V.Badge variant="outline">Draft</V.Badge>
 }
 export function BreadcrumbUsage() {
-  return <V.Breadcrumb items={[{ label: "Projects" }, { label: "Overview" }]} />
+  return (
+    <V.Breadcrumb>
+      <V.BreadcrumbList>
+        <V.BreadcrumbItem>
+          <V.BreadcrumbLink onClick={() => {}}>Projects</V.BreadcrumbLink>
+        </V.BreadcrumbItem>
+        <V.BreadcrumbSeparator />
+        <V.BreadcrumbItem>
+          <V.BreadcrumbPage>Overview</V.BreadcrumbPage>
+        </V.BreadcrumbItem>
+      </V.BreadcrumbList>
+    </V.Breadcrumb>
+  )
 }
 export function BubbleUsage() {
   return <V.Bubble outgoing>See you at the review.</V.Bubble>
@@ -270,10 +291,12 @@ export function DropdownMenuUsage() {
 }
 export function EmptyUsage() {
   return (
-    <V.Empty
-      title="No projects yet"
-      description="Your projects will appear here."
-    />
+    <V.Empty>
+      <V.EmptyHeader>
+        <V.EmptyTitle>No projects yet</V.EmptyTitle>
+        <V.EmptyDescription>Your projects will appear here.</V.EmptyDescription>
+      </V.EmptyHeader>
+    </V.Empty>
   )
 }
 export function FieldUsage() {
@@ -341,7 +364,14 @@ export function InputOTPUsage() {
   )
 }
 export function ItemUsage() {
-  return <V.Item title="Project notes" description="Updated today" />
+  return (
+    <V.Item>
+      <V.ItemContent>
+        <V.ItemTitle>Project notes</V.ItemTitle>
+        <V.ItemDescription>Updated today</V.ItemDescription>
+      </V.ItemContent>
+    </V.Item>
+  )
 }
 export function KbdUsage() {
   return <V.Kbd>⌘K</V.Kbd>
@@ -401,7 +431,31 @@ export function PanelMenuUsage() {
 }
 export function PaginationUsage() {
   const [page, go] = useState(1)
-  return <V.Pagination page={page} count={5} onPageChange={go} />
+  return (
+    <V.Pagination>
+      <V.PaginationContent>
+        <V.PaginationItem>
+          <V.PaginationPrevious
+            disabled={page === 1}
+            onClick={() => go(page - 1)}
+          />
+        </V.PaginationItem>
+        {[1, 2, 3].map((n) => (
+          <V.PaginationItem key={n}>
+            <V.PaginationLink isActive={n === page} onClick={() => go(n)}>
+              {n}
+            </V.PaginationLink>
+          </V.PaginationItem>
+        ))}
+        <V.PaginationItem>
+          <V.PaginationNext
+            disabled={page === 3}
+            onClick={() => go(page + 1)}
+          />
+        </V.PaginationItem>
+      </V.PaginationContent>
+    </V.Pagination>
+  )
 }
 export function PopoverUsage() {
   return (
