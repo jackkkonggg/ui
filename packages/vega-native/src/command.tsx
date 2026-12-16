@@ -108,7 +108,7 @@ export function Command({
       ? chosen
       : (firstEnabled(visible) ?? null)
   const viewport = useOptionListViewport<string>()
-  const hoverMoves = useHoverIntent(collection.items, query)
+  const hoverMoves = useHoverIntent([collection.items, query])
   return (
     <CommandContext
       value={{

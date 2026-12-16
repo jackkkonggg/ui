@@ -172,7 +172,7 @@ export function Combobox(
     ? comboboxVisible(items, state, filter)
     : ([] as readonly Entry[])
   const viewport = useOptionListViewport<string>()
-  const hoverMoves = useHoverIntent(items, text)
+  const hoverMoves = useHoverIntent([items, text, open])
   const anchor = useRef<View>(null)
   const input = useRef<TextInput>(null)
   const [triggered, setTriggered] = useState(false)

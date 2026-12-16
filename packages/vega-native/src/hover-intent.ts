@@ -40,12 +40,13 @@ export function createHoverIntent() {
 }
 
 /**
- * Whether a row's hover-in should move a list's highlight, per `createHoverIntent`. The list starts over whenever
- * `items` or `filter` change, as the rows under the pointer may have changed.
+ * Whether a row's hover-in should move a list's highlight, per `createHoverIntent`. The list starts over whenever one
+ * of `resetOn` changes, like its items, its query or its opening, as the rows under the pointer may have changed. Pass
+ * the same number of values on every render.
  */
-export function useHoverIntent(items: unknown, filter?: unknown) {
+export function useHoverIntent(resetOn: readonly unknown[]) {
   const intent = useRef(createHoverIntent()).current
-  useLayoutEffect(() => intent.reset(Date.now()), [intent, items, filter])
+  useLayoutEffect(() => intent.reset(Date.now()), [intent, ...resetOn])
   return useCallback(
     (event: unknown) => intent.moves(pointOf(event), Date.now()),
     [intent]

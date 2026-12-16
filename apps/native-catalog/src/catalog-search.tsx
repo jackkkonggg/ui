@@ -68,7 +68,7 @@ function SearchContents({
   const latest = useRef({ query, selected })
   const locations = useRef(new Map<string, number>())
   const entries = pagesFor(query)
-  const hoverMoves = useHoverIntent(query)
+  const hoverMoves = useHoverIntent([query])
   function choose(i: number) {
     latest.current.selected = i
     select(i)

@@ -385,7 +385,7 @@ function SelectList({
   const [active, setActive] = useState(first)
   const [hovered, setHovered] = useState<string>()
   const viewport = useOptionListViewport<string>()
-  const hoverMoves = useHoverIntent(items)
+  const hoverMoves = useHoverIntent([items])
   const initialFocus = useRef(false)
   const focus = (next: string) => {
     setActive(next)

@@ -450,7 +450,7 @@ function MenuLevel({
     [subOpenChanged]
   )
   const viewport = useOptionListViewport<string>()
-  const hoverMoves = useHoverIntent(items)
+  const hoverMoves = useHoverIntent([items])
   const started = useRef(false)
   const typeahead = useRef<TypeaheadState | undefined>(undefined)
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
