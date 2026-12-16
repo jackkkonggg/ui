@@ -117,7 +117,7 @@ import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
 import { tabsKeyCases } from "@jackkkonggg/vega-ui/tabs/contract-cases"
 import { toggleGroupKeyCases } from "@jackkkonggg/vega-ui/toggle-group/contract-cases"
 import { toggleKeyCases } from "@jackkkonggg/vega-ui/toggle/contract-cases"
-import { Platform, View } from "react-native"
+import { AccessibilityInfo, Platform, View } from "react-native"
 
 const rovingTables = {
   tabs: tabsKeyCases,
@@ -176,8 +176,23 @@ export function nativeCalendarSkip(c: CalendarKeyCase): string | undefined {
     return "the click that focuses the start day picks it, clearing a deselectable date"
   return undefined
 }
+/**
+ * The case as the native test can see it. The click that focuses the start day picks it before the log is read, so
+ * when the case's first change picks the start day, that pick is already made and picking it again changes nothing.
+ */
+function afterStartClick(c: CalendarKeyCase): CalendarKeyCase {
+  const clickPicks =
+    !c.props.readOnly &&
+    !c.props.unavailable?.includes(c.start) &&
+    c.props.defaultValue !== c.start
+  return clickPicks && c.changes[0] === c.start
+    ? { ...c, changes: c.changes.slice(1) }
+    : c
+}
 const calendarTables = {
-  calendar: calendarKeyCases.filter((c) => !nativeCalendarSkip(c)),
+  calendar: calendarKeyCases
+    .filter((c) => !nativeCalendarSkip(c))
+    .map(afterStartClick),
 } as const
 
 /**
@@ -638,7 +653,10 @@ function OutsideButton() {
       ref={ref}
       variant="outline"
       onClick={() => {
-        if (Platform.OS === "macos") ref.current?.focus()
+        // A click focuses a button on web; AppKit needs the accessibility event too for the focus to be reported.
+        if (Platform.OS !== "macos" || !ref.current) return
+        ref.current.focus()
+        AccessibilityInfo.sendAccessibilityEvent(ref.current, "focus")
       }}
     >
       outside

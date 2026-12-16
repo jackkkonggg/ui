@@ -137,8 +137,23 @@ final class ContractHarnessUITests: XCTestCase {
             if !c.focused.isEmpty {
                 XCTAssertTrue(focused(overlayControl(c.focused)), "\(c.name): focus on \(c.focused)")
             }
-            if labelled(c.openProbe).exists { app.typeKey(.escape, modifierFlags: []) }
+            closeOverlay(c)
         }
+    }
+
+    /// Closes what a case left open, so the page's controls are reachable again. A modal overlay hides the page from
+    /// accessibility, and one that ignores Escape (`dismissible={false}`) still closes from its Close part.
+    private func closeOverlay(_ c: OverlayCase) {
+        guard labelled(c.openProbe).exists else { return }
+        app.typeKey(.escape, modifierFlags: [])
+        let deadline = Date().addingTimeInterval(1)
+        while labelled(c.openProbe).exists && Date() < deadline { usleep(100_000) }
+        if labelled(c.openProbe).exists, let close = c.closeControl {
+            overlayControl(close).click()
+            let closed = Date().addingTimeInterval(2)
+            while labelled(c.openProbe).exists && Date() < closed { usleep(100_000) }
+        }
+        XCTAssertFalse(labelled(c.openProbe).exists, "\(c.name): the overlay closes after the case")
     }
 
     private struct SliderCase: Decodable {
