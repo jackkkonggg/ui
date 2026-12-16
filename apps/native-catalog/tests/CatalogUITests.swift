@@ -475,6 +475,8 @@ final class CatalogUITests: XCTestCase {
         func reveal(_ id: String) -> XCUIElement {
             let field = app.textFields[id].firstMatch
             for _ in 0..<16 {
+                // The popup combobox keeps its search field inside the popup, never in the page.
+                XCTAssertFalse(app.textFields["combo-popup"].exists, "Popup search field leaked into the page")
                 if field.exists && field.isHittable && field.frame.midY < app.frame.height * 0.72 { break }
                 article.swipeUp(velocity: .slow)
             }

@@ -257,6 +257,8 @@ export function ComboboxInput({
   const combo = useCombo("ComboboxInput")
   const p = usePalette()
   const inPopup = use(InsidePopup)
+  // A search field inside `ComboboxContent` also reaches the hidden copy that only registers items.
+  if (!use(Presenting)) return null
   const blocked = combo.disabled || disabled
   // Enter goes through the field's submit and Tab moves focus on, so only the moves and Escape are claimed here.
   const keys = keyboardProps(
