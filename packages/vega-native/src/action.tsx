@@ -14,6 +14,7 @@ import {
   macFocusOutline,
   vegaFocusProps,
 } from "./focus"
+import { useFocusStop } from "./focus-scope"
 import { Text, usePalette } from "./foundations"
 import {
   AnimatedPressable,
@@ -72,13 +73,13 @@ export function Action({
   )
   const focusTint = useMotionValue(Number(focus), motion.snap)
   const own = useRef<View | null>(null)
+  const focusRef = useFocusStop(ref, !!disabled && !focusableWhenDisabled)
   const setRef = useCallback(
     (node: View | null) => {
       own.current = node
-      if (typeof ref === "function") ref(node)
-      else if (ref) (ref as React.RefObject<View | null>).current = node
+      focusRef(node)
     },
-    [ref]
+    [focusRef]
   )
   return (
     <AnimatedPressable

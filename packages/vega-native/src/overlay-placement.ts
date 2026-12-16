@@ -11,7 +11,9 @@ export function anchoredFrame(
   align: OverlayAlign = "start",
   anchorOffsetY?: number,
   gap = 4,
-  bottomInset = 0
+  bottomInset = 0,
+  /** Shift along the side, as web's `alignOffset`. */
+  alignOffset = 0
 ) {
   const margin = 8
   const width = Math.max(1, Math.min(preferredWidth, bounds.width - margin * 2))
@@ -33,7 +35,7 @@ export function anchoredFrame(
         bounds.width - margin - width
       ),
       top: clamp(
-        y + (trigger.height - panelHeight) * fraction,
+        y + (trigger.height - panelHeight) * fraction + alignOffset,
         bounds.height - margin - panelHeight
       ),
       width,
@@ -41,7 +43,7 @@ export function anchoredFrame(
     }
   }
   const left = clamp(
-    x + (trigger.width - width) * fraction,
+    x + (trigger.width - width) * fraction + alignOffset,
     bounds.width - margin - width
   )
   if (anchorOffsetY !== undefined) {

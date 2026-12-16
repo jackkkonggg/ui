@@ -242,17 +242,18 @@ function BubbleRow({
               <DemoIcon name="Info" size={14} />
             </V.Action>
           ) : special === "read" ? (
-            <V.HoverCard
-              tooltip
-              label="Read receipt"
-              trigger={<DemoIcon name="Check" size={14} />}
-              triggerStyle={{ minHeight: 24, paddingHorizontal: 4 }}
-              preferredWidth={208}
-            >
-              <V.Text type="caption" style={{ color: p.background }}>
+            <V.Tooltip>
+              <V.TooltipTrigger
+                aria-label="Read receipt"
+                framed={false}
+                style={{ minHeight: 24, paddingHorizontal: 4 }}
+              >
+                <DemoIcon name="Check" size={14} />
+              </V.TooltipTrigger>
+              <V.TooltipContent preferredWidth={208}>
                 Read on Jan 5, 2026 at 4:32 PM
-              </V.Text>
-            </V.HoverCard>
+              </V.TooltipContent>
+            </V.Tooltip>
           ) : special === "run" ? (
             <V.Action
               onPress={() => say("You clicked yes, running command...")}

@@ -1,4 +1,5 @@
 import type { ComponentProps } from "react"
+import * as Native from "@jackkkonggg/vega-native"
 /**
  * Type-level proof that the native hosts accept their vega-ui contracts. The catalog typecheck compiles this file, so
  * a native component that drops or retypes a contract prop fails `pnpm typecheck`. The web hosts have the same check in
@@ -76,6 +77,7 @@ import type {
   ToggleGroup,
   ToggleGroupItem,
 } from "@jackkkonggg/vega-native"
+import type * as AlertDialogContract from "@jackkkonggg/vega-ui/alert-dialog"
 import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
@@ -104,6 +106,8 @@ import type {
   CommandShortcutProps,
 } from "@jackkkonggg/vega-ui/command"
 import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
+import type * as DialogContract from "@jackkkonggg/vega-ui/dialog"
+import type * as DrawerContract from "@jackkkonggg/vega-ui/drawer"
 import type {
   FieldContentProps,
   FieldDescriptionProps,
@@ -112,6 +116,7 @@ import type {
   FieldLabelProps,
   FieldProps,
 } from "@jackkkonggg/vega-ui/field"
+import type * as HoverCardContract from "@jackkkonggg/vega-ui/hover-card"
 import type { InputProps } from "@jackkkonggg/vega-ui/input"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
@@ -133,6 +138,7 @@ import type {
   MenuSubTriggerProps,
   MenuTriggerProps,
 } from "@jackkkonggg/vega-ui/menu"
+import type * as PopoverContract from "@jackkkonggg/vega-ui/popover"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
 import type {
   RadioGroupItemProps,
@@ -149,6 +155,7 @@ import type {
   SelectValueProps,
 } from "@jackkkonggg/vega-ui/select"
 import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
+import type * as SheetContract from "@jackkkonggg/vega-ui/sheet"
 import type { SliderProps } from "@jackkkonggg/vega-ui/slider"
 import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
 import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
@@ -157,6 +164,7 @@ import type {
   ToggleGroupItemProps,
   ToggleGroupProps,
 } from "@jackkkonggg/vega-ui/toggle-group"
+import type * as TooltipContract from "@jackkkonggg/vega-ui/tooltip"
 
 export type NativeMenusMeetContracts = [
   Expect<Conforms<ComponentProps<typeof DropdownMenu>, MenuRootProps>>,
@@ -270,5 +278,275 @@ export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof ToggleGroup>, ToggleGroupProps>>,
   Expect<
     Conforms<ComponentProps<typeof ToggleGroupItem>, ToggleGroupItemProps>
+  >,
+]
+
+export type NativeOverlaysMeetContracts = [
+  Expect<
+    Conforms<ComponentProps<typeof Native.Dialog>, DialogContract.DialogProps>
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogTrigger>,
+      DialogContract.DialogTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogContent>,
+      DialogContract.DialogContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogHeader>,
+      DialogContract.DialogHeaderProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogFooter>,
+      DialogContract.DialogFooterProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogTitle>,
+      DialogContract.DialogTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogDescription>,
+      DialogContract.DialogDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DialogClose>,
+      DialogContract.DialogCloseProps
+    >
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof Native.Sheet>, SheetContract.SheetProps>
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetTrigger>,
+      SheetContract.SheetTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetContent>,
+      SheetContract.SheetContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetHeader>,
+      SheetContract.SheetHeaderProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetFooter>,
+      SheetContract.SheetFooterProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetTitle>,
+      SheetContract.SheetTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetDescription>,
+      SheetContract.SheetDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.SheetClose>,
+      SheetContract.SheetCloseProps
+    >
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof Native.Drawer>, DrawerContract.DrawerProps>
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerTrigger>,
+      DrawerContract.DrawerTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerContent>,
+      DrawerContract.DrawerContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerHeader>,
+      DrawerContract.DrawerHeaderProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerFooter>,
+      DrawerContract.DrawerFooterProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerTitle>,
+      DrawerContract.DrawerTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerDescription>,
+      DrawerContract.DrawerDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.DrawerClose>,
+      DrawerContract.DrawerCloseProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Popover>,
+      PopoverContract.PopoverProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PopoverTrigger>,
+      PopoverContract.PopoverTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PopoverContent>,
+      PopoverContract.PopoverContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PopoverHeader>,
+      PopoverContract.PopoverHeaderProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PopoverTitle>,
+      PopoverContract.PopoverTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.PopoverDescription>,
+      PopoverContract.PopoverDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialog>,
+      AlertDialogContract.AlertDialogProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogTrigger>,
+      AlertDialogContract.AlertDialogTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogContent>,
+      AlertDialogContract.AlertDialogContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogHeader>,
+      AlertDialogContract.AlertDialogHeaderProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogFooter>,
+      AlertDialogContract.AlertDialogFooterProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogMedia>,
+      AlertDialogContract.AlertDialogMediaProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogTitle>,
+      AlertDialogContract.AlertDialogTitleProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogDescription>,
+      AlertDialogContract.AlertDialogDescriptionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogAction>,
+      AlertDialogContract.AlertDialogActionProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AlertDialogCancel>,
+      AlertDialogContract.AlertDialogCancelProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Tooltip>,
+      TooltipContract.TooltipProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.TooltipTrigger>,
+      TooltipContract.TooltipTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.TooltipContent>,
+      TooltipContract.TooltipContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.HoverCard>,
+      HoverCardContract.HoverCardProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.HoverCardTrigger>,
+      HoverCardContract.HoverCardTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.HoverCardContent>,
+      HoverCardContract.HoverCardContentProps
+    >
   >,
 ]

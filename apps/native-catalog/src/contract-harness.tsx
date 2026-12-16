@@ -10,12 +10,28 @@
 import React, { useRef, useState } from "react"
 import {
   AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Button,
   Calendar,
   Checkbox,
   Dialog,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  DialogTrigger,
   Direction,
   Drawer,
+  DrawerClose,
+  DrawerContent,
+  DrawerTitle,
+  DrawerTrigger,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -27,11 +43,16 @@ import {
   Field,
   FieldLabel,
   HoverCard,
+  HoverCardContent,
+  HoverCardTrigger,
   Menubar,
   MenubarMenu,
   MenubarTrigger,
   OverlayHost,
   Popover,
+  PopoverContent,
+  PopoverTitle,
+  PopoverTrigger,
   RadioGroup,
   RadioGroupItem,
   Select,
@@ -40,6 +61,10 @@ import {
   SelectTrigger,
   SelectValue,
   Sheet,
+  SheetClose,
+  SheetContent,
+  SheetTitle,
+  SheetTrigger,
   Slider,
   Switch,
   Tabs,
@@ -50,6 +75,8 @@ import {
   ToggleGroup,
   ToggleGroupItem,
   Tooltip,
+  TooltipContent,
+  TooltipTrigger,
   VegaAppearanceProvider,
   usePalette,
 } from "@jackkkonggg/vega-native"
@@ -71,7 +98,12 @@ import {
   menuFixtures,
   menuKeyCases,
 } from "@jackkkonggg/vega-ui/menu/contract-cases"
-import type { OverlayCase, OverlayKind } from "@jackkkonggg/vega-ui/overlay"
+import {
+  overlayFixtureClose,
+  type OverlayCase,
+  type OverlayKind,
+  type OverlayOptions,
+} from "@jackkkonggg/vega-ui/overlay"
 import { overlayCases } from "@jackkkonggg/vega-ui/overlay/contract-cases"
 import { radioGroupKeyCases } from "@jackkkonggg/vega-ui/radio-group/contract-cases"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
@@ -166,8 +198,6 @@ const calendarTables = {
  * gaps; the model and the web host play every case.
  */
 export function nativeOverlaySkip(c: OverlayCase): string | undefined {
-  if (c.options)
-    return "native overlays take no modal, dismissible or delay prop in the harness"
   if (c.steps.some((step) => step === "hover" || step === "unhover"))
     return "XCUITest can't hold the pointer still long enough to time hover delays"
   const answers = c.kind === "alert-dialog"
@@ -179,13 +209,9 @@ export function nativeOverlaySkip(c: OverlayCase): string | undefined {
   if (
     !answers &&
     !hover &&
-    (c.open ||
-      c.steps.some(
-        (step) =>
-          step === "Tab" || step === "Shift+Tab" || step === "close-press"
-      ))
+    c.steps.some((step) => step === "Tab" || step === "Shift+Tab")
   )
-    return "native Dialog, Sheet, Drawer and Popover focus their Close button first and leave Tab to AppKit"
+    return "native Dialog, Sheet, Drawer and Popover leave Tab inside the content to AppKit's key-view loop"
   return undefined
 }
 const overlayTables = {
@@ -521,53 +547,103 @@ const overlayOpenProbe: Record<OverlayKind, string> = {
 }
 
 /**
- * Native overlays take data props: each kind's fixture is a trigger labelled `trigger`, and the alert dialog's answers
- * are labelled `cancel` and `action`, as in the shared fixture.
+ * Each kind's fixture is the shared one (`overlayFixtureStops`): a trigger labelled `trigger`, and content with the
+ * focusable `first` and `second` buttons and a `close` Close part, or an alert dialog's `cancel` and `action`.
  */
-function OverlayFixture({ kind }: { kind: OverlayKind }) {
-  const body = <Text>Body</Text>
+function OverlayFixture({
+  kind,
+  options = {},
+}: {
+  kind: OverlayKind
+  options?: OverlayOptions
+}) {
+  const { modal, dismissible, delay, closeDelay } = options
+  const body = (
+    <>
+      <Text>Body</Text>
+      <Button variant="outline">first</Button>
+      <Button variant="outline">second</Button>
+    </>
+  )
+  const panel = (
+    Title: React.ComponentType<{ children?: React.ReactNode }>,
+    Close: React.ComponentType<{ children?: React.ReactNode }>
+  ) => (
+    <>
+      <Title>Title</Title>
+      {body}
+      <Close>close</Close>
+    </>
+  )
   switch (kind) {
     case "dialog":
       return (
-        <Dialog trigger="trigger" title="Title">
-          {body}
+        <Dialog modal={modal} dismissible={dismissible}>
+          <DialogTrigger>trigger</DialogTrigger>
+          <DialogContent showCloseButton={false}>
+            {panel(DialogTitle, DialogClose)}
+          </DialogContent>
         </Dialog>
       )
     case "sheet":
       return (
-        <Sheet trigger="trigger" title="Title">
-          {body}
+        <Sheet modal={modal} dismissible={dismissible}>
+          <SheetTrigger>trigger</SheetTrigger>
+          <SheetContent showCloseButton={false}>
+            {panel(SheetTitle, SheetClose)}
+          </SheetContent>
         </Sheet>
       )
     case "drawer":
       return (
-        <Drawer trigger="trigger" title="Title">
-          {body}
+        <Drawer modal={modal !== false} dismissible={dismissible}>
+          <DrawerTrigger>trigger</DrawerTrigger>
+          <DrawerContent>{panel(DrawerTitle, DrawerClose)}</DrawerContent>
         </Drawer>
       )
     case "popover":
       return (
-        <Popover trigger="trigger" title="Title">
-          {body}
+        <Popover modal={modal}>
+          <PopoverTrigger>trigger</PopoverTrigger>
+          <PopoverContent>
+            <PopoverTitle>Title</PopoverTitle>
+            {body}
+          </PopoverContent>
         </Popover>
       )
     case "alert-dialog":
       return (
-        <AlertDialog
-          trigger="trigger"
-          title="Delete?"
-          description="This can't be undone."
-          cancelLabel="cancel"
-          confirmLabel="action"
-          onConfirm={() => {}}
-        />
+        <AlertDialog>
+          <AlertDialogTrigger>trigger</AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete?</AlertDialogTitle>
+              <AlertDialogDescription>
+                This can't be undone.
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>cancel</AlertDialogCancel>
+              <AlertDialogAction>action</AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
       )
     case "tooltip":
-      return <Tooltip label="trigger" hint="Add to library" />
+      return (
+        <Tooltip delay={delay} closeDelay={closeDelay}>
+          <TooltipTrigger>trigger</TooltipTrigger>
+          <TooltipContent>Add to library</TooltipContent>
+        </Tooltip>
+      )
     case "hover-card":
       return (
-        <HoverCard label="trigger">
-          <Text>Card body</Text>
+        <HoverCard delay={delay} closeDelay={closeDelay}>
+          <HoverCardTrigger>trigger</HoverCardTrigger>
+          <HoverCardContent>
+            Card body
+            <Button variant="outline">inner</Button>
+          </HoverCardContent>
         </HoverCard>
       )
   }
@@ -625,6 +701,7 @@ function Harness() {
         typeof step === "string" ? step : `wait:${step.wait}`
       ),
       openProbe: overlayOpenProbe[c.kind],
+      closeControl: overlayFixtureClose[c.kind],
     }),
     // Select pauses become "wait:<ms>" strings, and options carry their labels so the test can find rows.
     ...("steps" in c &&
@@ -706,6 +783,7 @@ function Harness() {
             <OverlayFixture
               key={`overlay-${index}`}
               kind={(c as OverlayCase).kind}
+              options={(c as OverlayCase).options}
             />
             {/* Beside the trigger, clear of a panel that opens below it, for a press outside to land on. */}
             <OutsideButton />

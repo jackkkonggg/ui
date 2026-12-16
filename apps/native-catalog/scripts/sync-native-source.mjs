@@ -52,7 +52,6 @@ const composedPreviews = {
   label: "Checkbox",
   message: "Bubble",
   questionnaire: "QuestionnaireExample",
-  sheet: "Dialog",
   sidebar: "SidebarPanel",
   sonner: "Toast",
   trace: "TraceDisclosure",

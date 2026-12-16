@@ -9,13 +9,11 @@ import React, {
   useState,
 } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
-import { overlayCloses } from "@jackkkonggg/vega-ui/overlay"
 import {
   Animated,
   Keyboard,
   Platform,
   Pressable,
-  ScrollView,
   StyleSheet,
   useWindowDimensions,
   View,
@@ -23,10 +21,8 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { Button } from "./controls"
 import { focusControl, macCursor } from "./focus"
-import { Text, usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
+import { usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
 import { NoticeStack, type Notice, type NoticePosition } from "./notice-stack"
 import { OverlayBackground } from "./overlay-background"
@@ -289,6 +285,8 @@ export function Overlay({
   side,
   align,
   anchorOffsetY,
+  sideOffset,
+  alignOffset,
   modal = true,
   staysAnchored = false,
   panelStyle,
@@ -310,6 +308,10 @@ export function Overlay({
   side?: OverlaySide
   align?: OverlayAlign
   anchorOffsetY?: number
+  /** Gap from the anchor, in points. */
+  sideOffset?: number
+  /** Shift along the side, in points. */
+  alignOffset?: number
   /**
    * Whether it blocks the page behind, on every platform: a press outside lands on the dim or the panel's catcher, and
    * focus returns to `returnFocus` when it closes. A non-modal overlay lets a press outside reach the page.
@@ -355,6 +357,8 @@ export function Overlay({
       side={side}
       align={align}
       anchorOffsetY={anchorOffsetY}
+      sideOffset={sideOffset}
+      alignOffset={alignOffset}
       anchored={anchored}
       modal={modal}
       panelStyle={panelStyle}
@@ -412,6 +416,8 @@ function LayerPanel({
   side,
   align,
   anchorOffsetY,
+  sideOffset,
+  alignOffset,
   anchored,
   modal,
   panelStyle,
@@ -432,6 +438,8 @@ function LayerPanel({
   side?: OverlaySide
   align?: OverlayAlign
   anchorOffsetY?: number
+  sideOffset?: number
+  alignOffset?: number
   anchored: boolean
   modal: boolean
   panelStyle?: StyleProp<ViewStyle>
@@ -514,8 +522,9 @@ function LayerPanel({
         side,
         align,
         anchorOffsetY,
-        placement === "navigation" ? 8 : 4,
-        inset
+        sideOffset ?? (placement === "navigation" ? 8 : 4),
+        inset,
+        alignOffset
       ),
     }
   // The panel and its trigger (or the wider trigger region) count as inside; a press anywhere else is outside.
@@ -763,117 +772,12 @@ function LayerPanel({
   )
 }
 
-// Keep the trigger row interactive while clicks elsewhere dismiss a navigation panel.
-export function ConfirmationSheet({
-  title,
-  description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
-  busy = false,
-  onCancel,
-  onConfirm,
-  returnFocus,
-  testID,
-}: {
-  title: string
-  description: string
-  confirmLabel?: string
-  cancelLabel?: string
-  busy?: boolean
-  onCancel: () => void
-  onConfirm: () => void
-  returnFocus: React.RefObject<View | null>
-  testID?: string
-}) {
-  const palette = usePalette()
-  const cancel = useRef<View>(null)
-  const confirm = useRef<View>(null)
-  const current = useRef<"cancel" | "confirm">("cancel")
-  const dismiss = () => {
-    if (!busy) onCancel()
-  }
-  const keys = keyboardProps(["Escape", "Tab"], (key) => {
-    if (key === "Escape") dismiss()
-    else {
-      current.current = current.current === "cancel" ? "confirm" : "cancel"
-      focusControl(
-        current.current === "cancel" ? cancel.current : confirm.current
-      )
-    }
-  })
-  const onLayout = useCallback(() => focusControl(cancel.current), [])
-  return (
-    <Overlay
-      placement="dialog"
-      preferredWidth={512}
-      trapFocus
-      closeOnOutsidePress={overlayCloses("alert-dialog", "outside-press")}
-      returnFocus={returnFocus}
-      onDismiss={dismiss}
-    >
-      <View {...keys} style={styles.shrink} onLayout={onLayout}>
-        <ScrollView
-          keyboardShouldPersistTaps="handled"
-          contentContainerStyle={styles.dialog}
-        >
-          <Text
-            type="heading"
-            style={{ fontSize: 18, lineHeight: 24, fontWeight: "600" }}
-            accessibilityRole="header"
-          >
-            {title}
-          </Text>
-          <Text
-            type="body-sm"
-            style={{ color: palette["muted-foreground"], lineHeight: 21 }}
-          >
-            {description}
-          </Text>
-          <View style={styles.confirmActions}>
-            <Button
-              variant="outline"
-              ref={cancel}
-              onFocus={() => {
-                current.current = "cancel"
-              }}
-              testID={testID && testID + "-cancel"}
-              disabled={busy}
-              onClick={dismiss}
-            >
-              {cancelLabel}
-            </Button>
-            <Button
-              ref={confirm}
-              onFocus={() => {
-                current.current = "confirm"
-              }}
-              testID={testID && testID + "-confirm"}
-              disabled={busy}
-              onClick={onConfirm}
-            >
-              {confirmLabel}
-            </Button>
-          </View>
-        </ScrollView>
-      </View>
-    </Overlay>
-  )
-}
-
 const styles = StyleSheet.create({
   flex: { flex: 1 },
-  shrink: { flexShrink: 1 },
   layer: { alignItems: "center", justifyContent: "center", padding: 12 },
   phone: { justifyContent: "flex-end" },
   side: { alignItems: "flex-end", padding: 0 },
   scrim: { backgroundColor: "rgba(0,0,0,0.55)" },
   panel: { borderWidth: 1, borderRadius: radii.lg, overflow: "hidden" },
   sheet: { width: "100%", maxWidth: 480, maxHeight: "90%" },
-  dialog: { padding: 24, gap: 6 },
-  confirmActions: {
-    flexDirection: Platform.OS === "macos" ? "row" : "column",
-    justifyContent: "flex-end",
-    gap: 8,
-    marginTop: 18,
-  },
 })

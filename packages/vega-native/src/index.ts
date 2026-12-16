@@ -19,7 +19,7 @@ export {
   usePalette,
   VegaAppearanceProvider,
 } from "./foundations"
-export { ConfirmationSheet, Overlay, OverlayHost } from "./overlay"
+export { Overlay, OverlayHost } from "./overlay"
 export {
   Select,
   SelectContent,

@@ -32,6 +32,18 @@ export type OverlayCloseProps = {
 
 export type OverlaySlotProps = { children?: ReactNode }
 
+/**
+ * Where focus starts when the content opens. `"auto"`, the default, is the first focusable element inside (an alert
+ * dialog's first Cancel), or the content itself when there is none; `"content"` is the content itself; `"none"` leaves
+ * focus where it was. Hosts also take their own element reference.
+ */
+export type OverlayInitialFocus = "auto" | "content" | "none"
+
+/** Content props of the overlays that take focus when they open. */
+export type FocusingContentProps = OverlaySlotProps & {
+  initialFocus?: OverlayInitialFocus
+}
+
 export type OverlaySide = "top" | "right" | "bottom" | "left"
 export type OverlayAlign = "start" | "center" | "end"
 

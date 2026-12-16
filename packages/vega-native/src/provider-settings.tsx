@@ -2,8 +2,16 @@ import React, { useEffect, useRef, useState } from "react"
 import { AccessibilityInfo, View } from "react-native"
 
 import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Button,
-  ConfirmationSheet,
   Field,
   FieldError,
   FieldLabel,
@@ -66,7 +74,6 @@ function SettingsForm({
   const [busy, setBusy] = useState(false)
   const pending = useRef(false)
   const [notice, setNotice] = useState("")
-  const saveButton = useRef<View>(null)
 
   useEffect(() => {
     let active = true
@@ -191,34 +198,49 @@ function SettingsForm({
           </SelectContent>
         </Select>
       </Field>
-      <Button
-        ref={saveButton}
-        testID="settings-save"
-        disabled={!next || busy}
-        onClick={() => setConfirmation(next)}
+      <AlertDialog
+        open={confirmation !== null}
+        onOpenChange={(open) => {
+          if (open) setConfirmation(next)
+          else if (!busy) setConfirmation(null)
+        }}
       >
-        Save changes
-      </Button>
+        <AlertDialogTrigger
+          variant="default"
+          testID="settings-save"
+          disabled={!next || busy}
+        >
+          Save changes
+        </AlertDialogTrigger>
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>Save provider settings?</AlertDialogTitle>
+            <AlertDialogDescription>
+              {confirmation &&
+                confirmation.providerName +
+                  " · " +
+                  languages.find((item) => item.value === confirmation.language)
+                    ?.label}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel testID="settings-cancel" disabled={busy}>
+              Cancel
+            </AlertDialogCancel>
+            <AlertDialogAction
+              testID="settings-confirm"
+              disabled={busy}
+              onClick={confirm}
+            >
+              Confirm
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
       {notice !== "" && (
         <Text type="body-sm" testID="settings-notice">
           {notice}
         </Text>
-      )}
-      {confirmation && (
-        <ConfirmationSheet
-          title="Save provider settings?"
-          description={
-            confirmation.providerName +
-            " · " +
-            languages.find((item) => item.value === confirmation.language)
-              ?.label
-          }
-          returnFocus={saveButton}
-          testID="settings"
-          busy={busy}
-          onCancel={() => setConfirmation(null)}
-          onConfirm={confirm}
-        />
       )}
     </Panel>
   )

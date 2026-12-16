@@ -115,6 +115,8 @@ export const overlayBehaviours: Record<OverlayKind, OverlayBehaviour> = {
 
 export type OverlayOptions = {
   modal?: OverlayModal
+  /** Where focus starts when it opens, overriding the kind's own choice. */
+  initialFocus?: "auto" | "content" | "none"
   /** `false` stops Escape, outside presses and focus leaving from closing it. Triggers and Close parts still can. */
   dismissible?: boolean
   delay?: number
@@ -196,6 +198,8 @@ export function initialFocusTarget(
   options: OverlayOptions = {}
 ): string | undefined {
   const behaviour = overlayBehaviour(kind, options)
+  if (options.initialFocus === "none") return undefined
+  if (options.initialFocus === "content") return "content"
   if (behaviour.initialFocus === "none") return undefined
   if (behaviour.initialFocus === "first-close") {
     const close = stops.find((stop) => stop.close)

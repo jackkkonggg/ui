@@ -1,5 +1,6 @@
 import type { OverlayModal } from "../overlay/overlay-model"
 import type {
+  FocusingContentProps,
   ModalOverlayRootProps,
   OverlayCloseProps,
   OverlaySide,
@@ -10,7 +11,7 @@ import type {
 /** The Sheet contract: a dialog that slides in from an edge. Behaves as Dialog does (see `overlay-model.ts`). */
 export type SheetProps = ModalOverlayRootProps & { modal?: OverlayModal }
 export type SheetTriggerProps = OverlayTriggerProps
-export type SheetContentProps = OverlaySlotProps & {
+export type SheetContentProps = FocusingContentProps & {
   /** The edge it comes from. Defaults to `"right"`. */
   side?: OverlaySide
   /** Adds a labelled close button in the corner. Defaults to `true`. */

@@ -1,4 +1,5 @@
 import type {
+  FocusingContentProps,
   ModalOverlayRootProps,
   OverlayCloseProps,
   OverlaySlotProps,
@@ -19,7 +20,7 @@ export type DrawerProps = ModalOverlayRootProps & {
   showSwipeHandle?: boolean
 }
 export type DrawerTriggerProps = OverlayTriggerProps
-export type DrawerContentProps = OverlaySlotProps
+export type DrawerContentProps = FocusingContentProps
 export type DrawerHeaderProps = OverlaySlotProps
 export type DrawerFooterProps = OverlaySlotProps
 export type DrawerTitleProps = OverlaySlotProps

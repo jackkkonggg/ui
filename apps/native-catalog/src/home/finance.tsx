@@ -1,6 +1,11 @@
 import React, { useState } from "react"
 import {
   Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
   Progress,
   Separator,
   Text,
@@ -136,30 +141,34 @@ export function ContributionHistory({ large }: { large: boolean }) {
           </View>
         ))}
       </View>
-      <Dialog
-        title="Contribution History"
-        trigger="View Full Report"
-        triggerVariant="default"
-        triggerStyle={layout.fillButton}
-      >
-        {contributions.map((c) => (
-          <View key={c.month} style={layout.between}>
-            <Text>{c.month}</Text>
-            <Text type="metadata">
-              {"$" + c.amount.toLocaleString("en-US")}
+      <Dialog>
+        <DialogTrigger variant="default" style={layout.fillButton}>
+          View Full Report
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Contribution History</DialogTitle>
+          </DialogHeader>
+          {contributions.map((c) => (
+            <View key={c.month} style={layout.between}>
+              <Text>{c.month}</Text>
+              <Text type="metadata">
+                {"$" + c.amount.toLocaleString("en-US")}
+              </Text>
+            </View>
+          ))}
+          <Separator />
+          <View style={layout.between}>
+            <Text type="body-strong">Total</Text>
+            <Text type="label">
+              {"$" +
+                contributions
+                  .reduce((n, c) => n + c.amount, 0)
+                  .toLocaleString("en-US")}
             </Text>
           </View>
-        ))}
-        <Separator />
-        <View style={layout.between}>
-          <Text type="body-strong">Total</Text>
-          <Text type="label">
-            {"$" +
-              contributions
-                .reduce((n, c) => n + c.amount, 0)
-                .toLocaleString("en-US")}
-          </Text>
-        </View>
+          <DialogFooter showCloseButton />
+        </DialogContent>
       </Dialog>
     </Card>
   )

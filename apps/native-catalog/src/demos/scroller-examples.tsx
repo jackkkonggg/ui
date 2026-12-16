@@ -188,16 +188,16 @@ function Outline({
 }) {
   const p = V.usePalette()
   return (
-    <V.HoverCard
-      label="Open transcript outline"
-      side="left"
-      triggerStyle={{
-        width: 36,
-        padding: 0,
-        minHeight: 36,
-        justifyContent: "center",
-      }}
-      trigger={
+    <V.HoverCard>
+      <V.HoverCardTrigger
+        aria-label="Open transcript outline"
+        style={{
+          width: 36,
+          padding: 0,
+          minHeight: 36,
+          justifyContent: "center",
+        }}
+      >
         <View style={{ gap: 4 }}>
           {items.map((item) => (
             <View
@@ -214,24 +214,29 @@ function Outline({
             />
           ))}
         </View>
-      }
-    >
-      <View style={{ gap: 4 }}>
-        {items.map((item) => (
-          <V.Action
-            key={item.id}
-            accessibilityLabel={item.text}
-            active={item.id === active}
-            accessibilityState={{ selected: item.id === active }}
-            onPress={() => scrollTo(item.id)}
-            style={{ minHeight: 28, paddingVertical: 5, paddingHorizontal: 8 }}
-          >
-            <V.Text numberOfLines={1} accessible={false} type="body-sm">
-              {trimmed(item.text)}
-            </V.Text>
-          </V.Action>
-        ))}
-      </View>
+      </V.HoverCardTrigger>
+      <V.HoverCardContent side="left">
+        <View style={{ gap: 4 }}>
+          {items.map((item) => (
+            <V.Action
+              key={item.id}
+              accessibilityLabel={item.text}
+              active={item.id === active}
+              accessibilityState={{ selected: item.id === active }}
+              onPress={() => scrollTo(item.id)}
+              style={{
+                minHeight: 28,
+                paddingVertical: 5,
+                paddingHorizontal: 8,
+              }}
+            >
+              <V.Text numberOfLines={1} accessible={false} type="body-sm">
+                {trimmed(item.text)}
+              </V.Text>
+            </V.Action>
+          ))}
+        </View>
+      </V.HoverCardContent>
     </V.HoverCard>
   )
 }

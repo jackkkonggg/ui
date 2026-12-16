@@ -28,6 +28,7 @@ import {
   macFocusOutline,
   vegaFocusProps,
 } from "./focus"
+import { useFocusStop } from "./focus-scope"
 import {
   Foreground,
   inputTextStyle,
@@ -45,6 +46,10 @@ import {
 } from "./motion"
 
 export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
+/** Buttons inside share a row, or span a column, as a dialog footer lays them out on a phone. */
+export const FillButtons = createContext<"row" | "column" | undefined>(
+  undefined
+)
 
 const buttonSizes = {
   xs: { height: 24, padding: 8, font: 12, gap: 4, icon: 12 },
@@ -138,10 +143,12 @@ export function Button({
   ...props
 }: ButtonProps) {
   const palette = usePalette()
+  const focusRef = useFocusStop(ref, disabled)
   const [focused, setFocused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [pressed, setPressed] = useState(false)
   const joined = useContext(JoinedButtonGroup)
+  const fill = useContext(FillButtons)
   const iconOnly = size.startsWith("icon")
   const dimensions =
     buttonSizes[
@@ -180,7 +187,7 @@ export function Button({
     <AnimatedPressable
       {...props}
       {...vegaFocusProps}
-      ref={ref}
+      ref={focusRef}
       disabled={disabled}
       accessibilityRole={props.accessibilityRole ?? "button"}
       accessibilityLabel={ariaLabel ?? textOf(children)}
@@ -221,6 +228,7 @@ export function Button({
           opacity: disabled ? 0.5 : 1,
         },
         joined,
+        fill && (fill === "row" ? styles.fillRow : styles.fillColumn),
         style,
         macFocusOutline(focused && !disabled, focusColor),
       ]}
@@ -281,6 +289,7 @@ export function Input({
   const joined = useContext(JoinedButtonGroup)
   const direction = useContext(TextDirection)
   const editor = useRef<TextInput | null>(null)
+  const focusRef = useFocusStop(ref, disabled)
   const field = useFieldControl(id, {
     disabled,
     activate: () => editor.current?.focus(),
@@ -295,8 +304,7 @@ export function Input({
       {...vegaFocusProps}
       ref={(node: TextInput | null) => {
         editor.current = node
-        if (typeof ref === "function") ref(node)
-        else if (ref) (ref as React.RefObject<TextInput | null>).current = node
+        focusRef(node)
       }}
       value={value}
       defaultValue={defaultValue}
@@ -356,6 +364,8 @@ export function Input({
 }
 
 const styles = StyleSheet.create({
+  fillRow: { flex: 1 },
+  fillColumn: { alignSelf: "stretch" },
   button: {
     alignSelf: "flex-start",
     flexDirection: "row",

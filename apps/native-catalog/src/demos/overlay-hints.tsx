@@ -11,18 +11,19 @@ export function HoverSides({ tooltip = false }: { tooltip?: boolean }) {
       {sides.map((side) => {
         const label = side[0].toUpperCase() + side.slice(1)
         return tooltip ? (
-          <V.Tooltip
-            key={side}
-            side={side}
-            label={label}
-            hint="Add to library"
-          />
+          <V.Tooltip key={side}>
+            <V.TooltipTrigger>{label}</V.TooltipTrigger>
+            <V.TooltipContent side={side}>Add to library</V.TooltipContent>
+          </V.Tooltip>
         ) : (
-          <V.HoverCard key={side} side={side} label={label} framed delay={100}>
-            <V.Text type="label">Hover Card</V.Text>
-            <V.Text type="body-sm">
-              This hover card appears on the {side} side of the trigger.
-            </V.Text>
+          <V.HoverCard key={side} delay={100}>
+            <V.HoverCardTrigger framed>{label}</V.HoverCardTrigger>
+            <V.HoverCardContent side={side}>
+              <V.Text type="label">Hover Card</V.Text>
+              <V.Text type="body-sm">
+                This hover card appears on the {side} side of the trigger.
+              </V.Text>
+            </V.HoverCardContent>
           </V.HoverCard>
         )
       })}
@@ -31,57 +32,57 @@ export function HoverSides({ tooltip = false }: { tooltip?: boolean }) {
 }
 export function HoverBasic() {
   return (
-    <V.HoverCard label="Hover Here" delay={10}>
-      <V.Text type="label-strong">@nextjs</V.Text>
-      <V.Text type="body-sm">
-        The React Framework – created and maintained by @vercel.
-      </V.Text>
-      <Hint>Joined December 2021</Hint>
+    <V.HoverCard delay={10}>
+      <V.HoverCardTrigger>Hover Here</V.HoverCardTrigger>
+      <V.HoverCardContent>
+        <V.Text type="label-strong">@nextjs</V.Text>
+        <V.Text type="body-sm">
+          The React Framework – created and maintained by @vercel.
+        </V.Text>
+        <Hint>Joined December 2021</Hint>
+      </V.HoverCardContent>
     </V.HoverCard>
   )
 }
 export function SpecialTooltip({ disabled = false }: { disabled?: boolean }) {
-  const p = V.usePalette()
   if (disabled)
     return (
-      <V.HoverCard
-        label="Disabled"
-        tooltip
-        preferredWidth={200}
-        framed={false}
-        triggerStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}
-        trigger={
+      <V.Tooltip>
+        <V.TooltipTrigger
+          aria-label="Disabled"
+          framed={false}
+          style={{ paddingHorizontal: 0, paddingVertical: 0 }}
+        >
           <View pointerEvents="none" accessibilityElementsHidden>
             <V.Button variant="outline" disabled>
               Disabled
             </V.Button>
           </View>
-        }
-      >
-        <V.Text type="caption" style={{ color: p.background }}>
+        </V.TooltipTrigger>
+        <V.TooltipContent preferredWidth={200}>
           This feature is currently unavailable
-        </V.Text>
-      </V.HoverCard>
+        </V.TooltipContent>
+      </V.Tooltip>
     )
   return (
-    <V.HoverCard
-      label="Save changes"
-      tooltip
-      preferredWidth={126}
-      triggerStyle={{
-        minHeight: 32,
-        width: 32,
-        justifyContent: "center",
-        paddingHorizontal: 0,
-      }}
-      trigger={<DemoIcon name="FloppyDisk" />}
-    >
-      <DemoRow gap={5}>
-        <V.Text type="caption" style={{ color: p.background }}>
-          Save Changes
-        </V.Text>
-        <V.Kbd>S</V.Kbd>
-      </DemoRow>
-    </V.HoverCard>
+    <V.Tooltip>
+      <V.TooltipTrigger
+        aria-label="Save changes"
+        style={{
+          minHeight: 32,
+          width: 32,
+          justifyContent: "center",
+          paddingHorizontal: 0,
+        }}
+      >
+        <DemoIcon name="FloppyDisk" />
+      </V.TooltipTrigger>
+      <V.TooltipContent preferredWidth={126}>
+        <DemoRow gap={5}>
+          <V.Text type="caption">Save Changes</V.Text>
+          <V.Kbd>S</V.Kbd>
+        </DemoRow>
+      </V.TooltipContent>
+    </V.Tooltip>
   )
 }

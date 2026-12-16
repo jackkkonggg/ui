@@ -58,6 +58,8 @@ final class ContractHarnessUITests: XCTestCase {
         let open: Bool
         let focused: String
         let openProbe: String
+        /// The fixture's Close part, which "close-press" presses.
+        let closeControl: String?
     }
 
     private func mountedOverlay(_ index: Int) -> OverlayCase? {
@@ -107,7 +109,8 @@ final class ContractHarnessUITests: XCTestCase {
                 case "trigger-press":
                     overlayControl("trigger").click()
                 case "close-press":
-                    overlayControl("action").click()
+                    guard let close = c.closeControl else { return XCTFail("\(c.name): no Close part to press") }
+                    overlayControl(close).click()
                 case "outside-press":
                     overlayControl("outside").click()
                 case "backdrop-press":

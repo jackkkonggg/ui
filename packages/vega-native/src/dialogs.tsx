@@ -1,163 +1,297 @@
-import React, { useCallback, useRef, useState } from "react"
-import { overlayBehaviour, overlayCloses } from "@jackkkonggg/vega-ui/overlay"
-import { Platform, Pressable, ScrollView, View } from "react-native"
+import React, { createContext, use, useCallback, useRef } from "react"
+import { radii } from "@jackkkonggg/vega-tokens"
+import type { AlertDialogContentProps as AlertDialogContentContract } from "@jackkkonggg/vega-ui/alert-dialog"
+import type { DrawerSwipeDirection } from "@jackkkonggg/vega-ui/drawer"
+import {
+  focusAfterClose,
+  initialFocusTarget,
+  overlayBehaviour,
+  overlayCloses,
+  type OverlayKind,
+  type OverlayModal,
+  type OverlayOptions,
+  type OverlayReason,
+} from "@jackkkonggg/vega-ui/overlay"
+import type {
+  OverlayAlign,
+  OverlayInitialFocus,
+  OverlaySide,
+} from "@jackkkonggg/vega-ui/overlay"
+import {
+  AccessibilityInfo,
+  Platform,
+  Pressable,
+  ScrollView,
+  View,
+  type StyleProp,
+  type ViewStyle,
+} from "react-native"
 
-import { Action } from "./action"
-import { Button, type ButtonProps } from "./controls"
+import { useControllableState } from "./controllable"
+import { Button, FillButtons, type ButtonProps } from "./controls"
 import { focusControl, macCursor } from "./focus"
+import { ClosePart, FocusScopeProvider, useFocusScope } from "./focus-scope"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
-import { ConfirmationSheet, Overlay } from "./overlay"
-import type { OverlaySide } from "./overlay-placement"
+import { Overlay } from "./overlay"
+import type { DrawerStops } from "./overlay-motion"
 
-export type DialogProps = {
-  trigger: string
-  title: string
-  children: React.ReactNode | ((close: () => void) => React.ReactNode)
-  description?: string
-  preferredWidth?: number
-  showCloseButton?: boolean
-  triggerStyle?: ButtonProps["style"]
-  triggerVariant?: ButtonProps["variant"]
-  kind?: "dialog" | "sheet" | "drawer" | "popover"
-  side?: OverlaySide
+/**
+ * Dialog, Sheet, Drawer, Popover and AlertDialog as web's compound parts. One set of parts serves all five, as one
+ * overlay model does: the kind decides modality, which dismissals close it and where focus starts
+ * (`@jackkkonggg/vega-ui/overlay`), and each kind's exports only name the parts web names.
+ */
+type PartsKind = Exclude<OverlayKind, "tooltip" | "hover-card">
+
+type OverlayParts = {
+  kind: PartsKind
+  open: boolean
+  setOpen: (open: boolean) => void
+  /** Closes for `reason`, handing focus back to the trigger when the model says so. */
+  close: (reason: OverlayReason) => void
+  trigger: React.RefObject<View | null>
+  options: OverlayOptions
+  drawer?: { side: OverlaySide; showSwipeHandle?: boolean }
 }
-export function Dialog({
-  trigger,
-  title,
+const OverlayPartsContext = createContext<OverlayParts | null>(null)
+function useParts(part: string) {
+  const parts = use(OverlayPartsContext)
+  if (!parts) throw new Error(`${part} must be inside an overlay root.`)
+  return parts
+}
+
+/** Whether the content shows a close button in its corner, which the header leaves room for. */
+const CornerClose = createContext(false)
+
+type RootProps = {
+  open?: boolean
+  defaultOpen?: boolean
+  onOpenChange?: (open: boolean) => void
+  children?: React.ReactNode
+}
+
+function OverlayRoot({
+  kind,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  modal,
+  dismissible,
+  drawer,
   children,
-  triggerStyle,
-  triggerVariant = "outline",
-  description,
-  preferredWidth,
-  showCloseButton,
-  kind = "dialog",
-  side,
-}: DialogProps) {
-  const [open, setOpen] = useState(false),
-    anchor = useRef<View>(null),
-    close = useRef<View>(null)
-  const initial = useCallback(() => focusControl(close.current), [])
-  const p = usePalette()
-  // Modality comes from the shared model, the same on every platform: a popover sits beside the page, so a press
-  // outside reaches the page, and closing it any other way hands focus back to the trigger itself.
-  const behaviour = overlayBehaviour(kind)
-  const modal = behaviour.modal === true
-  const dismiss = () => {
-    setOpen(false)
-    if (!modal) focusControl(anchor.current)
+}: RootProps & {
+  kind: PartsKind
+  modal?: OverlayModal
+  dismissible?: boolean
+  drawer?: OverlayParts["drawer"]
+}) {
+  const [open, setOpen] = useControllableState(
+    openProp,
+    defaultOpen,
+    onOpenChange
+  )
+  const trigger = useRef<View>(null)
+  const options = { modal, dismissible }
+  const behaviour = overlayBehaviour(kind, options)
+  const parts: OverlayParts = {
+    kind,
+    open,
+    setOpen,
+    close: (reason) => {
+      setOpen(false)
+      // A modal overlay's layer hands focus back as it unmounts; one beside the page does it here.
+      if (behaviour.modal === false && focusAfterClose(reason) === "trigger")
+        focusControl(trigger.current)
+    },
+    trigger,
+    options,
+    drawer,
   }
-  const sidePanel =
-    (kind === "sheet" && Platform.OS === "macos") ||
-    side === "left" ||
-    side === "right"
-  const showClose = showCloseButton ?? (kind === "dialog" || kind === "sheet")
+  return <OverlayPartsContext value={parts}>{children}</OverlayPartsContext>
+}
+
+type TriggerProps = Omit<ButtonProps, "onClick" | "children"> & {
+  children?: React.ReactNode
+}
+
+function OverlayTrigger({
+  part,
+  variant = "outline",
+  children,
+  ...props
+}: TriggerProps & { part: string }) {
+  const parts = useParts(part)
   return (
-    <>
-      <Button
-        ref={anchor}
-        style={triggerStyle}
-        variant={triggerVariant}
-        accessibilityState={{ expanded: open }}
-        onClick={() =>
-          open
-            ? overlayCloses(kind, "trigger-press") && dismiss()
-            : setOpen(true)
-        }
-      >
-        {trigger}
-      </Button>
-      {open && (
-        <Overlay
-          modal={modal}
-          trapFocus={behaviour.tab === "trap"}
-          returnFocus={anchor}
-          anchor={kind === "popover" ? anchor : undefined}
-          align={kind === "popover" ? "center" : undefined}
-          preferredWidth={
-            preferredWidth ??
-            (kind === "popover" ? 320 : kind === "dialog" ? 448 : undefined)
-          }
-          placement={kind}
-          side={side}
-          closeOnOutsidePress={overlayCloses(kind, "outside-press")}
-          onDismiss={() => setOpen(false)}
-        >
-          <ScrollView
-            keyboardShouldPersistTaps="handled"
-            contentContainerStyle={{
-              padding: kind === "dialog" ? 24 : 16,
-              gap: kind === "dialog" ? 24 : 16,
-              flexGrow: sidePanel ? 1 : undefined,
-            }}
-            {...keyboardProps(["Escape"], dismiss)}
-          >
-            <View style={{ gap: 6, paddingRight: showClose ? 24 : 0 }}>
-              <Text
-                type="heading"
-                style={{
-                  fontSize: kind === "dialog" ? 18 : 16,
-                  lineHeight: 22,
-                  fontWeight: "600",
-                }}
-                accessibilityRole="header"
-              >
-                {title}
-              </Text>
-              {description && (
-                <Text
-                  type="body-sm"
-                  style={{ lineHeight: 20, color: p["muted-foreground"] }}
-                >
-                  {description}
-                </Text>
-              )}
-            </View>
-            {typeof children === "function" ? children(dismiss) : children}
-            {typeof children !== "function" && (
-              <Button ref={close} onClick={dismiss}>
-                Close
-              </Button>
-            )}
-            {showClose && (
-              <View style={{ position: "absolute", right: 12, top: 12 }}>
-                <Action
-                  accessibilityLabel="Close"
-                  onPress={dismiss}
-                  style={{
-                    minHeight: 28,
-                    width: 28,
-                    paddingVertical: 0,
-                    paddingHorizontal: 0,
-                    justifyContent: "center",
-                  }}
-                >
-                  <Icon name="close" size={16} color={p["muted-foreground"]} />
-                </Action>
-              </View>
-            )}
-            {typeof children !== "function" && <View onLayout={initial} />}
-          </ScrollView>
-        </Overlay>
-      )}
-    </>
+    <Button
+      {...props}
+      ref={parts.trigger}
+      variant={variant}
+      accessibilityState={{ ...props.accessibilityState, expanded: parts.open }}
+      onClick={() => {
+        if (!parts.open) parts.setOpen(true)
+        else if (overlayCloses(parts.kind, "trigger-press", parts.options))
+          parts.close("trigger-press")
+      }}
+    >
+      {children}
+    </Button>
   )
 }
-export function Sheet(props: Omit<DialogProps, "kind">) {
-  return <Dialog {...props} kind="sheet" />
+
+type InitialFocus = OverlayInitialFocus | React.RefObject<View | null>
+
+type ContentProps = {
+  children?: React.ReactNode
+  /** Where focus starts: the contract's choices, or a ref to a control inside. */
+  initialFocus?: InitialFocus
+  showCloseButton?: boolean
+  side?: OverlaySide
+  align?: OverlayAlign
+  sideOffset?: number
+  alignOffset?: number
+  /** Width the panel prefers, in points, where the platform floats it. */
+  preferredWidth?: number
+  panelStyle?: StyleProp<ViewStyle>
+  drawerStops?: DrawerStops
 }
+
+const preferredWidths: Partial<Record<PartsKind, number>> = {
+  dialog: 448,
+  popover: 320,
+  "alert-dialog": 512,
+}
+const spacious = (kind: PartsKind) =>
+  kind === "dialog" || kind === "alert-dialog"
+
+function OverlayContent({
+  part,
+  children,
+  initialFocus = "auto",
+  showCloseButton = false,
+  side,
+  align,
+  sideOffset,
+  alignOffset,
+  preferredWidth,
+  panelStyle,
+  drawerStops,
+}: ContentProps & { part: string }) {
+  const parts = useParts(part)
+  const { kind, options, trigger } = parts
+  const behaviour = overlayBehaviour(kind, options)
+  const scope = useFocusScope()
+  const content = useRef<ScrollView>(null)
+  const p = usePalette()
+  const startFocus = useCallback(() => {
+    if (typeof initialFocus === "object") {
+      focusControl(initialFocus.current)
+      return
+    }
+    const stops = scope.stops()
+    const target = initialFocusTarget(
+      kind,
+      stops.map((stop, index) => ({ id: String(index), close: stop.close })),
+      { ...options, initialFocus }
+    )
+    if (target === "content") {
+      const node = content.current?.getNativeScrollRef?.()
+      if (node) AccessibilityInfo.sendAccessibilityEvent(node as never, "focus")
+    } else if (target !== undefined) {
+      focusControl(stops[Number(target)]?.target() ?? null)
+    }
+  }, [initialFocus, kind, options, scope])
+  if (!parts.open) return null
+  const drawerSide = parts.drawer?.side ?? side
+  const sidePanel =
+    (kind === "sheet" && Platform.OS === "macos") ||
+    drawerSide === "left" ||
+    drawerSide === "right"
+  const gap = spacious(kind) ? 24 : 16
+  const escape = () => {
+    if (overlayCloses(kind, "escape-key", options)) parts.close("escape-key")
+  }
+  return (
+    <Overlay
+      modal={behaviour.modal !== false}
+      trapFocus={behaviour.tab === "trap"}
+      returnFocus={trigger}
+      anchor={kind === "popover" ? trigger : undefined}
+      align={kind === "popover" ? (align ?? "center") : align}
+      sideOffset={sideOffset}
+      alignOffset={alignOffset}
+      preferredWidth={preferredWidth ?? preferredWidths[kind]}
+      placement={kind === "alert-dialog" ? "dialog" : kind}
+      side={drawerSide}
+      panelStyle={panelStyle}
+      drawerStops={drawerStops}
+      closeOnOutsidePress={overlayCloses(kind, "outside-press", options)}
+      // Presses outside arrive here only when they close it; the rest are Escape from AppKit or VoiceOver.
+      onDismiss={() => {
+        if (overlayCloses(kind, "escape-key", options)) parts.setOpen(false)
+      }}
+    >
+      <OverlayPartsContext value={parts}>
+        <FocusScopeProvider value={scope}>
+          <CornerClose value={showCloseButton}>
+            {kind === "drawer" &&
+              (parts.drawer?.showSwipeHandle ?? drawerSide === "bottom") && (
+                <DrawerHandle
+                  stops={drawerStops}
+                  close={() => parts.close("close-press")}
+                />
+              )}
+            <ScrollView
+              ref={content}
+              keyboardShouldPersistTaps="handled"
+              contentContainerStyle={{
+                padding: gap,
+                gap,
+                flexGrow: sidePanel ? 1 : undefined,
+              }}
+              {...keyboardProps(["Escape"], escape)}
+            >
+              {children}
+              {showCloseButton && (
+                <View style={{ position: "absolute", right: 12, top: 12 }}>
+                  <ClosePart value>
+                    <Button
+                      size="icon-xs"
+                      variant="ghost"
+                      aria-label="Close"
+                      onClick={() => parts.close("close-press")}
+                    >
+                      <Icon name="close" color={p["muted-foreground"]} />
+                    </Button>
+                  </ClosePart>
+                </View>
+              )}
+              <View onLayout={startFocus} />
+            </ScrollView>
+          </CornerClose>
+        </FocusScopeProvider>
+      </OverlayPartsContext>
+    </Overlay>
+  )
+}
+
 function DrawerHandle({
-  snap,
-  expanded,
-  resize,
+  stops,
   close,
 }: {
-  snap: boolean
-  expanded: boolean
-  resize: (value: boolean) => void
+  stops: DrawerStops | undefined
   close: () => void
 }) {
   const p = usePalette()
+  const points = stops?.points ?? []
+  const index = stops ? points.indexOf(stops.value) : -1
+  const snap = points.length > 1
+  const expanded = index === points.length - 1
+  const resize = (increase: boolean) =>
+    stops?.onChange(
+      points[
+        Math.max(0, Math.min(points.length - 1, index + (increase ? 1 : -1)))
+      ]
+    )
   return (
     <View style={{ alignSelf: "stretch", alignItems: "center" }}>
       <Pressable
@@ -172,10 +306,7 @@ function DrawerHandle({
         onAccessibilityAction={(e) =>
           resize(e.nativeEvent.actionName === "increment")
         }
-        onPress={() => {
-          if (snap) resize(!expanded)
-          else close()
-        }}
+        onPress={() => (snap ? resize(!expanded) : close())}
         style={{
           ...macCursor("pointer"),
           height: 22,
@@ -196,148 +327,347 @@ function DrawerHandle({
     </View>
   )
 }
-type DrawerProps = Omit<DialogProps, "kind" | "title"> & {
-  title?: string
+
+type SlotProps = { children?: React.ReactNode }
+
+function OverlayHeader({ children }: SlotProps) {
+  const corner = use(CornerClose)
+  return (
+    <View style={{ gap: 6, paddingRight: corner ? 24 : 0 }}>{children}</View>
+  )
+}
+
+/** Answers sit in a row at the end on a Mac and stack full width on a phone, the primary one on top, as on web. */
+const footerColumn = Platform.OS !== "macos"
+function OverlayFooter({ children }: SlotProps) {
+  return (
+    <View
+      style={{
+        flexDirection: footerColumn ? "column-reverse" : "row",
+        justifyContent: "flex-end",
+        gap: 8,
+      }}
+    >
+      <FillButtons value={footerColumn ? "column" : undefined}>
+        {children}
+      </FillButtons>
+    </View>
+  )
+}
+
+function OverlayTitle({ part, children }: SlotProps & { part: string }) {
+  const { kind } = useParts(part)
+  const large = spacious(kind)
+  return (
+    <Text
+      type="heading"
+      accessibilityRole="header"
+      style={{
+        fontSize: large ? 18 : 16,
+        lineHeight: large ? 24 : 22,
+        fontWeight: "600",
+      }}
+    >
+      {children}
+    </Text>
+  )
+}
+
+function OverlayDescription({ children }: SlotProps) {
+  const p = usePalette()
+  return (
+    <Text
+      type="body-sm"
+      style={{ lineHeight: 20, color: p["muted-foreground"] }}
+    >
+      {children}
+    </Text>
+  )
+}
+
+type CloseProps = Omit<ButtonProps, "onClick" | "children"> & {
+  children?: React.ReactNode
+  onClick?: () => void
+}
+
+function OverlayClose({
+  part,
+  variant = "outline",
+  onClick,
+  children,
+  ...props
+}: CloseProps & { part: string }) {
+  const parts = useParts(part)
+  return (
+    <ClosePart value>
+      <Button
+        {...props}
+        variant={variant}
+        onClick={() => {
+          onClick?.()
+          parts.close("close-press")
+        }}
+      >
+        {children}
+      </Button>
+    </ClosePart>
+  )
+}
+
+// Dialog
+
+export type DialogProps = RootProps & {
+  modal?: OverlayModal
+  dismissible?: boolean
+}
+export function Dialog(props: DialogProps) {
+  return <OverlayRoot {...props} kind="dialog" />
+}
+export function DialogTrigger(props: TriggerProps) {
+  return <OverlayTrigger {...props} part="DialogTrigger" />
+}
+export function DialogContent({
+  showCloseButton = true,
+  ...props
+}: Omit<
+  ContentProps,
+  "side" | "align" | "sideOffset" | "alignOffset" | "drawerStops"
+>) {
+  return (
+    <OverlayContent
+      {...props}
+      showCloseButton={showCloseButton}
+      part="DialogContent"
+    />
+  )
+}
+export const DialogHeader = OverlayHeader
+export function DialogFooter({
+  showCloseButton = false,
+  children,
+}: SlotProps & { showCloseButton?: boolean }) {
+  return (
+    <OverlayFooter>
+      {children}
+      {showCloseButton && <DialogClose>Close</DialogClose>}
+    </OverlayFooter>
+  )
+}
+export function DialogTitle(props: SlotProps) {
+  return <OverlayTitle {...props} part="DialogTitle" />
+}
+export const DialogDescription = OverlayDescription
+export function DialogClose(props: CloseProps) {
+  return <OverlayClose {...props} part="DialogClose" />
+}
+
+// Sheet
+
+export type SheetProps = DialogProps
+export function Sheet(props: SheetProps) {
+  return <OverlayRoot {...props} kind="sheet" />
+}
+export function SheetTrigger(props: TriggerProps) {
+  return <OverlayTrigger {...props} part="SheetTrigger" />
+}
+export function SheetContent({
+  showCloseButton = true,
+  // A phone presents a sheet from the bottom; the contract's default edge applies where it floats beside the page.
+  side = Platform.OS === "macos" ? "right" : undefined,
+  ...props
+}: Omit<ContentProps, "align" | "sideOffset" | "alignOffset" | "drawerStops">) {
+  return (
+    <OverlayContent
+      {...props}
+      side={side}
+      showCloseButton={showCloseButton}
+      part="SheetContent"
+    />
+  )
+}
+export const SheetHeader = OverlayHeader
+export const SheetFooter = OverlayFooter
+export function SheetTitle(props: SlotProps) {
+  return <OverlayTitle {...props} part="SheetTitle" />
+}
+export const SheetDescription = OverlayDescription
+export function SheetClose(props: CloseProps) {
+  return <OverlayClose {...props} part="SheetClose" />
+}
+
+// Drawer
+
+const swipeSides: Record<DrawerSwipeDirection, OverlaySide> = {
+  down: "bottom",
+  up: "top",
+  left: "left",
+  right: "right",
+}
+export type DrawerProps = RootProps & {
   modal?: boolean
+  dismissible?: boolean
+  swipeDirection?: DrawerSwipeDirection
+  /** Shows the grab handle. Defaults to showing it on a drawer from the bottom edge. */
   showSwipeHandle?: boolean
-  drawerStops?: React.ComponentProps<typeof Overlay>["drawerStops"]
-  panelStyle?: React.ComponentProps<typeof Overlay>["panelStyle"]
-  triggerSize?: "default" | "sm"
 }
 export function Drawer({
-  modal,
-  drawerStops,
-  panelStyle,
+  swipeDirection = "down",
   showSwipeHandle,
-  triggerSize,
-  title,
   ...props
 }: DrawerProps) {
-  const [open, setOpen] = useState(false)
-  const anchor = useRef<View>(null)
-  const close = () => setOpen(false)
-  const stops = drawerStops?.points ?? []
-  const index = drawerStops ? stops.indexOf(drawerStops.value) : -1
+  return (
+    <OverlayRoot
+      {...props}
+      kind="drawer"
+      drawer={{ side: swipeSides[swipeDirection], showSwipeHandle }}
+    />
+  )
+}
+export function DrawerTrigger(props: TriggerProps) {
+  return <OverlayTrigger {...props} part="DrawerTrigger" />
+}
+export function DrawerContent(
+  props: Omit<
+    ContentProps,
+    "side" | "align" | "sideOffset" | "alignOffset" | "showCloseButton"
+  >
+) {
+  return <OverlayContent {...props} part="DrawerContent" />
+}
+export const DrawerHeader = OverlayHeader
+export const DrawerFooter = OverlayFooter
+export function DrawerTitle(props: SlotProps) {
+  return <OverlayTitle {...props} part="DrawerTitle" />
+}
+export const DrawerDescription = OverlayDescription
+export function DrawerClose(props: CloseProps) {
+  return <OverlayClose {...props} part="DrawerClose" />
+}
+
+// Popover
+
+export type PopoverProps = RootProps & { modal?: OverlayModal }
+export function Popover(props: PopoverProps) {
+  return <OverlayRoot {...props} kind="popover" />
+}
+export function PopoverTrigger(props: TriggerProps) {
+  return <OverlayTrigger {...props} part="PopoverTrigger" />
+}
+export function PopoverContent(
+  props: Omit<ContentProps, "showCloseButton" | "drawerStops">
+) {
+  return <OverlayContent {...props} part="PopoverContent" />
+}
+export function PopoverHeader({ children }: SlotProps) {
+  return <View style={{ gap: 4 }}>{children}</View>
+}
+export function PopoverTitle({ children }: SlotProps) {
+  return <Text type="label-strong">{children}</Text>
+}
+export const PopoverDescription = OverlayDescription
+
+// AlertDialog
+
+const AlertSize = createContext<"default" | "sm">("default")
+
+export type AlertDialogProps = RootProps
+export function AlertDialog(props: AlertDialogProps) {
+  return <OverlayRoot {...props} kind="alert-dialog" />
+}
+export function AlertDialogTrigger(props: TriggerProps) {
+  return <OverlayTrigger {...props} part="AlertDialogTrigger" />
+}
+export function AlertDialogContent({
+  size = "default",
+  ...props
+}: Omit<
+  ContentProps,
+  | "side"
+  | "align"
+  | "sideOffset"
+  | "alignOffset"
+  | "drawerStops"
+  | "showCloseButton"
+> & { size?: AlertDialogContentContract["size"] }) {
+  return (
+    <AlertSize value={size ?? "default"}>
+      <OverlayContent
+        preferredWidth={size === "sm" ? 320 : undefined}
+        {...props}
+        part="AlertDialogContent"
+      />
+    </AlertSize>
+  )
+}
+export function AlertDialogHeader({ children }: SlotProps) {
+  const small = use(AlertSize) === "sm"
+  return (
+    <View style={{ gap: 6, alignItems: small ? "center" : "stretch" }}>
+      {children}
+    </View>
+  )
+}
+export function AlertDialogFooter({ children }: SlotProps) {
+  // A small alert dialog shares one row between its answers on every platform.
+  if (use(AlertSize) !== "sm") return <OverlayFooter>{children}</OverlayFooter>
+  return (
+    <View style={{ flexDirection: "row", gap: 8 }}>
+      <FillButtons value="row">{children}</FillButtons>
+    </View>
+  )
+}
+export function AlertDialogMedia({ children }: SlotProps) {
   const p = usePalette()
-  const content =
-    typeof props.children === "function"
-      ? open && props.children(close)
-      : props.children
   return (
-    <>
-      <Button
-        ref={anchor}
-        variant={props.triggerVariant ?? "outline"}
-        size={triggerSize}
-        style={props.triggerStyle}
-        accessibilityState={{ expanded: open }}
-        onClick={() => setOpen(true)}
-      >
-        {props.trigger}
-      </Button>
-      {open && (
-        <Overlay
-          placement="drawer"
-          returnFocus={anchor}
-          trapFocus={modal !== false}
-          modal={modal !== false}
-          side={props.side}
-          preferredWidth={props.preferredWidth}
-          panelStyle={panelStyle}
-          drawerStops={drawerStops}
-          closeOnOutsidePress={overlayCloses("drawer", "outside-press", {
-            modal,
-          })}
-          onDismiss={close}
-        >
-          {(showSwipeHandle ?? (!props.side || props.side === "bottom")) && (
-            <DrawerHandle
-              snap={stops.length > 1}
-              expanded={index === stops.length - 1}
-              resize={(increase) =>
-                drawerStops?.onChange(
-                  stops[
-                    Math.max(
-                      0,
-                      Math.min(stops.length - 1, index + (increase ? 1 : -1))
-                    )
-                  ]
-                )
-              }
-              close={close}
-            />
-          )}
-          {title ? (
-            <ScrollView
-              keyboardShouldPersistTaps="handled"
-              contentContainerStyle={{ padding: 16, gap: 16 }}
-              {...keyboardProps(["Escape"], close)}
-            >
-              <Text
-                type="heading"
-                accessibilityRole="header"
-                style={{ fontSize: 16, lineHeight: 22 }}
-              >
-                {title}
-              </Text>
-              {props.description && (
-                <Text type="body-sm" style={{ color: p["muted-foreground"] }}>
-                  {props.description}
-                </Text>
-              )}
-              {content}
-              {(props.showCloseButton ||
-                typeof props.children !== "function") && (
-                <Button onClick={close}>Close</Button>
-              )}
-            </ScrollView>
-          ) : (
-            content
-          )}
-        </Overlay>
-      )}
-    </>
+    <View
+      style={{
+        width: 64,
+        height: 64,
+        borderRadius: radii.md,
+        backgroundColor: p.muted,
+        alignItems: "center",
+        justifyContent: "center",
+      }}
+    >
+      {children}
+    </View>
   )
 }
-export function Popover(props: Omit<DialogProps, "kind">) {
-  return <Dialog {...props} kind="popover" />
-}
-export function AlertDialog({
-  trigger,
-  title,
-  description,
-  onConfirm,
-  confirmLabel,
-  cancelLabel,
-}: {
-  trigger: string
-  title: string
-  description: string
-  onConfirm: () => void
-  confirmLabel?: string
-  cancelLabel?: string
-}) {
-  const ref = useRef<View>(null),
-    [open, setOpen] = useState(false)
+export function AlertDialogTitle(props: SlotProps) {
+  const small = use(AlertSize) === "sm"
   return (
-    <>
-      <Button variant="outline" ref={ref} onClick={() => setOpen(true)}>
-        {trigger}
-      </Button>
-      {open && (
-        <ConfirmationSheet
-          returnFocus={ref}
-          title={title}
-          description={description}
-          confirmLabel={confirmLabel}
-          cancelLabel={cancelLabel}
-          onCancel={() => setOpen(false)}
-          onConfirm={() => {
-            setOpen(false)
-            onConfirm()
-          }}
-        />
-      )}
-    </>
+    <View style={{ alignItems: small ? "center" : "flex-start" }}>
+      <OverlayTitle {...props} part="AlertDialogTitle" />
+    </View>
   )
+}
+export function AlertDialogDescription({ children }: SlotProps) {
+  const p = usePalette()
+  const small = use(AlertSize) === "sm"
+  return (
+    <Text
+      type="body-sm"
+      style={{
+        lineHeight: 21,
+        color: p["muted-foreground"],
+        textAlign: small ? "center" : "left",
+      }}
+    >
+      {children}
+    </Text>
+  )
+}
+type AlertAnswerProps = CloseProps
+/** Runs `onClick`, then closes, as web's Action does. */
+export function AlertDialogAction({
+  variant = "default",
+  ...props
+}: AlertAnswerProps) {
+  return <OverlayClose {...props} variant={variant} part="AlertDialogAction" />
+}
+export function AlertDialogCancel({
+  variant = "outline",
+  ...props
+}: AlertAnswerProps) {
+  return <OverlayClose {...props} variant={variant} part="AlertDialogCancel" />
 }

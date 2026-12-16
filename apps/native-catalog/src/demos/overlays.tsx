@@ -12,7 +12,7 @@ function Dimensions() {
         ["Max. width", "300px"],
         ["Height", "25px"],
         ["Max. height", "none"],
-      ].map(([label, initial], i) => (
+      ].map(([label, initial]) => (
         <View
           style={{ flexDirection: "row", alignItems: "center", gap: 12 }}
           key={label}
@@ -21,59 +21,42 @@ function Dimensions() {
             {label}
           </V.Text>
           <View style={{ flex: 1 }}>
-            <V.Input
-              aria-label={label}
-              autoFocus={i === 0}
-              defaultValue={initial}
-            />
+            <V.Input aria-label={label} defaultValue={initial} />
           </View>
         </View>
       ))}
     </>
   )
 }
-function Profile({ close, sheet }: { close: () => void; sheet: boolean }) {
+function Profile({ sheet }: { sheet: boolean }) {
+  const Close = sheet ? V.SheetClose : V.DialogClose
   return (
     <>
       <View style={{ gap: sheet ? 24 : 16 }}>
         <V.Field>
           <V.FieldLabel>Name</V.FieldLabel>
-          <V.Input autoFocus defaultValue="Pedro Duarte" />
+          <V.Input defaultValue="Pedro Duarte" />
         </V.Field>
         <V.Field>
           <V.FieldLabel>Username</V.FieldLabel>
           <V.Input defaultValue="@peduarte" />
         </V.Field>
       </View>
-      <View
-        style={
-          sheet
-            ? { marginTop: "auto", gap: 8 }
-            : { flexDirection: "row", justifyContent: "flex-end", gap: 8 }
-        }
-      >
-        {!sheet && (
-          <V.Button variant="outline" onClick={close}>
-            Cancel
-          </V.Button>
-        )}
-        <V.Button
-          variant="default"
-          style={sheet ? { alignSelf: "stretch" } : undefined}
-          onClick={close}
-        >
-          Save changes
-        </V.Button>
-        {sheet && (
-          <V.Button
-            variant="outline"
-            style={{ alignSelf: "stretch" }}
-            onClick={close}
-          >
+      {sheet ? (
+        <V.SheetFooter>
+          <Close variant="outline" style={{ alignSelf: "stretch" }}>
             Close
-          </V.Button>
-        )}
-      </View>
+          </Close>
+          <Close variant="default" style={{ alignSelf: "stretch" }}>
+            Save changes
+          </Close>
+        </V.SheetFooter>
+      ) : (
+        <V.DialogFooter>
+          <Close variant="outline">Cancel</Close>
+          <Close variant="default">Save changes</Close>
+        </V.DialogFooter>
+      )}
     </>
   )
 }
@@ -87,32 +70,20 @@ const deliveries = [
 function Delivery({
   choose,
   selected,
-  close,
   confirm,
 }: {
   choose: (s: string) => void
   selected: string
-  close: () => void
   confirm: () => void
 }) {
-  const p = V.usePalette()
   return (
-    <View style={{ padding: 16, gap: 16, flexGrow: 1, flexShrink: 1 }}>
-      <View style={{ gap: 6 }}>
-        <V.Text
-          type="heading"
-          accessibilityRole="header"
-          style={{ fontSize: 16, lineHeight: 22, fontWeight: "600" }}
-        >
-          Pick a delivery time
-        </V.Text>
-        <V.Text
-          type="body-sm"
-          style={{ lineHeight: 20, color: p["muted-foreground"] }}
-        >
+    <>
+      <V.DrawerHeader>
+        <V.DrawerTitle>Pick a delivery time</V.DrawerTitle>
+        <V.DrawerDescription>
           We&apos;ll prepare your order as soon as possible.
-        </V.Text>
-      </View>
+        </V.DrawerDescription>
+      </V.DrawerHeader>
       <V.ScrollFadeView
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={{ gap: 8 }}
@@ -138,25 +109,16 @@ function Delivery({
         ))}
       </V.ScrollFadeView>
       <View style={{ marginTop: "auto", gap: 8 }}>
-        <V.Button
+        <V.DrawerClose
           variant="default"
           style={{ alignSelf: "stretch" }}
-          onClick={() => {
-            confirm()
-            close()
-          }}
+          onClick={confirm}
         >
           Confirm Delivery Time
-        </V.Button>
-        <V.Button
-          variant="outline"
-          style={{ alignSelf: "stretch" }}
-          onClick={close}
-        >
-          Cancel
-        </V.Button>
+        </V.DrawerClose>
+        <V.DrawerClose style={{ alignSelf: "stretch" }}>Cancel</V.DrawerClose>
       </View>
-    </View>
+    </>
   )
 }
 const commandGroups = [
@@ -393,13 +355,22 @@ export function MenubarDemo() {
 export function AlertDialogDemo() {
   return (
     <OverlayFrame>
-      <V.AlertDialog
-        trigger="Show Dialog"
-        title="Are you absolutely sure?"
-        description="This action cannot be undone. This will permanently delete your account from our servers."
-        confirmLabel="Continue"
-        onConfirm={() => {}}
-      />
+      <V.AlertDialog>
+        <V.AlertDialogTrigger>Show Dialog</V.AlertDialogTrigger>
+        <V.AlertDialogContent>
+          <V.AlertDialogHeader>
+            <V.AlertDialogTitle>Are you absolutely sure?</V.AlertDialogTitle>
+            <V.AlertDialogDescription>
+              This action cannot be undone. This will permanently delete your
+              account from our servers.
+            </V.AlertDialogDescription>
+          </V.AlertDialogHeader>
+          <V.AlertDialogFooter>
+            <V.AlertDialogCancel>Cancel</V.AlertDialogCancel>
+            <V.AlertDialogAction>Continue</V.AlertDialogAction>
+          </V.AlertDialogFooter>
+        </V.AlertDialogContent>
+      </V.AlertDialog>
     </OverlayFrame>
   )
 }
@@ -407,12 +378,17 @@ export function AlertDialogDemo() {
 export function PopoverDemo() {
   return (
     <OverlayFrame>
-      <V.Popover
-        trigger="Open popover"
-        title="Dimensions"
-        description="Set the dimensions for the layer."
-      >
-        {() => <Dimensions />}
+      <V.Popover>
+        <V.PopoverTrigger>Open popover</V.PopoverTrigger>
+        <V.PopoverContent>
+          <V.PopoverHeader>
+            <V.PopoverTitle>Dimensions</V.PopoverTitle>
+            <V.PopoverDescription>
+              Set the dimensions for the layer.
+            </V.PopoverDescription>
+          </V.PopoverHeader>
+          <Dimensions />
+        </V.PopoverContent>
       </V.Popover>
     </OverlayFrame>
   )
@@ -421,7 +397,10 @@ export function PopoverDemo() {
 export function TooltipDemo() {
   return (
     <OverlayFrame>
-      <V.Tooltip label="Hover" hint="Add to library" />
+      <V.Tooltip>
+        <V.TooltipTrigger>Hover</V.TooltipTrigger>
+        <V.TooltipContent>Add to library</V.TooltipContent>
+      </V.Tooltip>
     </OverlayFrame>
   )
 }
@@ -429,41 +408,57 @@ export function TooltipDemo() {
 export function HoverCardDemo() {
   return (
     <OverlayFrame>
-      <V.HoverCard label="Hover Here">
-        <V.Text type="label-strong">@nextjs</V.Text>
-        <V.Text type="body-sm">
-          The React Framework – created and maintained by @vercel.
-        </V.Text>
-        <Hint>Joined December 2021</Hint>
+      <V.HoverCard>
+        <V.HoverCardTrigger>Hover Here</V.HoverCardTrigger>
+        <V.HoverCardContent>
+          <V.Text type="label-strong">@nextjs</V.Text>
+          <V.Text type="body-sm">
+            The React Framework – created and maintained by @vercel.
+          </V.Text>
+          <Hint>Joined December 2021</Hint>
+        </V.HoverCardContent>
       </V.HoverCard>
     </OverlayFrame>
   )
 }
 
-function ProfileDialog({ kind }: { kind: "sheet" | "dialog" }) {
+const profileTitle = "Edit profile"
+const profileDescription =
+  "Make changes to your profile here. Click save when you're done."
+
+export function SheetDemo() {
   return (
     <OverlayFrame>
-      <V.Dialog
-        trigger={kind === "sheet" ? "Open" : "Open Dialog"}
-        title="Edit profile"
-        description="Make changes to your profile here. Click save when you're done."
-        preferredWidth={384}
-        kind={kind}
-      >
-        {(close) => <Profile close={close} sheet={kind === "sheet"} />}
-      </V.Dialog>
+      <V.Sheet>
+        <V.SheetTrigger>Open</V.SheetTrigger>
+        <V.SheetContent>
+          <V.SheetHeader>
+            <V.SheetTitle>{profileTitle}</V.SheetTitle>
+            <V.SheetDescription>{profileDescription}</V.SheetDescription>
+          </V.SheetHeader>
+          <Profile sheet />
+        </V.SheetContent>
+      </V.Sheet>
     </OverlayFrame>
   )
 }
 
-export function SheetDemo() {
-  return <ProfileDialog kind="sheet" />
-}
-
 export function DialogDemo() {
-  return <ProfileDialog kind="dialog" />
+  return (
+    <OverlayFrame>
+      <V.Dialog>
+        <V.DialogTrigger>Open Dialog</V.DialogTrigger>
+        <V.DialogContent preferredWidth={384}>
+          <V.DialogHeader>
+            <V.DialogTitle>{profileTitle}</V.DialogTitle>
+            <V.DialogDescription>{profileDescription}</V.DialogDescription>
+          </V.DialogHeader>
+          <Profile sheet={false} />
+        </V.DialogContent>
+      </V.Dialog>
+    </OverlayFrame>
+  )
 }
-
 function useNotices(variant: "toast" | "sonner") {
   const [notices, setNotices] = useState<V.ToastMessage[]>([])
   const sequence = useRef(0)
@@ -500,19 +495,15 @@ export function DrawerDemo() {
   const { toast, messages } = useNotices("toast")
   return (
     <OverlayFrame>
-      <V.Drawer
-        trigger="Open Drawer"
-        triggerVariant="secondary"
-        side={Platform.OS === "macos" ? "right" : "bottom"}
-      >
-        {(close) => (
+      <V.Drawer swipeDirection={Platform.OS === "macos" ? "right" : "down"}>
+        <V.DrawerTrigger variant="secondary">Open Drawer</V.DrawerTrigger>
+        <V.DrawerContent>
           <Delivery
             choose={choose}
             selected={delivery}
-            close={close}
             confirm={() => toast("Delivery time confirmed", delivery)}
           />
-        )}
+        </V.DrawerContent>
       </V.Drawer>
       {messages}
     </OverlayFrame>

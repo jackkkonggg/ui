@@ -441,17 +441,19 @@ function Questions({
 }
 export function QuestionnaireExample({ kind }: { kind: Kind }) {
   const [notice, set] = useState<V.ToastMessage | null>(null)
+  const [open, setOpen] = useState(false)
   const notify = (title: string, description?: string) =>
     set({ id: String(Date.now()), title, description })
   return (
     <>
       {kind === "dialog" ? (
-        <PanelTrigger label="Open clarification" width={512}>
-          {(close) => (
-            <View style={{ padding: 24 }}>
-              <Questions kind={kind} close={close} notify={notify} />
-            </View>
-          )}
+        <PanelTrigger
+          label="Open clarification"
+          width={512}
+          open={open}
+          onOpenChange={setOpen}
+        >
+          <Questions kind={kind} close={() => setOpen(false)} notify={notify} />
         </PanelTrigger>
       ) : (
         <Questions kind={kind} notify={notify} />

@@ -134,6 +134,7 @@ export function Playground() {
   }
   const title = values.title.trim()
   const [wide, setWide] = useState(false)
+  const [saving, setSaving] = useState(false)
   const [history, setHistory] = useState<Preset[]>([])
   const snippet = JSON.stringify(
     {
@@ -191,19 +192,29 @@ export function Playground() {
             </V.SelectContent>
           </V.Select>
         </View>
-        <V.Dialog trigger="Save" triggerVariant="secondary" title="Save preset">
-          {(close) => (
-            <>
-              <V.Text type="body-sm" style={muted}>
+        <V.Dialog open={saving} onOpenChange={setSaving}>
+          <V.DialogTrigger variant="secondary">Save</V.DialogTrigger>
+          <V.DialogContent>
+            <V.DialogHeader>
+              <V.DialogTitle>Save preset</V.DialogTitle>
+              <V.DialogDescription>
                 Save this prompt and its settings on this device.
+              </V.DialogDescription>
+            </V.DialogHeader>
+            <V.Field>
+              <V.FieldLabel>Preset name</V.FieldLabel>
+              <V.Input
+                value={values.title}
+                onValueChange={(title) => update({ title })}
+              />
+            </V.Field>
+            {!!notice && (
+              <V.Text accessibilityLiveRegion="polite" type="body-sm">
+                {notice}
               </V.Text>
-              <V.Field>
-                <V.FieldLabel>Preset name</V.FieldLabel>
-                <V.Input
-                  value={values.title}
-                  onValueChange={(title) => update({ title })}
-                />
-              </V.Field>
+            )}
+            <V.DialogFooter>
+              <V.DialogClose>Cancel</V.DialogClose>
               <V.Button
                 disabled={!ready || !title}
                 onClick={async () => {
@@ -215,51 +226,48 @@ export function Playground() {
                     "local/" + title,
                     "Preset saved."
                   )
-                  if (ok) close()
+                  if (ok) setSaving(false)
                 }}
               >
                 Save preset
               </V.Button>
-              {!!notice && (
-                <V.Text accessibilityLiveRegion="polite" type="body-sm">
-                  {notice}
-                </V.Text>
-              )}
-              <V.Button onClick={close}>Cancel</V.Button>
-            </>
-          )}
+            </V.DialogFooter>
+          </V.DialogContent>
         </V.Dialog>
-        <V.Dialog
-          trigger="View code"
-          triggerVariant="secondary"
-          title="View code"
-        >
-          <V.Text selectable type="metadata">
-            {snippet}
-          </V.Text>
+        <V.Dialog>
+          <V.DialogTrigger variant="secondary">View code</V.DialogTrigger>
+          <V.DialogContent>
+            <V.DialogHeader>
+              <V.DialogTitle>View code</V.DialogTitle>
+            </V.DialogHeader>
+            <V.Text selectable type="metadata">
+              {snippet}
+            </V.Text>
+            <V.DialogFooter showCloseButton />
+          </V.DialogContent>
         </V.Dialog>
-        <V.Dialog
-          trigger="Share"
-          triggerVariant="secondary"
-          title="Share preset"
-        >
-          {(close) => (
-            <>
-              <V.Text type="body-sm" style={muted}>
+        <V.Dialog>
+          <V.DialogTrigger variant="secondary">Share</V.DialogTrigger>
+          <V.DialogContent>
+            <V.DialogHeader>
+              <V.DialogTitle>Share preset</V.DialogTitle>
+              <V.DialogDescription>
                 Copy the current prompt and settings as JSON.
-              </V.Text>
-              <V.Button
+              </V.DialogDescription>
+            </V.DialogHeader>
+            <V.DialogFooter>
+              <V.DialogClose>Cancel</V.DialogClose>
+              <V.DialogClose
+                variant="default"
                 onClick={() => {
                   Clipboard.setString(snippet)
                   tell("Preset copied.")
-                  close()
                 }}
               >
                 Copy preset
-              </V.Button>
-              <V.Button onClick={close}>Cancel</V.Button>
-            </>
-          )}
+              </V.DialogClose>
+            </V.DialogFooter>
+          </V.DialogContent>
         </V.Dialog>
         <V.DropdownMenu>
           <V.DropdownMenuTrigger

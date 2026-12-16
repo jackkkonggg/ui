@@ -4,6 +4,11 @@ import {
   Badge,
   Button,
   Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
   Field,
   FieldLabel,
   Input,
@@ -296,12 +301,15 @@ export function Analytics() {
             <Badge variant="default">+10%</Badge>
           </View>
         </View>
-        <Dialog
-          title="Analytics"
-          trigger="View Analytics"
-          triggerVariant="outline"
-        >
-          <Text>418.2K Visitors</Text>
+        <Dialog>
+          <DialogTrigger>View Analytics</DialogTrigger>
+          <DialogContent>
+            <DialogHeader>
+              <DialogTitle>Analytics</DialogTitle>
+            </DialogHeader>
+            <Text>418.2K Visitors</Text>
+            <DialogFooter showCloseButton />
+          </DialogContent>
         </Dialog>
       </View>
       <View style={{ width: "100%", aspectRatio: 1 / 0.35 }}>

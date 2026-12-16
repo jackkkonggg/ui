@@ -1,5 +1,15 @@
 import { useState } from "react"
-import { Action, Dialog, Text, usePalette } from "@jackkkonggg/vega-native"
+import {
+  Action,
+  Dialog,
+  DialogContent,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+  Text,
+  usePalette,
+} from "@jackkkonggg/vega-native"
 import { Clipboard, ScrollView, View } from "react-native"
 
 import { Glyph } from "./galleries/glyph"
@@ -28,22 +38,24 @@ export function ArticleActions({ getMarkdown }: { getMarkdown: () => string }) {
           {copied ? "Copied" : "Copy page"}
         </Text>
       </Action>
-      <Dialog
-        trigger="Markdown"
-        triggerVariant="ghost"
-        triggerStyle={{ minHeight: 32, paddingVertical: 2 }}
-        title="Markdown"
-      >
-        {(close) => (
-          <>
-            <ScrollView nestedScrollEnabled style={{ maxHeight: 350 }}>
-              <Text selectable type="metadata">
-                {getMarkdown()}
-              </Text>
-            </ScrollView>
-            <Action onPress={close}>Close</Action>
-          </>
-        )}
+      <Dialog>
+        <DialogTrigger
+          variant="ghost"
+          style={{ minHeight: 32, paddingVertical: 2 }}
+        >
+          Markdown
+        </DialogTrigger>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Markdown</DialogTitle>
+          </DialogHeader>
+          <ScrollView nestedScrollEnabled style={{ maxHeight: 350 }}>
+            <Text selectable type="metadata">
+              {getMarkdown()}
+            </Text>
+          </ScrollView>
+          <DialogFooter showCloseButton />
+        </DialogContent>
       </Dialog>
     </View>
   )

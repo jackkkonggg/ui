@@ -1,6 +1,7 @@
 import type { OverlayModal } from "../overlay/overlay-model"
 import type {
   AnchoredContentProps,
+  OverlayInitialFocus,
   OverlayRootProps,
   OverlaySlotProps,
   OverlayTriggerProps,
@@ -16,7 +17,9 @@ export type PopoverProps = OverlayRootProps & {
   modal?: OverlayModal
 }
 export type PopoverTriggerProps = OverlayTriggerProps
-export type PopoverContentProps = AnchoredContentProps
+export type PopoverContentProps = AnchoredContentProps & {
+  initialFocus?: OverlayInitialFocus
+}
 export type PopoverHeaderProps = OverlaySlotProps
 export type PopoverTitleProps = OverlaySlotProps
 export type PopoverDescriptionProps = OverlaySlotProps

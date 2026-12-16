@@ -29,13 +29,23 @@ export function AlertDialogUsage() {
   return archived ? (
     <V.Text>Project archived.</V.Text>
   ) : (
-    <V.AlertDialog
-      trigger="Archive project"
-      title="Archive this project?"
-      description="It will leave your active projects."
-      confirmLabel="Archive"
-      onConfirm={() => setArchived(true)}
-    />
+    <V.AlertDialog>
+      <V.AlertDialogTrigger>Archive project</V.AlertDialogTrigger>
+      <V.AlertDialogContent>
+        <V.AlertDialogHeader>
+          <V.AlertDialogTitle>Archive this project?</V.AlertDialogTitle>
+          <V.AlertDialogDescription>
+            It will leave your active projects.
+          </V.AlertDialogDescription>
+        </V.AlertDialogHeader>
+        <V.AlertDialogFooter>
+          <V.AlertDialogCancel>Cancel</V.AlertDialogCancel>
+          <V.AlertDialogAction onClick={() => setArchived(true)}>
+            Archive
+          </V.AlertDialogAction>
+        </V.AlertDialogFooter>
+      </V.AlertDialogContent>
+    </V.AlertDialog>
   )
 }
 export function AspectRatioUsage() {
@@ -198,8 +208,16 @@ export function DatePickerUsage() {
 }
 export function DialogUsage() {
   return (
-    <V.Dialog trigger="Details" title="Project details">
-      {(close) => <V.Button onClick={close}>Done</V.Button>}
+    <V.Dialog>
+      <V.DialogTrigger>Details</V.DialogTrigger>
+      <V.DialogContent>
+        <V.DialogHeader>
+          <V.DialogTitle>Project details</V.DialogTitle>
+        </V.DialogHeader>
+        <V.DialogFooter>
+          <V.DialogClose variant="default">Done</V.DialogClose>
+        </V.DialogFooter>
+      </V.DialogContent>
     </V.Dialog>
   )
 }
@@ -212,8 +230,14 @@ export function DirectionUsage() {
 }
 export function DrawerUsage() {
   return (
-    <V.Drawer trigger="Delivery" title="Delivery time">
-      <V.Text>Standard delivery takes five days.</V.Text>
+    <V.Drawer>
+      <V.DrawerTrigger>Delivery</V.DrawerTrigger>
+      <V.DrawerContent>
+        <V.DrawerHeader>
+          <V.DrawerTitle>Delivery time</V.DrawerTitle>
+        </V.DrawerHeader>
+        <V.Text>Standard delivery takes five days.</V.Text>
+      </V.DrawerContent>
     </V.Drawer>
   )
 }
@@ -266,8 +290,9 @@ export function FormUsage() {
 }
 export function HoverCardUsage() {
   return (
-    <V.HoverCard label="Vega">
-      <V.Text>Design system for Apple and web.</V.Text>
+    <V.HoverCard>
+      <V.HoverCardTrigger>Vega</V.HoverCardTrigger>
+      <V.HoverCardContent>Design system for Apple and web.</V.HoverCardContent>
     </V.HoverCard>
   )
 }
@@ -353,8 +378,14 @@ export function PaginationUsage() {
 }
 export function PopoverUsage() {
   return (
-    <V.Popover trigger="Dimensions" title="Dimensions">
-      <V.Text>Width: 320 px</V.Text>
+    <V.Popover>
+      <V.PopoverTrigger>Dimensions</V.PopoverTrigger>
+      <V.PopoverContent>
+        <V.PopoverHeader>
+          <V.PopoverTitle>Dimensions</V.PopoverTitle>
+        </V.PopoverHeader>
+        <V.Text>Width: 320 px</V.Text>
+      </V.PopoverContent>
     </V.Popover>
   )
 }
@@ -426,11 +457,17 @@ export function SeparatorUsage() {
 }
 export function SheetUsage() {
   return (
-    <V.Sheet trigger="Edit profile" title="Profile">
-      <V.Field>
-        <V.FieldLabel>Name</V.FieldLabel>
-        <V.Input />
-      </V.Field>
+    <V.Sheet>
+      <V.SheetTrigger>Edit profile</V.SheetTrigger>
+      <V.SheetContent>
+        <V.SheetHeader>
+          <V.SheetTitle>Profile</V.SheetTitle>
+        </V.SheetHeader>
+        <V.Field>
+          <V.FieldLabel>Name</V.FieldLabel>
+          <V.Input />
+        </V.Field>
+      </V.SheetContent>
     </V.Sheet>
   )
 }
@@ -545,7 +582,12 @@ export function ToggleGroupUsage() {
   )
 }
 export function TooltipUsage() {
-  return <V.Tooltip label="Bookmark" hint="Save for later" />
+  return (
+    <V.Tooltip>
+      <V.TooltipTrigger>Bookmark</V.TooltipTrigger>
+      <V.TooltipContent>Save for later</V.TooltipContent>
+    </V.Tooltip>
+  )
 }
 export function TraceUsage() {
   return (

@@ -1,6 +1,14 @@
 import React, { useState } from "react"
 import {
   AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
   Badge,
   Button,
   ButtonGroup,
@@ -138,14 +146,26 @@ export function UIElements({
         </View>
       </View>
       <View style={layout.between}>
-        <AlertDialog
-          trigger="Dialog"
-          title="Allow accessory to connect?"
-          description="Do you want to allow the USB accessory to connect to this device and your data?"
-          confirmLabel="Allow"
-          cancelLabel="Don't allow"
-          onConfirm={() => tell("Accessory allowed in this example.")}
-        />
+        <AlertDialog>
+          <AlertDialogTrigger>Dialog</AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Allow accessory to connect?</AlertDialogTitle>
+              <AlertDialogDescription>
+                Do you want to allow the USB accessory to connect to this device
+                and your data?
+              </AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel>Don't allow</AlertDialogCancel>
+              <AlertDialogAction
+                onClick={() => tell("Accessory allowed in this example.")}
+              >
+                Allow
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
         <ButtonGroup>
           <Button variant="outline" onClick={() => tell("Group selected.")}>
             Group

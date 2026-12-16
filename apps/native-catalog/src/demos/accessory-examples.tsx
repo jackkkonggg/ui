@@ -607,20 +607,19 @@ function KbdTooltips() {
         ["Save", "Save Changes", ["S"]],
         ["Print", "Print Document", ["Ctrl", "P"]],
       ].map(([label, hint, keys]) => (
-        <V.HoverCard
-          key={String(label)}
-          label={String(label)}
-          tooltip
-          preferredWidth={String(label) === "Save" ? 145 : 198}
-          trigger={<V.Text type="label">{label}</V.Text>}
-        >
-          <DemoRow gap={6}>
-            <V.Text type="caption">{hint}</V.Text>
-            {(keys as string[]).map((k) => (
-              <V.Kbd key={k}>{k}</V.Kbd>
-            ))}
-          </DemoRow>
-        </V.HoverCard>
+        <V.Tooltip key={String(label)}>
+          <V.TooltipTrigger>{label}</V.TooltipTrigger>
+          <V.TooltipContent
+            preferredWidth={String(label) === "Save" ? 145 : 198}
+          >
+            <DemoRow gap={6}>
+              <V.Text type="caption">{hint}</V.Text>
+              {(keys as string[]).map((k) => (
+                <V.Kbd key={k}>{k}</V.Kbd>
+              ))}
+            </DemoRow>
+          </V.TooltipContent>
+        </V.Tooltip>
       ))}
     </DemoRow>
   )

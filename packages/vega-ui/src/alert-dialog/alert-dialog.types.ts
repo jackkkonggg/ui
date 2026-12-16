@@ -1,5 +1,6 @@
 import type { ButtonSize, ButtonVariant } from "../button/button.types"
 import type {
+  FocusingContentProps,
   OverlayRootProps,
   OverlaySlotProps,
   OverlayTriggerProps,
@@ -12,7 +13,7 @@ import type {
  */
 export type AlertDialogProps = OverlayRootProps
 export type AlertDialogTriggerProps = OverlayTriggerProps
-export type AlertDialogContentProps = OverlaySlotProps & {
+export type AlertDialogContentProps = FocusingContentProps & {
   size?: "default" | "sm"
 }
 export type AlertDialogHeaderProps = OverlaySlotProps

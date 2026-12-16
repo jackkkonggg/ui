@@ -1,5 +1,6 @@
 import type { OverlayModal } from "../overlay/overlay-model"
 import type {
+  FocusingContentProps,
   ModalOverlayRootProps,
   OverlayCloseProps,
   OverlaySlotProps,
@@ -16,7 +17,7 @@ export type DialogProps = ModalOverlayRootProps & {
   modal?: OverlayModal
 }
 export type DialogTriggerProps = OverlayTriggerProps
-export type DialogContentProps = OverlaySlotProps & {
+export type DialogContentProps = FocusingContentProps & {
   /** Adds a labelled close button in the corner. Defaults to `true`. */
   showCloseButton?: boolean
 }

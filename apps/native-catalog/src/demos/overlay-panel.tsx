@@ -1,4 +1,4 @@
-import React, { useRef, useState } from "react"
+import React, { createContext, use, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import {
@@ -12,7 +12,16 @@ import { DemoRow, Hint } from "./layout"
 import { OverlayIcon } from "./overlay-menu"
 
 type Side = "top" | "right" | "bottom" | "left"
-type Kind = "dialog" | "popover" | "sheet" | "drawer"
+type Kind = "dialog" | "sheet" | "drawer" | "popover"
+const swipeDirections = {
+  top: "up",
+  bottom: "down",
+  left: "left",
+  right: "right",
+} as const
+
+const PanelKind = createContext<Kind>("dialog")
+
 type TriggerProps = {
   label: string
   kind?: Kind
@@ -22,10 +31,14 @@ type TriggerProps = {
   side?: Side
   align?: "start" | "center" | "end"
   modal?: boolean
+  showCloseButton?: boolean
   panelStyle?: ViewStyle
-  drawerStops?: React.ComponentProps<typeof V.Overlay>["drawerStops"]
-  children: (close: () => void) => React.ReactNode
+  drawerStops?: React.ComponentProps<typeof V.DrawerContent>["drawerStops"]
+  open?: boolean
+  onOpenChange?: (open: boolean) => void
+  children: React.ReactNode
 }
+/** One of the gallery's overlays, composed from the kind's parts, with a trigger button labelled `label`. */
 export function PanelTrigger({
   label,
   variant = "outline",
@@ -35,119 +48,107 @@ export function PanelTrigger({
   side,
   align,
   modal,
+  showCloseButton = false,
   panelStyle,
   drawerStops,
+  open,
+  onOpenChange,
   children,
 }: TriggerProps) {
-  const [open, set] = useState(false),
-    anchor = useRef<View>(null)
-  const close = () => set(false)
-  if (kind === "drawer")
-    return (
-      <V.Drawer
-        trigger={label}
-        triggerStyle={{ alignSelf: "center" }}
-        triggerVariant={variant}
-        triggerSize={small ? "sm" : "default"}
-        side={side}
-        modal={modal}
-        preferredWidth={width}
-        panelStyle={panelStyle}
-        drawerStops={drawerStops}
-      >
-        {children}
-      </V.Drawer>
-    )
-  return (
-    <>
-      <V.Button
-        ref={anchor}
-        style={{ alignSelf: "center" }}
-        accessibilityState={{ expanded: open }}
-        variant={variant}
-        size={small ? "sm" : "default"}
-        onClick={() => set(true)}
-      >
-        {label}
-      </V.Button>
-      {open && (
-        <V.Overlay
-          placement={kind}
-          anchor={kind === "popover" ? anchor : undefined}
-          returnFocus={anchor}
-          trapFocus={modal !== false}
+  const root = { open, onOpenChange }
+  const trigger = {
+    variant,
+    size: small ? ("sm" as const) : ("default" as const),
+    style: { alignSelf: "center" as const },
+    children: label,
+  }
+  const content = { preferredWidth: width, panelStyle, children }
+  let panel: React.ReactNode
+  switch (kind) {
+    case "dialog":
+      panel = (
+        <V.Dialog {...root} modal={modal}>
+          <V.DialogTrigger {...trigger} />
+          <V.DialogContent {...content} showCloseButton={showCloseButton} />
+        </V.Dialog>
+      )
+      break
+    case "sheet":
+      panel = (
+        <V.Sheet {...root} modal={modal}>
+          <V.SheetTrigger {...trigger} />
+          <V.SheetContent
+            {...content}
+            side={side}
+            showCloseButton={showCloseButton}
+          />
+        </V.Sheet>
+      )
+      break
+    case "drawer":
+      panel = (
+        <V.Drawer
+          {...root}
           modal={modal}
-          side={side}
-          align={align}
-          preferredWidth={width}
-          panelStyle={panelStyle}
-          onDismiss={close}
+          swipeDirection={swipeDirections[side ?? "bottom"]}
         >
-          {children(close)}
-        </V.Overlay>
-      )}
-    </>
-  )
+          <V.DrawerTrigger {...trigger} />
+          <V.DrawerContent {...content} drawerStops={drawerStops} />
+        </V.Drawer>
+      )
+      break
+    case "popover":
+      panel = (
+        <V.Popover {...root}>
+          <V.PopoverTrigger {...trigger} />
+          <V.PopoverContent {...content} align={align} />
+        </V.Popover>
+      )
+  }
+  return <PanelKind value={kind}>{panel}</PanelKind>
 }
+
+/** The Close part of the panel it's in. */
+function PanelClose(props: React.ComponentProps<typeof V.DialogClose>) {
+  const kind = use(PanelKind)
+  if (kind === "sheet") return <V.SheetClose {...props} />
+  if (kind === "drawer") return <V.DrawerClose {...props} />
+  return <V.DialogClose {...props} />
+}
+
+/** The title and description of the panel it's in. */
 function Heading({
   title,
   description,
-  center = false,
 }: {
   title: string
   description?: string
-  center?: boolean
 }) {
-  const p = V.usePalette()
+  const kind = use(PanelKind)
+  if (kind === "sheet")
+    return (
+      <V.SheetHeader>
+        <V.SheetTitle>{title}</V.SheetTitle>
+        {description && <V.SheetDescription>{description}</V.SheetDescription>}
+      </V.SheetHeader>
+    )
+  if (kind === "drawer")
+    return (
+      <V.DrawerHeader>
+        <V.DrawerTitle>{title}</V.DrawerTitle>
+        {description && (
+          <V.DrawerDescription>{description}</V.DrawerDescription>
+        )}
+      </V.DrawerHeader>
+    )
   return (
-    <View
-      style={{
-        gap: 6,
-        alignItems: center ? "center" : "stretch",
-        flexShrink: 1,
-      }}
-    >
-      <V.Text
-        accessibilityRole="header"
-        type="heading"
-        style={{
-          fontSize: 18,
-          lineHeight: 24,
-          fontWeight: "600",
-          textAlign: center ? "center" : "left",
-        }}
-      >
-        {title}
-      </V.Text>
-      {description && (
-        <V.Text
-          type="body-sm"
-          style={{
-            color: p["muted-foreground"],
-            lineHeight: 21,
-            textAlign: center ? "center" : "left",
-          }}
-        >
-          {description}
-        </V.Text>
-      )}
-    </View>
+    <V.DialogHeader>
+      <V.DialogTitle>{title}</V.DialogTitle>
+      {description && <V.DialogDescription>{description}</V.DialogDescription>}
+    </V.DialogHeader>
   )
 }
-function Dismiss({ close }: { close: () => void }) {
-  return (
-    <View style={{ position: "absolute", right: 12, top: 12 }}>
-      <V.Button
-        size="icon-xs"
-        aria-label="Close"
-        variant="ghost"
-        onClick={close}
-      >
-        <V.Icon name="close" />
-      </V.Button>
-    </View>
-  )
-}
+
 const profileDescription =
   "Make changes to your profile here. Click save when you're done."
 const lorem =
@@ -205,10 +206,8 @@ const alerts = {
   ],
 }
 export function AlertExample({ name }: { name: keyof typeof alerts }) {
-  const p = V.usePalette(),
-    { width } = useWindowDimensions(),
-    small = ["small", "small-media", "destructive"].includes(name),
-    center = small || width < 640
+  const p = V.usePalette()
+  const small = ["small", "small-media", "destructive"].includes(name)
   const [label, title, description, cancel, confirm] = alerts[name],
     danger = name === "destructive",
     icon =
@@ -220,65 +219,35 @@ export function AlertExample({ name }: { name: keyof typeof alerts }) {
             ? "Trash"
             : undefined
   return (
-    <PanelTrigger
-      label={label}
-      width={center ? 320 : 512}
-      variant={danger ? "destructive" : "outline"}
-    >
-      {(close) => (
-        <View style={{ padding: 24, gap: 24 }}>
-          <View
-            style={{
-              flexDirection: center ? "column" : "row",
-              alignItems: center ? "center" : "flex-start",
-              gap: center ? 8 : 24,
-            }}
-          >
-            {icon && (
-              <View
-                style={{
-                  width: 64,
-                  height: 64,
-                  borderRadius: radii.md,
-                  backgroundColor: danger ? p.destructive + "2a" : p.muted,
-                  alignItems: "center",
-                  justifyContent: "center",
-                }}
-              >
-                <OverlayIcon
-                  name={icon}
-                  size={32}
-                  color={danger ? p.destructive : undefined}
-                />
-              </View>
-            )}
-            <Heading title={title} description={description} center={center} />
-          </View>
-          <View
-            style={{
-              flexDirection: small || width >= 640 ? "row" : "column-reverse",
-              justifyContent: "flex-end",
-              gap: 8,
-            }}
-          >
-            <V.Button
-              variant="outline"
-              style={small ? { flex: 1 } : undefined}
-              onClick={close}
-            >
-              {cancel}
-            </V.Button>
-            <V.Button
-              variant={danger ? "destructive" : "default"}
-              style={small ? { flex: 1 } : undefined}
-              onClick={close}
-            >
-              {confirm}
-            </V.Button>
-          </View>
-        </View>
-      )}
-    </PanelTrigger>
+    <V.AlertDialog>
+      <V.AlertDialogTrigger
+        variant={danger ? "destructive" : "outline"}
+        style={{ alignSelf: "center" }}
+      >
+        {label}
+      </V.AlertDialogTrigger>
+      <V.AlertDialogContent size={small ? "sm" : "default"}>
+        <V.AlertDialogHeader>
+          {icon && (
+            <V.AlertDialogMedia>
+              <OverlayIcon
+                name={icon}
+                size={32}
+                color={danger ? p.destructive : undefined}
+              />
+            </V.AlertDialogMedia>
+          )}
+          <V.AlertDialogTitle>{title}</V.AlertDialogTitle>
+          <V.AlertDialogDescription>{description}</V.AlertDialogDescription>
+        </V.AlertDialogHeader>
+        <V.AlertDialogFooter>
+          <V.AlertDialogCancel>{cancel}</V.AlertDialogCancel>
+          <V.AlertDialogAction variant={danger ? "destructive" : "default"}>
+            {confirm}
+          </V.AlertDialogAction>
+        </V.AlertDialogFooter>
+      </V.AlertDialogContent>
+    </V.AlertDialog>
   )
 }
 export function DialogExample({
@@ -309,35 +278,26 @@ export function DialogExample({
         ? "This dialog has a sticky footer that stays visible while the content scrolls."
         : "This is a dialog with scrollable content."
   return (
-    <PanelTrigger label={label} width={share ? 448 : 512}>
-      {(close) => (
-        <View style={{ padding: 24, gap: 24, flexShrink: 1 }}>
-          <View style={{ paddingRight: none ? 0 : 24 }}>
-            <Heading
-              title={share ? "Share link" : label}
-              description={description}
-            />
-          </View>
-          {share && (
-            <V.Input
-              aria-label="Link"
-              disabled
-              selectTextOnFocus
-              defaultValue="https://ui.shadcn.com/docs/installation"
-            />
-          )}
-          {!share && !none && <Paragraphs height={height * 0.5} />}
-          {(share || sticky) && (
-            <View style={{ alignItems: share ? "flex-start" : "flex-end" }}>
-              <V.Button
-                variant={sticky ? "outline" : "default"}
-                onClick={close}
-              >
-                Close
-              </V.Button>
-            </View>
-          )}
-          {!none && <Dismiss close={close} />}
+    <PanelTrigger
+      label={label}
+      width={share ? 448 : 512}
+      showCloseButton={!none}
+    >
+      <Heading title={share ? "Share link" : label} description={description} />
+      {share && (
+        <V.Input
+          aria-label="Link"
+          disabled
+          selectTextOnFocus
+          defaultValue="https://ui.shadcn.com/docs/installation"
+        />
+      )}
+      {!share && !none && <Paragraphs height={height * 0.5} />}
+      {(share || sticky) && (
+        <View style={{ alignItems: share ? "flex-start" : "flex-end" }}>
+          <PanelClose variant={sticky ? "outline" : "default"}>
+            Close
+          </PanelClose>
         </View>
       )}
     </PanelTrigger>
@@ -352,50 +312,27 @@ export function SheetExample({ side }: { side?: Side }) {
       label={side ? side[0].toUpperCase() + side.slice(1) : "Open Sheet"}
       kind="sheet"
       side={edge}
+      showCloseButton={!!side}
       panelStyle={!full ? { maxHeight: height * 0.5 } : undefined}
     >
-      {(close) => (
-        <View
-          style={{
-            padding: 16,
-            gap: 16,
-            flexShrink: 1,
-            flexGrow: full ? 1 : 0,
-          }}
-        >
-          <View style={{ paddingRight: side ? 28 : 0 }}>
-            <Heading
-              title={side ? "Edit profile" : "No Close Button"}
-              description={
-                side
-                  ? profileDescription
-                  : "This sheet doesn't have a close button in the top-right corner. Click outside to close."
-              }
-            />
+      <Heading
+        title={side ? "Edit profile" : "No Close Button"}
+        description={
+          side
+            ? profileDescription
+            : "This sheet doesn't have a close button in the top-right corner. Click outside to close."
+        }
+      />
+      {side && (
+        <>
+          <Paragraphs height={full ? height : height * 0.38} gap={8} />
+          <View style={{ marginTop: "auto", gap: 8 }}>
+            <PanelClose variant="default" style={{ alignSelf: "stretch" }}>
+              Save changes
+            </PanelClose>
+            <PanelClose style={{ alignSelf: "stretch" }}>Cancel</PanelClose>
           </View>
-          {side && (
-            <>
-              <Paragraphs height={full ? height : height * 0.38} gap={8} />
-              <View style={{ marginTop: "auto", gap: 8 }}>
-                <V.Button
-                  variant="default"
-                  style={{ alignSelf: "stretch" }}
-                  onClick={close}
-                >
-                  Save changes
-                </V.Button>
-                <V.Button
-                  style={{ alignSelf: "stretch" }}
-                  variant="outline"
-                  onClick={close}
-                >
-                  Cancel
-                </V.Button>
-              </View>
-              <Dismiss close={close} />
-            </>
-          )}
-        </View>
+        </>
       )}
     </PanelTrigger>
   )
@@ -424,40 +361,32 @@ export function PopoverExample({
       small={!!align}
       align={align ?? "start"}
     >
-      {() => (
-        <View style={{ padding: 16, gap: 16 }}>
-          {align ? (
-            <V.Text type="body-sm">Aligned to {align}</V.Text>
-          ) : (
-            <>
-              <View style={{ gap: 4 }}>
-                <V.Text type="label-strong">Dimensions</V.Text>
-                <Hint>Set the dimensions for the layer.</Hint>
+      {align ? (
+        <V.Text type="body-sm">Aligned to {align}</V.Text>
+      ) : (
+        <>
+          <V.PopoverHeader>
+            <V.PopoverTitle>Dimensions</V.PopoverTitle>
+            <Hint>Set the dimensions for the layer.</Hint>
+          </V.PopoverHeader>
+          {form &&
+            [
+              ["Width", "100%"],
+              ["Height", "25px"],
+            ].map(([label, initial]) => (
+              <View
+                key={label}
+                style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
+              >
+                <V.Text type="label" style={{ flex: 1 }}>
+                  {label}
+                </V.Text>
+                <View style={{ flex: 1 }}>
+                  <V.Input aria-label={label} defaultValue={initial} />
+                </View>
               </View>
-              {form &&
-                [
-                  ["Width", "100%"],
-                  ["Height", "25px"],
-                ].map(([label, initial]) => (
-                  <View
-                    key={label}
-                    style={{
-                      flexDirection: "row",
-                      alignItems: "center",
-                      gap: 8,
-                    }}
-                  >
-                    <V.Text type="label" style={{ flex: 1 }}>
-                      {label}
-                    </V.Text>
-                    <View style={{ flex: 1 }}>
-                      <V.Input aria-label={label} defaultValue={initial} />
-                    </View>
-                  </View>
-                ))}
-            </>
-          )}
-        </View>
+            ))}
+        </>
       )}
     </PanelTrigger>
   )
@@ -558,31 +487,26 @@ export function DrawerExample({
           : undefined
       }
     >
-      {(close) => (
-        <View style={{ flex: 1, padding: 16, gap: 16 }}>
-          <Heading title={title} description={description} />
-          <View
-            style={{
-              flex: 1,
-              minHeight: 32,
-              borderRadius: nested ? 0 : radii.lg,
-              backgroundColor: p.muted,
-            }}
-          />
-          <View style={{ alignItems: "stretch", gap: 8 }}>
-            {nested && level < 3 && (
-              <DrawerExample name="nested" level={level + 1} />
-            )}
-            <V.Button
-              style={{ alignSelf: "stretch" }}
-              variant={nested ? "outline" : "default"}
-              onClick={close}
-            >
-              Close
-            </V.Button>
-          </View>
-        </View>
-      )}
+      <Heading title={title} description={description || undefined} />
+      <View
+        style={{
+          flex: 1,
+          minHeight: 32,
+          borderRadius: nested ? 0 : radii.lg,
+          backgroundColor: p.muted,
+        }}
+      />
+      <View style={{ alignItems: "stretch", gap: 8 }}>
+        {nested && level < 3 && (
+          <DrawerExample name="nested" level={level + 1} />
+        )}
+        <PanelClose
+          style={{ alignSelf: "stretch" }}
+          variant={nested ? "outline" : "default"}
+        >
+          Close
+        </PanelClose>
+      </View>
     </PanelTrigger>
   )
 }
@@ -595,31 +519,23 @@ export function ResponsiveDrawer() {
       kind={desktop ? "dialog" : "drawer"}
       side={desktop ? undefined : "bottom"}
       width={desktop ? 425 : undefined}
+      showCloseButton={desktop}
     >
-      {(close) => (
-        <View style={{ padding: desktop ? 24 : 16, gap: 24 }}>
-          <Heading title="Edit profile" description={profileDescription} />
-          <V.Field>
-            <V.FieldLabel>Email</V.FieldLabel>
-            <V.Input
-              keyboardType="email-address"
-              defaultValue="shadcn@example.com"
-            />
-          </V.Field>
-          <V.Field>
-            <V.FieldLabel>Username</V.FieldLabel>
-            <V.Input defaultValue="@shadcn" />
-          </V.Field>
-          <V.Button
-            style={{ alignSelf: "stretch" }}
-            variant="default"
-            onClick={close}
-          >
-            Save changes
-          </V.Button>
-          {desktop && <Dismiss close={close} />}
-        </View>
-      )}
+      <Heading title="Edit profile" description={profileDescription} />
+      <V.Field>
+        <V.FieldLabel>Email</V.FieldLabel>
+        <V.Input
+          keyboardType="email-address"
+          defaultValue="shadcn@example.com"
+        />
+      </V.Field>
+      <V.Field>
+        <V.FieldLabel>Username</V.FieldLabel>
+        <V.Input defaultValue="@shadcn" />
+      </V.Field>
+      <PanelClose style={{ alignSelf: "stretch" }} variant="default">
+        Save changes
+      </PanelClose>
     </PanelTrigger>
   )
 }

@@ -520,19 +520,15 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - The native Select cases pass on macOS, with the same typeahead-timing exception. The open list is modal and
     hides the page from accessibility, so the test reads the value after Escape closes it.
 - **Overlays (rules 1, 2 and 5).**
-  - The contracts are web's compound parts; native overlays take `trigger`, `title`, `label` and `children` data props,
-    so they aren't type-checked against the contracts (decision 26), and have no `modal`, `dismissible` or controlled
-    `open` props yet.
-  - Native Dialog, Sheet, Drawer and Popover focus their own Close button on opening (decision 27), and Tab inside
-    them is AppKit's key-view loop, not the model's.
-  - The native harness plays 16 of the 45 cases: the AlertDialog cases, Escape and the backdrop for the dialogs and
-    Escape for the popover, and keyboard focus and Escape for Tooltip and HoverCard. `nativeOverlaySkip` in
-    `apps/native-catalog/src/contract-harness.tsx` gives the reason for each case it skips: hover timing XCUITest
-    can't hold, presses outside an anchored panel that native blocks, sub-100 ms boundaries, and decisions 27 and 29.
+  - Native overlays are the contracts' compound parts and pass the conformance check (decision 26).
+  - Tab inside a native Dialog, Sheet, Drawer or Popover is AppKit's key-view loop, not the model's, so the harness
+    skips the Tab cases for them. `nativeOverlaySkip` in `apps/native-catalog/src/contract-harness.tsx` gives the
+    reason for each case it skips: hover timing XCUITest can't hold, sub-100 ms boundaries and Tab.
   - Native has no tooltip warm-up; at the default delay of 0 nothing differs.
-  - The native overlay cases pass on macOS. The cases that Tab from the page onto a Tooltip or HoverCard trigger are
-    skipped at run time when the Mac's Full Keyboard Access is off, since AppKit then leaves these views out of the
-    Tab loop; Tab inside a dialog is the dialog's own key and runs either way.
+  - The cases that Tab from the page onto a Tooltip or HoverCard trigger are skipped at run time when the Mac's Full
+    Keyboard Access is off, since AppKit then leaves these views out of the Tab loop.
+  - The cases that start focus inside the content (decision 27), press a Close part or pass `modal`, `dismissible`
+    or a delay are new to the native harness and haven't run on a Mac yet.
 - **Disclosures, sliders and codes (rules 1, 2 and 5).**
   - The Accordion, Collapsible and InputOTP contracts are web's compound parts; native takes `items`, `title` and draws
     its own slots, so they aren't type-checked against the contracts (decision 32).
@@ -656,13 +652,20 @@ decision before more components follow.
     keys to the text caret; native now does too, and gains PageUp and PageDown.
 25. **Select typeahead on the closed trigger.** Web changes the value without opening, and native now does too. An
     AppKit pop-up button opens its menu instead; the alternative is to open on the first letter.
-26. **Overlay parts.** The overlay contracts (`packages/vega-ui/src/{dialog,sheet,drawer,alert-dialog,popover,tooltip,
-    hover-card}`) are web's compound parts. Native takes data props (`trigger`, `title`, `description`, `children`, or
-    `label` and `hint`), as with menus and option lists (decisions 13 and 19).
-27. **Where focus starts in a native dialog.** Web focuses the first focusable element inside; native Dialog, Sheet,
-    Drawer and Popover focus the Close button they add at the end, and nothing when `children` is a function. Left
-    unchanged: React Native has no focus scope to find the first focusable child. The alternative is an `initialFocus`
-    ref prop on the native hosts.
+26. **Overlay parts (done).** Native Dialog, Sheet, Drawer, Popover and AlertDialog are web's compound parts
+    (`DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose`,
+    `AlertDialogAction`, `AlertDialogCancel` and so on), built on one set of parts in
+    `packages/vega-native/src/dialogs.tsx`, and Tooltip and HoverCard are `Trigger` and `Content` parts. They take
+    `open`/`defaultOpen`/`onOpenChange`, `modal` and `dismissible`, and are type-checked against the contracts. The
+    `(close) => …` function child is gone: a Close part closes, and a caller that closes after async work controls
+    `open`. Native keeps a few presentation props web sets with classes: `preferredWidth`, `panelStyle` and a
+    drawer's `drawerStops`.
+27. **Where focus starts (done).** The overlay contracts take `initialFocus`: `"auto"` (the default), `"content"` or
+    `"none"`, and each host also takes its own element reference. `"auto"` is the first focusable element inside, or
+    an alert dialog's first Cancel, as on web. Native finds it the way web walks the DOM: Vega's Button, Action and
+    Input register with the open content in render order (`focus-scope.ts`), and the shared model picks the target
+    (`initialFocusTarget`). A control that isn't one of Vega's isn't found. On tvOS the same target becomes the
+    preferred focus.
 28. **A press on an alert dialog's backdrop.** Native cancelled the dialog; web does nothing. Native now does nothing,
     from the model, through a new `closeOnOutsidePress` prop on the native `Overlay`. Escape still cancels, as on web.
 29. **Popover focus and modality.** Web's popover is non-modal: Tab past the end closes it, Shift+Tab from the first

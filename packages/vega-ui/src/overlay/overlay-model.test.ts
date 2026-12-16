@@ -56,6 +56,19 @@ describe("focus", () => {
     expect(initialFocusTarget("alert-dialog", [{ id: "a" }])).toBe("a")
   })
 
+  it("takes the caller's initialFocus over the kind's own choice", () => {
+    const stops = [{ id: "a" }, { id: "close", close: true }]
+    expect(
+      initialFocusTarget("dialog", stops, { initialFocus: "content" })
+    ).toBe("content")
+    expect(
+      initialFocusTarget("alert-dialog", stops, { initialFocus: "none" })
+    ).toBeUndefined()
+    expect(
+      initialFocusTarget("alert-dialog", stops, { initialFocus: "auto" })
+    ).toBe("close")
+  })
+
   it("leaves focus alone for the hover overlays", () => {
     expect(initialFocusTarget("hover-card", [{ id: "a" }])).toBeUndefined()
   })
