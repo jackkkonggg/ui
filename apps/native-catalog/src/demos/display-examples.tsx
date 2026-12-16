@@ -4,6 +4,7 @@ import { colors, radii } from "@jackkkonggg/vega-tokens"
 import { Image, useWindowDimensions, View, type TextStyle } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { DemoMenuItems } from "./menu-items"
 
 const portraits = {
   shadcn: require("./assets/shadcn.jpg"),
@@ -100,26 +101,31 @@ function AvatarBadge({ plus = false }: { plus?: boolean }) {
 }
 function AvatarMenu() {
   return (
-    <V.DropdownMenu
-      label="Open account menu"
-      bare
-      trigger={<Portrait id="shadcnColor" />}
-      triggerStyle={{
-        alignSelf: "center",
-        borderRadius: 20,
-        paddingHorizontal: 0,
-        paddingVertical: 0,
-      }}
-      menuWidth={128}
-      actions={["Profile", "Billing", "Settings", "Log out"].map(
-        (label, i) => ({
-          value: label,
-          label,
-          destructive: i === 3,
-          group: i === 3 ? "#account" : undefined,
-        })
-      )}
-    />
+    <V.DropdownMenu>
+      <V.DropdownMenuTrigger
+        aria-label="Open account menu"
+        style={{
+          alignSelf: "center",
+          borderRadius: 20,
+          paddingHorizontal: 0,
+          paddingVertical: 0,
+        }}
+      >
+        <Portrait id="shadcnColor" />
+      </V.DropdownMenuTrigger>
+      <V.DropdownMenuContent width={128}>
+        <DemoMenuItems
+          items={["Profile", "Billing", "Settings", "Log out"].map(
+            (label, i) => ({
+              value: label,
+              label,
+              destructive: i === 3,
+              group: i === 3 ? "#account" : undefined,
+            })
+          )}
+        />
+      </V.DropdownMenuContent>
+    </V.DropdownMenu>
   )
 }
 function Aspect({ ratio, width }: { ratio: number; width: number }) {

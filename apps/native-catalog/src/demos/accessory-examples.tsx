@@ -4,6 +4,7 @@ import { Clipboard, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { DemoMenuItems } from "./menu-items"
 
 function Accessory({
   children,
@@ -59,12 +60,20 @@ function BlockInput({ end = false }: { end?: boolean }) {
   return (
     <DemoFrame width={384} gap={24}>
       <View style={{ gap: 8 }}>
-        <V.InputGroup
-          label="Input"
-          placeholder={end ? "Enter amount" : "Enter your name"}
-          top={!end && <Hint>Full Name</Hint>}
-          bottom={end && <Hint>USD</Hint>}
-        />
+        <V.Field>
+          <V.FieldLabel>Input</V.FieldLabel>
+          <V.InputGroup>
+            <V.InputGroupInput
+              placeholder={end ? "Enter amount" : "Enter your name"}
+            />
+            <V.InputGroupAddon align="block-start">
+              {!end && <Hint>Full Name</Hint>}
+            </V.InputGroupAddon>
+            <V.InputGroupAddon align="block-end">
+              {end && <Hint>USD</Hint>}
+            </V.InputGroupAddon>
+          </V.InputGroup>
+        </V.Field>
         <Hint>
           {end
             ? "Footer positioned below the input."
@@ -72,43 +81,51 @@ function BlockInput({ end = false }: { end?: boolean }) {
         </Hint>
       </View>
       <View style={{ gap: 8 }}>
-        <V.InputGroup
-          label="Textarea"
-          multiline
-          placeholder={end ? "Write a comment..." : scriptPlaceholder}
-          value={text}
-          onChangeText={set}
-          maxLength={end ? 280 : undefined}
-          top={
-            !end && (
-              <Accessory
-                action={
-                  <SmallAction
-                    name="Copy"
-                    icon="Copy"
-                    onPress={() => Clipboard.setString(text)}
-                  />
-                }
-              >
-                <DemoIcon name="FileCode" muted />
-                <V.Text type="metadata">script.js</V.Text>
-              </Accessory>
-            )
-          }
-          bottom={
-            end && (
-              <Accessory
-                action={
-                  <V.Button size="sm" variant="default" onClick={() => set("")}>
-                    Post
-                  </V.Button>
-                }
-              >
-                <Hint>{text.length}/280</Hint>
-              </Accessory>
-            )
-          }
-        />
+        <V.Field>
+          <V.FieldLabel>Textarea</V.FieldLabel>
+          <V.InputGroup>
+            <V.InputGroupInput
+              multiline
+              placeholder={end ? "Write a comment..." : scriptPlaceholder}
+              value={text}
+              onChangeText={set}
+              maxLength={end ? 280 : undefined}
+            />
+            <V.InputGroupAddon align="block-start">
+              {!end && (
+                <Accessory
+                  action={
+                    <SmallAction
+                      name="Copy"
+                      icon="Copy"
+                      onPress={() => Clipboard.setString(text)}
+                    />
+                  }
+                >
+                  <DemoIcon name="FileCode" muted />
+                  <V.Text type="metadata">script.js</V.Text>
+                </Accessory>
+              )}
+            </V.InputGroupAddon>
+            <V.InputGroupAddon align="block-end">
+              {end && (
+                <Accessory
+                  action={
+                    <V.Button
+                      size="sm"
+                      variant="default"
+                      onClick={() => set("")}
+                    >
+                      Post
+                    </V.Button>
+                  }
+                >
+                  <Hint>{text.length}/280</Hint>
+                </Accessory>
+              )}
+            </V.InputGroupAddon>
+          </V.InputGroup>
+        </V.Field>
         <Hint>
           {end
             ? "Footer positioned below the textarea."
@@ -122,69 +139,84 @@ function GroupText() {
   const [text, set] = useState("")
   return (
     <DemoFrame width={384} gap={24}>
-      <V.InputGroup
-        label="Amount"
-        hideLabel
-        placeholder="0.00"
-        keyboardType="decimal-pad"
-        start={<Hint>$</Hint>}
-        end={<Hint>USD</Hint>}
-      />
-      <V.InputGroup
-        label="Website"
-        hideLabel
-        placeholder="example.com"
-        start={<Hint>https://</Hint>}
-        end={<Hint>.com</Hint>}
-      />
-      <V.InputGroup
-        label="Username"
-        hideLabel
-        placeholder="Enter your username"
-        end={<Hint>@company.com</Hint>}
-      />
-      <V.InputGroup
-        label="Message"
-        hideLabel
-        multiline
-        placeholder="Enter your message"
-        value={text}
-        onChangeText={set}
-        maxLength={120}
-        bottom={<Hint>{120 - text.length} characters left</Hint>}
-      />
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Amount"
+          placeholder="0.00"
+          keyboardType="decimal-pad"
+        />
+        <V.InputGroupAddon>{<Hint>$</Hint>}</V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {<Hint>USD</Hint>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Website" placeholder="example.com" />
+        <V.InputGroupAddon>{<Hint>https://</Hint>}</V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {<Hint>.com</Hint>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Username"
+          placeholder="Enter your username"
+        />
+        <V.InputGroupAddon align="inline-end">
+          {<Hint>@company.com</Hint>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Message"
+          multiline
+          placeholder="Enter your message"
+          value={text}
+          onChangeText={set}
+          maxLength={120}
+        />
+        <V.InputGroupAddon align="block-end">
+          {<Hint>{120 - text.length} characters left</Hint>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
 function SpinnerFields() {
   return (
     <DemoFrame width={448} gap={16}>
-      <V.InputGroup
-        label="Message"
-        hideLabel
-        editable={false}
-        placeholder="Send a message..."
-        end={<V.Spinner />}
-      />
-      <V.InputGroup
-        label="Message"
-        hideLabel
-        editable={false}
-        multiline
-        placeholder="Send a message..."
-        bottom={
-          <Accessory
-            action={
-              <V.Button variant="default" size="icon-sm" aria-label="Send">
-                <V.Icon name="arrow-up" />
-              </V.Button>
-            }
-          >
-            <V.Spinner />
-            <Hint>Validating...</Hint>
-          </Accessory>
-        }
-      />
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Message"
+          disabled
+          placeholder="Send a message..."
+        />
+        <V.InputGroupAddon align="inline-end">
+          <V.Spinner />
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Message"
+          disabled
+          multiline
+          placeholder="Send a message..."
+        />
+        <V.InputGroupAddon align="block-end">
+          {
+            <Accessory
+              action={
+                <V.Button variant="default" size="icon-sm" aria-label="Send">
+                  <V.Icon name="arrow-up" />
+                </V.Button>
+              }
+            >
+              <V.Spinner />
+              <Hint>Validating...</Hint>
+            </Accessory>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -195,66 +227,76 @@ function GroupTextarea() {
   const before = code.slice(0, cursor).split("\n")
   return (
     <DemoFrame width={448}>
-      <V.InputGroup
-        label="Script"
-        hideLabel
-        multiline
-        value={code}
-        onChangeText={set}
-        placeholder={scriptPlaceholder}
-        onSelectionChange={(e) => position(e.nativeEvent.selection.start)}
-        style={{ height: 200 }}
-        top={
-          <View
-            style={{
-              borderBottomWidth: 1,
-              borderColor: p.border,
-              paddingBottom: 4,
-            }}
-          >
-            <Accessory
-              action={
-                <DemoRow gap={0}>
-                  <SmallAction
-                    name="Refresh"
-                    icon="ArrowClockwise"
-                    onPress={() => set("")}
-                  />
-                  <SmallAction
-                    name="Copy"
-                    icon="Copy"
-                    onPress={() => Clipboard.setString(code)}
-                  />
-                </DemoRow>
-              }
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Script"
+          multiline
+          value={code}
+          onChangeText={set}
+          placeholder={scriptPlaceholder}
+          onSelectionChange={(e) => position(e.nativeEvent.selection.start)}
+          style={{ height: 200 }}
+        />
+        <V.InputGroupAddon align="block-start">
+          {
+            <View
+              style={{
+                borderBottomWidth: 1,
+                borderColor: p.border,
+                paddingBottom: 4,
+              }}
             >
-              <DemoIcon name="Code" muted />
-              <V.Text type="metadata">script.js</V.Text>
-            </Accessory>
-          </View>
-        }
-        bottom={
-          <View
-            style={{ borderTopWidth: 1, borderColor: p.border, paddingTop: 4 }}
-          >
-            <Accessory
-              action={
-                <V.Button variant="default" size="sm">
-                  Run
-                  <DemoIcon
-                    name="ArrowElbowDownLeft"
-                    color={p["primary-foreground"]}
-                  />
-                </V.Button>
-              }
+              <Accessory
+                action={
+                  <DemoRow gap={0}>
+                    <SmallAction
+                      name="Refresh"
+                      icon="ArrowClockwise"
+                      onPress={() => set("")}
+                    />
+                    <SmallAction
+                      name="Copy"
+                      icon="Copy"
+                      onPress={() => Clipboard.setString(code)}
+                    />
+                  </DemoRow>
+                }
+              >
+                <DemoIcon name="Code" muted />
+                <V.Text type="metadata">script.js</V.Text>
+              </Accessory>
+            </View>
+          }
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="block-end">
+          {
+            <View
+              style={{
+                borderTopWidth: 1,
+                borderColor: p.border,
+                paddingTop: 4,
+              }}
             >
-              <Hint>
-                Line {before.length}, Column {(before.at(-1)?.length ?? 0) + 1}
-              </Hint>
-            </Accessory>
-          </View>
-        }
-      />
+              <Accessory
+                action={
+                  <V.Button variant="default" size="sm">
+                    Run
+                    <DemoIcon
+                      name="ArrowElbowDownLeft"
+                      color={p["primary-foreground"]}
+                    />
+                  </V.Button>
+                }
+              >
+                <Hint>
+                  Line {before.length}, Column{" "}
+                  {(before.at(-1)?.length ?? 0) + 1}
+                </Hint>
+              </Accessory>
+            </View>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -263,28 +305,31 @@ function GrowingGroup() {
     [value, set] = useState("")
   return (
     <DemoFrame width={384}>
-      <V.InputGroup
-        label="Message"
-        hideLabel
-        multiline
-        value={value}
-        onChangeText={set}
-        placeholder="Autoresize textarea..."
-        scrollEnabled={false}
-        onContentSizeChange={(e) =>
-          setHeight(Math.max(64, Math.ceil(e.nativeEvent.contentSize.height)))
-        }
-        style={{ height }}
-        bottom={
-          <Accessory
-            action={
-              <V.Button variant="default" size="sm" onClick={() => set("")}>
-                Submit
-              </V.Button>
-            }
-          />
-        }
-      />
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Message"
+          multiline
+          value={value}
+          onChangeText={set}
+          placeholder="Autoresize textarea..."
+          scrollEnabled={false}
+          onContentSizeChange={(e) =>
+            setHeight(Math.max(64, Math.ceil(e.nativeEvent.contentSize.height)))
+          }
+          style={{ height }}
+        />
+        <V.InputGroupAddon align="block-end">
+          {
+            <Accessory
+              action={
+                <V.Button variant="default" size="sm" onClick={() => set("")}>
+                  Submit
+                </V.Button>
+              }
+            />
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -295,59 +340,75 @@ function GroupDropdown() {
     names.map((label) => ({ label, value: label, onSelect: () => fn(label) }))
   return (
     <DemoFrame width={384} gap={16}>
-      <V.InputGroup
-        label="File name"
-        hideLabel
-        value={file}
-        onChangeText={setFile}
-        placeholder="Enter file name"
-        end={
-          <V.DropdownMenu
-            label="More"
-            bare
-            trigger={<DemoIcon name="DotsThree" />}
-            triggerStyle={{
-              minHeight: 24,
-              paddingHorizontal: 2,
-              paddingVertical: 0,
-            }}
-            align="end"
-            actions={choices(
-              ["Settings", "Copy path", "Open location"],
-              (v) => {
-                if (v === "Copy path") Clipboard.setString(file)
-              }
-            )}
-          />
-        }
-      />
-      <V.InputGroup
-        label="Search"
-        hideLabel
-        placeholder="Enter search query"
-        end={
-          <V.DropdownMenu
-            label={search}
-            bare
-            trigger={
-              <DemoRow>
-                <V.Text type="caption">{search}</V.Text>
-                <DemoIcon name="CaretDown" size={12} />
-              </DemoRow>
-            }
-            triggerStyle={{
-              minHeight: 24,
-              paddingHorizontal: 2,
-              paddingVertical: 0,
-            }}
-            align="end"
-            actions={choices(
-              ["Documentation", "Blog Posts", "Changelog"],
-              setSearch
-            )}
-          />
-        }
-      />
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="File name"
+          value={file}
+          onChangeText={setFile}
+          placeholder="Enter file name"
+        />
+        <V.InputGroupAddon align="inline-end">
+          {
+            <V.DropdownMenu>
+              <V.DropdownMenuTrigger
+                aria-label="More"
+                style={{
+                  minHeight: 24,
+                  paddingHorizontal: 2,
+                  paddingVertical: 0,
+                }}
+              >
+                <DemoIcon name="DotsThree" />
+              </V.DropdownMenuTrigger>
+              <V.DropdownMenuContent align="end">
+                <DemoMenuItems
+                  items={choices(
+                    ["Settings", "Copy path", "Open location"],
+                    (v) => {
+                      if (v === "Copy path") Clipboard.setString(file)
+                    }
+                  )}
+                />
+              </V.DropdownMenuContent>
+            </V.DropdownMenu>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Search"
+          placeholder="Enter search query"
+        />
+        <V.InputGroupAddon align="inline-end">
+          {
+            <V.DropdownMenu>
+              <V.DropdownMenuTrigger
+                aria-label={search}
+                style={{
+                  minHeight: 24,
+                  paddingHorizontal: 2,
+                  paddingVertical: 0,
+                }}
+              >
+                {
+                  <DemoRow>
+                    <V.Text type="caption">{search}</V.Text>
+                    <DemoIcon name="CaretDown" size={12} />
+                  </DemoRow>
+                }
+              </V.DropdownMenuTrigger>
+              <V.DropdownMenuContent align="end">
+                <DemoMenuItems
+                  items={choices(
+                    ["Documentation", "Blog Posts", "Changelog"],
+                    setSearch
+                  )}
+                />
+              </V.DropdownMenuContent>
+            </V.DropdownMenu>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -360,61 +421,71 @@ function GroupButtons() {
     p = V.usePalette()
   return (
     <DemoFrame width={384} gap={24}>
-      <V.InputGroup
-        hideLabel
-        label="Link"
-        editable={false}
-        placeholder="https://x.com/shadcn"
-        end={
-          <SmallAction
-            name="Copy"
-            icon={copied ? "Check" : "Copy"}
-            onPress={() => {
-              Clipboard.setString("https://x.com/shadcn")
-              copy(true)
-            }}
-          />
-        }
-      />
-      <V.InputGroup
-        label="Website address"
-        hideLabel
-        start={
-          <DemoRow>
-            <V.Action
-              ref={anchor}
-              accessibilityLabel="Connection information"
-              style={{
-                width: 26,
-                minHeight: 26,
-                paddingVertical: 0,
-                paddingHorizontal: 0,
-                justifyContent: "center",
-                backgroundColor: p.secondary,
-                borderRadius: 4,
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Link"
+          disabled
+          placeholder="https://x.com/shadcn"
+        />
+        <V.InputGroupAddon align="inline-end">
+          {
+            <SmallAction
+              name="Copy"
+              icon={copied ? "Check" : "Copy"}
+              onPress={() => {
+                Clipboard.setString("https://x.com/shadcn")
+                copy(true)
               }}
-              onPress={() => setInfo(true)}
-            >
-              <DemoIcon name="Info" size={14} />
-            </V.Action>
-            <Hint>https://</Hint>
-          </DemoRow>
-        }
-        end={
-          <V.Action
-            accessibilityLabel="Favorite"
-            accessibilityState={{ selected: favorite }}
-            style={{ minHeight: 24, paddingHorizontal: 2, paddingVertical: 0 }}
-            onPress={() => setFavorite(!favorite)}
-          >
-            <DemoIcon
-              name="Star"
-              size={14}
-              color={favorite ? "#2563eb" : undefined}
             />
-          </V.Action>
-        }
-      />
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Website address" />
+        <V.InputGroupAddon>
+          {
+            <DemoRow>
+              <V.Action
+                ref={anchor}
+                accessibilityLabel="Connection information"
+                style={{
+                  width: 26,
+                  minHeight: 26,
+                  paddingVertical: 0,
+                  paddingHorizontal: 0,
+                  justifyContent: "center",
+                  backgroundColor: p.secondary,
+                  borderRadius: 4,
+                }}
+                onPress={() => setInfo(true)}
+              >
+                <DemoIcon name="Info" size={14} />
+              </V.Action>
+              <Hint>https://</Hint>
+            </DemoRow>
+          }
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {
+            <V.Action
+              accessibilityLabel="Favorite"
+              accessibilityState={{ selected: favorite }}
+              style={{
+                minHeight: 24,
+                paddingHorizontal: 2,
+                paddingVertical: 0,
+              }}
+              onPress={() => setFavorite(!favorite)}
+            >
+              <DemoIcon
+                name="Star"
+                size={14}
+                color={favorite ? "#2563eb" : undefined}
+              />
+            </V.Action>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
       {info && (
         <V.Overlay
           onDismiss={() => setInfo(false)}
@@ -429,18 +500,21 @@ function GroupButtons() {
           </Hint>
         </V.Overlay>
       )}
-      <V.InputGroup
-        label="Search"
-        hideLabel
-        value={search}
-        onChangeText={setSearch}
-        placeholder="Type to search..."
-        end={
-          <V.Button size="xs" variant="secondary">
-            Search
-          </V.Button>
-        }
-      />
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Search"
+          value={search}
+          onChangeText={setSearch}
+          placeholder="Type to search..."
+        />
+        <V.InputGroupAddon align="inline-end">
+          {
+            <V.Button size="xs" variant="secondary">
+              Search
+            </V.Button>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -572,18 +646,20 @@ export const accessoryExamples = {
   ),
   "kbd-input-group": () => (
     <DemoFrame width={320}>
-      <V.InputGroup
-        label="Search"
-        hideLabel
-        placeholder="Search..."
-        start={<DemoIcon name="MagnifyingGlass" muted />}
-        end={
-          <DemoRow gap={4}>
-            <V.Kbd>⌘</V.Kbd>
-            <V.Kbd>K</V.Kbd>
-          </DemoRow>
-        }
-      />
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Search" placeholder="Search..." />
+        <V.InputGroupAddon>
+          <DemoIcon name="MagnifyingGlass" muted />
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {
+            <DemoRow gap={4}>
+              <V.Kbd>⌘</V.Kbd>
+              <V.Kbd>K</V.Kbd>
+            </DemoRow>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   ),
 }

@@ -13,10 +13,15 @@ import {
 import { Action } from "./action"
 import { Checkbox } from "./choices"
 import { Button, Input } from "./controls"
+import {
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "./dropdown-menu"
 import { hoverEvents, macCursor } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
-import { DropdownMenu } from "./menus"
 import { motion, useMotionValue } from "./motion"
 import { Pagination } from "./navigation"
 
@@ -424,29 +429,30 @@ export function DataTable({
           />
         </View>
         {selectable && (
-          <DropdownMenu
-            label="Columns"
-            triggerStyle={{ minHeight: 38 }}
-            align="end"
-            trigger={
-              <>
-                <Text type="label">Columns</Text>
-                <Icon name="caret-down" size={16} />
-              </>
-            }
-            actions={columns.map((c) => ({
-              label: c.label,
-              value: c.key,
-              checked: !hidden.includes(c.key),
-              disabled: visible.length === 1 && visible[0].key === c.key,
-              onSelect: () =>
-                hide(
-                  hidden.includes(c.key)
-                    ? hidden.filter((h) => h !== c.key)
-                    : [...hidden, c.key]
-                ),
-            }))}
-          />
+          <DropdownMenu>
+            <DropdownMenuTrigger style={{ minHeight: 38 }}>
+              Columns
+              <Icon name="caret-down" />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              {columns.map((c) => (
+                <DropdownMenuCheckboxItem
+                  key={c.key}
+                  checked={!hidden.includes(c.key)}
+                  disabled={visible.length === 1 && visible[0].key === c.key}
+                  onCheckedChange={(show) =>
+                    hide(
+                      show
+                        ? hidden.filter((h) => h !== c.key)
+                        : [...hidden, c.key]
+                    )
+                  }
+                >
+                  {c.label}
+                </DropdownMenuCheckboxItem>
+              ))}
+            </DropdownMenuContent>
+          </DropdownMenu>
         )}
       </View>
       <View

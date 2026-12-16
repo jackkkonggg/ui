@@ -9,26 +9,17 @@ import {
   AccessibilityInfo,
   Animated,
   Platform,
-  Pressable,
-  StyleSheet,
   TextInput,
   View,
-  type TextInputProps,
-  type ViewStyle,
 } from "react-native"
 
 import type { Choice } from "./choices"
 import { Button, Input, type InputProps } from "./controls"
 import { Progress } from "./display"
 import { Field, FieldLabel } from "./field"
-import {
-  invalidOutline,
-  macCursor,
-  macFocusOutline,
-  vegaFocusProps,
-} from "./focus"
-import { Icon, inputTextStyle, Text, usePalette } from "./foundations"
-import { motion, useMotionLoop, useMotionValue } from "./motion"
+import { invalidOutline, macFocusOutline, vegaFocusProps } from "./focus"
+import { Icon, Text, usePalette } from "./foundations"
+import { useMotionLoop } from "./motion"
 import { NotificationViewport, type NoticePosition } from "./overlay"
 import { RadioGroup, RadioGroupItem } from "./radio-group"
 
@@ -46,128 +37,6 @@ export function Textarea(props: InputProps) {
         props.style,
       ]}
     />
-  )
-}
-export function InputGroup({
-  label,
-  start,
-  end,
-  top,
-  bottom,
-  hideLabel,
-  containerStyle,
-  wrap = false,
-  ref,
-  ...props
-}: TextInputProps & {
-  label: string
-  hideLabel?: boolean
-  ref?: React.Ref<TextInput>
-  start?: React.ReactNode
-  end?: React.ReactNode
-  top?: React.ReactNode
-  bottom?: React.ReactNode
-  wrap?: boolean
-  containerStyle?: ViewStyle
-}) {
-  const p = usePalette(),
-    [focus, set] = useState(false),
-    block = !!top || !!bottom || props.multiline
-  const tint = useMotionValue(Number(focus), motion.snap)
-  const editor = useRef<TextInput>(null)
-  React.useImperativeHandle(ref, () => editor.current!)
-  return (
-    <View style={{ gap: 6 }}>
-      {!hideLabel && <Text type="label">{label}</Text>}
-      <Animated.View
-        style={[
-          {
-            gap: block ? 4 : 0,
-            paddingHorizontal: block ? 12 : 16,
-            paddingVertical: block ? 8 : 0,
-            minHeight: 38,
-            justifyContent: "center",
-            borderWidth: 1,
-            borderColor: tint.interpolate({
-              inputRange: [0, 1],
-              outputRange: [p.input, p.ring],
-            }),
-            borderRadius: radii.md,
-            backgroundColor:
-              p === colors.dark
-                ? tint.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [p.foreground + "12", p.foreground + "1a"],
-                  })
-                : "transparent",
-          },
-          containerStyle,
-          macFocusOutline(focus, p.ring),
-        ]}
-      >
-        <Pressable
-          accessible={false}
-          focusable={false}
-          onPress={() => editor.current?.focus()}
-          disabled={props.editable === false}
-          style={[
-            StyleSheet.absoluteFill,
-            props.editable !== false && macCursor("text"),
-          ]}
-        />
-        {top}
-        <View
-          pointerEvents="box-none"
-          style={{
-            flexDirection: "row",
-            alignItems: props.multiline ? "flex-start" : "center",
-            gap: wrap ? 4 : 8,
-            flexWrap: wrap ? "wrap" : "nowrap",
-          }}
-        >
-          {start}
-          <TextInput
-            ref={editor}
-            {...props}
-            {...vegaFocusProps}
-            accessibilityLabel={label}
-            accessibilityState={{
-              ...props.accessibilityState,
-              disabled:
-                props.editable === false || props.accessibilityState?.disabled,
-            }}
-            placeholderTextColor={p["muted-foreground"]}
-            selectionColor={p.ring}
-            onFocus={(e) => {
-              set(true)
-              props.onFocus?.(e)
-            }}
-            onBlur={(e) => {
-              set(false)
-              props.onBlur?.(e)
-            }}
-            style={[
-              {
-                flex: 1,
-                ...inputTextStyle("body-sm", props.multiline),
-                height: props.multiline
-                  ? 64
-                  : Platform.OS === "macos"
-                    ? undefined
-                    : 36,
-                paddingVertical: props.multiline ? 4 : 0,
-                paddingHorizontal: 0,
-                color: p.foreground,
-                textAlignVertical: props.multiline ? "top" : "center",
-              },
-              props.style,
-            ]}
-          />
-          {end}
-        </View>
-        {bottom}
-      </Animated.View>
-    </View>
   )
 }
 function OTPCaret() {

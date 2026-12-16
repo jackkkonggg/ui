@@ -225,73 +225,83 @@ function Accordions({ variant }: { variant: keyof typeof fixtures.accordion }) {
 function InputGroupIcons() {
   return (
     <DemoFrame width={384} gap={24}>
-      <V.InputGroup
-        hideLabel
-        label="Search"
-        placeholder="Search..."
-        start={<DemoIcon name="MagnifyingGlass" muted />}
-      />
-      <V.InputGroup
-        hideLabel
-        label="Email"
-        keyboardType="email-address"
-        placeholder="Enter your email"
-        start={<DemoIcon name="Envelope" muted />}
-      />
-      <V.InputGroup
-        hideLabel
-        label="Card number"
-        placeholder="Card number"
-        start={<DemoIcon name="CreditCard" muted />}
-        end={<DemoIcon name="Check" muted />}
-      />
-      <V.InputGroup
-        hideLabel
-        label="Card number"
-        placeholder="Card number"
-        end={
-          <DemoRow>
-            <DemoIcon name="Star" muted />
-            <DemoIcon name="Info" muted />
-          </DemoRow>
-        }
-      />
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Search" placeholder="Search..." />
+        <V.InputGroupAddon>
+          <DemoIcon name="MagnifyingGlass" muted />
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Email"
+          keyboardType="email-address"
+          placeholder="Enter your email"
+        />
+        <V.InputGroupAddon>
+          <DemoIcon name="Envelope" muted />
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Card number" placeholder="Card number" />
+        <V.InputGroupAddon>
+          <DemoIcon name="CreditCard" muted />
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          <DemoIcon name="Check" muted />
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Card number" placeholder="Card number" />
+        <V.InputGroupAddon align="inline-end">
+          {
+            <DemoRow>
+              <DemoIcon name="Star" muted />
+              <DemoIcon name="Info" muted />
+            </DemoRow>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
 function SpinnerInputs() {
   return (
     <DemoFrame width={384} gap={24}>
-      <V.InputGroup
-        label="Search"
-        hideLabel
-        placeholder="Searching..."
-        end={<V.Spinner />}
-      />
-      <V.InputGroup
-        label="Process"
-        hideLabel
-        placeholder="Processing..."
-        start={<V.Spinner />}
-      />
-      <V.InputGroup
-        label="Save"
-        hideLabel
-        placeholder="Saving changes..."
-        end={
-          <DemoRow>
-            <Hint>Saving...</Hint>
-            <V.Spinner />
-          </DemoRow>
-        }
-      />
-      <V.InputGroup
-        label="Refresh"
-        hideLabel
-        placeholder="Refreshing data..."
-        start={<V.Spinner />}
-        end={<Hint>Please wait...</Hint>}
-      />
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Search" placeholder="Searching..." />
+        <V.InputGroupAddon align="inline-end">
+          <V.Spinner />
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Process" placeholder="Processing..." />
+        <V.InputGroupAddon>
+          <V.Spinner />
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Save" placeholder="Saving changes..." />
+        <V.InputGroupAddon align="inline-end">
+          {
+            <DemoRow>
+              <Hint>Saving...</Hint>
+              <V.Spinner />
+            </DemoRow>
+          }
+        </V.InputGroupAddon>
+      </V.InputGroup>
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label="Refresh"
+          placeholder="Refreshing data..."
+        />
+        <V.InputGroupAddon>
+          <V.Spinner />
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {<Hint>Please wait...</Hint>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -423,22 +433,29 @@ export const controlExamples = {
   "accordion-card": () => <Accordions variant="card" />,
   "input-group-inline-start": () => (
     <DemoFrame width={384} gap={8}>
-      <V.InputGroup
-        label="Input"
-        placeholder="Search..."
-        start={<DemoIcon name="MagnifyingGlass" muted />}
-      />
+      <V.Field>
+        <V.FieldLabel>Input</V.FieldLabel>
+        <V.InputGroup>
+          <V.InputGroupInput placeholder="Search..." />
+          <V.InputGroupAddon>
+            <DemoIcon name="MagnifyingGlass" muted />
+          </V.InputGroupAddon>
+        </V.InputGroup>
+      </V.Field>
       <Hint>Icon positioned at the start.</Hint>
     </DemoFrame>
   ),
   "input-group-inline-end": () => (
     <DemoFrame width={384} gap={8}>
-      <V.InputGroup
-        label="Input"
-        secureTextEntry
-        placeholder="Enter password"
-        end={<DemoIcon name="EyeSlash" muted />}
-      />
+      <V.Field>
+        <V.FieldLabel>Input</V.FieldLabel>
+        <V.InputGroup>
+          <V.InputGroupInput secureTextEntry placeholder="Enter password" />
+          <V.InputGroupAddon align="inline-end">
+            <DemoIcon name="EyeSlash" muted />
+          </V.InputGroupAddon>
+        </V.InputGroup>
+      </V.Field>
       <Hint>Icon positioned at the end.</Hint>
     </DemoFrame>
   ),
@@ -446,13 +463,15 @@ export const controlExamples = {
   "input-group-spinner": SpinnerInputs,
   "input-group-kbd": () => (
     <DemoFrame width={384}>
-      <V.InputGroup
-        hideLabel
-        label="Search"
-        placeholder="Search..."
-        start={<DemoIcon name="MagnifyingGlass" muted />}
-        end={<V.Kbd>⌘K</V.Kbd>}
-      />
+      <V.InputGroup>
+        <V.InputGroupInput aria-label="Search" placeholder="Search..." />
+        <V.InputGroupAddon>
+          <DemoIcon name="MagnifyingGlass" muted />
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {<V.Kbd>⌘K</V.Kbd>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   ),
   "kbd-button": () => (

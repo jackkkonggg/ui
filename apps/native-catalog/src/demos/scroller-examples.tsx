@@ -5,6 +5,7 @@ import { Animated, Easing, useWindowDimensions, View } from "react-native"
 
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, Hint } from "./layout"
+import { DemoMenuItems } from "./menu-items"
 import fixture from "./scroller-fixtures.json"
 
 type Kind = keyof typeof fixture
@@ -456,31 +457,35 @@ function Composer({
         </V.Text>
       </View>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 8 }}>
-        <V.DropdownMenu
-          label="Add files"
-          side="top"
-          align="start"
-          menuWidth={176}
-          trigger={<Glyph name="Plus" size={16} />}
-          triggerStyle={{
-            minHeight: 32,
-            width: 32,
-            paddingHorizontal: 0,
-            paddingVertical: 0,
-            justifyContent: "center",
-          }}
-          actions={[
-            ["Add Photos & Files", "Paperclip"],
-            ["Create Image", "Image"],
-            ["Deep Research", "Binoculars"],
-            ["Web Search", "Globe"],
-          ].map(([label, icon], i) => ({
-            label,
-            value: label,
-            group: i ? "#actions" : undefined,
-            icon: <Glyph name={icon} size={16} />,
-          }))}
-        />
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger
+            aria-label="Add files"
+            style={{
+              minHeight: 32,
+              width: 32,
+              paddingHorizontal: 0,
+              paddingVertical: 0,
+              justifyContent: "center",
+            }}
+          >
+            <Glyph name="Plus" size={16} />
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent side="top" align="start" width={176}>
+            <DemoMenuItems
+              items={[
+                ["Add Photos & Files", "Paperclip"],
+                ["Create Image", "Image"],
+                ["Deep Research", "Binoculars"],
+                ["Web Search", "Globe"],
+              ].map(([label, icon], i) => ({
+                label,
+                value: label,
+                group: i ? "#actions" : undefined,
+                icon: <Glyph name={icon} size={16} />,
+              }))}
+            />
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
         {kind === "previous-context" && (
           <View
             style={{
@@ -576,17 +581,19 @@ function TranscriptExample({ kind }: { kind: Kind }) {
   }
   if (kind === "commands") {
     header = (
-      <V.DropdownMenu
-        label="Jump to..."
-        align="end"
-        menuWidth={256}
-        heading="Conversations"
-        actions={userMessages.map((item) => ({
-          value: item.id,
-          label: trimmed(item.text),
-          onSelect: () => jump(item.id),
-        }))}
-      />
+      <V.DropdownMenu>
+        <V.DropdownMenuTrigger>Jump to...</V.DropdownMenuTrigger>
+        <V.DropdownMenuContent align="end" width={256}>
+          <V.DropdownMenuLabel>Conversations</V.DropdownMenuLabel>
+          <DemoMenuItems
+            items={userMessages.map((item) => ({
+              value: item.id,
+              label: trimmed(item.text),
+              onSelect: () => jump(item.id),
+            }))}
+          />
+        </V.DropdownMenuContent>
+      </V.DropdownMenu>
     )
   } else if (kind === "visibility") {
     outline = (

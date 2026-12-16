@@ -3,6 +3,7 @@ import * as V from "@jackkkonggg/vega-native"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { Clipboard, StyleSheet, View } from "react-native"
 
+import { DemoMenuItems } from "./demos/menu-items"
 import fixtures from "./example-fixtures.json"
 import { Glyph } from "./galleries/glyph"
 
@@ -260,25 +261,29 @@ export function Playground() {
             </>
           )}
         </V.Dialog>
-        <V.DropdownMenu
-          label="Preset actions"
-          trigger={<Glyph name="DotsThreeOutline" size={16} />}
-          triggerStyle={{ paddingHorizontal: 7 }}
-          actions={[
-            {
-              value: "delete",
-              label: "Delete preset",
-              disabled: !ready || !selected.startsWith("local/"),
-              onSelect: () => {
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger
+            aria-label="Preset actions"
+            style={{ paddingHorizontal: 7 }}
+          >
+            <Glyph name="DotsThreeOutline" size={16} />
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent>
+            <V.DropdownMenuItem
+              key="delete"
+              onSelect={() => {
                 void persist(
                   saved.filter((v) => v.title !== selected.slice(6)),
                   "",
                   "Preset deleted."
                 )
-              },
-            },
-          ]}
-        />
+              }}
+              disabled={!ready || !selected.startsWith("local/")}
+            >
+              Delete preset
+            </V.DropdownMenuItem>
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
       </View>
       <View
         style={{
@@ -359,34 +364,41 @@ export function Playground() {
             >
               Submit
             </V.Button>
-            <V.DropdownMenu
-              label="Show history"
-              trigger={<Glyph name="ArrowClockwise" size={16} />}
-              triggerStyle={{ paddingHorizontal: 8 }}
-              actions={
-                history.length
-                  ? history.map((item, i) => ({
-                      value: String(i),
-                      label: (
-                        item.prompt ||
-                        item.insertion ||
-                        item.input ||
-                        item.mode
-                      ).slice(0, 60),
-                      onSelect: () => {
-                        edit(item)
-                        tell("Loaded from history.")
-                      },
-                    }))
-                  : [
-                      {
-                        value: "empty",
-                        label: "No submissions yet",
-                        disabled: true,
-                      },
-                    ]
-              }
-            />
+            <V.DropdownMenu>
+              <V.DropdownMenuTrigger
+                aria-label="Show history"
+                style={{ paddingHorizontal: 8 }}
+              >
+                <Glyph name="ArrowClockwise" size={16} />
+              </V.DropdownMenuTrigger>
+              <V.DropdownMenuContent>
+                <DemoMenuItems
+                  items={
+                    history.length
+                      ? history.map((item, i) => ({
+                          value: String(i),
+                          label: (
+                            item.prompt ||
+                            item.insertion ||
+                            item.input ||
+                            item.mode
+                          ).slice(0, 60),
+                          onSelect: () => {
+                            edit(item)
+                            tell("Loaded from history.")
+                          },
+                        }))
+                      : [
+                          {
+                            value: "empty",
+                            label: "No submissions yet",
+                            disabled: true,
+                          },
+                        ]
+                  }
+                />
+              </V.DropdownMenuContent>
+            </V.DropdownMenu>
           </View>
         </View>
         <View style={{ width: wide ? 200 : "100%", gap: 24 }}>

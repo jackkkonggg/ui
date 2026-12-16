@@ -159,31 +159,6 @@ function Delivery({
     </View>
   )
 }
-type ActionSpec = string | [string, string]
-const menu = (specs: ActionSpec[], group?: string): V.MenuAction[] =>
-  specs.map((spec) => {
-    const [label, shortcut] = typeof spec === "string" ? [spec] : spec
-    return { label, value: label, shortcut, group }
-  })
-const sub = (label: string, names: string[], group?: string): V.MenuAction => ({
-  label,
-  value: label,
-  group,
-  children: menu(names),
-})
-const account = [
-  ...menu([
-    ["Profile", "⇧⌘P"],
-    ["Billing", "⌘B"],
-    ["Settings", "⌘S"],
-  ]),
-  ...menu(["Team"], "#team"),
-  sub("Invite users", ["Email", "Message", "More..."], "#team"),
-  ...menu([["New Team", "⌘+T"]], "#team"),
-  ...menu(["GitHub", "Support"], "#help"),
-  { label: "API", value: "API", group: "#help", disabled: true },
-  ...menu([["Log out", "⇧⌘Q"]], "#logout"),
-]
 const commandGroups = [
   ["Calendar", "Calendar", "Suggestions", ""],
   ["Search Emoji", "Smiley", "Suggestions", ""],
@@ -195,19 +170,33 @@ const commandGroups = [
 export function CommandPreview() {
   return (
     <DemoFrame width={384}>
-      <V.Command
-        inline
-        label="Search commands"
-        placeholder="Type a command or search..."
-        actions={commandGroups.map(([label, icon, group, shortcut]) => ({
-          value: label,
-          label,
-          group,
-          shortcut,
-          icon: <DemoIcon name={icon} muted />,
-          disabled: label === "Calculator",
-        }))}
-      />
+      <V.Command>
+        <V.CommandInput placeholder="Type a command or search..." />
+        <V.CommandList>
+          <V.CommandEmpty>No results found.</V.CommandEmpty>
+          {(["Suggestions", "Settings"] as const).map((heading, index) => (
+            <React.Fragment key={heading}>
+              {index > 0 && <V.CommandSeparator />}
+              <V.CommandGroup heading={heading}>
+                {commandGroups
+                  .filter(([, , group]) => group === heading)
+                  .map(([label, icon, , shortcut]) => (
+                    <V.CommandItem
+                      key={label}
+                      disabled={label === "Calculator"}
+                    >
+                      <DemoIcon name={icon} muted />
+                      {label}
+                      {shortcut && (
+                        <V.CommandShortcut>{shortcut}</V.CommandShortcut>
+                      )}
+                    </V.CommandItem>
+                  ))}
+              </V.CommandGroup>
+            </React.Fragment>
+          ))}
+        </V.CommandList>
+      </V.Command>
     </DemoFrame>
   )
 }
@@ -215,146 +204,188 @@ function OverlayFrame({ children }: { children: React.ReactNode }) {
   return <View style={{ alignItems: "center", gap: 8 }}>{children}</View>
 }
 
-function useMenuCheck() {
+function Item({ label, shortcut }: { label: string; shortcut?: string }) {
+  return (
+    <V.DropdownMenuItem>
+      {label}
+      {shortcut && <V.DropdownMenuShortcut>{shortcut}</V.DropdownMenuShortcut>}
+    </V.DropdownMenuItem>
+  )
+}
+function Sub({ label, items }: { label: string; items: string[] }) {
+  return (
+    <V.DropdownMenuSub>
+      <V.DropdownMenuSubTrigger>{label}</V.DropdownMenuSubTrigger>
+      <V.DropdownMenuSubContent>
+        {items.map((item) => (
+          <Item key={item} label={item} />
+        ))}
+      </V.DropdownMenuSubContent>
+    </V.DropdownMenuSub>
+  )
+}
+function useMenuChecks() {
   const [flags, change] = useState<string[]>(["Full URLs", "Show Bookmarks"])
-  return (label: string, group: string) => ({
-    label,
-    value: label,
-    group,
-    checked: flags.includes(label),
-    checkRole: "checkbox" as const,
-    onSelect: () =>
-      change(
-        flags.includes(label)
-          ? flags.filter((f) => f !== label)
-          : [...flags, label]
-      ),
-  })
+  return (label: string) => (
+    <V.DropdownMenuCheckboxItem
+      key={label}
+      checked={flags.includes(label)}
+      onCheckedChange={(on) =>
+        change(on ? [...flags, label] : flags.filter((f) => f !== label))
+      }
+    >
+      {label}
+    </V.DropdownMenuCheckboxItem>
+  )
 }
 
 export function DropdownMenuDemo() {
   return (
     <OverlayFrame>
-      <V.DropdownMenu
-        menuWidth={160}
-        label="Open"
-        heading="My Account"
-        actions={account}
-      />
+      <V.DropdownMenu>
+        <V.DropdownMenuTrigger>Open</V.DropdownMenuTrigger>
+        <V.DropdownMenuContent width={160}>
+          <V.DropdownMenuLabel>My Account</V.DropdownMenuLabel>
+          <V.DropdownMenuGroup>
+            <Item label="Profile" shortcut="⇧⌘P" />
+            <Item label="Billing" shortcut="⌘B" />
+            <Item label="Settings" shortcut="⌘S" />
+          </V.DropdownMenuGroup>
+          <V.DropdownMenuSeparator />
+          <V.DropdownMenuGroup>
+            <Item label="Team" />
+            <Sub label="Invite users" items={["Email", "Message", "More..."]} />
+            <Item label="New Team" shortcut="⌘+T" />
+          </V.DropdownMenuGroup>
+          <V.DropdownMenuSeparator />
+          <Item label="GitHub" />
+          <Item label="Support" />
+          <V.DropdownMenuItem disabled>API</V.DropdownMenuItem>
+          <V.DropdownMenuSeparator />
+          <Item label="Log out" shortcut="⇧⌘Q" />
+        </V.DropdownMenuContent>
+      </V.DropdownMenu>
     </OverlayFrame>
   )
 }
 
 export function ContextMenuDemo() {
-  const check = useMenuCheck()
+  const check = useMenuChecks()
   const [person, set] = useState("Pedro Duarte")
   return (
     <OverlayFrame>
-      <V.ContextMenu
-        label={Platform.OS === "macos" ? "Right click here" : "Long press here"}
-        actions={[
-          ...menu([["Back", "⌘["]]),
-          {
-            label: "Forward",
-            value: "Forward",
-            shortcut: "⌘]",
-            disabled: true,
-          },
-          ...menu([["Reload", "⌘R"]]),
-          sub("More Tools", [
-            "Save Page...",
-            "Create Shortcut...",
-            "Name Window...",
-            "Developer Tools",
-            "Delete",
-          ]),
-          check("Show Bookmarks", "#display"),
-          check("Show Full URLs", "#display"),
-          ...["Pedro Duarte", "Colm Tuite"].map((label) => ({
-            label,
-            value: label,
-            group: "People",
-            checked: person === label,
-            checkRole: "radio" as const,
-            onSelect: () => set(label),
-          })),
-        ]}
-      />
+      <V.ContextMenu>
+        <V.ContextMenuTrigger>
+          {Platform.OS === "macos" ? "Right click here" : "Long press here"}
+        </V.ContextMenuTrigger>
+        <V.ContextMenuContent>
+          <Item label="Back" shortcut="⌘[" />
+          <V.ContextMenuItem disabled>
+            Forward
+            <V.ContextMenuShortcut>⌘]</V.ContextMenuShortcut>
+          </V.ContextMenuItem>
+          <Item label="Reload" shortcut="⌘R" />
+          <Sub
+            label="More Tools"
+            items={[
+              "Save Page...",
+              "Create Shortcut...",
+              "Name Window...",
+              "Developer Tools",
+              "Delete",
+            ]}
+          />
+          <V.ContextMenuSeparator />
+          {check("Show Bookmarks")}
+          {check("Show Full URLs")}
+          <V.ContextMenuSeparator />
+          <V.ContextMenuLabel>People</V.ContextMenuLabel>
+          <V.ContextMenuRadioGroup value={person} onValueChange={set}>
+            {["Pedro Duarte", "Colm Tuite"].map((label) => (
+              <V.ContextMenuRadioItem key={label} value={label}>
+                {label}
+              </V.ContextMenuRadioItem>
+            ))}
+          </V.ContextMenuRadioGroup>
+        </V.ContextMenuContent>
+      </V.ContextMenu>
     </OverlayFrame>
   )
 }
 
 export function MenubarDemo() {
-  const check = useMenuCheck()
+  const check = useMenuChecks()
   const [profile, pick] = useState("Benoit")
   return (
     <OverlayFrame>
-      <V.Menubar
-        menus={[
-          {
-            label: "File",
-            actions: [
-              ...menu([
-                ["New Tab", "⌘T"],
-                ["New Window", "⌘N"],
-              ]),
-              {
-                label: "New Incognito Window",
-                value: "private",
-                disabled: true,
-              },
-              sub("Share", ["Email link", "Messages", "Notes"], "#share"),
-              ...menu([["Print...", "⌘P"]], "#print"),
-            ],
-          },
-          {
-            label: "Edit",
-            actions: [
-              ...menu([
-                ["Undo", "⌘Z"],
-                ["Redo", "⇧⌘Z"],
-              ]),
-              sub(
-                "Find",
-                ["Search the web", "Find...", "Find Next", "Find Previous"],
-                "#find"
-              ),
-              ...menu(["Cut", "Copy", "Paste"], "#clipboard"),
-            ],
-          },
-          {
-            label: "View",
-            actions: [
-              check("Bookmarks Bar", "#display"),
-              check("Full URLs", "#display"),
-              ...menu([["Reload", "⌘R"]], "#reload"),
-              {
-                label: "Force Reload",
-                value: "force",
-                shortcut: "⇧⌘R",
-                disabled: true,
-                group: "#reload",
-              },
-              ...menu(["Toggle Fullscreen"], "#fullscreen"),
-              ...menu(["Hide Sidebar"], "#sidebar"),
-            ],
-          },
-          {
-            label: "Profiles",
-            actions: [
-              ...["Andy", "Benoit", "Luis"].map((label) => ({
-                label,
-                value: label,
-                checked: label === profile,
-                checkRole: "radio" as const,
-                onSelect: () => pick(label),
-              })),
-              ...menu(["Edit..."], "#edit"),
-              ...menu(["Add Profile..."], "#add"),
-            ],
-          },
-        ]}
-      />
+      <V.Menubar>
+        <V.MenubarMenu>
+          <V.MenubarTrigger>File</V.MenubarTrigger>
+          <V.MenubarContent>
+            <Item label="New Tab" shortcut="⌘T" />
+            <Item label="New Window" shortcut="⌘N" />
+            <V.MenubarItem disabled>New Incognito Window</V.MenubarItem>
+            <V.MenubarSeparator />
+            <Sub label="Share" items={["Email link", "Messages", "Notes"]} />
+            <V.MenubarSeparator />
+            <Item label="Print..." shortcut="⌘P" />
+          </V.MenubarContent>
+        </V.MenubarMenu>
+        <V.MenubarMenu>
+          <V.MenubarTrigger>Edit</V.MenubarTrigger>
+          <V.MenubarContent>
+            <Item label="Undo" shortcut="⌘Z" />
+            <Item label="Redo" shortcut="⇧⌘Z" />
+            <V.MenubarSeparator />
+            <Sub
+              label="Find"
+              items={[
+                "Search the web",
+                "Find...",
+                "Find Next",
+                "Find Previous",
+              ]}
+            />
+            <V.MenubarSeparator />
+            <Item label="Cut" />
+            <Item label="Copy" />
+            <Item label="Paste" />
+          </V.MenubarContent>
+        </V.MenubarMenu>
+        <V.MenubarMenu>
+          <V.MenubarTrigger>View</V.MenubarTrigger>
+          <V.MenubarContent>
+            {check("Bookmarks Bar")}
+            {check("Full URLs")}
+            <V.MenubarSeparator />
+            <Item label="Reload" shortcut="⌘R" />
+            <V.MenubarItem disabled>
+              Force Reload
+              <V.MenubarShortcut>⇧⌘R</V.MenubarShortcut>
+            </V.MenubarItem>
+            <V.MenubarSeparator />
+            <Item label="Toggle Fullscreen" />
+            <V.MenubarSeparator />
+            <Item label="Hide Sidebar" />
+          </V.MenubarContent>
+        </V.MenubarMenu>
+        <V.MenubarMenu>
+          <V.MenubarTrigger>Profiles</V.MenubarTrigger>
+          <V.MenubarContent>
+            <V.MenubarRadioGroup value={profile} onValueChange={pick}>
+              {["Andy", "Benoit", "Luis"].map((label) => (
+                <V.MenubarRadioItem key={label} value={label}>
+                  {label}
+                </V.MenubarRadioItem>
+              ))}
+            </V.MenubarRadioGroup>
+            <V.MenubarSeparator />
+            <Item label="Edit..." />
+            <V.MenubarSeparator />
+            <Item label="Add Profile..." />
+          </V.MenubarContent>
+        </V.MenubarMenu>
+      </V.Menubar>
     </OverlayFrame>
   )
 }

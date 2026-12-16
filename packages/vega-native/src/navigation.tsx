@@ -13,9 +13,13 @@ import type { Choice } from "./choices"
 import { Button } from "./controls"
 import { useDirection } from "./direction"
 import { Separator } from "./display"
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+} from "./dropdown-menu"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
-import { DropdownMenu, type MenuAction } from "./menus"
 import { motion, useReducedMotion } from "./motion"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
 import { OverlayBackground } from "./overlay-background"
@@ -193,7 +197,8 @@ export function Breadcrumb({
   items: readonly {
     label: string
     onPress?: () => void
-    actions?: readonly MenuAction[]
+    /** The items of a menu this crumb opens, as `DropdownMenuItem`s. */
+    menu?: React.ReactNode
   }[]
 }) {
   const p = usePalette()
@@ -212,14 +217,18 @@ export function Breadcrumb({
           {i > 0 && (
             <Icon name="caret-right" size={14} color={p["muted-foreground"]} />
           )}
-          {item.actions ? (
-            <DropdownMenu
-              bare
-              label={item.label}
-              trigger={<Text>…</Text>}
-              triggerStyle={{ paddingHorizontal: 4, minHeight: 28 }}
-              actions={item.actions}
-            />
+          {item.menu ? (
+            <DropdownMenu>
+              <DropdownMenuTrigger
+                variant="ghost"
+                size="sm"
+                aria-label={item.label}
+                style={{ paddingHorizontal: 4, minHeight: 28 }}
+              >
+                …
+              </DropdownMenuTrigger>
+              <DropdownMenuContent>{item.menu}</DropdownMenuContent>
+            </DropdownMenu>
           ) : item.onPress ? (
             <Action
               accessibilityRole="link"

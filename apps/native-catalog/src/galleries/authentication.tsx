@@ -7,6 +7,7 @@ import {
   FieldLabel,
   Input,
   InputGroup,
+  InputGroupInput,
   Panel,
   Text,
   usePalette,
@@ -239,13 +240,14 @@ export function Authentication({ slug }: { slug: string }) {
           </Action>
         )}
       </View>
-      <InputGroup
-        hideLabel
-        label="Password"
-        secureTextEntry
-        value={password}
-        onChangeText={setPassword}
-      />
+      <InputGroup>
+        <InputGroupInput
+          aria-label="Password"
+          secureTextEntry
+          value={password}
+          onChangeText={setPassword}
+        />
+      </InputGroup>
       {signup && !pairedPasswords && explanation(passwordHint)}
       {attempt && passError && (
         <Text type="caption" style={{ color: p.destructive }}>

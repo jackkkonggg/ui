@@ -355,31 +355,31 @@ function ProductTable() {
             align: "right",
             width: 62,
             render: (row) => (
-              <V.DropdownMenu
-                label={"Open menu for " + row.cells.name}
-                bare
-                align="end"
-                menuWidth={154}
-                trigger={<Glyph name="DotsThree" />}
-                triggerStyle={{
-                  minHeight: 32,
-                  width: 32,
-                  alignSelf: "flex-end",
-                  paddingHorizontal: 0,
-                  paddingVertical: 0,
-                  justifyContent: "center",
-                }}
-                actions={[
-                  { value: "edit", label: "Edit" },
-                  { value: "duplicate", label: "Duplicate" },
-                  {
-                    value: "delete",
-                    label: "Delete",
-                    destructive: true,
-                    group: "#danger",
-                  },
-                ]}
-              />
+              <V.DropdownMenu>
+                <V.DropdownMenuTrigger
+                  aria-label={"Open menu for " + row.cells.name}
+                  style={{
+                    minHeight: 32,
+                    width: 32,
+                    alignSelf: "flex-end",
+                    paddingHorizontal: 0,
+                    paddingVertical: 0,
+                    justifyContent: "center",
+                  }}
+                >
+                  <Glyph name="DotsThree" />
+                </V.DropdownMenuTrigger>
+                <V.DropdownMenuContent align="end" width={154}>
+                  <V.DropdownMenuItem key="edit">Edit</V.DropdownMenuItem>
+                  <V.DropdownMenuItem key="duplicate">
+                    Duplicate
+                  </V.DropdownMenuItem>
+                  <V.DropdownMenuSeparator />
+                  <V.DropdownMenuItem key="delete" variant="destructive">
+                    Delete
+                  </V.DropdownMenuItem>
+                </V.DropdownMenuContent>
+              </V.DropdownMenu>
             ),
           },
         ]}

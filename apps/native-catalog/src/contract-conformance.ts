@@ -7,6 +7,43 @@ import type { ComponentProps } from "react"
  */
 import type {
   AspectRatio,
+  Combobox,
+  ComboboxContent,
+  ComboboxEmpty,
+  ComboboxGroup,
+  ComboboxInput,
+  ComboboxItem,
+  ComboboxLabel,
+  ComboboxList,
+  ComboboxSeparator,
+  Command,
+  CommandDialog,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  CommandSeparator,
+  CommandShortcut,
+  ContextMenu,
+  ContextMenuTrigger,
+  DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuGroup,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuRadioGroup,
+  DropdownMenuRadioItem,
+  DropdownMenuSeparator,
+  DropdownMenuShortcut,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
+  Menubar,
+  MenubarMenu,
+  MenubarTrigger,
   Badge,
   Button,
   ButtonGroup,
@@ -44,6 +81,28 @@ import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
 import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
 import type { CheckboxProps } from "@jackkkonggg/vega-ui/checkbox"
+import type {
+  ComboboxContentProps,
+  ComboboxEmptyProps,
+  ComboboxGroupProps,
+  ComboboxInputProps,
+  ComboboxItemProps,
+  ComboboxLabelProps,
+  ComboboxListProps,
+  ComboboxRootProps,
+  ComboboxSeparatorProps,
+} from "@jackkkonggg/vega-ui/combobox"
+import type {
+  CommandDialogProps,
+  CommandEmptyProps,
+  CommandGroupProps,
+  CommandInputProps,
+  CommandItemProps,
+  CommandListProps,
+  CommandRootProps,
+  CommandSeparatorProps,
+  CommandShortcutProps,
+} from "@jackkkonggg/vega-ui/command"
 import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import type {
   FieldContentProps,
@@ -56,6 +115,24 @@ import type {
 import type { InputProps } from "@jackkkonggg/vega-ui/input"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
+import type {
+  ContextMenuTriggerProps,
+  MenubarProps,
+  MenuCheckboxItemProps,
+  MenuContentProps,
+  MenuGroupProps,
+  MenuItemProps,
+  MenuLabelProps,
+  MenuRadioGroupProps,
+  MenuRadioItemProps,
+  MenuRootProps,
+  MenuSeparatorProps,
+  MenuShortcutProps,
+  MenuSubContentProps,
+  MenuSubProps,
+  MenuSubTriggerProps,
+  MenuTriggerProps,
+} from "@jackkkonggg/vega-ui/menu"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
 import type {
   RadioGroupItemProps,
@@ -80,6 +157,77 @@ import type {
   ToggleGroupItemProps,
   ToggleGroupProps,
 } from "@jackkkonggg/vega-ui/toggle-group"
+
+export type NativeMenusMeetContracts = [
+  Expect<Conforms<ComponentProps<typeof DropdownMenu>, MenuRootProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuTrigger>, MenuTriggerProps>
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuContent>, MenuContentProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof DropdownMenuItem>, MenuItemProps>>,
+  Expect<
+    Conforms<
+      ComponentProps<typeof DropdownMenuCheckboxItem>,
+      MenuCheckboxItemProps
+    >
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuRadioGroup>, MenuRadioGroupProps>
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuRadioItem>, MenuRadioItemProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof DropdownMenuSub>, MenuSubProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuSubTrigger>, MenuSubTriggerProps>
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuSubContent>, MenuSubContentProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof DropdownMenuGroup>, MenuGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof DropdownMenuLabel>, MenuLabelProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuSeparator>, MenuSeparatorProps>
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof DropdownMenuShortcut>, MenuShortcutProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof ContextMenu>, MenuRootProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof ContextMenuTrigger>, ContextMenuTriggerProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof Menubar>, MenubarProps>>,
+  Expect<Conforms<ComponentProps<typeof MenubarMenu>, MenuRootProps>>,
+  Expect<Conforms<ComponentProps<typeof MenubarTrigger>, MenuTriggerProps>>,
+  Expect<Conforms<ComponentProps<typeof Command>, CommandRootProps>>,
+  Expect<Conforms<ComponentProps<typeof CommandInput>, CommandInputProps>>,
+  Expect<Conforms<ComponentProps<typeof CommandList>, CommandListProps>>,
+  Expect<Conforms<ComponentProps<typeof CommandEmpty>, CommandEmptyProps>>,
+  Expect<Conforms<ComponentProps<typeof CommandGroup>, CommandGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof CommandItem>, CommandItemProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof CommandSeparator>, CommandSeparatorProps>
+  >,
+  Expect<
+    Conforms<ComponentProps<typeof CommandShortcut>, CommandShortcutProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof CommandDialog>, CommandDialogProps>>,
+  Expect<Conforms<ComponentProps<typeof Combobox>, ComboboxRootProps>>,
+  Expect<Conforms<ComponentProps<typeof ComboboxInput>, ComboboxInputProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof ComboboxContent>, ComboboxContentProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof ComboboxList>, ComboboxListProps>>,
+  Expect<Conforms<ComponentProps<typeof ComboboxItem>, ComboboxItemProps>>,
+  Expect<Conforms<ComponentProps<typeof ComboboxEmpty>, ComboboxEmptyProps>>,
+  Expect<Conforms<ComponentProps<typeof ComboboxGroup>, ComboboxGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof ComboboxLabel>, ComboboxLabelProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof ComboboxSeparator>, ComboboxSeparatorProps>
+  >,
+]
 
 export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof AspectRatio>, AspectRatioProps>>,

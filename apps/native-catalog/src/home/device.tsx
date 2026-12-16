@@ -2,12 +2,15 @@ import React, { useState } from "react"
 import {
   Action,
   DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
+import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "../galleries/glyph"
 import { Card, CardHeading, layout, Notice } from "./card"
 import data from "./fixtures.json"
@@ -94,22 +97,28 @@ export function Payments() {
           Home
         </Action>
         <Glyph name="CaretRight" size={12} />
-        <DropdownMenu
-          label="Account options"
-          trigger={<Glyph name="DotsThreeOutline" size={16} />}
-          bare
-          triggerStyle={{
-            width: 32,
-            minHeight: 32,
-            paddingHorizontal: 0,
-            justifyContent: "center",
-          }}
-          actions={["Profile", "Statements", "Documents"].map((label) => ({
-            label,
-            value: label,
-            onSelect: () => setNotice(label),
-          }))}
-        />
+        <DropdownMenu>
+          <DropdownMenuTrigger
+            aria-label="Account options"
+            style={{
+              width: 32,
+              minHeight: 32,
+              paddingHorizontal: 0,
+              justifyContent: "center",
+            }}
+          >
+            <Glyph name="DotsThreeOutline" size={16} />
+          </DropdownMenuTrigger>
+          <DropdownMenuContent>
+            <DemoMenuItems
+              items={["Profile", "Statements", "Documents"].map((label) => ({
+                label,
+                value: label,
+                onSelect: () => setNotice(label),
+              }))}
+            />
+          </DropdownMenuContent>
+        </DropdownMenu>
         <Glyph name="CaretRight" size={12} />
         <Text type="label">Payments</Text>
       </View>

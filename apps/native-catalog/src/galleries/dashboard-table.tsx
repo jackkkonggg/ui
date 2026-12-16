@@ -5,6 +5,11 @@ import {
   Button,
   Chart,
   DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
   Field,
   FieldLabel,
   Icon,
@@ -26,6 +31,7 @@ import {
 } from "@jackkkonggg/vega-native"
 import { ScrollView, View } from "react-native"
 
+import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "./glyph"
 import { charts, datasets, documents } from "./registry.generated"
 
@@ -348,34 +354,39 @@ export function DashboardTable({
           </View>
         )}
         <View style={rowStyle}>
-          <DropdownMenu
-            label="Columns"
-            align="end"
-            menuWidth={162}
-            triggerStyle={{
-              minHeight: 32,
-              paddingVertical: 4,
-              paddingHorizontal: 8,
-            }}
-            trigger={
-              <>
-                <Glyph name="Table" size={15} />
-                <Text type="label">Columns</Text>
-                <Glyph name="CaretDown" size={14} />
-              </>
-            }
-            actions={columns.slice(1).map(({ key, label }) => ({
-              label,
-              value: key,
-              checked: !hidden.includes(key),
-              onSelect: () =>
-                setHidden((current) =>
-                  current.includes(key)
-                    ? current.filter((item) => item !== key)
-                    : [...current, key]
-                ),
-            }))}
-          />
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Columns"
+              style={{
+                minHeight: 32,
+                paddingVertical: 4,
+                paddingHorizontal: 8,
+              }}
+            >
+              {
+                <>
+                  <Glyph name="Table" size={15} />
+                  <Text type="label">Columns</Text>
+                  <Glyph name="CaretDown" size={14} />
+                </>
+              }
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" width={162}>
+              <DemoMenuItems
+                items={columns.slice(1).map(({ key, label }) => ({
+                  label,
+                  value: key,
+                  checked: !hidden.includes(key),
+                  onSelect: () =>
+                    setHidden((current) =>
+                      current.includes(key)
+                        ? current.filter((item) => item !== key)
+                        : [...current, key]
+                    ),
+                }))}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
           {desktop ? (
             <Button
               ref={anchor}
@@ -463,50 +474,46 @@ export function DashboardTable({
                 const item = itemFor(row)
                 const favorite = favorites.includes(item.id)
                 return (
-                  <DropdownMenu
-                    bare
-                    label={`Actions for ${item.header}`}
-                    align="end"
-                    menuWidth={150}
-                    trigger={
-                      <View style={{ transform: [{ rotate: "90deg" }] }}>
-                        <Glyph name="DotsThree" size={18} />
-                      </View>
-                    }
-                    triggerStyle={{
-                      width: 32,
-                      minHeight: 32,
-                      paddingHorizontal: 0,
-                      justifyContent: "center",
-                    }}
-                    actions={[
+                  <DropdownMenu>
+                    <DropdownMenuTrigger
+                      aria-label={`Actions for ${item.header}`}
+                      style={{
+                        width: 32,
+                        minHeight: 32,
+                        paddingHorizontal: 0,
+                        justifyContent: "center",
+                      }}
+                    >
                       {
-                        value: "edit",
-                        label: "Edit",
-                        onSelect: () => edit(item),
-                      },
-                      {
-                        value: "copy",
-                        label: "Make a copy",
-                        onSelect: () => add(item),
-                      },
-                      {
-                        value: "favorite",
-                        label: "Favorite",
-                        checked: favorite,
-                        onSelect: () =>
+                        <View style={{ transform: [{ rotate: "90deg" }] }}>
+                          <Glyph name="DotsThree" size={18} />
+                        </View>
+                      }
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end" width={150}>
+                      <DropdownMenuItem key="edit" onSelect={() => edit(item)}>
+                        Edit
+                      </DropdownMenuItem>
+                      <DropdownMenuItem key="copy" onSelect={() => add(item)}>
+                        Make a copy
+                      </DropdownMenuItem>
+                      <DropdownMenuCheckboxItem
+                        key="favorite"
+                        checked={favorite}
+                        onCheckedChange={() =>
                           setFavorites(
                             favorite
                               ? favorites.filter((id) => id !== item.id)
                               : [...favorites, item.id]
-                          ),
-                      },
-                      {
-                        value: "delete",
-                        label: "Delete",
-                        destructive: true,
-                        group: "#delete",
-                        onSelect: () => {
+                          )
+                        }
+                      >
+                        Favorite
+                      </DropdownMenuCheckboxItem>
+                      <DropdownMenuSeparator />
+                      <DropdownMenuItem
+                        key="delete"
+                        onSelect={() => {
                           table.setRecords((current) =>
                             current.filter((entry) => entry.id !== item.id)
                           )
@@ -523,10 +530,13 @@ export function DashboardTable({
                               )
                             )
                           )
-                        },
-                      },
-                    ]}
-                  />
+                        }}
+                        variant="destructive"
+                      >
+                        Delete
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
                 )
               }}
             />

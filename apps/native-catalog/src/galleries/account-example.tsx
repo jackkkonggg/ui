@@ -1,5 +1,11 @@
 import React, { useEffect, useRef, useState } from "react"
-import { Button, InputGroup, Text, usePalette } from "@jackkkonggg/vega-native"
+import {
+  Button,
+  InputGroup,
+  InputGroupInput,
+  Text,
+  usePalette,
+} from "@jackkkonggg/vega-native"
 import { TextInput, useWindowDimensions, View } from "react-native"
 
 import { Glyph } from "./glyph"
@@ -87,19 +93,20 @@ export function AccountExample() {
             </Text>
           </View>
           <View style={{ gap: 28 }}>
-            <InputGroup
-              hideLabel
-              ref={field}
-              label="Email"
-              testID="auth-email"
-              placeholder="name@example.com"
-              value={email}
-              onChangeText={enter}
-              editable={!busy}
-              autoCapitalize="none"
-              keyboardType="email-address"
-              onSubmitEditing={() => signIn("Email")}
-            />
+            <InputGroup>
+              <InputGroupInput
+                aria-label="Email"
+                ref={field}
+                testID="auth-email"
+                placeholder="name@example.com"
+                value={email}
+                onChangeText={enter}
+                disabled={busy}
+                autoCapitalize="none"
+                keyboardType="email-address"
+                onSubmitEditing={() => signIn("Email")}
+              />
+            </InputGroup>
             <Button
               style={{ alignSelf: "stretch" }}
               testID="auth-submit"

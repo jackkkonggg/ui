@@ -5,98 +5,152 @@ import { DemoFrame, DemoIcon } from "./layout"
 import { OverlayIcon } from "./overlay-menu"
 import fixtures from "./search-fixtures.json"
 
-const frameworks = fixtures.queries.frameworks.map((label) => ({
-  value: label,
-  label,
-}))
-const zones = fixtures.queries.zones.flatMap((group) =>
-  group.items.map((label) => ({ value: label, label, group: group.value }))
-)
-const countries = fixtures.queries.countries.map((item) => ({
-  ...item,
-  description: item.continent + " (" + item.code + ")",
-}))
-export function ComboExample({
-  name,
-}: {
-  name:
-    | "basic"
-    | "multiple"
-    | "clear"
-    | "groups"
-    | "custom"
-    | "invalid"
-    | "disabled"
-    | "auto-highlight"
-    | "popup"
-    | "input-group"
-}) {
-  const [value, select] = useState(name === "clear" ? frameworks[0].value : ""),
-    [many, pick] = useState<string[]>([frameworks[0].value]),
-    zonesList = name === "groups" || name === "input-group",
-    country = name === "custom" || name === "popup"
+const frameworks = fixtures.queries.frameworks
+const countries = fixtures.queries.countries
+type Name =
+  | "basic"
+  | "multiple"
+  | "clear"
+  | "groups"
+  | "custom"
+  | "invalid"
+  | "disabled"
+  | "auto-highlight"
+  | "popup"
+  | "input-group"
+
+function Frameworks() {
+  return (
+    <>
+      <V.ComboboxEmpty>No items found.</V.ComboboxEmpty>
+      <V.ComboboxList>
+        {frameworks.map((framework) => (
+          <V.ComboboxItem key={framework} value={framework}>
+            {framework}
+          </V.ComboboxItem>
+        ))}
+      </V.ComboboxList>
+    </>
+  )
+}
+function Zones() {
+  return (
+    <>
+      <V.ComboboxEmpty>No timezones found.</V.ComboboxEmpty>
+      <V.ComboboxList>
+        {fixtures.queries.zones.map((group, index) => (
+          <React.Fragment key={group.value}>
+            {index > 0 && <V.ComboboxSeparator />}
+            <V.ComboboxGroup>
+              <V.ComboboxLabel>{group.value}</V.ComboboxLabel>
+              {group.items.map((zone) => (
+                <V.ComboboxItem key={zone} value={zone}>
+                  {zone}
+                </V.ComboboxItem>
+              ))}
+            </V.ComboboxGroup>
+          </React.Fragment>
+        ))}
+      </V.ComboboxList>
+    </>
+  )
+}
+function Countries({ detailed }: { detailed: boolean }) {
+  const p = V.usePalette()
+  return (
+    <>
+      <V.ComboboxEmpty>No countries found.</V.ComboboxEmpty>
+      <V.ComboboxList>
+        {countries.map((country) => (
+          <V.ComboboxItem key={country.value} value={country.value}>
+            {country.label}
+            {detailed && (
+              <V.Text type="caption" style={{ color: p["muted-foreground"] }}>
+                {country.continent + " (" + country.code + ")"}
+              </V.Text>
+            )}
+          </V.ComboboxItem>
+        ))}
+      </V.ComboboxList>
+    </>
+  )
+}
+
+export function ComboExample({ name }: { name: Name }) {
+  const testID = "combo-" + name
   if (name === "multiple")
     return (
       <DemoFrame width={320}>
         <V.Combobox
-          testID="combo-multiple"
-          label="Frameworks"
-          hideLabel
+          testID={testID}
           multiple
           autoHighlight
-          value={many}
-          onValueChange={pick}
-          options={frameworks}
-          placeholder=""
-        />
+          defaultValue={[frameworks[0]]}
+        >
+          <V.ComboboxChips>
+            <V.ComboboxChipsInput aria-label="Frameworks" />
+          </V.ComboboxChips>
+          <V.ComboboxContent>
+            <Frameworks />
+          </V.ComboboxContent>
+        </V.Combobox>
       </DemoFrame>
     )
+  if (name === "popup")
+    return (
+      <DemoFrame width={256}>
+        <V.Combobox testID={testID}>
+          <V.ComboboxTrigger aria-label="Country">
+            <V.ComboboxValue placeholder="Select country" />
+          </V.ComboboxTrigger>
+          <V.ComboboxContent>
+            <V.ComboboxInput
+              aria-label="Search countries"
+              placeholder="Search"
+            />
+            <Countries detailed={false} />
+          </V.ComboboxContent>
+        </V.Combobox>
+      </DemoFrame>
+    )
+  const zones = name === "groups" || name === "input-group"
+  const country = name === "custom"
   return (
-    <DemoFrame
-      width={name === "popup" ? 256 : name === "input-group" ? 216 : 202}
-    >
+    <DemoFrame width={name === "input-group" ? 216 : 202}>
       <V.Combobox
-        testID={"combo-" + name}
-        label={country ? "Country" : zonesList ? "Timezone" : "Framework"}
-        value={value}
-        onValueChange={select}
-        options={
-          name === "custom"
-            ? countries
-            : name === "popup"
-              ? fixtures.queries.countries
-              : zonesList
-                ? zones
-                : frameworks
-        }
-        hideLabel
-        invalid={name === "invalid"}
+        testID={testID}
+        defaultValue={name === "clear" ? frameworks[0] : null}
         disabled={name === "disabled"}
-        showClear={name === "clear"}
         autoHighlight={name === "auto-highlight"}
-        searchInside={name === "popup"}
-        searchPlaceholder={name === "popup" ? "Search" : undefined}
-        menuWidth={name === "input-group" ? 240 : undefined}
-        startIcon={
-          name === "input-group" ? <DemoIcon name="Globe" muted /> : undefined
-        }
-        emptyLabel={
-          name === "custom"
-            ? "No countries found."
-            : zonesList
-              ? "No timezones found."
-              : "No items found."
-        }
-        placeholder={
-          name === "custom"
-            ? "Search countries..."
-            : name === "popup"
-              ? "Select country"
-              : zonesList
+      >
+        <V.ComboboxInput
+          aria-label={country ? "Country" : zones ? "Timezone" : "Framework"}
+          aria-invalid={name === "invalid"}
+          showClear={name === "clear"}
+          placeholder={
+            country
+              ? "Search countries..."
+              : zones
                 ? "Select a timezone"
                 : "Select a framework"
-        }
-      />
+          }
+        >
+          {name === "input-group" && (
+            <V.InputGroupAddon>
+              <DemoIcon name="Globe" muted />
+            </V.InputGroupAddon>
+          )}
+        </V.ComboboxInput>
+        <V.ComboboxContent width={name === "input-group" ? 240 : undefined}>
+          {country ? (
+            <Countries detailed />
+          ) : zones ? (
+            <Zones />
+          ) : (
+            <Frameworks />
+          )}
+        </V.ComboboxContent>
+      </V.Combobox>
     </DemoFrame>
   )
 }
@@ -111,18 +165,45 @@ export function CommandExample({
 }: {
   name: keyof typeof fixtures.commands
 }) {
+  const [open, setOpen] = useState(false)
   const rows: readonly CommandRow[] = fixtures.commands[name]
+  const groups = [...new Set(rows.map((row) => row.group))]
   return (
-    <V.Command
-      label="Open Menu"
-      triggerStyle={{ alignSelf: "center" }}
-      menuWidth={512}
-      placeholder="Type a command or search..."
-      actions={rows.map((item) => ({
-        ...item,
-        value: item.label,
-        icon: item.icon ? <OverlayIcon name={item.icon} /> : undefined,
-      }))}
-    />
+    <>
+      <V.Button
+        variant="outline"
+        style={{ alignSelf: "center" }}
+        onClick={() => setOpen(true)}
+      >
+        Open Menu
+      </V.Button>
+      <V.CommandDialog open={open} onOpenChange={setOpen}>
+        <V.CommandInput autoFocus placeholder="Type a command or search..." />
+        <V.CommandList>
+          <V.CommandEmpty>No results found.</V.CommandEmpty>
+          {groups.map((group, index) => (
+            <React.Fragment key={group}>
+              {index > 0 && <V.CommandSeparator />}
+              <V.CommandGroup heading={group}>
+                {rows
+                  .filter((row) => row.group === group)
+                  .map((row) => (
+                    <V.CommandItem
+                      key={row.label}
+                      onSelect={() => setOpen(false)}
+                    >
+                      {row.icon && <OverlayIcon name={row.icon} />}
+                      {row.label}
+                      {row.shortcut && (
+                        <V.CommandShortcut>{row.shortcut}</V.CommandShortcut>
+                      )}
+                    </V.CommandItem>
+                  ))}
+              </V.CommandGroup>
+            </React.Fragment>
+          ))}
+        </V.CommandList>
+      </V.CommandDialog>
+    </>
   )
 }

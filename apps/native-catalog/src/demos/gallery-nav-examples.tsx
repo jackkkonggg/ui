@@ -14,6 +14,7 @@ import { ExampleNavigation } from "../example-navigation"
 import { useArticleTop } from "../example-viewport"
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, DemoRow, Hint } from "./layout"
+import { DemoMenuItems } from "./menu-items"
 
 const crumbButton = {
   minHeight: 24,
@@ -73,21 +74,24 @@ function Crumbs({
         </>
       )}
       {kind === "dropdown" ? (
-        <V.DropdownMenu
-          bare
-          label="Components"
-          triggerStyle={crumbButton}
-          trigger={
-            <>
-              <V.Text type="label">Components</V.Text>
-              <Glyph name="CaretDown" size={14} />
-            </>
-          }
-          actions={["Documentation", "Themes", "GitHub"].map((label) => ({
-            label,
-            value: label,
-          }))}
-        />
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger aria-label="Components" style={crumbButton}>
+            {
+              <>
+                <V.Text type="label">Components</V.Text>
+                <Glyph name="CaretDown" size={14} />
+              </>
+            }
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent>
+            <DemoMenuItems
+              items={["Documentation", "Themes", "GitHub"].map((label) => ({
+                label,
+                value: label,
+              }))}
+            />
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
       ) : (
         link("Components")
       )}

@@ -2,9 +2,11 @@ import React, { useEffect, useRef, useState } from "react"
 import {
   Action,
   InputGroup,
-  keyboardProps,
+  InputGroupAddon,
+  InputGroupInput,
   Overlay,
   Text,
+  keyboardProps,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import {
@@ -94,37 +96,41 @@ function SearchContents({
       style={{ padding: 8, gap: 8, backgroundColor: p.card }}
     >
       <InputGroup
-        ref={input}
-        testID="catalog-search-input"
-        label="Search documentation"
-        hideLabel
-        placeholder="Search documentation…"
-        value={query}
-        onChangeText={(value) => {
-          search(value)
-          select(0)
-          list.current?.scrollTo({ y: 0, animated: false })
-        }}
-        onSubmitEditing={() => {
-          if (entries[selected]) open(entries[selected])
-        }}
-        returnKeyType="go"
-        autoCorrect={false}
-        autoCapitalize="none"
-        start={
-          <Glyph
-            name="MagnifyingGlass"
-            size={16}
-            color={p["muted-foreground"]}
-          />
-        }
-        containerStyle={{
+        style={{
           minHeight: 44,
           paddingHorizontal: 12,
           backgroundColor: p.background,
         }}
-        {...(desktop ? keys : {})}
-      />
+      >
+        <InputGroupInput
+          aria-label="Search documentation"
+          ref={input}
+          testID="catalog-search-input"
+          placeholder="Search documentation…"
+          value={query}
+          onChangeText={(value) => {
+            search(value)
+            select(0)
+            list.current?.scrollTo({ y: 0, animated: false })
+          }}
+          onSubmitEditing={() => {
+            if (entries[selected]) open(entries[selected])
+          }}
+          returnKeyType="go"
+          autoCorrect={false}
+          autoCapitalize="none"
+          {...(desktop ? keys : {})}
+        />
+        <InputGroupAddon>
+          {
+            <Glyph
+              name="MagnifyingGlass"
+              size={16}
+              color={p["muted-foreground"]}
+            />
+          }
+        </InputGroupAddon>
+      </InputGroup>
       <ScrollView
         ref={list}
         keyboardShouldPersistTaps="handled"

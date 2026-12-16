@@ -6,7 +6,12 @@ import {
   ButtonGroup,
   Checkbox,
   DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuTrigger,
   InputGroup,
+  InputGroupAddon,
+  InputGroupInput,
   RadioGroup,
   RadioGroupItem,
   Switch,
@@ -15,6 +20,7 @@ import {
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
+import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "../galleries/glyph"
 import { Card, layout, Notice } from "./card"
 
@@ -66,21 +72,24 @@ export function UIElements({
         </Button>
       </View>
       <View style={{ gap: 28 }}>
-        <InputGroup
-          hideLabel
-          label="Name"
-          testID="home-name"
-          placeholder="Name"
-          value={name}
-          onChangeText={setName}
-          end={
-            <Glyph
-              name="MagnifyingGlass"
-              size={16}
-              color={p["muted-foreground"]}
-            />
-          }
-        />
+        <InputGroup>
+          <InputGroupInput
+            aria-label="Name"
+            testID="home-name"
+            placeholder="Name"
+            value={name}
+            onChangeText={setName}
+          />
+          <InputGroupAddon align="inline-end">
+            {
+              <Glyph
+                name="MagnifyingGlass"
+                size={16}
+                color={p["muted-foreground"]}
+              />
+            }
+          </InputGroupAddon>
+        </InputGroup>
         <Textarea
           aria-label="Message"
           placeholder="Message"
@@ -141,28 +150,32 @@ export function UIElements({
           <Button variant="outline" onClick={() => tell("Group selected.")}>
             Group
           </Button>
-          <DropdownMenu
-            label="Open quick actions"
-            trigger={<Glyph name="CaretUp" size={16} />}
-            heading="Quick Actions"
-            side="top"
-            align="end"
-            menuWidth={160}
-            triggerStyle={{
-              width: 38,
-              paddingHorizontal: 0,
-              justifyContent: "center",
-            }}
-            actions={quick.map((label) => ({
-              value: label,
-              label,
-              ...(label === "Delete Conversation" && {
-                group: "#destructive",
-                destructive: true,
-              }),
-              onSelect: () => tell(label + " selected."),
-            }))}
-          />
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Open quick actions"
+              style={{
+                width: 38,
+                paddingHorizontal: 0,
+                justifyContent: "center",
+              }}
+            >
+              <Glyph name="CaretUp" size={16} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="end" width={160}>
+              <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
+              <DemoMenuItems
+                items={quick.map((label) => ({
+                  value: label,
+                  label,
+                  ...(label === "Delete Conversation" && {
+                    group: "#destructive",
+                    destructive: true,
+                  }),
+                  onSelect: () => tell(label + " selected."),
+                }))}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
         </ButtonGroup>
         {extraWide && (
           <Switch

@@ -632,13 +632,18 @@ function EmptyStates({ kind }: { kind: EmptyKind }) {
             }}
           >
             <View style={stretch}>
-              <V.InputGroup
-                label="Search pages"
-                hideLabel
-                placeholder="Try searching for pages..."
-                start={<Glyph name="MagnifyingGlass" />}
-                end={<V.Kbd>/</V.Kbd>}
-              />
+              <V.InputGroup>
+                <V.InputGroupInput
+                  aria-label="Search pages"
+                  placeholder="Try searching for pages..."
+                />
+                <V.InputGroupAddon>
+                  <Glyph name="MagnifyingGlass" />
+                </V.InputGroupAddon>
+                <V.InputGroupAddon align="inline-end">
+                  {<V.Kbd>/</V.Kbd>}
+                </V.InputGroupAddon>
+              </V.InputGroup>
             </View>
             <DemoRow gap={4}>
               <Hint>Need help?</Hint>

@@ -350,11 +350,16 @@ export function SelectContent({
           returnFocus={select.trigger}
           onDismiss={select.close}
         >
-          <SelectList
-            onSelectedCenter={alignItemWithTrigger ? setItemCenter : undefined}
-          >
-            {children}
-          </SelectList>
+          {/* The overlay host renders the panel outside this tree, so the panel provides the select again. */}
+          <SelectContext value={select}>
+            <SelectList
+              onSelectedCenter={
+                alignItemWithTrigger ? setItemCenter : undefined
+              }
+            >
+              {children}
+            </SelectList>
+          </SelectContext>
         </Overlay>
       )}
     </>

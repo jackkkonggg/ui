@@ -503,43 +503,44 @@ export function DataTablePreview() {
       ]}
       rows={payments}
       renderRowActions={({ id, cells }) => (
-        <V.DropdownMenu
-          bare
-          align="end"
-          label={"Actions for " + id}
-          trigger={<DemoIcon name="DotsThree" size={12} />}
-          triggerStyle={{
-            width: 40,
-            justifyContent: "center",
-            minHeight: 40,
-            paddingHorizontal: 0,
-            paddingVertical: 0,
-          }}
-          heading="Actions"
-          actions={[
-            {
-              label: "Copy payment ID",
-              value: "copy",
-              onSelect: () => Clipboard.setString(id),
-            },
-            {
-              label: "View customer",
-              value: "customer",
-              group: "#details",
-              children: [{ label: String(cells.email), value: "email" }],
-            },
-            {
-              label: "View payment details",
-              value: "payment",
-              group: "#details",
-              children: [
-                { label: `Status: ${cells.status}`, value: "status" },
-                { label: `Email: ${cells.email}`, value: "email" },
-                { label: `Amount: ${cells.amount}`, value: "amount" },
-              ],
-            },
-          ]}
-        />
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger
+            variant="ghost"
+            aria-label={"Actions for " + id}
+            style={{
+              width: 40,
+              justifyContent: "center",
+              minHeight: 40,
+              paddingHorizontal: 0,
+              paddingVertical: 0,
+            }}
+          >
+            <DemoIcon name="DotsThree" size={12} />
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent align="end">
+            <V.DropdownMenuLabel>Actions</V.DropdownMenuLabel>
+            <V.DropdownMenuItem onSelect={() => Clipboard.setString(id)}>
+              Copy payment ID
+            </V.DropdownMenuItem>
+            <V.DropdownMenuSeparator />
+            <V.DropdownMenuSub>
+              <V.DropdownMenuSubTrigger>View customer</V.DropdownMenuSubTrigger>
+              <V.DropdownMenuSubContent>
+                <V.DropdownMenuItem>{String(cells.email)}</V.DropdownMenuItem>
+              </V.DropdownMenuSubContent>
+            </V.DropdownMenuSub>
+            <V.DropdownMenuSub>
+              <V.DropdownMenuSubTrigger>
+                View payment details
+              </V.DropdownMenuSubTrigger>
+              <V.DropdownMenuSubContent>
+                <V.DropdownMenuItem>Status: {cells.status}</V.DropdownMenuItem>
+                <V.DropdownMenuItem>Email: {cells.email}</V.DropdownMenuItem>
+                <V.DropdownMenuItem>Amount: {cells.amount}</V.DropdownMenuItem>
+              </V.DropdownMenuSubContent>
+            </V.DropdownMenuSub>
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
       )}
       filterPlaceholder="Filter emails..."
       filterColumn="email"

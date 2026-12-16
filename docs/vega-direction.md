@@ -610,11 +610,14 @@ decision before more components follow.
 12. **Left out of contracts.** Skeleton has no shared props: its size is host styling (`className` on web,
     `width`/`height` on native). Native gained `KbdGroup`, and Kbd lost `inverse`: as on web, it takes the colour of
     an inverted surface (a tooltip) itself.
-13. **Menu parts.** The menu contract (`packages/vega-ui/src/menu/menu.types.ts`) is web's compound parts:
-    `DropdownMenuTrigger`, `…Content`, `…Item`, `…CheckboxItem`, `…RadioGroup`, `…Sub` and so on, with `onSelect`,
-    `onCheckedChange` and `onValueChange` receiving values. Native DropdownMenu, ContextMenu and Menubar take one
-    `actions` array, which they share with Command and Combobox, so migrating means every catalog menu caller and
-    splitting those four apart. Alternative: a data-prop contract, with web wrappers that render the parts.
+13. **Menu parts (done).** Native DropdownMenu, ContextMenu and Menubar are web's compound parts
+    (`DropdownMenuTrigger`, `…Content`, `…Item`, `…CheckboxItem`, `…RadioGroup`/`…RadioItem`, `…Label`,
+    `…Separator`, `…Shortcut`, `…Group`, `…Sub`/`…SubTrigger`/`…SubContent`; `MenubarMenu` and `MenubarTrigger`), and
+    are type-checked against the contract. The shared `actions` array is gone, and `menus.tsx` split into `menu.tsx`
+    (the shared parts and the level that runs the menu model), `dropdown-menu.tsx`, `context-menu.tsx`, `menubar.tsx`,
+    `command.tsx` and `combobox.tsx`. Items register with their level in render order through `src/collection.ts`.
+    A submenu opens as its own level in a nested overlay on every platform; on a phone that is a second sheet, where it
+    used to replace the list in place. `MenuSub` reports `onOpenChange` but doesn't take `open` or `defaultOpen` yet.
 14. **Disabled menu items take focus.** On web, arrows and typeahead reach disabled items, which do nothing when
     chosen. Native skipped them; on macOS it now matches web. A native menu also opens on its first item even when
     that item is disabled, where it used to open on the first enabled one.
@@ -629,12 +632,16 @@ decision before more components follow.
 18. **Menubar across a disabled menu.** With a menu open, ArrowRight onto a disabled trigger closes the open menu and
     focuses the disabled trigger, and the next ArrowRight leaves the menus closed. That is ui-sdk's behaviour, kept
     on native; macOS's own menu bar skips disabled menus instead.
-19. **Option list parts.** The Select, Combobox and Command contracts (`packages/vega-ui/src/{select,combobox,command}`)
-    are web's compound parts (`SelectTrigger`, `SelectItem`, `ComboboxInput`, `CommandItem` and so on). Native keeps
-    data props: `options` for Select and Combobox, `actions` for Command. Migrating is the same call as decision 13,
-    and touches every catalog picker.
-20. **Combobox opens on focus.** Native opens the list as soon as the field takes focus; web opens on typing or
-    ArrowDown. Native is unchanged until its keyboard tests run, as this changes every caller's first impression.
+19. **Option list parts (done).** Native Select, Combobox, Command, RadioGroup, ToggleGroup and InputGroup are web's
+    compound parts and are type-checked (RadioGroup and ToggleGroup gained prop contracts). Select and Combobox
+    render their items twice: a hidden copy that stays mounted registers them, so the closed trigger shows the chosen
+    label and runs typeahead, and the open list renders them for real. Labels compose in a `Field` instead of a
+    built-in `label`. Native Select reports values without `null`, since it never clears. Combobox chips
+    (`ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput`), `ComboboxTrigger` and `ComboboxValue` follow web's names
+    but sit outside the contract, as multiple selection does. The catalog's fixture menus render through a demo
+    helper (`apps/native-catalog/src/demos/menu-items.tsx`); hand-written menus compose the parts directly.
+20. **Combobox opens on typing, ArrowDown or a press (done).** Focus alone no longer opens the list, as on web, so
+    tabbing through a form leaves it closed. A press on the field still opens it, which a touch user needs.
 21. **Combobox highlight.** Native highlighted the first match while typing and opened on the selected option, so
     Enter after a few letters chose the first match. Web highlights nothing until an arrow moves (unless
     `autoHighlight`), and Enter then needs a highlight or the exact label. Native now does what web does; the

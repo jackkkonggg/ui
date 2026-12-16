@@ -5,6 +5,7 @@ import { View } from "react-native"
 
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, DemoIcon, Hint } from "./layout"
+import { DemoMenuItems } from "./menu-items"
 
 const left = { borderTopRightRadius: 0, borderBottomRightRadius: 0 }
 const right = {
@@ -107,46 +108,48 @@ function MessageGroup({ rounded = false }: { rounded?: boolean }) {
         </V.Button>
         <View style={{ flex: 1, minWidth: 0 }}>
           <V.InputGroup
-            hideLabel
-            label="Message"
-            editable={!voice}
-            placeholder={
-              voice ? "Record and send audio..." : "Send a message..."
-            }
-            containerStyle={
-              rounded ? { borderRadius: 24, paddingRight: 6 } : undefined
-            }
-            end={
-              <V.Action
-                ref={anchor}
-                accessibilityLabel="Voice Mode"
-                accessibilityState={{ selected: voice }}
-                onHoverIn={() => showHint(true)}
-                onHoverOut={() => showHint(false)}
-                onFocus={() => showHint(true)}
-                onBlur={() => showHint(false)}
-                onPress={() => {
-                  if (rounded) setVoice(!voice)
-                  else showHint(!hint)
-                }}
-                style={{
-                  minHeight: 24,
-                  width: 24,
-                  paddingVertical: 0,
-                  paddingHorizontal: 0,
-                  justifyContent: "center",
-                  borderRadius: rounded ? 16 : 4,
-                  ...(voice ? { backgroundColor: "#9a3412" } : {}),
-                }}
-              >
-                <DemoIcon
-                  name="Microphone"
-                  size={16}
-                  color={voice ? "#ffedd5" : undefined}
-                />
-              </V.Action>
-            }
-          />
+            style={rounded ? { borderRadius: 24, paddingRight: 6 } : undefined}
+          >
+            <V.InputGroupInput
+              aria-label="Message"
+              disabled={voice}
+              placeholder={
+                voice ? "Record and send audio..." : "Send a message..."
+              }
+            />
+            <V.InputGroupAddon align="inline-end">
+              {
+                <V.Action
+                  ref={anchor}
+                  accessibilityLabel="Voice Mode"
+                  accessibilityState={{ selected: voice }}
+                  onHoverIn={() => showHint(true)}
+                  onHoverOut={() => showHint(false)}
+                  onFocus={() => showHint(true)}
+                  onBlur={() => showHint(false)}
+                  onPress={() => {
+                    if (rounded) setVoice(!voice)
+                    else showHint(!hint)
+                  }}
+                  style={{
+                    minHeight: 24,
+                    width: 24,
+                    paddingVertical: 0,
+                    paddingHorizontal: 0,
+                    justifyContent: "center",
+                    borderRadius: rounded ? 16 : 4,
+                    ...(voice ? { backgroundColor: "#9a3412" } : {}),
+                  }}
+                >
+                  <DemoIcon
+                    name="Microphone"
+                    size={16}
+                    color={voice ? "#ffedd5" : undefined}
+                  />
+                </V.Action>
+              }
+            </V.InputGroupAddon>
+          </V.InputGroup>
         </View>
         {hint && (
           <V.Overlay
@@ -183,26 +186,31 @@ function GroupDropdown() {
       <V.Button variant="outline" style={left}>
         Follow
       </V.Button>
-      <V.DropdownMenu
-        label="Conversation options"
-        trigger={<Glyph name="CaretDown" size={16} />}
-        triggerStyle={{ ...right, paddingHorizontal: 9 }}
-        align="end"
-        menuWidth={192}
-        actions={conversationActions.map(([label, name], i) => ({
-          value: label,
-          label,
-          icon: (
-            <Glyph
-              name={name}
-              size={16}
-              color={i === 6 ? p.destructive : undefined}
-            />
-          ),
-          group: i === 6 ? "#danger" : undefined,
-          destructive: i === 6,
-        }))}
-      />
+      <V.DropdownMenu>
+        <V.DropdownMenuTrigger
+          aria-label="Conversation options"
+          style={{ ...right, paddingHorizontal: 9 }}
+        >
+          <Glyph name="CaretDown" size={16} />
+        </V.DropdownMenuTrigger>
+        <V.DropdownMenuContent align="end" width={192}>
+          <DemoMenuItems
+            items={conversationActions.map(([label, name], i) => ({
+              value: label,
+              label,
+              icon: (
+                <Glyph
+                  name={name}
+                  size={16}
+                  color={i === 6 ? p.destructive : undefined}
+                />
+              ),
+              group: i === 6 ? "#danger" : undefined,
+              destructive: i === 6,
+            }))}
+          />
+        </V.DropdownMenuContent>
+      </V.DropdownMenu>
     </View>
   )
 }

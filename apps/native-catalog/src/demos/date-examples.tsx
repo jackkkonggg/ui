@@ -129,20 +129,23 @@ function TimeField({
   return (
     <V.Field>
       <V.FieldLabel>{label}</V.FieldLabel>
-      <V.InputGroup
-        hideLabel
-        label={label}
-        value={display}
-        onChangeText={set}
-        onFocus={() => edit(true)}
-        onBlur={() => {
-          blur(true)
-          edit(false)
-        }}
-        maxLength={8}
-        keyboardType="numbers-and-punctuation"
-        start={clock ? <Glyph name="Clock" size={16} /> : undefined}
-      />
+      <V.InputGroup>
+        <V.InputGroupInput
+          aria-label={label}
+          value={display}
+          onChangeText={set}
+          onFocus={() => edit(true)}
+          onBlur={() => {
+            blur(true)
+            edit(false)
+          }}
+          maxLength={8}
+          keyboardType="numbers-and-punctuation"
+        />
+        <V.InputGroupAddon>
+          {clock ? <Glyph name="Clock" size={16} /> : undefined}
+        </V.InputGroupAddon>
+      </V.InputGroup>
       <V.FieldError>
         {touched && !times(value) ? "Use HH:MM or HH:MM:SS." : undefined}
       </V.FieldError>
@@ -375,33 +378,36 @@ function Picker({
           <V.Field>
             <V.FieldLabel>{label}</V.FieldLabel>
             {editable ? (
-              <V.InputGroup
-                hideLabel
-                label={label}
-                value={entry}
-                onChangeText={edit}
-                placeholder={
-                  natural ? "Tomorrow or next week" : "June 01, 2025"
-                }
-                onKeyPress={(e) => {
-                  if (e.nativeEvent.key === "ArrowDown") show(true)
-                }}
-                end={
-                  <V.Action
-                    ref={anchor}
-                    accessibilityLabel="Select date"
-                    accessibilityState={{ expanded: open }}
-                    onPress={() => show(true)}
-                    style={{
-                      paddingHorizontal: 2,
-                      paddingVertical: 0,
-                      minHeight: 26,
-                    }}
-                  >
-                    <DemoIcon name="Calendar" muted />
-                  </V.Action>
-                }
-              />
+              <V.InputGroup>
+                <V.InputGroupInput
+                  aria-label={label}
+                  value={entry}
+                  onChangeText={edit}
+                  placeholder={
+                    natural ? "Tomorrow or next week" : "June 01, 2025"
+                  }
+                  onKeyPress={(e) => {
+                    if (e.nativeEvent.key === "ArrowDown") show(true)
+                  }}
+                />
+                <V.InputGroupAddon align="inline-end">
+                  {
+                    <V.Action
+                      ref={anchor}
+                      accessibilityLabel="Select date"
+                      accessibilityState={{ expanded: open }}
+                      onPress={() => show(true)}
+                      style={{
+                        paddingHorizontal: 2,
+                        paddingVertical: 0,
+                        minHeight: 26,
+                      }}
+                    >
+                      <DemoIcon name="Calendar" muted />
+                    </V.Action>
+                  }
+                </V.InputGroupAddon>
+              </V.InputGroup>
             ) : (
               <V.Button
                 ref={anchor}

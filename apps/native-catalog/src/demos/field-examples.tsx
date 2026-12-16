@@ -574,12 +574,16 @@ export const fieldExamples = {
   ),
   "input-input-group": () => (
     <DemoFrame width={320}>
-      <V.InputGroup
-        label="Website URL"
-        placeholder="example.com"
-        start={<Hint>https://</Hint>}
-        end={<DemoIcon name="Info" muted />}
-      />
+      <V.Field>
+        <V.FieldLabel>Website URL</V.FieldLabel>
+        <V.InputGroup>
+          <V.InputGroupInput placeholder="example.com" />
+          <V.InputGroupAddon>{<Hint>https://</Hint>}</V.InputGroupAddon>
+          <V.InputGroupAddon align="inline-end">
+            <DemoIcon name="Info" muted />
+          </V.InputGroupAddon>
+        </V.InputGroup>
+      </V.Field>
     </DemoFrame>
   ),
   "input-button-group": () => (

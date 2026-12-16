@@ -17,10 +17,19 @@ import {
   Direction,
   Drawer,
   DropdownMenu,
+  DropdownMenuCheckboxItem,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuSub,
+  DropdownMenuSubContent,
+  DropdownMenuSubTrigger,
+  DropdownMenuTrigger,
   Field,
   FieldLabel,
   HoverCard,
   Menubar,
+  MenubarMenu,
+  MenubarTrigger,
   OverlayHost,
   Popover,
   RadioGroup,
@@ -42,7 +51,6 @@ import {
   ToggleGroupItem,
   Tooltip,
   VegaAppearanceProvider,
-  type MenuAction,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import type { ActivationCase } from "@jackkkonggg/vega-ui/activation"
@@ -307,23 +315,41 @@ function ActivationHost({
   }
 }
 
-/** Native menus take data props: the shared fixture becomes `actions`, with the checkbox item's state kept here. */
-function menuActions(
-  nodes: readonly MenuNode[],
-  checked: readonly string[],
+/** The shared fixture's items as menu parts, with the checkbox items' state kept by the host. */
+function MenuNodes({
+  nodes,
+  checked,
+  toggle,
+}: {
+  nodes: readonly MenuNode[]
+  checked: readonly string[]
   toggle: (label: string) => void
-): MenuAction[] {
-  return nodes.map((node) => ({
-    value: node.value,
-    label: node.label,
-    disabled: node.disabled,
-    ...(node.kind === "checkbox" && {
-      checkRole: "checkbox" as const,
-      checked: checked.includes(node.label),
-      onSelect: () => toggle(node.label),
-    }),
-    children: node.items && menuActions(node.items, checked, toggle),
-  }))
+}) {
+  return nodes.map((node) =>
+    node.items ? (
+      <DropdownMenuSub key={node.value}>
+        <DropdownMenuSubTrigger disabled={node.disabled}>
+          {node.label}
+        </DropdownMenuSubTrigger>
+        <DropdownMenuSubContent>
+          <MenuNodes nodes={node.items} checked={checked} toggle={toggle} />
+        </DropdownMenuSubContent>
+      </DropdownMenuSub>
+    ) : node.kind === "checkbox" ? (
+      <DropdownMenuCheckboxItem
+        key={node.value}
+        disabled={node.disabled}
+        checked={checked.includes(node.label)}
+        onCheckedChange={() => toggle(node.label)}
+      >
+        {node.label}
+      </DropdownMenuCheckboxItem>
+    ) : (
+      <DropdownMenuItem key={node.value} disabled={node.disabled}>
+        {node.label}
+      </DropdownMenuItem>
+    )
+  )
 }
 
 /** The labels each menu level shows, so the test can count open levels: top-level items, then submenu items. */
@@ -347,15 +373,30 @@ function MenuHost({ c }: { c: MenuKeyCase }) {
     setChecked((list) =>
       list.includes(label) ? list.filter((x) => x !== label) : [...list, label]
     )
-  const menus = menuFixtures[c.fixture].menus.map((menu) => ({
-    label: menu.trigger,
-    disabled: menu.disabled,
-    actions: menuActions(menu.items, checked, toggle),
-  }))
+  const menus = menuFixtures[c.fixture].menus
+  const content = (items: readonly MenuNode[]) => (
+    <DropdownMenuContent>
+      <MenuNodes nodes={items} checked={checked} toggle={toggle} />
+    </DropdownMenuContent>
+  )
   return c.fixture === "menubar" ? (
-    <Menubar menus={menus} />
+    <Menubar>
+      {menus.map((menu) => (
+        <MenubarMenu key={menu.trigger}>
+          <MenubarTrigger disabled={menu.disabled}>
+            {menu.trigger}
+          </MenubarTrigger>
+          {content(menu.items)}
+        </MenubarMenu>
+      ))}
+    </Menubar>
   ) : (
-    <DropdownMenu {...menus[0]} />
+    <DropdownMenu>
+      <DropdownMenuTrigger disabled={menus[0].disabled}>
+        {menus[0].trigger}
+      </DropdownMenuTrigger>
+      {content(menus[0].items)}
+    </DropdownMenu>
   )
 }
 

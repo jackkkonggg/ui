@@ -60,7 +60,6 @@ import {
 import { TypographyPreview } from "./demos/typography"
 import { SelectDemo } from "./pilot-pages"
 
-const option = (label: string) => ({ label, value: label })
 function InputDemo() {
   const [value, set] = useState("")
   return (
@@ -112,16 +111,20 @@ function InputGroupDemo() {
   const [value, set] = useState("")
   return (
     <DemoFrame width={320}>
-      <V.InputGroup
-        hideLabel
-        containerStyle={{ paddingHorizontal: 8 }}
-        label="Search"
-        placeholder="Search..."
-        value={value}
-        onChangeText={set}
-        start={<DemoIcon name="MagnifyingGlass" muted />}
-        end={<Hint>12 results</Hint>}
-      />
+      <V.InputGroup style={{ paddingHorizontal: 8 }}>
+        <V.InputGroupInput
+          aria-label="Search"
+          placeholder="Search..."
+          value={value}
+          onChangeText={set}
+        />
+        <V.InputGroupAddon>
+          <DemoIcon name="MagnifyingGlass" muted />
+        </V.InputGroupAddon>
+        <V.InputGroupAddon align="inline-end">
+          {<Hint>12 results</Hint>}
+        </V.InputGroupAddon>
+      </V.InputGroup>
     </DemoFrame>
   )
 }
@@ -305,19 +308,25 @@ function RadioGroupDemo() {
 }
 
 function ComboboxDemo() {
-  const [value, set] = useState("")
   return (
-    <V.Combobox
-      label="Framework"
-      hideLabel
-      placeholder="Select a framework"
-      testID="demo-combobox"
-      options={["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"].map(
-        option
-      )}
-      value={value}
-      onValueChange={set}
-    />
+    <V.Combobox testID="demo-combobox">
+      <V.ComboboxInput
+        aria-label="Framework"
+        placeholder="Select a framework"
+      />
+      <V.ComboboxContent>
+        <V.ComboboxEmpty>No items found.</V.ComboboxEmpty>
+        <V.ComboboxList>
+          {["Next.js", "SvelteKit", "Nuxt.js", "Remix", "Astro"].map(
+            (framework) => (
+              <V.ComboboxItem key={framework} value={framework}>
+                {framework}
+              </V.ComboboxItem>
+            )
+          )}
+        </V.ComboboxList>
+      </V.ComboboxContent>
+    </V.Combobox>
   )
 }
 

@@ -136,14 +136,23 @@ export function CollapsibleUsage() {
   )
 }
 export function ComboboxUsage() {
-  const [value, choose] = useState("")
   return (
-    <V.Combobox
-      label="View"
-      options={views}
-      value={value}
-      onValueChange={choose}
-    />
+    <V.Field>
+      <V.FieldLabel>View</V.FieldLabel>
+      <V.Combobox>
+        <V.ComboboxInput placeholder="Choose a view" />
+        <V.ComboboxContent>
+          <V.ComboboxEmpty>No views found.</V.ComboboxEmpty>
+          <V.ComboboxList>
+            {views.map((view) => (
+              <V.ComboboxItem key={view.value} value={view.value}>
+                {view.label}
+              </V.ComboboxItem>
+            ))}
+          </V.ComboboxList>
+        </V.ComboboxContent>
+      </V.Combobox>
+    </V.Field>
   )
 }
 export function CommandUsage() {
@@ -151,32 +160,31 @@ export function CommandUsage() {
   return created ? (
     <V.Text>Draft created.</V.Text>
   ) : (
-    <V.Command
-      label="Commands"
-      actions={[
-        {
-          label: "Create draft",
-          value: "create",
-          onSelect: () => setCreated(true),
-        },
-      ]}
-    />
+    <V.Command>
+      <V.CommandInput aria-label="Commands" />
+      <V.CommandList>
+        <V.CommandItem value="create" onSelect={() => setCreated(true)}>
+          Create draft
+        </V.CommandItem>
+      </V.CommandList>
+    </V.Command>
   )
 }
 export function ContextMenuUsage() {
   const [muted, setMuted] = useState(false)
   return (
-    <V.ContextMenu
-      label="Conversation"
-      actions={[
-        {
-          label: "Mute",
-          value: "mute",
-          checked: muted,
-          onSelect: () => setMuted(!muted),
-        },
-      ]}
-    />
+    <V.ContextMenu>
+      <V.ContextMenuTrigger>Conversation</V.ContextMenuTrigger>
+      <V.ContextMenuContent>
+        <V.ContextMenuCheckboxItem
+          key="mute"
+          checked={muted}
+          onCheckedChange={setMuted}
+        >
+          Mute
+        </V.ContextMenuCheckboxItem>
+      </V.ContextMenuContent>
+    </V.ContextMenu>
   )
 }
 export function DataTableUsage() {
@@ -212,17 +220,18 @@ export function DrawerUsage() {
 export function DropdownMenuUsage() {
   const [pinned, setPinned] = useState(false)
   return (
-    <V.DropdownMenu
-      label="Options"
-      actions={[
-        {
-          value: "pin",
-          label: "Pin",
-          checked: pinned,
-          onSelect: () => setPinned(!pinned),
-        },
-      ]}
-    />
+    <V.DropdownMenu>
+      <V.DropdownMenuTrigger>Options</V.DropdownMenuTrigger>
+      <V.DropdownMenuContent>
+        <V.DropdownMenuCheckboxItem
+          key="pin"
+          checked={pinned}
+          onCheckedChange={() => setPinned(!pinned)}
+        >
+          Pin
+        </V.DropdownMenuCheckboxItem>
+      </V.DropdownMenuContent>
+    </V.DropdownMenu>
   )
 }
 export function EmptyUsage() {
@@ -271,7 +280,14 @@ export function InputUsage() {
   )
 }
 export function InputGroupUsage() {
-  return <V.InputGroup label="Search" placeholder="Search projects" />
+  return (
+    <V.Field>
+      <V.FieldLabel>Search</V.FieldLabel>
+      <V.InputGroup>
+        <V.InputGroupInput placeholder="Search projects" />
+      </V.InputGroup>
+    </V.Field>
+  )
 }
 export function InputOTPUsage() {
   const [code, edit] = useState("")
@@ -294,21 +310,16 @@ export function MarkerUsage() {
 export function MenubarUsage() {
   const [guides, show] = useState(false)
   return (
-    <V.Menubar
-      menus={[
-        {
-          label: "View",
-          actions: [
-            {
-              label: "Show guides",
-              value: "guides",
-              checked: guides,
-              onSelect: () => show(!guides),
-            },
-          ],
-        },
-      ]}
-    />
+    <V.Menubar>
+      <V.MenubarMenu>
+        <V.MenubarTrigger>View</V.MenubarTrigger>
+        <V.MenubarContent>
+          <V.MenubarCheckboxItem checked={guides} onCheckedChange={show}>
+            Show guides
+          </V.MenubarCheckboxItem>
+        </V.MenubarContent>
+      </V.MenubarMenu>
+    </V.Menubar>
   )
 }
 export function MessageUsage() {

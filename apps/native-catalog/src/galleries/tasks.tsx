@@ -3,6 +3,7 @@ import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
+import { DemoMenuItems } from "../demos/menu-items"
 import startingTasks from "../tasks.json"
 import { Glyph } from "./glyph"
 
@@ -51,31 +52,38 @@ function Facet({
   change: (next: string[]) => void
 }) {
   return (
-    <V.DropdownMenu
-      label={label}
-      triggerStyle={{
-        minHeight: 32,
-        paddingVertical: 0,
-        borderStyle: "dashed",
-        paddingHorizontal: 10,
-      }}
-      trigger={
-        <>
-          <Glyph name="PlusCircle" size={16} />
-          <V.Text type="label">{label}</V.Text>
-          {!!selected.length && (
-            <V.Badge variant="outline">{String(selected.length)}</V.Badge>
-          )}
-        </>
-      }
-      actions={options.map(({ value, label, icon }) => ({
-        value,
-        label,
-        icon: <Glyph name={icon} size={16} />,
-        checked: selected.includes(value),
-        onSelect: () => change(toggle(selected, value)),
-      }))}
-    />
+    <V.DropdownMenu>
+      <V.DropdownMenuTrigger
+        aria-label={label}
+        style={{
+          minHeight: 32,
+          paddingVertical: 0,
+          borderStyle: "dashed",
+          paddingHorizontal: 10,
+        }}
+      >
+        {
+          <>
+            <Glyph name="PlusCircle" size={16} />
+            <V.Text type="label">{label}</V.Text>
+            {!!selected.length && (
+              <V.Badge variant="outline">{String(selected.length)}</V.Badge>
+            )}
+          </>
+        }
+      </V.DropdownMenuTrigger>
+      <V.DropdownMenuContent>
+        <DemoMenuItems
+          items={options.map(({ value, label, icon }) => ({
+            value,
+            label,
+            icon: <Glyph name={icon} size={16} />,
+            checked: selected.includes(value),
+            onSelect: () => change(toggle(selected, value)),
+          }))}
+        />
+      </V.DropdownMenuContent>
+    </V.DropdownMenu>
   )
 }
 function OptionCell({
@@ -207,65 +215,75 @@ export function Tasks() {
   function rowMenu({ id }: V.TableRow) {
     const task = pageRows.find((t) => t.id === id)!
     return (
-      <V.DropdownMenu
-        bare
-        label={"Actions for " + id}
-        triggerStyle={iconButton}
-        align="end"
-        menuWidth={176}
-        trigger={<Glyph name="DotsThreeOutline" size={16} />}
-        actions={[
-          { value: "edit", label: "Edit", onSelect: () => openEditor(task) },
-          {
-            value: "copy",
-            label: "Make a copy",
-            onSelect: () => create({ ...task }),
-          },
-          {
-            value: "favorite",
-            label: "Favorite",
-            checked: favorite.includes(id),
-            onSelect: () => star((prev) => toggle(prev, id)),
-          },
-          {
-            value: "label",
-            label: "Labels",
-            group: "#labels",
-            children: ["bug", "feature", "documentation"].map((value) => ({
-              value,
-              label: capitalize(value),
-              checked: task.label === value,
-              onSelect: () => changeTask(id, { label: value }),
-            })),
-          },
-          {
-            value: "status",
-            label: "Status",
-            group: "#labels",
-            children: statuses.map(({ value, label }) => ({
-              value,
-              label,
-              checked: task.status === value,
-              onSelect: () => changeTask(id, { status: value }),
-            })),
-          },
-          {
-            value: "delete",
-            label: "Delete",
-            group: "#delete",
-            destructive: true,
-            shortcut: "⌘⌫",
-            onSelect: () => {
+      <V.DropdownMenu>
+        <V.DropdownMenuTrigger
+          variant="ghost"
+          aria-label={"Actions for " + id}
+          style={iconButton}
+        >
+          <Glyph name="DotsThreeOutline" size={16} />
+        </V.DropdownMenuTrigger>
+        <V.DropdownMenuContent align="end" width={176}>
+          <V.DropdownMenuItem onSelect={() => openEditor(task)}>
+            Edit
+          </V.DropdownMenuItem>
+          <V.DropdownMenuItem onSelect={() => create({ ...task })}>
+            Make a copy
+          </V.DropdownMenuItem>
+          <V.DropdownMenuCheckboxItem
+            checked={favorite.includes(id)}
+            onCheckedChange={() => star((prev) => toggle(prev, id))}
+          >
+            Favorite
+          </V.DropdownMenuCheckboxItem>
+          <V.DropdownMenuSeparator />
+          <V.DropdownMenuSub>
+            <V.DropdownMenuSubTrigger>Labels</V.DropdownMenuSubTrigger>
+            <V.DropdownMenuSubContent>
+              <V.DropdownMenuRadioGroup
+                value={task.label}
+                onValueChange={(label) => changeTask(id, { label })}
+              >
+                {["bug", "feature", "documentation"].map((value) => (
+                  <V.DropdownMenuRadioItem key={value} value={value}>
+                    {capitalize(value)}
+                  </V.DropdownMenuRadioItem>
+                ))}
+              </V.DropdownMenuRadioGroup>
+            </V.DropdownMenuSubContent>
+          </V.DropdownMenuSub>
+          <V.DropdownMenuSub>
+            <V.DropdownMenuSubTrigger>Status</V.DropdownMenuSubTrigger>
+            <V.DropdownMenuSubContent>
+              <V.DropdownMenuRadioGroup
+                value={task.status}
+                onValueChange={(status) => changeTask(id, { status })}
+              >
+                {statuses.map(({ value, label }) => (
+                  <V.DropdownMenuRadioItem key={value} value={value}>
+                    {label}
+                  </V.DropdownMenuRadioItem>
+                ))}
+              </V.DropdownMenuRadioGroup>
+            </V.DropdownMenuSubContent>
+          </V.DropdownMenuSub>
+          <V.DropdownMenuSeparator />
+          <V.DropdownMenuItem
+            variant="destructive"
+            onSelect={() => {
               setTasks((prev) => prev.filter((t) => t.id !== id))
               select((prev) => {
                 const next = new Set(prev)
                 next.delete(id)
                 return next
               })
-            },
-          },
-        ]}
-      />
+            }}
+          >
+            Delete
+            <V.DropdownMenuShortcut>⌘⌫</V.DropdownMenuShortcut>
+          </V.DropdownMenuItem>
+        </V.DropdownMenuContent>
+      </V.DropdownMenu>
     )
   }
   const compact = width > 0 && width < 720
@@ -288,28 +306,32 @@ export function Tasks() {
             Here's a list of your tasks for this month.
           </V.Text>
         </View>
-        <V.DropdownMenu
-          bare
-          label="Account menu"
-          align="end"
-          heading="shadcn · m@example.com"
-          menuWidth={224}
-          triggerStyle={{ paddingHorizontal: 0, paddingVertical: 0 }}
-          trigger={
-            <V.Avatar
-              name="shadcn"
-              size={36}
-              source={require("../demos/assets/tasks-avatar.png")}
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger
+            aria-label="Account menu"
+            style={{ paddingHorizontal: 0, paddingVertical: 0 }}
+          >
+            {
+              <V.Avatar
+                name="shadcn"
+                size={36}
+                source={require("../demos/assets/tasks-avatar.png")}
+              />
+            }
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent align="end" width={224}>
+            <V.DropdownMenuLabel>shadcn · m@example.com</V.DropdownMenuLabel>
+            <DemoMenuItems
+              items={[
+                "Profile",
+                "Billing",
+                "Settings",
+                "New Team",
+                "Log out",
+              ].map((label) => ({ label, value: label }))}
             />
-          }
-          actions={[
-            "Profile",
-            "Billing",
-            "Settings",
-            "New Team",
-            "Log out",
-          ].map((label) => ({ label, value: label }))}
-        />
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
       </View>
       <View style={{ gap: 16 }}>
         <View
@@ -317,17 +339,17 @@ export function Tasks() {
         >
           <View style={{ ...row, flexWrap: "wrap", flexGrow: 1 }}>
             <View style={{ width: compact ? 150 : 250 }}>
-              <V.InputGroup
-                label="Filter tasks"
-                hideLabel
-                placeholder="Filter tasks..."
-                value={query}
-                containerStyle={{ minHeight: 32, paddingHorizontal: 12 }}
-                onChangeText={(v) => {
-                  search(v)
-                  go(1)
-                }}
-              />
+              <V.InputGroup style={{ minHeight: 32, paddingHorizontal: 12 }}>
+                <V.InputGroupInput
+                  aria-label="Filter tasks"
+                  placeholder="Filter tasks..."
+                  value={query}
+                  onChangeText={(v) => {
+                    search(v)
+                    go(1)
+                  }}
+                />
+              </V.InputGroup>
             </View>
             <Facet
               label="Status"
@@ -355,28 +377,34 @@ export function Tasks() {
             )}
           </View>
           <View style={row}>
-            <V.DropdownMenu
-              label="View"
-              heading="Toggle columns"
-              align="end"
-              triggerStyle={{
-                minHeight: 32,
-                paddingVertical: 0,
-                paddingHorizontal: 10,
-              }}
-              trigger={
-                <>
-                  <Glyph name="Gear" size={16} />
-                  <V.Text type="label">View</V.Text>
-                </>
-              }
-              actions={columns.slice(1).map((c) => ({
-                value: c.key,
-                label: c.label,
-                checked: !hidden.includes(c.key),
-                onSelect: () => hide((prev) => toggle(prev, c.key)),
-              }))}
-            />
+            <V.DropdownMenu>
+              <V.DropdownMenuTrigger
+                aria-label="View"
+                style={{
+                  minHeight: 32,
+                  paddingVertical: 0,
+                  paddingHorizontal: 10,
+                }}
+              >
+                {
+                  <>
+                    <Glyph name="Gear" size={16} />
+                    <V.Text type="label">View</V.Text>
+                  </>
+                }
+              </V.DropdownMenuTrigger>
+              <V.DropdownMenuContent align="end">
+                <V.DropdownMenuLabel>Toggle columns</V.DropdownMenuLabel>
+                <DemoMenuItems
+                  items={columns.slice(1).map((c) => ({
+                    value: c.key,
+                    label: c.label,
+                    checked: !hidden.includes(c.key),
+                    onSelect: () => hide((prev) => toggle(prev, c.key)),
+                  }))}
+                />
+              </V.DropdownMenuContent>
+            </V.DropdownMenu>
             <V.Button ref={trigger} size="sm" onClick={() => openEditor("new")}>
               Add Task
             </V.Button>

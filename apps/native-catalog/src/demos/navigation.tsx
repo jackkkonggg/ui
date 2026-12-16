@@ -4,6 +4,7 @@ import { radii } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { DemoMenuItems } from "./menu-items"
 
 export function Order() {
   const [open, toggle] = useState(false),
@@ -143,24 +144,30 @@ export function SidebarSample() {
             borderColor: p.border,
           }}
         >
-          <V.DropdownMenu
-            bare
-            label={team}
-            trigger={
-              <>
-                <DemoIcon name="FolderSimple" />
-                <View>
-                  <V.Text type="label">{team}</V.Text>
-                  <Hint>Enterprise</Hint>
-                </View>
-              </>
-            }
-            actions={["Acme Inc", "Acme Corp.", "Evil Corp."].map((label) => ({
-              value: label,
-              label,
-              onSelect: () => pick(label),
-            }))}
-          />
+          <V.DropdownMenu>
+            <V.DropdownMenuTrigger aria-label={team}>
+              {
+                <>
+                  <DemoIcon name="FolderSimple" />
+                  <View>
+                    <V.Text type="label">{team}</V.Text>
+                    <Hint>Enterprise</Hint>
+                  </View>
+                </>
+              }
+            </V.DropdownMenuTrigger>
+            <V.DropdownMenuContent>
+              <DemoMenuItems
+                items={["Acme Inc", "Acme Corp.", "Evil Corp."].map(
+                  (label) => ({
+                    value: label,
+                    label,
+                    onSelect: () => pick(label),
+                  })
+                )}
+              />
+            </V.DropdownMenuContent>
+          </V.DropdownMenu>
           <Hint>Platform</Hint>
           {groups.map(([name, ...items]) => (
             <View key={name}>
@@ -258,41 +265,47 @@ export function ButtonGroupDemo() {
         <V.Button variant="outline" onClick={() => pick("Snooze")}>
           Snooze
         </V.Button>
-        <V.DropdownMenu
-          triggerStyle={{
-            width: 38,
-            paddingHorizontal: 0,
-            justifyContent: "center",
-          }}
-          label="More Options"
-          trigger={<DemoIcon name="DotsThree" />}
-          align="end"
-          actions={[
-            ...actions(["Mark as Read", "Archive"]),
-            ...actions(["Snooze", "Add to Calendar", "Add to List"]).map(
-              (item) => ({ ...item, group: "#organize" })
-            ),
-            {
-              value: "label",
-              label: "Label As...",
-              group: "#organize",
-              children: ["Personal", "Work", "Other"].map((label) => ({
-                value: label,
-                label,
-                checked: mailLabel === label,
-                checkRole: "radio" as const,
-                onSelect: () => setMailLabel(label),
-              })),
-            },
-            {
-              value: "trash",
-              label: "Trash",
-              group: "#trash",
-              destructive: true,
-              onSelect: () => pick("Trash"),
-            },
-          ]}
-        />
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger
+            aria-label="More Options"
+            style={{
+              width: 38,
+              paddingHorizontal: 0,
+              justifyContent: "center",
+            }}
+          >
+            <DemoIcon name="DotsThree" />
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent align="end">
+            <DemoMenuItems items={actions(["Mark as Read", "Archive"])} />
+            <V.DropdownMenuSeparator />
+            <DemoMenuItems
+              items={actions(["Snooze", "Add to Calendar", "Add to List"])}
+            />
+            <V.DropdownMenuSub>
+              <V.DropdownMenuSubTrigger>Label As...</V.DropdownMenuSubTrigger>
+              <V.DropdownMenuSubContent>
+                <V.DropdownMenuRadioGroup
+                  value={mailLabel}
+                  onValueChange={setMailLabel}
+                >
+                  {["Personal", "Work", "Other"].map((label) => (
+                    <V.DropdownMenuRadioItem key={label} value={label}>
+                      {label}
+                    </V.DropdownMenuRadioItem>
+                  ))}
+                </V.DropdownMenuRadioGroup>
+              </V.DropdownMenuSubContent>
+            </V.DropdownMenuSub>
+            <V.DropdownMenuSeparator />
+            <V.DropdownMenuItem
+              variant="destructive"
+              onSelect={() => pick("Trash")}
+            >
+              Trash
+            </V.DropdownMenuItem>
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
       </V.ButtonGroup>
     </DemoRow>
   )
@@ -306,7 +319,11 @@ export function BreadcrumbDemo() {
         { label: "Home", onPress: () => pick("Home") },
         {
           label: "Toggle menu",
-          actions: actions(["Documentation", "Themes", "GitHub"]),
+          menu: (
+            <DemoMenuItems
+              items={actions(["Documentation", "Themes", "GitHub"])}
+            />
+          ),
         },
         { label: "Components", onPress: () => pick("Components") },
         { label: "Breadcrumb" },

@@ -8,22 +8,27 @@ import {
   DisclosureCaret,
   DisclosurePanel,
   DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
   Field,
   FieldError,
   FieldLabel,
   Input,
   InputGroup,
-  motion,
+  InputGroupAddon,
+  InputGroupInput,
   OverlayHost,
   Panel,
   SidebarPanel,
   Switch,
   Text,
+  motion,
   useMotionValue,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import { Animated, ScrollView, useWindowDimensions, View } from "react-native"
 
+import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "./glyph"
 import { sidebarData } from "./registry.generated"
 import {
@@ -386,17 +391,24 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
     setMail(undefined)
   }
   const search = (
-    <InputGroup
-      hideLabel
-      placeholder="Search the docs..."
-      start={
-        <Glyph name="MagnifyingGlass" size={14} color={p["muted-foreground"]} />
-      }
-      label="Search navigation"
-      value={query}
-      onChangeText={setQuery}
-      autoCorrect={false}
-    />
+    <InputGroup>
+      <InputGroupInput
+        aria-label="Search navigation"
+        placeholder="Search the docs..."
+        value={query}
+        onChangeText={setQuery}
+        autoCorrect={false}
+      />
+      <InputGroupAddon>
+        {
+          <Glyph
+            name="MagnifyingGlass"
+            size={14}
+            color={p["muted-foreground"]}
+          />
+        }
+      </InputGroupAddon>
+    </InputGroup>
   )
   const toggleGroup = (title: string) =>
     setClosed(
@@ -429,37 +441,43 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
       }
       if (number === 6 && children.length)
         return (
-          <DropdownMenu
-            key={title}
-            label={title}
-            bare
-            side={wide ? "right" : "bottom"}
-            align={wide ? "start" : "end"}
-            triggerStyle={{
-              alignSelf: "stretch",
-              minHeight: 32,
-              paddingHorizontal: 8,
-              paddingVertical: 4,
-            }}
-            trigger={
-              <>
-                <Text
-                  type="body-sm"
-                  accessible={false}
-                  numberOfLines={1}
-                  style={{ flex: 1 }}
-                >
-                  {title}
-                </Text>
-                <Glyph name="DotsThreeOutline" size={16} />
-              </>
-            }
-            actions={matching.map((child) => ({
-              value: label(child),
-              label: label(child),
-              onSelect: () => name(label(child)),
-            }))}
-          />
+          <DropdownMenu key={title}>
+            <DropdownMenuTrigger
+              aria-label={title}
+              style={{
+                alignSelf: "stretch",
+                minHeight: 32,
+                paddingHorizontal: 8,
+                paddingVertical: 4,
+              }}
+            >
+              {
+                <>
+                  <Text
+                    type="body-sm"
+                    accessible={false}
+                    numberOfLines={1}
+                    style={{ flex: 1 }}
+                  >
+                    {title}
+                  </Text>
+                  <Glyph name="DotsThreeOutline" size={16} />
+                </>
+              }
+            </DropdownMenuTrigger>
+            <DropdownMenuContent
+              side={wide ? "right" : "bottom"}
+              align={wide ? "start" : "end"}
+            >
+              <DemoMenuItems
+                items={matching.map((child) => ({
+                  value: label(child),
+                  label: label(child),
+                  onSelect: () => name(label(child)),
+                }))}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
         )
       const canToggle =
         [2, 5, 7, 8, 10, 15, 16].includes(number) && children.length > 0
@@ -534,36 +552,42 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
           )
           if (d.versions || d.teams)
             return (
-              <DropdownMenu
-                label={d.versions ? "Version" : "Workspace"}
-                bare
-                triggerStyle={{
-                  alignSelf: "stretch",
-                  paddingHorizontal: 4,
-                  gap: 8,
-                }}
-                trigger={
-                  <>
-                    {element}
-                    <Glyph name="CaretDown" size={13} />
-                  </>
-                }
-                actions={
-                  d.versions
-                    ? d.versions.map((v) => ({
-                        value: v,
-                        label: "v" + v,
-                        checked: v === version,
-                        onSelect: () => setVersion(v),
-                      }))
-                    : (d.teams ?? []).map((t) => ({
-                        value: t.name,
-                        label: t.name,
-                        checked: t.name === team,
-                        onSelect: () => setTeam(t.name),
-                      }))
-                }
-              />
+              <DropdownMenu>
+                <DropdownMenuTrigger
+                  aria-label={d.versions ? "Version" : "Workspace"}
+                  style={{
+                    alignSelf: "stretch",
+                    paddingHorizontal: 4,
+                    gap: 8,
+                  }}
+                >
+                  {
+                    <>
+                      {element}
+                      <Glyph name="CaretDown" size={13} />
+                    </>
+                  }
+                </DropdownMenuTrigger>
+                <DropdownMenuContent>
+                  <DemoMenuItems
+                    items={
+                      d.versions
+                        ? d.versions.map((v) => ({
+                            value: v,
+                            label: "v" + v,
+                            checked: v === version,
+                            onSelect: () => setVersion(v),
+                          }))
+                        : (d.teams ?? []).map((t) => ({
+                            value: t.name,
+                            label: t.name,
+                            checked: t.name === team,
+                            onSelect: () => setTeam(t.name),
+                          }))
+                    }
+                  />
+                </DropdownMenuContent>
+              </DropdownMenu>
             )
           return (
             <View
@@ -685,13 +709,14 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
             <FieldLabel>Unreads</FieldLabel>
           </Field>
         </View>
-        <InputGroup
-          label="Search mail"
-          hideLabel
-          placeholder="Type to search..."
-          value={query}
-          onChangeText={setQuery}
-        />
+        <InputGroup>
+          <InputGroupInput
+            aria-label="Search mail"
+            placeholder="Type to search..."
+            value={query}
+            onChangeText={setQuery}
+          />
+        </InputGroup>
         {selected === "Inbox" ? (
           (d.mails ?? [])
             .filter(
@@ -838,14 +863,17 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
       </View>
       {number === 16 && (
         <View style={{ width: wide ? 195 : 120 }}>
-          <InputGroup
-            hideLabel
-            label="Search navigation"
-            placeholder="Type to search..."
-            value={query}
-            onChangeText={setQuery}
-            start={<Glyph name="MagnifyingGlass" size={14} />}
-          />
+          <InputGroup>
+            <InputGroupInput
+              aria-label="Search navigation"
+              placeholder="Type to search..."
+              value={query}
+              onChangeText={setQuery}
+            />
+            <InputGroupAddon>
+              <Glyph name="MagnifyingGlass" size={14} />
+            </InputGroupAddon>
+          </InputGroup>
         </View>
       )}
       {number === 10 && (
@@ -870,29 +898,32 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
           >
             <Glyph name="Star" size={16} />
           </Action>
-          <DropdownMenu
-            label="Page actions"
-            bare
-            defaultOpen={wide}
-            autoHighlight={false}
-            align="end"
-            triggerStyle={{
-              width: 28,
-              minHeight: 28,
-              paddingHorizontal: 0,
-              paddingVertical: 0,
-              justifyContent: "center",
-            }}
-            trigger={<Glyph name="DotsThreeOutline" size={16} />}
-            actions={(d.pageActions ?? []).flatMap((items, index) =>
-              items.map((item) => ({
-                value: item.label,
-                label: item.label,
-                group: "#" + index,
-                icon: <Glyph name={item.icon} size={16} />,
-              }))
-            )}
-          />
+          <DropdownMenu defaultOpen={wide}>
+            <DropdownMenuTrigger
+              aria-label="Page actions"
+              style={{
+                width: 28,
+                minHeight: 28,
+                paddingHorizontal: 0,
+                paddingVertical: 0,
+                justifyContent: "center",
+              }}
+            >
+              <Glyph name="DotsThreeOutline" size={16} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end">
+              <DemoMenuItems
+                items={(d.pageActions ?? []).flatMap((items, index) =>
+                  items.map((item) => ({
+                    value: item.label,
+                    label: item.label,
+                    group: "#" + index,
+                    icon: <Glyph name={item.icon} size={16} />,
+                  }))
+                )}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
         </>
       )}
       {number === 15 && (

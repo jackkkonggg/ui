@@ -3,14 +3,17 @@ import {
   Bubble,
   Button,
   DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuTrigger,
+  Icon,
   MessageScroller,
   Text,
   usePalette,
-  Icon,
 } from "@jackkkonggg/vega-native"
 import { colors } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
+import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "../galleries/glyph"
 import { Card, CardHeading, IconAction, layout } from "./card"
 import data from "./fixtures.json"
@@ -167,31 +170,35 @@ export function ChatPreview() {
             { paddingVertical: 6, paddingHorizontal: 10 },
           ]}
         >
-          <DropdownMenu
-            label="Add files"
-            trigger={<Glyph name="Plus" size={16} />}
-            side="top"
-            align="start"
-            menuWidth={176}
-            triggerStyle={{
-              width: 32,
-              minHeight: 32,
-              paddingHorizontal: 0,
-              justifyContent: "center",
-            }}
-            actions={[
-              ["Add Photos & Files", "Paperclip"],
-              ["Create Image", "Image"],
-              ["Deep Research", "Binoculars"],
-              ["Web Search", "Globe"],
-            ].map(([label, icon], index) => ({
-              value: label,
-              label,
-              group: index === 0 ? undefined : "#tools",
-              icon: <Glyph name={icon} size={16} />,
-              onSelect: () => setTool(label),
-            }))}
-          />
+          <DropdownMenu>
+            <DropdownMenuTrigger
+              aria-label="Add files"
+              style={{
+                width: 32,
+                minHeight: 32,
+                paddingHorizontal: 0,
+                justifyContent: "center",
+              }}
+            >
+              <Glyph name="Plus" size={16} />
+            </DropdownMenuTrigger>
+            <DropdownMenuContent side="top" align="start" width={176}>
+              <DemoMenuItems
+                items={[
+                  ["Add Photos & Files", "Paperclip"],
+                  ["Create Image", "Image"],
+                  ["Deep Research", "Binoculars"],
+                  ["Web Search", "Globe"],
+                ].map(([label, icon], index) => ({
+                  value: label,
+                  label,
+                  group: index === 0 ? undefined : "#tools",
+                  icon: <Glyph name={icon} size={16} />,
+                  onSelect: () => setTool(label),
+                }))}
+              />
+            </DropdownMenuContent>
+          </DropdownMenu>
           {!!tool && (
             <View style={layout.flexible}>
               <Text numberOfLines={1} type="caption">
