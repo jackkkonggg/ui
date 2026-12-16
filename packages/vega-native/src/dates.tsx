@@ -429,6 +429,12 @@ export function Calendar({
                       !!blocked && !(min && day < min) && !(max && day > max)
                     }
                     onPress={() => {
+                      // A press focuses the day on macOS, as a click does on web, so the arrows carry on from it.
+                      if (Platform.OS === "macos") {
+                        if (day === cursor)
+                          focusControl(nodes.current.get(day) ?? null)
+                        else shouldFocus.current = true
+                      }
                       focusDate(day)
                       onValueChange(day)
                     }}

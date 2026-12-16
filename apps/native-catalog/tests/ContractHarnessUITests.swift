@@ -86,10 +86,18 @@ final class ContractHarnessUITests: XCTestCase {
     private func replayOverlay() {
         element("harness-overlay").click()
         guard let first = mountedOverlay(0) else { return XCTFail("The harness did not switch to overlays") }
+        let tab = tabMovesFocus()
+        var skipped: [String] = []
+        defer { print("overlay: skipped \(skipped.count) of \(first.count) cases natively: \(skipped)") }
         for index in 0..<first.count {
             if index > 0 { element("harness-next").click() }
             guard let c = mountedOverlay(index) else {
                 XCTFail("The harness did not mount overlay case \(index)")
+                continue
+            }
+            // Tab inside a dialog is the dialog's own key, so only Tab from the page to a trigger needs the setting.
+            if !tab && c.keys.contains("focus-trigger") {
+                skipped.append("\(c.name) (Tab doesn't move focus: Full Keyboard Access is off)")
                 continue
             }
             // Every case starts with focus on the button before the trigger, so "focus-trigger" is one Tab away.
@@ -337,11 +345,18 @@ final class ContractHarnessUITests: XCTestCase {
         app.radioButtons.matching(NSPredicate(format: "label == %@", label)).firstMatch
     }
 
-    private func selectState(_ c: SelectCase) -> (open: Bool, highlighted: String?, selected: String?) {
+    private func selectState(_ c: SelectCase) -> (open: Bool, highlighted: String?) {
         let open = c.labels.values.contains { selectRow($0).exists }
         let highlighted = open ? c.labels.first { focused(selectRow($0.value)) }?.key : nil
-        let value = element("harness-value").label
-        return (open, highlighted, value.isEmpty ? nil : value)
+        return (open, highlighted)
+    }
+
+    /// The published value. The open list is modal, which hides the page from accessibility, so read it while closed.
+    /// The harness publishes it as JSON: a quoted string, or null when nothing is selected.
+    private func selectValue() -> String? {
+        let label = element("harness-value")
+        guard label.waitForExistence(timeout: 2) else { return "unreadable" }
+        return (try? JSONSerialization.jsonObject(with: Data(label.label.utf8), options: .fragmentsAllowed)) as? String
     }
 
     private func replaySelect() {
@@ -353,13 +368,12 @@ final class ContractHarnessUITests: XCTestCase {
                 XCTFail("The harness did not mount Select case \(index)")
                 continue
             }
-            // Clicking the trigger would open it, so focus the button before it and Tab onto the trigger.
-            element("harness-before").click()
-            app.typeKey(.tab, modifierFlags: [])
+            // Tab can't reach the trigger when Full Keyboard Access is off, so open the list with a click and close it
+            // with Escape, which hands focus back to the trigger without changing the value.
             let trigger = element("harness-select-trigger")
-            let focusDeadline = Date().addingTimeInterval(2)
-            while !focused(trigger) && Date() < focusDeadline { usleep(50_000) }
-            XCTAssertTrue(focused(trigger), "\(c.name): Tab focuses the trigger")
+            XCTAssertTrue(
+                focusByOpeningAndClosing(trigger, open: { c.labels.values.contains { self.selectRow($0).exists } }),
+                "\(c.name): Escape after a click leaves focus on the trigger")
             for key in c.keys {
                 if key.hasPrefix("wait:"), let ms = UInt32(key.dropFirst(5)) {
                     usleep(ms * 1000)
@@ -369,14 +383,17 @@ final class ContractHarnessUITests: XCTestCase {
                     app.typeKey(key, modifierFlags: [])
                 }
             }
-            let expected = (open: c.open, highlighted: c.open ? c.highlighted : nil, selected: c.selected)
+            let expected = (open: c.open, highlighted: c.open ? c.highlighted : nil)
             let deadline = Date().addingTimeInterval(2)
             while selectState(c) != expected && Date() < deadline { usleep(100_000) }
             let state = selectState(c)
             XCTAssertEqual(state.open, expected.open, "\(c.name): open")
             XCTAssertEqual(state.highlighted, expected.highlighted, "\(c.name): highlighted option")
-            XCTAssertEqual(state.selected, expected.selected, "\(c.name): value")
+            // Escape closes without changing the value (a case of its own), so the value can be read after it.
             if state.open { app.typeKey(.escape, modifierFlags: []) }
+            let valueDeadline = Date().addingTimeInterval(2)
+            while selectValue() != c.selected && Date() < valueDeadline { usleep(100_000) }
+            XCTAssertEqual(selectValue(), c.selected, "\(c.name): value")
         }
     }
 
@@ -438,13 +455,12 @@ final class ContractHarnessUITests: XCTestCase {
                 XCTFail("The harness did not mount menu case \(index)")
                 continue
             }
-            // Clicking a trigger would open its menu, so focus the button before it and Tab onto the first trigger.
-            element("harness-before").click()
-            app.typeKey(.tab, modifierFlags: [])
+            // Tab can't reach the trigger when Full Keyboard Access is off, so open the first menu with a click and close
+            // it with Escape, which hands focus back to its trigger.
             let trigger = labelled(c.triggers[0])
-            let focusDeadline = Date().addingTimeInterval(2)
-            while !focused(trigger) && Date() < focusDeadline { usleep(50_000) }
-            XCTAssertTrue(focused(trigger), "\(c.name): Tab focuses \(c.triggers[0])")
+            XCTAssertTrue(
+                focusByOpeningAndClosing(trigger, open: { self.openLevels(c) > 0 }),
+                "\(c.name): Escape after a click leaves focus on \(c.triggers[0])")
             for key in c.keys {
                 if key.hasPrefix("wait:"), let ms = UInt32(key.dropFirst(5)) {
                     usleep(ms * 1000)
@@ -497,12 +513,14 @@ final class ContractHarnessUITests: XCTestCase {
 
     /// A checkbox or switch reports its state through its accessibility value, a toggle button through selection.
     private func activationState(_ component: String, _ control: XCUIElement) -> String {
+        guard control.exists else { return "missing" }
         if component == "toggle" { return control.isSelected ? "true" : "false" }
         let value = control.value
         if let number = value as? NSNumber { return number.intValue == 2 ? "indeterminate" : (number.boolValue ? "true" : "false") }
-        let text = (value as? String)?.lowercased() ?? ""
-        if text.hasSuffix("mixed") { return "indeterminate" }
-        return text.hasSuffix(", checked") || text.hasSuffix(", on") || text == "1" ? "true" : "false"
+        // AppKit reports a checkbox as "checkbox, checked" and a switch as just "checked" or "unchecked".
+        let state = (value as? String)?.lowercased().components(separatedBy: ", ").last ?? ""
+        if state == "mixed" { return "indeterminate" }
+        return state == "checked" || state == "on" || state == "1" ? "true" : "false"
     }
 
     private func replayActivation(_ component: String) {
@@ -540,9 +558,37 @@ final class ContractHarnessUITests: XCTestCase {
             }
             let deadline = Date().addingTimeInterval(2)
             while activationState(component, control) != c.expected && Date() < deadline { usleep(100_000) }
-            XCTAssertEqual(activationState(component, control), c.expected, "\(c.name): ends as \(c.expected)")
+            XCTAssertEqual(
+                activationState(component, control), c.expected,
+                "\(c.name): ends as \(c.expected) (raw value \(String(describing: control.value)))")
         }
         print("\(component): skipped \(skipped.count) of \(first.count) cases natively: \(skipped)")
+    }
+
+    /// Clicks a trigger, waits for what it opens, then presses Escape and waits for focus to come back to it.
+    private func focusByOpeningAndClosing(_ trigger: XCUIElement, open: () -> Bool) -> Bool {
+        guard trigger.waitForExistence(timeout: 5) else { return false }
+        trigger.click()
+        let openDeadline = Date().addingTimeInterval(3)
+        while !open() && Date() < openDeadline { usleep(50_000) }
+        app.typeKey(.escape, modifierFlags: [])
+        let focusDeadline = Date().addingTimeInterval(3)
+        while (open() || !focused(trigger)) && Date() < focusDeadline { usleep(50_000) }
+        return !open() && focused(trigger)
+    }
+
+    /// Whether Tab moves focus between the harness's controls. It doesn't when the Mac's Full Keyboard Access is off,
+    /// because AppKit then leaves these views out of the key-view loop; cases that Tab onto a trigger are skipped and
+    /// counted.
+    private func tabMovesFocus() -> Bool {
+        let before = element("harness-before")
+        before.click()
+        let deadline = Date().addingTimeInterval(2)
+        while !focused(before) && Date() < deadline { usleep(50_000) }
+        guard focused(before) else { return false }
+        app.typeKey(.tab, modifierFlags: [])
+        usleep(300_000)
+        return !focused(before)
     }
 
     private func element(_ id: String) -> XCUIElement {
@@ -575,8 +621,9 @@ final class ContractHarnessUITests: XCTestCase {
         }
     }
 
+    /// Whether the control has keyboard focus; a missing control has none (reading it would end the whole test).
     private func focused(_ control: XCUIElement) -> Bool {
-        (control.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+        control.exists && ((control.value(forKey: "hasKeyboardFocus") as? Bool) ?? false)
     }
 
     private func selected(_ component: String, _ control: XCUIElement) -> Bool {

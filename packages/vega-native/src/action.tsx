@@ -1,4 +1,4 @@
-import React, { useState } from "react"
+import React, { useCallback, useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
 import {
   Platform,
@@ -8,7 +8,12 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { macCursor, macFocusOutline, vegaFocusProps } from "./focus"
+import {
+  focusControl,
+  macCursor,
+  macFocusOutline,
+  vegaFocusProps,
+} from "./focus"
 import { Text, usePalette } from "./foundations"
 import {
   AnimatedPressable,
@@ -24,6 +29,8 @@ type ActionProps = Omit<PressableProps, "children" | "style"> & {
   pressFeedback?: boolean
   /** A disabled action that can still take keyboard focus, like a disabled tab: it never fires `onPress`. */
   focusableWhenDisabled?: boolean
+  /** On macOS, a press also focuses the action, as a click does on web, so the keyboard can carry on from it. */
+  focusOnPress?: boolean
   framed?: boolean
   restingBackgroundColor?: string
   style?: ViewStyle
@@ -42,6 +49,7 @@ export function Action({
   onHoverOut,
   disabled,
   focusableWhenDisabled = false,
+  focusOnPress = false,
   onPress,
   onPressIn,
   onPressOut,
@@ -63,14 +71,31 @@ export function Action({
     motion.spring
   )
   const focusTint = useMotionValue(Number(focus), motion.snap)
+  const own = useRef<View | null>(null)
+  const setRef = useCallback(
+    (node: View | null) => {
+      own.current = node
+      if (typeof ref === "function") ref(node)
+      else if (ref) (ref as React.RefObject<View | null>).current = node
+    },
+    [ref]
+  )
   return (
     <AnimatedPressable
       accessibilityRole="button"
       {...props}
       {...vegaFocusProps}
-      ref={ref}
+      ref={setRef}
       disabled={disabled && !focusableWhenDisabled}
-      onPress={disabled ? undefined : onPress}
+      onPress={
+        disabled
+          ? undefined
+          : (event) => {
+              if (focusOnPress && Platform.OS === "macos")
+                focusControl(own.current)
+              onPress?.(event)
+            }
+      }
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       onFocus={(e) => {
         setFocus(true)

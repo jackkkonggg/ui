@@ -136,6 +136,7 @@ function Check({
       accessibilityLabel={ariaLabel ?? label}
       accessibilityHint={description}
       {...activationKeyProps(kind)}
+      focusOnPress
       onPress={() => setState(pressedState(state))}
       style={{
         alignSelf: trailing ? "stretch" : "flex-start",
@@ -272,6 +273,7 @@ export function Toggle({
       disabled={disabled}
       testID={testID}
       {...activationKeyProps("toggle")}
+      focusOnPress
       onPress={() => setPressed(!pressed)}
     >
       {children}

@@ -7,7 +7,7 @@
  * AlertDialog, Tooltip and HoverCard, as far as the native hosts can play them (see `nativeOverlaySkip`); slider cases
  * cover Slider; calendar cases cover Calendar, as far as it can play them (see `nativeCalendarSkip`).
  */
-import React, { useState } from "react"
+import React, { useRef, useState } from "react"
 import {
   AlertDialog,
   Button,
@@ -46,7 +46,11 @@ import {
 } from "@jackkkonggg/vega-ui/calendar"
 import { calendarKeyCases } from "@jackkkonggg/vega-ui/calendar/contract-cases"
 import { checkboxKeyCases } from "@jackkkonggg/vega-ui/checkbox/contract-cases"
-import type { MenuKeyCase, MenuNode } from "@jackkkonggg/vega-ui/menu"
+import {
+  menuTypeaheadTimeout,
+  type MenuKeyCase,
+  type MenuNode,
+} from "@jackkkonggg/vega-ui/menu"
 import {
   menuFixtures,
   menuKeyCases,
@@ -66,7 +70,7 @@ import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
 import { tabsKeyCases } from "@jackkkonggg/vega-ui/tabs/contract-cases"
 import { toggleGroupKeyCases } from "@jackkkonggg/vega-ui/toggle-group/contract-cases"
 import { toggleKeyCases } from "@jackkkonggg/vega-ui/toggle/contract-cases"
-import { View } from "react-native"
+import { Platform, View } from "react-native"
 
 const rovingTables = {
   tabs: tabsKeyCases,
@@ -78,9 +82,39 @@ const activationTables = {
   switch: switchKeyCases,
   toggle: toggleKeyCases,
 } as const satisfies Record<string, readonly ActivationCase[]>
-const menuTables = { menu: menuKeyCases } as const
-const selectTables = { select: selectKeyCases } as const
-const sliderTables = { slider: sliderKeyCases } as const
+/**
+ * Why XCUITest can't replay a typeahead pause, or `undefined` when it can. Each typed key takes XCUITest a few tens of
+ * milliseconds, so a pause just under the 500 ms timeout can land just over it.
+ */
+export function nativeTypeaheadSkip(
+  steps: readonly (string | { wait: number } | object)[]
+): string | undefined {
+  const near = steps.some(
+    (step) =>
+      typeof step === "object" &&
+      "wait" in step &&
+      Math.abs(step.wait - menuTypeaheadTimeout) < 100
+  )
+  if (near)
+    return "a pause within 100 ms of the 500 ms typeahead timeout is finer than XCUITest's key timing"
+  return undefined
+}
+const menuTables = {
+  menu: menuKeyCases.filter((c) => !nativeTypeaheadSkip(c.keys)),
+} as const
+const selectTables = {
+  select: selectKeyCases.filter((c) => !nativeTypeaheadSkip(c.steps)),
+} as const
+/** Why native Slider can't start a slider case with a click, or `undefined` when it can. */
+export function nativeSliderSkip(c: SliderKeyCase): string | undefined {
+  const value = c.props.defaultValue
+  if (Array.isArray(value) && new Set(value).size < value.length)
+    return "stacked thumbs overlap, so a click lands on the top thumb and can't pick the case's thumb"
+  return undefined
+}
+const sliderTables = {
+  slider: sliderKeyCases.filter((c) => !nativeSliderSkip(c)),
+} as const
 
 /**
  * Why native Calendar can't play a calendar case, or `undefined` when it can. The direction doc lists these as gaps;
@@ -321,7 +355,11 @@ function SelectHost({ c }: { c: SelectKeyCase }) {
         onValueChange={setValue}
         testID="harness-select-trigger"
       />
-      <Text testID="harness-value" accessibilityLabel={value}>
+      {/* An empty label would fall back to the visible text, so "nothing selected" is published as `null`. */}
+      <Text
+        testID="harness-value"
+        accessibilityLabel={JSON.stringify(value || null)}
+      >
         {value || "None"}
       </Text>
     </View>
@@ -466,6 +504,7 @@ function Harness() {
   const p = usePalette()
   const [component, setComponent] = useState<Component>("tabs")
   const [index, setIndex] = useState(0)
+  const before = useRef<View>(null)
   const cases: readonly (
     | RovingKeyCase
     | ActivationCase
@@ -557,11 +596,19 @@ function Harness() {
       <Text testID="harness-case" accessibilityLabel={published}>
         {c.name}
       </Text>
-      {/* Menu and Select cases start with focus here: the test clicks it, then Tab moves focus to the trigger. */}
+      {/* Menu, Select and overlay cases start with focus here: the test clicks it, which focuses it (a press doesn't
+          focus a button on macOS by itself), then Tab moves focus to the trigger. */}
       {(component === "menu" ||
         component === "select" ||
         component === "overlay") && (
-        <Button testID="harness-before" variant="outline">
+        <Button
+          ref={before}
+          testID="harness-before"
+          variant="outline"
+          onPress={() => {
+            if (Platform.OS === "macos") before.current?.focus()
+          }}
+        >
           Before
         </Button>
       )}

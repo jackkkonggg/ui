@@ -496,8 +496,9 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     as it does on web. Typeahead claims only `a`–`z` and `0`–`9`.
   - Submenus open to the right in right-to-left too; the keys follow the direction, the placement doesn't.
   - `PanelMenu` keeps its own keyboard handling.
-  - The native menu tests haven't run yet. Moving between menubar menus closes one overlay and opens another, and
-    the order of focus return and first-item focus there is unverified on a real Mac.
+  - The native menu cases pass on macOS. Cases with a typeahead pause within 100 ms of the 500 ms timeout are left
+    out there (`nativeTypeaheadSkip`), because XCUITest's own key timing is coarser than that margin. Each case starts
+    by opening the first menu with a click and closing it with Escape, which leaves focus on its trigger.
 - **Option lists (rules 1, 2 and 5).**
   - The contracts are web's compound parts; native Select takes `options` and native Combobox and Command take
     `options` and `actions`, so they aren't type-checked against the contracts (decision 19).
@@ -514,7 +515,8 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     each option's label as its value (web's Combobox takes a list of strings), so a filter on the wrong field would
     pass. Native callers do have labels that differ from values.
   - Multiple selection with chips, Command pages and Select's multiple mode are outside the contracts.
-  - The native Select tests haven't run yet.
+  - The native Select cases pass on macOS, with the same typeahead-timing exception. The open list is modal and
+    hides the page from accessibility, so the test reads the value after Escape closes it.
 - **Overlays (rules 1, 2 and 5).**
   - The contracts are web's compound parts; native overlays take `trigger`, `title`, `label` and `children` data props,
     so they aren't type-checked against the contracts (decision 26), and have no `modal`, `dismissible` or controlled
@@ -526,8 +528,9 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     `apps/native-catalog/src/contract-harness.tsx` gives the reason for each case it skips: hover timing XCUITest
     can't hold, presses outside an anchored panel that native blocks, sub-100 ms boundaries, and decisions 27 and 29.
   - Native has no tooltip warm-up; at the default delay of 0 nothing differs.
-  - The native overlay tests haven't run yet. The harness now mounts `OverlayHost`, which the menu and Select cases
-    also need.
+  - The native overlay cases pass on macOS. The cases that Tab from the page onto a Tooltip or HoverCard trigger are
+    skipped at run time when the Mac's Full Keyboard Access is off, since AppKit then leaves these views out of the
+    Tab loop; Tab inside a dialog is the dialog's own key and runs either way.
 - **Disclosures, sliders and codes (rules 1, 2 and 5).**
   - The Accordion, Collapsible and InputOTP contracts are web's compound parts; native takes `items`, `title` and draws
     its own slots, so they aren't type-checked against the contracts (decision 32).
@@ -536,7 +539,8 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     selection native doesn't expose to accessibility.
   - Native Slider commits on every changing key, not on key-up (decision 36). Native InputOTP keeps a text caret
     rather than a selected slot (decision 38).
-  - The native Slider tests haven't run yet.
+  - The native Slider cases pass on macOS. The stacked-thumbs case is left out (`nativeSliderSkip`): a click lands on
+    the top thumb, so it can't pick the case's thumb.
 - **Calendars, navigation menus, carousels and panels (rules 1, 2 and 5).**
   - Native Calendar selects one date and takes `rtl`, `range` (drawn only) and an `unavailable` function; native
     Carousel takes `slides`; native Resizable takes `first` and `second` with fixed 15–85% limits and no layout
@@ -546,7 +550,7 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     Carousel, whose keys go to the row rather than a focused control, or Resizable, which publishes no layout.
   - Native NavigationMenu follows none of the contract (decision 41).
   - A Persian native calendar's Page keys still turn Persian months, which the model doesn't know.
-  - The native Calendar tests haven't run yet.
+  - The native Calendar cases pass on macOS.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
   test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
   right-to-left.
@@ -711,3 +715,8 @@ decision before more components follow.
     trigger treats any press within 500 ms of a typeahead letter as Space extending the query, and doesn't open.
     Enter is claimed as a key and always opens, as on web. Alternative: let Space open the list there, unlike web, and
     keep clicks always opening.
+46. **A press focuses single controls and calendar days on macOS.** AppKit doesn't focus a control a click presses, so
+    after clicking a native Checkbox, Switch, Toggle or calendar day the arrows and Space went nowhere. They now take
+    focus on press (`Action`'s `focusOnPress`), as RadioGroup, ToggleGroup and slider thumbs already did, and as a
+    click does in Chrome. Plain buttons are unchanged, like Safari and native AppKit. Alternative: leave focus where it
+    was, which keeps AppKit's convention but makes keyboard use after a click impossible.

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react"
+import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
 import {
   comboboxKey,
@@ -1173,6 +1173,16 @@ export function Menubar({
   const members = useRef(new Map<string, BarMember>())
   const typeaheadState = useRef<TypeaheadState | undefined>(undefined)
   const [stop, setStop] = useState(menus[0]?.label)
+  const pendingFocus = useRef<string | null>(null)
+  useLayoutEffect(() => {
+    const target = pendingFocus.current
+    if (target === null || target !== stop) return
+    pendingFocus.current = null
+    const frame = requestAnimationFrame(() =>
+      focusControl(members.current.get(target)?.anchor.current ?? null)
+    )
+    return () => cancelAnimationFrame(frame)
+  }, [stop])
   const triggers: MenubarTrigger[] = menus.map((menu) => ({
     value: menu.label,
     label: menu.label,
@@ -1214,8 +1224,9 @@ export function Menubar({
         if (!next) return
         members.current.get(from)?.close()
         setStop(next.value)
-        // Wait a frame so the closing menu's focus return lands first.
-        if (next.disabled) requestAnimationFrame(() => focusTrigger(next.value))
+        // The closing menu hands focus back to its own trigger a frame after it unmounts, so a disabled neighbour
+        // takes focus from an effect after that commit (below), which runs later.
+        if (next.disabled) pendingFocus.current = next.value
         else members.current.get(next.value)?.open("first")
       },
     }
