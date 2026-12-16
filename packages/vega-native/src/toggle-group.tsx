@@ -11,7 +11,7 @@ import {
   type ToggleGroupItemProps,
   type ToggleGroupProps,
 } from "@jackkkonggg/vega-ui/toggle-group"
-import { Platform, View, type ViewStyle } from "react-native"
+import { View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
@@ -26,7 +26,7 @@ import { joinedStyle } from "./controls"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { Text, textRuns } from "./foundations"
-import { keyboardProps } from "./keys"
+import { keyboardProps, rovingTabStop } from "./keys"
 
 type ToggleEntry = { value: string; disabled: boolean }
 type ToggleGroupState = {
@@ -167,7 +167,7 @@ export function ToggleGroupItem({
       accessibilityState={{ selected: checked }}
       disabled={blocked}
       focusableWhenDisabled
-      focusable={Platform.OS !== "macos" || value === group.stop}
+      focusable={!rovingTabStop || value === group.stop}
       active={checked}
       framed={group.variant === "outline"}
       onFocus={() => group.setStop(value)}

@@ -47,3 +47,25 @@ export const pressFocuses: boolean = false
 
 /** Whether Space and Enter reach a focused Pressable as presses, so a press may really be a key. */
 export const keysPress: boolean = false
+
+/**
+ * Whether Tab stops at one item of a roving group (radio, toggle and tab lists, a menubar) and the arrows move between
+ * them, as on web. Off where the platform moves focus itself: iOS reads every item, and a tvOS focus engine would too.
+ */
+export const rovingTabStop: boolean = false
+
+/**
+ * Whether a menu's highlight is keyboard focus: the menu opens on its first or last item and disabled items take focus,
+ * as on web. A phone's sheet menus leave focus to VoiceOver.
+ */
+export const menuFocusesItems: boolean = false
+
+/** The gesture that opens a context menu, for its trigger's accessibility hint. */
+export const contextMenuHint: string = "Long press for options"
+
+/** Props that open a context menu at the pointer from a secondary press. Phones use a long press instead. */
+export type SecondaryPressPropsFor = (
+  open: (point: { x: number; y: number }) => void
+) => object
+
+export const secondaryPressProps: SecondaryPressPropsFor = () => ({})

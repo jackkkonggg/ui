@@ -30,13 +30,7 @@ import {
   type MenuNode,
   type TypeaheadState,
 } from "@jackkkonggg/vega-ui/menu"
-import {
-  Platform,
-  ScrollView,
-  StyleSheet,
-  View,
-  type ViewStyle,
-} from "react-native"
+import { ScrollView, StyleSheet, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
@@ -58,10 +52,17 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
-import { keyboardProps } from "./keys"
+import {
+  contextMenuHint,
+  keyboardProps,
+  menuFocusesItems,
+  rovingTabStop,
+  secondaryPressProps,
+} from "./keys"
 import { ChoiceMark } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
+import { presentsAnchored } from "./overlay-presentation"
 
 /** Printable keys a macOS menu or menubar claims for typeahead. */
 export const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
@@ -232,7 +233,7 @@ export function MenubarTriggerBase({
       accessibilityLabel={label}
       accessibilityState={{ expanded: menu.open }}
       active={menu.open}
-      focusable={bar && Platform.OS === "macos" ? bar.isStop : undefined}
+      focusable={bar && rovingTabStop ? bar.isStop : undefined}
       onFocus={bar?.setStop}
       onPress={() => menu.openAt("first")}
       style={{ minHeight: 28, paddingVertical: 1, paddingHorizontal: 7 }}
@@ -261,30 +262,13 @@ export function ContextMenuTrigger({
       ref={menu.anchor}
       testID={menu.testID}
       accessibilityState={{ expanded: menu.open }}
-      accessibilityHint={
-        Platform.OS === "macos"
-          ? "Right click for options"
-          : "Long press for options"
-      }
+      accessibilityHint={contextMenuHint}
       onLongPress={() => menu.openAt("first")}
       {...keyboardProps(["ContextMenu"], () => {
         if (!disabled) menu.openAt("first")
       })}
-      {...(Platform.OS === "macos" && !disabled
-        ? {
-            onAuxClick: ({
-              nativeEvent,
-            }: {
-              nativeEvent: { button: number; clientX: number; clientY: number }
-            }) => {
-              if (nativeEvent.button !== 2) return
-              menu.openAt("first", {
-                x: nativeEvent.clientX,
-                y: nativeEvent.clientY,
-              })
-            },
-          }
-        : {})}
+      {...(!disabled &&
+        secondaryPressProps((point) => menu.openAt("first", point)))}
       style={{
         alignItems: "center",
         justifyContent: "center",
@@ -410,7 +394,8 @@ const LevelContext = createContext<LevelState | null>(null)
 const useLevel = (part: string) =>
   useRequired(LevelContext, part, "a menu's content")
 
-const desktop = Platform.OS === "macos"
+// Menus that float beside their trigger follow the pointer; a phone presents them as sheets with a Cancel button.
+const anchored = presentsAnchored(false)
 
 /**
  * One open level of a menu: the root content or a submenu. Its items register in render order, and the level runs the
@@ -469,10 +454,10 @@ function MenuLevel({
     undefined
   )
   useEffect(() => () => clearTimeout(hoverTimer.current), [])
-  // A macOS menu opens on its first or last item, disabled or not, as on web.
+  // Where the highlight is keyboard focus, a menu opens on its first or last item, disabled or not, as on web.
   const highlighted =
     active ??
-    (desktop
+    (menuFocusesItems
       ? (openFocus === "last" ? items.at(-1) : items[0])?.value
       : undefined)
   function highlight(value: string) {
@@ -533,7 +518,8 @@ function MenuLevel({
         active: highlighted,
         setActive,
         rowLaidOut(value) {
-          if (started.current || value !== highlighted || !desktop) return
+          if (started.current || value !== highlighted || !menuFocusesItems)
+            return
           started.current = true
           focusControl(viewport.nodeFor(value))
         },
@@ -570,7 +556,7 @@ function MenuLevel({
         >
           <CollectionScope collection={collection}>{children}</CollectionScope>
         </ScrollView>
-        {!desktop && (
+        {!anchored && (
           <Button variant="outline" onClick={close}>
             Cancel
           </Button>
@@ -631,7 +617,7 @@ function MenuRow({
       onLayout={row.onLayout}
       testID={level.testID && level.testID + "-item-" + text}
       disabled={disabled}
-      focusableWhenDisabled={desktop}
+      focusableWhenDisabled={menuFocusesItems}
       accessibilityLabel={text}
       accessibilityHint={destructive ? "Destructive action" : undefined}
       accessibilityRole={role}
@@ -643,13 +629,13 @@ function MenuRow({
             : undefined
       }
       style={
-        desktop
+        anchored
           ? { minHeight: 32, paddingVertical: 3, paddingHorizontal: 7, gap: 8 }
           : { gap: 8 }
       }
       active={level.active === id}
-      onHoverIn={desktop ? () => level.hoverRow(id, submenu) : undefined}
-      onHoverOut={desktop ? level.leaveRow : undefined}
+      onHoverIn={anchored ? () => level.hoverRow(id, submenu) : undefined}
+      onHoverOut={anchored ? level.leaveRow : undefined}
       onFocus={() => {
         level.setActive(id)
         level.viewport.reveal(id)

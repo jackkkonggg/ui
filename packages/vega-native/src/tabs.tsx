@@ -27,19 +27,13 @@ import {
   type TabsProps,
   type TabsTriggerProps,
 } from "@jackkkonggg/vega-ui/tabs"
-import {
-  Animated,
-  Platform,
-  ScrollView,
-  View,
-  type LayoutRectangle,
-} from "react-native"
+import { Animated, ScrollView, View, type LayoutRectangle } from "react-native"
 
 import { Action } from "./action"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
-import { keyboardProps, pressFocuses } from "./keys"
+import { keyboardProps, pressFocuses, rovingTabStop } from "./keys"
 import { motion, useReducedMotion } from "./motion"
 
 type TabsState = {
@@ -300,7 +294,7 @@ export function TabsTrigger({
       accessibilityState={{ selected }}
       disabled={disabled}
       focusableWhenDisabled
-      focusable={Platform.OS === "macos" ? value === list.stop : undefined}
+      focusable={rovingTabStop ? value === list.stop : undefined}
       testID={list.testID && list.testID + "-" + value}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}

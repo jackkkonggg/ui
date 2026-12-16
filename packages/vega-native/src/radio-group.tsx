@@ -25,7 +25,7 @@ import { useDirection } from "./direction"
 import { useFieldControl } from "./field"
 import { focusControl, invalidBorder, invalidOutline } from "./focus"
 import { usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
+import { keyboardProps, rovingTabStop } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 
@@ -141,7 +141,7 @@ export function RadioGroupItem({
       accessibilityLabel={ariaLabel ?? field.label}
       accessibilityHint={field.hint}
       accessibilityState={{ checked }}
-      focusable={Platform.OS !== "macos" || value === group.stop}
+      focusable={!rovingTabStop || value === group.stop}
       disabled={blocked}
       focusOnPress
       onPress={() => group.select(value)}

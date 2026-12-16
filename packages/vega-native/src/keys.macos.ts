@@ -1,4 +1,8 @@
-import type { KeyboardPropsFor, PressKeyFilterFor } from "./keys"
+import type {
+  KeyboardPropsFor,
+  PressKeyFilterFor,
+  SecondaryPressPropsFor,
+} from "./keys"
 
 /**
  * Claims `keys` from AppKit. It delivers only the registered combinations, so Tab always registers Shift+Tab too, and
@@ -47,3 +51,21 @@ export const pressKeyFilter: PressKeyFilterFor = (allow) => ({
 export const pressFocuses: boolean = true
 
 export const keysPress: boolean = true
+
+export const rovingTabStop: boolean = true
+
+export const menuFocusesItems: boolean = true
+
+export const contextMenuHint: string = "Right click for options"
+
+/** react-native-macos reports a right click as an auxiliary click with button 2. */
+export const secondaryPressProps: SecondaryPressPropsFor = (open) => ({
+  onAuxClick: ({
+    nativeEvent,
+  }: {
+    nativeEvent: { button: number; clientX: number; clientY: number }
+  }) => {
+    if (nativeEvent.button === 2)
+      open({ x: nativeEvent.clientX, y: nativeEvent.clientY })
+  },
+})
