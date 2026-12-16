@@ -1,9 +1,5 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
-import {
-  accordionLocked,
-  accordionToggle,
-} from "@jackkkonggg/vega-ui/accordion"
 import { carouselKey, carouselKeys } from "@jackkkonggg/vega-ui/carousel"
 import { clamp, wrap } from "@ui-sdk/core/number"
 import { Animated, I18nManager, Platform, ScrollView, View } from "react-native"
@@ -12,7 +8,6 @@ import { Action } from "./action"
 import type { Choice } from "./choices"
 import { Button } from "./controls"
 import { useDirection } from "./direction"
-import { Separator } from "./display"
 import {
   DropdownMenu,
   DropdownMenuContent,
@@ -21,141 +16,9 @@ import {
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { motion, useReducedMotion } from "./motion"
-import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
 import { OverlayBackground } from "./overlay-background"
 import { PanelMenu, type PanelMenuProps } from "./panel-menu"
 
-export function Collapsible({
-  title,
-  children,
-  disabled = false,
-  underlineOnHover = false,
-  open,
-  defaultOpen = false,
-  onOpenChange,
-}: {
-  title: string
-  disabled?: boolean
-  underlineOnHover?: boolean
-  children: React.ReactNode
-  open?: boolean
-  defaultOpen?: boolean
-  onOpenChange?: (next: boolean) => void
-}) {
-  const [local, set] = useState(defaultOpen),
-    [hovered, setHovered] = useState(false),
-    expanded = open ?? local
-  const palette = usePalette()
-  return (
-    <View>
-      <Action
-        style={{
-          minHeight: underlineOnHover ? 54 : 48,
-          paddingHorizontal: 0,
-          paddingVertical: underlineOnHover ? 16 : 12,
-          ...(underlineOnHover ? { backgroundColor: "transparent" } : {}),
-        }}
-        onHoverIn={underlineOnHover ? () => setHovered(true) : undefined}
-        onHoverOut={underlineOnHover ? () => setHovered(false) : undefined}
-        disabled={disabled}
-        // As on web, a disabled trigger keeps focus and ignores presses.
-        focusableWhenDisabled
-        accessibilityState={{ expanded }}
-        accessibilityLabel={title}
-        onPress={() => {
-          set(!expanded)
-          onOpenChange?.(!expanded)
-        }}
-      >
-        <Text
-          accessible={false}
-          type="label"
-          style={{
-            flex: 1,
-            ...(underlineOnHover
-              ? ({
-                  lineHeight: 20,
-                  textDecorationLine: hovered ? "underline" : "none",
-                } as const)
-              : {}),
-          }}
-        >
-          {title}
-        </Text>
-        <DisclosureCaret open={expanded}>
-          <Icon
-            name="caret-down"
-            color={palette["muted-foreground"]}
-            size={16}
-          />
-        </DisclosureCaret>
-      </Action>
-      <DisclosurePanel open={expanded}>
-        <View style={{ paddingBottom: 16 }}>{children}</View>
-      </DisclosurePanel>
-    </View>
-  )
-}
-/**
- * Open state follows the shared Accordion model: one item open at a time unless `multiple`, and the open item can close
- * unless `collapsible` is off, in which case its trigger reads as disabled. Disabled triggers keep focus but ignore
- * presses. Enter and Space press the focused trigger, and no other key does anything, as on web.
- */
-export function Accordion({
-  items,
-  multiple = false,
-  collapsible = true,
-  disabled = false,
-  value,
-  defaultValue = [],
-  onValueChange,
-}: {
-  items: readonly {
-    id: string
-    title: string
-    content: React.ReactNode
-    disabled?: boolean
-  }[]
-  multiple?: boolean
-  collapsible?: boolean
-  disabled?: boolean
-  value?: string[]
-  defaultValue?: readonly string[]
-  onValueChange?: (value: string[]) => void
-}) {
-  const [own, set] = useState<string[]>(() => [
-    ...(multiple ? defaultValue : defaultValue.slice(0, 1)),
-  ])
-  const open = value ?? own
-  const options = { multiple, collapsible }
-  return (
-    <View>
-      {items.map((item, index) => (
-        <View key={item.id}>
-          <Collapsible
-            title={item.title}
-            disabled={
-              disabled ||
-              item.disabled ||
-              accordionLocked(open, item.id, options)
-            }
-            underlineOnHover
-            open={open.includes(item.id)}
-            onOpenChange={() => {
-              const next = accordionToggle(open, item.id, options)
-              if (!next) return
-              if (value === undefined) set(next)
-              onValueChange?.(next)
-            }}
-          >
-            {item.content}
-          </Collapsible>
-          {index < items.length - 1 && <Separator />}
-        </View>
-      ))}
-    </View>
-  )
-}
 type NavProps = {
   label: string
   items: readonly Choice[]

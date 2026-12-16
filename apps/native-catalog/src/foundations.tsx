@@ -1,6 +1,9 @@
 import React, { useState } from "react"
 import {
   Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
   Field,
   FieldLabel,
   Input,
@@ -285,8 +288,8 @@ export function Typography() {
           The font contains 16 OpenType features. The native preview above lets
           you compare stylistic sets and digit widths.
         </Note>
-        <Accordion
-          items={[
+        <Accordion>
+          {[
             {
               id: "text",
               title: "Text features",
@@ -331,24 +334,25 @@ export function Typography() {
               title: "Character shaping",
               entries: fixtures.shapingFeatures,
             },
-          ].map(({ id, title, entries }) => ({
-            id,
-            title,
-            content: (
-              <View style={{ gap: 15 }}>
-                {entries.map((item) => (
-                  <View key={item.tag} style={{ gap: 3 }}>
-                    <Text type="label-strong">
-                      {item.name} · {item.tag}
-                    </Text>
-                    <Note>{item.description}</Note>
-                    <Text type="heading">{item.sample}</Text>
-                  </View>
-                ))}
-              </View>
-            ),
-          }))}
-        />
+          ].map(({ id, title, entries }) => (
+            <AccordionItem key={id} value={id}>
+              <AccordionTrigger>{title}</AccordionTrigger>
+              <AccordionContent>
+                <View style={{ gap: 15 }}>
+                  {entries.map((item) => (
+                    <View key={item.tag} style={{ gap: 3 }}>
+                      <Text type="label-strong">
+                        {item.name} · {item.tag}
+                      </Text>
+                      <Note>{item.description}</Note>
+                      <Text type="heading">{item.sample}</Text>
+                    </View>
+                  ))}
+                </View>
+              </AccordionContent>
+            </AccordionItem>
+          ))}
+        </Accordion>
       </View>
     </View>
   )

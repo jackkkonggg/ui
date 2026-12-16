@@ -143,6 +143,7 @@
       "files": [
         "example-viewport.tsx#useArticleTop",
         "demos/layout.tsx#DemoFrame,DemoIcon,DemoRow,Hint",
+        "demos/otp-slots.tsx#OtpSlots",
         "demos/glyphs.json#"
       ]
     },
@@ -1123,7 +1124,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-pattern"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "input-otp-four-digits": {
       "path": "demos/control-examples.tsx",
@@ -1132,7 +1135,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-four-digits"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "input-otp-controlled": {
       "path": "demos/control-examples.tsx",
@@ -1141,7 +1146,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-controlled"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "input-otp-separator": {
       "path": "demos/control-examples.tsx",
@@ -1150,7 +1157,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-separator"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "input-otp-disabled": {
       "path": "demos/control-examples.tsx",
@@ -1159,7 +1168,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-disabled"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "input-otp-invalid": {
       "path": "demos/control-examples.tsx",
@@ -1168,7 +1179,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-invalid"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "input-otp-alphanumeric": {
       "path": "demos/control-examples.tsx",
@@ -1177,7 +1190,9 @@
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-alphanumeric"
       ],
-      "files": []
+      "files": [
+        "demos/otp-slots.tsx#OtpSlots"
+      ]
     },
     "accordion-basic": {
       "path": "demos/control-examples.tsx",
@@ -2922,7 +2937,7 @@
     "chart-example": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-68",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2933,7 +2948,7 @@
     "chart-example-grid": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-68",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2944,7 +2959,7 @@
     "chart-example-axis": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-68",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2955,7 +2970,7 @@
     "chart-example-tooltip": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-68",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2966,7 +2981,7 @@
     "chart-example-legend": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-68",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2977,7 +2992,7 @@
     "chart-tooltip": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-68",
+        "imports-69",
         "gallery-data-examples.tsx/TooltipSample",
         "gallery-data-examples.tsx/tooltipSamples",
         "gallery-data-examples.tsx/TooltipSampleCard",
@@ -2991,7 +3006,7 @@
     "table-footer": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-69",
+        "imports-70",
         "gallery-data-examples.tsx/invoices",
         "gallery-data-examples.tsx/InvoiceTable",
         "gallery-data-examples.tsx/table-footer"
@@ -3003,7 +3018,7 @@
     "table-actions": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-70",
+        "imports-71",
         "gallery-data-examples.tsx/products",
         "gallery-data-examples.tsx/ProductTable",
         "gallery-data-examples.tsx/table-actions"
@@ -3016,7 +3031,7 @@
     "breadcrumb-basic": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-71",
+        "imports-72",
         "gallery-nav-examples.tsx/crumbButton",
         "gallery-nav-examples.tsx/Crumbs",
         "gallery-nav-examples.tsx/breadcrumb-basic"
@@ -3034,7 +3049,7 @@
     "breadcrumb-separator": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-71",
+        "imports-72",
         "gallery-nav-examples.tsx/crumbButton",
         "gallery-nav-examples.tsx/Crumbs",
         "gallery-nav-examples.tsx/breadcrumb-separator"
@@ -3052,7 +3067,7 @@
     "breadcrumb-dropdown": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-71",
+        "imports-72",
         "gallery-nav-examples.tsx/crumbButton",
         "gallery-nav-examples.tsx/Crumbs",
         "gallery-nav-examples.tsx/breadcrumb-dropdown"
@@ -3070,7 +3085,7 @@
     "breadcrumb-ellipsis": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-71",
+        "imports-72",
         "gallery-nav-examples.tsx/crumbButton",
         "gallery-nav-examples.tsx/Crumbs",
         "gallery-nav-examples.tsx/breadcrumb-ellipsis"
@@ -3088,7 +3103,7 @@
     "breadcrumb-link": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-71",
+        "imports-72",
         "gallery-nav-examples.tsx/crumbButton",
         "gallery-nav-examples.tsx/Crumbs",
         "gallery-nav-examples.tsx/breadcrumb-link"
@@ -3117,7 +3132,7 @@
     "pagination-icons-only": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-72",
+        "imports-73",
         "gallery-nav-examples.tsx/PageSize",
         "gallery-nav-examples.tsx/pagination-icons-only"
       ],
@@ -3152,7 +3167,7 @@
     "collapsible-basic": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-73",
+        "imports-74",
         "gallery-nav-examples.tsx/ProductDetails",
         "gallery-nav-examples.tsx/collapsible-basic"
       ],
@@ -3193,7 +3208,7 @@
     "scroll-area-horizontal-demo": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-74",
+        "imports-75",
         "gallery-nav-examples.tsx/artworks",
         "gallery-nav-examples.tsx/HorizontalArt",
         "gallery-nav-examples.tsx/scroll-area-horizontal-demo"
@@ -3205,7 +3220,7 @@
     "carousel-size": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-75",
+        "imports-76",
         "gallery-nav-examples.tsx/CarouselKind",
         "gallery-nav-examples.tsx/SlideCarousel",
         "gallery-nav-examples.tsx/carousel-size"
@@ -3217,7 +3232,7 @@
     "carousel-spacing": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-75",
+        "imports-76",
         "gallery-nav-examples.tsx/CarouselKind",
         "gallery-nav-examples.tsx/SlideCarousel",
         "gallery-nav-examples.tsx/carousel-spacing"
@@ -3229,7 +3244,7 @@
     "carousel-orientation": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-75",
+        "imports-76",
         "gallery-nav-examples.tsx/CarouselKind",
         "gallery-nav-examples.tsx/SlideCarousel",
         "gallery-nav-examples.tsx/carousel-orientation"
@@ -3241,7 +3256,7 @@
     "carousel-api": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-75",
+        "imports-76",
         "gallery-nav-examples.tsx/CarouselKind",
         "gallery-nav-examples.tsx/SlideCarousel",
         "gallery-nav-examples.tsx/carousel-api"
@@ -3253,7 +3268,7 @@
     "carousel-plugin": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-75",
+        "imports-76",
         "gallery-nav-examples.tsx/CarouselKind",
         "gallery-nav-examples.tsx/SlideCarousel",
         "gallery-nav-examples.tsx/carousel-plugin"
@@ -3265,7 +3280,7 @@
     "toggle-group-outline": {
       "path": "demos/group-examples.tsx",
       "sections": [
-        "imports-76",
+        "imports-77",
         "group-examples.tsx/positions",
         "group-examples.tsx/Positions",
         "group-examples.tsx/toggle-group-outline"
@@ -3275,7 +3290,7 @@
     "toggle-group-sizes": {
       "path": "demos/group-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-68",
         "group-examples.tsx/positions",
         "group-examples.tsx/Positions",
         "group-examples.tsx/toggle-group-sizes"
@@ -3285,7 +3300,7 @@
     "toggle-group-spacing": {
       "path": "demos/group-examples.tsx",
       "sections": [
-        "imports-76",
+        "imports-77",
         "group-examples.tsx/positions",
         "group-examples.tsx/Positions",
         "group-examples.tsx/toggle-group-spacing"
@@ -3319,7 +3334,7 @@
     "toggle-group-font-weight-selector": {
       "path": "demos/group-examples.tsx",
       "sections": [
-        "imports-77",
+        "imports-78",
         "group-examples.tsx/FontWeights",
         "group-examples.tsx/toggle-group-font-weight-selector"
       ],
@@ -3342,7 +3357,7 @@
     "alert-dialog-basic": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-78",
+        "imports-79",
         "overlay-examples.tsx/alert-dialog-basic"
       ],
       "files": [
@@ -3355,7 +3370,7 @@
     "alert-dialog-small": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-78",
+        "imports-79",
         "overlay-examples.tsx/alert-dialog-small"
       ],
       "files": [
@@ -3368,7 +3383,7 @@
     "alert-dialog-media": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-78",
+        "imports-79",
         "overlay-examples.tsx/alert-dialog-media"
       ],
       "files": [
@@ -3381,7 +3396,7 @@
     "alert-dialog-small-media": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-78",
+        "imports-79",
         "overlay-examples.tsx/alert-dialog-small-media"
       ],
       "files": [
@@ -3394,7 +3409,7 @@
     "alert-dialog-destructive": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-78",
+        "imports-79",
         "overlay-examples.tsx/alert-dialog-destructive"
       ],
       "files": [
@@ -3407,7 +3422,7 @@
     "dialog-close-button": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-79",
+        "imports-80",
         "overlay-examples.tsx/dialog-close-button"
       ],
       "files": [
@@ -3417,7 +3432,7 @@
     "dialog-no-close-button": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-79",
+        "imports-80",
         "overlay-examples.tsx/dialog-no-close-button"
       ],
       "files": [
@@ -3427,7 +3442,7 @@
     "dialog-sticky-footer": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-79",
+        "imports-80",
         "overlay-examples.tsx/dialog-sticky-footer"
       ],
       "files": [
@@ -3437,7 +3452,7 @@
     "dialog-scrollable-content": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-79",
+        "imports-80",
         "overlay-examples.tsx/dialog-scrollable-content"
       ],
       "files": [
@@ -3447,7 +3462,7 @@
     "sheet-side": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-80",
+        "imports-81",
         "overlay-examples.tsx/sheet-side"
       ],
       "files": [
@@ -3458,7 +3473,7 @@
     "sheet-no-close-button": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-81",
+        "imports-82",
         "overlay-examples.tsx/sheet-no-close-button"
       ],
       "files": [
@@ -3468,7 +3483,7 @@
     "drawer-sides": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-82",
+        "imports-83",
         "overlay-examples.tsx/drawer-sides"
       ],
       "files": [
@@ -3478,7 +3493,7 @@
     "drawer-swipe-handle": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-82",
+        "imports-83",
         "overlay-examples.tsx/drawer-swipe-handle"
       ],
       "files": [
@@ -3488,7 +3503,7 @@
     "drawer-nested": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-82",
+        "imports-83",
         "overlay-examples.tsx/drawer-nested"
       ],
       "files": [
@@ -3498,7 +3513,7 @@
     "drawer-non-modal": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-82",
+        "imports-83",
         "overlay-examples.tsx/drawer-non-modal"
       ],
       "files": [
@@ -3508,7 +3523,7 @@
     "drawer-snap-points": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-82",
+        "imports-83",
         "overlay-examples.tsx/drawer-snap-points"
       ],
       "files": [
@@ -3518,7 +3533,7 @@
     "drawer-dialog": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-83",
+        "imports-84",
         "overlay-examples.tsx/drawer-dialog"
       ],
       "files": [
@@ -3528,7 +3543,7 @@
     "popover-basic": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-84",
+        "imports-85",
         "overlay-examples.tsx/popover-basic"
       ],
       "files": [
@@ -3539,7 +3554,7 @@
     "popover-alignments": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-85",
+        "imports-86",
         "overlay-examples.tsx/popover-alignments"
       ],
       "files": [
@@ -3550,7 +3565,7 @@
     "popover-form": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-84",
+        "imports-85",
         "overlay-examples.tsx/popover-form"
       ],
       "files": [
@@ -3561,7 +3576,7 @@
     "dropdown-menu-basic": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-basic"
       ],
       "files": [
@@ -3575,7 +3590,7 @@
     "dropdown-menu-submenu": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-submenu"
       ],
       "files": [
@@ -3589,7 +3604,7 @@
     "dropdown-menu-shortcuts": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-shortcuts"
       ],
       "files": [
@@ -3603,7 +3618,7 @@
     "dropdown-menu-icons": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-icons"
       ],
       "files": [
@@ -3617,7 +3632,7 @@
     "dropdown-menu-checkboxes": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-checkboxes"
       ],
       "files": [
@@ -3631,7 +3646,7 @@
     "dropdown-menu-checkboxes-icons": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-checkboxes-icons"
       ],
       "files": [
@@ -3645,7 +3660,7 @@
     "dropdown-menu-radio-group": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-radio-group"
       ],
       "files": [
@@ -3659,7 +3674,7 @@
     "dropdown-menu-radio-icons": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-radio-icons"
       ],
       "files": [
@@ -3673,7 +3688,7 @@
     "dropdown-menu-destructive": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-destructive"
       ],
       "files": [
@@ -3687,7 +3702,7 @@
     "dropdown-menu-avatar": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-avatar"
       ],
       "files": [
@@ -3701,7 +3716,7 @@
     "dropdown-menu-complex": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/dropdown-menu-complex"
       ],
       "files": [
@@ -3715,7 +3730,7 @@
     "context-menu-basic": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-basic"
       ],
       "files": [
@@ -3729,7 +3744,7 @@
     "context-menu-submenu": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-submenu"
       ],
       "files": [
@@ -3743,7 +3758,7 @@
     "context-menu-shortcuts": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-shortcuts"
       ],
       "files": [
@@ -3757,7 +3772,7 @@
     "context-menu-groups": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-groups"
       ],
       "files": [
@@ -3771,7 +3786,7 @@
     "context-menu-icons": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-icons"
       ],
       "files": [
@@ -3785,7 +3800,7 @@
     "context-menu-checkboxes": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-checkboxes"
       ],
       "files": [
@@ -3799,7 +3814,7 @@
     "context-menu-radio": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-radio"
       ],
       "files": [
@@ -3813,7 +3828,7 @@
     "context-menu-destructive": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-destructive"
       ],
       "files": [
@@ -3827,7 +3842,7 @@
     "context-menu-sides": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/context-menu-sides"
       ],
       "files": [
@@ -3841,7 +3856,7 @@
     "menubar-checkbox": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/menubar-checkbox"
       ],
       "files": [
@@ -3855,7 +3870,7 @@
     "menubar-radio": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/menubar-radio"
       ],
       "files": [
@@ -3869,7 +3884,7 @@
     "menubar-submenu": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/menubar-submenu"
       ],
       "files": [
@@ -3883,7 +3898,7 @@
     "menubar-icons": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-86",
+        "imports-87",
         "overlay-examples.tsx/menubar-icons"
       ],
       "files": [
@@ -3897,7 +3912,7 @@
     "hover-card-demo": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-87",
+        "imports-88",
         "overlay-examples.tsx/hover-card-demo"
       ],
       "files": [
@@ -3908,7 +3923,7 @@
     "hover-card-sides": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-88",
+        "imports-89",
         "overlay-examples.tsx/hover-card-sides"
       ],
       "files": [
@@ -3919,7 +3934,7 @@
     "tooltip-sides": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-88",
+        "imports-89",
         "overlay-examples.tsx/tooltip-sides"
       ],
       "files": [
@@ -3930,7 +3945,7 @@
     "tooltip-keyboard": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-89",
+        "imports-90",
         "overlay-examples.tsx/tooltip-keyboard"
       ],
       "files": [
@@ -3942,7 +3957,7 @@
     "tooltip-disabled": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-89",
+        "imports-90",
         "overlay-examples.tsx/tooltip-disabled"
       ],
       "files": [
@@ -3954,7 +3969,7 @@
     "sonner-types": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-90",
+        "imports-91",
         "overlay-examples.tsx/sonner-types"
       ],
       "files": [
@@ -3968,7 +3983,7 @@
     "sonner-description": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-90",
+        "imports-91",
         "overlay-examples.tsx/sonner-description"
       ],
       "files": [
@@ -3982,7 +3997,7 @@
     "sonner-position": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-90",
+        "imports-91",
         "overlay-examples.tsx/sonner-position"
       ],
       "files": [
@@ -3996,7 +4011,7 @@
     "toast-types": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-90",
+        "imports-91",
         "overlay-examples.tsx/toast-types"
       ],
       "files": [
@@ -4010,7 +4025,7 @@
     "toast-promise": {
       "path": "demos/overlay-examples.tsx",
       "sections": [
-        "imports-90",
+        "imports-91",
         "overlay-examples.tsx/toast-promise"
       ],
       "files": [
@@ -4024,7 +4039,7 @@
     "message-scroller-anchoring": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4053,7 +4068,7 @@
     "message-scroller-group-chat": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4082,7 +4097,7 @@
     "message-scroller-previous-context": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4111,7 +4126,7 @@
     "message-scroller-streaming": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4140,7 +4155,7 @@
     "message-scroller-opening-position": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4169,7 +4184,7 @@
     "message-scroller-load-history": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4198,7 +4213,7 @@
     "message-scroller-animation": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4227,7 +4242,7 @@
     "message-scroller-commands": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4256,7 +4271,7 @@
     "message-scroller-visibility": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4285,7 +4300,7 @@
     "message-scroller-scrollable": {
       "path": "demos/scroller-examples.tsx",
       "sections": [
-        "imports-91",
+        "imports-92",
         "scroller-examples.tsx/Kind",
         "scroller-examples.tsx/Entry",
         "scroller-examples.tsx/presets",
@@ -4314,7 +4329,7 @@
     "combobox-basic": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-basic"
       ],
       "files": [
@@ -4327,7 +4342,7 @@
     "combobox-multiple": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-multiple"
       ],
       "files": [
@@ -4340,7 +4355,7 @@
     "combobox-clear": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-clear"
       ],
       "files": [
@@ -4353,7 +4368,7 @@
     "combobox-groups": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-groups"
       ],
       "files": [
@@ -4366,7 +4381,7 @@
     "combobox-custom": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-custom"
       ],
       "files": [
@@ -4379,7 +4394,7 @@
     "combobox-invalid": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-invalid"
       ],
       "files": [
@@ -4392,7 +4407,7 @@
     "combobox-disabled": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-disabled"
       ],
       "files": [
@@ -4405,7 +4420,7 @@
     "combobox-auto-highlight": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-auto-highlight"
       ],
       "files": [
@@ -4418,7 +4433,7 @@
     "combobox-popup": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-popup"
       ],
       "files": [
@@ -4431,7 +4446,7 @@
     "combobox-input-group": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-92",
+        "imports-93",
         "search-examples.tsx/combobox-input-group"
       ],
       "files": [
@@ -4444,7 +4459,7 @@
     "command-basic": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-93",
+        "imports-94",
         "search-examples.tsx/command-basic"
       ],
       "files": [
@@ -4458,7 +4473,7 @@
     "command-shortcuts": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-93",
+        "imports-94",
         "search-examples.tsx/command-shortcuts"
       ],
       "files": [
@@ -4472,7 +4487,7 @@
     "command-groups": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-93",
+        "imports-94",
         "search-examples.tsx/command-groups"
       ],
       "files": [
@@ -4486,7 +4501,7 @@
     "command-scrollable": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-93",
+        "imports-94",
         "search-examples.tsx/command-scrollable"
       ],
       "files": [
@@ -4500,7 +4515,7 @@
     "questionnaire-multiple": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-multiple"
       ],
       "files": [
@@ -4513,7 +4528,7 @@
     "questionnaire-freeform": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-freeform"
       ],
       "files": [
@@ -4526,7 +4541,7 @@
     "questionnaire-skip": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-skip"
       ],
       "files": [
@@ -4539,7 +4554,7 @@
     "questionnaire-shortcuts": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-shortcuts"
       ],
       "files": [
@@ -4552,7 +4567,7 @@
     "questionnaire-validation": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-validation"
       ],
       "files": [
@@ -4565,7 +4580,7 @@
     "questionnaire-controlled": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-controlled"
       ],
       "files": [
@@ -4578,7 +4593,7 @@
     "questionnaire-resume": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-resume"
       ],
       "files": [
@@ -4591,7 +4606,7 @@
     "questionnaire-conditional": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-conditional"
       ],
       "files": [
@@ -4604,7 +4619,7 @@
     "questionnaire-navigation-state": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-navigation-state"
       ],
       "files": [
@@ -4617,7 +4632,7 @@
     "questionnaire-progress": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-progress"
       ],
       "files": [
@@ -4630,7 +4645,7 @@
     "questionnaire-animated": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-animated"
       ],
       "files": [
@@ -4643,7 +4658,7 @@
     "questionnaire-card": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-card"
       ],
       "files": [
@@ -4656,7 +4671,7 @@
     "questionnaire-dialog": {
       "path": "demos/search-examples.tsx",
       "sections": [
-        "imports-94",
+        "imports-95",
         "search-examples.tsx/questionnaire-dialog"
       ],
       "files": [
@@ -4669,7 +4684,7 @@
     "bubble-variants": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4686,7 +4701,7 @@
     "bubble-alignment": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4703,7 +4718,7 @@
     "bubble-group-demo": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4720,7 +4735,7 @@
     "bubble-link-button": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4737,7 +4752,7 @@
     "bubble-reactions": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4754,7 +4769,7 @@
     "bubble-collapsible": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4771,7 +4786,7 @@
     "bubble-tooltip": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4788,7 +4803,7 @@
     "bubble-popover": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-95",
+        "imports-96",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/InlineMarkdown",
@@ -4805,7 +4820,7 @@
     "marker-variants": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4822,7 +4837,7 @@
     "marker-status": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4839,7 +4854,7 @@
     "marker-shimmer": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4856,7 +4871,7 @@
     "marker-separator": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4873,7 +4888,7 @@
     "marker-border": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4890,7 +4905,7 @@
     "marker-icon": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4907,7 +4922,7 @@
     "marker-link-button": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-96",
+        "imports-97",
         "thread-examples.tsx/MarkerFixture",
         "thread-examples.tsx/Notice",
         "thread-examples.tsx/MarkerExample",
@@ -4924,7 +4939,7 @@
     "attachment-image": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-97",
+        "imports-98",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/photos",
         "thread-examples.tsx/TinyAction",
@@ -4946,7 +4961,7 @@
     "attachment-states": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-97",
+        "imports-98",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/photos",
         "thread-examples.tsx/TinyAction",
@@ -4968,7 +4983,7 @@
     "attachment-group": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-97",
+        "imports-98",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/photos",
         "thread-examples.tsx/TinyAction",
@@ -4990,7 +5005,7 @@
     "message-avatar": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-98",
+        "imports-99",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/MessageFixture",
@@ -5018,7 +5033,7 @@
     "message-group": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-98",
+        "imports-99",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/MessageFixture",
@@ -5046,7 +5061,7 @@
     "message-header-footer": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-98",
+        "imports-99",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/MessageFixture",
@@ -5074,7 +5089,7 @@
     "message-actions": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-98",
+        "imports-99",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/MessageFixture",
@@ -5102,7 +5117,7 @@
     "message-attachment": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-98",
+        "imports-99",
         "thread-examples.tsx/BubbleFixture",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/MessageFixture",
@@ -5130,7 +5145,7 @@
     "attachment-sizes": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-97",
+        "imports-98",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/photos",
         "thread-examples.tsx/TinyAction",
@@ -5152,7 +5167,7 @@
     "attachment-trigger": {
       "path": "demos/thread-examples.tsx",
       "sections": [
-        "imports-97",
+        "imports-98",
         "thread-examples.tsx/FileFixture",
         "thread-examples.tsx/photos",
         "thread-examples.tsx/TinyAction",
@@ -5216,7 +5231,7 @@
     "trace-collapsible": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-99",
+        "imports-100",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5232,7 +5247,7 @@
     "trace-open": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-100",
+        "imports-101",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5249,7 +5264,7 @@
     "trace-link": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-101",
+        "imports-102",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/TraceCard",
@@ -5266,7 +5281,7 @@
     "trace-dialog": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-102",
+        "imports-103",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/TraceCard",
@@ -5284,7 +5299,7 @@
     "trace-sheet": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-103",
+        "imports-104",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/TraceCard",
@@ -5314,7 +5329,7 @@
     "trace-sources": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-101",
+        "imports-102",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/TraceCard",
@@ -5331,7 +5346,7 @@
     "trace-steps": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-104",
+        "imports-105",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5349,7 +5364,7 @@
     "trace-commit": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-105",
+        "imports-106",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5367,7 +5382,7 @@
     "trace-turn": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-106",
+        "imports-107",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5385,7 +5400,7 @@
     "trace-thinking": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-107",
+        "imports-108",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5403,7 +5418,7 @@
     "trace-tool-calls": {
       "path": "demos/trace-examples.tsx",
       "sections": [
-        "imports-107",
+        "imports-108",
         "trace-examples.tsx/Glyph",
         "trace-examples.tsx/Mark",
         "trace-examples.tsx/Log",
@@ -5501,12 +5516,12 @@
       "runs": "13a8f1a13b"
     },
     "accessory-examples.tsx/OtpForm": {
-      "code": "function OtpForm() {\n  const [code, set] = useState(\"\"),\n    [required, mark] = useState(false),\n    top = useArticleTop(),\n    p = V.usePalette()\n  const link = {\n    textDecorationLine: \"underline\" as const,\n    color: p[\"muted-foreground\"],\n  }\n  return (\n    <DemoFrame width={448}>\n      <V.Card style={{ padding: 24, gap: 20 }}>\n        <View style={{ gap: 4 }}>\n          <V.Text\n            type=\"body-strong\"\n            style={{ fontSize: 16, lineHeight: 20, fontWeight: \"500\" }}\n          >\n            Verify your login\n          </V.Text>\n          <Hint>\n            Enter the verification code we sent to your email address:{\" \"}\n            <V.Text type=\"label\">m@example.com</V.Text>.\n          </Hint>\n        </View>\n        <View style={{ gap: 8 }}>\n          <Accessory\n            action={\n              <V.Button\n                variant=\"outline\"\n                size=\"xs\"\n                onClick={() => {\n                  set(\"\")\n                  mark(false)\n                }}\n              >\n                <DemoIcon name=\"ArrowClockwise\" size={12} />\n                Resend Code\n              </V.Button>\n            }\n          >\n            <V.Text type=\"label\">Verification code</V.Text>\n          </Accessory>\n          <V.InputOTP\n            label=\"Verification code\"\n            hideLabel\n            groupSize={3}\n            size=\"lg\"\n            value={code}\n            onValueChange={set}\n            invalid={required && code.length !== 6}\n          />\n          <V.Text\n            accessibilityRole=\"link\"\n            onPress={top}\n            type=\"body-sm\"\n            style={link}\n          >\n            I no longer have access to this email address.\n          </V.Text>\n        </View>\n        <V.Button\n          style={{ alignSelf: \"stretch\" }}\n          variant=\"default\"\n          onClick={() => mark(true)}\n        >\n          Verify\n        </V.Button>\n        <V.Text type=\"body-sm\" style={{ color: p[\"muted-foreground\"] }}>\n          Having trouble signing in?{\" \"}\n          <V.Text\n            accessibilityRole=\"link\"\n            onPress={top}\n            type=\"body-sm\"\n            style={link}\n          >\n            Contact support\n          </V.Text>\n        </V.Text>\n      </V.Card>\n    </DemoFrame>\n  )\n}",
-      "runs": "9a7d4b\n2b5a2b4f2b3f2b2a8d1b2c2b\n5b8f2b4f2b2a8d1b5f2b\n4b4f2a13d3b\n4b2f2a1f1b10d2b\n2b6a5f1a2b\n24b12c8a1b\n13b18c2b\n3b\n2b6a2b\n5b10f5d1a1b3f2b\n7b7f5d1a12b2f7b2f4b\n9b5f5d1a8b1f4b\n11b6f\n12b4d1a13c\n12b5d1a13b2f14b2f14b5c3b\n11b\n29b\n12b6f1b\n11b4f1b\n71b3c1b\n13b7f4d1a7c16b6f2b\n12b4f1b\n10b4f1b\n9b5f5d1a8b1f4b\n11b9f\n12b6d1a1b\n15b8f\n16b7d1a9c\n16b4d1a4c\n16b7d1a4b2a2b\n18b3d1b2c1b\n18b4d1b5f1b\n18b\n15b\n17b9f4d1a17c4d1a1b2f4b\n27b\n16b8f1b\n13b\n11b\n13b7f4d1a7c20b6f1b\n12b9f1b\n11b10f\n12b5d1a19c\n12b9d\n12b9d1a1b1f1b\n12b4d1a4c\n12b5d1a6b\n12b13d1a5b\n12b7d1a10b2a6b7f4a1f1b\n12b\n11b6f\n12b17d1a6c\n12b7d1a5b\n12b4d1a9c\n12b5d1a6b\n11b\n58b\n12b6f1b\n10b4f1b\n9b8f\n10b5d1a14b9c3b\n10b7d1a9c\n10b7d1a4b3a4d1b4f2b\n9b\n16b\n10b8f1b\n9b7f4d1a10c5d1a12b18c5b\n37b3c1b\n11b6f\n12b17d1a6c\n12b7d1a5b\n12b4d1a9c\n12b5d1a6b\n11b\n27b\n12b6f1b\n10b6f1b\n8b6f1b\n6b9f1b\n3b\n1b"
+      "code": "function OtpForm() {\n  const [code, set] = useState(\"\"),\n    [required, mark] = useState(false),\n    top = useArticleTop(),\n    p = V.usePalette()\n  const link = {\n    textDecorationLine: \"underline\" as const,\n    color: p[\"muted-foreground\"],\n  }\n  return (\n    <DemoFrame width={448}>\n      <V.Card style={{ padding: 24, gap: 20 }}>\n        <View style={{ gap: 4 }}>\n          <V.Text\n            type=\"body-strong\"\n            style={{ fontSize: 16, lineHeight: 20, fontWeight: \"500\" }}\n          >\n            Verify your login\n          </V.Text>\n          <Hint>\n            Enter the verification code we sent to your email address:{\" \"}\n            <V.Text type=\"label\">m@example.com</V.Text>.\n          </Hint>\n        </View>\n        <View style={{ gap: 8 }}>\n          <Accessory\n            action={\n              <V.Button\n                variant=\"outline\"\n                size=\"xs\"\n                onClick={() => {\n                  set(\"\")\n                  mark(false)\n                }}\n              >\n                <DemoIcon name=\"ArrowClockwise\" size={12} />\n                Resend Code\n              </V.Button>\n            }\n          >\n            <V.Text type=\"label\">Verification code</V.Text>\n          </Accessory>\n          <V.InputOTP\n            aria-label=\"Verification code\"\n            size=\"lg\"\n            value={code}\n            onValueChange={set}\n            aria-invalid={required && code.length !== 6}\n          >\n            <OtpSlots length={6} group={3} />\n          </V.InputOTP>\n          <V.Text\n            accessibilityRole=\"link\"\n            onPress={top}\n            type=\"body-sm\"\n            style={link}\n          >\n            I no longer have access to this email address.\n          </V.Text>\n        </View>\n        <V.Button\n          style={{ alignSelf: \"stretch\" }}\n          variant=\"default\"\n          onClick={() => mark(true)}\n        >\n          Verify\n        </V.Button>\n        <V.Text type=\"body-sm\" style={{ color: p[\"muted-foreground\"] }}>\n          Having trouble signing in?{\" \"}\n          <V.Text\n            accessibilityRole=\"link\"\n            onPress={top}\n            type=\"body-sm\"\n            style={link}\n          >\n            Contact support\n          </V.Text>\n        </V.Text>\n      </V.Card>\n    </DemoFrame>\n  )\n}",
+      "runs": "9a7d4b\n2b5a2b4f2b3f2b2a8d1b2c2b\n5b8f2b4f2b2a8d1b5f2b\n4b4f2a13d3b\n4b2f2a1f1b10d2b\n2b6a5f1a2b\n24b12c8a1b\n13b18c2b\n3b\n2b6a2b\n5b10f5d1a1b3f2b\n7b7f5d1a12b2f7b2f4b\n9b5f5d1a8b1f4b\n11b6f\n12b4d1a13c\n12b5d1a13b2f14b2f14b5c3b\n11b\n29b\n12b6f1b\n11b4f1b\n71b3c1b\n13b7f4d1a7c16b6f2b\n12b4f1b\n10b4f1b\n9b5f5d1a8b1f4b\n11b9f\n12b6d1a1b\n15b8f\n16b7d1a9c\n16b4d1a4c\n16b7d1a4b2a2b\n18b3d1b2c1b\n18b4d1b5f1b\n18b\n15b\n17b9f4d1a17c4d1a1b2f4b\n27b\n16b8f1b\n13b\n11b\n13b7f4d1a7c20b6f1b\n12b9f1b\n11b10f\n12b10d1a19c\n12b4d1a4c\n12b5d1a6b\n12b13d1a5b\n12b12d1a10b2a6b7f4a1f1b\n11b\n13b9f6d1a1b1f2b5d1a1b1f4b\n12b10f1b\n11b6f\n12b17d1a6c\n12b7d1a5b\n12b4d1a9c\n12b5d1a6b\n11b\n58b\n12b6f1b\n10b4f1b\n9b8f\n10b5d1a14b9c3b\n10b7d1a9c\n10b7d1a4b3a4d1b4f2b\n9b\n16b\n10b8f1b\n9b7f4d1a10c5d1a12b18c5b\n37b3c1b\n11b6f\n12b17d1a6c\n12b7d1a5b\n12b4d1a9c\n12b5d1a6b\n11b\n27b\n12b6f1b\n10b6f1b\n8b6f1b\n6b9f1b\n3b\n1b"
     },
     "imports-5": {
-      "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, DemoIcon, DemoRow, Hint } from \"./layout\";",
-      "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a19b5a21c1b\n6a40b5a10c1b"
+      "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, DemoIcon, DemoRow, Hint } from \"./layout\";\nimport { OtpSlots } from \"./otp-slots\";",
+      "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a19b5a21c1b\n6a40b5a10c1b\n6a14b5a13c1b"
     },
     "accessory-examples.tsx/input-otp-form": {
       "code": "export const Example = OtpForm",
@@ -5953,12 +5968,12 @@
       "runs": "13a8d1a4b2a2b\n5b6f\n6b5d1a12c\n6b5d1a1b3f1b\n6b11d1a19c\n6b7d1a11b\n6b9d\n6b11d1a41c\n6b\n3b"
     },
     "control-examples.tsx/Otp": {
-      "code": "function Otp({\n  size = 6,\n  group,\n  label = \"Verification code\",\n  showLabel = false,\n  initial = \"\",\n  disabled = false,\n  invalid = false,\n  controlled = false,\n  pattern = \"digits\",\n}: {\n  size?: number\n  group?: number\n  label?: string\n  showLabel?: boolean\n  initial?: string\n  disabled?: boolean\n  invalid?: boolean\n  controlled?: boolean\n  pattern?: \"digits\" | \"alphanumeric\"\n}) {\n  const [value, set] = useState(initial)\n  return (\n    <View style={{ gap: 8 }}>\n      <V.InputOTP\n        label={label}\n        hideLabel={!showLabel}\n        groupSize={group}\n        maxLength={size}\n        value={value}\n        onValueChange={set}\n        disabled={disabled}\n        invalid={invalid}\n        pattern={pattern}\n      />\n      {controlled && (\n        <V.Text type=\"body-sm\" style={{ textAlign: \"center\" }}>\n          {value ? \"You entered: \" + value : \"Enter your one-time password.\"}\n        </V.Text>\n      )}\n    </View>\n  )\n}",
-      "runs": "9a3d2b\n2b5e2a1f1b\n2b5e1b\n2b6e2a19c1b\n2b10e2a5f1b\n2b8e2a2c1b\n2b9e2a5f1b\n2b8e2a5f1b\n2b11e2a5f1b\n2b8e2a8c1b\n1b1a2b\n2b4e3a6f\n2b5e3a6f\n2b5e3a6f\n2b9e3a7f\n2b7e3a6f\n2b8e3a7f\n2b7e3a7f\n2b10e3a7f\n2b7e3a9c2a14c\n4b\n2b5a2b5f2b3f2b2a8d9b\n2b6a2b\n5b5f5d1a8b1f4b\n7b10f\n8b5d1a7b\n8b9d1a1b1a10b\n8b9d1a7b\n8b9d1a6b\n8b5d1a7b\n8b13d1a5b\n8b8d1a10b\n8b7d1a9b\n8b7d1a9b\n8b\n18b2a2b\n9b7f4d1a10c5d1a14b8c4b\n17b2a16c1a7b2a31c1b\n10b6f1b\n8b\n6b4f1b\n3b\n1b"
+      "code": "function Otp({\n  size = 6,\n  group,\n  label = \"Verification code\",\n  showLabel = false,\n  initial = \"\",\n  disabled = false,\n  invalid = false,\n  controlled = false,\n  pattern = \"digits\",\n}: {\n  size?: number\n  group?: number\n  label?: string\n  showLabel?: boolean\n  initial?: string\n  disabled?: boolean\n  invalid?: boolean\n  controlled?: boolean\n  pattern?: \"digits\" | \"alphanumeric\"\n}) {\n  const [value, set] = useState(initial)\n  return (\n    <View style={{ gap: 8 }}>\n      <V.Field data-invalid={invalid}>\n        {showLabel && <V.FieldLabel>{label}</V.FieldLabel>}\n        <V.InputOTP\n          aria-label={showLabel ? undefined : label}\n          maxLength={size}\n          value={value}\n          onValueChange={set}\n          disabled={disabled}\n          pattern={pattern}\n        >\n          <OtpSlots length={size} group={group} />\n        </V.InputOTP>\n      </V.Field>\n      {controlled && (\n        <V.Text type=\"body-sm\" style={{ textAlign: \"center\" }}>\n          {value ? \"You entered: \" + value : \"Enter your one-time password.\"}\n        </V.Text>\n      )}\n    </View>\n  )\n}",
+      "runs": "9a3d2b\n2b5e2a1f1b\n2b5e1b\n2b6e2a19c1b\n2b10e2a5f1b\n2b8e2a2c1b\n2b9e2a5f1b\n2b8e2a5f1b\n2b11e2a5f1b\n2b8e2a8c1b\n1b1a2b\n2b4e3a6f\n2b5e3a6f\n2b5e3a6f\n2b9e3a7f\n2b7e3a6f\n2b8e3a7f\n2b7e3a7f\n2b10e3a7f\n2b7e3a9c2a14c\n4b\n2b5a2b5f2b3f2b2a8d9b\n2b6a2b\n5b5f5d1a8b1f4b\n7b8f12d1a10b\n19b2a2b12f10b12f2b\n9b10f\n10b10d1a11b2a10f1a7b\n10b9d1a6b\n10b5d1a7b\n10b13d1a5b\n10b8d1a10b\n10b7d1a9b\n9b\n11b9f6d1a7b5d1a10b\n10b10f1b\n8b7f1b\n18b2a2b\n9b7f4d1a10c5d1a14b8c4b\n17b2a16c1a7b2a31c1b\n10b6f1b\n8b\n6b4f1b\n3b\n1b"
     },
     "imports-27": {
-      "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";",
-      "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b"
+      "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { OtpSlots } from \"./otp-slots\";",
+      "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a14b5a13c1b"
     },
     "control-examples.tsx/input-otp-pattern": {
       "code": "export const Example = () => <Otp label=\"Digits Only\" showLabel />",
@@ -5989,8 +6004,8 @@
       "runs": "13a8d1a4b2a2b4f5d1a1b1f2b7d1a14c3b"
     },
     "control-examples.tsx/Accordions": {
-      "code": "function Accordions({ variant }: { variant: keyof typeof fixtures.accordion }) {\n  const p = V.usePalette(),\n    items = fixtures.accordion[variant]\n  const content = (\n    <V.Accordion\n      multiple={variant === \"multiple\"}\n      defaultValue={variant === \"disabled\" ? [] : [items[0].id]}\n      items={items.map((item) => ({\n        ...item,\n        content: (\n          <V.Text type=\"body-sm\" style={{ lineHeight: 22 }}>\n            {item.body}\n          </V.Text>\n        ),\n      }))}\n    />\n  )\n  return (\n    <DemoFrame width={384}>\n      {variant === \"card\" ? (\n        <V.Card style={{ gap: 24, padding: 24 }}>\n          <View style={{ gap: 4 }}>\n            <V.Text\n              type=\"label-strong\"\n              style={{ fontSize: 16, lineHeight: 24, letterSpacing: -0.4 }}\n            >\n              Subscription &amp; Billing\n            </V.Text>\n            <Hint>\n              Common questions about your account, plans, payments and\n              cancellations.\n            </Hint>\n          </View>\n          {content}\n        </V.Card>\n      ) : variant === \"borders\" ? (\n        <View\n          style={{\n            borderWidth: 1,\n            borderRadius: radii.lg,\n            borderColor: p.border,\n            paddingHorizontal: 16,\n          }}\n        >\n          {content}\n        </View>\n      ) : (\n        content\n      )}\n    </DemoFrame>\n  )\n}",
-      "runs": "9a10d3b7e2b1a3b7e14a24b\n2b6a2f2a1f1b10d3b\n4b6f1a28b\n2b6a8d1a2b\n5b11f\n6b8d1a9b4a10c1b\n6b12d1a9b4a11c1a4b1a8b1f6b\n6b5d1a7b3d2b4e2b2a3b\n8b3a5b\n8b7d3b\n11b7f4d1a10c5d1a15b2f4b\n23b\n12b6f1b\n10b\n10b\n6b\n3b\n2b6a2b\n5b10f5d1a1b3f2b\n15b4a7c1a2b\n9b7f5d1a8b2f11b2f4b\n11b5f5d1a8b1f4b\n13b6f\n14b4d1a14c\n14b5d1a13b2f14b2f17b1a3f3b\n13b\n27b5f8b\n14b6f1b\n13b4f1b\n70b\n28b\n14b4f1b\n12b4f1b\n19b\n10b6f1b\n8b1a9b4a10c1a2b\n9b4f\n10b5d1a2b\n25b1f1b\n35b\n34b\n31b2f1b\n12b\n9b\n19b\n10b4f1b\n8b1a2b\n15b\n8b\n6b9f1b\n3b\n1b"
+      "code": "function Accordions({ variant }: { variant: keyof typeof fixtures.accordion }) {\n  const p = V.usePalette(),\n    items = fixtures.accordion[variant]\n  const content = (\n    <V.Accordion\n      multiple={variant === \"multiple\"}\n      defaultValue={variant === \"disabled\" ? [] : [items[0].id]}\n    >\n      {items.map((item) => (\n        <V.AccordionItem\n          key={item.id}\n          value={item.id}\n          disabled={\"disabled\" in item && item.disabled}\n        >\n          <V.AccordionTrigger>{item.title}</V.AccordionTrigger>\n          <V.AccordionContent>\n            <V.Text type=\"body-sm\" style={{ lineHeight: 22 }}>\n              {item.body}\n            </V.Text>\n          </V.AccordionContent>\n        </V.AccordionItem>\n      ))}\n    </V.Accordion>\n  )\n  return (\n    <DemoFrame width={384}>\n      {variant === \"card\" ? (\n        <V.Card style={{ gap: 24, padding: 24 }}>\n          <View style={{ gap: 4 }}>\n            <V.Text\n              type=\"label-strong\"\n              style={{ fontSize: 16, lineHeight: 24, letterSpacing: -0.4 }}\n            >\n              Subscription &amp; Billing\n            </V.Text>\n            <Hint>\n              Common questions about your account, plans, payments and\n              cancellations.\n            </Hint>\n          </View>\n          {content}\n        </V.Card>\n      ) : variant === \"borders\" ? (\n        <View\n          style={{\n            borderWidth: 1,\n            borderRadius: radii.lg,\n            borderColor: p.border,\n            paddingHorizontal: 16,\n          }}\n        >\n          {content}\n        </View>\n      ) : (\n        content\n      )}\n    </DemoFrame>\n  )\n}",
+      "runs": "9a10d3b7e2b1a3b7e14a24b\n2b6a2f2a1f1b10d3b\n4b6f1a28b\n2b6a8d1a2b\n5b11f\n6b8d1a9b4a10c1b\n6b12d1a9b4a11c1a4b1a8b1f6b\n5b\n13b3d2b4e2b2a2b\n9b15f\n10b3d1a9b\n10b5d1a9b\n10b8d1a1b11c2a6b2a15b\n9b\n11b18f15b18f1b\n11b18f1b\n13b7f4d1a10c5d1a15b2f4b\n25b\n14b6f1b\n12b18f1b\n10b15f1b\n9b\n6b11f1b\n3b\n2b6a2b\n5b10f5d1a1b3f2b\n15b4a7c1a2b\n9b7f5d1a8b2f11b2f4b\n11b5f5d1a8b1f4b\n13b6f\n14b4d1a14c\n14b5d1a13b2f14b2f17b1a3f3b\n13b\n27b5f8b\n14b6f1b\n13b4f1b\n70b\n28b\n14b4f1b\n12b4f1b\n19b\n10b6f1b\n8b1a9b4a10c1a2b\n9b4f\n10b5d1a2b\n25b1f1b\n35b\n34b\n31b2f1b\n12b\n9b\n19b\n10b4f1b\n8b1a2b\n15b\n8b\n6b9f1b\n3b\n1b"
     },
     "imports-28": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport fixtures from \"./control-fixtures.json\";\nimport { DemoFrame, Hint } from \"./layout\";",
@@ -7044,6 +7059,10 @@
       "code": "const series = [\n  { key: \"desktop\", label: \"Desktop\", color: \"#2563eb\" },\n  { key: \"mobile\", label: \"Mobile\", color: \"#60a5fa\" },\n]",
       "runs": "6a7f1a2b\n9b9c9b9c9b9c3b\n9b8c9b8c9b9c3b\n1b"
     },
+    "imports-68": {
+      "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";",
+      "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b"
+    },
     "gallery-data-examples.tsx/chart-example": {
       "code": "export const Example = () => <IntroChart />",
       "runs": "13a8d1a4b2a2b10f3b"
@@ -7088,7 +7107,7 @@
       "code": "function TooltipSampleCard({ sample }: { sample: TooltipSample }) {\n  const p = V.usePalette(),\n    nest = sample.indicator === \"line\"\n  const label = sample.label && (\n    <V.Text type=\"label\" style={{ fontSize: 12, lineHeight: 16 }}>\n      {sample.label}\n    </V.Text>\n  )\n  return (\n    <View\n      style={{\n        width: sample.width,\n        paddingHorizontal: 10,\n        paddingVertical: 6,\n        borderRadius: radii.lg,\n        backgroundColor: p.background,\n        borderWidth: 1,\n        borderColor: p.border,\n        gap: 6,\n        shadowColor: \"#000\",\n        shadowOpacity: 0.14,\n        shadowRadius: 8,\n        shadowOffset: { width: 0, height: 3 },\n      }}\n    >\n      {!nest && label}\n      {sample.values.map(([name, value, index]) => {\n        const color = p[(\"chart-\" + index) as \"chart-1\"]\n        return (\n          <View\n            key={name}\n            style={{\n              flexDirection: \"row\",\n              alignItems: sample.indicator === \"dot\" ? \"center\" : \"stretch\",\n              gap: 8,\n            }}\n          >\n            <View\n              style={\n                sample.indicator === \"dashed\"\n                  ? {\n                      width: 2,\n                      borderStyle: \"dashed\",\n                      borderLeftWidth: 2,\n                      borderColor: color,\n                    }\n                  : {\n                      width: nest ? 4 : 10,\n                      height: nest ? undefined : 10,\n                      borderRadius: 2,\n                      backgroundColor: color,\n                    }\n              }\n            />\n            <View style={{ flex: 1, gap: nest ? 4 : 0 }}>\n              {nest && label}\n              <View\n                style={{\n                  flexDirection: \"row\",\n                  alignItems: \"center\",\n                  justifyContent: \"space-between\",\n                }}\n              >\n                <V.Text type=\"caption\" style={{ color: p[\"muted-foreground\"] }}>\n                  {name}\n                </V.Text>\n                <V.Text type=\"metadata\" style={{ fontSize: 12 }}>\n                  {value.toLocaleString(\"en-US\")}\n                </V.Text>\n              </View>\n            </View>\n          </View>\n        )\n      })}\n    </View>\n  )\n}",
       "runs": "9a17d3b6e2b1a3b6e2a13d5b\n2b6a2f2a1f1b10d3b\n4b5f1a18b4a6c\n2b6a6f1a14b2a2b\n5b7f4d1a8c5d1a13b2f14b2f4b\n20b\n6b6f1b\n3b\n2b6a2b\n5b4f\n6b5d1a2b\n28b\n27b2f1b\n25b1f1b\n31b\n38b\n21b1f1b\n30b\n13b1f1b\n21b6c1b\n23b4f1b\n22b1f1b\n31b1f10b1f3b\n8b\n5b\n7b1a5b2a7b\n21b3d3b4e2b5e2b5e3b2a2b\n8b6a6f1a4b9c1a8b3a9c1b\n8b6a2b\n11b4f\n12b3d1a6b\n12b5d1a2b\n29b5c1b\n43b4a6c2a9c2a9c1b\n19b1f1b\n14b\n11b\n13b4f\n14b5d1a1b\n33b4a8c\n18b1a2b\n29b1f1b\n35b8c1b\n39b1f1b\n41b\n21b\n18b1a2b\n34b2a2f2a2f1b\n35b2a10f2a2f1b\n36b1f1b\n45b\n21b\n15b\n14b\n13b5f5d1a9b1f12b2a2f2a1f4b\n20b2a7b\n15b4f\n16b5d1a2b\n33b5c1b\n30b8c1b\n34b15c1b\n18b\n15b\n17b7f4d1a10c5d1a12b18c5b\n24b\n18b6f1b\n17b7f4d1a11c5d1a13b2f4b\n25b14d1b7c2b\n18b6f1b\n16b4f1b\n14b4f1b\n12b4f1b\n9b\n9b\n6b4f1b\n3b\n1b"
     },
-    "imports-68": {
+    "imports-69": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { useWindowDimensions, View, type ViewStyle } from \"react-native\";\nimport Svg, { Path } from \"react-native-svg\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a30b4a13b5a14c1b\n6a15b5a18c1b"
     },
@@ -7104,7 +7123,7 @@
       "code": "const invoices = [\n  {\n    id: \"INV001\",\n    cells: {\n      invoice: \"INV001\",\n      status: \"Paid\",\n      method: \"Credit Card\",\n      amount: \"$250.00\",\n    },\n  },\n  {\n    id: \"INV002\",\n    cells: {\n      invoice: \"INV002\",\n      status: \"Pending\",\n      method: \"PayPal\",\n      amount: \"$150.00\",\n    },\n  },\n  {\n    id: \"INV003\",\n    cells: {\n      invoice: \"INV003\",\n      status: \"Unpaid\",\n      method: \"Bank Transfer\",\n      amount: \"$350.00\",\n    },\n  },\n]",
       "runs": "6a9f1a2b\n3b\n8b8c1b\n12b\n15b8c1b\n14b6c1b\n14b13c1b\n14b9c1b\n6b\n4b\n3b\n8b8c1b\n12b\n15b8c1b\n14b9c1b\n14b8c1b\n14b9c1b\n6b\n4b\n3b\n8b8c1b\n12b\n15b8c1b\n14b8c1b\n14b15c1b\n14b9c1b\n6b\n4b\n1b"
     },
-    "imports-69": {
+    "imports-70": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { Hint } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a10b5a10c1b"
     },
@@ -7120,7 +7139,7 @@
       "code": "const products = [\n  { id: \"mouse\", cells: { name: \"Wireless Mouse\", price: \"$29.99\" } },\n  { id: \"keyboard\", cells: { name: \"Mechanical Keyboard\", price: \"$129.99\" } },\n  { id: \"hub\", cells: { name: \"USB-C Hub\", price: \"$49.99\" } },\n]",
       "runs": "6a9f1a2b\n8b7c17b16c9b8c5b\n8b10c17b21c9b9c5b\n8b5c17b11c9b8c5b\n1b"
     },
-    "imports-70": {
+    "imports-71": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a11b5a20c1b"
     },
@@ -7136,7 +7155,7 @@
       "code": "const crumbButton = {\n  minHeight: 24,\n  paddingHorizontal: 0,\n  paddingVertical: 0,\n  borderWidth: 0,\n}",
       "runs": "6a12f1a2b\n13b2f1b\n21b1f1b\n19b1f1b\n15b1f1b\n1b"
     },
-    "imports-71": {
+    "imports-72": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { home, indexOf } from \"../catalog-model\";\nimport { ExampleNavigation } from \"../example-navigation\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoRow } from \"./layout\";\nimport { DemoMenuItems } from \"./menu-items\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a19b5a18c1b\n6a23b5a23c1b\n6a19b5a21c1b\n6a11b5a20c1b\n6a13b5a10c1b\n6a19b5a14c1b"
     },
@@ -7172,7 +7191,7 @@
       "code": "function PageSize() {\n  const [size, setSize] = useState(\"25\"),\n    [page, setPage] = useState(1)\n  const showLabels = useWindowDimensions().width >= 640\n  return (\n    <DemoRow gap={16}>\n      <V.Text type=\"label\">Rows per page</V.Text>\n      <View style={{ width: 80 }}>\n        <V.Select\n          value={size}\n          onValueChange={(value) => {\n            setSize(value)\n            setPage(1)\n          }}\n        >\n          <V.SelectTrigger aria-label=\"Rows per page\">\n            <V.SelectValue />\n          </V.SelectTrigger>\n          <V.SelectContent>\n            {[\"10\", \"25\", \"50\", \"100\"]\n              .map((value) => ({\n                value,\n                label: value,\n              }))\n              .map((option) => (\n                <V.SelectItem key={option.value} value={option.value}>\n                  {option.label}\n                </V.SelectItem>\n              ))}\n          </V.SelectContent>\n        </V.Select>\n      </View>\n      <DemoRow gap={4}>\n        <V.Button\n          {...(showLabels\n            ? {\n                children: \"Previous\",\n                startIcon: <Glyph name=\"CaretLeft\" size={16} />,\n              }\n            : { size: \"icon\" as const, icon: \"caret-left\" as const })}\n          variant=\"ghost\"\n          accessibilityValue={{ text: \"Page \" + page }}\n          aria-label=\"Previous page\"\n          onClick={() => setPage((n) => Math.max(1, n - 1))}\n        />\n        <V.Button\n          {...(showLabels\n            ? {\n                children: \"Next\",\n                endIcon: <Glyph name=\"CaretRight\" size={16} />,\n              }\n            : { size: \"icon\" as const, icon: \"caret-right\" as const })}\n          variant=\"ghost\"\n          accessibilityValue={{ text: \"Page \" + page }}\n          aria-label=\"Next page\"\n          onClick={() => setPage((n) => n + 1)}\n        />\n      </DemoRow>\n    </DemoRow>\n  )\n}",
       "runs": "9a8d4b\n2b5a2b4f2b7f2b2a8d1b4c2b\n5b4f2b7f2b2a8d1b1f1b\n2b6a11f2a19d9b3a3f\n2b6a2b\n5b8f3d1a1b2f2b\n7b7f4d1a7c16b6f1b\n7b5f5d1a10b2f4b\n9b8f\n10b5d1a6b\n10b13d1a2b5e2b2a2b\n12b7d7b\n12b7d1b1f1b\n12b\n9b\n11b16f10d1a15c1b\n13b13f3b\n12b15f1b\n11b15f1b\n14b4c2b4c2b4c2b5c1b\n15b3d2b5e2b2a3b\n22b\n29b\n17b\n15b3d2b6e2b2a2b\n17b13f3d1a15b5d1a15b\n32b\n18b12f1b\n17b\n12b15f1b\n10b8f1b\n8b4f1b\n7b8f3d1a1b1f2b\n9b8f\n11b3a11b\n12b1a2b\n26b10c1b\n28b6f4d1a12c4d1a1b2f5b\n15b\n12b1a9b7c8a8b13c8a4b\n10b7d1a7c\n10b18d1a9b8c1a8b\n10b10d1a15c\n10b7d1a4b3a7d2b1e2b2a6b3d1b1f4b2a1f3b\n10b\n9b8f\n11b3a11b\n12b1a2b\n26b6c1b\n26b6f4d1a13c4d1a1b2f5b\n15b\n12b1a9b7c8a8b14c8a4b\n10b7d1a7c\n10b18d1a9b8c1a8b\n10b10d1a11c\n10b7d1a4b3a7d2b1e2b2a3b2a1f2b\n10b\n8b7f1b\n6b7f1b\n3b\n1b"
     },
-    "imports-72": {
+    "imports-73": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { useWindowDimensions, View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoRow } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a31b5a14c1b\n6a11b5a20c1b\n6a13b5a10c1b"
     },
@@ -7196,7 +7215,7 @@
       "code": "function ProductDetails() {\n  const p = V.usePalette(),\n    [open, set] = useState(false)\n  return (\n    <DemoFrame width={384}>\n      <V.Card style={{ padding: 24 }}>\n        <View\n          style={{\n            borderRadius: radii.md,\n            backgroundColor: open ? p.muted : \"transparent\",\n          }}\n        >\n          <V.Action\n            onPress={() => set(!open)}\n            accessibilityState={{ expanded: open }}\n            accessibilityLabel=\"Product details\"\n            style={{ justifyContent: \"space-between\" }}\n          >\n            <V.Text type=\"label\">Product details</V.Text>\n            <V.DisclosureCaret open={open}>\n              <Glyph name=\"CaretDown\" />\n            </V.DisclosureCaret>\n          </V.Action>\n          <V.DisclosurePanel open={open}>\n            <View style={{ padding: 10, paddingTop: 0, gap: 8 }}>\n              <V.Text type=\"body-sm\">\n                This panel can be expanded or collapsed to reveal additional\n                content.\n              </V.Text>\n              <V.Button size=\"xs\">Learn More</V.Button>\n            </View>\n          </V.DisclosurePanel>\n        </View>\n      </V.Card>\n    </DemoFrame>\n  )\n}",
       "runs": "9a14d4b\n2b6a2f2a1f1b10d3b\n5b4f2b3f2b2a8d1b5f1b\n2b6a2b\n5b10f5d1a1b3f2b\n7b7f5d1a12b2f4b\n9b4f\n10b5d1a2b\n35b\n34b1a9b2a13c1b\n12b\n9b\n11b8f\n12b7d1a4b3a3d1b1a6b\n12b18d1a20b\n12b18d1a17c\n12b5d1a19b15c3b\n11b\n13b7f4d1a7c18b6f1b\n13b18f4d1a7b\n15b6f4d1a11c3b\n14b17f1b\n12b8f1b\n11b18f4d1a7b\n13b5f5d1a12b2f14b1f7b1f4b\n15b7f4d1a9c1b\n76b\n24b\n16b6f1b\n15b9f4d1a4c13b8f1b\n14b4f1b\n12b17f1b\n10b4f1b\n8b6f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-73": {
+    "imports-74": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a11b5a20c1b\n6a15b5a10c1b"
     },
@@ -7244,7 +7263,7 @@
       "code": "const artworks = [\n  { artist: \"Ornella Binni\", image: require(\"./assets/art-ornella.jpg\") },\n  { artist: \"Tom Byrom\", image: require(\"./assets/art-tom.jpg\") },\n  { artist: \"Vladimir Malyavko\", image: require(\"./assets/art-vladimir.jpg\") },\n]",
       "runs": "6a9f1a2b\n12b15c9b7d1b26c4b\n12b11c9b7d1b22c4b\n12b19c9b7d1b27c4b\n1b"
     },
-    "imports-74": {
+    "imports-75": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { Image, ScrollView, View } from \"react-native\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a29b5a14c1b\n6a15b5a10c1b"
     },
@@ -7260,7 +7279,7 @@
       "code": "type CarouselKind = \"size\" | \"spacing\" | \"orientation\" | \"api\" | \"plugin\"",
       "runs": "5a13d2a7c2a10c2a14c2a6c2a8c"
     },
-    "imports-75": {
+    "imports-76": {
       "code": "import React, { useEffect, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { AccessibilityInfo, useWindowDimensions, View } from \"react-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
       "runs": "6a32b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a50b5a14c1b\n6a21b5a10c1b"
     },
@@ -7292,7 +7311,7 @@
       "code": "const positions = [\"Top\", \"Bottom\", \"Left\", \"Right\"]",
       "runs": "6a10f1a2b5c2b8c2b6c2b7c1b"
     },
-    "imports-76": {
+    "imports-77": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b"
     },
@@ -7324,7 +7343,7 @@
       "code": "function FontWeights() {\n  const [value, set] = useState([\"normal\"])\n  const weights = [\"300\", \"400\", \"500\", \"700\"] as const\n  return (\n    <View style={{ gap: 8, maxWidth: \"100%\" }}>\n      <V.Text type=\"label\">Font Weight</V.Text>\n      <V.ToggleGroup\n        aria-label=\"Font Weight\"\n        size=\"lg\"\n        variant=\"outline\"\n        value={value}\n        onValueChange={set}\n      >\n        {[\"Light\", \"Normal\", \"Medium\", \"Bold\"].map((label, i) => (\n          <V.ToggleGroupItem\n            key={label}\n            value={label.toLowerCase()}\n            aria-label={label}\n            style={{\n              height: 64,\n              width: 64,\n              paddingHorizontal: 0,\n              paddingVertical: 0,\n              borderRadius: 8,\n              flexDirection: \"column\",\n              gap: 1,\n            }}\n          >\n            <V.Text\n              accessible={false}\n              style={{ fontSize: 24, lineHeight: 27, fontWeight: weights[i] }}\n            >\n              Aa\n            </V.Text>\n            <V.Text accessible={false} type=\"caption\">\n              {label}\n            </V.Text>\n          </V.ToggleGroupItem>\n        ))}\n      </V.ToggleGroup>\n      <Hint>\n        Use <V.Text type=\"metadata\">font-{value[0] ?? \"normal\"}</V.Text> to set\n        the font weight.\n      </Hint>\n    </View>\n  )\n}",
       "runs": "9a11d4b\n2b5a2b5f2b3f2b2a8d2b8c2b\n2b6a8f1a2b5c2b5c2b5c2b5c2b8a\n2b6a2b\n5b5f5d1a8b1f12b6c4b\n7b7f4d1a7c14b6f1b\n7b13f\n8b10d1a13c\n8b4d1a4c\n8b7d1a9c\n8b5d1a7b\n8b13d1a5b\n7b\n10b7c2b8c2b8c2b6c2b3d2b5e2b1e2b2a2b\n11b17f\n12b3d1a7b\n12b5d1a7b11d3b\n12b10d1a7b\n12b5d1a2b\n22b2f1b\n21b2f1b\n33b1f1b\n31b1f1b\n28b1f1b\n29b8c1b\n19b1f1b\n14b\n11b\n13b6f\n14b10d1a1b5f1b\n14b5d1a13b2f14b2f27b\n13b\n16b\n14b6f1b\n13b7f10d1a1b5f2b4d1a9c1b\n21b\n14b6f1b\n12b17f1b\n11b\n8b13f1b\n7b4f1b\n13b7f4d1a10c13b1f2b3a8c3b6f8b\n24b\n8b4f1b\n6b4f1b\n3b\n1b"
     },
-    "imports-77": {
+    "imports-78": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { Hint } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a10b5a10c1b"
     },
@@ -7344,7 +7363,7 @@
       "code": "export const Example = MemberTable",
       "runs": "13a8f1a12b"
     },
-    "imports-78": {
+    "imports-79": {
       "code": "import React from \"react\";\nimport { AlertExample } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a18b5a17c1b"
     },
@@ -7368,7 +7387,7 @@
       "code": "export const Example = () => <AlertExample name=\"destructive\" />",
       "runs": "13a8d1a4b2a2b13f4d1a13c3b"
     },
-    "imports-79": {
+    "imports-80": {
       "code": "import React from \"react\";\nimport { DialogExample } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a19b5a17c1b"
     },
@@ -7388,7 +7407,7 @@
       "code": "export const Example = () => (\n    <DialogExample name=\"scrollable-content\" />\n  )",
       "runs": "13a8d1a4b2a2b\n5b14f4d1a20c3b\n3b"
     },
-    "imports-80": {
+    "imports-81": {
       "code": "import React from \"react\";\nimport { SheetSides } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a16b5a17c1b"
     },
@@ -7396,7 +7415,7 @@
       "code": "export const Example = () => <SheetSides />",
       "runs": "13a8d1a4b2a2b10f3b"
     },
-    "imports-81": {
+    "imports-82": {
       "code": "import React from \"react\";\nimport { SheetExample } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a18b5a17c1b"
     },
@@ -7404,7 +7423,7 @@
       "code": "export const Example = () => <SheetExample />",
       "runs": "13a8d1a4b2a2b12f3b"
     },
-    "imports-82": {
+    "imports-83": {
       "code": "import React from \"react\";\nimport { DrawerExample } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a19b5a17c1b"
     },
@@ -7428,7 +7447,7 @@
       "code": "export const Example = () => <DrawerExample name=\"snap-points\" />",
       "runs": "13a8d1a4b2a2b14f4d1a13c3b"
     },
-    "imports-83": {
+    "imports-84": {
       "code": "import React from \"react\";\nimport { ResponsiveDrawer } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a22b5a17c1b"
     },
@@ -7436,7 +7455,7 @@
       "code": "export const Example = () => <ResponsiveDrawer />",
       "runs": "13a8d1a4b2a2b16f3b"
     },
-    "imports-84": {
+    "imports-85": {
       "code": "import React from \"react\";\nimport { PopoverExample } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a20b5a17c1b"
     },
@@ -7444,7 +7463,7 @@
       "code": "export const Example = () => <PopoverExample />",
       "runs": "13a8d1a4b2a2b14f3b"
     },
-    "imports-85": {
+    "imports-86": {
       "code": "import React from \"react\";\nimport { Alignments } from \"./overlay-panel\";",
       "runs": "6a7b5a7c1b\n6a16b5a17c1b"
     },
@@ -7456,7 +7475,7 @@
       "code": "export const Example = () => <PopoverExample form />",
       "runs": "13a8d1a4b2a2b15f4d3b"
     },
-    "imports-86": {
+    "imports-87": {
       "code": "import React from \"react\";\nimport { MenuExample } from \"./overlay-menu\";",
       "runs": "6a7b5a7c1b\n6a17b5a16c1b"
     },
@@ -7556,7 +7575,7 @@
       "code": "export const Example = () => <MenuExample name=\"menubar-icons\" />",
       "runs": "13a8d1a4b2a2b12f4d1a15c3b"
     },
-    "imports-87": {
+    "imports-88": {
       "code": "import React from \"react\";\nimport { HoverBasic } from \"./overlay-hints\";",
       "runs": "6a7b5a7c1b\n6a16b5a17c1b"
     },
@@ -7564,7 +7583,7 @@
       "code": "export const Example = () => <HoverBasic />",
       "runs": "13a8d1a4b2a2b10f3b"
     },
-    "imports-88": {
+    "imports-89": {
       "code": "import React from \"react\";\nimport { HoverSides } from \"./overlay-hints\";",
       "runs": "6a7b5a7c1b\n6a16b5a17c1b"
     },
@@ -7576,7 +7595,7 @@
       "code": "export const Example = () => <HoverSides tooltip />",
       "runs": "13a8d1a4b2a2b11f7d3b"
     },
-    "imports-89": {
+    "imports-90": {
       "code": "import React from \"react\";\nimport { SpecialTooltip } from \"./overlay-hints\";",
       "runs": "6a7b5a7c1b\n6a20b5a17c1b"
     },
@@ -7588,7 +7607,7 @@
       "code": "export const Example = () => <SpecialTooltip disabled />",
       "runs": "13a8d1a4b2a2b15f8d3b"
     },
-    "imports-90": {
+    "imports-91": {
       "code": "import React from \"react\";\nimport { NoticeExample } from \"./overlay-notice\";",
       "runs": "6a7b5a7c1b\n6a19b5a18c1b"
     },
@@ -7672,7 +7691,7 @@
       "code": "function EmptyThread({ kind }: { kind: Kind }) {\n  const meta = fixture[kind]\n  return (\n    <View style={{ flex: 1, justifyContent: \"center\" }}>\n      <V.Empty\n        title={meta.emptyTitle}\n        description={meta.emptyDescription}\n        icon={<Glyph name=\"ChatCircleDots\" size={24} />}\n      />\n    </View>\n  )\n}",
       "runs": "9a11d3b4e2b1a3b4e2a4d5b\n2b6a5f1a14b\n2b6a2b\n5b5f5d1a9b1f18b8c4b\n7b7f\n8b5d1a17b\n8b11d1a23b\n8b4d1a2b6f4d1a17c4d1a1b2f5b\n8b\n6b4f1b\n3b\n1b"
     },
-    "imports-91": {
+    "imports-92": {
       "code": "import React, { useEffect, useLayoutEffect, useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { Animated, Easing, useWindowDimensions, View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoFrame, Hint } from \"./layout\";\nimport { DemoMenuItems } from \"./menu-items\";\nimport fixture from \"./scroller-fixtures.json\";",
       "runs": "6a57b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a49b5a14c1b\n6a11b5a20c1b\n6a21b5a10c1b\n6a19b5a14c1b\n6a9b5a26c1b"
     },
@@ -7716,7 +7735,7 @@
       "code": "export const Example = () => <TranscriptExample kind=\"scrollable\" />",
       "runs": "13a8d1a4b2a2b18f4d1a12c3b"
     },
-    "imports-92": {
+    "imports-93": {
       "code": "import React from \"react\";\nimport { ComboExample } from \"./search-pickers\";",
       "runs": "6a7b5a7c1b\n6a18b5a18c1b"
     },
@@ -7760,7 +7779,7 @@
       "code": "export const Example = () => <ComboExample name=\"input-group\" />",
       "runs": "13a8d1a4b2a2b13f4d1a13c3b"
     },
-    "imports-93": {
+    "imports-94": {
       "code": "import React from \"react\";\nimport { CommandExample } from \"./search-pickers\";",
       "runs": "6a7b5a7c1b\n6a20b5a18c1b"
     },
@@ -7780,7 +7799,7 @@
       "code": "export const Example = () => <CommandExample name=\"scrollable\" />",
       "runs": "13a8d1a4b2a2b15f4d1a12c3b"
     },
-    "imports-94": {
+    "imports-95": {
       "code": "import React from \"react\";\nimport { QuestionnaireExample } from \"./search-questionnaire\";",
       "runs": "6a7b5a7c1b\n6a26b5a24c1b"
     },
@@ -7856,7 +7875,7 @@
       "code": "function Notice({ message, clear }: { message: string; clear: () => void }) {\n  return message ? (\n    <V.Toast\n      floating\n      message={{ id: message, title: message }}\n      onDismiss={clear}\n    />\n  ) : null\n}",
       "runs": "9a6d3b7e2b5e2b1a3b7e2a6f2b5d1a4b3a4f5b\n2b6a9b1a2b\n5b7f\n6b8d\n6b7d1a33b\n6b9d1a7b\n6b\n4b2a4f\n1b"
     },
-    "imports-95": {
+    "imports-96": {
       "code": "import React, { useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";\nimport fixtures from \"./thread-fixtures.json\";",
       "runs": "6a29b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a31b5a10c1b\n6a10b5a24c1b"
     },
@@ -7900,7 +7919,7 @@
       "code": "type MarkerFixture = {\n  text: string\n  variant: string\n  icon?: string\n  vertical: boolean\n}",
       "runs": "5a14d1a2b\n2b4e2a6f\n2b7e2a6f\n2b4e3a6f\n2b8e2a7f\n1b"
     },
-    "imports-96": {
+    "imports-97": {
       "code": "import React, { useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { useArticleAnchor } from \"../example-viewport\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoFrame } from \"./layout\";\nimport fixtures from \"./thread-fixtures.json\";",
       "runs": "6a29b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a22b5a21c1b\n6a11b5a20c1b\n6a15b5a10c1b\n6a10b5a24c1b"
     },
@@ -7960,7 +7979,7 @@
       "code": "function FileRow({\n  file,\n  size = 0,\n  remove,\n  trigger = false,\n  trailingAction,\n}: {\n  file: FileFixture\n  size?: number\n  remove?: () => void\n  trigger?: boolean\n  trailingAction?: React.ReactNode\n}) {\n  const p = V.usePalette(),\n    [state, update] = useState(file.state),\n    [modal, show] = useState(false),\n    [copied, copy] = useState(false),\n    anchor = useRef<View>(null)\n  useEffect(() => {\n    if (file.state !== \"error\" || state !== \"uploading\") return\n    const timer = setTimeout(() => update(\"done\"), 1200)\n    return () => clearTimeout(timer)\n  }, [file.state, state])\n  useEffect(() => {\n    if (!copied) return\n    const timer = setTimeout(() => copy(false), 1600)\n    return () => clearTimeout(timer)\n  }, [copied])\n  const edge = [40, 32, 28][size],\n    pad = [8, 6, 4][size]\n  const detail =\n    state === file.state\n      ? (file.description ?? file.meta)\n      : state === \"done\"\n        ? \"Uploaded\"\n        : \"Retrying upload…\"\n  const icon =\n    state === \"done\"\n      ? \"Check\"\n      : state === \"error\"\n        ? \"FileX\"\n        : state === \"idle\"\n          ? \"Clock\"\n          : (file.icon?.replace(/Icon$/, \"\") ?? \"FileText\")\n  const core = (\n    <>\n      <View\n        style={{\n          width: edge,\n          height: edge,\n          borderRadius: radii.md,\n          alignItems: \"center\",\n          justifyContent: \"center\",\n          backgroundColor: state === \"error\" ? p.destructive + \"1a\" : p.muted,\n          overflow: \"hidden\",\n        }}\n      >\n        {file.src ? (\n          <AttachmentImage\n            source={photos[file.name]}\n            label={file.alt}\n            dimmed={!!state && state !== \"idle\" && state !== \"done\"}\n            style={{ width: edge, height: edge }}\n          />\n        ) : state === \"uploading\" ? (\n          <V.Spinner />\n        ) : (\n          <Glyph\n            name={icon}\n            size={size === 2 ? 14 : 16}\n            color={state === \"error\" ? p.destructive : p.foreground}\n          />\n        )}\n      </View>\n      <View style={{ flexGrow: 1, flexShrink: 1, gap: 2 }}>\n        {state === \"processing\" || state === \"uploading\" ? (\n          <V.ShimmerText\n            color={p.foreground}\n            type=\"label\"\n            fontSize={size ? 12 : 14}\n          >\n            {file.name}\n          </V.ShimmerText>\n        ) : (\n          <V.Text\n            type=\"label\"\n            numberOfLines={1}\n            style={{ fontSize: size ? 12 : 14 }}\n          >\n            {file.name}\n          </V.Text>\n        )}\n        {!!detail && (\n          <V.Text\n            type=\"caption\"\n            accessibilityLiveRegion=\"polite\"\n            style={{\n              color: state === \"error\" ? p.destructive : p[\"muted-foreground\"],\n            }}\n          >\n            {detail}\n          </V.Text>\n        )}\n      </View>\n    </>\n  )\n  return (\n    <V.Card\n      style={{\n        flexDirection: \"row\",\n        alignItems: \"center\",\n        gap: [8, 10, 6][size],\n        padding: pad,\n        minHeight: edge + 2 * pad,\n        borderStyle: state === \"idle\" ? \"dashed\" : \"solid\",\n        borderColor: state === \"error\" ? p.destructive + \"4d\" : p.border,\n      }}\n    >\n      {trigger ? (\n        <V.Action\n          ref={anchor}\n          accessibilityLabel={\"Preview \" + file.name}\n          onPress={() => show(true)}\n          style={{\n            flex: 1,\n            paddingHorizontal: 0,\n            paddingVertical: 0,\n            minHeight: 0,\n          }}\n        >\n          {core}\n        </V.Action>\n      ) : (\n        core\n      )}\n      {state === \"error\" && (\n        <TinyAction\n          label=\"Retry upload\"\n          icon=\"ArrowClockwise\"\n          action={() => update(\"uploading\")}\n        />\n      )}\n      {trigger && (\n        <TinyAction\n          label={copied ? \"Link copied\" : \"Copy link\"}\n          icon={copied ? \"Check\" : \"Copy\"}\n          action={() => {\n            Clipboard.setString(researchAttachmentLink)\n            copy(true)\n          }}\n        />\n      )}\n      {remove && (\n        <TinyAction\n          icon=\"X\"\n          label={\n            state === \"uploading\" ? \"Cancel upload\" : \"Remove \" + file.name\n          }\n          action={remove}\n        />\n      )}\n      {trailingAction}\n      {modal && (\n        <ResearchSummaryPreview\n          returnFocus={anchor}\n          onDismiss={() => show(false)}\n        />\n      )}\n    </V.Card>\n  )\n}",
       "runs": "9a7d2b\n2b4e1b\n2b5e2a1f1b\n2b6e1b\n2b8e2a5f1b\n2b14e1b\n1b1a2b\n2b4e2a11d\n2b4e3a6f\n2b6d2a4b3a4f\n2b7e3a7f\n2b14e3a5d1b9d\n4b\n2b6a2f2a1f1b10d3b\n5b5f2b6f2b2a8d13b\n5b5f2b4f2b2a8d1b5f2b\n5b6f2b4f2b2a8d1b5f2b\n4b7f2a6d1b4d2b4f1b\n2b9d4b2a2b\n4b2a13b4a8c2a7b4a11c2b6a\n4b6a6f2a10d4b3a6d1b6c3b4f1b\n4b6a4b3a12d7b\n25b\n2b9d4b2a2b\n4b2a2b1a8b6a\n4b6a6f2a10d4b3a4d1b5f3b4f1b\n4b6a4b3a12d7b\n14b\n2b6a5f1a2b2f2b2f2b2f8b\n4b4f1a2b1f2b1f2b1f7b\n2b6a7f1a\n10b3a11b\n6b1a19b2a11b\n6b1a7b4a6c\n8b2a10c\n8b2a18c\n2b6a5f1a\n10b4a6c\n6b2a7c\n6b1a7b4a7c\n8b2a7c\n8b1a7b4a6c\n10b2a7c\n10b1a13b7d1b1c4i1a1c2b2c2b3a10c1b\n2b6a5d1a2b\n6b\n7b4f\n8b5d1a2b\n22b\n23b\n33b\n22b8c1b\n26b8c1b\n33b4a8c1a15b2a5c1a9b\n20b8c1b\n10b\n7b\n18b1a2b\n11b15f\n12b6d1a19b\n12b5d1a10b\n12b6d1a1b2a6b2a7b4a7c2a7b4a6c1b\n12b5d1a31b\n12b\n10b1a7b4a12c1a2b\n11b9f3b\n10b1a2b\n11b5f\n12b4d1a6b\n12b4d1a6b4a2f2a3f2a2f1b\n12b5d1a7b4a8c1a15b1a14b\n12b\n10b\n8b4f1b\n7b5f5d1a13b1f14b1f7b1f4b\n15b4a13c2a7b4a12c1a2b\n11b13f\n12b5d1a14b\n12b4d1a7c\n12b8d1a6b2a3f2a2f1b\n11b\n23b\n12b13f1b\n10b1a2b\n11b6f\n12b4d1a7c\n12b13d1a1b1f1b\n12b5d1a18b2a3f2a2f3b\n11b\n23b\n12b6f1b\n10b\n9b2a7b2a2b\n11b6f\n12b4d1a9c\n12b23d1a8c\n12b5d1a2b\n27b4a8c1a15b1a3b18c2b\n14b\n11b\n20b\n12b6f1b\n10b\n8b4f1b\n7b\n3b\n2b6a2b\n5b6f\n6b5d1a2b\n23b5c1b\n20b8c1b\n14b1f2b2f2b1f8b\n21b\n24b2a2f1a5b\n27b4a7c2a9c2a7c1b\n27b4a8c1a15b2a5c1a10b\n8b\n5b\n15b1a2b\n9b8f\n10b3d1a8b\n10b18d1a1b11c1a11b\n10b7d1a4b3a4d1b4f2b\n10b5d1a2b\n18b1f1b\n31b1f1b\n29b1f1b\n23b1f1b\n12b\n9b\n16b\n10b8f1b\n8b1a2b\n12b\n8b\n13b4a8c2a2b\n9b10f\n10b5d1a14c\n10b4d1a16c\n10b6d1a4b3a6d1b11c2b\n10b\n8b\n15b2a2b\n9b10f\n10b5d1a8b2a14c2a11c1b\n10b4d1a8b2a8c2a6c1b\n10b6d1a4b2a2b\n22b9d24b\n12b4d1b4f1b\n12b\n10b\n8b\n14b2a2b\n9b10f\n10b4d1a3c\n10b5d1a1b\n18b4a12c2a16c2a10c1a10b\n11b\n10b6d1a8b\n10b\n8b\n22b\n13b2a2b\n9b22f\n10b11d1a8b\n10b9d1a4b3a4d1b5f2b\n10b\n8b\n6b6f1b\n3b\n1b"
     },
-    "imports-97": {
+    "imports-98": {
       "code": "import React, { useEffect, useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { Clipboard, View } from \"react-native\";\nimport { researchAttachmentLink, ResearchSummaryPreview } from \"../attachment-preview\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { AttachmentImage, AttachmentPhoto } from \"./attachment-photo\";\nimport { DemoFrame } from \"./layout\";\nimport fixtures from \"./thread-fixtures.json\";",
       "runs": "6a40b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a21b5a14c1b\n6a52b5a23c1b\n6a11b5a20c1b\n6a38b5a20c1b\n6a15b5a10c1b\n6a10b5a24c1b"
     },
@@ -7992,7 +8011,7 @@
       "code": "async function saveSalesReport() {\n  const { uri } = Image.resolveAssetSource(\n    require(\"./assets/sales-dashboard.pdf\")\n  )\n  if (Platform.OS === \"macos\")\n    await NativeModules.VegaCatalogExport.saveFile(uri)\n  else await Share.share({ url: uri, title: \"sales-dashboard.pdf\" })\n}",
       "runs": "15a15d4b\n2b5a3b3f3b1a7b18d1b\n4b7d1b30c1b\n3b\n2b2a11b3f4a7c1b\n4b5a33b8d5b\n2b10a7b5d20b21c3b\n1b"
     },
-    "imports-98": {
+    "imports-99": {
       "code": "import React, { useEffect, useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { Clipboard, Image, NativeModules, Platform, Share, View } from \"react-native\";\nimport { researchAttachmentLink, ResearchSummaryPreview } from \"../attachment-preview\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { AttachmentImage, AttachmentPhoto } from \"./attachment-photo\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";\nimport fixtures from \"./thread-fixtures.json\";",
       "runs": "6a40b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a60b5a14c1b\n6a52b5a23c1b\n6a11b5a20c1b\n6a38b5a20c1b\n6a31b5a10c1b\n6a10b5a24c1b"
     },
@@ -8056,7 +8075,7 @@
       "code": "function Log({\n  children,\n  error = false,\n  diff = false,\n}: {\n  children: string\n  error?: boolean\n  diff?: boolean\n}) {\n  const p = V.usePalette()\n  return (\n    <View\n      style={{\n        gap: 0,\n        padding: 12,\n        backgroundColor: p.muted,\n        borderWidth: 1,\n        borderRadius: radii.lg,\n        borderColor: error ? p.destructive : p.border,\n      }}\n    >\n      {children.split(\"\\n\").map((line, i) => {\n        const plus = diff && line.startsWith(\"+\"),\n          minus = diff && line.startsWith(\"-\")\n        return (\n          <V.Text\n            key={i}\n            selectable\n            type=\"metadata\"\n            style={{\n              fontSize: 12,\n              lineHeight: 18,\n              color:\n                error || minus\n                  ? p.destructive\n                  : plus\n                    ? \"#16a34a\"\n                    : p.foreground,\n              backgroundColor: plus\n                ? \"#16a34a18\"\n                : minus\n                  ? p.destructive + \"18\"\n                  : \"transparent\",\n            }}\n          >\n            {line}\n          </V.Text>\n        )\n      })}\n    </View>\n  )\n}",
       "runs": "9a3d2b\n2b8e1b\n2b6e2a5f1b\n2b5e2a5f1b\n1b1a2b\n2b8e2a6f\n2b5e3a7f\n2b4e3a7f\n4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b4f\n6b5d1a2b\n13b1f1b\n17b2f1b\n33b\n21b1f1b\n31b\n27b1a15b1a10b\n8b\n5b\n16b5d1b1c2f1c2b3d2b4e2b1e2b2a2b\n8b6a5f1a6b2a6b10d1b3c2b\n10b6f1a6b2a6b10d1b3c1b\n8b6a2b\n11b6f\n12b3d1a3b\n12b10d\n12b4d1a10c\n12b5d1a2b\n24b2f1b\n26b2f1b\n20b\n22b2a6b\n18b1a14b\n18b1a5b\n20b2a9c\n20b1a14b\n35b\n16b2a11c\n16b1a6b\n18b1a15b2a4c\n18b2a13c1b\n14b\n11b\n18b\n12b6f1b\n9b\n9b\n6b4f1b\n3b\n1b"
     },
-    "imports-99": {
+    "imports-100": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoIcon } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a25b5a10c1b"
     },
@@ -8068,7 +8087,7 @@
       "code": "function OpenTrace() {\n  const [open, setOpen] = useState(false)\n  return (\n    <TraceCard>\n      <NodeVersion start />\n      <V.TraceDisclosure\n        expanded={open}\n        onExpandedChange={setOpen}\n        title=\"Ran pnpm --version\"\n        icon={<Mark name=\"Terminal\" />}\n      >\n        <Log>{\"\\u0024 pnpm --version\\n10.33.4\"}</Log>\n      </V.TraceDisclosure>\n      <V.Button size=\"sm\" variant=\"outline\" onClick={() => setOpen(!open)}>\n        {open ? \"Hide the pnpm output\" : \"Show the pnpm output\"}\n      </V.Button>\n    </TraceCard>\n  )\n}",
       "runs": "9a9d4b\n2b5a2b4f2b7f2b2a8d1b5f1b\n2b6a2b\n5b9f1b\n7b12f5d3b\n7b17f\n8b8d1a6b\n8b16d1a9b\n8b5d1a20c\n8b4d1a2b5f4d1a10c4b\n7b\n9b3f2b1c6f15c2f8c3b3f1b\n8b17f1b\n7b9f4d1a5c7d1a10c7d1a4b3a7d1b1a7b\n14b2a23c2a22c1b\n8b8f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-100": {
+    "imports-101": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoIcon } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a25b5a10c1b"
     },
@@ -8084,7 +8103,7 @@
       "code": "const sources = [\n  [\n    \"Install Astro | docs.astro.build\",\n    \"https://docs.astro.build/en/install-and-setup/\",\n  ],\n  [\"create-astro | npmjs.com\", \"https://www.npmjs.com/package/create-astro\"],\n  [\n    \"Settings: minimumReleaseAge | pnpm.io\",\n    \"https://pnpm.io/settings#minimumreleaseage\",\n  ],\n]",
       "runs": "6a8f1a2b\n3b\n4b34c1b\n4b48c1b\n4b\n3b26c2b44c2b\n3b\n4b39c1b\n4b44c1b\n4b\n1b"
     },
-    "imports-101": {
+    "imports-102": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { Linking } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, DemoIcon } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a13b5a14c1b\n6a19b5a21c1b\n6a25b5a10c1b"
     },
@@ -8100,7 +8119,7 @@
       "code": "const cacheResults = [\n  [\"Caching build outputs\", \"https://nextjs.org/docs/app/guides/caching\"],\n  [\n    \"Image optimization reference\",\n    \"https://nextjs.org/docs/app/api-reference/components/image\",\n  ],\n  [\"Deploy hooks and cache keys\", \"https://vercel.com/docs/deploy-hooks\"],\n]",
       "runs": "6a13f1a2b\n3b23c2b44c2b\n3b\n4b30c1b\n4b60c1b\n4b\n3b29c2b38c2b\n1b"
     },
-    "imports-102": {
+    "imports-103": {
       "code": "import React, { useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { Linking, View } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a29b5a7c1b\n7a2f2a3b5a26c1b\n6a19b5a14c1b\n6a19b5a21c1b\n6a31b5a10c1b"
     },
@@ -8112,7 +8131,7 @@
       "code": "const explored = [\n  \"apps/v4/lib/docs.ts\",\n  \"apps/v4/lib/components.ts\",\n  \"apps/v4/next.config.mjs\",\n  \"apps/v4/package.json\",\n]",
       "runs": "6a9f1a2b\n2b21c1b\n2b27c1b\n2b25c1b\n2b22c1b\n1b"
     },
-    "imports-103": {
+    "imports-104": {
       "code": "import React, { useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a29b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a31b5a10c1b"
     },
@@ -8132,7 +8151,7 @@
       "code": "function Steps() {\n  return (\n    <TraceCard>\n      <V.TraceDisclosure\n        title=\"Looking into the slow deploy\"\n        defaultOpen\n        status=\"running\"\n      >\n        <V.TraceDisclosure\n          title=\"Searched for the checkout build log\"\n          icon={<Mark name=\"MagnifyingGlass\" />}\n        >\n          <DemoRow style={{ justifyContent: \"flex-start\" }}>\n            <V.Badge>vercel.com</V.Badge>\n            <V.Badge>github.com</V.Badge>\n          </DemoRow>\n        </V.TraceDisclosure>\n        <TraceLink title=\"Read the last twelve deploys\" icon=\"FileText\" />\n        <V.TraceDisclosure\n          title=\"Searching for the cache key\"\n          status=\"running\"\n          icon={<Mark name=\"MagnifyingGlass\" />}\n        >\n          <Log>cache key image optimization</Log>\n        </V.TraceDisclosure>\n      </V.TraceDisclosure>\n    </TraceCard>\n  )\n}",
       "runs": "9a5d4b\n2b6a2b\n5b9f1b\n7b17f\n8b5d1a30c\n8b11d\n8b6d1a9c\n7b\n9b17f\n10b5d1a37c\n10b4d1a2b5f4d1a17c4b\n9b\n11b8f5d1a19b12c4b\n13b7f13b7f1b\n13b7f13b7f1b\n12b7f1b\n10b17f1b\n9b10f5d1a31c4d1a10c3b\n9b17f\n10b5d1a29c\n10b6d1a9c\n10b4d1a2b5f4d1a17c4b\n9b\n11b3f31b3f1b\n10b17f1b\n8b17f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-104": {
+    "imports-105": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { Linking, View } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, DemoIcon, DemoRow } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a19b5a14c1b\n6a19b5a21c1b\n6a34b5a10c1b"
     },
@@ -8148,7 +8167,7 @@
       "code": "const commitFiles = [\n  {\n    path: \"app/login/page.tsx\",\n    added: false,\n    additions: 2,\n    deletions: 2,\n    diff: `@@ -14,7 +14,7 @@ export default async function LoginPage({\n   searchParams,\n }) {\n   const { next } = await searchParams\n-  const redirectTo =\n-    next && next.startsWith(\"/\") ? next : \"/\"\n+  const redirectTo = safeRedirect(next)\n+\n   return <LoginForm redirectTo={redirectTo} />\n }`,\n  },\n  {\n    path: \"lib/auth/redirect.ts\",\n    added: true,\n    additions: 7,\n    deletions: 0,\n    diff: `@@ -0,0 +1,7 @@\n+export function safeRedirect(next: string | undefined) {\n+  if (!next || !next.startsWith(\"/\") || next.startsWith(\"//\")) {\n+    return \"/\"\n+  }\n+\n+  return next\n+}`,\n  },\n]",
       "runs": "6a12f1a2b\n3b\n10b20c1b\n11b5f1b\n15b1f1b\n15b1f1b\n10b60c\n16c\n5c\n38c\n21c\n46c\n40c\n1c\n47c\n3c1b\n4b\n3b\n10b22c1b\n11b4f1b\n15b1f1b\n15b1f1b\n10b16c\n57c\n65c\n15c\n4c\n1c\n14c\n3c1b\n4b\n1b"
     },
-    "imports-105": {
+    "imports-106": {
       "code": "import React, { useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a29b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a31b5a10c1b"
     },
@@ -8160,7 +8179,7 @@
       "code": "function Turn() {\n  return (\n    <TraceCard>\n      <V.TraceDisclosure\n        title=\"Worked for 2m 4s, 1 command failed\"\n        status=\"error\"\n        defaultOpen\n      >\n        <V.TraceDisclosure\n          title=\"Thought\"\n          description=\"12s\"\n          icon={<Mark name=\"Brain\" />}\n        >\n          <Hint>\n            I should check which package managers are installed before I\n            scaffold anything.\n          </Hint>\n        </V.TraceDisclosure>\n        <V.TraceDisclosure\n          title=\"Ran 2 commands, 1 failed\"\n          status=\"error\"\n          icon={<Mark name=\"Terminal\" error />}\n          defaultOpen\n        >\n          <V.TraceLine\n            title=\"Ran node --version\"\n            icon={<Mark name=\"Terminal\" />}\n          />\n          <V.TraceDisclosure\n            title=\"Failed to run pnpm --version\"\n            status=\"error\"\n            icon={<Mark name=\"Terminal\" error />}\n          >\n            <Log error>command not found: pnpm</Log>\n          </V.TraceDisclosure>\n        </V.TraceDisclosure>\n        <Hint>Node is installed and pnpm is not. Reading the docs config.</Hint>\n        <TraceLink title=\"Read apps/v4/lib/docs.ts\" icon=\"FileText\" />\n      </V.TraceDisclosure>\n    </TraceCard>\n  )\n}",
       "runs": "9a4d4b\n2b6a2b\n5b9f1b\n7b17f\n8b5d1a36c\n8b6d1a7c\n8b11d\n7b\n9b17f\n10b5d1a9c\n10b11d1a5c\n10b4d1a2b5f4d1a7c4b\n9b\n11b4f1b\n72b\n30b\n12b4f1b\n10b17f1b\n9b17f\n10b5d1a26c\n10b6d1a7c\n10b4d1a2b5f4d1a11c5d4b\n10b11d\n9b\n11b11f\n12b5d1a20c\n12b4d1a2b5f4d1a10c4b\n12b\n11b17f\n12b5d1a30c\n12b6d1a7c\n12b4d1a2b5f4d1a11c5d4b\n11b\n13b4f5d26b3f1b\n12b17f1b\n10b17f1b\n9b4f62b4f1b\n9b10f5d1a27c4d1a10c3b\n8b17f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-106": {
+    "imports-107": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { Linking, View } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a19b5a14c1b\n6a19b5a21c1b\n6a31b5a10c1b"
     },
@@ -8184,7 +8203,7 @@
       "code": "const slowAnswer =\n  \"Image optimization is the bottleneck. Key its cache on the lockfile and the image directory instead of the commit hash.\"",
       "runs": "6a11f1a\n2b121c"
     },
-    "imports-107": {
+    "imports-108": {
       "code": "import React, { useEffect, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a32b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a31b5a10c1b"
     },
@@ -8232,6 +8251,11 @@
       "path": "example-viewport.tsx",
       "code": "import React, { createContext, useContext, useEffect, useMemo } from \"react\"\nimport {\n  ScrollView,\n  View,\n  type NativeScrollEvent,\n  type NativeSyntheticEvent,\n} from \"react-native\"\n\ntype Boundary = (top: number, bottom: number) => void\n\nexport function useExampleViewport(scroll: React.RefObject<ScrollView | null>) {\n  const viewport = useMemo(() => {\n    const pending = new Set<Boundary>()\n    let offset = 0\n    let frame: number | undefined\n    function refresh() {\n      if (!pending.size || frame !== undefined) return\n      frame = requestAnimationFrame(() => {\n        frame = undefined\n        scroll.current\n          ?.getNativeScrollRef()\n          ?.measureInWindow((_x, top, _w, height) => {\n            if (height > 0) pending.forEach((check) => check(top, top + height))\n          })\n      })\n    }\n    return {\n      refresh,\n      reveal: (node: View | null) => {\n        if (!node) return\n        const container = scroll.current?.getNativeScrollRef()\n        container?.measureInWindow((_x, top) =>\n          node.measureInWindow((_nx, y) =>\n            scroll.current?.scrollTo({\n              y: Math.max(0, offset + y - top - 24),\n              animated: true,\n            })\n          )\n        )\n      },\n      onScroll: (event: NativeSyntheticEvent<NativeScrollEvent>) => {\n        offset = event.nativeEvent.contentOffset.y\n        refresh()\n      },\n      top: () => scroll.current?.scrollTo({ y: 0, animated: true }),\n      observe(check: Boundary) {\n        pending.add(check)\n        refresh()\n        return () => {\n          pending.delete(check)\n        }\n      },\n      dispose() {\n        if (frame !== undefined) cancelAnimationFrame(frame)\n        frame = undefined\n        pending.clear()\n      },\n    }\n  }, [scroll])\n  useEffect(() => () => viewport.dispose(), [viewport])\n  return viewport\n}\n\nexport const ExampleViewport = createContext<ReturnType<\n  typeof useExampleViewport\n> | null>(null)\n\nconst noScroll = () => {}\n\nexport function useArticleTop() {\n  return useContext(ExampleViewport)?.top ?? noScroll\n}",
       "runs": "6a58b5a7c\n6a2b\n13b\n7b\n2b4a19b\n2b4a22b\n2b5a14c\n\n5a9d1a2b3e2a6f2b6e2a6f2b3a4f\n\n16a18d1b6e2a5d1b9d1b11d2a4f4b\n2b6a9f2a7d4b2a2b\n4b6a8f6a3d1b8d3b\n4b3a8b2a1f\n4b3a6b2a7f2a9f\n4b9a7d4b\n6b2a2b1a13b2a7b4a9f2b6a\n12b2a21d4b2a2b\n14b2a9f\n22b\n12b18d2b\n12b15d2b2e2b3e2b2e2b6e2b2a2b\n12b2a9b2a1f10b7d2b5e2b3a5d10b1a9b\n12b\n8b\n5b\n4b6a2b\n14b\n6b6d3b4e2a5d2a4f2b2a2b\n8b2a2b1a6b6a\n8b6a10f1a17b18d2b\n19b15d2b2e2b3e2b2a\n15b15d2b3e2b1e2b2a\n28b8d2b\n22b3d1b1f9b1a3b1a5b2a2f2b\n24b4f1b\n14b\n11b\n9b\n8b\n6b8d3b5e2a20d1b17d3b2a2b\n15b1a34b\n8b7d2b\n8b\n6b3d5b2a17b8d6b1f12b4f4b\n6b7d1b5e2a8d3b\n16b3d7b\n8b7d2b\n8b6a4b2a2b\n18b6d7b\n9b\n8b\n6b7d4b\n8b2a8b4a9f2b20d7b\n14b2a9f\n16b5d2b\n8b\n5b\n14b\n2b9d4b2a4b2a10b7d15b\n2b6a9b\n1b\n\n13a16f1a14b1a10b1a\n2b6a19b\n4a4f1a1b4f1b\n\n6a9d1a4b2a3b\n\n16a13d4b\n2b7a10d23b2a9b\n1b"
+    },
+    "demos/otp-slots.tsx#OtpSlots": {
+      "path": "demos/otp-slots.tsx",
+      "code": "import React from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\n/** `length` slots in groups of `group`, with a separator between groups, as the gallery's code fields draw them. */\nexport function OtpSlots({\n  length,\n  group = length,\n}: {\n  length: number\n  group?: number\n}) {\n  const groups = Array.from({ length: Math.ceil(length / group) }, (_, g) =>\n    Array.from(\n      { length: Math.min(group, length - g * group) },\n      (_, i) => g * group + i\n    )\n  )\n  return groups.map((slots, g) => (\n    <React.Fragment key={g}>\n      {g > 0 && <V.InputOTPSeparator />}\n      <V.InputOTPGroup>\n        {slots.map((index) => (\n          <V.InputOTPSlot key={index} index={index} />\n        ))}\n      </V.InputOTPGroup>\n    </React.Fragment>\n  ))\n}",
+      "runs": "6a7b5a7c\n7a2f2a3b5a26c\n\n116g\n16a8d2b\n2b6e1b\n2b6e1a8b\n1b1a2b\n2b6e2a6f\n2b5e3a6f\n4b\n2b6a7f1a7b4d16b4d8b1a12b1e2b1e2b2a\n10b4d1b\n21b3d15b1a3b1a10b\n7b1e2b1e2b2a3b1a7b1a2b\n5b\n3b\n2b6a8b3d2b5e2b1e2b2a2b\n5b15f3d1a4b\n9b2a2f2a2b19f4b\n7b15f1b\n15b3d2b5e2b2a2b\n11b15f3d1a8b5d1a10b\n11b\n8b15f1b\n6b14f1b\n4b\n1b"
     },
     "demos/layout.tsx#DemoFrame,DemoRow,Hint": {
       "path": "demos/layout.tsx",

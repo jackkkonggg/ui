@@ -530,13 +530,12 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - The cases that start focus inside the content (decision 27), press a Close part or pass `modal`, `dismissible`
     or a delay are new to the native harness and haven't run on a Mac yet.
 - **Disclosures, sliders and codes (rules 1, 2 and 5).**
-  - The Accordion, Collapsible and InputOTP contracts are web's compound parts; native takes `items`, `title` and draws
-    its own slots, so they aren't type-checked against the contracts (decision 32).
+  - Native Accordion, Collapsible and InputOTP are the contracts' compound parts and pass the conformance check
+    (decision 32).
   - The native harness replays the Slider cases, skipping the disabled one, which a click can't start. It doesn't
     replay Accordion or Collapsible, since the click that focuses a header also presses it, nor InputOTP, whose slot
     selection native doesn't expose to accessibility.
-  - Native Slider commits on every changing key, not on key-up (decision 36). Native InputOTP keeps a text caret
-    rather than a selected slot (decision 38).
+  - Native InputOTP's model-driven selection (decision 38) hasn't been tried with a Mac keyboard yet.
   - The native Slider cases pass on macOS. The stacked-thumbs case is left out (`nativeSliderSkip`): a click lands on
     the top thumb, so it can't pick the case's thumb.
 - **Calendars, navigation menus, carousels and panels (rules 1, 2 and 5).**
@@ -684,10 +683,11 @@ decision before more components follow.
     moved.
 31. **Pressing a hover card's trigger.** Native pins the card open on press, since touch has no hover; on web the
     trigger is a link and pressing it navigates. Kept as native's touch presentation.
-32. **Disclosure and code parts.** The Accordion, Collapsible and InputOTP contracts are web's compound parts
-    (`AccordionItem`, `AccordionTrigger`, `CollapsibleTrigger`, `InputOTPSlot` and so on). Native keeps data props
-    (`items`, `title`) and draws its own OTP slots with `groupSize`, as with menus, option lists and overlays (decisions
-    13, 19 and 26).
+32. **Disclosure and code parts (done).** Native Accordion (`AccordionItem`, `AccordionTrigger`,
+    `AccordionContent`), Collapsible (`CollapsibleTrigger`, `CollapsibleContent`) and InputOTP (`InputOTPGroup`,
+    `InputOTPSlot`, `InputOTPSeparator`) are web's compound parts and pass the conformance check. The `items`, `title`,
+    `label`, `groupSize` and `invalid` props are gone: a label composes in a `Field`, and `aria-invalid` marks the
+    code wrong. A Collapsible trigger is its children, as on web, so a caret is the caller's.
 33. **No arrows between accordion headers.** Web has none: ui-sdk's headers are plain buttons, and the APG lists arrow
     navigation as optional. Native matches. The alternative is roving arrows, Home and End on both, which on web needs a
     wrapper around ui-sdk or an upstream change.
@@ -708,10 +708,10 @@ decision before more components follow.
     of `12a4` became `124`. Web ignores that paste whole and drops a typed character that doesn't fit. Native now
     accepts changes through the shared model (`acceptOtpText`), commits when a change fills every slot, and takes
     `maxLength` (was `length`), `letters` and regular-expression patterns.
-38. **Native code slots.** Web keeps one slot selected, so typing replaces it and Left and Right move a slot at a time.
-    Native's text field keeps a caret, so the arrows move AppKit's caret and typing inserts at it until the code is
-    full. Left unchanged until it can be tried on a Mac; the alternative is to drive the text field's `selection` from
-    the model (`otpKey`).
+38. **Native code slots (done).** The text field's selection comes from the model, as on web: focus selects the slot
+    `otpFocus` picks, typing replaces the selected slot and selects the next (`otpKey`), and on macOS the arrows, Home,
+    End, Backspace and Delete go through `otpKey` too. A change the field makes on its own, like a paste or the
+    system's code suggestion, is accepted whole or dropped by the paste rules.
 39. **Native Calendar's props.** The contract is web's: a `mode` (single, multiple or range), `value`/`defaultValue`,
     `onMonthChange`, `unavailable` as data, `readOnly` and `deselectable`. Native selects one date, requires
     `onValueChange`, draws a `range` it doesn't select, takes `unavailable` as a function and a native-only `rtl`, and

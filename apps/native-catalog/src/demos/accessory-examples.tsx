@@ -5,6 +5,7 @@ import { Clipboard, View } from "react-native"
 import { useArticleTop } from "../example-viewport"
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
 import { DemoMenuItems } from "./menu-items"
+import { OtpSlots } from "./otp-slots"
 
 function Accessory({
   children,
@@ -561,14 +562,14 @@ function OtpForm() {
             <V.Text type="label">Verification code</V.Text>
           </Accessory>
           <V.InputOTP
-            label="Verification code"
-            hideLabel
-            groupSize={3}
+            aria-label="Verification code"
             size="lg"
             value={code}
             onValueChange={set}
-            invalid={required && code.length !== 6}
-          />
+            aria-invalid={required && code.length !== 6}
+          >
+            <OtpSlots length={6} group={3} />
+          </V.InputOTP>
           <V.Text
             accessibilityRole="link"
             onPress={top}

@@ -4,10 +4,14 @@ import { View } from "react-native"
 
 import { Action } from "./action"
 import { Button } from "./controls"
+import {
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
+} from "./disclosure"
 import { Badge, Card, Item, Separator, Spinner } from "./display"
 import { Icon, Text, usePalette } from "./foundations"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
-import { Collapsible } from "./navigation"
 import { ShimmerText } from "./shimmer-text"
 
 export function Attachment({
@@ -407,10 +411,27 @@ export function Trace({
   status?: string
   children: React.ReactNode
 }) {
+  const [open, setOpen] = useState(false)
+  const p = usePalette()
   return (
     <View style={{ gap: 4 }}>
       {status && <Badge>{status}</Badge>}
-      <Collapsible title={title}>{children}</Collapsible>
+      <Collapsible open={open} onOpenChange={setOpen}>
+        <CollapsibleTrigger
+          aria-label={title}
+          style={{ minHeight: 48, paddingHorizontal: 0, paddingVertical: 12 }}
+        >
+          <Text accessible={false} type="label" style={{ flex: 1 }}>
+            {title}
+          </Text>
+          <DisclosureCaret open={open}>
+            <Icon name="caret-down" color={p["muted-foreground"]} size={16} />
+          </DisclosureCaret>
+        </CollapsibleTrigger>
+        <CollapsibleContent>
+          <View style={{ paddingBottom: 16 }}>{children}</View>
+        </CollapsibleContent>
+      </Collapsible>
     </View>
   )
 }

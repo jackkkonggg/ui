@@ -5,6 +5,7 @@ import { View } from "react-native"
 
 import fixtures from "./control-fixtures.json"
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { OtpSlots } from "./otp-slots"
 
 const fruit = ["Apple", "Banana", "Blueberry", "Grapes", "Pineapple"].map(
   (label) => ({ label, value: label.toLowerCase() })
@@ -151,17 +152,19 @@ function Otp({
   const [value, set] = useState(initial)
   return (
     <View style={{ gap: 8 }}>
-      <V.InputOTP
-        label={label}
-        hideLabel={!showLabel}
-        groupSize={group}
-        maxLength={size}
-        value={value}
-        onValueChange={set}
-        disabled={disabled}
-        invalid={invalid}
-        pattern={pattern}
-      />
+      <V.Field data-invalid={invalid}>
+        {showLabel && <V.FieldLabel>{label}</V.FieldLabel>}
+        <V.InputOTP
+          aria-label={showLabel ? undefined : label}
+          maxLength={size}
+          value={value}
+          onValueChange={set}
+          disabled={disabled}
+          pattern={pattern}
+        >
+          <OtpSlots length={size} group={group} />
+        </V.InputOTP>
+      </V.Field>
       {controlled && (
         <V.Text type="body-sm" style={{ textAlign: "center" }}>
           {value ? "You entered: " + value : "Enter your one-time password."}
@@ -177,15 +180,22 @@ function Accordions({ variant }: { variant: keyof typeof fixtures.accordion }) {
     <V.Accordion
       multiple={variant === "multiple"}
       defaultValue={variant === "disabled" ? [] : [items[0].id]}
-      items={items.map((item) => ({
-        ...item,
-        content: (
-          <V.Text type="body-sm" style={{ lineHeight: 22 }}>
-            {item.body}
-          </V.Text>
-        ),
-      }))}
-    />
+    >
+      {items.map((item) => (
+        <V.AccordionItem
+          key={item.id}
+          value={item.id}
+          disabled={"disabled" in item && item.disabled}
+        >
+          <V.AccordionTrigger>{item.title}</V.AccordionTrigger>
+          <V.AccordionContent>
+            <V.Text type="body-sm" style={{ lineHeight: 22 }}>
+              {item.body}
+            </V.Text>
+          </V.AccordionContent>
+        </V.AccordionItem>
+      ))}
+    </V.Accordion>
   )
   return (
     <DemoFrame width={384}>

@@ -134,11 +134,23 @@ function InputOtpDemo() {
   return (
     <DemoRow>
       <V.InputOTP
-        hideLabel
-        label="Verification code"
+        aria-label="Verification code"
+        maxLength={6}
         value={value}
         onValueChange={set}
-      />
+      >
+        <V.InputOTPGroup>
+          <V.InputOTPSlot index={0} />
+          <V.InputOTPSlot index={1} />
+          <V.InputOTPSlot index={2} />
+        </V.InputOTPGroup>
+        <V.InputOTPSeparator />
+        <V.InputOTPGroup>
+          <V.InputOTPSlot index={3} />
+          <V.InputOTPSlot index={4} />
+          <V.InputOTPSlot index={5} />
+        </V.InputOTPGroup>
+      </V.InputOTP>
     </DemoRow>
   )
 }
@@ -405,18 +417,18 @@ const shipping = [
 ]
 function AccordionDemo() {
   return (
-    <V.Accordion
-      defaultValue={["shipping"]}
-      items={shipping.map(([id, title, copy]) => ({
-        id,
-        title,
-        content: (
-          <V.Text type="body-sm" style={{ lineHeight: 20 }}>
-            {copy}
-          </V.Text>
-        ),
-      }))}
-    />
+    <V.Accordion defaultValue={["shipping"]}>
+      {shipping.map(([id, title, copy]) => (
+        <V.AccordionItem key={id} value={id}>
+          <V.AccordionTrigger>{title}</V.AccordionTrigger>
+          <V.AccordionContent>
+            <V.Text type="body-sm" style={{ lineHeight: 20 }}>
+              {copy}
+            </V.Text>
+          </V.AccordionContent>
+        </V.AccordionItem>
+      ))}
+    </V.Accordion>
   )
 }
 

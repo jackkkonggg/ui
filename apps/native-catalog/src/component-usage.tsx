@@ -10,15 +10,14 @@ const invoiceRows = [{ id: "inv-101", cells: { amount: "$42.00" } }]
 
 export function AccordionUsage() {
   return (
-    <V.Accordion
-      items={[
-        {
-          id: "shipping",
-          title: "When will it arrive?",
-          content: <V.Text>Within five business days.</V.Text>,
-        },
-      ]}
-    />
+    <V.Accordion>
+      <V.AccordionItem value="shipping">
+        <V.AccordionTrigger>When will it arrive?</V.AccordionTrigger>
+        <V.AccordionContent>
+          <V.Text>Within five business days.</V.Text>
+        </V.AccordionContent>
+      </V.AccordionItem>
+    </V.Accordion>
   )
 }
 export function AlertUsage() {
@@ -140,8 +139,11 @@ export function CodeBlockUsage() {
 }
 export function CollapsibleUsage() {
   return (
-    <V.Collapsible title="Shipping details">
-      <V.Text>Standard delivery takes five days.</V.Text>
+    <V.Collapsible>
+      <V.CollapsibleTrigger>Shipping details</V.CollapsibleTrigger>
+      <V.CollapsibleContent>
+        <V.Text>Standard delivery takes five days.</V.Text>
+      </V.CollapsibleContent>
     </V.Collapsible>
   )
 }
@@ -317,7 +319,17 @@ export function InputGroupUsage() {
 export function InputOTPUsage() {
   const [code, edit] = useState("")
   return (
-    <V.InputOTP label="Verification code" value={code} onValueChange={edit} />
+    <V.Field>
+      <V.FieldLabel>Verification code</V.FieldLabel>
+      <V.InputOTP maxLength={4} value={code} onValueChange={edit}>
+        <V.InputOTPGroup>
+          <V.InputOTPSlot index={0} />
+          <V.InputOTPSlot index={1} />
+          <V.InputOTPSlot index={2} />
+          <V.InputOTPSlot index={3} />
+        </V.InputOTPGroup>
+      </V.InputOTP>
+    </V.Field>
   )
 }
 export function ItemUsage() {

@@ -77,12 +77,14 @@ import type {
   ToggleGroup,
   ToggleGroupItem,
 } from "@jackkkonggg/vega-native"
+import type * as AccordionContract from "@jackkkonggg/vega-ui/accordion"
 import type * as AlertDialogContract from "@jackkkonggg/vega-ui/alert-dialog"
 import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
 import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
 import type { CheckboxProps } from "@jackkkonggg/vega-ui/checkbox"
+import type * as CollapsibleContract from "@jackkkonggg/vega-ui/collapsible"
 import type {
   ComboboxContentProps,
   ComboboxEmptyProps,
@@ -118,6 +120,7 @@ import type {
 } from "@jackkkonggg/vega-ui/field"
 import type * as HoverCardContract from "@jackkkonggg/vega-ui/hover-card"
 import type { InputProps } from "@jackkkonggg/vega-ui/input"
+import type * as InputOTPContract from "@jackkkonggg/vega-ui/input-otp"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
 import type {
@@ -547,6 +550,75 @@ export type NativeOverlaysMeetContracts = [
     Conforms<
       ComponentProps<typeof Native.HoverCardContent>,
       HoverCardContract.HoverCardContentProps
+    >
+  >,
+]
+
+export type NativeDisclosuresMeetContracts = [
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Accordion>,
+      AccordionContract.AccordionRootProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AccordionItem>,
+      AccordionContract.AccordionItemProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AccordionTrigger>,
+      AccordionContract.AccordionTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.AccordionContent>,
+      AccordionContract.AccordionContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Collapsible>,
+      CollapsibleContract.CollapsibleRootProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.CollapsibleTrigger>,
+      CollapsibleContract.CollapsibleTriggerProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.CollapsibleContent>,
+      CollapsibleContract.CollapsibleContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.InputOTP>,
+      InputOTPContract.InputOTPProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.InputOTPGroup>,
+      InputOTPContract.InputOTPGroupProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.InputOTPSlot>,
+      InputOTPContract.InputOTPSlotProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.InputOTPSeparator>,
+      InputOTPContract.InputOTPSeparatorProps
     >
   >,
 ]

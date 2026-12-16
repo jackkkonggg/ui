@@ -62,8 +62,8 @@
         "accordion"
       ],
       "usage": {
-        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function AccordionUsage() {\n  return (\n    <V.Accordion\n      items={[\n        {\n          id: \"shipping\",\n          title: \"When will it arrive?\",\n          content: <V.Text>Within five business days.</V.Text>,\n        },\n      ]}\n    />\n  )\n}",
-        "runs": "7a2c2a3b5a26d\n\n16a14e4b\n2b6a2b\n5b11c\n6b5e1a2b\n9b\n14b10d1b\n17b22d1b\n20b6c29b6c2b\n10b\n8b\n6b\n3b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function AccordionUsage() {\n  return (\n    <V.Accordion>\n      <V.AccordionItem value=\"shipping\">\n        <V.AccordionTrigger>When will it arrive?</V.AccordionTrigger>\n        <V.AccordionContent>\n          <V.Text>Within five business days.</V.Text>\n        </V.AccordionContent>\n      </V.AccordionItem>\n    </V.Accordion>\n  )\n}",
+        "runs": "7a2c2a3b5a26d\n\n16a14e4b\n2b6a2b\n5b11c1b\n7b16c5e1a10d1b\n9b18c23b18c1b\n9b18c1b\n11b6c29b6c1b\n10b18c1b\n8b15c1b\n6b11c1b\n3b\n1b"
       }
     },
     "alert": {
@@ -256,8 +256,8 @@
         "demos/glyphs.json#"
       ],
       "usage": {
-        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function CollapsibleUsage() {\n  return (\n    <V.Collapsible title=\"Shipping details\">\n      <V.Text>Standard delivery takes five days.</V.Text>\n    </V.Collapsible>\n  )\n}",
-        "runs": "7a2c2a3b5a26d\n\n16a16e4b\n2b6a2b\n5b14c5e1a18d1b\n7b6c37b6c1b\n6b13c1b\n3b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function CollapsibleUsage() {\n  return (\n    <V.Collapsible>\n      <V.CollapsibleTrigger>Shipping details</V.CollapsibleTrigger>\n      <V.CollapsibleContent>\n        <V.Text>Standard delivery takes five days.</V.Text>\n      </V.CollapsibleContent>\n    </V.Collapsible>\n  )\n}",
+        "runs": "7a2c2a3b5a26d\n\n16a16e4b\n2b6a2b\n5b13c1b\n7b20c19b20c1b\n7b20c1b\n9b6c37b6c1b\n8b20c1b\n6b13c1b\n3b\n1b"
       }
     },
     "combobox": {
@@ -431,8 +431,8 @@
         "demos/layout.tsx#DemoRow"
       ],
       "usage": {
-        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function InputOTPUsage() {\n  const [code, edit] = useState(\"\")\n  return (\n    <V.InputOTP label=\"Verification code\" value={code} onValueChange={edit} />\n  )\n}",
-        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a13e4b\n2b5a2b4c2b4c2b2a8e1b2d1b\n2b6a2b\n5b11c5e1a20d5e1a7b13e1a9b\n3b\n1b"
+        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function InputOTPUsage() {\n  const [code, edit] = useState(\"\")\n  return (\n    <V.Field>\n      <V.FieldLabel>Verification code</V.FieldLabel>\n      <V.InputOTP maxLength={4} value={code} onValueChange={edit}>\n        <V.InputOTPGroup>\n          <V.InputOTPSlot index={0} />\n          <V.InputOTPSlot index={1} />\n          <V.InputOTPSlot index={2} />\n          <V.InputOTPSlot index={3} />\n        </V.InputOTPGroup>\n      </V.InputOTP>\n    </V.Field>\n  )\n}",
+        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a13e4b\n2b5a2b4c2b4c2b2a8e1b2d1b\n2b6a2b\n5b7c1b\n7b12c20b12c1b\n7b11c9e1a1b1c2b5e1a7b13e1a7b\n9b15c1b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n10b15c1b\n8b10c1b\n6b7c1b\n3b\n1b"
       }
     },
     "item": {
@@ -810,8 +810,8 @@
   "files": {
     "accordion": {
       "path": "component-demos.tsx",
-      "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nconst shipping = [\n  [\n    \"shipping\",\n    \"What are your shipping options?\",\n    \"We offer standard (5-7 days), express (2-3 days), and overnight shipping. Free shipping on international orders.\",\n  ],\n  [\n    \"returns\",\n    \"What is your return policy?\",\n    \"Returns accepted within 30 days. Items must be unused and in original packaging. Refunds processed within 5-7 business days.\",\n  ],\n  [\n    \"support\",\n    \"How can I contact customer support?\",\n    \"Reach us via email, live chat, or phone. We respond within 24 hours during business days.\",\n  ],\n]\n\nexport function AccordionDemo() {\n  return (\n    <V.Accordion\n      defaultValue={[\"shipping\"]}\n      items={shipping.map(([id, title, copy]) => ({\n        id,\n        title,\n        content: (\n          <V.Text type=\"body-sm\" style={{ lineHeight: 20 }}>\n            {copy}\n          </V.Text>\n        ),\n      }))}\n    />\n  )\n}",
-      "runs": "7a2c2a3b5a26d\n\n6a9c1a2b\n3b\n4b10d1b\n4b33d1b\n4b114d1b\n4b\n3b\n4b9d1b\n4b29d1b\n4b126d1b\n4b\n3b\n4b9d1b\n4b37d1b\n4b91d1b\n4b\n1b\n\n16a13e4b\n2b6a2b\n5b11c\n6b12e1a2b10d2b\n6b5e1a10b3e3b2f2b5f2b4f3b2a3b\n11b\n14b\n8b7e3b\n11b7c4e1a10d5e1a15b2c4b\n18b\n12b6c1b\n10b\n10b\n6b\n3b\n1b"
+      "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nconst shipping = [\n  [\n    \"shipping\",\n    \"What are your shipping options?\",\n    \"We offer standard (5-7 days), express (2-3 days), and overnight shipping. Free shipping on international orders.\",\n  ],\n  [\n    \"returns\",\n    \"What is your return policy?\",\n    \"Returns accepted within 30 days. Items must be unused and in original packaging. Refunds processed within 5-7 business days.\",\n  ],\n  [\n    \"support\",\n    \"How can I contact customer support?\",\n    \"Reach us via email, live chat, or phone. We respond within 24 hours during business days.\",\n  ],\n]\n\nexport function AccordionDemo() {\n  return (\n    <V.Accordion defaultValue={[\"shipping\"]}>\n      {shipping.map(([id, title, copy]) => (\n        <V.AccordionItem key={id} value={id}>\n          <V.AccordionTrigger>{title}</V.AccordionTrigger>\n          <V.AccordionContent>\n            <V.Text type=\"body-sm\" style={{ lineHeight: 20 }}>\n              {copy}\n            </V.Text>\n          </V.AccordionContent>\n        </V.AccordionItem>\n      ))}\n    </V.Accordion>\n  )\n}",
+      "runs": "7a2c2a3b5a26d\n\n6a9c1a2b\n3b\n4b10d1b\n4b33d1b\n4b114d1b\n4b\n3b\n4b9d1b\n4b29d1b\n4b126d1b\n4b\n3b\n4b9d1b\n4b37d1b\n4b91d1b\n4b\n1b\n\n16a13e4b\n2b6a2b\n5b12c12e1a2b10d3b\n16b3e3b2f2b5f2b4f3b2a2b\n9b16c3e1a5b5e1a5b\n11b18c10b18c1b\n11b18c1b\n13b7c4e1a10d5e1a15b2c4b\n20b\n14b6c1b\n12b18c1b\n10b15c1b\n9b\n6b11c1b\n3b\n1b"
     },
     "alert": {
       "path": "demos/display.tsx",
@@ -1050,8 +1050,8 @@
     },
     "input-otp": {
       "path": "component-demos.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoRow } from \"./demos/layout\"\n\nexport function InputOtpDemo() {\n  const [value, set] = useState(\"123456\")\n  return (\n    <DemoRow>\n      <V.InputOTP\n        hideLabel\n        label=\"Verification code\"\n        value={value}\n        onValueChange={set}\n      />\n    </DemoRow>\n  )\n}",
-      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a13b5a16d\n\n16a12e4b\n2b5a2b5c2b3c2b2a8e1b8d1b\n2b6a2b\n5b7c1b\n7b10c\n8b9e\n8b5e1a19d\n8b5e1a7b\n8b13e1a5b\n8b\n6b7c1b\n3b\n1b"
+      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoRow } from \"./demos/layout\"\n\nexport function InputOtpDemo() {\n  const [value, set] = useState(\"123456\")\n  return (\n    <DemoRow>\n      <V.InputOTP\n        aria-label=\"Verification code\"\n        maxLength={6}\n        value={value}\n        onValueChange={set}\n      >\n        <V.InputOTPGroup>\n          <V.InputOTPSlot index={0} />\n          <V.InputOTPSlot index={1} />\n          <V.InputOTPSlot index={2} />\n        </V.InputOTPGroup>\n        <V.InputOTPSeparator />\n        <V.InputOTPGroup>\n          <V.InputOTPSlot index={3} />\n          <V.InputOTPSlot index={4} />\n          <V.InputOTPSlot index={5} />\n        </V.InputOTPGroup>\n      </V.InputOTP>\n    </DemoRow>\n  )\n}",
+      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a13b5a16d\n\n16a12e4b\n2b5a2b5c2b3c2b2a8e1b8d1b\n2b6a2b\n5b7c1b\n7b10c\n8b10e1a19d\n8b9e1a1b1c1b\n8b5e1a7b\n8b13e1a5b\n7b\n9b15c1b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n10b15c1b\n9b19c3b\n9b15c1b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n11b15c5e1a1b1c4b\n10b15c1b\n8b10c1b\n6b7c1b\n3b\n1b"
     },
     "item": {
       "path": "demos/display.tsx",
