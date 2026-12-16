@@ -36,7 +36,7 @@ pnpm --filter @vega/native-catalog test:macos
 
 Run `pnpm --filter @vega/native-catalog check:catalog` on any platform to check generated sources and syntax colors. It decodes the same spans the app uses, checks both themes, and compares the displayed text with the source used for copying.
 
-The shared XCUITest suite drives the app on each platform. Open the resulting `.xcresult` under `out/<platform>/Logs/Test/` in Xcode to inspect the steps and their screenshots. Check VoiceOver navigation on a real iPhone and a Mac before signing off on assistive technology behavior.
+The shared XCUITest suite drives the app on each platform. Open the resulting `.xcresult` in Xcode to inspect the steps and their screenshots. iOS results are under `out/ios/Logs/Test/`. macOS builds into `~/Library/Developer/Xcode/DerivedData/VegaCatalog-macos/Logs/Test/` (override with `VEGA_MACOS_DERIVED_DATA`): a test runner loaded from `~/Documents` triggers a folder-access prompt after every rebuild. Check VoiceOver navigation on a real iPhone and a Mac before signing off on assistive technology behavior.
 
 Run the Apple tests on both platforms after changing controls or article rendering. `testCalendarKeepsPreviousDatesReadable` selects several dates and revisits the first one. It checks selection state, the fill behind each day, and the contrast of the number. `testArticleCodeHighlightsSyntax` checks the expanded source and Usage pixels and switches themes. A passing preview comparison alone misses these states.
 

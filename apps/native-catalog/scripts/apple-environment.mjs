@@ -1,5 +1,6 @@
 import { execFileSync } from "node:child_process"
 import { existsSync } from "node:fs"
+import { homedir } from "node:os"
 import { join } from "node:path"
 
 export const simctl = (...args) =>
@@ -48,7 +49,16 @@ export function cocoaPodsEnvironment(root) {
 export function buildCatalog({ phone, action, jobs = 4, onlyTesting }) {
   const platform = phone ? "ios" : "macos"
   const root = join(import.meta.dirname, "..")
-  const derivedData = join(root, "out", platform)
+  // The macOS UI test runner loads its bundle from DerivedData. Inside a protected folder such as ~/Documents, macOS
+  // asks for access on every rebuild, because each ad hoc signature counts as a new app. Keep it under ~/Library.
+  const derivedData =
+    platform === "macos"
+      ? (process.env.VEGA_MACOS_DERIVED_DATA ??
+        join(
+          homedir(),
+          "Library/Developer/Xcode/DerivedData/VegaCatalog-macos"
+        ))
+      : join(root, "out", platform)
   execFileSync(
     "xcodebuild",
     [
