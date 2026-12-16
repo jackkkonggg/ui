@@ -18,6 +18,7 @@ import {
   StyleSheet,
   useWindowDimensions,
   View,
+  type GestureResponderEvent,
   type StyleProp,
   type ViewStyle,
 } from "react-native"
@@ -60,8 +61,8 @@ type OverlayRegistry = {
   host: React.RefObject<View | null>
   present: (layer: Layer) => void
   remove: (owner: string) => void
-  /** Where a non-modal layer counts a press as inside: its panel and its trigger, in window coordinates. */
-  setInside: (owner: string, frames: readonly Frame[]) => void
+  /** Where a non-modal layer counts a press as inside: its panel and its trigger. */
+  setInside: (owner: string, views: readonly ViewRef[]) => void
   restore: (
     parent: string | undefined,
     target: React.RefObject<View | null>
@@ -138,15 +139,15 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
   const [layers, setLayers] = useState<Layer[]>([])
   const [notices, setNotices] = useState<Notice[]>([])
   const latestLayers = useRef(layers)
-  const inside = useRef(new Map<string, readonly Frame[]>())
+  const inside = useRef(new Map<string, readonly ViewRef[]>())
   useLayoutEffect(() => {
     latestLayers.current = layers
   }, [layers])
   const registry = useMemo(
     () => ({
       host,
-      setInside: (owner: string, frames: readonly Frame[]) =>
-        inside.current.set(owner, frames),
+      setInside: (owner: string, views: readonly ViewRef[]) =>
+        inside.current.set(owner, views),
       present: (next: Layer) =>
         setLayers((current) => {
           if (
@@ -189,18 +190,19 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
   const top = active.at(-1)
   const blocked = active.some((layer) => layer.modal)
   // Sees every press first without claiming it, so a press outside a non-modal layer closes it and still lands.
-  function pressOutside(x: number, y: number) {
+  // Inside is decided by the view tree rather than by coordinates, which macOS reports for presses and for
+  // measurements in different spaces.
+  function pressOutside(target: GestureResponderEvent["target"]) {
     const open = latestLayers.current.filter((l) => !l.closing)
     const outside = layersPressedOutside(
       open.map((layer) => ({
         owner: layer.owner,
         parent: layer.parent,
         modal: layer.modal,
-        frames: inside.current.get(layer.owner),
+        regions: inside.current.get(layer.owner),
         closesOnOutsidePress: !!layer.dismissOnOutsidePress,
       })),
-      x,
-      y
+      (view) => holds(view.current, target)
     )
     for (const layer of open)
       if (outside.includes(layer.owner)) layer.dismissOnOutsidePress?.()
@@ -213,7 +215,7 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
           collapsable={false}
           style={styles.flex}
           onStartShouldSetResponderCapture={(e) => {
-            pressOutside(e.nativeEvent.pageX, e.nativeEvent.pageY)
+            pressOutside(e.target)
             return false
           }}
         >
@@ -278,6 +280,13 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
 
 function measure(view: View, then: (bounds: Frame) => void) {
   view.measureInWindow((x, y, width, height) => then({ x, y, width, height }))
+}
+
+type ViewRef = React.RefObject<View | null>
+
+/** Whether a press on `target` lands in `view` or inside it. */
+function holds(view: View | null, target: GestureResponderEvent["target"]) {
+  return !!view && typeof target === "object" && view.contains(target)
 }
 
 const overlayKeys = new WeakMap<React.RefObject<View | null>, string>()
@@ -350,7 +359,7 @@ export function Overlay({
   }, [returnFocus, owner])
   const anchored = Boolean(anchor) && presentsAnchored(staysAnchored)
   const onInside = useCallback(
-    (frames: readonly Frame[]) => registry.setInside(owner, frames),
+    (views: readonly ViewRef[]) => registry.setInside(owner, views),
     [registry, owner]
   )
   const content = (
@@ -460,7 +469,7 @@ function LayerPanel({
   host: React.RefObject<View | null>
   closeOnOutsidePress: boolean
   /** Reports the frames a non-modal panel counts as inside, so the host can tell a press outside it. */
-  onInside?: (frames: readonly Frame[]) => void
+  onInside?: (views: readonly ViewRef[]) => void
   onDismiss: (reason: DismissReason) => void
   children: React.ReactNode
 }) {
@@ -544,18 +553,9 @@ function LayerPanel({
     }
   // The panel and its trigger (or the wider trigger region) count as inside; a press anywhere else is outside.
   useLayoutEffect(() => {
-    const view = panel.current
-    if (!onInside || !view || !panelHeight) return
-    let active = true
-    measure(view, (frame) => {
-      const around = triggerRegion?.current ?? anchor?.current
-      if (!around) return active && onInside([frame])
-      measure(around, (trigger) => active && onInside([frame, trigger]))
-    })
-    return () => {
-      active = false
-    }
-  }, [onInside, place, panelHeight, panelWidth, anchor, triggerRegion])
+    const around = triggerRegion ?? anchor
+    onInside?.(around ? [panel, around] : [panel])
+  }, [onInside, anchor, triggerRegion])
   const edge =
     !anchored && (placement === "drawer" || placement === "sheet") && side
   const horizontalEdge = edge === "left" || edge === "right"
