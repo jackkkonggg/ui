@@ -1,5 +1,13 @@
 import React, { useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
+import type { TypeaheadState } from "@jackkkonggg/vega-ui/menu"
+import {
+  selectListKey,
+  selectListKeys,
+  selectOpenHighlight,
+  selectTriggerKey,
+  selectTriggerKeys,
+} from "@jackkkonggg/vega-ui/select"
 import {
   Platform,
   Pressable,
@@ -23,6 +31,9 @@ import { Icon, Text, usePalette } from "./foundations"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
+
+/** Printable keys the trigger and list claim for typeahead on macOS. */
+const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
 
 export interface SelectOption<Value extends string = string> {
   value: Value
@@ -67,6 +78,12 @@ export function Select<Value extends string>({
 }: SelectProps<Value>) {
   const palette = usePalette()
   const [open, setOpen] = useState(false)
+  // Which option the list highlights when it opens: the selected one, or the first or last for Home and End.
+  const [openFocus, setOpenFocus] = useState<"selected" | "first" | "last">(
+    "selected"
+  )
+  // Shared by the closed trigger and the open list, as one query runs across both on web.
+  const typeahead = useRef<TypeaheadState | undefined>(undefined)
   const [triggerHeight, setTriggerHeight] = useState(0),
     [itemCenter, setItemCenter] = useState(0)
   const [focused, setFocused] = useState(false)
@@ -97,12 +114,41 @@ export function Select<Value extends string>({
         disabled={inactive}
         onHoverIn={() => setHovered(true)}
         onHoverOut={() => setHovered(false)}
-        onPress={() => setOpen(true)}
+        onPress={() => {
+          setOpenFocus("selected")
+          setOpen(true)
+        }}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        {...macKeys(["ArrowDown", "ArrowUp"], () => {
-          if (!inactive) setOpen(true)
-        })}
+        // The shared Select model: arrows, Home and End open; typing picks a match without opening. Enter and Space
+        // stay with the focused trigger, which presses it open.
+        {...macKeys(
+          [
+            ...selectTriggerKeys.filter(
+              (key) => key !== "Enter" && key !== " "
+            ),
+            ...typeaheadKeys,
+          ],
+          (key) => {
+            if (inactive) return
+            const result = selectTriggerKey(
+              options,
+              value,
+              key,
+              typeahead.current,
+              Date.now()
+            )
+            typeahead.current = result.typeahead
+            const { action } = result
+            if (action.type === "change") onValueChange(action.value as Value)
+            else if (action.type === "open") {
+              setOpenFocus(
+                key === "Home" ? "first" : key === "End" ? "last" : "selected"
+              )
+              setOpen(true)
+            }
+          }
+        )}
         style={({ pressed }) => [
           styles.trigger,
           macCursor(inactive ? "default" : "pointer"),
@@ -174,6 +220,8 @@ export function Select<Value extends string>({
             value={value}
             options={options}
             testID={testID}
+            openFocus={openFocus}
+            typeahead={typeahead}
             onDismiss={() => setOpen(false)}
             onValueChange={(next) => {
               setOpen(false)
@@ -195,14 +243,19 @@ function Options<Value extends string>({
   onSelectedCenter,
   groupLabel,
   testID,
+  openFocus,
+  typeahead,
 }: SelectProps<Value> & {
   onDismiss: () => void
   onSelectedCenter?: (position: number) => void
+  openFocus: "selected" | "first" | "last"
+  typeahead: React.RefObject<TypeaheadState | undefined>
 }) {
   const palette = usePalette()
-  const enabled = options.flatMap((o, i) => (o.disabled ? [] : [i]))
   const chosen = options.findIndex((o) => o.value === value && !o.disabled)
-  const first = chosen >= 0 ? chosen : (enabled[0] ?? 0)
+  const target = selectOpenHighlight(options, value, openFocus)
+  const opened = options.findIndex((o) => o.value === target)
+  const first = opened >= 0 ? opened : 0
   const [active, setActive] = useState(first)
   const [hovered, setHovered] = useState<number | null>(null)
   const viewport = useOptionListViewport<number>()
@@ -217,21 +270,25 @@ function Options<Value extends string>({
     initialFocus.current = true
     move(first)
   }
+  // The shared Select model. Enter and Space stay with the focused row, which presses it and chooses.
   const keys = macKeys(
-    ["ArrowDown", "ArrowUp", "Home", "End", "Escape", "Tab"],
+    [
+      ...selectListKeys.filter((key) => key !== "Enter" && key !== " "),
+      ...typeaheadKeys,
+    ],
     (key) => {
-      if (key === "Escape" || key === "Tab") return onDismiss()
-      if (!enabled.length) return
-      if (key === "Home") return move(enabled[0])
-      if (key === "End") return move(enabled[enabled.length - 1])
-      move(
-        enabled[
-          (enabled.indexOf(active) +
-            (key === "ArrowDown" ? 1 : -1) +
-            enabled.length) %
-            enabled.length
-        ]
+      const result = selectListKey(
+        options,
+        options[active]?.value,
+        key,
+        typeahead.current,
+        Date.now()
       )
+      typeahead.current = result.typeahead
+      const { action } = result
+      if (action.type === "close") return onDismiss()
+      if (action.type === "highlight")
+        move(options.findIndex((o) => o.value === action.value))
     }
   )
   return (
@@ -279,7 +336,8 @@ function Options<Value extends string>({
               {...vegaFocusProps}
               key={option.value}
               {...viewport.rowProps(index, (center) => {
-                if (index === first) onSelectedCenter?.(5 + center)
+                if (index === (chosen >= 0 ? chosen : first))
+                  onSelectedCenter?.(5 + center)
                 start()
               })}
               testID={testID && testID + "-option-" + option.value}

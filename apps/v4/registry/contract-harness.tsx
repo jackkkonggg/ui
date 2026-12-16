@@ -4,6 +4,7 @@ import type {
   ActivationCase,
   ActivationState,
 } from "@jackkkonggg/vega-ui/activation"
+import type { ListStepInput } from "@jackkkonggg/vega-ui/listbox"
 import type { MenuKeyCase, MenuOutcome } from "@jackkkonggg/vega-ui/menu"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
 import { createRoot } from "react-dom/client"
@@ -191,4 +192,68 @@ export async function replayMenuOnWeb(
       .map((el) => el.getAttribute("aria-label") ?? "")
       .sort(),
   }
+}
+
+/**
+ * Renders `ui`, focuses the element matching `focus`, and plays `steps` on whatever holds focus: keys (with the
+ * browser's `<button>` activation, as `replayMenuOnWeb` does), text typed into the focused field one character at a
+ * time, and pauses on fake timers. Read the outcome from the DOM and your callbacks afterwards; the next test's
+ * cleanup unmounts.
+ */
+export async function replayStepsOnWeb(
+  ui: ReactNode,
+  focus: string,
+  steps: readonly ListStepInput[]
+): Promise<HTMLElement> {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] })
+  const host = document.body.appendChild(document.createElement("div"))
+  const root = createRoot(host)
+  cleanup = () => {
+    act(() => root.unmount())
+    host.remove()
+    vi.useRealTimers()
+    cleanup = undefined
+  }
+  await act(async () => root.render(ui))
+  const start = host.querySelector<HTMLElement>(focus)
+  if (!start) throw new Error(`Nothing matches ${focus}`)
+  await act(async () => start.focus())
+  const setValue = Object.getOwnPropertyDescriptor(
+    HTMLInputElement.prototype,
+    "value"
+  )!.set!
+  for (const step of steps) {
+    await act(async () => {
+      const target = document.activeElement as HTMLElement
+      if (typeof step !== "string") {
+        if ("wait" in step) return void vi.advanceTimersByTime(step.wait)
+        for (const char of step.type) {
+          const field = document.activeElement as HTMLInputElement
+          setValue.call(field, field.value + char)
+          field.dispatchEvent(
+            new InputEvent("input", {
+              bubbles: true,
+              data: char,
+              inputType: "insertText",
+            })
+          )
+        }
+        return
+      }
+      const press = (type: string) =>
+        target.dispatchEvent(
+          new KeyboardEvent(type, {
+            key: step,
+            bubbles: true,
+            cancelable: true,
+          })
+        )
+      const down = press("keydown")
+      const button = target instanceof HTMLButtonElement && !target.disabled
+      if (button && down && step === "Enter") target.click()
+      const up = press("keyup")
+      if (button && down && up && step === " ") target.click()
+    })
+  }
+  return host
 }

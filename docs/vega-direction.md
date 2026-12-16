@@ -205,12 +205,18 @@ first three close gaps Vega needs now.
   - The keyboard contract and model are in `packages/vega-ui/src/menu` (see the pilot). Native DropdownMenu,
     ContextMenu and Menubar follow the model on macOS, including typeahead; touch keeps its drill-down stack, and native
     still takes data props (`actions`) where the contract has compound parts.
+- **Select, Combobox and Command.**
+  - One option-list model (`packages/vega-ui/src/listbox`) plus a model per component (`src/select`, `src/combobox`,
+    `src/command`); see the pilot.
+  - On web they wrap ui-sdk's select, combobox and command.
+  - Native Select, Combobox and Command follow the models on macOS; they still take data props (`options`, `actions`)
+    where the contracts have compound parts.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
   - Optional timed advance that pauses on hover and focus.
-- Everything else in the current inventory, one component at a time: button, dialog, popover, tooltip, select, tabs,
-  switch, checkbox, radio group, slider, combobox, command, calendar and date picker, table, toast, and the rest.
+- Everything else in the current inventory, one component at a time: button, dialog, popover, tooltip, tabs, switch,
+  checkbox, radio group, slider, calendar and date picker, table, toast, and the rest.
 
 ### New components
 
@@ -328,6 +334,39 @@ open):
 The cases are pure data with pauses as `{ wait: ms }`, so the model replays them on a clock it is given, web on fake
 timers, and the macOS harness with real pauses.
 
+### Option lists
+
+Select, Combobox and Command share an option-list model (`src/listbox`) and each has its own model and cases, measured
+on the web registry components (`select.contract.test.tsx`, `combobox.contract.test.tsx` and
+`command.contract.test.tsx` run 32, 29 and 17 cases). Unlike a menu, an option list never highlights a disabled
+option: arrows, ends, pages and typeahead all skip it.
+
+- **Select.**
+  - ArrowDown, ArrowUp, Enter and Space open on the selected option, or the first enabled one. ArrowUp does not jump
+    to the last option as it does in a menu. Home and End open on the first and last option.
+  - In the open list the arrows wrap; Home and PageUp jump to the first option, End and PageDown to the last.
+  - Enter and Space choose and close, returning focus to the trigger. Escape and Tab close without a change.
+  - Typeahead follows the menu's rules (500 ms, cycling on a repeated letter, ignoring case and accents) over
+    enabled options. On the closed trigger it changes the value without opening, and Space during a running query
+    neither opens nor chooses.
+- **Combobox** (single value).
+  - Focus stays in the text field; the list highlight moves underneath it.
+  - ArrowDown opens on the first enabled option and ArrowUp on the last, even with a value selected. The arrows wrap.
+    PageDown and PageUp move ten options and stop at the ends. Home and End stay with the text caret.
+  - Typing opens the list and filters it by text anywhere in a label (or only at the start with `filter="startsWith"`),
+    ignoring case and accents. Nothing is highlighted until an arrow moves, unless `autoHighlight` is set.
+  - Text equal to the selected option's label shows every option, so a filled field reopens on the whole list.
+  - Enter chooses the highlighted option, or an enabled option whose label equals the text, and fills the field with
+    its label. Escape and Tab close and put back the selected label, or clear the text.
+- **Command.**
+  - Focus stays in the search field. The first enabled command starts highlighted, and so does the first enabled match
+    after every keystroke. `value` is that highlight, not a selection.
+  - The search is ui-sdk's `fuzzyScore` (letters in order), passed into the model so hosts and tests use the same
+    scorer. Matches keep their written order; a group without matches loses its heading. Disabled commands still
+    show.
+  - The arrows wrap; PageDown and PageUp move ten and stop at the ends; Home and End stay with the caret. Enter runs
+    the highlighted command. Escape clears the search first, then leaves Escape to a dialog around the list.
+
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
@@ -366,9 +405,20 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - On macOS, Enter and Space go to the focused row's `Pressable`, so Space doesn't extend a running typeahead query
     as it does on web. Typeahead claims only `a`–`z` and `0`–`9`.
   - Submenus open to the right in right-to-left too; the keys follow the direction, the placement doesn't.
-  - `PanelMenu`, `Select`, `Combobox` and `Command` keep their own keyboard handling.
+  - `PanelMenu` keeps its own keyboard handling.
   - The native menu tests haven't run yet. Moving between menubar menus closes one overlay and opens another, and
     the order of focus return and first-item focus there is unverified on a real Mac.
+- **Option lists (rules 1, 2 and 5).**
+  - The contracts are web's compound parts; native Select takes `options` and native Combobox and Command take
+    `options` and `actions`, so they aren't type-checked against the contracts (decision 19).
+  - The native harness replays the Select cases. Combobox and Command keep focus in the text field and native doesn't
+    expose the list highlight to accessibility, so their cases don't run on native yet.
+  - On macOS, Enter and Space go to the focused Select row, so Space doesn't extend a running typeahead query in the
+    open list, as with menus. Typeahead claims only `a`–`z` and `0`–`9`.
+  - Native Combobox doesn't claim Tab, so whether Tab puts back the selected label depends on the field losing
+    focus; unverified.
+  - Multiple selection with chips, Command pages and Select's multiple mode are outside the contracts.
+  - The native Select tests haven't run yet.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
   test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
   right-to-left.
@@ -443,3 +493,23 @@ decision before more components follow.
 18. **Menubar across a disabled menu.** With a menu open, ArrowRight onto a disabled trigger closes the open menu and
     focuses the disabled trigger, and the next ArrowRight leaves the menus closed. That is ui-sdk's behaviour, kept
     on native; macOS's own menu bar skips disabled menus instead.
+19. **Option list parts.** The Select, Combobox and Command contracts (`packages/vega-ui/src/{select,combobox,command}`)
+    are web's compound parts (`SelectTrigger`, `SelectItem`, `ComboboxInput`, `CommandItem` and so on). Native keeps
+    data props: `options` for Select and Combobox, `actions` for Command. Migrating is the same call as decision 13,
+    and touches every catalog picker.
+20. **Combobox opens on focus.** Native opens the list as soon as the field takes focus; web opens on typing or
+    ArrowDown. Native is unchanged until its keyboard tests run, as this changes every caller's first impression.
+21. **Combobox highlight.** Native highlighted the first match while typing and opened on the selected option, so
+    Enter after a few letters chose the first match. Web highlights nothing until an arrow moves (unless
+    `autoHighlight`), and Enter then needs a highlight or the exact label. Native now does what web does; the
+    alternative is to make `autoHighlight` the default on both.
+22. **Combobox filter.** Native ranked options with fuzzy matching, best first. Web keeps written order and matches
+    text anywhere in a label (`contains`), ignoring case and accents. Native now does what web does; the alternative
+    is fuzzy matching for both, as Command uses.
+23. **Command order and highlight.** Native sorted matches by score, and an inline Command started with nothing
+    highlighted. Web keeps written order and always highlights the first enabled match, including at rest. Native now
+    does what web does, and Escape clears the search before closing a popover Command.
+24. **Home and End in a search field.** Native Combobox and Command jumped the highlight to the ends. Web leaves both
+    keys to the text caret; native now does too, and gains PageUp and PageDown.
+25. **Select typeahead on the closed trigger.** Web changes the value without opening, and native now does too. An
+    AppKit pop-up button opens its menu instead; the alternative is to open on the first letter.

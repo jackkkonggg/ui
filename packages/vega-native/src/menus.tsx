@@ -1,6 +1,17 @@
 import React, { useEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
 import {
+  comboboxKey,
+  comboboxKeys,
+  comboboxVisible,
+} from "@jackkkonggg/vega-ui/combobox"
+import {
+  commandKey,
+  commandKeys,
+  commandVisible,
+} from "@jackkkonggg/vega-ui/command"
+import { firstEnabled } from "@jackkkonggg/vega-ui/listbox"
+import {
   menubarKey,
   menubarNeighbour,
   menuKey,
@@ -419,7 +430,10 @@ function MenuList({
     [active, activate] = useState(
       desktopMenu
         ? (openFocus === "last" ? actions.at(-1) : actions[0])?.value
-        : selected ||
+        : // A combobox opens with nothing highlighted, as on web, so ArrowDown starts at the first match.
+          mode === "combobox"
+          ? undefined
+          : selected ||
             (autoHighlight
               ? actions.find((x) => !x.disabled)?.value
               : undefined)
@@ -431,24 +445,25 @@ function MenuList({
   useEffect(() => {
     if (fieldOpen === false) {
       change("")
-      activate(selected || undefined)
+      activate(undefined)
     }
-  }, [fieldOpen, selected])
+  }, [fieldOpen])
   const viewport = useOptionListViewport<string>()
   const started = useRef(false)
   const search = mode === "command" || mode === "combobox"
-  const items = query.trim()
-    ? options
-        .map((item) => ({ item, score: fuzzyScore(item.label, query.trim()) }))
-        .filter((x) => x.score > 0)
-        .sort((a, b) => b.score - a.score)
-        .map((x) => x.item)
-    : options
+  // Command keeps written order and fuzzy matches; Combobox matches text inside a label. Both follow the shared models.
+  const visibleFor = (text: string) =>
+    mode === "command"
+      ? commandVisible(options, text, fuzzyScore)
+      : mode === "combobox"
+        ? comboboxVisible(options, { query: text, value: selected ?? null })
+        : options
+  const items = visibleFor(query)
   const valid = items.filter((x) => !x.disabled),
     effective = desktopMenu
       ? (items.find((x) => x.value === active) ?? items[0])?.value
       : (valid.find((x) => x.value === active)?.value ??
-        (autoHighlight ? valid[0]?.value : undefined))
+        (autoHighlight || mode === "command" ? valid[0]?.value : undefined))
   function openBranch(item: MenuAction) {
     clearTimeout(hoverTimer.current)
     branchAnchor.current = viewport.nodeFor(item.value)
@@ -496,7 +511,8 @@ function MenuList({
   function highlight(value: string) {
     activate(value)
     viewport.reveal(value)
-    focusControl(viewport.nodeFor(value))
+    // A search field keeps focus while the highlight moves underneath it.
+    if (!search) focusControl(viewport.nodeFor(value))
   }
   // A macOS menu follows the shared menu model. Enter and Space stay with the focused row, which presses it.
   const desktopKeys = macKeys(
@@ -537,43 +553,89 @@ function MenuList({
       }
     }
   )
+  // Command and Combobox follow their shared models: arrows wrap over enabled matches, pages stop at the ends, and
+  // Home and End stay with the text caret. Escape clears a command search before it closes anything.
+  // Enter goes through the field's submit, and Tab moves focus on as usual.
+  const searchKeys = macKeys(
+    (mode === "command" ? commandKeys : comboboxKeys).filter(
+      (key) => key !== "Enter" && key !== "Tab"
+    ),
+    (key) => {
+      if (mode === "command") {
+        const result = commandKey(
+          options,
+          { query, highlighted: effective },
+          key,
+          fuzzyScore
+        )
+        if (!result.handled) return close()
+        if (result.state.query !== query) change(result.state.query)
+        if (result.state.highlighted !== undefined)
+          highlight(result.state.highlighted)
+        return
+      }
+      if (key === "Escape") return back()
+      const next = comboboxKey(
+        options,
+        { open: true, query, highlighted: effective, value: selected ?? null },
+        key
+      ).state
+      if (next.highlighted !== undefined) highlight(next.highlighted)
+    }
+  )
+  function submit() {
+    if (field && !field.open) return field.openAtTrigger()
+    if (mode === "combobox") {
+      const chose = comboboxKey(
+        options,
+        { open: true, query, highlighted: effective, value: selected ?? null },
+        "Enter"
+      ).chose
+      return choose(options.find((x) => x.value === chose))
+    }
+    choose(valid.find((x) => x.value === effective))
+  }
   const arrows = desktopMenu
     ? desktopKeys
-    : macKeys(
-        [
-          "ArrowDown",
-          "ArrowUp",
-          "Home",
-          "End",
-          "Escape",
-          ...(!search ? ["Tab", "ArrowLeft", "ArrowRight"] : []),
-        ],
-        (key) => {
-          if (key === "Escape" || key === "ArrowLeft") return back()
-          if (key === "Tab") return close()
-          if (key === "ArrowRight") {
-            const submenu = items.find(
-              (i) => i.value === effective && i.children?.length
-            )
-            if (submenu) choose(submenu)
-            return
+    : search
+      ? searchKeys
+      : macKeys(
+          [
+            "ArrowDown",
+            "ArrowUp",
+            "Home",
+            "End",
+            "Escape",
+            "Tab",
+            "ArrowLeft",
+            "ArrowRight",
+          ],
+          (key) => {
+            if (key === "Escape" || key === "ArrowLeft") return back()
+            if (key === "Tab") return close()
+            if (key === "ArrowRight") {
+              const submenu = items.find(
+                (i) => i.value === effective && i.children?.length
+              )
+              if (submenu) choose(submenu)
+              return
+            }
+            if (!valid.length) return
+            const i = valid.findIndex((x) => x.value === effective),
+              next =
+                valid[
+                  key === "Home"
+                    ? 0
+                    : key === "End" || (i < 0 && key === "ArrowUp")
+                      ? valid.length - 1
+                      : (i + (key === "ArrowDown" ? 1 : -1) + valid.length) %
+                        valid.length
+                ]
+            activate(next.value)
+            viewport.reveal(next.value)
+            if (!editAtAnchor) focusControl(viewport.nodeFor(next.value))
           }
-          if (!valid.length) return
-          const i = valid.findIndex((x) => x.value === effective),
-            next =
-              valid[
-                key === "Home"
-                  ? 0
-                  : key === "End" || (i < 0 && key === "ArrowUp")
-                    ? valid.length - 1
-                    : (i + (key === "ArrowDown" ? 1 : -1) + valid.length) %
-                      valid.length
-              ]
-          activate(next.value)
-          viewport.reveal(next.value)
-          if (!editAtAnchor) focusControl(viewport.nodeFor(next.value))
-        }
-      )
+        )
   const command = mode === "command"
   const Editor =
     command || (field && (field.start || keepOpen)) ? InputGroup : TextField
@@ -644,14 +706,13 @@ function MenuList({
       onChangeText={(text) => {
         if (field && !field.open) field.openAtTrigger()
         change(text)
-        activate(undefined)
+        activate(
+          mode === "command" ? firstEnabled(visibleFor(text)) : undefined
+        )
       }}
       submitBehavior={keepOpen ? "submit" : "blurAndSubmit"}
       returnKeyType="go"
-      onSubmitEditing={() => {
-        if (field && !field.open) field.openAtTrigger()
-        else choose(valid.find((x) => x.value === effective))
-      }}
+      onSubmitEditing={submit}
     />
   )
   const list = (
@@ -919,7 +980,6 @@ export function Command({
   if (inline)
     return (
       <MenuList
-        autoHighlight={false}
         {...props}
         inline
         mode="command"
@@ -1022,7 +1082,7 @@ export function Combobox(props: ComboboxProps) {
         <Menu
           label={label}
           disabled={disabled}
-          autoHighlight={autoHighlight}
+          autoHighlight={autoHighlight ?? false}
           fieldStart={fieldStart}
           trigger={
             searchInside && (props.multiple || startIcon) ? (

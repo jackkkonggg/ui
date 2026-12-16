@@ -2,7 +2,8 @@ import XCTest
 
 #if os(macOS)
 /// Replays every case in the vega-ui keyboard case tables against the native hosts: roving cases for Tabs, RadioGroup
-/// and ToggleGroup, activation cases for Checkbox, Switch and Toggle, menu cases for DropdownMenu and Menubar. The app's contract harness
+/// and ToggleGroup, activation cases for Checkbox, Switch and Toggle, menu cases for DropdownMenu and Menubar, and
+/// Select cases for Select. The app's contract harness
 /// (`src/contract-harness.tsx`) mounts one case at a time and publishes it as JSON, so these tests read the same tables
 /// the web host and the model run.
 final class ContractHarnessUITests: XCTestCase {
@@ -41,6 +42,80 @@ final class ContractHarnessUITests: XCTestCase {
     func testSwitchMeetsSharedKeyboardCases() { replayActivation("switch") }
     func testToggleMeetsSharedKeyboardCases() { replayActivation("toggle") }
     func testMenusMeetSharedKeyboardCases() { replayMenu() }
+    func testSelectMeetsSharedKeyboardCases() { replaySelect() }
+
+    private struct SelectCase: Decodable {
+        let component: String
+        let index: Int
+        let count: Int
+        let name: String
+        let keys: [String]
+        let labels: [String: String]
+        let open: Bool
+        let highlighted: String?
+        let selected: String?
+    }
+
+    private func mountedSelect(_ index: Int) -> SelectCase? {
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            if let c = try? JSONDecoder().decode(SelectCase.self, from: Data(element("harness-case").label.utf8)),
+                c.component == "select", c.index == index
+            {
+                return c
+            }
+            usleep(100_000)
+        } while Date() < deadline
+        return nil
+    }
+
+    /// An option row, found by its label among the radio buttons the open list shows.
+    private func selectRow(_ label: String) -> XCUIElement {
+        app.radioButtons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    private func selectState(_ c: SelectCase) -> (open: Bool, highlighted: String?, selected: String?) {
+        let open = c.labels.values.contains { selectRow($0).exists }
+        let highlighted = open ? c.labels.first { focused(selectRow($0.value)) }?.key : nil
+        let value = element("harness-value").label
+        return (open, highlighted, value.isEmpty ? nil : value)
+    }
+
+    private func replaySelect() {
+        element("harness-select").click()
+        guard let first = mountedSelect(0) else { return XCTFail("The harness did not switch to Select") }
+        for index in 0..<first.count {
+            if index > 0 { element("harness-next").click() }
+            guard let c = mountedSelect(index) else {
+                XCTFail("The harness did not mount Select case \(index)")
+                continue
+            }
+            // Clicking the trigger would open it, so focus the button before it and Tab onto the trigger.
+            element("harness-before").click()
+            app.typeKey(.tab, modifierFlags: [])
+            let trigger = element("harness-select-trigger")
+            let focusDeadline = Date().addingTimeInterval(2)
+            while !focused(trigger) && Date() < focusDeadline { usleep(50_000) }
+            XCTAssertTrue(focused(trigger), "\(c.name): Tab focuses the trigger")
+            for key in c.keys {
+                if key.hasPrefix("wait:"), let ms = UInt32(key.dropFirst(5)) {
+                    usleep(ms * 1000)
+                } else if let mapped = Self.menuKeys[key] {
+                    app.typeKey(mapped, modifierFlags: [])
+                } else {
+                    app.typeKey(key, modifierFlags: [])
+                }
+            }
+            let expected = (open: c.open, highlighted: c.open ? c.highlighted : nil, selected: c.selected)
+            let deadline = Date().addingTimeInterval(2)
+            while selectState(c) != expected && Date() < deadline { usleep(100_000) }
+            let state = selectState(c)
+            XCTAssertEqual(state.open, expected.open, "\(c.name): open")
+            XCTAssertEqual(state.highlighted, expected.highlighted, "\(c.name): highlighted option")
+            XCTAssertEqual(state.selected, expected.selected, "\(c.name): value")
+            if state.open { app.typeKey(.escape, modifierFlags: []) }
+        }
+    }
 
     private struct MenuCase: Decodable {
         let component: String

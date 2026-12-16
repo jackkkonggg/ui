@@ -3,7 +3,7 @@
  * real native hosts. The app shows it instead of the catalog when launched with `--contract-harness`. Each case is
  * published as JSON in `harness-case`, so the tests read cases from the bundle rather than a copy that could drift.
  * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle; menu cases
- * cover DropdownMenu and Menubar.
+ * cover DropdownMenu and Menubar; Select cases cover Select.
  */
 import React, { useState } from "react"
 import {
@@ -14,6 +14,7 @@ import {
   Menubar,
   type MenuAction,
   RadioGroup,
+  Select,
   Switch,
   Tabs,
   TabsList,
@@ -33,6 +34,11 @@ import {
 } from "@jackkkonggg/vega-ui/menu/contract-cases"
 import { radioGroupKeyCases } from "@jackkkonggg/vega-ui/radio-group/contract-cases"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
+import type { SelectKeyCase } from "@jackkkonggg/vega-ui/select"
+import {
+  selectFixtures,
+  selectKeyCases,
+} from "@jackkkonggg/vega-ui/select/contract-cases"
 import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
 import { tabsKeyCases } from "@jackkkonggg/vega-ui/tabs/contract-cases"
 import { toggleGroupKeyCases } from "@jackkkonggg/vega-ui/toggle-group/contract-cases"
@@ -50,10 +56,16 @@ const activationTables = {
   toggle: toggleKeyCases,
 } as const satisfies Record<string, readonly ActivationCase[]>
 const menuTables = { menu: menuKeyCases } as const
-const tables = { ...rovingTables, ...activationTables, ...menuTables }
+const selectTables = { select: selectKeyCases } as const
+const tables = {
+  ...rovingTables,
+  ...activationTables,
+  ...menuTables,
+  ...selectTables,
+}
 type RovingComponent = keyof typeof rovingTables
 type ActivationComponent = keyof typeof activationTables
-type Component = RovingComponent | ActivationComponent | "menu"
+type Component = RovingComponent | ActivationComponent | "menu" | "select"
 const isActivation = (component: Component): component is ActivationComponent =>
   component in activationTables
 
@@ -197,12 +209,39 @@ function MenuHost({ c }: { c: MenuKeyCase }) {
   )
 }
 
+/**
+ * Native Select takes data props and a required value, so "nothing selected" is the empty string. The current value
+ * is published in `harness-value` for the test, as typeahead on the closed trigger changes it without opening.
+ */
+function SelectHost({ c }: { c: SelectKeyCase }) {
+  const [value, setValue] = useState(c.value ?? "")
+  return (
+    <View style={{ gap: 8, alignSelf: "flex-start", minWidth: 220 }}>
+      <Select
+        label="Fruit"
+        hideLabel
+        value={value}
+        options={selectFixtures[c.fixture]}
+        onValueChange={setValue}
+        testID="harness-select-trigger"
+      />
+      <Text testID="harness-value" accessibilityLabel={value}>
+        {value || "None"}
+      </Text>
+    </View>
+  )
+}
+
 function Harness() {
   const p = usePalette()
   const [component, setComponent] = useState<Component>("tabs")
   const [index, setIndex] = useState(0)
-  const cases: readonly (RovingKeyCase | ActivationCase | MenuKeyCase)[] =
-    tables[component]
+  const cases: readonly (
+    | RovingKeyCase
+    | ActivationCase
+    | MenuKeyCase
+    | SelectKeyCase
+  )[] = tables[component]
   const c = cases[index % cases.length]
   const published = JSON.stringify({
     component,
@@ -214,14 +253,29 @@ function Harness() {
       start: String(c.start),
       expected: String(c.expected),
     }),
-    // Menu pauses become "wait:<ms>" strings, so every key is a string for Swift.
-    ...("fixture" in c && {
-      keys: c.keys.map((step) =>
-        typeof step === "string" ? step : `wait:${step.wait}`
+    // Select pauses become "wait:<ms>" strings, and options carry their labels so the test can find rows.
+    ...("steps" in c && {
+      keys: c.steps.map((step) =>
+        typeof step === "string"
+          ? step
+          : "wait" in step
+            ? `wait:${step.wait}`
+            : step.type
       ),
-      checked: c.checked ?? null,
-      ...menuLevelLabels(c),
+      labels: Object.fromEntries(
+        selectFixtures[c.fixture].map((option) => [option.value, option.label])
+      ),
+      highlighted: c.highlighted ?? null,
     }),
+    // Menu pauses become "wait:<ms>" strings, so every key is a string for Swift.
+    ...("keys" in c &&
+      "fixture" in c && {
+        keys: c.keys.map((step) =>
+          typeof step === "string" ? step : `wait:${step.wait}`
+        ),
+        checked: c.checked ?? null,
+        ...menuLevelLabels(c),
+      }),
   })
   return (
     <View
@@ -253,14 +307,16 @@ function Harness() {
       <Text testID="harness-case" accessibilityLabel={published}>
         {c.name}
       </Text>
-      {/* Menu cases start with focus here: the test clicks it, then Tab moves focus to the first trigger. */}
-      {component === "menu" && (
+      {/* Menu and Select cases start with focus here: the test clicks it, then Tab moves focus to the trigger. */}
+      {(component === "menu" || component === "select") && (
         <Button testID="harness-before" variant="outline">
           Before
         </Button>
       )}
       <Direction direction={("direction" in c && c.direction) || "ltr"}>
-        {component === "menu" ? (
+        {component === "select" ? (
+          <SelectHost key={`select-${index}`} c={c as SelectKeyCase} />
+        ) : component === "menu" ? (
           <MenuHost key={`menu-${index}`} c={c as MenuKeyCase} />
         ) : isActivation(component) ? (
           <ActivationHost
