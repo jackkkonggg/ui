@@ -581,8 +581,8 @@
         "radio-group"
       ],
       "usage": {
-        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nconst views = [\n  { value: \"overview\", label: \"Overview\" },\n  { value: \"activity\", label: \"Activity\" },\n]\n\nexport function RadioGroupUsage() {\n  const [view, choose] = useState(\"overview\")\n  return (\n    <V.RadioGroup\n      label=\"View\"\n      options={views}\n      value={view}\n      onValueChange={choose}\n    />\n  )\n}",
-        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n6a6c1a2b\n11b10d9b10d3b\n11b10d9b10d3b\n1b\n\n16a15e4b\n2b5a2b4c2b6c2b2a8e1b10d1b\n2b6a2b\n5b12c\n6b5e1a6d\n6b7e1a7b\n6b5e1a6b\n6b13e1a8b\n6b\n3b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nconst views = [\n  { value: \"overview\", label: \"Overview\" },\n  { value: \"activity\", label: \"Activity\" },\n]\n\nexport function RadioGroupUsage() {\n  return (\n    <V.RadioGroup aria-label=\"View\" defaultValue=\"overview\">\n      {views.map((option) => (\n        <V.Field key={option.value} orientation=\"horizontal\">\n          <V.RadioGroupItem value={option.value} />\n          <V.FieldLabel>{option.label}</V.FieldLabel>\n        </V.Field>\n      ))}\n    </V.RadioGroup>\n  )\n}",
+        "runs": "7a2c2a3b5a26d\n\n6a6c1a2b\n11b10d9b10d3b\n11b10d9b10d3b\n1b\n\n16a15e4b\n2b6a2b\n5b13c10e1a7d12e1a10d1b\n13b3e2b6f2b2a2b\n9b8c3e1a15b11e1a12d1b\n11b17c5e1a17b\n11b12c17b12c1b\n10b7c1b\n9b\n6b12c1b\n3b\n1b"
       }
     },
     "resizable": {
@@ -766,8 +766,8 @@
         "demos/glyphs.json#"
       ],
       "usage": {
-        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nconst views = [\n  { value: \"overview\", label: \"Overview\" },\n  { value: \"activity\", label: \"Activity\" },\n]\n\nexport function ToggleGroupUsage() {\n  const [selected, choose] = useState<string[]>([])\n  return (\n    <V.ToggleGroup\n      label=\"Visible views\"\n      multiple\n      options={views}\n      value={selected}\n      onValueChange={choose}\n    />\n  )\n}",
-        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n6a6c1a2b\n11b10d9b10d3b\n11b10d9b10d3b\n1b\n\n16a16e4b\n2b5a2b8c2b6c2b2a8e1b6c7b\n2b6a2b\n5b13c\n6b5e1a15d\n6b8e\n6b7e1a7b\n6b5e1a10b\n6b13e1a8b\n6b\n3b\n1b"
+        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nconst views = [\n  { value: \"overview\", label: \"Overview\" },\n  { value: \"activity\", label: \"Activity\" },\n]\n\nexport function ToggleGroupUsage() {\n  const [selected, choose] = useState<string[]>([])\n  return (\n    <V.ToggleGroup\n      aria-label=\"Visible views\"\n      multiple\n      value={selected}\n      onValueChange={choose}\n    >\n      {views.map((option) => (\n        <V.ToggleGroupItem key={option.value} value={option.value}>\n          {option.label}\n        </V.ToggleGroupItem>\n      ))}\n    </V.ToggleGroup>\n  )\n}",
+        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n6a6c1a2b\n11b10d9b10d3b\n11b10d9b10d3b\n1b\n\n16a16e4b\n2b5a2b8c2b6c2b2a8e1b6c7b\n2b6a2b\n5b13c\n6b10e1a15d\n6b8e\n6b5e1a10b\n6b13e1a8b\n5b\n13b3e2b6f2b2a2b\n9b18c3e1a15b5e1a15b\n24b\n10b17c1b\n9b\n6b13c1b\n3b\n1b"
       }
     },
     "tooltip": {
@@ -1166,8 +1166,8 @@
     },
     "radio-group": {
       "path": "component-demos.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { View } from \"react-native\"\n\nconst option = (label: string) => ({ label, value: label })\n\nexport function RadioGroupDemo() {\n  const [value, set] = useState(\"Comfortable\")\n  return (\n    <View style={{ alignSelf: \"center\" }}>\n      <V.RadioGroup\n        hideLabel\n        label=\"Density\"\n        options={[\"Default\", \"Comfortable\", \"Compact\"].map(option)}\n        value={value}\n        onValueChange={set}\n      />\n    </View>\n  )\n}",
-      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a10b5a14d\n\n6a7e1a2b5f2a6c2b2a26b\n\n16a14e4b\n2b5a2b5c2b3c2b2a8e1b13d1b\n2b6a2b\n5b5c5e1a14b8d4b\n7b12c\n8b9e\n8b5e1a9d\n8b7e1a2b9d2b13d2b9d2b3e9b\n8b5e1a7b\n8b13e1a5b\n8b\n6b4c1b\n3b\n1b"
+      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { View } from \"react-native\"\n\nexport function RadioGroupDemo() {\n  return (\n    <View style={{ alignSelf: \"center\" }}>\n      <V.RadioGroup aria-label=\"Density\" defaultValue=\"Comfortable\">\n        {[\"Default\", \"Comfortable\", \"Compact\"].map((label) => (\n          <V.Field key={label} orientation=\"horizontal\">\n            <V.RadioGroupItem value={label} />\n            <V.FieldLabel>{label}</V.FieldLabel>\n          </V.Field>\n        ))}\n      </V.RadioGroup>\n    </View>\n  )\n}",
+      "runs": "7a2c2a3b5a26d\n6a10b5a14d\n\n16a14e4b\n2b6a2b\n5b5c5e1a14b8d4b\n7b13c10e1a10d12e1a13d1b\n10b9d2b13d2b9d2b3e2b5f2b2a2b\n11b8c3e1a8b11e1a12d1b\n13b17c5e1a10b\n13b12c10b12c1b\n12b7c1b\n11b\n8b12c1b\n6b4c1b\n3b\n1b"
     },
     "resizable": {
       "path": "demos/navigation.tsx",
@@ -1261,8 +1261,8 @@
     },
     "demos/group-examples.tsx#FormatGroup": {
       "path": "demos/group-examples.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoIcon } from \"./layout\"\n\nexport function FormatGroup({\n  disabled = false,\n  vertical = false,\n  variant = \"default\",\n}: {\n  disabled?: boolean\n  vertical?: boolean\n  variant?: \"default\" | \"outline\"\n}) {\n  const [value, set] = useState(vertical ? [\"bold\", \"italic\"] : [])\n  const names = [\"TextB\", \"TextItalic\", \"TextUnderline\"] as const\n  return (\n    <V.ToggleGroup\n      label=\"Formatting\"\n      multiple\n      hideLabel\n      value={value}\n      onValueChange={set}\n      disabled={disabled}\n      variant={variant}\n      orientation={vertical ? \"vertical\" : \"horizontal\"}\n      spacing={vertical ? 1 : undefined}\n      options={[\"bold\", \"italic\", \"underline\"].map((v, i) => ({\n        value: v,\n        label: v,\n        accessibilityLabel: \"Toggle \" + v,\n        content: <DemoIcon name={names[i]} />,\n      }))}\n    />\n  )\n}",
-      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a14b5a10d\n\n16a11e2b\n2b9f2a5c1b\n2b9f2a5c1b\n2b8f2a9d1b\n1b1a2b\n2b8f3a7c\n2b8f3a7c\n2b7f3a10d2a9d\n4b\n2b5a2b5c2b3c2b2a8e10b1a2b6d2b8d2b1a4b\n2b6a6c1a2b7d2b12d2b15d2b8a\n2b6a2b\n5b13c\n6b5e1a12d\n6b8e\n6b9e\n6b5e1a7b\n6b13e1a5b\n6b8e1a10b\n6b7e1a9b\n6b11e1a10b2a11d2a12d1b\n6b7e1a10b2a2c2a9c1b\n6b7e1a2b6d2b8d2b11d2b3e2b1f2b1f2b2a3b\n17b\n17b\n28b10d1a3b\n18b9c4e1a14b\n10b\n6b\n3b\n1b"
+      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoIcon } from \"./layout\"\n\nexport function FormatGroup({\n  disabled = false,\n  vertical = false,\n  variant = \"default\",\n}: {\n  disabled?: boolean\n  vertical?: boolean\n  variant?: \"default\" | \"outline\"\n}) {\n  const [value, set] = useState(vertical ? [\"bold\", \"italic\"] : [])\n  const names = [\"TextB\", \"TextItalic\", \"TextUnderline\"] as const\n  return (\n    <V.ToggleGroup\n      aria-label=\"Formatting\"\n      multiple\n      value={value}\n      onValueChange={set}\n      disabled={disabled}\n      variant={variant}\n      orientation={vertical ? \"vertical\" : \"horizontal\"}\n      spacing={vertical ? 1 : undefined}\n    >\n      {[\"bold\", \"italic\", \"underline\"].map((v, i) => (\n        <V.ToggleGroupItem key={v} value={v} aria-label={\"Toggle \" + v}>\n          <DemoIcon name={names[i]} />\n        </V.ToggleGroupItem>\n      ))}\n    </V.ToggleGroup>\n  )\n}",
+      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a14b5a10d\n\n16a11e2b\n2b9f2a5c1b\n2b9f2a5c1b\n2b8f2a9d1b\n1b1a2b\n2b8f3a7c\n2b8f3a7c\n2b7f3a10d2a9d\n4b\n2b5a2b5c2b3c2b2a8e10b1a2b6d2b8d2b1a4b\n2b6a6c1a2b7d2b12d2b15d2b8a\n2b6a2b\n5b13c\n6b10e1a12d\n6b8e\n6b5e1a7b\n6b13e1a5b\n6b8e1a10b\n6b7e1a9b\n6b11e1a10b2a11d2a12d1b\n6b7e1a10b2a2c2a9c1b\n5b\n8b6d2b8d2b11d2b3e2b1f2b1f2b2a2b\n9b18c3e1a4b5e1a4b10e1a1b10d1a4b\n11b9c4e1a13b\n10b17c1b\n9b\n6b13c1b\n3b\n1b"
     },
     "tooltip": {
       "path": "demos/overlays.tsx",

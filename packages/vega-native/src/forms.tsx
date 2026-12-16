@@ -17,9 +17,10 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { RadioGroup, type Choice } from "./choices"
+import type { Choice } from "./choices"
 import { Button, Input, type InputProps } from "./controls"
 import { Progress } from "./display"
+import { Field, FieldLabel } from "./field"
 import {
   invalidOutline,
   macCursor,
@@ -29,6 +30,7 @@ import {
 import { Icon, inputTextStyle, Text, usePalette } from "./foundations"
 import { motion, useMotionLoop, useMotionValue } from "./motion"
 import { NotificationViewport, type NoticePosition } from "./overlay"
+import { RadioGroup, RadioGroupItem } from "./radio-group"
 
 export function Textarea(props: InputProps) {
   return (
@@ -415,14 +417,21 @@ export function Questionnaire({
         Question {Math.min(index + 1, questions.length)} of {questions.length}
       </Text>
       <Progress value={index + 1} max={questions.length} />
+      <Text type="label">{q.title}</Text>
       <RadioGroup
-        label={q.title}
-        options={q.choices}
-        value={answers[q.id] ?? ""}
+        aria-label={q.title}
+        value={answers[q.id] ?? null}
         onValueChange={(value) =>
-          answer((prev) => ({ ...prev, [q.id]: value }))
+          value !== null && answer((prev) => ({ ...prev, [q.id]: value }))
         }
-      />
+      >
+        {q.choices.map((choice) => (
+          <Field key={choice.value} orientation="horizontal">
+            <RadioGroupItem value={choice.value} disabled={choice.disabled} />
+            <FieldLabel>{choice.label}</FieldLabel>
+          </Field>
+        ))}
+      </RadioGroup>
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
         <Button disabled={index === 0} onClick={() => go((i) => i - 1)}>
           Back

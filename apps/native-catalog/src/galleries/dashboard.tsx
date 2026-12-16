@@ -7,6 +7,7 @@ import {
   Select,
   Text,
   ToggleGroup,
+  ToggleGroupItem,
   usePalette,
   Icon,
 } from "@jackkkonggg/vega-native"
@@ -331,14 +332,20 @@ export function Dashboard({ example = false }: { example?: boolean }) {
                     </View>
                     {gridWidth >= 767 ? (
                       <ToggleGroup
-                        hideLabel
-                        label="Date range"
-                        multiple={false}
+                        aria-label="Date range"
                         spacing={0}
                         value={[range]}
-                        options={visitorRanges}
                         onValueChange={(values) => setRange(values[0] ?? "90")}
-                      />
+                      >
+                        {visitorRanges.map((option) => (
+                          <ToggleGroupItem
+                            key={option.value}
+                            value={option.value}
+                          >
+                            {option.label}
+                          </ToggleGroupItem>
+                        ))}
+                      </ToggleGroup>
                     ) : (
                       <View style={{ width: 156 }}>
                         <Select

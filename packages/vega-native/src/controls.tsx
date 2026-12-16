@@ -373,3 +373,30 @@ const styles = StyleSheet.create({
     paddingVertical: 4,
   },
 })
+
+/** Square off the inner corners of items joined into one control, as `ButtonGroup` does for buttons. */
+export function joinedStyle(
+  index: number,
+  count: number,
+  vertical: boolean
+): ViewStyle {
+  const before = index > 0
+  const after = index < count - 1
+  if (vertical)
+    return {
+      ...(before && {
+        borderTopLeftRadius: 0,
+        borderTopRightRadius: 0,
+        marginTop: -1,
+      }),
+      ...(after && { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }),
+    }
+  return {
+    ...(before && {
+      borderTopStartRadius: 0,
+      borderBottomStartRadius: 0,
+      marginStart: -1,
+    }),
+    ...(after && { borderTopEndRadius: 0, borderBottomEndRadius: 0 }),
+  }
+}

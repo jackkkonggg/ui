@@ -8,6 +8,7 @@ import {
   DropdownMenu,
   InputGroup,
   RadioGroup,
+  RadioGroupItem,
   Switch,
   Textarea,
   usePalette,
@@ -35,8 +36,7 @@ export function UIElements({
   compact: boolean
 }) {
   const [name, setName] = useState(""),
-    [message, setMessage] = useState(""),
-    [fruit, setFruit] = useState("apple")
+    [message, setMessage] = useState("")
   const [email, setEmail] = useState(true),
     [push, setPush] = useState(false),
     [compact, setCompact] = useState(true)
@@ -96,14 +96,18 @@ export function UIElements({
         </View>
         <View style={layout.row}>
           <RadioGroup
-            hideLabel
-            hideOptionLabels
-            horizontal
-            label="Fruit preference"
-            options={fruits}
-            value={fruit}
-            onValueChange={setFruit}
-          />
+            aria-label="Fruit preference"
+            defaultValue="apple"
+            style={{ flexDirection: "row" }}
+          >
+            {fruits.map((option) => (
+              <RadioGroupItem
+                key={option.value}
+                value={option.value}
+                aria-label={option.label}
+              />
+            ))}
+          </RadioGroup>
           <Checkbox
             aria-label="Enable email alerts"
             checked={email}

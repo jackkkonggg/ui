@@ -362,14 +362,15 @@ export function QuestionnaireUsage() {
   )
 }
 export function RadioGroupUsage() {
-  const [view, choose] = useState("overview")
   return (
-    <V.RadioGroup
-      label="View"
-      options={views}
-      value={view}
-      onValueChange={choose}
-    />
+    <V.RadioGroup aria-label="View" defaultValue="overview">
+      {views.map((option) => (
+        <V.Field key={option.value} orientation="horizontal">
+          <V.RadioGroupItem value={option.value} />
+          <V.FieldLabel>{option.label}</V.FieldLabel>
+        </V.Field>
+      ))}
+    </V.RadioGroup>
   )
 }
 export function ResizableUsage() {
@@ -510,12 +511,17 @@ export function ToggleGroupUsage() {
   const [selected, choose] = useState<string[]>([])
   return (
     <V.ToggleGroup
-      label="Visible views"
+      aria-label="Visible views"
       multiple
-      options={views}
       value={selected}
       onValueChange={choose}
-    />
+    >
+      {views.map((option) => (
+        <V.ToggleGroupItem key={option.value} value={option.value}>
+          {option.label}
+        </V.ToggleGroupItem>
+      ))}
+    </V.ToggleGroup>
   )
 }
 export function TooltipUsage() {

@@ -290,16 +290,16 @@ function ToggleGroupDemo() {
 }
 
 function RadioGroupDemo() {
-  const [value, set] = useState("Comfortable")
   return (
     <View style={{ alignSelf: "center" }}>
-      <V.RadioGroup
-        hideLabel
-        label="Density"
-        options={["Default", "Comfortable", "Compact"].map(option)}
-        value={value}
-        onValueChange={set}
-      />
+      <V.RadioGroup aria-label="Density" defaultValue="Comfortable">
+        {["Default", "Comfortable", "Compact"].map((label) => (
+          <V.Field key={label} orientation="horizontal">
+            <V.RadioGroupItem value={label} />
+            <V.FieldLabel>{label}</V.FieldLabel>
+          </V.Field>
+        ))}
+      </V.RadioGroup>
     </View>
   )
 }

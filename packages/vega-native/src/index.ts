@@ -30,6 +30,8 @@ export {
 } from "./galleries/chart"
 export * from "./display"
 export * from "./choices"
+export * from "./radio-group"
+export * from "./toggle-group"
 export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
 export * from "./ranges"
 export * from "./dialogs"

@@ -17,12 +17,15 @@ import {
   Direction,
   Drawer,
   DropdownMenu,
+  Field,
+  FieldLabel,
   HoverCard,
   Menubar,
   type MenuAction,
   OverlayHost,
   Popover,
   RadioGroup,
+  RadioGroupItem,
   Select,
   Sheet,
   Slider,
@@ -33,6 +36,7 @@ import {
   Text,
   Toggle,
   ToggleGroup,
+  ToggleGroupItem,
   Tooltip,
   VegaAppearanceProvider,
   usePalette,
@@ -208,7 +212,6 @@ function Host({
   component: RovingComponent
   c: RovingKeyCase
 }) {
-  const [radio, setRadio] = useState(c.start)
   const [toggled, setToggled] = useState<string[]>([])
   switch (component) {
     case "tabs":
@@ -234,27 +237,42 @@ function Host({
     case "radio-group":
       return (
         <RadioGroup
-          label="Harness radio group"
-          options={c.items.map((item) => ({ ...item, label: item.value }))}
-          value={radio}
-          onValueChange={setRadio}
-          horizontal={c.orientation === "horizontal"}
-        />
+          aria-label="Harness radio group"
+          defaultValue={c.start}
+          style={
+            c.orientation === "horizontal"
+              ? { flexDirection: "row" }
+              : undefined
+          }
+        >
+          {c.items.map((item) => (
+            <Field key={item.value} orientation="horizontal">
+              <RadioGroupItem value={item.value} disabled={item.disabled} />
+              <FieldLabel>{item.value}</FieldLabel>
+            </Field>
+          ))}
+        </RadioGroup>
       )
     case "toggle-group":
       return (
         <ToggleGroup
-          label="Harness toggle group"
-          options={c.items.map((item) => ({
-            ...item,
-            label: item.value,
-            // A label unlike the visible text, so the tests find the button rather than its text.
-            accessibilityLabel: `Toggle ${item.value}`,
-          }))}
+          aria-label="Harness toggle group"
           value={toggled}
           onValueChange={setToggled}
           orientation={c.orientation}
-        />
+        >
+          {c.items.map((item) => (
+            <ToggleGroupItem
+              key={item.value}
+              value={item.value}
+              disabled={item.disabled}
+              // A label unlike the visible text, so the tests find the button rather than its text.
+              aria-label={`Toggle ${item.value}`}
+            >
+              {item.value}
+            </ToggleGroupItem>
+          ))}
+        </ToggleGroup>
       )
   }
 }

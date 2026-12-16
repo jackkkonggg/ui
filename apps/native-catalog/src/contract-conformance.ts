@@ -21,11 +21,15 @@ import type {
   Kbd,
   Label,
   Progress,
+  RadioGroup,
+  RadioGroupItem,
   Separator,
   Slider,
   Spinner,
   Switch,
   Toggle,
+  ToggleGroup,
+  ToggleGroupItem,
 } from "@jackkkonggg/vega-native"
 import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
@@ -45,11 +49,19 @@ import type { InputProps } from "@jackkkonggg/vega-ui/input"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
+import type {
+  RadioGroupItemProps,
+  RadioGroupProps,
+} from "@jackkkonggg/vega-ui/radio-group"
 import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
 import type { SliderProps } from "@jackkkonggg/vega-ui/slider"
 import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
 import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
 import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
+import type {
+  ToggleGroupItemProps,
+  ToggleGroupProps,
+} from "@jackkkonggg/vega-ui/toggle-group"
 
 export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof AspectRatio>, AspectRatioProps>>,
@@ -69,6 +81,8 @@ export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof Kbd>, KbdProps>>,
   Expect<Conforms<ComponentProps<typeof Label>, LabelProps>>,
   Expect<Conforms<ComponentProps<typeof Progress>, ProgressProps>>,
+  Expect<Conforms<ComponentProps<typeof RadioGroup>, RadioGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof RadioGroupItem>, RadioGroupItemProps>>,
   Expect<Conforms<ComponentProps<typeof Separator>, SeparatorProps>>,
   Expect<Conforms<ComponentProps<typeof Slider<number>>, SliderProps<number>>>,
   Expect<
@@ -77,4 +91,8 @@ export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof Spinner>, SpinnerProps>>,
   Expect<Conforms<ComponentProps<typeof Switch>, SwitchProps>>,
   Expect<Conforms<ComponentProps<typeof Toggle>, ToggleProps>>,
+  Expect<Conforms<ComponentProps<typeof ToggleGroup>, ToggleGroupProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof ToggleGroupItem>, ToggleGroupItemProps>
+  >,
 ]

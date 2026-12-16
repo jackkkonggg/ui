@@ -65,11 +65,19 @@ import type {
   PaginationProps,
 } from "@jackkkonggg/vega-ui/pagination"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
+import type {
+  RadioGroupItemProps,
+  RadioGroupProps,
+} from "@jackkkonggg/vega-ui/radio-group"
 import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
 import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
 import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
 import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
 import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
+import type {
+  ToggleGroupItemProps,
+  ToggleGroupProps,
+} from "@jackkkonggg/vega-ui/toggle-group"
 import { toggleKeyCases } from "@jackkkonggg/vega-ui/toggle/contract-cases"
 import { describe, expect, it } from "vitest"
 
@@ -135,10 +143,15 @@ import type {
   PaginationPrevious,
 } from "./bases/ui-sdk/ui/pagination"
 import type { Progress } from "./bases/ui-sdk/ui/progress"
+import type { RadioGroup, RadioGroupItem } from "./bases/ui-sdk/ui/radio-group"
 import type { Separator } from "./bases/ui-sdk/ui/separator"
 import type { Spinner } from "./bases/ui-sdk/ui/spinner"
 import { Switch } from "./bases/ui-sdk/ui/switch"
 import { Toggle } from "./bases/ui-sdk/ui/toggle"
+import type {
+  ToggleGroup,
+  ToggleGroupItem,
+} from "./bases/ui-sdk/ui/toggle-group"
 import {
   installContractHarness,
   replayActivationOnWeb,
@@ -211,10 +224,14 @@ export type WebHostsMeetContracts = [
   Expect<Conforms<Props<typeof PaginationNext>, PaginationNextProps>>,
   Expect<Conforms<Props<typeof PaginationEllipsis>, PaginationEllipsisProps>>,
   Expect<Conforms<Props<typeof Progress>, ProgressProps>>,
+  Expect<Conforms<Props<typeof RadioGroup>, RadioGroupProps>>,
+  Expect<Conforms<Props<typeof RadioGroupItem>, RadioGroupItemProps>>,
   Expect<Conforms<Props<typeof Separator>, SeparatorProps>>,
   Expect<Conforms<Props<typeof Spinner>, SpinnerProps>>,
   Expect<Conforms<Props<typeof Switch>, SwitchProps>>,
   Expect<Conforms<Props<typeof Toggle>, ToggleProps>>,
+  Expect<Conforms<Props<typeof ToggleGroup>, ToggleGroupProps>>,
+  Expect<Conforms<Props<typeof ToggleGroupItem>, ToggleGroupItemProps>>,
 ]
 
 installContractHarness()

@@ -272,6 +272,12 @@ function DesktopChecks({ sync = false }: { sync?: boolean }) {
     </DemoFrame>
   )
 }
+type RadioOption = {
+  value: string
+  label: string
+  description?: string
+  disabled?: boolean
+}
 function Radio({
   label,
   start,
@@ -284,27 +290,52 @@ function Radio({
 }: {
   label: string
   start: string
-  options: React.ComponentProps<typeof V.RadioGroup>["options"]
+  options: readonly RadioOption[]
   detail?: string
   legend?: boolean
   cards?: boolean
   width?: number
   invalid?: boolean
 }) {
-  const [value, set] = useState(start)
+  const Title = cards ? V.FieldTitle : V.FieldLabel
   return (
     <DemoFrame width={width} gap={12}>
       {legend && <V.Text type="label">{label}</V.Text>}
       {detail && <Hint>{detail}</Hint>}
-      <V.RadioGroup
-        hideLabel
-        label={label}
-        value={value}
-        options={options}
-        cards={cards}
-        invalid={invalid}
-        onValueChange={set}
-      />
+      <V.RadioGroup aria-label={label} defaultValue={start}>
+        {options.map((option) => {
+          const radio = (
+            <V.RadioGroupItem
+              value={option.value}
+              disabled={option.disabled}
+              aria-invalid={invalid}
+            />
+          )
+          const text = option.description ? (
+            <V.FieldContent>
+              <Title>{option.label}</Title>
+              <V.FieldDescription>{option.description}</V.FieldDescription>
+            </V.FieldContent>
+          ) : (
+            <Title>{option.label}</Title>
+          )
+          const field = (
+            <V.Field
+              key={option.value}
+              orientation="horizontal"
+              data-invalid={invalid}
+            >
+              {cards ? text : radio}
+              {cards ? radio : text}
+            </V.Field>
+          )
+          return cards ? (
+            <V.FieldLabel key={option.value}>{field}</V.FieldLabel>
+          ) : (
+            field
+          )
+        })}
+      </V.RadioGroup>
     </DemoFrame>
   )
 }

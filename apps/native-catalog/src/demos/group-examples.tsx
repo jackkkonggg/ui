@@ -17,20 +17,23 @@ function Positions({
   const [value, set] = useState([labels[0].toLowerCase()])
   return (
     <V.ToggleGroup
-      label="Position"
+      aria-label="Position"
       variant="outline"
-      hideLabel
-      multiple={false}
       value={value}
       onValueChange={set}
       spacing={spacing}
       size={size}
-      options={labels.map((label) => ({
-        value: label.toLowerCase(),
-        label,
-        accessibilityLabel: "Toggle " + label.toLowerCase(),
-      }))}
-    />
+    >
+      {labels.map((label) => (
+        <V.ToggleGroupItem
+          key={label}
+          value={label.toLowerCase()}
+          aria-label={"Toggle " + label.toLowerCase()}
+        >
+          {label}
+        </V.ToggleGroupItem>
+      ))}
+    </V.ToggleGroup>
   )
 }
 export function FormatGroup({
@@ -46,22 +49,21 @@ export function FormatGroup({
   const names = ["TextB", "TextItalic", "TextUnderline"] as const
   return (
     <V.ToggleGroup
-      label="Formatting"
+      aria-label="Formatting"
       multiple
-      hideLabel
       value={value}
       onValueChange={set}
       disabled={disabled}
       variant={variant}
       orientation={vertical ? "vertical" : "horizontal"}
       spacing={vertical ? 1 : undefined}
-      options={["bold", "italic", "underline"].map((v, i) => ({
-        value: v,
-        label: v,
-        accessibilityLabel: "Toggle " + v,
-        content: <DemoIcon name={names[i]} />,
-      }))}
-    />
+    >
+      {["bold", "italic", "underline"].map((v, i) => (
+        <V.ToggleGroupItem key={v} value={v} aria-label={"Toggle " + v}>
+          <DemoIcon name={names[i]} />
+        </V.ToggleGroupItem>
+      ))}
+    </V.ToggleGroup>
   )
 }
 function FontWeights() {
@@ -71,40 +73,39 @@ function FontWeights() {
     <View style={{ gap: 8, maxWidth: "100%" }}>
       <V.Text type="label">Font Weight</V.Text>
       <V.ToggleGroup
-        label="Font Weight"
-        hideLabel
-        multiple={false}
+        aria-label="Font Weight"
         size="lg"
         variant="outline"
         value={value}
         onValueChange={set}
-        options={["Light", "Normal", "Medium", "Bold"].map((label, i) => ({
-          label,
-          value: label.toLowerCase(),
-          style: {
-            height: 64,
-            width: 64,
-            paddingHorizontal: 0,
-            paddingVertical: 0,
-            borderRadius: 8,
-            flexDirection: "column",
-            gap: 1,
-          },
-          content: (
-            <>
-              <V.Text
-                accessible={false}
-                style={{ fontSize: 24, lineHeight: 27, fontWeight: weights[i] }}
-              >
-                Aa
-              </V.Text>
-              <V.Text accessible={false} type="caption">
-                {label}
-              </V.Text>
-            </>
-          ),
-        }))}
-      />
+      >
+        {["Light", "Normal", "Medium", "Bold"].map((label, i) => (
+          <V.ToggleGroupItem
+            key={label}
+            value={label.toLowerCase()}
+            aria-label={label}
+            style={{
+              height: 64,
+              width: 64,
+              paddingHorizontal: 0,
+              paddingVertical: 0,
+              borderRadius: 8,
+              flexDirection: "column",
+              gap: 1,
+            }}
+          >
+            <V.Text
+              accessible={false}
+              style={{ fontSize: 24, lineHeight: 27, fontWeight: weights[i] }}
+            >
+              Aa
+            </V.Text>
+            <V.Text accessible={false} type="caption">
+              {label}
+            </V.Text>
+          </V.ToggleGroupItem>
+        ))}
+      </V.ToggleGroup>
       <Hint>
         Use <V.Text type="metadata">font-{value[0] ?? "normal"}</V.Text> to set
         the font weight.
