@@ -234,8 +234,8 @@ first three close gaps Vega needs now.
   - A calendar model with its own date maths (`packages/vega-ui/src/calendar`), a navigation menu model
     (`src/navigation-menu`) and a layout model (`src/resizable`); see the pilot.
   - On web they wrap ui-sdk's calendar, navigation menu and resizable.
-  - Native Calendar and Resizable take their keys from the models on macOS. Native NavigationMenu is a different
-    component, a row of links with one selected, so it follows none of the contract yet (decision 41).
+  - Native Calendar and Resizable take their keys from the models on macOS. Native has no NavigationMenu; its panel
+    menu is `PanelMenu`, which follows none of the contract (decision 41).
 - Everything else in the current inventory, one component at a time: button, table, toast, and the rest.
 
 ### New components
@@ -545,7 +545,7 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     `nativeCalendarSkip` leaves out the multiple and range cases and a deselectable start date, since the click that
     focuses the start day also picks it. The newly enabled cases haven't run on a Mac yet. It doesn't replay
     Carousel, whose keys go to the row rather than a focused control, or Resizable, which publishes no layout.
-  - Native NavigationMenu follows none of the contract (decision 41).
+  - Native has no NavigationMenu, so the harness doesn't replay those cases (decision 41).
   - A Persian native calendar's Page keys still turn Persian months, which the model doesn't know.
   - The native Calendar cases pass on macOS.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
@@ -722,10 +722,10 @@ decision before more components follow.
 40. **Picking the selected date again (done).** Native reports nothing, as web does. DatePicker closes because the
     calendar tells it about every completed pick through a context only the picker provides, as ui-sdk tells web's
     picker, so callers never see an extra `onValueChange`.
-41. **Native NavigationMenu is a different component.** Web's is a row of triggers that open panels of links, with
-    `value` naming the open panel. Native's is a row of links with one selected (`items`, `value`, `onValueChange`),
-    closer to Tabs, or a `PanelMenu`. Left unchanged; the alternatives are to rebuild native on the contract with
-    anchored panels, or to rename native's to say what it is.
+41. **Native NavigationMenu is a different component (done).** Web's is a row of triggers that open panels of links,
+    with `value` naming the open panel. Native's was a row of links with one selected, which is Tabs, or a panel menu
+    behind the same name. Native no longer has a `NavigationMenu`: a selected row of views is `Tabs`, the sidebar draws
+    its own link list, and the panel menu is exported as `PanelMenu`, which the Navigation Menu page shows.
 42. **Native Carousel's props (done).** Native Carousel is web's compound parts (`CarouselContent`, `CarouselItem`,
     `CarouselPrevious`, `CarouselNext`) with `page`/`defaultPage`, `loop` and `aria-label`, and passes the conformance
     check. `slidesPerView` is now a contract prop: web gives each item that share of the viewport, and native sizes its

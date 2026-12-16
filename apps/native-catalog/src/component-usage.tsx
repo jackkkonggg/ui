@@ -381,14 +381,21 @@ export function MessageScrollerUsage() {
     </V.MessageScroller>
   )
 }
-export function NavigationMenuUsage() {
-  const [view, select] = useState("overview")
+export function PanelMenuUsage() {
   return (
-    <V.NavigationMenu
-      label="Project"
-      items={views}
-      value={view}
-      onValueChange={select}
+    <V.PanelMenu
+      label="Main navigation"
+      groups={[
+        {
+          label: "Getting started",
+          width: 320,
+          entries: [
+            { label: "Introduction", detail: "What the library is for." },
+            { label: "Installation", detail: "Add it to your app." },
+          ],
+        },
+      ]}
+      links={[{ label: "Docs" }]}
     />
   )
 }

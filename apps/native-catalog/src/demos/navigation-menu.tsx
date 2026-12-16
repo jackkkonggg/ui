@@ -1,5 +1,5 @@
 import React from "react"
-import { NavigationMenu, usePalette } from "@jackkkonggg/vega-native"
+import { PanelMenu, usePalette } from "@jackkkonggg/vega-native"
 import { useWindowDimensions } from "react-native"
 
 import { indexOf, library, type Page } from "../catalog-model"
@@ -91,7 +91,7 @@ export function NavigationMenuDemo({
   const { width } = useWindowDimensions()
   const palette = usePalette()
   return (
-    <NavigationMenu
+    <PanelMenu
       label="Main navigation"
       groups={groups
         .filter((group) => group.label !== "Components" || width >= 768)

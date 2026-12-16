@@ -61,6 +61,7 @@ for (const { slug } of pages) {
   const name =
     {
       "input-otp": "InputOTP",
+      "navigation-menu": "PanelMenu",
       resizable: "ResizablePanelGroup",
       typography: "Text",
     }[slug] ??

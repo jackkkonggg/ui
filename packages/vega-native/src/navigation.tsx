@@ -13,7 +13,6 @@ import {
 import { Icon, Text, usePalette } from "./foundations"
 import { motion, useReducedMotion } from "./motion"
 import { OverlayBackground } from "./overlay-background"
-import { PanelMenu, type PanelMenuProps } from "./panel-menu"
 
 type NavProps = {
   label: string
@@ -21,20 +20,9 @@ type NavProps = {
   value: string
   onValueChange: (next: string) => void
 }
-export function NavigationMenu(
-  props: (NavProps & { vertical?: boolean }) | PanelMenuProps
-) {
-  if ("groups" in props) return <PanelMenu {...props} />
-  const { label, items, value, onValueChange, vertical = false } = props
+function SidebarLinks({ label, items, value, onValueChange }: NavProps) {
   return (
-    <View
-      accessibilityLabel={label}
-      style={{
-        flexDirection: vertical ? "column" : "row",
-        flexWrap: vertical ? "nowrap" : "wrap",
-        gap: 3,
-      }}
-    >
+    <View accessibilityLabel={label} style={{ gap: 3 }}>
       {items.map((item) => (
         <Action
           key={item.value}
@@ -265,7 +253,7 @@ export function Sidebar(props: NavProps & { children?: React.ReactNode }) {
               borderRadius: radii.md,
             }}
           >
-            <NavigationMenu {...props} vertical />
+            <SidebarLinks {...props} />
           </View>
         </SidebarPanel>
         <View style={{ flex: 1, paddingVertical: 8 }}>{props.children}</View>

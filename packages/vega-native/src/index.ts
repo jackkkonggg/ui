@@ -67,6 +67,7 @@ export { keyboardProps, type KeyOptions } from "./keys"
 export { ChoiceMark, DisclosureCaret, DisclosurePanel } from "./motion-parts"
 
 export { NavigationMenuViewport } from "./navigation-viewport"
+export { PanelMenu, type PanelMenuProps } from "./panel-menu"
 export {
   motion,
   nativeMotionDriver,
