@@ -38,6 +38,7 @@ import {
 
 import { Action } from "./action"
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -534,9 +535,7 @@ function MenuLevel({
           {...viewport.scrollProps()}
           keyboardShouldPersistTaps="handled"
         >
-          <React.Fragment key={collection.generation}>
-            {children}
-          </React.Fragment>
+          <CollectionScope collection={collection}>{children}</CollectionScope>
         </ScrollView>
         {!desktop && (
           <Button variant="outline" onClick={close}>

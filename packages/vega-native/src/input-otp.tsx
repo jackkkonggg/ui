@@ -15,6 +15,7 @@ import {
 import { Animated, TextInput, View } from "react-native"
 
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -190,13 +191,12 @@ export function InputOTPGroup({ children }: InputOTPGroupProps) {
   return (
     <GroupContext value={slots}>
       <View
-        key={slots.generation}
         style={[
           { flexDirection: "row", flexShrink: 1, borderRadius: radii.md },
           otp.invalid && invalidOutline(p),
         ]}
       >
-        {children}
+        <CollectionScope collection={slots}>{children}</CollectionScope>
       </View>
     </GroupContext>
   )

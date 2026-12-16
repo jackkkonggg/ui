@@ -16,7 +16,7 @@ import {
 } from "@jackkkonggg/vega-ui/menu"
 import { View, type ViewStyle } from "react-native"
 
-import { useCollection, useRequired } from "./collection"
+import { CollectionScope, useCollection, useRequired } from "./collection"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { usePalette } from "./foundations"
@@ -144,7 +144,7 @@ export function Menubar({
           style,
         ]}
       >
-        <React.Fragment key={triggers.generation}>{children}</React.Fragment>
+        <CollectionScope collection={triggers}>{children}</CollectionScope>
       </View>
     </MenubarContext>
   )

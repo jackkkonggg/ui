@@ -14,6 +14,7 @@ import { Animated, Platform, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -105,7 +106,7 @@ export function RadioGroup({
         style={[{ gap: 12 }, style]}
         {...keys}
       >
-        <React.Fragment key={collection.generation}>{children}</React.Fragment>
+        <CollectionScope collection={collection}>{children}</CollectionScope>
       </View>
     </RadioGroupContext>
   )

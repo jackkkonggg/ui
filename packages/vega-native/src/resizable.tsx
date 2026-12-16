@@ -17,6 +17,7 @@ import {
 import { Animated, View, type ViewStyle } from "react-native"
 
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -117,7 +118,6 @@ export function ResizablePanelGroup({
       }}
     >
       <View
-        key={panels.generation + "-" + handles.generation}
         onLayout={(e) =>
           setLength(
             vertical ? e.nativeEvent.layout.height : e.nativeEvent.layout.width
@@ -133,7 +133,9 @@ export function ResizablePanelGroup({
           ...style,
         }}
       >
-        {children}
+        <CollectionScope collection={panels}>
+          <CollectionScope collection={handles}>{children}</CollectionScope>
+        </CollectionScope>
       </View>
     </GroupContext>
   )

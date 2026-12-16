@@ -20,6 +20,7 @@ import { clamp, wrap } from "@ui-sdk/core/number"
 import { Platform, ScrollView, View } from "react-native"
 
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -184,7 +185,6 @@ export function CarouselContent({ children }: CarouselContentProps) {
       onLayout={(e) => carousel.setViewport(e.nativeEvent.layout.width)}
     >
       <ScrollView
-        key={carousel.slides.generation}
         ref={scroller}
         horizontal={!vertical}
         snapToInterval={extent || undefined}
@@ -209,7 +209,9 @@ export function CarouselContent({ children }: CarouselContentProps) {
             sync(e.nativeEvent.contentOffset)
         }}
       >
-        {children}
+        <CollectionScope collection={carousel.slides}>
+          {children}
+        </CollectionScope>
       </ScrollView>
     </View>
   )

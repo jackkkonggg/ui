@@ -31,6 +31,7 @@ import {
 } from "react-native"
 
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -330,9 +331,9 @@ export function SelectContent({
   return (
     <>
       <Presenting value={false}>
-        <React.Fragment key={select.collection.generation}>
+        <CollectionScope collection={select.collection}>
           {children}
-        </React.Fragment>
+        </CollectionScope>
       </Presenting>
       {select.open && !select.inactive && (
         <Overlay

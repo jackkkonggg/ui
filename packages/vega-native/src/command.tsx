@@ -27,6 +27,7 @@ import {
 
 import { Action } from "./action"
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -232,9 +233,9 @@ export function CommandList({
       {...command.viewport.scrollProps()}
       keyboardShouldPersistTaps="handled"
     >
-      <React.Fragment key={command.collection.generation}>
+      <CollectionScope collection={command.collection}>
         {children}
-      </React.Fragment>
+      </CollectionScope>
     </ScrollView>
   )
 }

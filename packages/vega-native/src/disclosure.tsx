@@ -16,6 +16,7 @@ import { View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -136,7 +137,9 @@ export function Accordion({
         collection,
       }}
     >
-      <View key={collection.generation}>{children}</View>
+      <View>
+        <CollectionScope collection={collection}>{children}</CollectionScope>
+      </View>
     </AccordionContext>
   )
 }

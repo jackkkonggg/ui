@@ -34,6 +34,7 @@ import {
 
 import { Action } from "./action"
 import {
+  CollectionScope,
   useCollection,
   useCollectionItem,
   useRequired,
@@ -517,9 +518,9 @@ export function ComboboxContent({
   return (
     <>
       <Presenting value={false}>
-        <React.Fragment key={combo.collection.generation}>
+        <CollectionScope collection={combo.collection}>
           {children}
-        </React.Fragment>
+        </CollectionScope>
       </Presenting>
       {combo.open && (
         <Overlay

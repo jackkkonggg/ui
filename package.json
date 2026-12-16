@@ -43,7 +43,7 @@
     "pub:rc": "cd packages/shadcn && pnpm pub:rc",
     "pub:release": "cd packages/shadcn && pnpm pub:release",
     "test:dev": "turbo run test --force --only",
-    "test": "pnpm --filter=v4 test && pnpm --filter @jackkkonggg/vega-native check:model && pnpm --filter @vega/native-catalog check:catalog && vitest run apps/v4 packages/vega-ui",
+    "test": "pnpm --filter=v4 test && pnpm --filter @jackkkonggg/vega-native check:model && pnpm --filter @vega/native-catalog check:catalog && vitest run apps/v4 packages/vega-ui packages/vega-native",
     "validate:registries": "pnpm --filter=v4 validate:registries",
     "test:apps": "pnpm --filter=v4 test:apps",
     "start": "pnpm --filter=v4 start"
