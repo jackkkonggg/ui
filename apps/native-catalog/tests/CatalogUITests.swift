@@ -206,6 +206,9 @@ final class CatalogUITests: XCTestCase {
         let normal = radio("Default"), comfortable = radio("Comfortable"), compact = radio("Compact")
         // The demo starts on Comfortable; clicking another radio must leave it focused for the arrows.
         compact.click()
+        // The selection renders asynchronously after the click, so wait for it rather than reading it at once.
+        let selectDeadline = Date().addingTimeInterval(2)
+        while !checked(compact) && Date() < selectDeadline { usleep(50_000) }
         XCTAssertTrue(checked(compact), "Pressing selects the radio")
         app.typeKey(.rightArrow, modifierFlags: [])
         XCTAssertTrue(checked(normal), "ArrowRight wraps from the last radio to the first")
