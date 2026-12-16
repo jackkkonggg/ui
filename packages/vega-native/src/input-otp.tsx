@@ -124,6 +124,11 @@ export function InputOTP({
             setSelection(otpFocus(value, options).selection)
           }}
           onBlur={() => setFocused(false)}
+          // The field's own range selections, like select all, reach the model as web's selection changes do, so
+          // the next character replaces them. Collapsed carets are the field following the model, so they're skipped.
+          onSelectionChange={({ nativeEvent: { selection: range } }) => {
+            if (focused && range.start !== range.end) setSelection(range)
+          }}
           onChangeText={(text) => apply(typed(state, text, options))}
           {...keyboardProps([...otpKeys], (key) =>
             apply(otpKey(state, key, options))
