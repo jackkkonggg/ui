@@ -12,7 +12,9 @@ import React, {
  * over parts it doesn't render itself. Web hosts sort registered elements by document order; native has no document,
  * so order comes from React's commit order instead: each root render opens a pass, `CollectionScope` makes every part
  * under it re-render with that pass, the parts' layout effects register in tree order, and the root's own layout effect
- * (which runs after its descendants') closes the pass and publishes the list. Parts never remount to register.
+ * (which runs after its descendants') closes the pass and publishes the list. Parts never remount to register. Parts
+ * that re-render without the root, like items a parent component sorts, ask the root for a pass when they come back in
+ * a different order.
  *
  * Entries hold plain data, compared field by field, so a re-render that changes nothing doesn't publish a new list.
  * Callbacks such as `onSelect` live beside the entries and change without publishing.
@@ -65,6 +67,8 @@ export function createRegistry<T>(
   let finished: Pass | undefined
   let seen: string[] = []
   let published: List<T> = { ids: [], items: [] }
+  // Known parts that re-rendered outside a root pass in the current commit, in the order their effects ran.
+  let rerendered: string[] | undefined
 
   function listFrom(ids: readonly string[]): List<T> {
     const kept = ids.filter((id) => entries.has(id))
@@ -92,9 +96,26 @@ export function createRegistry<T>(
         if (!seen.includes(id)) seen.push(id)
         return
       }
-      // The part re-rendered on its own. A known part keeps its place; a new one asks the root for a pass to find it.
-      if (known === undefined) refresh()
-      else if (changed) republish()
+      // The part re-rendered without its root. A new part asks the root for a pass to find its place.
+      if (known === undefined) return refresh()
+      if (changed) republish()
+      // Several known parts re-rendering together, say under a parent that sorts them, may have moved. Their effects
+      // run in tree order within one commit, so if that order disagrees with the list, a root pass settles it.
+      if (!rerendered) {
+        rerendered = []
+        queueMicrotask(() => {
+          const ids = rerendered!
+          rerendered = undefined
+          const places = ids.map((x) => order.indexOf(x)).filter((x) => x >= 0)
+          if (
+            places.some(
+              (place, index) => index > 0 && place < places[index - 1]
+            )
+          )
+            refresh()
+        })
+      }
+      rerendered.push(id)
     },
     remove(id) {
       if (entries.delete(id)) republish()

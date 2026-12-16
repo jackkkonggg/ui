@@ -58,6 +58,25 @@ describe("collection registry", () => {
     expect(published.at(-1)).toEqual(["A", "B2", "C"])
   })
 
+  it("asks the root for a pass when parts re-render on their own in a new order", async () => {
+    const { registry, refresh, render } = setup()
+    const pass = render("a", "b", "c")
+    for (const id of ["c", "a", "b"])
+      registry.set(id, id.toUpperCase(), undefined, pass)
+    expect(refresh).not.toHaveBeenCalled()
+    await Promise.resolve()
+    expect(refresh).toHaveBeenCalledTimes(1)
+  })
+
+  it("doesn't ask for a pass when parts re-render on their own in their order", async () => {
+    const { registry, refresh, render } = setup()
+    const pass = render("a", "b", "c")
+    for (const id of ["a", "c"])
+      registry.set(id, id.toUpperCase(), undefined, pass)
+    await Promise.resolve()
+    expect(refresh).not.toHaveBeenCalled()
+  })
+
   it("drops a part that unmounts", () => {
     const { registry, published, render } = setup()
     render("a", "b", "c")
