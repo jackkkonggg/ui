@@ -62,19 +62,26 @@ function SearchContents({
     list = useRef<ScrollView>(null)
   const [query, search] = useState(""),
     [selected, select] = useState(0)
+  // Keys can arrive before the typed query renders, so the key handlers read the latest query and row from here
+  // rather than from the render they were created in.
+  const latest = useRef({ query, selected })
   const locations = useRef(new Map<string, number>())
-  const entries = query.trim()
-    ? matchingPages(query)
-    : [...library.Foundations, ...library.Components.slice(0, 6)]
+  const entries = pagesFor(query)
+  function choose(i: number) {
+    latest.current.selected = i
+    select(i)
+  }
   useEffect(() => {
     const frame = requestAnimationFrame(() => input.current?.focus())
     return () => cancelAnimationFrame(frame)
   }, [])
   function move(delta: number) {
-    if (!entries.length) return
-    const i = (selected + delta + entries.length) % entries.length
-    select(i)
-    const entry = entries[i]
+    const current = pagesFor(latest.current.query)
+    if (!current.length) return
+    const i =
+      (latest.current.selected + delta + current.length) % current.length
+    choose(i)
+    const entry = current[i]
     list.current?.scrollTo({
       y: Math.max(
         0,
@@ -109,12 +116,16 @@ function SearchContents({
           placeholder="Search documentation…"
           value={query}
           onChangeText={(value) => {
+            latest.current.query = value
             search(value)
-            select(0)
+            choose(0)
             list.current?.scrollTo({ y: 0, animated: false })
           }}
           onSubmitEditing={() => {
-            if (entries[selected]) open(entries[selected])
+            const entry = pagesFor(latest.current.query)[
+              latest.current.selected
+            ]
+            if (entry) open(entry)
           }}
           returnKeyType="go"
           autoCorrect={false}
@@ -163,7 +174,7 @@ function SearchContents({
               accessibilityLabel={entry.title}
               accessibilityState={{ selected: i === selected }}
               onPress={() => open(entry)}
-              onHoverIn={() => select(i)}
+              onHoverIn={() => choose(i)}
               style={{
                 minHeight: desktop ? 34 : 44,
                 paddingVertical: 2,
@@ -220,4 +231,11 @@ function SearchContents({
       </View>
     </View>
   )
+}
+
+/** The pages the search lists for `query`: its matches, or a starting set while it's empty. */
+function pagesFor(query: string) {
+  return query.trim()
+    ? matchingPages(query)
+    : [...library.Foundations, ...library.Components.slice(0, 6)]
 }
