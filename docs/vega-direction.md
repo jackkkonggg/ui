@@ -282,8 +282,12 @@ web component:
 
 - **Web:** `apps/v4/registry/<component>.contract.test.tsx` runs every case against the registry component in jsdom.
   A failing case after a ui-sdk upgrade means web behaviour changed; update the cases, the model and native together.
-- **Native:** the host calls the model. macOS XCUITests (`test<Component>KeyboardMeetsSharedContract`) check a subset
-  on the real app.
+- **Native:** the host calls the model. `ContractHarnessUITests` launches the macOS catalog with `--contract-harness`,
+  which mounts one case at a time (`apps/native-catalog/src/contract-harness.tsx`) and publishes it as JSON. The test
+  reads each case from the app, clicks `start`, presses the keys and checks focus and selection, so native runs the
+  same tables as web with no copy to drift. Right-to-left cases run inside the existing `Direction` component, which
+  the hosts now read for arrow keys as well as layout. The older `test<Component>KeyboardMeetsSharedContract` tests
+  stay for what the tables don't cover: the catalog demos, and clicking a radio that doesn't hold the tab stop.
 
 Measuring web changed native behaviour, which existing callers will notice:
 
@@ -307,8 +311,9 @@ on both platforms, the API registry users already have. Native callers moved fro
   ui-sdk exports `foundation/focus/collection`, the model can call them and keep the case tables as regression tests.
   The native Tabs indicator still carries raw colours and sizes.
 - **iPad keys (rule 4).** Native keyboard handling (`macKeys`) and focusability are macOS-only.
-- **Contract tests on every host (rule 5).** Native runs XCUITest subsets, not the full case tables, and can't test
-  right-to-left or disabled items with the current catalog examples. Running every case needs a native harness page.
+- **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
+  test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
+  right-to-left.
 
 ## Open decisions
 

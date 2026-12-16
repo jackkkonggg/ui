@@ -134,7 +134,9 @@ RCT_EXPORT_METHOD(saveFile:(NSURL *)url
                                             backing:NSBackingStoreBuffered defer:NO];
   self.window.title = @"Vega Design";
   self.window.contentMinSize = NSMakeSize(320, 360);
-  self.window.contentView = [self.factory.rootViewFactory viewWithModuleName:@"VegaNativeCatalog"];
+  BOOL harness = [NSProcessInfo.processInfo.arguments containsObject:@"--contract-harness"];
+  self.window.contentView = [self.factory.rootViewFactory viewWithModuleName:@"VegaNativeCatalog"
+                                                            initialProperties:@{@"contractHarness": @(harness)}];
   if ([NSProcessInfo.processInfo.arguments containsObject:@"--ui-testing"]) {
     // XCTest crops element screenshots against the display that owns the menu bar.
     NSRect visible = NSScreen.screens.firstObject.visibleFrame;

@@ -17,6 +17,7 @@ import {
 
 import { Action } from "./action"
 import { JoinedButtonGroup } from "./controls"
+import { useDirection } from "./direction"
 import { focusControl, invalidBorder, invalidOutline, macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
@@ -236,10 +237,7 @@ function useRadioKeys(
 ) {
   const refs = useRef(new Map<string, View>())
   const pendingFocus = useRef<string | null>(null)
-  const roving = radioGroupBehaviour.options(
-    undefined,
-    I18nManager.isRTL ? "rtl" : "ltr"
-  )
+  const roving = radioGroupBehaviour.options(undefined, useDirection())
   useLayoutEffect(() => {
     if (pendingFocus.current !== value) return
     const frame = requestAnimationFrame(() => {
@@ -503,7 +501,8 @@ export function ToggleGroup({
   disabled?: boolean
 }) {
   const refs = useRef(new Map<string, View>()),
-    [tabStop, setTabStop] = useState(value[0] ?? options[0]?.value)
+    [tabStop, setTabStop] = useState(value[0] ?? options[0]?.value),
+    direction = useDirection()
   const vertical = orientation === "vertical",
     items = options.map((o) => ({
       value: o.value,
@@ -513,10 +512,7 @@ export function ToggleGroup({
     stop = items.some((o) => o.value === tabStop)
       ? tabStop
       : rovingStop(items, value[0]),
-    roving = toggleGroupBehaviour.options(
-      orientation,
-      I18nManager.isRTL ? "rtl" : "ltr"
-    )
+    roving = toggleGroupBehaviour.options(orientation, direction)
   function focusItem(key: string, option: string) {
     const target = rovingFocusForKey(items, option, key, roving)
     if (target === undefined) return

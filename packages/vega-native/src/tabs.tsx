@@ -32,7 +32,6 @@ import {
 } from "@jackkkonggg/vega-ui/tabs"
 import {
   Animated,
-  I18nManager,
   Platform,
   ScrollView,
   View,
@@ -40,6 +39,7 @@ import {
 } from "react-native"
 
 import { Action } from "./action"
+import { useDirection } from "./direction"
 import { focusControl, macKeys } from "./focus"
 import { Text, usePalette } from "./foundations"
 import { motion, useReducedMotion } from "./motion"
@@ -120,7 +120,7 @@ export function TabsList({
   const pendingFocus = useRef<string | null>(null)
   const vertical = orientation === "vertical"
   const line = variant === "line"
-  const rtl = I18nManager.isRTL
+  const rtl = useDirection() === "rtl"
   // Keys follow the order tabs appear in, as DOM order does on web. Until every tab is measured, use mount order.
   const ordered = stops.every((tab) => frames[tab.value])
     ? [...stops].sort((a, b) => position(a) - position(b))

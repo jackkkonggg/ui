@@ -649,6 +649,7 @@ export function CodeBlock({
     </Panel>
   )
 }
+/** Lays out, aligns text and handles arrow keys in the given reading direction for everything inside. */
 export function Direction({
   direction,
   children,
