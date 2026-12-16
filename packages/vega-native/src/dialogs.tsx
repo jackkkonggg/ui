@@ -225,9 +225,8 @@ function OverlayContent({
       panelStyle={panelStyle}
       drawerStops={drawerStops}
       closeOnOutsidePress={overlayCloses(kind, "outside-press", options)}
-      // Presses outside arrive here only when they close it; the rest are Escape from AppKit or VoiceOver.
-      onDismiss={() => {
-        if (overlayCloses(kind, "escape-key", options)) parts.setOpen(false)
+      onDismiss={(reason) => {
+        if (overlayCloses(kind, reason, options)) parts.close(reason)
       }}
     >
       <OverlayPartsContext value={parts}>
@@ -265,12 +264,29 @@ function OverlayContent({
                   </ClosePart>
                 </View>
               )}
-              <View onLayout={startFocus} />
+              <AfterFirstLayout run={startFocus} />
             </ScrollView>
           </CornerClose>
         </FocusScopeProvider>
       </OverlayPartsContext>
     </Overlay>
+  )
+}
+
+/**
+ * Runs `run` once the content above it has laid out. It sits last in the content, so it lays out again whenever the
+ * content changes size; only the first layout of each open counts, since it mounts with the content.
+ */
+function AfterFirstLayout({ run }: { run: () => void }) {
+  const done = useRef(false)
+  return (
+    <View
+      onLayout={() => {
+        if (done.current) return
+        done.current = true
+        run()
+      }}
+    />
   )
 }
 

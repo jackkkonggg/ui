@@ -74,3 +74,55 @@ export function anchoredFrame(
     ),
   }
 }
+
+export function contains(frame: Frame, x: number, y: number) {
+  return (
+    x >= frame.x &&
+    x <= frame.x + frame.width &&
+    y >= frame.y &&
+    y <= frame.y + frame.height
+  )
+}
+
+export type PressLayer = {
+  owner: string
+  parent?: string
+  modal: boolean
+  /** Where the layer counts a press as inside; a layer that reports none can't tell an outside press. */
+  frames?: readonly Frame[]
+  closesOnOutsidePress: boolean
+}
+
+/**
+ * The layers, topmost first, that a press at `x`,`y` lands outside of, as web's nested dismissable layers decide: a
+ * press inside a layer is inside its parents too, so a press in a popover's tooltip or select list keeps the popover
+ * open, and a modal layer stops the walk because nothing beneath it can be pressed.
+ */
+export function layersPressedOutside(
+  layers: readonly PressLayer[],
+  x: number,
+  y: number
+): string[] {
+  const byOwner = new Map(layers.map((layer) => [layer.owner, layer]))
+  const inside = new Set<string>()
+  for (const layer of layers) {
+    if (!layer.frames?.some((frame) => contains(frame, x, y))) continue
+    for (
+      let at: PressLayer | undefined = layer;
+      at && !inside.has(at.owner);
+      at = at.parent ? byOwner.get(at.parent) : undefined
+    )
+      inside.add(at.owner)
+  }
+  const outside: string[] = []
+  for (const layer of [...layers].reverse()) {
+    if (layer.modal) break
+    if (
+      layer.closesOnOutsidePress &&
+      layer.frames?.length &&
+      !inside.has(layer.owner)
+    )
+      outside.push(layer.owner)
+  }
+  return outside
+}

@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import type { OverlayReason } from "@jackkkonggg/vega-ui/overlay"
 import {
   Animated,
   Keyboard,
@@ -33,6 +34,7 @@ import {
 } from "./overlay-motion"
 import {
   anchoredFrame,
+  layersPressedOutside,
   type Frame,
   type OverlayAlign,
   type OverlaySide,
@@ -51,6 +53,7 @@ type Layer = Portal & {
   modal: boolean
   /** Dismisses a non-modal layer when a press lands outside it, then lets the press reach the page. */
   dismissOnOutsidePress?: () => void
+  /** AppKit's cancel: Escape while focus is inside the layer. */
   onDismiss: () => void
 }
 type OverlayRegistry = {
@@ -72,6 +75,12 @@ const Presentation = createContext({
 })
 const Registry = createContext<OverlayRegistry | null>(null)
 export type { NoticePosition } from "./notice-stack"
+
+/** Why an overlay asks to close itself: Escape (AppKit or VoiceOver), a press outside it, or a swipe away. */
+export type DismissReason = Extract<
+  OverlayReason,
+  "escape-key" | "outside-press" | "close-press"
+>
 const Notices = createContext<React.Dispatch<
   React.SetStateAction<Notice[]>
 > | null>(null)
@@ -181,10 +190,20 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
   const blocked = active.some((layer) => layer.modal)
   // Sees every press first without claiming it, so a press outside a non-modal layer closes it and still lands.
   function pressOutside(x: number, y: number) {
-    const layer = latestLayers.current.filter((l) => !l.closing).at(-1)
-    const frames = layer && inside.current.get(layer.owner)
-    if (!layer?.dismissOnOutsidePress || layer.modal || !frames?.length) return
-    if (!frames.some((f) => contains(f, x, y))) layer.dismissOnOutsidePress()
+    const open = latestLayers.current.filter((l) => !l.closing)
+    const outside = layersPressedOutside(
+      open.map((layer) => ({
+        owner: layer.owner,
+        parent: layer.parent,
+        modal: layer.modal,
+        frames: inside.current.get(layer.owner),
+        closesOnOutsidePress: !!layer.dismissOnOutsidePress,
+      })),
+      x,
+      y
+    )
+    for (const layer of open)
+      if (outside.includes(layer.owner)) layer.dismissOnOutsidePress?.()
   }
   return (
     <Registry.Provider value={registry}>
@@ -261,15 +280,6 @@ function measure(view: View, then: (bounds: Frame) => void) {
   view.measureInWindow((x, y, width, height) => then({ x, y, width, height }))
 }
 
-function contains(frame: Frame, x: number, y: number) {
-  return (
-    x >= frame.x &&
-    x <= frame.x + frame.width &&
-    y >= frame.y &&
-    y <= frame.y + frame.height
-  )
-}
-
 const overlayKeys = new WeakMap<React.RefObject<View | null>, string>()
 
 export function Overlay({
@@ -325,7 +335,8 @@ export function Overlay({
   closeOnOutsidePress?: boolean
   placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
   returnFocus: React.RefObject<View | null>
-  onDismiss: () => void
+  /** Escape (from AppKit or VoiceOver), a press outside, or a swipe away; the reason says which. */
+  onDismiss: (reason: DismissReason) => void
   children: React.ReactNode
 }) {
   const registry = useContext(Registry)
@@ -376,10 +387,12 @@ export function Overlay({
       drawer: placement === "drawer",
       content,
       trapFocus,
-      onDismiss,
+      onDismiss: () => onDismiss("escape-key"),
       modal,
       dims: modal && !anchored,
-      dismissOnOutsidePress: closeOnOutsidePress ? onDismiss : undefined,
+      dismissOnOutsidePress: closeOnOutsidePress
+        ? () => onDismiss("outside-press")
+        : undefined,
     })
   }, [
     registry,
@@ -448,12 +461,14 @@ function LayerPanel({
   closeOnOutsidePress: boolean
   /** Reports the frames a non-modal panel counts as inside, so the host can tell a press outside it. */
   onInside?: (frames: readonly Frame[]) => void
-  onDismiss: () => void
+  onDismiss: (reason: DismissReason) => void
   children: React.ReactNode
 }) {
   const palette = usePalette()
   const panel = useRef<View>(null)
-  const outsidePress = closeOnOutsidePress ? onDismiss : undefined
+  const outsidePress = closeOnOutsidePress
+    ? () => onDismiss("outside-press")
+    : undefined
   const window = useWindowDimensions()
   const [place, setPlace] = useState<{
     bounds: Frame
@@ -574,7 +589,7 @@ function LayerPanel({
     sign,
     extent,
     drawerStops,
-    onDismiss
+    () => onDismiss("close-press")
   )
   const { drag } = gesture
   const depthScale = useMotionValue(
@@ -680,7 +695,7 @@ function LayerPanel({
       ]}
       accessibilityViewIsModal={!closing && modal}
       pointerEvents={modal ? "auto" : "box-none"}
-      onAccessibilityEscape={onDismiss}
+      onAccessibilityEscape={() => onDismiss("escape-key")}
     >
       {modal && (
         <Pressable
