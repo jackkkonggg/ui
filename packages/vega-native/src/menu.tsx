@@ -1,8 +1,10 @@
 import React, {
   createContext,
   use,
+  useCallback,
   useEffect,
   useId,
+  useLayoutEffect,
   useRef,
   useState,
 } from "react"
@@ -390,7 +392,11 @@ type LevelState = {
   /** Focus the first highlighted row once it has laid out. */
   rowLaidOut: (value: string) => void
   viewport: ReturnType<typeof useOptionListViewport<string>>
+  /** The open submenu's trigger id. Each MenuSub owns its open state and reports it here. */
   branch: string | undefined
+  /** Registers a submenu's open setter, so the level can open and close it; returns the unregister. */
+  registerSub: (id: string, setOpen: (open: boolean) => void) => () => void
+  subOpenChanged: (id: string, open: boolean) => void
   openBranch: (value: string) => void
   closeBranch: () => void
   hoverRow: (value: string, submenu: boolean) => void
@@ -430,7 +436,32 @@ function MenuLevel({
   const collection = useCollection<MenuEntry>()
   const items = collection.items
   const [active, setActive] = useState<string>()
-  const [branch, setBranch] = useState<string>()
+  const [branch, setOpenBranch] = useState<string>()
+  const openBranchRef = useRef<string | undefined>(undefined)
+  const subs = useRef(new Map<string, (open: boolean) => void>())
+  // Asks the submenus to change; their reports update `branch`, so a controlled submenu stays in charge.
+  function setBranch(next: string | undefined) {
+    const current = openBranchRef.current
+    if (current && current !== next) subs.current.get(current)?.(false)
+    if (next && next !== current) subs.current.get(next)?.(true)
+  }
+  const subOpenChanged = useCallback((id: string, open: boolean) => {
+    const current = openBranchRef.current
+    if (open && current && current !== id) subs.current.get(current)?.(false)
+    const next = open ? id : current === id ? undefined : current
+    openBranchRef.current = next
+    setOpenBranch(next)
+  }, [])
+  const registerSub = useCallback(
+    (id: string, setOpen: (open: boolean) => void) => {
+      subs.current.set(id, setOpen)
+      return () => {
+        subs.current.delete(id)
+        if (openBranchRef.current === id) subOpenChanged(id, false)
+      }
+    },
+    [subOpenChanged]
+  )
   const viewport = useOptionListViewport<string>()
   const started = useRef(false)
   const typeahead = useRef<TypeaheadState | undefined>(undefined)
@@ -508,6 +539,8 @@ function MenuLevel({
         },
         viewport,
         branch,
+        registerSub,
+        subOpenChanged,
         openBranch(value) {
           clearTimeout(hoverTimer.current)
           setActive(value)
@@ -803,17 +836,39 @@ type SubState = {
   /** The collection id of the submenu's trigger row, which the level's open branch names. */
   id: string
   trigger: React.RefObject<View | null>
-  onOpenChange: ((open: boolean) => void) | undefined
+  open: boolean
 }
 const SubContext = createContext<SubState | null>(null)
 
-/** A submenu. Its level opens the branch from the trigger's press, hover or ArrowRight, as the menu model says. */
-export function MenuSub({ onOpenChange, children }: MenuSubProps) {
+/**
+ * A submenu, open or closed like the contract's other `open`/`defaultOpen` pairs. Its level opens it from the
+ * trigger's press, hover or ArrowRight, as the menu model says, and keeps one submenu open at a time.
+ */
+export function MenuSub({
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
+  children,
+}: MenuSubProps) {
   const id = useId()
   const trigger = useRef<View>(null)
-  return (
-    <SubContext value={{ id, trigger, onOpenChange }}>{children}</SubContext>
+  const level = useLevel("A submenu")
+  const [open, setOpen] = useControllableState(
+    openProp,
+    defaultOpen,
+    onOpenChange
   )
+  const setOpenRef = useRef(setOpen)
+  useLayoutEffect(() => {
+    setOpenRef.current = setOpen
+  })
+  const { registerSub, subOpenChanged } = level
+  useLayoutEffect(
+    () => registerSub(id, (next) => setOpenRef.current(next)),
+    [registerSub, id]
+  )
+  useLayoutEffect(() => subOpenChanged(id, open), [subOpenChanged, id, open])
+  return <SubContext value={{ id, trigger, open }}>{children}</SubContext>
 }
 
 export function MenuSubTrigger({
@@ -844,15 +899,7 @@ export function MenuSubTrigger({
 export function MenuSubContent({ children }: MenuSubContentProps) {
   const sub = useRequired(SubContext, "A submenu's content", "a submenu")
   const level = useLevel("A submenu's content")
-  const open = level.branch === sub.id
-  const reported = useRef(false)
-  const onOpenChange = sub.onOpenChange
-  useEffect(() => {
-    if (reported.current === open) return
-    reported.current = open
-    onOpenChange?.(open)
-  }, [open, onOpenChange])
-  if (!open) return null
+  if (!sub.open) return null
   return (
     <Overlay
       optionList
