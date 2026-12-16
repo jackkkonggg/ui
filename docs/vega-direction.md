@@ -673,7 +673,8 @@ decision before more components follow.
     a separate per-platform choice (`overlay-presentation.ts`): a Mac floats it beside the trigger, a phone presents
     it as a sheet unless it `staysAnchored`. A native Popover no longer blocks the page or traps focus; a press outside
     closes it and still lands, through a press the `OverlayHost` sees first without claiming, and pressing its
-    trigger again closes it. Escape and its Close buttons return focus to the trigger. Menus, Select and DatePicker
+    trigger again closes it. The host asks whether the panel or trigger view contains the press's target rather than
+    comparing coordinates, because macOS reports a press's `pageY` about 32pt off from measured frames. Escape and its Close buttons return focus to the trigger. Menus, Select and DatePicker
     stay modal, as ui-sdk's are by default. Gap: Tab past a native popover's last element goes wherever AppKit's key
     loop goes, not back to the page after the trigger.
 30. **Hover timing.** Native HoverCard opened at once on hover and focus and closed 100 ms after the pointer left, and
@@ -702,7 +703,7 @@ decision before more components follow.
     committed on every key that changed the value, because `macKeys` delivered no key-up. `keyboardProps` now takes
     an `onKeyUp` (react-native-macos Fabric emits key-up from the first responder, `RCTViewComponentView.mm`), and
     native commits on key-up as web does. VoiceOver increments, which have no key-up, commit at once; a drag commits on
-    release on both. Not yet replayed on a Mac: the harness needs Automation Mode, which asked for authentication.
+    release on both. The macOS harness replays the slider cases, commit counts included, and they pass.
 37. **What a native code field accepts.** Native stripped every character outside the pattern from a change, so a paste
     of `12a4` became `124`. Web ignores that paste whole and drops a typed character that doesn't fit. Native now
     accepts changes through the shared model (`acceptOtpText`), commits when a change fills every slot, and takes
