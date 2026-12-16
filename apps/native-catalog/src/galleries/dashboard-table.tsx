@@ -10,6 +10,8 @@ import {
   Select,
   Table,
   Tabs,
+  TabsList,
+  TabsTrigger,
   Text,
   TextField,
   usePalette,
@@ -304,14 +306,12 @@ export function DashboardTable({
         ]}
       >
         {width >= 864 ? (
-          <Tabs
-            {...control}
-            options={views.map((option, index) => ({
-              ...option,
-              icon:
-                index === 1 || index === 2 ? (
-                  <>
-                    <Text type="label">{option.label}</Text>
+          <Tabs value={view} onValueChange={setView}>
+            <TabsList aria-label="View">
+              {views.map((option, index) => (
+                <TabsTrigger key={option.value} value={option.value}>
+                  {option.label}
+                  {(index === 1 || index === 2) && (
                     <Badge
                       tone="neutral"
                       style={{
@@ -322,10 +322,11 @@ export function DashboardTable({
                     >
                       {index === 1 ? "3" : "2"}
                     </Badge>
-                  </>
-                ) : undefined,
-            }))}
-          />
+                  )}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         ) : (
           <View
             style={{ width: view === "Outline" ? 108 : 164, flexShrink: 1 }}

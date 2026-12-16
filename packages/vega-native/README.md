@@ -4,7 +4,7 @@ Vega’s React Native package for iOS and macOS. It shares the web system’s co
 
 ## Install in a native app
 
-In this workspace, add `@jackkkonggg/vega-native` with the `workspace:*` range. To use the unpublished package elsewhere, run `pnpm pack --pack-destination <directory>` in each of `packages/vega-tokens` and `packages/vega-native`. Install both tarballs and point your package manager’s `@jackkkonggg/vega-tokens` override at the local tokens tarball. The [consumer check](../../apps/native-catalog/scripts/check-consumer.mjs) demonstrates the install and bundles both Apple renderers.
+In this workspace, add `@jackkkonggg/vega-native` with the `workspace:*` range. To use the unpublished package elsewhere, run `pnpm pack --pack-destination <directory>` in each of `packages/vega-tokens`, `packages/vega-ui` and `packages/vega-native`. Install the three tarballs and point your package manager’s `@jackkkonggg/vega-tokens` and `@jackkkonggg/vega-ui` overrides at the local tarballs. The [consumer check](../../apps/native-catalog/scripts/check-consumer.mjs) demonstrates the install and bundles both Apple renderers.
 
 Install `react-native-svg@15.16.2` as a direct application dependency. Run `pod install` in each Apple target after adding the packages. If your host declares pods manually, include both entries and adjust their paths to your node_modules directory.
 

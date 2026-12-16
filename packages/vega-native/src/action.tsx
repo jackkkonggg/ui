@@ -22,6 +22,8 @@ type ActionProps = Omit<PressableProps, "children" | "style"> & {
   ref?: React.Ref<View>
   active?: boolean
   pressFeedback?: boolean
+  /** A disabled action that can still take keyboard focus, like a disabled tab: it never fires `onPress`. */
+  focusableWhenDisabled?: boolean
   framed?: boolean
   restingBackgroundColor?: string
   style?: ViewStyle
@@ -39,6 +41,8 @@ export function Action({
   onHoverIn,
   onHoverOut,
   disabled,
+  focusableWhenDisabled = false,
+  onPress,
   onPressIn,
   onPressOut,
   ...props
@@ -65,7 +69,8 @@ export function Action({
       {...props}
       {...vegaFocusProps}
       ref={ref}
-      disabled={disabled}
+      disabled={disabled && !focusableWhenDisabled}
+      onPress={disabled ? undefined : onPress}
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       onFocus={(e) => {
         setFocus(true)
@@ -106,7 +111,10 @@ export function Action({
           ...(pressFeedback ? { transform: [{ scale }] } : {}),
           opacity: disabled ? 0.45 : 1,
         },
-        macFocusOutline(focus && !disabled, palette.ring),
+        macFocusOutline(
+          focus && (!disabled || focusableWhenDisabled),
+          palette.ring
+        ),
         style,
       ]}
     >

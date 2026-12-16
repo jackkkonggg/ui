@@ -18,6 +18,7 @@
     "@babel/runtime": "7.29.17",
     "@jackkkonggg/vega-native": "workspace:*",
     "@jackkkonggg/vega-tokens": "workspace:*",
+    "@jackkkonggg/vega-ui": "workspace:*",
     "@react-native-async-storage/async-storage": "2.2.0",
     "@ui-sdk/core": "0.1.0-beta.23",
     "chrono-node": "^2.8.2",

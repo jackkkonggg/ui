@@ -429,15 +429,14 @@ function CodeExample({ id }: { id: ExampleName }) {
   if (id === "tabs")
     return (
       <DemoFrame width={448}>
-        <V.Tabs
-          label="Files"
-          value={tab}
-          onValueChange={setTab}
-          options={samples.map((s, i) => ({
-            label: s.title!.split("/").at(-1)!,
-            value: String(i),
-          }))}
-        >
+        <V.Tabs value={tab} onValueChange={setTab}>
+          <V.TabsList aria-label="Files">
+            {samples.map((s, i) => (
+              <V.TabsTrigger key={i} value={String(i)}>
+                {s.title!.split("/").at(-1)!}
+              </V.TabsTrigger>
+            ))}
+          </V.TabsList>
           <CodePane key={tab} kind={id} sample={samples[Number(tab)]} />
         </V.Tabs>
       </DemoFrame>

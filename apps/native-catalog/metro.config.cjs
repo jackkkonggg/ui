@@ -13,6 +13,7 @@ module.exports = mergeConfig(getDefaultConfig(__dirname), {
     path.resolve(__dirname, "../../node_modules"),
     realpathSync(path.join(appModules, "@jackkkonggg/vega-native")),
     realpathSync(path.join(appModules, "@jackkkonggg/vega-tokens")),
+    realpathSync(path.join(appModules, "@jackkkonggg/vega-ui")),
   ],
   serializer: {
     getModulesRunBeforeMainModule: () => [

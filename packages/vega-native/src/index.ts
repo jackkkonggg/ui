@@ -18,6 +18,7 @@ export {
 } from "./galleries/chart"
 export * from "./display"
 export * from "./choices"
+export { Tabs, TabsContent, TabsList, TabsTrigger } from "./tabs"
 export * from "./ranges"
 export * from "./dialogs"
 export * from "./hover-card"

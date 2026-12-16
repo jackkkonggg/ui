@@ -618,15 +618,20 @@ function TranscriptExample({ kind }: { kind: Kind }) {
   } else if (kind === "opening-position") {
     footer = (
       <V.Tabs
-        label="Opening position"
-        stretch
-        options={placeOptions}
         value={position}
         onValueChange={(value) => {
           setPosition(value)
           revise((v) => v + 1)
         }}
-      />
+      >
+        <V.TabsList aria-label="Opening position" stretch>
+          {placeOptions.map((item) => (
+            <V.TabsTrigger key={item.value} value={item.value}>
+              {item.label}
+            </V.TabsTrigger>
+          ))}
+        </V.TabsList>
+      </V.Tabs>
     )
   } else if (history || group) {
     header = (

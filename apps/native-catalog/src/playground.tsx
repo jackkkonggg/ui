@@ -386,28 +386,21 @@ export function Playground() {
           <View style={{ gap: 8 }}>
             <V.Text type="label">Mode</V.Text>
             <V.Tabs
-              label="Mode"
-              stretch
               value={values.mode}
-              options={modes.map((value, i) => ({
-                value,
-                label: value,
-                icon: (
-                  <Glyph
-                    name={modeIcons[i]}
-                    size={16}
-                    color={
-                      value === values.mode
-                        ? p.foreground
-                        : p["muted-foreground"]
-                    }
-                  />
-                ),
-              }))}
               onValueChange={(mode) => {
                 if (modes.includes(mode as Mode)) update({ mode: mode as Mode })
               }}
-            />
+            >
+              <V.TabsList aria-label="Mode" stretch>
+                {modes.map((value, i) => (
+                  <V.TabsTrigger key={value} value={value} aria-label={value}>
+                    {(color) => (
+                      <Glyph name={modeIcons[i]} size={16} color={color} />
+                    )}
+                  </V.TabsTrigger>
+                ))}
+              </V.TabsList>
+            </V.Tabs>
           </View>
           <V.Select
             label="Model"

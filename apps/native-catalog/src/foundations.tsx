@@ -5,6 +5,8 @@ import {
   Panel,
   Select,
   Tabs,
+  TabsList,
+  TabsTrigger,
   Text,
   TextField,
   usePalette,
@@ -362,14 +364,14 @@ export function Colors() {
           </Note>
         </View>
         <Tabs
-          label="Palette"
           value={mode}
-          options={[
-            { value: "light", label: "Light" },
-            { value: "dark", label: "Dark" },
-          ]}
           onValueChange={(v) => set(v === "light" ? "light" : "dark")}
-        />
+        >
+          <TabsList aria-label="Palette">
+            <TabsTrigger value="light">Light</TabsTrigger>
+            <TabsTrigger value="dark">Dark</TabsTrigger>
+          </TabsList>
+        </Tabs>
       </View>
       {colorGroups.map((group) => (
         <View key={group.name} style={{ gap: 12 }}>

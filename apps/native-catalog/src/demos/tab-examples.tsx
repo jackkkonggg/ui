@@ -1,5 +1,12 @@
 import React, { useState } from "react"
-import { Icon, Tabs, Text, usePalette } from "@jackkkonggg/vega-native"
+import {
+  Icon,
+  Tabs,
+  TabsList,
+  TabsTrigger,
+  Text,
+  usePalette,
+} from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
@@ -19,8 +26,8 @@ function Code({ children }: { children: string }) {
 const descriptions: Record<string, React.ReactNode> = {
   Line: (
     <>
-      Use the <Code>variant="line"</Code> prop on <Code>Tabs</Code> for a line
-      style.
+      Use the <Code>variant="line"</Code> prop on <Code>TabsList</Code> for a
+      line style.
     </>
   ),
   Vertical: (
@@ -67,19 +74,29 @@ function Example({ example }: { example: TabExample }) {
           }}
         >
           <Tabs
-            testID={id}
-            label={example.title + " tabs"}
             orientation={example.orientation}
-            variant={example.variant}
             value={value}
             onValueChange={setValue}
-            options={example.options.map(({ icon, ...item }) => ({
-              ...item,
-              startIcon: icon
-                ? (color) => <Icon name={icon} color={color} size={16} />
-                : undefined,
-            }))}
-          />
+          >
+            <TabsList
+              testID={id}
+              aria-label={example.title + " tabs"}
+              variant={example.variant}
+            >
+              {example.options.map(({ icon, label, ...item }) => (
+                <TabsTrigger key={item.value} {...item}>
+                  {icon
+                    ? (color) => (
+                        <>
+                          <Icon name={icon} color={color} size={16} />
+                          {label}
+                        </>
+                      )
+                    : label}
+                </TabsTrigger>
+              ))}
+            </TabsList>
+          </Tabs>
         </View>
         <SourcePanel name={id} files={exampleFiles(id)} />
       </View>

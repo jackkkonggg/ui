@@ -453,7 +453,14 @@ export function TableUsage() {
 export function TabsUsage() {
   const [view, choose] = useState("overview")
   return (
-    <V.Tabs label="Project" options={views} value={view} onValueChange={choose}>
+    <V.Tabs value={view} onValueChange={choose}>
+      <V.TabsList aria-label="Project">
+        {views.map((item) => (
+          <V.TabsTrigger key={item.value} value={item.value}>
+            {item.label}
+          </V.TabsTrigger>
+        ))}
+      </V.TabsList>
       <V.Text>{view}</V.Text>
     </V.Tabs>
   )

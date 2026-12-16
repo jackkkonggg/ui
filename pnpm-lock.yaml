@@ -110,6 +110,9 @@ importers:
       '@jackkkonggg/vega-tokens':
         specifier: workspace:*
         version: link:../../packages/vega-tokens
+      '@jackkkonggg/vega-ui':
+        specifier: workspace:*
+        version: link:../../packages/vega-ui
       '@react-native-async-storage/async-storage':
         specifier: 2.2.0
         version: 2.2.0(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))
@@ -454,6 +457,9 @@ importers:
         specifier: ^3.25.76
         version: 3.25.76
     devDependencies:
+      '@jackkkonggg/vega-ui':
+        specifier: workspace:*
+        version: link:../../packages/vega-ui
       '@types/lodash':
         specifier: ^4.17.7
         version: 4.17.20
@@ -842,6 +848,9 @@ importers:
       '@jackkkonggg/vega-tokens':
         specifier: workspace:*
         version: link:../vega-tokens
+      '@jackkkonggg/vega-ui':
+        specifier: workspace:*
+        version: link:../vega-ui
       '@types/d3-shape':
         specifier: 3.1.7
         version: 3.1.7
@@ -876,6 +885,22 @@ importers:
       postcss:
         specifier: 8.5.28
         version: 8.5.28
+
+  packages/vega-ui:
+    dependencies:
+      react:
+        specifier: ^19.2.0
+        version: 19.2.3
+    devDependencies:
+      '@types/react':
+        specifier: 19.2.2
+        version: 19.2.2
+      typescript:
+        specifier: ^5
+        version: 5.9.2
+      vitest:
+        specifier: ^3.2.7
+        version: 3.2.7(@types/debug@4.1.12)(@types/node@20.19.10)(@vitest/browser@3.2.7)(jiti@2.7.0)(jsdom@28.1.0(@noble/hashes@1.8.0))(lightningcss@1.32.0)(msw@2.10.4(@types/node@20.19.10)(typescript@5.9.2))(terser@5.51.4)(tsx@4.20.3)(yaml@2.9.1)
 
 packages:
 

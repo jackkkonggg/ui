@@ -53,37 +53,55 @@ export function tabId(example: TabExample) {
 
 export function exampleCode(example: TabExample) {
   const hasIcons = example.options.some((item) => item.icon)
-  const props = [
-    example.variant && '      variant="line"',
+  const tabsProps = [
     example.orientation && '      orientation="vertical"',
+    "      value={value}",
+    "      onValueChange={setValue}",
   ].filter(Boolean)
-  const options = example.options.map(({ label, value, disabled, icon }) => {
-    const fields = [`value: "${value}"`, `label: "${label}"`]
-    if (disabled) fields.push("disabled: true")
-    if (icon)
-      fields.push(
-        `startIcon: (color) => <Icon name="${icon}" color={color} size={16} />`
-      )
-    return "        { " + fields.join(", ") + " },"
-  })
+  const listProps = [
+    '      <TabsList aria-label="' +
+      example.title +
+      ' tabs"' +
+      (example.variant ? ' variant="line"' : "") +
+      ">",
+  ]
+  const triggers = example.options.flatMap(
+    ({ label, value, disabled, icon }) => {
+      const open =
+        '        <TabsTrigger value="' +
+        value +
+        '"' +
+        (disabled ? " disabled" : "") +
+        ">"
+      if (!icon) return [open + label + "</TabsTrigger>"]
+      return [
+        open,
+        "          {(color) => (",
+        "            <>",
+        '              <Icon name="' + icon + '" color={color} size={16} />',
+        "              " + label,
+        "            </>",
+        "          )}",
+        "        </TabsTrigger>",
+      ]
+    }
+  )
   return [
     'import { useState } from "react"',
     "import { " +
-      (hasIcons ? "Icon, Tabs" : "Tabs") +
-      ' } from "@jackkkonggg/vega-native"',
+      (hasIcons ? "Icon, " : "") +
+      'Tabs, TabsList, TabsTrigger } from "@jackkkonggg/vega-native"',
     "",
     "export function " + example.title + "Tabs() {",
     '  const [value, setValue] = useState("' + example.options[0].value + '")',
     "  return (",
     "    <Tabs",
-    '      label="' + example.title + ' tabs"',
-    ...props,
-    "      value={value}",
-    "      onValueChange={setValue}",
-    "      options={[",
-    ...options,
-    "      ]}",
-    "    />",
+    ...tabsProps,
+    "    >",
+    ...listProps,
+    ...triggers,
+    "      </TabsList>",
+    "    </Tabs>",
     "  )",
     "}",
   ].join("\n")

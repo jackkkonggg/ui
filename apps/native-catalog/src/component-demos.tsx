@@ -219,12 +219,14 @@ function ProjectTabs() {
   return (
     <DemoFrame width={400}>
       <View style={{ marginEnd: -overhang }}>
-        <V.Tabs
-          label="Project"
-          options={tabPages}
-          value={page}
-          onValueChange={set}
-        >
+        <V.Tabs value={page} onValueChange={set}>
+          <V.TabsList aria-label="Project">
+            {tabPages.map((item) => (
+              <V.TabsTrigger key={item.value} value={item.value}>
+                {item.label}
+              </V.TabsTrigger>
+            ))}
+          </V.TabsList>
           <V.Card style={{ padding: 15, gap: 16, marginEnd: overhang }}>
             <View style={{ gap: 4 }}>
               <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>

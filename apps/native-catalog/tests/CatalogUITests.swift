@@ -139,6 +139,58 @@ final class CatalogUITests: XCTestCase {
     }
 
     #if os(macOS)
+    /// Mirrors cases in `packages/vega-ui/src/tabs/tabs-contract-cases.ts`, which the web host runs in Vitest.
+    func testTabsKeyboardMeetsSharedContract() {
+        openComponent("tabs")
+        func tab(_ id: String) -> XCUIElement {
+            let control = element(id)
+            XCTAssertTrue(control.waitForExistence(timeout: 10), "Missing \(id)")
+            let article = app.scrollViews.containing(.any, identifier: id).firstMatch
+            for _ in 0..<12 where !control.isHittable {
+                article.scroll(byDeltaX: 0, deltaY: -240)
+            }
+            return control
+        }
+        func focused(_ control: XCUIElement) -> Bool {
+            (control.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+        }
+        func press(_ key: XCUIKeyboardKey) {
+            app.typeKey(key, modifierFlags: [])
+        }
+
+        let overview = tab("tabs-line-overview")
+        let analytics = tab("tabs-line-analytics")
+        let reports = tab("tabs-line-reports")
+        overview.click()
+        press(.rightArrow)
+        XCTAssertTrue(analytics.isSelected, "ArrowRight selects the next tab")
+        XCTAssertTrue(focused(analytics), "Focus follows the selection")
+        press(.end)
+        XCTAssertTrue(reports.isSelected, "End selects the last tab")
+        press(.rightArrow)
+        XCTAssertTrue(overview.isSelected, "ArrowRight wraps from the last tab to the first")
+        press(.downArrow)
+        XCTAssertTrue(overview.isSelected, "A horizontal list ignores ArrowDown")
+
+        let home = tab("tabs-disabled-home")
+        let disabled = tab("tabs-disabled-settings")
+        home.click()
+        press(.rightArrow)
+        XCTAssertTrue(focused(disabled), "An arrow focuses a disabled tab")
+        XCTAssertTrue(home.isSelected, "Focusing a disabled tab keeps the selection")
+        XCTAssertFalse(disabled.isSelected)
+        press(.rightArrow)
+        XCTAssertTrue(home.isSelected && focused(home), "The next arrow wraps back and selects")
+
+        let account = tab("tabs-vertical-account")
+        let password = tab("tabs-vertical-password")
+        account.click()
+        press(.downArrow)
+        XCTAssertTrue(password.isSelected, "A vertical list moves on ArrowDown")
+        press(.rightArrow)
+        XCTAssertTrue(password.isSelected, "A vertical list ignores ArrowRight")
+    }
+
     func testSidebarSettingsAndGalleryBackHistory() {
         func title(_ title: String) -> XCUIElement {
             app.staticTexts.matching(identifier: "page-title").matching(

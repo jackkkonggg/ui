@@ -355,16 +355,12 @@ function FileTree() {
   return (
     <DemoFrame width={256}>
       <V.Card style={{ padding: 16, gap: 8 }}>
-        <V.Tabs
-          label="File browser"
-          stretch
-          options={[
-            { value: "explorer", label: "Explorer" },
-            { value: "outline", label: "Outline" },
-          ]}
-          value={tab}
-          onValueChange={setTab}
-        />
+        <V.Tabs value={tab} onValueChange={setTab}>
+          <V.TabsList aria-label="File browser" stretch>
+            <V.TabsTrigger value="explorer">Explorer</V.TabsTrigger>
+            <V.TabsTrigger value="outline">Outline</V.TabsTrigger>
+          </V.TabsList>
+        </V.Tabs>
         <View style={{ gap: 4 }}>
           {tree.map((entry) => (
             <FileEntry key={entry.name} entry={entry} />

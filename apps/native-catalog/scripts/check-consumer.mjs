@@ -35,7 +35,7 @@ try {
     join(catalog, "package.json")
   )
   const tarballs = {}
-  for (const name of ["vega-tokens", "vega-native"]) {
+  for (const name of ["vega-tokens", "vega-ui", "vega-native"]) {
     const directory = join(packages, name)
     const pkg = readJson(join(directory, "package.json"))
     run("pnpm", ["pack", "--pack-destination", sandbox], directory)
@@ -67,6 +67,7 @@ try {
         patchedDependencies: { [renderer]: patch },
         overrides: {
           "@jackkkonggg/vega-tokens": tarballs["@jackkkonggg/vega-tokens"],
+          "@jackkkonggg/vega-ui": tarballs["@jackkkonggg/vega-ui"],
         },
       },
     })
