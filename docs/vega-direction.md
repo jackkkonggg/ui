@@ -539,11 +539,11 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - The native Slider cases pass on macOS. The stacked-thumbs case is left out (`nativeSliderSkip`): a click lands on
     the top thumb, so it can't pick the case's thumb.
 - **Calendars, navigation menus, carousels and panels (rules 1, 2 and 5).**
-  - Native Calendar selects one date and takes `rtl`, `range` (drawn only) and an `unavailable` function, and isn't
-    type-checked against its contract (decision 39). Native Carousel and Resizable are the contracts' parts and pass
-    the conformance check (decisions 42 and 43).
-  - The native harness replays the Calendar cases native can play; `nativeCalendarSkip` leaves out the multiple and
-    range cases, `deselectable` and `readOnly`, and picking the selected date again (decision 40). It doesn't replay
+  - Native Calendar, Carousel and Resizable take their contracts and pass the conformance check (decisions 39, 42 and
+    43).
+  - The native harness replays the single-date Calendar cases, `readOnly` and picking the selected date again included.
+    `nativeCalendarSkip` leaves out the multiple and range cases and a deselectable start date, since the click that
+    focuses the start day also picks it. The newly enabled cases haven't run on a Mac yet. It doesn't replay
     Carousel, whose keys go to the row rather than a focused control, or Resizable, which publishes no layout.
   - Native NavigationMenu follows none of the contract (decision 41).
   - A Persian native calendar's Page keys still turn Persian months, which the model doesn't know.
@@ -712,14 +712,16 @@ decision before more components follow.
     `otpFocus` picks, typing replaces the selected slot and selects the next (`otpKey`), and on macOS the arrows, Home,
     End, Backspace and Delete go through `otpKey` too. A change the field makes on its own, like a paste or the
     system's code suggestion, is accepted whole or dropped by the paste rules.
-39. **Native Calendar's props.** The contract is web's: a `mode` (single, multiple or range), `value`/`defaultValue`,
-    `onMonthChange`, `unavailable` as data, `readOnly` and `deselectable`. Native selects one date, requires
-    `onValueChange`, draws a `range` it doesn't select, takes `unavailable` as a function and a native-only `rtl`, and
-    has no `readOnly` or `deselectable`. Left unchanged; the alternative is to move native onto the contract and give
-    DatePicker the range mode.
-40. **Picking the selected date again.** Web reports nothing when Enter or a press picks the date already selected.
-    Native calls `onValueChange` again, which DatePicker relies on to close. Left unchanged; the alternative is to match
-    web and close DatePicker some other way, as web's does (ui-sdk tells the picker a date was picked).
+39. **Native Calendar's props (done).** Native Calendar takes the contract: `mode` (single, multiple or range),
+    `value`/`defaultValue`, `month`/`defaultMonth`, `unavailable` as data or a function, `disabled`, `readOnly`,
+    `deselectable`, `minDays`/`maxDays`, `months` side by side and `showOutsideDays`, and passes the conformance check.
+    Picks go through the shared `pickDate`, and Escape forgets an unfinished range. Overloads type a single calendar's
+    value as a date and a range calendar's as `[start, end]`. Native `rtl` and the drawn-only `range` are gone: direction
+    comes from `Direction`, and a range is `mode="range"`. DatePicker takes the same props, so it picks ranges too; a
+    visible label composes in a `Field`.
+40. **Picking the selected date again (done).** Native reports nothing, as web does. DatePicker closes because the
+    calendar tells it about every completed pick through a context only the picker provides, as ui-sdk tells web's
+    picker, so callers never see an extra `onValueChange`.
 41. **Native NavigationMenu is a different component.** Web's is a row of triggers that open panels of links, with
     `value` naming the open panel. Native's is a row of links with one selected (`items`, `value`, `onValueChange`),
     closer to Tabs, or a `PanelMenu`. Left unchanged; the alternatives are to rebuild native on the contract with

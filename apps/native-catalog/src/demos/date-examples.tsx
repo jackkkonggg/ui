@@ -3,7 +3,6 @@ import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import {
   addDays,
-  addMonths,
   daysBetween,
   formatDate,
   parseDate,
@@ -18,11 +17,7 @@ import { Platform, useWindowDimensions, View } from "react-native"
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, DemoIcon, Hint } from "./layout"
 
-type Range = readonly [string, string?]
-function nextRange(range: Range, day: string): Range {
-  if (range[1]) return [day]
-  return day < range[0] ? [day, range[0]] : [range[0], day]
-}
+type Range = [string, string] | null
 function CalendarFrame({
   children,
   width = 278,
@@ -70,27 +65,15 @@ function MonthPair({
   start: Range
   change: (value: Range) => void
 }) {
-  const [month, browse] = useState(start[0].slice(0, 7))
-  const { width } = useWindowDimensions()
-  const double = Platform.OS === "macos" && width >= 840
   return (
-    <View style={{ flexDirection: double ? "row" : "column", gap: 16 }}>
-      {Array.from({ length: 2 }, (_, i) => (
-        <View key={i} style={{ ...(double && { flex: 1 }) }}>
-          <V.Calendar
-            daySize={32}
-            panelPosition={i === 0 ? "first" : "last"}
-            locale="en-US"
-            range={start}
-            month={addMonths(month + "-01", i).slice(0, 7)}
-            onMonthChange={(next) =>
-              browse(addMonths(next + "-01", -i).slice(0, 7))
-            }
-            onValueChange={(day) => change(nextRange(start, day))}
-          />
-        </View>
-      ))}
-    </View>
+    <V.Calendar
+      mode="range"
+      months={2}
+      daySize={32}
+      locale="en-US"
+      value={start}
+      onValueChange={change}
+    />
   )
 }
 function RangeCalendar() {
@@ -196,45 +179,50 @@ function CalendarExample({
         : kind === "weeks"
           ? 336
           : 304
-  const calendar = (
+  const shared = {
+    daySize,
+    month,
+    onMonthChange: browse,
+    locale: persian ? "fa-IR" : rtl ? locale : "en-US",
+    calendarSystem: persian ? ("persian" as const) : ("gregory" as const),
+    weekStartsOn: persian ? 6 : kind === "weeks" ? 0 : undefined,
+    captionLayout:
+      kind === "caption" || prices || rtl
+        ? ("dropdown" as const)
+        : ("label" as const),
+    fixedWeeks: kind === "presets",
+    unavailable:
+      kind === "booked"
+        ? { from: year + "-01-12", to: year + "-01-26" }
+        : undefined,
+    dayDetail: prices
+      ? (day: string) => ([0, 6].includes(weekday(day)) ? "$120" : "$100")
+      : undefined,
+    renderWeekNumber:
+      kind === "weeks"
+        ? (day: string) => {
+            const end = addDays(day, 6),
+              first = startOfWeek(end.slice(0, 4) + "-01-01", 0)
+            return 1 + Math.floor(daysBetween(first, day) / 7)
+          }
+        : undefined,
+  }
+  const calendar = prices ? (
     <V.Calendar
-      daySize={daySize}
-      value={prices ? undefined : date}
-      month={month}
-      onMonthChange={browse}
-      onValueChange={(day) =>
-        prices
-          ? setRange(nextRange(range, day))
-          : set(date === day ? undefined : day)
-      }
-      range={prices ? range : undefined}
-      locale={persian ? "fa-IR" : rtl ? locale : "en-US"}
-      calendarSystem={persian ? "persian" : "gregory"}
-      rtl={persian || (rtl && locale !== "en")}
-      weekStartsOn={persian ? 6 : kind === "weeks" ? 0 : undefined}
-      captionLayout={kind === "caption" || prices || rtl ? "dropdown" : "label"}
-      fixedWeeks={kind === "presets"}
-      unavailable={
-        kind === "booked"
-          ? (day) => day >= year + "-01-12" && day <= year + "-01-26"
-          : undefined
-      }
-      dayDetail={
-        prices
-          ? (day) => ([0, 6].includes(weekday(day)) ? "$120" : "$100")
-          : undefined
-      }
-      renderWeekNumber={
-        kind === "weeks"
-          ? (day) => {
-              const end = addDays(day, 6),
-                first = startOfWeek(end.slice(0, 4) + "-01-01", 0)
-              return 1 + Math.floor(daysBetween(first, day) / 7)
-            }
-          : undefined
-      }
+      {...shared}
+      mode="range"
+      value={range}
+      onValueChange={setRange}
+    />
+  ) : (
+    <V.Calendar
+      {...shared}
+      deselectable
+      value={date ?? null}
+      onValueChange={(day) => set(day ?? undefined)}
     />
   )
+  const direction = persian || (rtl && locale !== "en") ? "rtl" : "ltr"
   return (
     <DemoFrame width={frameWidth} gap={8}>
       {rtl && (
@@ -290,7 +278,7 @@ function CalendarExample({
           ) : undefined
         }
       >
-        {calendar}
+        <V.Direction direction={direction}>{calendar}</V.Direction>
       </CalendarFrame>
     </DemoFrame>
   )
@@ -332,14 +320,15 @@ function Picker({
       : parseDate(text, "en-US")
     if (next) choose(next)
   }
-  function select(day: string) {
+  function select(day: string | null) {
+    if (!day) return
     choose(day)
     setEntry(dateLabel(day))
     show(false)
   }
-  const [first, last] = range
+  const [first, last] = range ?? [start, start]
   const labelButton = isRange
-    ? last && last !== first
+    ? last !== first
       ? formatDate(
           first,
           "en-US",

@@ -91,7 +91,7 @@ export function ButtonGroupUsage() {
   )
 }
 export function CalendarUsage() {
-  const [date, choose] = useState<string>()
+  const [date, choose] = useState<string | null>(null)
   return <V.Calendar value={date} onValueChange={choose} />
 }
 export function CardUsage() {
@@ -208,9 +208,12 @@ export function DataTableUsage() {
   return <V.DataTable columns={invoiceColumns} rows={invoiceRows} />
 }
 export function DatePickerUsage() {
-  const [date, choose] = useState<string>()
+  const [date, choose] = useState<string | null>(null)
   return (
-    <V.DatePicker label="Release date" value={date} onValueChange={choose} />
+    <V.Field>
+      <V.FieldLabel>Release date</V.FieldLabel>
+      <V.DatePicker value={date} onValueChange={choose} />
+    </V.Field>
   )
 }
 export function DialogUsage() {

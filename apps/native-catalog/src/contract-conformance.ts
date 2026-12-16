@@ -83,6 +83,7 @@ import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
 import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
+import type { CalendarProps } from "@jackkkonggg/vega-ui/calendar"
 import type * as CarouselContract from "@jackkkonggg/vega-ui/carousel"
 import type { CheckboxProps } from "@jackkkonggg/vega-ui/checkbox"
 import type * as CollapsibleContract from "@jackkkonggg/vega-ui/collapsible"
@@ -626,6 +627,7 @@ export type NativeDisclosuresMeetContracts = [
 ]
 
 export type NativeLayoutsMeetContracts = [
+  Expect<Conforms<ComponentProps<typeof Native.Calendar>, CalendarProps>>,
   Expect<
     Conforms<
       ComponentProps<typeof Native.Carousel>,

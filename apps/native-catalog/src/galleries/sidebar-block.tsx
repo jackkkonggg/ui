@@ -152,7 +152,7 @@ function Files({
 }
 
 function Calendars({ groups }: { groups: NonNullable<Source["calendars"]> }) {
-  const [date, setDate] = useState<string>(() => {
+  const [date, setDate] = useState<string | null>(() => {
       const now = new Date()
       return (
         now.getFullYear() +

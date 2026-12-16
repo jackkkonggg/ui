@@ -83,7 +83,6 @@ import {
 import type { ActivationCase } from "@jackkkonggg/vega-ui/activation"
 import {
   caseWeekStart,
-  pickDate,
   type CalendarKeyCase,
   type CalendarValue,
 } from "@jackkkonggg/vega-ui/calendar"
@@ -169,24 +168,12 @@ const sliderTables = {
  * the model and the web host play every case.
  */
 export function nativeCalendarSkip(c: CalendarKeyCase): string | undefined {
+  // The test focuses the start day by clicking it, which also picks it. A single date picked again changes nothing,
+  // but in these modes the click itself would change the selection.
   if (c.props.mode === "multiple" || c.props.mode === "range")
-    return "native Calendar selects one date; its range prop only draws a range"
-  if (c.props.deselectable || c.props.readOnly)
-    return "native Calendar has no deselectable or readOnly prop"
-  // Native reports a press on the selected date again, where web reports nothing (decision in the direction doc).
-  const selected =
-    typeof c.props.defaultValue === "string" ? c.props.defaultValue : null
-  const repicks = c.keys.some(
-    ({ key }, index) =>
-      (key === "Enter" || key === " ") &&
-      selected !== null &&
-      c.keys
-        .slice(0, index)
-        .every(({ key }) => key === "Enter" || key === " ") &&
-      pickDate({ value: selected, anchor: null }, c.start, c.props).value ===
-        undefined
-  )
-  if (repicks) return "native Calendar reports picking the selected date again"
+    return "the click that focuses the start day picks it, starting a range or adding a date"
+  if (c.props.deselectable && c.props.defaultValue === c.start)
+    return "the click that focuses the start day picks it, clearing a deselectable date"
   return undefined
 }
 const calendarTables = {
@@ -501,10 +488,6 @@ function SliderHost({ c }: { c: SliderKeyCase }) {
  * so the test compares only what the keys add after the click.
  */
 function CalendarHost({ c }: { c: CalendarKeyCase }) {
-  const [value, setValue] = useState(
-    typeof c.props.defaultValue === "string" ? c.props.defaultValue : undefined
-  )
-  const [month, setMonth] = useState(c.start.slice(0, 7))
   const [log, setLog] = useState<{
     changes: CalendarValue[]
     months: string[]
@@ -513,20 +496,19 @@ function CalendarHost({ c }: { c: CalendarKeyCase }) {
   return (
     <View style={{ gap: 8, width: 320 }}>
       <Calendar
-        value={value}
-        month={month}
-        min={c.props.min}
-        max={c.props.max}
+        {...c.props}
+        mode="single"
+        defaultValue={
+          typeof c.props.defaultValue === "string" ? c.props.defaultValue : null
+        }
+        defaultMonth={c.start.slice(0, 7)}
         weekStartsOn={caseWeekStart(c)}
-        unavailable={(date) => c.props.unavailable?.includes(date) ?? false}
-        onValueChange={(date) => {
-          setValue(date)
+        onValueChange={(date) =>
           setLog((l) => ({ ...l, changes: [...l.changes, date] }))
-        }}
-        onMonthChange={(next) => {
-          setMonth(next)
+        }
+        onMonthChange={(next) =>
           setLog((l) => ({ ...l, months: [...l.months, next] }))
-        }}
+        }
       />
       <Text testID="harness-value" accessibilityLabel={json}>
         {json}

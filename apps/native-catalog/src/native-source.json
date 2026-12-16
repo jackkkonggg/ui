@@ -188,8 +188,8 @@
         "demos/layout.tsx#DemoFrame"
       ],
       "usage": {
-        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function CalendarUsage() {\n  const [date, choose] = useState<string>()\n  return <V.Calendar value={date} onValueChange={choose} />\n}",
-        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a13e4b\n2b5a2b4c2b6c2b2a8e1b6c3b\n2b6a2b11c5e1a7b13e1a11b\n1b"
+        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function CalendarUsage() {\n  const [date, choose] = useState<string | null>(null)\n  return <V.Calendar value={date} onValueChange={choose} />\n}",
+        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a13e4b\n2b5a2b4c2b6c2b2a8e1b7c2a4c2b4c1b\n2b6a2b11c5e1a7b13e1a11b\n1b"
       }
     },
     "card": {
@@ -311,8 +311,8 @@
         "demos/layout.tsx#DemoFrame"
       ],
       "usage": {
-        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function DatePickerUsage() {\n  const [date, choose] = useState<string>()\n  return (\n    <V.DatePicker label=\"Release date\" value={date} onValueChange={choose} />\n  )\n}",
-        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a15e4b\n2b5a2b4c2b6c2b2a8e1b6c3b\n2b6a2b\n5b13c5e1a15d5e1a7b13e1a11b\n3b\n1b"
+        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function DatePickerUsage() {\n  const [date, choose] = useState<string | null>(null)\n  return (\n    <V.Field>\n      <V.FieldLabel>Release date</V.FieldLabel>\n      <V.DatePicker value={date} onValueChange={choose} />\n    </V.Field>\n  )\n}",
+        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a15e4b\n2b5a2b4c2b6c2b2a8e1b7c2a4c2b4c1b\n2b6a2b\n5b7c1b\n7b12c15b12c1b\n7b13c5e1a7b13e1a11b\n6b7c1b\n3b\n1b"
       }
     },
     "dialog": {
@@ -905,8 +905,8 @@
     },
     "calendar": {
       "path": "component-demos.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { radii } from \"@jackkkonggg/vega-tokens\"\nimport { View } from \"react-native\"\nimport { DemoFrame } from \"./demos/layout\"\n\nexport function CalendarDemo() {\n  const p = V.usePalette(),\n    [value, set] = useState<string | undefined>(() => {\n      const now = new Date()\n      return [\n        now.getFullYear(),\n        String(now.getMonth() + 1).padStart(2, \"0\"),\n        String(now.getDate()).padStart(2, \"0\"),\n      ].join(\"-\")\n    })\n  return (\n    <DemoFrame width={277}>\n      <View\n        style={{\n          borderWidth: 1,\n          borderRadius: radii.lg,\n          borderColor: p.border,\n          padding: 12,\n        }}\n      >\n        <V.Calendar\n          daySize={36}\n          captionLayout=\"dropdown\"\n          value={value}\n          onValueChange={set}\n        />\n      </View>\n    </DemoFrame>\n  )\n}",
-      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a11b5a26d\n6a10b5a14d\n6a15b5a16d\n\n16a12e4b\n2b6a2c2a1c1b10e3b\n5b5c2b3c2b2a8e1b7c2a9c5b2a2b\n6b6a4c6a4e2b\n6b6a2b\n12b11e3b\n8b6e5b8e3b2a1c2b8e1b1c2b3d2b\n8b6e5b7e4b8e1b1c2b3d2b\n8b4e1b3d1b\n6b\n2b6a2b\n5b10c5e1a1b3c2b\n7b4c\n8b5e1a2b\n23b1c1b\n33b\n32b\n19b2c1b\n10b\n7b\n9b10c\n10b7e1a1b2c1b\n10b13e1a10d\n10b5e1a7b\n10b13e1a5b\n10b\n8b4c1b\n6b9c1b\n3b\n1b"
+      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { radii } from \"@jackkkonggg/vega-tokens\"\nimport { View } from \"react-native\"\nimport { DemoFrame } from \"./demos/layout\"\n\nexport function CalendarDemo() {\n  const p = V.usePalette(),\n    [value, set] = useState<string | null>(() => {\n      const now = new Date()\n      return [\n        now.getFullYear(),\n        String(now.getMonth() + 1).padStart(2, \"0\"),\n        String(now.getDate()).padStart(2, \"0\"),\n      ].join(\"-\")\n    })\n  return (\n    <DemoFrame width={277}>\n      <View\n        style={{\n          borderWidth: 1,\n          borderRadius: radii.lg,\n          borderColor: p.border,\n          padding: 12,\n        }}\n      >\n        <V.Calendar\n          daySize={36}\n          captionLayout=\"dropdown\"\n          value={value}\n          onValueChange={set}\n        />\n      </View>\n    </DemoFrame>\n  )\n}",
+      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a11b5a26d\n6a10b5a14d\n6a15b5a16d\n\n16a12e4b\n2b6a2c2a1c1b10e3b\n5b5c2b3c2b2a8e1b7c2a4c5b2a2b\n6b6a4c6a4e2b\n6b6a2b\n12b11e3b\n8b6e5b8e3b2a1c2b8e1b1c2b3d2b\n8b6e5b7e4b8e1b1c2b3d2b\n8b4e1b3d1b\n6b\n2b6a2b\n5b10c5e1a1b3c2b\n7b4c\n8b5e1a2b\n23b1c1b\n33b\n32b\n19b2c1b\n10b\n7b\n9b10c\n10b7e1a1b2c1b\n10b13e1a10d\n10b5e1a7b\n10b13e1a5b\n10b\n8b4c1b\n6b9c1b\n3b\n1b"
     },
     "card": {
       "path": "demos/display.tsx",
@@ -985,8 +985,8 @@
     },
     "date-picker": {
       "path": "component-demos.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoFrame } from \"./demos/layout\"\n\nexport function DatePickerDemo() {\n  const [value, set] = useState<string>()\n  return (\n    <DemoFrame width={212}>\n      <V.DatePicker\n        hideLabel\n        label=\"Release date\"\n        testID=\"demo-date-picker\"\n        onClear={() => set(undefined)}\n        value={value}\n        onValueChange={set}\n      />\n    </DemoFrame>\n  )\n}",
-      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a15b5a16d\n\n16a14e4b\n2b5a2b5c2b3c2b2a8e1b6c3b\n2b6a2b\n5b10c5e1a1b3c2b\n7b12c\n8b9e\n8b5e1a14d\n8b6e1a18d\n8b7e1a4b3a3e1b9c2b\n8b5e1a7b\n8b13e1a5b\n8b\n6b9c1b\n3b\n1b"
+      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoFrame } from \"./demos/layout\"\n\nexport function DatePickerDemo() {\n  const [value, set] = useState<string | null>(null)\n  return (\n    <DemoFrame width={212}>\n      <V.DatePicker\n        aria-label=\"Release date\"\n        testID=\"demo-date-picker\"\n        deselectable\n        value={value}\n        onValueChange={set}\n      />\n    </DemoFrame>\n  )\n}",
+      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a15b5a16d\n\n16a14e4b\n2b5a2b5c2b3c2b2a8e1b7c2a4c2b4c1b\n2b6a2b\n5b10c5e1a1b3c2b\n7b12c\n8b10e1a14d\n8b6e1a18d\n8b12e\n8b5e1a7b\n8b13e1a5b\n8b\n6b9c1b\n3b\n1b"
     },
     "dialog": {
       "path": "demos/overlays.tsx",

@@ -353,7 +353,7 @@ function SliderDemo() {
 
 function CalendarDemo() {
   const p = V.usePalette(),
-    [value, set] = useState<string | undefined>(() => {
+    [value, set] = useState<string | null>(() => {
       const now = new Date()
       return [
         now.getFullYear(),
@@ -383,14 +383,13 @@ function CalendarDemo() {
 }
 
 function DatePickerDemo() {
-  const [value, set] = useState<string>()
+  const [value, set] = useState<string | null>(null)
   return (
     <DemoFrame width={212}>
       <V.DatePicker
-        hideLabel
-        label="Release date"
+        aria-label="Release date"
         testID="demo-date-picker"
-        onClear={() => set(undefined)}
+        deselectable
         value={value}
         onValueChange={set}
       />
