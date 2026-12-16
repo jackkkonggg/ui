@@ -1173,16 +1173,19 @@ export function Menubar({
   const members = useRef(new Map<string, BarMember>())
   const typeaheadState = useRef<TypeaheadState | undefined>(undefined)
   const [stop, setStop] = useState(menus[0]?.label)
-  const pendingFocus = useRef<string | null>(null)
+  // A fresh object per request, so the effect runs even when the tab stop already names the target.
+  const [pendingFocus, setPendingFocus] = useState<{ label: string } | null>(
+    null
+  )
   useLayoutEffect(() => {
-    const target = pendingFocus.current
-    if (target === null || target !== stop) return
-    pendingFocus.current = null
+    if (!pendingFocus) return
     const frame = requestAnimationFrame(() =>
-      focusControl(members.current.get(target)?.anchor.current ?? null)
+      focusControl(
+        members.current.get(pendingFocus.label)?.anchor.current ?? null
+      )
     )
     return () => cancelAnimationFrame(frame)
-  }, [stop])
+  }, [pendingFocus])
   const triggers: MenubarTrigger[] = menus.map((menu) => ({
     value: menu.label,
     label: menu.label,
@@ -1226,7 +1229,7 @@ export function Menubar({
         setStop(next.value)
         // The closing menu hands focus back to its own trigger a frame after it unmounts, so a disabled neighbour
         // takes focus from an effect after that commit (below), which runs later.
-        if (next.disabled) pendingFocus.current = next.value
+        if (next.disabled) setPendingFocus({ label: next.value })
         else members.current.get(next.value)?.open("first")
       },
     }
