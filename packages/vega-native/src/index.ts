@@ -31,6 +31,7 @@ export * from "./data"
 export * from "./conversation"
 export { Action } from "./action"
 export { macCursor } from "./focus"
+export { keyboardProps, type KeyOptions } from "./keys"
 export { ChoiceMark, DisclosureCaret, DisclosurePanel } from "./motion-parts"
 
 export { NavigationMenuViewport } from "./navigation-viewport"

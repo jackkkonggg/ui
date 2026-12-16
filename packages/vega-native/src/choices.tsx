@@ -29,8 +29,9 @@ import {
 import { Action } from "./action"
 import { JoinedButtonGroup } from "./controls"
 import { useDirection } from "./direction"
-import { focusControl, invalidBorder, invalidOutline, macKeys } from "./focus"
+import { focusControl, invalidBorder, invalidOutline } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 
@@ -307,16 +308,14 @@ function useRadioKeys(
   }, [value])
   return {
     refs,
-    keys: macKeys([...rovingKeysFor(roving)], (key) => {
+    keys: keyboardProps([...rovingKeysFor(roving)], (key) => {
       const next = rovingFocusForKey(options, value, key, roving)
       if (next === undefined || next === value) return
-      if (Platform.OS === "macos") {
-        pendingFocus.current = next
-        // If no render takes the request by the next frame (a controlled parent kept its value), drop it.
-        requestAnimationFrame(() => {
-          if (pendingFocus.current === next) pendingFocus.current = null
-        })
-      }
+      pendingFocus.current = next
+      // If no render takes the request by the next frame (a controlled parent kept its value), drop it.
+      requestAnimationFrame(() => {
+        if (pendingFocus.current === next) pendingFocus.current = null
+      })
       change(next)
     }),
   }
@@ -610,7 +609,7 @@ export function ToggleGroup({
               active={checked}
               framed={variant === "outline"}
               onFocus={() => setTabStop(o.value)}
-              {...macKeys([...rovingKeysFor(roving)], (key) =>
+              {...keyboardProps([...rovingKeysFor(roving)], (key) =>
                 focusItem(key, o.value)
               )}
               onPress={() => {

@@ -154,8 +154,6 @@ export function nativeOverlaySkip(c: OverlayCase): string | undefined {
     return "native overlays take no modal, dismissible or delay prop in the harness"
   if (c.steps.some((step) => step === "hover" || step === "unhover"))
     return "XCUITest can't hold the pointer still long enough to time hover delays"
-  if (c.steps.includes("outside-press"))
-    return "native blocks the page behind an anchored panel, so a press outside can't land on another control"
   const answers = c.kind === "alert-dialog"
   const hover = c.kind === "tooltip" || c.kind === "hover-card"
   if (hover && c.steps.some((step) => step === "Tab" || step === "Shift+Tab"))
@@ -500,6 +498,21 @@ function OverlayFixture({ kind }: { kind: OverlayKind }) {
   }
 }
 
+function OutsideButton() {
+  const ref = useRef<View>(null)
+  return (
+    <Button
+      ref={ref}
+      variant="outline"
+      onPress={() => {
+        if (Platform.OS === "macos") ref.current?.focus()
+      }}
+    >
+      outside
+    </Button>
+  )
+}
+
 function Harness() {
   const p = usePalette()
   const [component, setComponent] = useState<Component>("tabs")
@@ -614,10 +627,14 @@ function Harness() {
       )}
       <Direction direction={("direction" in c && c.direction) || "ltr"}>
         {component === "overlay" ? (
-          <OverlayFixture
-            key={`overlay-${index}`}
-            kind={(c as OverlayCase).kind}
-          />
+          <View style={{ flexDirection: "row", gap: 8 }}>
+            <OverlayFixture
+              key={`overlay-${index}`}
+              kind={(c as OverlayCase).kind}
+            />
+            {/* Beside the trigger, clear of a panel that opens below it, for a press outside to land on. */}
+            <OutsideButton />
+          </View>
         ) : component === "select" ? (
           <SelectHost key={`select-${index}`} c={c as SelectKeyCase} />
         ) : component === "calendar" ? (

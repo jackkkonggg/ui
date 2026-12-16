@@ -8,8 +8,9 @@ import { View } from "react-native"
 
 import { Action } from "./action"
 import type { ButtonProps } from "./controls"
-import { hoverEvents, macKeys } from "./focus"
+import { hoverEvents } from "./focus"
 import { Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { Overlay } from "./overlay"
 import type { OverlaySide } from "./overlay-placement"
 
@@ -89,7 +90,7 @@ export function HoverCard({
           pinned.current = !pinned.current
           schedule(pinned.current, 0)
         }}
-        {...macKeys(["Escape"], dismiss)}
+        {...keyboardProps(["Escape"], dismiss)}
       >
         {trigger ?? label}
       </Action>
@@ -98,6 +99,7 @@ export function HoverCard({
           anchor={anchor}
           returnFocus={anchor}
           modal={false}
+          staysAnchored
           preferredWidth={preferredWidth}
           side={side}
           align="center"

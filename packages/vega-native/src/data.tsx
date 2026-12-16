@@ -13,8 +13,9 @@ import {
 import { Action } from "./action"
 import { Checkbox } from "./choices"
 import { Button, TextField } from "./controls"
-import { hoverEvents, macCursor, macKeys } from "./focus"
+import { hoverEvents, macCursor } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { DropdownMenu } from "./menus"
 import { motion, useMotionValue } from "./motion"
 import { Pagination } from "./navigation"
@@ -69,7 +70,7 @@ function DragHandle({
   return (
     <View
       {...responder.panHandlers}
-      {...macKeys(["ArrowUp", "ArrowDown"], (key) =>
+      {...keyboardProps(["ArrowUp", "ArrowDown"], (key) =>
         move(key === "ArrowUp" ? -1 : 1)
       )}
       accessible

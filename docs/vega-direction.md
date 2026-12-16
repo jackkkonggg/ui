@@ -485,7 +485,9 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
 - **Shared code (rule 2).** The model restates ui-sdk's unexported helpers (`stepFor`, `moveIndex`, `radioStep`). If
   ui-sdk exports `foundation/focus/collection`, the model can call them and keep the case tables as regression tests.
   The native Tabs indicator still carries raw colours and sizes.
-- **iPad keys (rule 4).** Native keyboard handling (`macKeys`) and focusability are macOS-only.
+- **iPad and tvOS keys (rule 4).** Native keyboard handling goes through `keyboardProps` (`keys.ts`), which speaks web
+  key names; only `keys.macos.ts` wires it to the platform. iPad hardware keyboards and a tvOS remote (select as
+  "Enter", menu as "Escape") need their own `keys.<platform>.ts`.
 - **Menus (rules 1, 2 and 5).**
   - The contract is web's compound parts; native still takes `actions` data props, so the native menus aren't
     type-checked against it (decision 13).
@@ -655,9 +657,15 @@ decision before more components follow.
 28. **A press on an alert dialog's backdrop.** Native cancelled the dialog; web does nothing. Native now does nothing,
     from the model, through a new `closeOnOutsidePress` prop on the native `Overlay`. Escape still cancels, as on web.
 29. **Popover focus and modality.** Web's popover is non-modal: Tab past the end closes it, Shift+Tab from the first
-    element returns to the trigger, and a press outside lands on the page. Native traps focus and blocks the page
-    behind it on macOS, and presents a modal sheet on iPhone. Left unchanged until it can be tried on a Mac; the
-    alternative is a non-modal macOS popover.
+    element returns to the trigger, and a press outside lands on the page. Native trapped focus and blocked the page
+    on macOS, and presented a modal sheet on iPhone, because `Overlay` decided modality from the platform. Modality is
+    now the shared model's (`overlayBehaviour(kind).modal`) on every platform, and how an anchored overlay presents is
+    a separate per-platform choice (`overlay-presentation.ts`): a Mac floats it beside the trigger, a phone presents
+    it as a sheet unless it `staysAnchored`. A native Popover no longer blocks the page or traps focus; a press outside
+    closes it and still lands, through a press the `OverlayHost` sees first without claiming, and pressing its
+    trigger again closes it. Escape and its Close buttons return focus to the trigger. Menus, Select and DatePicker
+    stay modal, as ui-sdk's are by default. Gap: Tab past a native popover's last element goes wherever AppKit's key
+    loop goes, not back to the page after the trigger.
 30. **Hover timing.** Native HoverCard opened at once on hover and focus and closed 100 ms after the pointer left, and
     Tooltip did the same. Both now take web's timing from the model: a card waits 600 ms on hover or focus and stays
     300 ms; a tooltip opens and closes at once. Native's `openDelay` prop became `delay`, as on web, and its callers
@@ -679,9 +687,11 @@ decision before more components follow.
     horizontal slider, and Home and End respect `minStepsBetweenThumbs`, a new prop with `largeStep`, `defaultValue` and
     `onValueCommit`. `label` stays as a native-only visible label (as decision 3), and the contract's `aria-label`
     names the thumbs when given.
-36. **When a native slider commits.** Web commits once per key, on key-up, so a held key commits once. `macKeys`
-    delivers no key-up, so native commits on every key that changes the value, including each repeat of a held key; a
-    drag commits on release on both. The alternative is key-up events in `macKeys`, or a short settle delay.
+36. **When a native slider commits.** Web commits once per key, on key-up, so a held key commits once. Native
+    committed on every key that changed the value, because `macKeys` delivered no key-up. `keyboardProps` now takes
+    an `onKeyUp` (react-native-macos Fabric emits key-up from the first responder, `RCTViewComponentView.mm`), and
+    native commits on key-up as web does. VoiceOver increments, which have no key-up, commit at once; a drag commits on
+    release on both. Not yet replayed on a Mac: the harness needs Automation Mode, which asked for authentication.
 37. **What a native code field accepts.** Native stripped every character outside the pattern from a change, so a paste
     of `12a4` became `124`. Web ignores that paste whole and drops a typed character that doesn't fit. Native now
     accepts changes through the shared model (`acceptOtpText`), commits when a change fills every slot, and takes

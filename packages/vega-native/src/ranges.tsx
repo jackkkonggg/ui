@@ -31,10 +31,10 @@ import {
   hoverEvents,
   macCursor,
   macFocusOutline,
-  macKeys,
   vegaFocusProps,
 } from "./focus"
 import { Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
 
 type RangeProps = {
@@ -79,7 +79,7 @@ function useRange({
         if (e.nativeEvent.actionName === "increment") move(1)
         if (e.nativeEvent.actionName === "decrement") move(-1)
       },
-      ...macKeys(
+      ...keyboardProps(
         ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", "Home", "End"],
         (key) =>
           key === "Home"
@@ -114,6 +114,7 @@ function SliderThumb({
   gestures,
   dragging,
   onKey,
+  onKeyCommit,
 }: {
   ref: React.Ref<View>
   label: string | undefined
@@ -126,6 +127,8 @@ function SliderThumb({
   dragging: boolean
   /** Handles a slider key. Accessibility increments arrive as ArrowUp and ArrowDown. */
   onKey: (key: string, shift: boolean) => void
+  /** Commits what the keys changed, on key-up or after an accessibility increment. */
+  onKeyCommit: () => void
 }) {
   const p = usePalette(),
     [focus, setFocus] = useState(false),
@@ -149,8 +152,12 @@ function SliderThumb({
       onAccessibilityAction={(e) => {
         if (e.nativeEvent.actionName === "increment") onKey("ArrowUp", false)
         if (e.nativeEvent.actionName === "decrement") onKey("ArrowDown", false)
+        onKeyCommit()
       }}
-      {...macKeys([...sliderKeys], onKey, { withShift: arrowKeys })}
+      {...keyboardProps([...sliderKeys], onKey, {
+        withShift: arrowKeys,
+        onKeyUp: onKeyCommit,
+      })}
       {...gestures}
       onFocus={() => setFocus(true)}
       onBlur={() => setFocus(false)}
@@ -221,7 +228,7 @@ function sliderGestures(
 /**
  * Keys follow the shared Slider model: every arrow steps, Page Up, Page Down and Shift with an arrow move a large step,
  * Home and End go as far as the neighbouring thumbs allow, and right-to-left swaps Left and Right on a horizontal
- * slider. AppKit reports no key-up here, so a key commits as it changes the value; a drag commits on release.
+ * slider. A key commits on key-up, so a held key commits once, and a drag commits on release, as on web.
  */
 export function Slider<Value extends SliderValue = number>(
   props: SliderProps<Value>
@@ -232,6 +239,7 @@ export function Slider<Value extends SliderValue = number>(
     [dragged, setDragged] = useState<number | null>(null),
     [own, setOwn] = useState<Value | undefined>(props.defaultValue),
     drag = useRef({ index: 0, origin: 0, start: [] as readonly number[] }),
+    keyStart = useRef<readonly number[] | null>(null),
     thumbs = useRef<(View | null)[]>([]),
     vertical = props.orientation === "vertical",
     disabled = !!props.disabled,
@@ -246,15 +254,14 @@ export function Slider<Value extends SliderValue = number>(
     latest = useRef<readonly number[]>(values),
     travel = Math.max(0, length - 16)
   latest.current = values
-  function emit(next: readonly number[], commit: boolean) {
+  function emit(next: readonly number[]) {
     latest.current = next
     const shaped = (single ? next[0] : [...next]) as Value
     if (props.value === undefined) setOwn(shaped)
     props.onValueChange?.(shaped)
-    if (commit) props.onValueCommit?.(shaped)
   }
-  function commitDrag() {
-    const start = drag.current.start
+  /** Commits the values when they differ from where the drag or key press started. */
+  function commitFrom(start: readonly number[]) {
     if (
       props.onValueCommit &&
       start.some((value, i) => value !== latest.current[i])
@@ -263,10 +270,14 @@ export function Slider<Value extends SliderValue = number>(
         (single ? latest.current[0] : [...latest.current]) as Value
       )
   }
+  function commitKey() {
+    if (keyStart.current) commitFrom(keyStart.current)
+    keyStart.current = null
+  }
   function update(index: number, number: number) {
     if (disabled) return
     const next = moveThumb(latest.current, index, number, range)
-    if (next !== latest.current) emit(next, false)
+    if (next !== latest.current) emit(next)
   }
   function key(index: number, key: string, shift: boolean) {
     if (disabled) return
@@ -275,7 +286,9 @@ export function Slider<Value extends SliderValue = number>(
       direction,
       orientation: props.orientation,
     })
-    if (next && next !== latest.current) emit(next, true)
+    if (!next || next === latest.current) return
+    keyStart.current ??= latest.current
+    emit(next)
   }
   function offset(value: number) {
     const progress = (value - min) / (max - min || 1)
@@ -323,7 +336,7 @@ export function Slider<Value extends SliderValue = number>(
       move,
       () => {
         setDragged(null)
-        commitDrag()
+        commitFrom(drag.current.start)
       }
     )
   }
@@ -401,6 +414,7 @@ export function Slider<Value extends SliderValue = number>(
             gestures={gestures(i)}
             dragging={dragged === i}
             onKey={(k, shift) => key(i, k, shift)}
+            onKeyCommit={commitKey}
           />
         ))}
       </View>
@@ -454,7 +468,7 @@ export function Resizable({
   const direction = useDirection()
   // Keys follow the shared Resizable model, as on web: arrows on the axis only, Shift for a large step, right-to-left
   // swapping Left and Right, and Home and End to the first panel's limits.
-  const keys = macKeys(
+  const keys = keyboardProps(
     [...resizableKeys(orientation)],
     (key, shift) => {
       const next = resizableKey(

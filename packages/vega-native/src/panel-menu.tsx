@@ -2,8 +2,8 @@ import React, { createRef, useEffect, useRef, useState } from "react"
 import { Platform, ScrollView, useWindowDimensions, View } from "react-native"
 
 import { Action } from "./action"
-import { macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { DisclosureCaret } from "./motion-parts"
 import { NavigationMenuViewport } from "./navigation-viewport"
 import { Overlay } from "./overlay"
@@ -77,7 +77,7 @@ function MenuLinks({
             accessibilityLabel={entry.label}
             accessibilityHint={entry.detail}
             onPress={() => activate(entry)}
-            {...macKeys(
+            {...keyboardProps(
               [
                 "ArrowUp",
                 "ArrowDown",
@@ -226,7 +226,7 @@ export function PanelMenu({ label, groups, links }: PanelMenuProps) {
               pending.current = null
               show(active === i && openedBy.current === "press" ? null : i)
             }}
-            {...macKeys(
+            {...keyboardProps(
               ["ArrowDown", "ArrowUp", "ArrowLeft", "ArrowRight", "Escape"],
               (key) => {
                 if (key === "Escape") {
@@ -280,7 +280,7 @@ export function PanelMenu({ label, groups, links }: PanelMenuProps) {
           anchor={anchors[active]}
           returnFocus={returnFocus}
           triggerRegion={desktop ? region : undefined}
-          modal={desktop ? false : undefined}
+          modal={!desktop}
           trapFocus={!desktop}
           preferredWidth={panels[active].width + 2}
           panelStyle={desktop ? { width: "auto" } : undefined}

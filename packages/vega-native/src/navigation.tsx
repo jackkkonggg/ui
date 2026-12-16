@@ -13,8 +13,8 @@ import type { Choice } from "./choices"
 import { Button } from "./controls"
 import { useDirection } from "./direction"
 import { Separator } from "./display"
-import { macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { DropdownMenu, type MenuAction } from "./menus"
 import { motion, useReducedMotion } from "./motion"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
@@ -393,7 +393,7 @@ export function Carousel({
         alignItems: "center",
         gap: 16,
       }}
-      {...macKeys([...carouselKeys(orientation)], (key) => {
+      {...keyboardProps([...carouselKeys(orientation)], (key) => {
         // Keys follow the shared Carousel model, as on web: Home and End jump, and the arrows follow reading direction.
         const next = carouselKey(current, key, {
           count: end,

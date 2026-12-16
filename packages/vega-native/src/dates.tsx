@@ -16,8 +16,9 @@ import { Action } from "./action"
 import { calendarWeekStart, persianMonth } from "./calendar-month"
 import { Button } from "./controls"
 import { useDirection } from "./direction"
-import { focusControl, macKeys } from "./focus"
+import { focusControl } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { Overlay } from "./overlay"
 import { Select } from "./select"
 
@@ -222,7 +223,7 @@ export function Calendar({
     focusDate(next)
   }
   // Keys follow the shared Calendar model, as on web. A Persian calendar's Page keys turn its own months instead.
-  const keys = macKeys(
+  const keys = keyboardProps(
     [...calendarKeys],
     (key, shift) => {
       if (persian && !shift && (key === "PageDown" || key === "PageUp"))
@@ -562,7 +563,7 @@ export function DatePicker({
         >
           <View
             style={{ padding: 12, gap: 8 }}
-            {...macKeys(["Escape"], () => setOpen(false))}
+            {...keyboardProps(["Escape"], () => setOpen(false))}
           >
             <Calendar
               {...props}

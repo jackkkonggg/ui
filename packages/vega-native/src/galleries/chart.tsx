@@ -2,8 +2,9 @@ import React, { useState } from "react"
 import { Pressable, View } from "react-native"
 import Svg from "react-native-svg"
 
-import { macCursor, macFocusOutline, macKeys, vegaFocusProps } from "../focus"
+import { macCursor, macFocusOutline, vegaFocusProps } from "../focus"
 import { Text, usePalette } from "../foundations"
+import { keyboardProps } from "../keys"
 import { Cartesian } from "./cartesian"
 import { ChartHover } from "./chart-hover"
 import {
@@ -138,7 +139,7 @@ export function Chart({
             setFocused(false)
             inspect((current) => (current === "selected" ? "idle" : current))
           }}
-          {...macKeys(
+          {...keyboardProps(
             ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown", "Home", "End"],
             (key) => {
               if (key === "Home") choose(0)

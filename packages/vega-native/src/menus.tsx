@@ -32,9 +32,10 @@ import {
   type ButtonProps,
 } from "./controls"
 import { useDirection } from "./direction"
-import { focusControl, invalidOutline, macKeys } from "./focus"
+import { focusControl, invalidOutline } from "./focus"
 import { InputGroup } from "./forms"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
@@ -166,7 +167,7 @@ function Menu({
     [register, label]
   )
   // ArrowUp opens at the last item. In a menubar the arrows, Home, End and typeahead move between triggers.
-  const menuKeys = macKeys(
+  const menuKeys = keyboardProps(
     [
       "ArrowDown",
       "ArrowUp",
@@ -347,7 +348,8 @@ function Menu({
                   trapFocus={
                     !editAtAnchor && (mode === "command" || mode === "combobox")
                   }
-                  modal={editAtAnchor ? false : undefined}
+                  modal={!editAtAnchor}
+                  staysAnchored={editAtAnchor}
                   anchorHeight={editorHeight}
                   triggerRegion={editAtAnchor ? anchor : undefined}
                   anchor={
@@ -517,7 +519,7 @@ function MenuList({
     if (!search) focusControl(viewport.nodeFor(value))
   }
   // A macOS menu follows the shared menu model. Enter and Space stay with the focused row, which presses it.
-  const desktopKeys = macKeys(
+  const desktopKeys = keyboardProps(
     [
       ...menuMoveKeys,
       "ArrowLeft",
@@ -558,7 +560,7 @@ function MenuList({
   // Command and Combobox follow their shared models: arrows wrap over enabled matches, pages stop at the ends, and
   // Home and End stay with the text caret. Escape clears a command search before it closes anything.
   // Enter goes through the field's submit, and Tab moves focus on as usual.
-  const searchKeys = macKeys(
+  const searchKeys = keyboardProps(
     (mode === "command" ? commandKeys : comboboxKeys).filter(
       (key) => key !== "Enter" && key !== "Tab"
     ),
@@ -601,7 +603,7 @@ function MenuList({
     ? desktopKeys
     : search
       ? searchKeys
-      : macKeys(
+      : keyboardProps(
           [
             "ArrowDown",
             "ArrowUp",
@@ -948,6 +950,8 @@ function MenuList({
           anchor={branchAnchor}
           returnFocus={branchAnchor}
           modal={false}
+          staysAnchored
+          closeOnOutsidePress={false}
           side="right"
           align="start"
           preferredWidth={192}

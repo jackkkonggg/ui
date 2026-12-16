@@ -1,6 +1,6 @@
 /**
  * React Native host for the Tabs contract (`@jackkkonggg/vega-ui/tabs`). Draws with native views, measures tabs with
- * `onLayout` to place the travelling indicator, and handles macOS keys with `macKeys`. Which tab a key focuses and
+ * `onLayout` to place the travelling indicator, and handles macOS keys with `keyboardProps`. Which tab a key focuses and
  * selects comes from the shared model, so it matches the web host.
  */
 import React, {
@@ -40,8 +40,9 @@ import {
 
 import { Action } from "./action"
 import { useDirection } from "./direction"
-import { focusControl, macKeys } from "./focus"
+import { focusControl } from "./focus"
 import { Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { motion, useReducedMotion } from "./motion"
 
 type TabsState = {
@@ -143,7 +144,7 @@ export function TabsList({
   }, [stop, value])
 
   const roving = tabsBehaviour.options(orientation, rtl ? "rtl" : "ltr")
-  const keys = macKeys([...rovingKeysFor(roving)], (key) => {
+  const keys = keyboardProps([...rovingKeysFor(roving)], (key) => {
     const next = rovingFocusForKey(ordered, stop, key, roving)
     if (next === undefined || next === stop) return
     pendingFocus.current = next

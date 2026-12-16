@@ -1,12 +1,6 @@
 import React, { useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import {
-  Animated,
-  Easing,
-  Platform,
-  useWindowDimensions,
-  View,
-} from "react-native"
+import { Animated, Easing, useWindowDimensions, View } from "react-native"
 
 import { DemoFrame, DemoRow, Hint } from "./layout"
 import { PanelTrigger } from "./overlay-panel"
@@ -248,24 +242,12 @@ function Questions({
       : item.choices.map((_, i) =>
           shortcut === "letters" ? String.fromCharCode(65 + i) : String(i + 1)
         )
-  const hotkeys =
-    Platform.OS === "macos" && !editing && shortcuts.length
-      ? {
-          keyDownEvents: shortcuts.map((key) => ({ key: key.toLowerCase() })),
-          onKeyDown: (event: {
-            nativeEvent: { key: string }
-            preventDefault(): void
-            stopPropagation(): void
-          }) => {
-            const i = shortcuts.indexOf(event.nativeEvent.key.toUpperCase())
-            if (i >= 0) {
-              event.preventDefault()
-              event.stopPropagation()
-              pick(item.choices[i].value)
-            }
-          },
-        }
-      : {}
+  const hotkeys = editing
+    ? {}
+    : V.keyboardProps(
+        shortcuts.map((key) => key.toLowerCase()),
+        (key) => pick(item.choices[shortcuts.indexOf(key.toUpperCase())].value)
+      )
   const progress = def.progress && (
     <View style={{ gap: 8 }}>
       {kind === "progress" && (

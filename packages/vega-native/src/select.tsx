@@ -24,10 +24,10 @@ import {
   invalidOutline,
   macCursor,
   macFocusOutline,
-  macKeys,
   vegaFocusProps,
 } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
@@ -140,7 +140,7 @@ export function Select<Value extends string>({
         onBlur={() => setFocused(false)}
         // The shared Select model: arrows, Home, End and Enter open; typing picks a match without opening. Space stays
         // with the focused trigger, which presses it (see onPress).
-        {...macKeys(
+        {...keyboardProps(
           [...selectTriggerKeys.filter((key) => key !== " "), ...typeaheadKeys],
           (key) => {
             if (inactive) return
@@ -287,7 +287,7 @@ function Options<Value extends string>({
     move(first)
   }
   // The shared Select model. Enter and Space stay with the focused row, which presses it and chooses.
-  const keys = macKeys(
+  const keys = keyboardProps(
     [
       ...selectListKeys.filter((key) => key !== "Enter" && key !== " "),
       ...typeaheadKeys,

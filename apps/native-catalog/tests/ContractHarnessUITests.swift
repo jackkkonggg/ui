@@ -108,6 +108,8 @@ final class ContractHarnessUITests: XCTestCase {
                     overlayControl("trigger").click()
                 case "close-press":
                     overlayControl("action").click()
+                case "outside-press":
+                    overlayControl("outside").click()
                 case "backdrop-press":
                     // The dim covers the window; its top-left stays clear of centred, side and bottom panels.
                     app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.15)).click()

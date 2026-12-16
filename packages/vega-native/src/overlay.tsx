@@ -24,8 +24,9 @@ import {
 } from "react-native"
 
 import { Button } from "./controls"
-import { focusControl, macCursor, macKeys } from "./focus"
+import { focusControl, macCursor } from "./focus"
 import { Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { NoticeStack, type Notice, type NoticePosition } from "./notice-stack"
 import { OverlayBackground } from "./overlay-background"
@@ -40,6 +41,7 @@ import {
   type OverlayAlign,
   type OverlaySide,
 } from "./overlay-placement"
+import { presentsAnchored } from "./overlay-presentation"
 
 type Portal = { owner: string; closing?: boolean }
 type Layer = Portal & {
@@ -47,14 +49,20 @@ type Layer = Portal & {
   drawer: boolean
   content: React.ReactNode
   trapFocus: boolean
+  /** Whether the page behind is blurred: a modal layer presented away from its trigger. */
+  dims: boolean
+  /** Whether it blocks the page behind; see `Overlay`'s `modal`. */
   modal: boolean
-  blocksBackground: boolean
+  /** Dismisses a non-modal layer when a press lands outside it, then lets the press reach the page. */
+  dismissOnOutsidePress?: () => void
   onDismiss: () => void
 }
 type OverlayRegistry = {
   host: React.RefObject<View | null>
   present: (layer: Layer) => void
   remove: (owner: string) => void
+  /** Where a non-modal layer counts a press as inside: its panel and its trigger, in window coordinates. */
+  setInside: (owner: string, frames: readonly Frame[]) => void
   restore: (
     parent: string | undefined,
     target: React.RefObject<View | null>
@@ -125,12 +133,15 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
   const [layers, setLayers] = useState<Layer[]>([])
   const [notices, setNotices] = useState<Notice[]>([])
   const latestLayers = useRef(layers)
+  const inside = useRef(new Map<string, readonly Frame[]>())
   useLayoutEffect(() => {
     latestLayers.current = layers
   }, [layers])
   const registry = useMemo(
     () => ({
       host,
+      setInside: (owner: string, frames: readonly Frame[]) =>
+        inside.current.set(owner, frames),
       present: (next: Layer) =>
         setLayers((current) => {
           if (
@@ -153,7 +164,8 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
           )
             focusControl(target.current)
         }),
-      remove: (owner: string) =>
+      remove: (owner: string) => {
+        inside.current.delete(owner)
         setLayers((current) => {
           const closing = new Set([owner])
           return current.map((layer) => {
@@ -163,20 +175,36 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
               ? { ...layer, closing: true }
               : layer
           })
-        }),
+        })
+      },
     }),
     []
   )
   const active = layers.filter((layer) => !layer.closing)
   const top = active.at(-1)
-  const blocked = active.some((layer) => layer.blocksBackground)
+  const blocked = active.some((layer) => layer.modal)
+  // Sees every press first without claiming it, so a press outside a non-modal layer closes it and still lands.
+  function pressOutside(x: number, y: number) {
+    const layer = latestLayers.current.filter((l) => !l.closing).at(-1)
+    const frames = layer && inside.current.get(layer.owner)
+    if (!layer?.dismissOnOutsidePress || layer.modal || !frames?.length) return
+    if (!frames.some((f) => contains(f, x, y))) layer.dismissOnOutsidePress()
+  }
   return (
     <Registry.Provider value={registry}>
       <Notices.Provider value={setNotices}>
-        <View ref={host} collapsable={false} style={styles.flex}>
+        <View
+          ref={host}
+          collapsable={false}
+          style={styles.flex}
+          onStartShouldSetResponderCapture={(e) => {
+            pressOutside(e.nativeEvent.pageX, e.nativeEvent.pageY)
+            return false
+          }}
+        >
           <OverlayBackground
             covered={blocked}
-            blurred={layers.some((layer) => layer.modal)}
+            blurred={layers.some((layer) => layer.dims)}
             pointerEvents={blocked ? "none" : "auto"}
             style={styles.flex}
           >
@@ -186,15 +214,14 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
           </OverlayBackground>
           {layers.map((layer, i) => {
             const above = layers.slice(i + 1).filter((next) => !next.closing)
-            const covered =
-              !!layer.closing || above.some((next) => next.blocksBackground)
+            const covered = !!layer.closing || above.some((next) => next.modal)
             return (
               <OverlayBackground
                 key={layer.owner}
                 trapFocus={layer.trapFocus && layer === top}
                 onRequestDismiss={layer === top ? layer.onDismiss : undefined}
                 covered={covered}
-                blurred={above.some((next) => next.modal)}
+                blurred={above.some((next) => next.dims)}
                 pointerEvents={covered ? "none" : "box-none"}
                 style={StyleSheet.absoluteFill}
               >
@@ -238,6 +265,15 @@ function measure(view: View, then: (bounds: Frame) => void) {
   view.measureInWindow((x, y, width, height) => then({ x, y, width, height }))
 }
 
+function contains(frame: Frame, x: number, y: number) {
+  return (
+    x >= frame.x &&
+    x <= frame.x + frame.width &&
+    y >= frame.y &&
+    y <= frame.y + frame.height
+  )
+}
+
 const overlayKeys = new WeakMap<React.RefObject<View | null>, string>()
 
 export function Overlay({
@@ -253,7 +289,8 @@ export function Overlay({
   side,
   align,
   anchorOffsetY,
-  modal,
+  modal = true,
+  staysAnchored = false,
   panelStyle,
   trapFocus = false,
   closeOnOutsidePress = true,
@@ -264,6 +301,7 @@ export function Overlay({
   anchor?: React.RefObject<View | null>
   anchorHeight?: number
   anchorEditor?: React.ReactNode
+  /** A wider area around the trigger that a press outside a non-modal panel doesn't count as outside. */
   triggerRegion?: React.RefObject<View | null>
   optionList?: boolean
   alignedOption?: boolean
@@ -272,10 +310,16 @@ export function Overlay({
   side?: OverlaySide
   align?: OverlayAlign
   anchorOffsetY?: number
+  /**
+   * Whether it blocks the page behind, on every platform: a press outside lands on the dim or the panel's catcher, and
+   * focus returns to `returnFocus` when it closes. A non-modal overlay lets a press outside reach the page.
+   */
   modal?: boolean
+  /** Floats beside `anchor` even where anchored overlays otherwise present as sheets, as on a phone. */
+  staysAnchored?: boolean
   panelStyle?: StyleProp<ViewStyle>
   trapFocus?: boolean
-  /** Whether a press on the dim, or outside an anchored panel, dismisses it. An alert dialog's doesn't. */
+  /** Whether a press on the dim, or outside the panel, dismisses it. An alert dialog's doesn't. */
   closeOnOutsidePress?: boolean
   placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
   returnFocus: React.RefObject<View | null>
@@ -291,6 +335,11 @@ export function Overlay({
   useLayoutEffect(() => {
     overlayKeys.set(returnFocus, owner)
   }, [returnFocus, owner])
+  const anchored = Boolean(anchor) && presentsAnchored(staysAnchored)
+  const onInside = useCallback(
+    (frames: readonly Frame[]) => registry.setInside(owner, frames),
+    [registry, owner]
+  )
   const content = (
     <LayerPanel
       anchor={anchor}
@@ -306,9 +355,11 @@ export function Overlay({
       side={side}
       align={align}
       anchorOffsetY={anchorOffsetY}
+      anchored={anchored}
       modal={modal}
       panelStyle={panelStyle}
       closeOnOutsidePress={closeOnOutsidePress}
+      onInside={modal ? undefined : onInside}
       onDismiss={onDismiss}
     >
       <React.Fragment key={mountId}>{children}</React.Fragment>
@@ -322,8 +373,9 @@ export function Overlay({
       content,
       trapFocus,
       onDismiss,
-      modal: modal ?? (!anchor || Platform.OS !== "macos"),
-      blocksBackground: modal !== false,
+      modal,
+      dims: modal && !anchored,
+      dismissOnOutsidePress: closeOnOutsidePress ? onDismiss : undefined,
     })
   }, [
     registry,
@@ -332,15 +384,16 @@ export function Overlay({
     content,
     trapFocus,
     onDismiss,
-    anchor,
+    anchored,
     modal,
+    closeOnOutsidePress,
     placement,
   ])
   useLayoutEffect(() => {
-    if (modal !== false) Keyboard.dismiss()
+    if (modal) Keyboard.dismiss()
     return () => {
       registry.remove(owner)
-      if (modal !== false) registry.restore(parent, returnFocus)
+      if (modal) registry.restore(parent, returnFocus)
     }
   }, [registry, owner, parent, returnFocus, modal])
   return null
@@ -359,10 +412,12 @@ function LayerPanel({
   side,
   align,
   anchorOffsetY,
+  anchored,
   modal,
   panelStyle,
   host,
   closeOnOutsidePress,
+  onInside,
   onDismiss,
   children,
 }: {
@@ -377,23 +432,24 @@ function LayerPanel({
   side?: OverlaySide
   align?: OverlayAlign
   anchorOffsetY?: number
-  modal?: boolean
+  anchored: boolean
+  modal: boolean
   panelStyle?: StyleProp<ViewStyle>
   placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
   host: React.RefObject<View | null>
   closeOnOutsidePress: boolean
+  /** Reports the frames a non-modal panel counts as inside, so the host can tell a press outside it. */
+  onInside?: (frames: readonly Frame[]) => void
   onDismiss: () => void
   children: React.ReactNode
 }) {
   const palette = usePalette()
+  const panel = useRef<View>(null)
   const outsidePress = closeOnOutsidePress ? onDismiss : undefined
   const window = useWindowDimensions()
-  const anchored =
-    (Platform.OS === "macos" || modal === false) && Boolean(anchor)
   const [place, setPlace] = useState<{
     bounds: Frame
     trigger: Frame
-    region?: Frame
   } | null>(null)
   const [{ height: panelHeight, width: panelWidth }, setSize] = useState({
     height: 0,
@@ -406,12 +462,7 @@ function LayerPanel({
     let active = true
     measure(root, (bounds) =>
       measure(trigger, (rect) => {
-        if (!active) return
-        if (triggerRegion?.current) {
-          measure(triggerRegion.current, (region) => {
-            if (active) setPlace({ bounds, trigger: rect, region })
-          })
-        } else setPlace({ bounds, trigger: rect })
+        if (active) setPlace({ bounds, trigger: rect })
       })
     )
     return () => {
@@ -421,7 +472,6 @@ function LayerPanel({
     anchored,
     anchor,
     anchorHeight,
-    triggerRegion,
     host,
     preferredWidth,
     side,
@@ -468,6 +518,20 @@ function LayerPanel({
         inset
       ),
     }
+  // The panel and its trigger (or the wider trigger region) count as inside; a press anywhere else is outside.
+  useLayoutEffect(() => {
+    const view = panel.current
+    if (!onInside || !view || !panelHeight) return
+    let active = true
+    measure(view, (frame) => {
+      const around = triggerRegion?.current ?? anchor?.current
+      if (!around) return active && onInside([frame])
+      measure(around, (trigger) => active && onInside([frame, trigger]))
+    })
+    return () => {
+      active = false
+    }
+  }, [onInside, place, panelHeight, panelWidth, anchor, triggerRegion])
   const edge =
     !anchored && (placement === "drawer" || placement === "sheet") && side
   const horizontalEdge = edge === "left" || edge === "right"
@@ -605,18 +669,11 @@ function LayerPanel({
                 : "stretch",
         },
       ]}
-      accessibilityViewIsModal={!closing && modal !== false}
-      pointerEvents={modal === false ? "box-none" : "auto"}
+      accessibilityViewIsModal={!closing && modal}
+      pointerEvents={modal ? "auto" : "box-none"}
       onAccessibilityEscape={onDismiss}
     >
-      {modal === false && place?.region && (
-        <DismissOutsideRegion
-          region={place.region}
-          bounds={place.bounds}
-          dismiss={outsidePress}
-        />
-      )}
-      {modal !== false && (
+      {modal && (
         <Pressable
           accessible={false}
           focusable={false}
@@ -636,6 +693,7 @@ function LayerPanel({
         </Pressable>
       )}
       <Animated.View
+        ref={panel}
         {...gesture.handlers}
         onLayout={({ nativeEvent: { layout } }) =>
           setSize((size) => {
@@ -706,36 +764,6 @@ function LayerPanel({
 }
 
 // Keep the trigger row interactive while clicks elsewhere dismiss a navigation panel.
-function DismissOutsideRegion({
-  region,
-  bounds,
-  dismiss,
-}: {
-  region: Frame
-  bounds: Frame
-  dismiss?: () => void
-}) {
-  const left = Math.max(0, region.x - bounds.x)
-  const top = Math.max(0, region.y - bounds.y)
-  const right = Math.max(0, bounds.width - left - region.width)
-  const bottom = Math.max(0, bounds.height - top - region.height)
-  const hitRegions: ViewStyle[] = [
-    { top: 0, left: 0, right: 0, height: top },
-    { bottom: 0, left: 0, right: 0, height: bottom },
-    { top, bottom, left: 0, width: left },
-    { top, bottom, right: 0, width: right },
-  ]
-  return hitRegions.map((rect, i) => (
-    <Pressable
-      key={i}
-      accessible={false}
-      focusable={false}
-      onPress={dismiss}
-      style={[{ position: "absolute" }, rect, macCursor("default")]}
-    />
-  ))
-}
-
 export function ConfirmationSheet({
   title,
   description,
@@ -764,7 +792,7 @@ export function ConfirmationSheet({
   const dismiss = () => {
     if (!busy) onCancel()
   }
-  const keys = macKeys(["Escape", "Tab"], (key) => {
+  const keys = keyboardProps(["Escape", "Tab"], (key) => {
     if (key === "Escape") dismiss()
     else {
       current.current = current.current === "cancel" ? "confirm" : "cancel"

@@ -2,6 +2,7 @@ import React, { useEffect, useRef, useState } from "react"
 import {
   Action,
   InputGroup,
+  keyboardProps,
   Overlay,
   Text,
   usePalette,
@@ -82,34 +83,14 @@ function SearchContents({
   }
   const keys = {
     enableFocusRing: false,
-    keyDownEvents: ["ArrowUp", "ArrowDown", "Escape"].map((key) => ({ key })),
-    onKeyDown: (event: {
-      nativeEvent: { key: string }
-      preventDefault(): void
-      stopPropagation(): void
-    }) => {
-      const key = event.nativeEvent.key
-      if (!["ArrowUp", "ArrowDown", "Escape"].includes(key)) return
-      event.preventDefault()
-      event.stopPropagation()
+    ...keyboardProps(["ArrowUp", "ArrowDown", "Escape"], (key) => {
       if (key === "Escape") close()
       else move(key === "ArrowDown" ? 1 : -1)
-    },
+    }),
   }
   return (
     <View
-      {...{
-        keyDownEvents: [{ key: "Escape" }],
-        onKeyDown: (event: {
-          nativeEvent: { key: string }
-          stopPropagation(): void
-        }) => {
-          if (event.nativeEvent.key === "Escape") {
-            event.stopPropagation()
-            close()
-          }
-        },
-      }}
+      {...keyboardProps(["Escape"], close)}
       style={{ padding: 8, gap: 8, backgroundColor: p.card }}
     >
       <InputGroup

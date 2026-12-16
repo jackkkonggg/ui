@@ -1,11 +1,12 @@
 import React, { useCallback, useRef, useState } from "react"
-import { overlayCloses } from "@jackkkonggg/vega-ui/overlay"
+import { overlayBehaviour, overlayCloses } from "@jackkkonggg/vega-ui/overlay"
 import { Platform, Pressable, ScrollView, View } from "react-native"
 
 import { Action } from "./action"
 import { Button, type ButtonProps } from "./controls"
-import { focusControl, macCursor, macKeys } from "./focus"
+import { focusControl, macCursor } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
+import { keyboardProps } from "./keys"
 import { ConfirmationSheet, Overlay } from "./overlay"
 import type { OverlaySide } from "./overlay-placement"
 
@@ -38,6 +39,14 @@ export function Dialog({
     close = useRef<View>(null)
   const initial = useCallback(() => focusControl(close.current), [])
   const p = usePalette()
+  // Modality comes from the shared model, the same on every platform: a popover sits beside the page, so a press
+  // outside reaches the page, and closing it any other way hands focus back to the trigger itself.
+  const behaviour = overlayBehaviour(kind)
+  const modal = behaviour.modal === true
+  const dismiss = () => {
+    setOpen(false)
+    if (!modal) focusControl(anchor.current)
+  }
   const sidePanel =
     (kind === "sheet" && Platform.OS === "macos") ||
     side === "left" ||
@@ -50,13 +59,18 @@ export function Dialog({
         style={triggerStyle}
         variant={triggerVariant}
         accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(true)}
+        onPress={() =>
+          open
+            ? overlayCloses(kind, "trigger-press") && dismiss()
+            : setOpen(true)
+        }
       >
         {trigger}
       </Button>
       {open && (
         <Overlay
-          trapFocus
+          modal={modal}
+          trapFocus={behaviour.tab === "trap"}
           returnFocus={anchor}
           anchor={kind === "popover" ? anchor : undefined}
           align={kind === "popover" ? "center" : undefined}
@@ -76,7 +90,7 @@ export function Dialog({
               gap: kind === "dialog" ? 24 : 16,
               flexGrow: sidePanel ? 1 : undefined,
             }}
-            {...macKeys(["Escape"], () => setOpen(false))}
+            {...keyboardProps(["Escape"], dismiss)}
           >
             <View style={{ gap: 6, paddingRight: showClose ? 24 : 0 }}>
               <Text
@@ -99,11 +113,9 @@ export function Dialog({
                 </Text>
               )}
             </View>
-            {typeof children === "function"
-              ? children(() => setOpen(false))
-              : children}
+            {typeof children === "function" ? children(dismiss) : children}
             {typeof children !== "function" && (
-              <Button ref={close} onPress={() => setOpen(false)}>
+              <Button ref={close} onPress={dismiss}>
                 Close
               </Button>
             )}
@@ -111,7 +123,7 @@ export function Dialog({
               <View style={{ position: "absolute", right: 12, top: 12 }}>
                 <Action
                   accessibilityLabel="Close"
-                  onPress={() => setOpen(false)}
+                  onPress={dismiss}
                   style={{
                     minHeight: 28,
                     width: 28,
@@ -228,7 +240,7 @@ export function Drawer({
           placement="drawer"
           returnFocus={anchor}
           trapFocus={modal !== false}
-          modal={modal}
+          modal={modal !== false}
           side={props.side}
           preferredWidth={props.preferredWidth}
           panelStyle={panelStyle}
@@ -259,7 +271,7 @@ export function Drawer({
             <ScrollView
               keyboardShouldPersistTaps="handled"
               contentContainerStyle={{ padding: 16, gap: 16 }}
-              {...macKeys(["Escape"], close)}
+              {...keyboardProps(["Escape"], close)}
             >
               <Text
                 type="heading"
