@@ -1,5 +1,9 @@
 import React, { useEffect, useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import {
+  closeDelay as modelCloseDelay,
+  openDelay as modelOpenDelay,
+} from "@jackkkonggg/vega-ui/overlay"
 import { View } from "react-native"
 
 import { Action } from "./action"
@@ -18,8 +22,8 @@ export function HoverCard({
   framed = tooltip,
   preferredWidth = tooltip ? 112 : 256,
   triggerStyle,
-  openDelay = 0,
-  closeDelay = 100,
+  delay,
+  closeDelay,
 }: {
   label: string
   children: React.ReactNode
@@ -29,9 +33,17 @@ export function HoverCard({
   framed?: boolean
   preferredWidth?: number
   triggerStyle?: ButtonProps["style"]
-  openDelay?: number
+  /** Milliseconds the pointer rests on the trigger before it opens: 0 for a tooltip, 600 for a card, as on web. */
+  delay?: number
+  /** Milliseconds it stays after the pointer leaves: 0 for a tooltip, 300 for a card, as on web. */
   closeDelay?: number
 }) {
+  const kind = tooltip ? "tooltip" : "hover-card"
+  const timing = { delay, closeDelay }
+  const hoverDelay = modelOpenDelay(kind, "pointer", false, timing) ?? 0
+  // A card waits for keyboard focus as long as for the pointer, so tabbing past links doesn't flash it.
+  const focusDelay = modelOpenDelay(kind, "focus", false, timing) ?? 0
+  const leaveDelay = modelCloseDelay(kind, timing) ?? 0
   const anchor = useRef<View>(null)
   const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
   const [visible, show] = useState(false)
@@ -47,7 +59,7 @@ export function HoverCard({
     timer.current = setTimeout(() => show(next), delay)
   }
   function leave() {
-    if (!pinned.current && !focused.current) schedule(false, closeDelay)
+    if (!pinned.current && !focused.current) schedule(false, leaveDelay)
   }
   function dismiss() {
     pinned.current = false
@@ -62,11 +74,11 @@ export function HoverCard({
         style={{ minHeight: 38, paddingHorizontal: 14, ...triggerStyle }}
         accessibilityLabel={label}
         accessibilityState={{ expanded: visible }}
-        onHoverIn={() => schedule(true, openDelay)}
+        onHoverIn={() => schedule(true, hoverDelay)}
         onHoverOut={leave}
         onFocus={() => {
           focused.current = true
-          schedule(true, 0)
+          schedule(true, focusDelay)
         }}
         onBlur={() => {
           focused.current = false

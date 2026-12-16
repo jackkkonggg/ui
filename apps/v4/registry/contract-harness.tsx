@@ -6,6 +6,11 @@ import type {
 } from "@jackkkonggg/vega-ui/activation"
 import type { ListStepInput } from "@jackkkonggg/vega-ui/listbox"
 import type { MenuKeyCase, MenuOutcome } from "@jackkkonggg/vega-ui/menu"
+import {
+  overlayFixtureClose,
+  type OverlayCase,
+  type OverlayOutcome,
+} from "@jackkkonggg/vega-ui/overlay"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
 import { createRoot } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, vi } from "vitest"
@@ -256,4 +261,163 @@ export async function replayStepsOnWeb(
     })
   }
   return host
+}
+
+/**
+ * Renders an overlay fixture between a `before` and an `outside` button, plays the case's steps and reports whether the
+ * overlay is open (from `onOpenChange`, which the fixture must call `track` with) and the focused element's label:
+ * `"content"` for the overlay itself, `""` for nothing labelled. Pauses run on fake timers.
+ *
+ * jsdom lays nothing out and moves no focus on Tab, so this stands in for a browser: every element counts as visible,
+ * and a Tab that no handler prevented moves focus to the next tabbable element in document order, wrapping.
+ */
+export async function replayOverlayOnWeb(
+  c: OverlayCase,
+  fixture: (track: (open: boolean) => void) => ReactNode
+): Promise<OverlayOutcome> {
+  vi.useFakeTimers({
+    toFake: ["setTimeout", "clearTimeout", "Date", "performance"],
+  })
+  const proto = Element.prototype as Element & { checkVisibility?: unknown }
+  const checkVisibility = proto.checkVisibility
+  proto.checkVisibility = function (this: Element) {
+    return !this.closest("[hidden]")
+  }
+  const resizeObserver = globalThis.ResizeObserver
+  globalThis.ResizeObserver ??= class {
+    observe() {}
+    unobserve() {}
+    disconnect() {}
+  } as unknown as typeof ResizeObserver
+  const button = (label: string) => {
+    const el = document.body.appendChild(document.createElement("button"))
+    el.setAttribute("aria-label", label)
+    return el
+  }
+  const before = button("before")
+  const host = document.body.appendChild(document.createElement("div"))
+  const outside = button("outside")
+  const root = createRoot(host)
+  cleanup = () => {
+    act(() => root.unmount())
+    host.remove()
+    before.remove()
+    outside.remove()
+    proto.checkVisibility = checkVisibility
+    globalThis.ResizeObserver = resizeObserver
+    vi.useRealTimers()
+    cleanup = undefined
+  }
+  let open = false
+  await act(async () => root.render(fixture((next) => void (open = next))))
+  const find = (label: string) => {
+    const el = document.querySelector<HTMLElement>(`[aria-label="${label}"]`)
+    if (!el) throw new Error(`No element labelled ${label}`)
+    return el
+  }
+  const press = async (el: Element) => {
+    await act(async () => {
+      const pointer = { bubbles: true, button: 0, pointerType: "mouse" }
+      el.dispatchEvent(new PointerEvent("pointerdown", pointer))
+      el.dispatchEvent(new MouseEvent("mousedown", pointer))
+      ;(el as HTMLElement).focus?.()
+      el.dispatchEvent(new PointerEvent("pointerup", pointer))
+      el.dispatchEvent(new MouseEvent("mouseup", pointer))
+      el.dispatchEvent(new MouseEvent("click", pointer))
+    })
+  }
+  const tabbables = () =>
+    [
+      ...document.querySelectorAll<HTMLElement>(
+        "a[href],button,input,select,textarea,[tabindex]"
+      ),
+    ].filter(
+      (el) =>
+        el.tabIndex >= 0 &&
+        !el.closest("[inert]") &&
+        !(el as HTMLButtonElement).disabled
+    )
+  const key = async (name: string, shiftKey = false) => {
+    await act(async () => {
+      const target = (document.activeElement ?? document.body) as HTMLElement
+      const init = { key: name, shiftKey, bubbles: true, cancelable: true }
+      const down = target.dispatchEvent(new KeyboardEvent("keydown", init))
+      if (name === "Tab" && down) {
+        const list = tabbables()
+        const index = list.indexOf(target)
+        list[(index + (shiftKey ? -1 : 1) + list.length) % list.length]?.focus()
+      }
+      target.dispatchEvent(new KeyboardEvent("keyup", init))
+    })
+    await act(async () => vi.advanceTimersByTime(1))
+  }
+  for (const step of c.steps) {
+    if (typeof step !== "string") {
+      await act(async () => vi.advanceTimersByTime(step.wait))
+      continue
+    }
+    switch (step) {
+      case "trigger-press":
+        await press(find("trigger"))
+        break
+      case "Escape":
+        await key("Escape")
+        break
+      case "Tab":
+      case "Shift+Tab":
+        await key("Tab", step === "Shift+Tab")
+        break
+      case "outside-press":
+        await press(outside)
+        break
+      case "backdrop-press": {
+        const backdrop = document.querySelector(
+          "[data-vega-motion=backdrop],.cn-drawer-overlay"
+        )
+        if (!backdrop) throw new Error("No backdrop")
+        await press(backdrop)
+        break
+      }
+      case "close-press":
+        await press(find(overlayFixtureClose[c.kind] ?? "close"))
+        break
+      case "hover":
+      case "unhover":
+        // Leave from far away: with every rect empty in jsdom, ui-sdk's bridge between trigger and content would
+        // otherwise hold the pointer at (0, 0) inside it.
+        await act(async () => {
+          const at = step === "hover" ? 0 : 10_000
+          const init = { pointerType: "mouse", clientX: at, clientY: at }
+          find("trigger").dispatchEvent(
+            new PointerEvent(
+              step === "hover" ? "pointerenter" : "pointerleave",
+              init
+            )
+          )
+          if (step === "unhover")
+            document.dispatchEvent(
+              new PointerEvent("pointermove", { ...init, bubbles: true })
+            )
+        })
+        break
+      case "focus-trigger":
+        // ui-sdk opens on focus only when the keyboard moved it there.
+        await act(async () => {
+          document.dispatchEvent(
+            new KeyboardEvent("keydown", { key: "Tab", bubbles: true })
+          )
+          find("trigger").focus()
+        })
+        break
+    }
+  }
+  const active = document.activeElement
+  const role = active?.getAttribute("role")
+  return {
+    open,
+    focused:
+      role === "dialog" || role === "alertdialog"
+        ? "content"
+        : (active?.getAttribute("aria-label") ?? ""),
+  }
 }

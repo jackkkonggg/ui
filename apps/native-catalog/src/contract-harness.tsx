@@ -3,18 +3,26 @@
  * real native hosts. The app shows it instead of the catalog when launched with `--contract-harness`. Each case is
  * published as JSON in `harness-case`, so the tests read cases from the bundle rather than a copy that could drift.
  * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle; menu cases
- * cover DropdownMenu and Menubar; Select cases cover Select.
+ * cover DropdownMenu and Menubar; Select cases cover Select; overlay cases cover Dialog, Sheet, Drawer, Popover,
+ * AlertDialog, Tooltip and HoverCard, as far as the native hosts can play them (see `nativeOverlaySkip`).
  */
 import React, { useState } from "react"
 import {
+  AlertDialog,
   Button,
   Checkbox,
+  Dialog,
   Direction,
+  Drawer,
   DropdownMenu,
+  HoverCard,
   Menubar,
   type MenuAction,
+  OverlayHost,
+  Popover,
   RadioGroup,
   Select,
+  Sheet,
   Switch,
   Tabs,
   TabsList,
@@ -22,6 +30,7 @@ import {
   Text,
   Toggle,
   ToggleGroup,
+  Tooltip,
   VegaAppearanceProvider,
   usePalette,
 } from "@jackkkonggg/vega-native"
@@ -32,6 +41,8 @@ import {
   menuFixtures,
   menuKeyCases,
 } from "@jackkkonggg/vega-ui/menu/contract-cases"
+import type { OverlayCase, OverlayKind } from "@jackkkonggg/vega-ui/overlay"
+import { overlayCases } from "@jackkkonggg/vega-ui/overlay/contract-cases"
 import { radioGroupKeyCases } from "@jackkkonggg/vega-ui/radio-group/contract-cases"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
 import type { SelectKeyCase } from "@jackkkonggg/vega-ui/select"
@@ -57,15 +68,54 @@ const activationTables = {
 } as const satisfies Record<string, readonly ActivationCase[]>
 const menuTables = { menu: menuKeyCases } as const
 const selectTables = { select: selectKeyCases } as const
+
+/**
+ * Why the native hosts can't play an overlay case, or `undefined` when they can. The direction doc lists these as
+ * gaps; the model and the web host play every case.
+ */
+export function nativeOverlaySkip(c: OverlayCase): string | undefined {
+  if (c.options)
+    return "native overlays take no modal, dismissible or delay prop in the harness"
+  if (c.steps.some((step) => step === "hover" || step === "unhover"))
+    return "XCUITest can't hold the pointer still long enough to time hover delays"
+  if (c.steps.includes("outside-press"))
+    return "native blocks the page behind an anchored panel, so a press outside can't land on another control"
+  const answers = c.kind === "alert-dialog"
+  const hover = c.kind === "tooltip" || c.kind === "hover-card"
+  if (hover && c.steps.some((step) => step === "Tab" || step === "Shift+Tab"))
+    return "native HoverCard content isn't in the key-view loop"
+  if (c.steps.some((step) => typeof step !== "string" && step.wait % 100))
+    return "a 599 ms boundary is finer than XCUITest's timing"
+  if (
+    !answers &&
+    !hover &&
+    (c.open ||
+      c.steps.some(
+        (step) =>
+          step === "Tab" || step === "Shift+Tab" || step === "close-press"
+      ))
+  )
+    return "native Dialog, Sheet, Drawer and Popover focus their Close button first and leave Tab to AppKit"
+  return undefined
+}
+const overlayTables = {
+  overlay: overlayCases.filter((c) => !nativeOverlaySkip(c)),
+} as const
 const tables = {
   ...rovingTables,
   ...activationTables,
   ...menuTables,
   ...selectTables,
+  ...overlayTables,
 }
 type RovingComponent = keyof typeof rovingTables
 type ActivationComponent = keyof typeof activationTables
-type Component = RovingComponent | ActivationComponent | "menu" | "select"
+type Component =
+  | RovingComponent
+  | ActivationComponent
+  | "menu"
+  | "select"
+  | "overlay"
 const isActivation = (component: Component): component is ActivationComponent =>
   component in activationTables
 
@@ -232,6 +282,70 @@ function SelectHost({ c }: { c: SelectKeyCase }) {
   )
 }
 
+/** Text that shows only while each kind of overlay is open, so the test can tell open from closed. */
+const overlayOpenProbe: Record<OverlayKind, string> = {
+  dialog: "Title",
+  sheet: "Title",
+  drawer: "Title",
+  popover: "Title",
+  "alert-dialog": "Delete?",
+  tooltip: "Add to library",
+  "hover-card": "Card body",
+}
+
+/**
+ * Native overlays take data props: each kind's fixture is a trigger labelled `trigger`, and the alert dialog's answers
+ * are labelled `cancel` and `action`, as in the shared fixture.
+ */
+function OverlayFixture({ kind }: { kind: OverlayKind }) {
+  const body = <Text>Body</Text>
+  switch (kind) {
+    case "dialog":
+      return (
+        <Dialog trigger="trigger" title="Title">
+          {body}
+        </Dialog>
+      )
+    case "sheet":
+      return (
+        <Sheet trigger="trigger" title="Title">
+          {body}
+        </Sheet>
+      )
+    case "drawer":
+      return (
+        <Drawer trigger="trigger" title="Title">
+          {body}
+        </Drawer>
+      )
+    case "popover":
+      return (
+        <Popover trigger="trigger" title="Title">
+          {body}
+        </Popover>
+      )
+    case "alert-dialog":
+      return (
+        <AlertDialog
+          trigger="trigger"
+          title="Delete?"
+          description="This can't be undone."
+          cancelLabel="cancel"
+          confirmLabel="action"
+          onConfirm={() => {}}
+        />
+      )
+    case "tooltip":
+      return <Tooltip label="trigger" hint="Add to library" />
+    case "hover-card":
+      return (
+        <HoverCard label="trigger">
+          <Text>Card body</Text>
+        </HoverCard>
+      )
+  }
+}
+
 function Harness() {
   const p = usePalette()
   const [component, setComponent] = useState<Component>("tabs")
@@ -241,6 +355,7 @@ function Harness() {
     | ActivationCase
     | MenuKeyCase
     | SelectKeyCase
+    | OverlayCase
   )[] = tables[component]
   const c = cases[index % cases.length]
   const published = JSON.stringify({
@@ -253,20 +368,31 @@ function Harness() {
       start: String(c.start),
       expected: String(c.expected),
     }),
-    // Select pauses become "wait:<ms>" strings, and options carry their labels so the test can find rows.
-    ...("steps" in c && {
+    // Overlay pauses become "wait:<ms>" strings, and each case names the text that shows while it's open.
+    ...("kind" in c && {
       keys: c.steps.map((step) =>
-        typeof step === "string"
-          ? step
-          : "wait" in step
-            ? `wait:${step.wait}`
-            : step.type
+        typeof step === "string" ? step : `wait:${step.wait}`
       ),
-      labels: Object.fromEntries(
-        selectFixtures[c.fixture].map((option) => [option.value, option.label])
-      ),
-      highlighted: c.highlighted ?? null,
+      openProbe: overlayOpenProbe[c.kind],
     }),
+    // Select pauses become "wait:<ms>" strings, and options carry their labels so the test can find rows.
+    ...("steps" in c &&
+      "fixture" in c && {
+        keys: c.steps.map((step) =>
+          typeof step === "string"
+            ? step
+            : "wait" in step
+              ? `wait:${step.wait}`
+              : step.type
+        ),
+        labels: Object.fromEntries(
+          selectFixtures[c.fixture].map((option) => [
+            option.value,
+            option.label,
+          ])
+        ),
+        highlighted: c.highlighted ?? null,
+      }),
     // Menu pauses become "wait:<ms>" strings, so every key is a string for Swift.
     ...("keys" in c &&
       "fixture" in c && {
@@ -308,13 +434,20 @@ function Harness() {
         {c.name}
       </Text>
       {/* Menu and Select cases start with focus here: the test clicks it, then Tab moves focus to the trigger. */}
-      {(component === "menu" || component === "select") && (
+      {(component === "menu" ||
+        component === "select" ||
+        component === "overlay") && (
         <Button testID="harness-before" variant="outline">
           Before
         </Button>
       )}
       <Direction direction={("direction" in c && c.direction) || "ltr"}>
-        {component === "select" ? (
+        {component === "overlay" ? (
+          <OverlayFixture
+            key={`overlay-${index}`}
+            kind={(c as OverlayCase).kind}
+          />
+        ) : component === "select" ? (
           <SelectHost key={`select-${index}`} c={c as SelectKeyCase} />
         ) : component === "menu" ? (
           <MenuHost key={`menu-${index}`} c={c as MenuKeyCase} />
@@ -339,7 +472,10 @@ function Harness() {
 export default function ContractHarness() {
   return (
     <VegaAppearanceProvider value="light">
-      <Harness />
+      {/* Menus, Select and the overlays present their panels through OverlayHost, as the catalog does. */}
+      <OverlayHost>
+        <Harness />
+      </OverlayHost>
     </VegaAppearanceProvider>
   )
 }

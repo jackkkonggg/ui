@@ -1,4 +1,5 @@
 import React, { useCallback, useRef, useState } from "react"
+import { overlayCloses } from "@jackkkonggg/vega-ui/overlay"
 import { Platform, Pressable, ScrollView, View } from "react-native"
 
 import { Action } from "./action"
@@ -65,6 +66,7 @@ export function Dialog({
           }
           placement={kind}
           side={side}
+          closeOnOutsidePress={overlayCloses(kind, "outside-press")}
           onDismiss={() => setOpen(false)}
         >
           <ScrollView
@@ -231,6 +233,9 @@ export function Drawer({
           preferredWidth={props.preferredWidth}
           panelStyle={panelStyle}
           drawerStops={drawerStops}
+          closeOnOutsidePress={overlayCloses("drawer", "outside-press", {
+            modal,
+          })}
           onDismiss={close}
         >
           {(showSwipeHandle ?? (!props.side || props.side === "bottom")) && (

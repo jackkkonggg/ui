@@ -9,6 +9,7 @@ import React, {
   useState,
 } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import { overlayCloses } from "@jackkkonggg/vega-ui/overlay"
 import {
   Animated,
   Keyboard,
@@ -255,6 +256,7 @@ export function Overlay({
   modal,
   panelStyle,
   trapFocus = false,
+  closeOnOutsidePress = true,
   returnFocus,
   onDismiss,
   children,
@@ -273,6 +275,8 @@ export function Overlay({
   modal?: boolean
   panelStyle?: StyleProp<ViewStyle>
   trapFocus?: boolean
+  /** Whether a press on the dim, or outside an anchored panel, dismisses it. An alert dialog's doesn't. */
+  closeOnOutsidePress?: boolean
   placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
   returnFocus: React.RefObject<View | null>
   onDismiss: () => void
@@ -304,6 +308,7 @@ export function Overlay({
       anchorOffsetY={anchorOffsetY}
       modal={modal}
       panelStyle={panelStyle}
+      closeOnOutsidePress={closeOnOutsidePress}
       onDismiss={onDismiss}
     >
       <React.Fragment key={mountId}>{children}</React.Fragment>
@@ -357,6 +362,7 @@ function LayerPanel({
   modal,
   panelStyle,
   host,
+  closeOnOutsidePress,
   onDismiss,
   children,
 }: {
@@ -375,10 +381,12 @@ function LayerPanel({
   panelStyle?: StyleProp<ViewStyle>
   placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
   host: React.RefObject<View | null>
+  closeOnOutsidePress: boolean
   onDismiss: () => void
   children: React.ReactNode
 }) {
   const palette = usePalette()
+  const outsidePress = closeOnOutsidePress ? onDismiss : undefined
   const window = useWindowDimensions()
   const anchored =
     (Platform.OS === "macos" || modal === false) && Boolean(anchor)
@@ -605,14 +613,14 @@ function LayerPanel({
         <DismissOutsideRegion
           region={place.region}
           bounds={place.bounds}
-          dismiss={onDismiss}
+          dismiss={outsidePress}
         />
       )}
       {modal !== false && (
         <Pressable
           accessible={false}
           focusable={false}
-          onPress={onDismiss}
+          onPress={outsidePress}
           style={[StyleSheet.absoluteFill, macCursor("default")]}
         >
           {!anchored && (
@@ -705,7 +713,7 @@ function DismissOutsideRegion({
 }: {
   region: Frame
   bounds: Frame
-  dismiss: () => void
+  dismiss?: () => void
 }) {
   const left = Math.max(0, region.x - bounds.x)
   const top = Math.max(0, region.y - bounds.y)
@@ -771,6 +779,7 @@ export function ConfirmationSheet({
       placement="dialog"
       preferredWidth={512}
       trapFocus
+      closeOnOutsidePress={overlayCloses("alert-dialog", "outside-press")}
       returnFocus={returnFocus}
       onDismiss={dismiss}
     >

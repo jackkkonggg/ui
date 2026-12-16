@@ -12,6 +12,7 @@
   "exports": {
     "./activation": "./src/activation/index.ts",
     "./alert": "./src/alert/index.ts",
+    "./alert-dialog": "./src/alert-dialog/index.ts",
     "./aspect-ratio": "./src/aspect-ratio/index.ts",
     "./avatar": "./src/avatar/index.ts",
     "./badge": "./src/badge/index.ts",
@@ -25,8 +26,11 @@
     "./command": "./src/command/index.ts",
     "./command/contract-cases": "./src/command/command-contract-cases.ts",
     "./conformance": "./src/conformance.ts",
+    "./dialog": "./src/dialog/index.ts",
+    "./drawer": "./src/drawer/index.ts",
     "./empty": "./src/empty/index.ts",
     "./field": "./src/field/index.ts",
+    "./hover-card": "./src/hover-card/index.ts",
     "./input": "./src/input/index.ts",
     "./item": "./src/item/index.ts",
     "./kbd": "./src/kbd/index.ts",
@@ -34,7 +38,10 @@
     "./listbox": "./src/listbox/index.ts",
     "./menu": "./src/menu/index.ts",
     "./menu/contract-cases": "./src/menu/menu-contract-cases.ts",
+    "./overlay": "./src/overlay/index.ts",
+    "./overlay/contract-cases": "./src/overlay/overlay-contract-cases.ts",
     "./pagination": "./src/pagination/index.ts",
+    "./popover": "./src/popover/index.ts",
     "./progress": "./src/progress/index.ts",
     "./radio-group": "./src/radio-group/index.ts",
     "./radio-group/contract-cases": "./src/radio-group/radio-group-contract-cases.ts",
@@ -42,6 +49,7 @@
     "./select": "./src/select/index.ts",
     "./select/contract-cases": "./src/select/select-contract-cases.ts",
     "./separator": "./src/separator/index.ts",
+    "./sheet": "./src/sheet/index.ts",
     "./spinner": "./src/spinner/index.ts",
     "./switch": "./src/switch/index.ts",
     "./switch/contract-cases": "./src/switch/switch-contract-cases.ts",
@@ -50,7 +58,8 @@
     "./toggle": "./src/toggle/index.ts",
     "./toggle-group": "./src/toggle-group/index.ts",
     "./toggle-group/contract-cases": "./src/toggle-group/toggle-group-contract-cases.ts",
-    "./toggle/contract-cases": "./src/toggle/toggle-contract-cases.ts"
+    "./toggle/contract-cases": "./src/toggle/toggle-contract-cases.ts",
+    "./tooltip": "./src/tooltip/index.ts"
   },
   "files": [
     "src",

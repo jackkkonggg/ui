@@ -18,13 +18,7 @@ export function HoverSides({ tooltip = false }: { tooltip?: boolean }) {
             hint="Add to library"
           />
         ) : (
-          <V.HoverCard
-            key={side}
-            side={side}
-            label={label}
-            framed
-            openDelay={100}
-          >
+          <V.HoverCard key={side} side={side} label={label} framed delay={100}>
             <V.Text type="label">Hover Card</V.Text>
             <V.Text type="body-sm">
               This hover card appears on the {side} side of the trigger.
@@ -37,7 +31,7 @@ export function HoverSides({ tooltip = false }: { tooltip?: boolean }) {
 }
 export function HoverBasic() {
   return (
-    <V.HoverCard label="Hover Here" openDelay={10}>
+    <V.HoverCard label="Hover Here" delay={10}>
       <V.Text type="label-strong">@nextjs</V.Text>
       <V.Text type="body-sm">
         The React Framework – created and maintained by @vercel.

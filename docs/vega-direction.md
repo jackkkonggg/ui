@@ -211,12 +211,18 @@ first three close gaps Vega needs now.
   - On web they wrap ui-sdk's select, combobox and command.
   - Native Select, Combobox and Command follow the models on macOS; they still take data props (`options`, `actions`)
     where the contracts have compound parts.
+- **Dialog, Sheet, Drawer, AlertDialog, Popover, Tooltip and HoverCard.**
+  - One overlay model (`packages/vega-ui/src/overlay`) decides dismissal, focus, Tab and hover timing for all seven;
+    each has its own prop contract (`src/dialog`, `src/sheet` and the rest). See the pilot.
+  - On web they wrap ui-sdk's dialog, alert dialog, drawer, popover, tooltip and hover card.
+  - Native AlertDialog, HoverCard and Tooltip take their dismissal and timing from the model; native still takes data
+    props (`trigger`, `title`, `label`) where the contracts have compound parts.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
   - Optional timed advance that pauses on hover and focus.
-- Everything else in the current inventory, one component at a time: button, dialog, popover, tooltip, tabs, switch,
-  checkbox, radio group, slider, calendar and date picker, table, toast, and the rest.
+- Everything else in the current inventory, one component at a time: button, tabs, switch, checkbox, radio group,
+  slider, calendar and date picker, table, toast, and the rest.
 
 ### New components
 
@@ -367,6 +373,30 @@ option: arrows, ends, pages and typeahead all skip it.
   - The arrows wrap; PageDown and PageUp move ten and stop at the ends; Home and End stay with the caret. Enter runs
     the highlighted command. Escape clears the search first, then leaves Escape to a dialog around the list.
 
+### Overlays
+
+Dialog, Sheet, Drawer, AlertDialog, Popover, Tooltip and HoverCard share one model (`src/overlay`): which ways of
+dismissing close each one, where focus goes on opening and closing, what Tab does inside, how long hover and focus
+wait, and which layer of a stack Escape or a press outside reaches. `overlay.contract.test.tsx` runs all 45 cases on
+the web registry components, plus the nested-dialog Escape order.
+
+|                       | Opens with focus on         | Tab                                                                             | Closes on                                           | Hover timing                                                     |
+| --------------------- | --------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
+| Dialog, Sheet, Drawer | the first focusable element | wraps inside                                                                    | Escape, a Close part, the backdrop                  |                                                                  |
+| AlertDialog           | its first answer (Cancel)   | wraps inside                                                                    | Escape, an answer; never the backdrop               |                                                                  |
+| Popover               | the first focusable element | Shift+Tab from the first returns to the trigger; past the end leaves and closes | Escape, the trigger, a press outside, focus leaving |                                                                  |
+| Tooltip               | nothing; focus stays        |                                                                                 | Escape, the pointer leaving, focus leaving          | opens at once on hover or focus; closes at once                  |
+| HoverCard             | nothing; focus stays        | from the trigger into the card; past its end leaves and closes                  | Escape, the pointer leaving, focus leaving          | 600 ms on hover or focus; closes 300 ms after the pointer leaves |
+
+- Escape, a Close part, the trigger and the backdrop send focus back to the trigger. Focus leaving, or a press that
+  lands on something focusable outside, leaves it there.
+- `dismissible={false}` stops Escape and the backdrop; Close parts and triggers still close. A non-modal dialog
+  (`modal={false}`) lets focus leave and stays open on a press outside.
+- In a stack, Escape and a press outside reach only the topmost layer, so a nested dialog closes back to its parent
+  with focus on the trigger that opened it; closing a layer closes the layers opened from it.
+- A tooltip opened while another is open, or within 400 ms of one closing, skips its delay. The registry Tooltip's
+  delay is 0, so this matters only for callers that raise it.
+
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
@@ -419,6 +449,19 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
     focus; unverified.
   - Multiple selection with chips, Command pages and Select's multiple mode are outside the contracts.
   - The native Select tests haven't run yet.
+- **Overlays (rules 1, 2 and 5).**
+  - The contracts are web's compound parts; native overlays take `trigger`, `title`, `label` and `children` data props,
+    so they aren't type-checked against the contracts (decision 26), and have no `modal`, `dismissible` or controlled
+    `open` props yet.
+  - Native Dialog, Sheet, Drawer and Popover focus their own Close button on opening (decision 27), and Tab inside
+    them is AppKit's key-view loop, not the model's.
+  - The native harness plays 16 of the 45 cases: the AlertDialog cases, Escape and the backdrop for the dialogs and
+    Escape for the popover, and keyboard focus and Escape for Tooltip and HoverCard. `nativeOverlaySkip` in
+    `apps/native-catalog/src/contract-harness.tsx` gives the reason for each case it skips: hover timing XCUITest
+    can't hold, presses outside an anchored panel that native blocks, sub-100 ms boundaries, and decisions 27 and 29.
+  - Native has no tooltip warm-up; at the default delay of 0 nothing differs.
+  - The native overlay tests haven't run yet. The harness now mounts `OverlayHost`, which the menu and Select cases
+    also need.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
   test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
   right-to-left.
@@ -513,3 +556,22 @@ decision before more components follow.
     keys to the text caret; native now does too, and gains PageUp and PageDown.
 25. **Select typeahead on the closed trigger.** Web changes the value without opening, and native now does too. An
     AppKit pop-up button opens its menu instead; the alternative is to open on the first letter.
+26. **Overlay parts.** The overlay contracts (`packages/vega-ui/src/{dialog,sheet,drawer,alert-dialog,popover,tooltip,
+    hover-card}`) are web's compound parts. Native takes data props (`trigger`, `title`, `description`, `children`, or
+    `label` and `hint`), as with menus and option lists (decisions 13 and 19).
+27. **Where focus starts in a native dialog.** Web focuses the first focusable element inside; native Dialog, Sheet,
+    Drawer and Popover focus the Close button they add at the end, and nothing when `children` is a function. Left
+    unchanged: React Native has no focus scope to find the first focusable child. The alternative is an `initialFocus`
+    ref prop on the native hosts.
+28. **A press on an alert dialog's backdrop.** Native cancelled the dialog; web does nothing. Native now does nothing,
+    from the model, through a new `closeOnOutsidePress` prop on the native `Overlay`. Escape still cancels, as on web.
+29. **Popover focus and modality.** Web's popover is non-modal: Tab past the end closes it, Shift+Tab from the first
+    element returns to the trigger, and a press outside lands on the page. Native traps focus and blocks the page
+    behind it on macOS, and presents a modal sheet on iPhone. Left unchanged until it can be tried on a Mac; the
+    alternative is a non-modal macOS popover.
+30. **Hover timing.** Native HoverCard opened at once on hover and focus and closed 100 ms after the pointer left, and
+    Tooltip did the same. Both now take web's timing from the model: a card waits 600 ms on hover or focus and stays
+    300 ms; a tooltip opens and closes at once. Native's `openDelay` prop became `delay`, as on web, and its callers
+    moved.
+31. **Pressing a hover card's trigger.** Native pins the card open on press, since touch has no hover; on web the
+    trigger is a link and pressing it navigates. Kept as native's touch presentation.

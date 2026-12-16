@@ -3,7 +3,8 @@ import XCTest
 #if os(macOS)
 /// Replays every case in the vega-ui keyboard case tables against the native hosts: roving cases for Tabs, RadioGroup
 /// and ToggleGroup, activation cases for Checkbox, Switch and Toggle, menu cases for DropdownMenu and Menubar, and
-/// Select cases for Select. The app's contract harness
+/// Select cases for Select, and the overlay cases the native hosts can play (the harness's `nativeOverlaySkip` says why
+/// the rest can't). The app's contract harness
 /// (`src/contract-harness.tsx`) mounts one case at a time and publishes it as JSON, so these tests read the same tables
 /// the web host and the model run.
 final class ContractHarnessUITests: XCTestCase {
@@ -43,6 +44,87 @@ final class ContractHarnessUITests: XCTestCase {
     func testToggleMeetsSharedKeyboardCases() { replayActivation("toggle") }
     func testMenusMeetSharedKeyboardCases() { replayMenu() }
     func testSelectMeetsSharedKeyboardCases() { replaySelect() }
+    func testOverlaysMeetSharedCases() { replayOverlay() }
+
+    private struct OverlayCase: Decodable {
+        let component: String
+        let index: Int
+        let count: Int
+        let name: String
+        let kind: String
+        let keys: [String]
+        let open: Bool
+        let focused: String
+        let openProbe: String
+    }
+
+    private func mountedOverlay(_ index: Int) -> OverlayCase? {
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            if let c = try? JSONDecoder().decode(OverlayCase.self, from: Data(element("harness-case").label.utf8)),
+                c.component == "overlay", c.index == index
+            {
+                return c
+            }
+            usleep(100_000)
+        } while Date() < deadline
+        return nil
+    }
+
+    /// A button with this label, or any element with it when the control isn't a button (a hover trigger).
+    private func overlayControl(_ label: String) -> XCUIElement {
+        let button = app.buttons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+        return button.exists ? button : labelled(label)
+    }
+
+    private func overlaySettled(_ c: OverlayCase) -> Bool {
+        labelled(c.openProbe).exists == c.open && (c.focused.isEmpty || focused(overlayControl(c.focused)))
+    }
+
+    private func replayOverlay() {
+        element("harness-overlay").click()
+        guard let first = mountedOverlay(0) else { return XCTFail("The harness did not switch to overlays") }
+        for index in 0..<first.count {
+            if index > 0 { element("harness-next").click() }
+            guard let c = mountedOverlay(index) else {
+                XCTFail("The harness did not mount overlay case \(index)")
+                continue
+            }
+            // Every case starts with focus on the button before the trigger, so "focus-trigger" is one Tab away.
+            element("harness-before").click()
+            for key in c.keys {
+                switch key {
+                case "trigger-press":
+                    overlayControl("trigger").click()
+                case "close-press":
+                    overlayControl("action").click()
+                case "backdrop-press":
+                    // The dim covers the window; its top-left stays clear of centred, side and bottom panels.
+                    app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.05, dy: 0.15)).click()
+                case "focus-trigger", "Tab":
+                    app.typeKey(.tab, modifierFlags: [])
+                case "Shift+Tab":
+                    app.typeKey(.tab, modifierFlags: .shift)
+                case "Escape":
+                    app.typeKey(.escape, modifierFlags: [])
+                default:
+                    if key.hasPrefix("wait:"), let ms = UInt32(key.dropFirst(5)) {
+                        usleep(ms * 1000)
+                    } else {
+                        XCTFail("\(c.name): unknown step \(key)")
+                    }
+                }
+                usleep(150_000)
+            }
+            let deadline = Date().addingTimeInterval(2)
+            while !overlaySettled(c) && Date() < deadline { usleep(100_000) }
+            XCTAssertEqual(labelled(c.openProbe).exists, c.open, "\(c.name): open")
+            if !c.focused.isEmpty {
+                XCTAssertTrue(focused(overlayControl(c.focused)), "\(c.name): focus on \(c.focused)")
+            }
+            if labelled(c.openProbe).exists { app.typeKey(.escape, modifierFlags: []) }
+        }
+    }
 
     private struct SelectCase: Decodable {
         let component: String
