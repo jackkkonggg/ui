@@ -124,3 +124,23 @@ describe("web Carousel meets the Carousel keyboard contract", () => {
     )
   })
 })
+
+describe("web Carousel shows slidesPerView slides at once", () => {
+  it("gives each item that share of the viewport", async () => {
+    const host = await mountOnWeb(
+      <Carousel slidesPerView={3} aria-label="carousel">
+        <CarouselContent>
+          <CarouselItem>one</CarouselItem>
+          <CarouselItem>two</CarouselItem>
+        </CarouselContent>
+      </Carousel>
+    )
+    const items = host.querySelectorAll<HTMLElement>(
+      '[data-slot="carousel-item"]'
+    )
+    expect([...items].map((item) => item.style.flexBasis)).toEqual([
+      "33.333333333333336%",
+      "33.333333333333336%",
+    ])
+  })
+})

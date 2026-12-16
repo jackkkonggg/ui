@@ -189,14 +189,18 @@ function SplitPanels({ vertical = false }: { vertical?: boolean }) {
   )
   return (
     <DemoFrame width={384}>
-      <V.Resizable
+      <V.ResizablePanelGroup
         orientation={vertical ? "vertical" : "horizontal"}
-        withHandle={!vertical}
-        initialSize={25}
         style={{ height: 200 }}
-        first={center(vertical ? "Header" : "Sidebar")}
-        second={center("Content")}
-      />
+      >
+        <V.ResizablePanel defaultSize={25}>
+          {center(vertical ? "Header" : "Sidebar")}
+        </V.ResizablePanel>
+        <V.ResizableHandle withHandle={!vertical} />
+        <V.ResizablePanel defaultSize={75}>
+          {center("Content")}
+        </V.ResizablePanel>
+      </V.ResizablePanelGroup>
     </DemoFrame>
   )
 }
@@ -443,45 +447,49 @@ function SlideCarousel({ kind }: { kind: CarouselKind }) {
         gap={kind === "spacing" || vertical ? 12 : multi ? 24 : auto ? 8 : 2}
         orientation={vertical ? "vertical" : "horizontal"}
         slidesPerView={vertical ? 2 : multi ? (width >= 1024 ? 3 : 2) : 1}
-        slides={[1, 2, 3, 4, 5].map((i) => ({
-          id: String(i),
-          content: (
-            <View
-              style={{
-                paddingVertical: vertical ? 0 : 24,
-                flex: vertical ? 1 : undefined,
-                width: "100%",
-                alignItems: "center",
-                justifyContent: "center",
-                borderRadius: radii.lg,
-                borderColor: p.border,
-                borderWidth: 1,
-                backgroundColor: p.card,
-              }}
-            >
+      >
+        <V.CarouselContent>
+          {[1, 2, 3, 4, 5].map((i) => (
+            <V.CarouselItem key={i}>
               <View
                 style={{
+                  paddingVertical: vertical ? 0 : 24,
+                  flex: vertical ? 1 : undefined,
                   width: "100%",
-                  aspectRatio: vertical ? undefined : 1,
                   alignItems: "center",
                   justifyContent: "center",
+                  borderRadius: radii.lg,
+                  borderColor: p.border,
+                  borderWidth: 1,
+                  backgroundColor: p.card,
                 }}
               >
-                <V.Text
-                  type="heading"
+                <View
                   style={{
-                    fontSize: font,
-                    lineHeight: font + 6,
-                    fontWeight: "600",
+                    width: "100%",
+                    aspectRatio: vertical ? undefined : 1,
+                    alignItems: "center",
+                    justifyContent: "center",
                   }}
                 >
-                  {i}
-                </V.Text>
+                  <V.Text
+                    type="heading"
+                    style={{
+                      fontSize: font,
+                      lineHeight: font + 6,
+                      fontWeight: "600",
+                    }}
+                  >
+                    {i}
+                  </V.Text>
+                </View>
               </View>
-            </View>
-          ),
-        }))}
-      />
+            </V.CarouselItem>
+          ))}
+        </V.CarouselContent>
+        <V.CarouselPrevious />
+        <V.CarouselNext />
+      </V.Carousel>
       {kind === "api" && (
         <View style={{ alignItems: "center" }}>
           <Hint>Slide {page} of 5</Hint>

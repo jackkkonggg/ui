@@ -1,10 +1,4 @@
 import React, { useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
-import {
-  panelConstraints,
-  resizableKey,
-  resizableKeys,
-} from "@jackkkonggg/vega-ui/resizable"
 import {
   moveThumb,
   normalizeSliderValues,
@@ -15,82 +9,21 @@ import {
   type SliderProps as SliderContract,
   type SliderValue,
 } from "@jackkkonggg/vega-ui/slider"
-import { clamp, scrubTo, stepValue } from "@ui-sdk/core/number"
 import {
   Animated,
   Easing,
   Platform,
   View,
   type GestureResponderEvent,
-  type ViewStyle,
 } from "react-native"
 
 import { useDirection } from "./direction"
 import { useFieldControl } from "./field"
-import {
-  focusControl,
-  hoverEvents,
-  macCursor,
-  macFocusOutline,
-  vegaFocusProps,
-} from "./focus"
+import { focusControl, hoverEvents, macCursor, vegaFocusProps } from "./focus"
 import { usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
 
-type RangeProps = {
-  label: string
-  value: number
-  onValueChange: (n: number) => void
-  min?: number
-  max?: number
-  step?: number
-  disabled?: boolean
-}
-function useRange({
-  label,
-  value,
-  onValueChange,
-  min = 0,
-  max = 100,
-  step = 1,
-  disabled,
-}: RangeProps) {
-  const range = { min, max: Math.max(min, max), step: step > 0 ? step : 1 },
-    now = clamp(value, range.min, range.max)
-  const update = (n: number) => {
-    if (!disabled) onValueChange(scrubTo(n, range).value)
-  }
-  const move = (dir: number) => update(stepValue(now, dir, range))
-  return {
-    now,
-    range,
-    update,
-    props: {
-      ...vegaFocusProps,
-      focusable: !disabled,
-      accessible: true,
-      accessibilityRole: "adjustable" as const,
-      accessibilityLabel: label,
-      accessibilityState: { disabled: !!disabled },
-      accessibilityValue: { min, max: range.max, now },
-      accessibilityActions: [{ name: "increment" }, { name: "decrement" }],
-      onAccessibilityAction: (e: { nativeEvent: { actionName: string } }) => {
-        if (e.nativeEvent.actionName === "increment") move(1)
-        if (e.nativeEvent.actionName === "decrement") move(-1)
-      },
-      ...keyboardProps(
-        ["ArrowLeft", "ArrowRight", "ArrowDown", "ArrowUp", "Home", "End"],
-        (key) =>
-          key === "Home"
-            ? update(min)
-            : key === "End"
-              ? update(max)
-              : move(key === "ArrowLeft" || key === "ArrowDown" ? -1 : 1)
-      ),
-    },
-  }
-}
 /**
  * The shared Slider contract, plus native extras: `height` sizes a vertical slider. A visible label composes around it
  * in a `Field`, which names its thumbs, as on web.
@@ -412,157 +345,6 @@ export function Slider<Value extends SliderValue = number>(
             onKeyCommit={commitKey}
           />
         ))}
-      </View>
-    </View>
-  )
-}
-/** Native Resizable's two panels each keep between 15% and 85% of the group. */
-const resizablePanels = [
-  panelConstraints({ minSize: 15, maxSize: 85 }),
-  panelConstraints({ minSize: 15, maxSize: 85 }),
-]
-
-export function Resizable({
-  first,
-  orientation = "horizontal",
-  initialSize = 50,
-  withHandle = true,
-  style,
-  second,
-  "aria-label": label = "Resize panels",
-}: {
-  orientation?: "horizontal" | "vertical"
-  initialSize?: number
-  withHandle?: boolean
-  style?: ViewStyle
-  first: React.ReactNode
-  second: React.ReactNode
-  "aria-label"?: string
-}) {
-  const p = usePalette(),
-    [ratio, setRatio] = useState(() => clamp(initialSize, 15, 85)),
-    [width, size] = useState(0),
-    [focused, focus] = useState(false),
-    [hovered, setHovered] = useState(false),
-    [dragging, setDragging] = useState(false),
-    start = useRef({ x: 0, value: 50 })
-  const { props, update } = useRange({
-    label,
-    value: ratio,
-    onValueChange: setRatio,
-    min: 15,
-    max: 85,
-    step: 1,
-  })
-  const tint = useMotionValue(Number(hovered || dragging), motion.snap)
-  const backgroundColor = tint.interpolate({
-    inputRange: [0, 1],
-    outputRange: [p.border, p["muted-foreground"]],
-  })
-  const vertical = orientation === "vertical"
-  const direction = useDirection()
-  // Keys follow the shared Resizable model, as on web: arrows on the axis only, Shift for a large step, right-to-left
-  // swapping Left and Right, and Home and End to the first panel's limits.
-  const keys = keyboardProps(
-    [...resizableKeys(orientation)],
-    (key, shift) => {
-      const next = resizableKey(
-        [ratio, 100 - ratio],
-        resizablePanels,
-        0,
-        key,
-        {},
-        { orientation, direction, shift }
-      )
-      if (next) setRatio(next[0])
-    },
-    { withShift: ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"] }
-  )
-  return (
-    <View
-      onLayout={(e) =>
-        size(
-          vertical ? e.nativeEvent.layout.height : e.nativeEvent.layout.width
-        )
-      }
-      style={{
-        minHeight: 130,
-        flexDirection: vertical ? "column" : "row",
-        borderWidth: 1,
-        borderColor: p.border,
-        borderRadius: radii.md,
-        overflow: "hidden",
-        ...style,
-      }}
-    >
-      <View
-        style={{ flex: ratio, minWidth: 0, minHeight: 0, overflow: "hidden" }}
-      >
-        {first}
-      </View>
-      <Animated.View
-        {...props}
-        {...keys}
-        hitSlop={{ top: 6, left: 6, bottom: 6, right: 6 }}
-        onFocus={() => focus(true)}
-        onBlur={() => focus(false)}
-        {...hoverEvents(
-          () => setHovered(true),
-          () => setHovered(false)
-        )}
-        onResponderRelease={() => setDragging(false)}
-        onResponderTerminate={() => setDragging(false)}
-        onStartShouldSetResponder={() => true}
-        onResponderGrant={(e) => {
-          setDragging(true)
-          start.current = {
-            x: vertical ? e.nativeEvent.pageY : e.nativeEvent.pageX,
-            value: ratio,
-          }
-        }}
-        onResponderMove={(e) => {
-          if (width > 20)
-            update(
-              start.current.value +
-                (((vertical ? e.nativeEvent.pageY : e.nativeEvent.pageX) -
-                  start.current.x) *
-                  100) /
-                  (width - 1)
-            )
-        }}
-        style={[
-          {
-            ...macCursor(vertical ? "row-resize" : "col-resize"),
-            ...(vertical ? { height: 1 } : { width: 1 }),
-            zIndex: 1,
-            alignItems: "center",
-            justifyContent: "center",
-            backgroundColor,
-          },
-          macFocusOutline(focused, p.ring),
-        ]}
-      >
-        {withHandle && (
-          <Animated.View
-            pointerEvents="none"
-            style={{
-              width: vertical ? 24 : 4,
-              height: vertical ? 4 : 24,
-              borderRadius: 2,
-              backgroundColor,
-            }}
-          />
-        )}
-      </Animated.View>
-      <View
-        style={{
-          flex: 100 - ratio,
-          minWidth: 0,
-          minHeight: 0,
-          overflow: "hidden",
-        }}
-      >
-        {second}
       </View>
     </View>
   )

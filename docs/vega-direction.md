@@ -539,9 +539,9 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - The native Slider cases pass on macOS. The stacked-thumbs case is left out (`nativeSliderSkip`): a click lands on
     the top thumb, so it can't pick the case's thumb.
 - **Calendars, navigation menus, carousels and panels (rules 1, 2 and 5).**
-  - Native Calendar selects one date and takes `rtl`, `range` (drawn only) and an `unavailable` function; native
-    Carousel takes `slides`; native Resizable takes `first` and `second` with fixed 15–85% limits and no layout
-    callbacks. None is type-checked against its contract (decisions 39, 42 and 43).
+  - Native Calendar selects one date and takes `rtl`, `range` (drawn only) and an `unavailable` function, and isn't
+    type-checked against its contract (decision 39). Native Carousel and Resizable are the contracts' parts and pass
+    the conformance check (decisions 42 and 43).
   - The native harness replays the Calendar cases native can play; `nativeCalendarSkip` leaves out the multiple and
     range cases, `deselectable` and `readOnly`, and picking the selected date again (decision 40). It doesn't replay
     Carousel, whose keys go to the row rather than a focused control, or Resizable, which publishes no layout.
@@ -724,13 +724,14 @@ decision before more components follow.
     `value` naming the open panel. Native's is a row of links with one selected (`items`, `value`, `onValueChange`),
     closer to Tabs, or a `PanelMenu`. Left unchanged; the alternatives are to rebuild native on the contract with
     anchored panels, or to rename native's to say what it is.
-42. **Native Carousel's props.** The contract is web's compound parts with `defaultPage` and `aria-label`. Native takes
-    `slides`, `label` and a `slidesPerView` web sets with item widths. Its keys now follow the model: Home and End are
-    new, and right-to-left swaps the arrows.
-43. **Native Resizable's props.** The contract is web's compound parts with per-panel `minSize`, `maxSize` and
-    `collapsible`, layout callbacks and `step`/`largeStep`. Native takes `first`, `second` and `initialSize`, keeps
-    each panel between 15% and 85% and reports nothing. Its handle keys now follow the model, moving on the group's axis
-    only (it used to take every arrow) with Shift for a large step and right-to-left.
+42. **Native Carousel's props (done).** Native Carousel is web's compound parts (`CarouselContent`, `CarouselItem`,
+    `CarouselPrevious`, `CarouselNext`) with `page`/`defaultPage`, `loop` and `aria-label`, and passes the conformance
+    check. `slidesPerView` is now a contract prop: web gives each item that share of the viewport, and native sizes its
+    slides to it. Native keeps `gap` and a vertical carousel's `viewportHeight`, which web sets with classes.
+43. **Native Resizable's props (done).** Native Resizable is web's `ResizablePanelGroup`, `ResizablePanel` and
+    `ResizableHandle`, with any number of panels, per-panel `defaultSize`, `minSize`, `maxSize` and `collapsible`,
+    `layout`/`defaultLayout`, `onLayoutChange` and `onLayoutCommit`, and `step`/`largeStep`. Every change goes through
+    the shared model, so the fixed 15–85% limits are gone. A drag commits when the pointer lifts and a key on key-up.
 44. **Unavailable dates take focus on native.** Native disabled them, so the arrows could land on a date that couldn't
     take focus. They now take focus and refuse a press, as on web.
 45. **A click on the Select trigger just after typing.** On native, Space reaches the closed trigger as a press, so the

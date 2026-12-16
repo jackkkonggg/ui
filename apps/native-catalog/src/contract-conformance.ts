@@ -83,6 +83,7 @@ import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
 import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
+import type * as CarouselContract from "@jackkkonggg/vega-ui/carousel"
 import type { CheckboxProps } from "@jackkkonggg/vega-ui/checkbox"
 import type * as CollapsibleContract from "@jackkkonggg/vega-ui/collapsible"
 import type {
@@ -147,6 +148,7 @@ import type {
   RadioGroupItemProps,
   RadioGroupProps,
 } from "@jackkkonggg/vega-ui/radio-group"
+import type * as ResizableContract from "@jackkkonggg/vega-ui/resizable"
 import type {
   SelectContentProps,
   SelectGroupProps,
@@ -619,6 +621,57 @@ export type NativeDisclosuresMeetContracts = [
     Conforms<
       ComponentProps<typeof Native.InputOTPSeparator>,
       InputOTPContract.InputOTPSeparatorProps
+    >
+  >,
+]
+
+export type NativeLayoutsMeetContracts = [
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.Carousel>,
+      CarouselContract.CarouselProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.CarouselContent>,
+      CarouselContract.CarouselContentProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.CarouselItem>,
+      CarouselContract.CarouselItemProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.CarouselPrevious>,
+      CarouselContract.CarouselPreviousProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.CarouselNext>,
+      CarouselContract.CarouselNextProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ResizablePanelGroup>,
+      ResizableContract.ResizablePanelGroupProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ResizablePanel>,
+      ResizableContract.ResizablePanelProps
+    >
+  >,
+  Expect<
+    Conforms<
+      ComponentProps<typeof Native.ResizableHandle>,
+      ResizableContract.ResizableHandleProps
     >
   >,
 ]

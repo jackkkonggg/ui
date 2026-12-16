@@ -59,7 +59,11 @@ const composedPreviews = {
 
 for (const { slug } of pages) {
   const name =
-    { "input-otp": "InputOTP", typography: "Text" }[slug] ??
+    {
+      "input-otp": "InputOTP",
+      resizable: "ResizablePanelGroup",
+      typography: "Text",
+    }[slug] ??
     slug
       .split("-")
       .map((w) => w[0].toUpperCase() + w.slice(1))

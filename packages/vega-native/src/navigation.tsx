@@ -1,20 +1,16 @@
-import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
+import React, { useLayoutEffect, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
-import { carouselKey, carouselKeys } from "@jackkkonggg/vega-ui/carousel"
-import { clamp, wrap } from "@ui-sdk/core/number"
-import { Animated, I18nManager, Platform, ScrollView, View } from "react-native"
+import { Animated, I18nManager, View } from "react-native"
 
 import { Action } from "./action"
 import type { Choice } from "./choices"
 import { Button } from "./controls"
-import { useDirection } from "./direction"
 import {
   DropdownMenu,
   DropdownMenuContent,
   DropdownMenuTrigger,
 } from "./dropdown-menu"
 import { Icon, Text, usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
 import { motion, useReducedMotion } from "./motion"
 import { OverlayBackground } from "./overlay-background"
 import { PanelMenu, type PanelMenuProps } from "./panel-menu"
@@ -179,165 +175,6 @@ export function Pagination({
           <Icon name="caret-right" size={16} />
         </Button>
       )}
-    </View>
-  )
-}
-export function Carousel({
-  slides,
-  loop = false,
-  "aria-label": label = "Slides",
-  page,
-  onPageChange,
-  orientation = "horizontal",
-  slidesPerView = 1,
-  gap = 4,
-  viewportHeight = 270,
-}: {
-  slides: readonly { id: string; content: React.ReactNode }[]
-  loop?: boolean
-  "aria-label"?: string
-  page?: number
-  onPageChange?: (page: number) => void
-  orientation?: "horizontal" | "vertical"
-  slidesPerView?: number
-  gap?: number
-  viewportHeight?: number
-}) {
-  const [local, setLocal] = useState(1),
-    [width, resize] = useState(0)
-  const ref = useRef<ScrollView>(null),
-    reduce = useReducedMotion()
-  const direction = useDirection()
-  const vertical = orientation === "vertical"
-  const visible = clamp(
-    Math.floor(slidesPerView),
-    1,
-    Math.max(1, slides.length)
-  )
-  const end = Math.max(1, slides.length - visible + 1)
-  const current = clamp(page ?? local, 1, end)
-  const extent = (vertical ? viewportHeight : width) / visible
-  const previous = useRef({ extent: 0, vertical })
-  const settle = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
-  useEffect(() => () => clearTimeout(settle.current), [])
-  useEffect(() => {
-    if (!extent) return
-    const offset = (current - 1) * extent
-    const animated =
-      previous.current.extent === extent &&
-      previous.current.vertical === vertical &&
-      !reduce
-    clearTimeout(settle.current)
-    previous.current = { extent, vertical }
-    ref.current?.scrollTo(
-      vertical ? { y: offset, animated } : { x: offset, animated }
-    )
-  }, [current, extent, vertical, reduce])
-  function move(next: number) {
-    const n = loop ? wrap(next, 1, end + 1) : clamp(next, 1, end)
-    if (n === current) return
-    setLocal(n)
-    onPageChange?.(n)
-  }
-  function sync(offset: { x: number; y: number }) {
-    clearTimeout(settle.current)
-    if (extent)
-      move(
-        clamp(1 + Math.round((vertical ? offset.y : offset.x) / extent), 1, end)
-      )
-  }
-  if (!slides.length) return null
-  return (
-    <View
-      accessibilityLabel={label}
-      style={{
-        flexDirection: vertical ? "column" : "row",
-        alignItems: "center",
-        gap: 16,
-      }}
-      {...keyboardProps([...carouselKeys(orientation)], (key) => {
-        // Keys follow the shared Carousel model, as on web: Home and End jump, and the arrows follow reading direction.
-        const next = carouselKey(current, key, {
-          count: end,
-          loop,
-          orientation,
-          direction,
-        })
-        if (next !== undefined) move(next)
-      })}
-    >
-      <Button
-        size="icon-sm"
-        variant="outline"
-        style={{ borderRadius: 16, alignSelf: "center" }}
-        aria-label="Previous slide"
-        disabled={end === 1 || (!loop && current === 1)}
-        onClick={() => move(current - 1)}
-      >
-        <Icon name={vertical ? "caret-up" : "caret-left"} />
-      </Button>
-      <View
-        style={
-          vertical
-            ? { width: "100%", height: viewportHeight }
-            : { flex: 1, minWidth: 0 }
-        }
-        onLayout={(e) => resize(e.nativeEvent.layout.width)}
-      >
-        {width > 0 && (
-          <ScrollView
-            ref={ref}
-            horizontal={!vertical}
-            snapToInterval={extent}
-            decelerationRate="fast"
-            showsHorizontalScrollIndicator={false}
-            showsVerticalScrollIndicator={false}
-            scrollEventThrottle={32}
-            onScroll={
-              Platform.OS === "macos"
-                ? (e) => {
-                    const offset = { ...e.nativeEvent.contentOffset }
-                    clearTimeout(settle.current)
-                    settle.current = setTimeout(() => sync(offset), 120)
-                  }
-                : undefined
-            }
-            onMomentumScrollEnd={(e) => sync(e.nativeEvent.contentOffset)}
-            onScrollEndDrag={(e) => {
-              if (
-                !(vertical
-                  ? e.nativeEvent.velocity?.y
-                  : e.nativeEvent.velocity?.x)
-              )
-                sync(e.nativeEvent.contentOffset)
-            }}
-          >
-            {slides.map((slide) => (
-              <View
-                key={slide.id}
-                style={{
-                  width: vertical ? width : extent,
-                  height: vertical ? extent : undefined,
-                  padding: gap / 2,
-                  justifyContent: "center",
-                }}
-              >
-                {slide.content}
-              </View>
-            ))}
-          </ScrollView>
-        )}
-      </View>
-      <Button
-        size="icon-sm"
-        variant="outline"
-        style={{ borderRadius: 16, alignSelf: "center" }}
-        aria-label="Next slide"
-        disabled={end === 1 || (!loop && current === end)}
-        onClick={() => move(current + 1)}
-      >
-        <Icon name={vertical ? "caret-down" : "caret-right"} />
-      </Button>
     </View>
   )
 }

@@ -17,6 +17,8 @@ export type CarouselProps = {
   orientation?: CarouselOrientation
   /** Next on the last page goes to the first, and Previous on the first to the last. */
   loop?: boolean
+  /** How many slides show at once. The last page is the one that shows the last slide. @defaultValue 1 */
+  slidesPerView?: number
   /** Names the carousel for assistive technology. */
   "aria-label"?: string
   children?: React.ReactNode

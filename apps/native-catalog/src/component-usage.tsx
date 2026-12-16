@@ -103,13 +103,18 @@ export function CardUsage() {
 }
 export function CarouselUsage() {
   return (
-    <V.Carousel
-      aria-label="Gallery"
-      slides={["First", "Second"].map((title) => ({
-        id: title,
-        content: <V.Text>{title}</V.Text>,
-      }))}
-    />
+    <V.Carousel aria-label="Gallery">
+      <V.CarouselContent>
+        <V.CarouselItem>
+          <V.Text>First</V.Text>
+        </V.CarouselItem>
+        <V.CarouselItem>
+          <V.Text>Second</V.Text>
+        </V.CarouselItem>
+      </V.CarouselContent>
+      <V.CarouselPrevious />
+      <V.CarouselNext />
+    </V.Carousel>
   )
 }
 export function ChartUsage() {
@@ -427,12 +432,17 @@ export function RadioGroupUsage() {
     </V.RadioGroup>
   )
 }
-export function ResizableUsage() {
+export function ResizablePanelGroupUsage() {
   return (
-    <V.Resizable
-      first={<V.Text>Inbox</V.Text>}
-      second={<V.Text>Message</V.Text>}
-    />
+    <V.ResizablePanelGroup>
+      <V.ResizablePanel defaultSize={30} minSize={20}>
+        <V.Text>Inbox</V.Text>
+      </V.ResizablePanel>
+      <V.ResizableHandle withHandle />
+      <V.ResizablePanel>
+        <V.Text>Message</V.Text>
+      </V.ResizablePanel>
+    </V.ResizablePanelGroup>
   )
 }
 export function ScrollAreaUsage() {

@@ -10,11 +10,13 @@ import { Button } from "@/registry/bases/ui-sdk/ui/button"
 type CarouselLayout = {
   orientation: CarouselPrimitive.CarouselOrientation
   align: CarouselPrimitive.CarouselAlign
+  slidesPerView: number
 }
 
 const CarouselLayoutContext = React.createContext<CarouselLayout>({
   orientation: "horizontal",
   align: "start",
+  slidesPerView: 1,
 })
 
 // UI SDK snaps each slide's own box, padding included, so the gutter goes on
@@ -35,12 +37,16 @@ const carouselGutters = {
 function Carousel({
   orientation = "horizontal",
   align = "start",
+  slidesPerView = 1,
   className,
   ...props
-}: React.ComponentProps<typeof CarouselPrimitive.Carousel>) {
+}: React.ComponentProps<typeof CarouselPrimitive.Carousel> & {
+  /** How many slides show at once; each item takes that share of the viewport. */
+  slidesPerView?: number
+}) {
   const layout = React.useMemo(
-    () => ({ orientation, align }),
-    [orientation, align]
+    () => ({ orientation, align, slidesPerView }),
+    [orientation, align, slidesPerView]
   )
 
   return (
@@ -77,9 +83,12 @@ function CarouselContent({
 
 function CarouselItem({
   className,
+  style,
   ...props
 }: React.ComponentProps<typeof CarouselPrimitive.CarouselItem>) {
-  const { orientation, align } = React.useContext(CarouselLayoutContext)
+  const { orientation, align, slidesPerView } = React.useContext(
+    CarouselLayoutContext
+  )
 
   return (
     <CarouselPrimitive.CarouselItem
@@ -88,6 +97,14 @@ function CarouselItem({
         carouselGutters[orientation][align][1],
         className
       )}
+      style={
+        slidesPerView > 1
+          ? (state) => ({
+              flexBasis: `${100 / slidesPerView}%`,
+              ...(typeof style === "function" ? style(state) : style),
+            })
+          : style
+      }
       {...props}
     />
   )

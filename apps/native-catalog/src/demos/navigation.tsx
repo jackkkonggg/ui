@@ -68,19 +68,24 @@ export function Panels() {
   )
   return (
     <DemoFrame width={384}>
-      <V.Resizable
-        style={{ height: 240 }}
-        first={center("One")}
-        second={
-          <V.Resizable
-            style={{ flex: 1, borderWidth: 0 }}
+      <V.ResizablePanelGroup style={{ height: 240 }}>
+        <V.ResizablePanel defaultSize={50}>{center("One")}</V.ResizablePanel>
+        <V.ResizableHandle withHandle />
+        <V.ResizablePanel defaultSize={50}>
+          <V.ResizablePanelGroup
             orientation="vertical"
-            initialSize={25}
-            first={center("Two")}
-            second={center("Three")}
-          />
-        }
-      />
+            style={{ flex: 1, borderWidth: 0 }}
+          >
+            <V.ResizablePanel defaultSize={25}>
+              {center("Two")}
+            </V.ResizablePanel>
+            <V.ResizableHandle withHandle />
+            <V.ResizablePanel defaultSize={75}>
+              {center("Three")}
+            </V.ResizablePanel>
+          </V.ResizablePanelGroup>
+        </V.ResizablePanel>
+      </V.ResizablePanelGroup>
     </DemoFrame>
   )
 }
@@ -335,37 +340,41 @@ export function BreadcrumbDemo() {
 export function CarouselDemo() {
   return (
     <DemoFrame width={416}>
-      <V.Carousel
-        gap={8}
-        aria-label="Numbered slides"
-        slides={Array.from({ length: 5 }, (_, i) => ({
-          id: String(i + 1),
-          content: (
-            <V.Card
-              style={{
-                borderWidth: 0,
-                alignItems: "center",
-                justifyContent: "center",
-                paddingVertical: 24,
-                paddingHorizontal: 0,
-              }}
-            >
-              <View
+      <V.Carousel gap={8} aria-label="Numbered slides">
+        <V.CarouselContent>
+          {Array.from({ length: 5 }, (_, i) => (
+            <V.CarouselItem key={i}>
+              <V.Card
                 style={{
-                  width: "100%",
-                  aspectRatio: 1,
+                  borderWidth: 0,
                   alignItems: "center",
                   justifyContent: "center",
+                  paddingVertical: 24,
+                  paddingHorizontal: 0,
                 }}
               >
-                <V.Text type="heading" style={{ fontSize: 36, lineHeight: 40 }}>
-                  {i + 1}
-                </V.Text>
-              </View>
-            </V.Card>
-          ),
-        }))}
-      />
+                <View
+                  style={{
+                    width: "100%",
+                    aspectRatio: 1,
+                    alignItems: "center",
+                    justifyContent: "center",
+                  }}
+                >
+                  <V.Text
+                    type="heading"
+                    style={{ fontSize: 36, lineHeight: 40 }}
+                  >
+                    {i + 1}
+                  </V.Text>
+                </View>
+              </V.Card>
+            </V.CarouselItem>
+          ))}
+        </V.CarouselContent>
+        <V.CarouselPrevious />
+        <V.CarouselNext />
+      </V.Carousel>
     </DemoFrame>
   )
 }

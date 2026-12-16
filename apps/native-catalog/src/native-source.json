@@ -210,8 +210,8 @@
         "demos/layout.tsx#DemoFrame"
       ],
       "usage": {
-        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function CarouselUsage() {\n  return (\n    <V.Carousel\n      aria-label=\"Gallery\"\n      slides={[\"First\", \"Second\"].map((title) => ({\n        id: title,\n        content: <V.Text>{title}</V.Text>,\n      }))}\n    />\n  )\n}",
-        "runs": "7a2c2a3b5a26d\n\n16a13e4b\n2b6a2b\n5b10c\n6b10e1a9d\n6b6e1a2b7d2b8d2b3e2b5f2b2a3b\n18b\n18b6c10b6c2b\n10b\n6b\n3b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function CarouselUsage() {\n  return (\n    <V.Carousel aria-label=\"Gallery\">\n      <V.CarouselContent>\n        <V.CarouselItem>\n          <V.Text>First</V.Text>\n        </V.CarouselItem>\n        <V.CarouselItem>\n          <V.Text>Second</V.Text>\n        </V.CarouselItem>\n      </V.CarouselContent>\n      <V.CarouselPrevious />\n      <V.CarouselNext />\n    </V.Carousel>\n  )\n}",
+        "runs": "7a2c2a3b5a26d\n\n16a13e4b\n2b6a2b\n5b11c10e1a9d1b\n7b17c1b\n9b14c1b\n11b6c8b6c1b\n10b14c1b\n9b14c1b\n11b6c9b6c1b\n10b14c1b\n8b17c1b\n7b18c3b\n7b14c3b\n6b10c1b\n3b\n1b"
       }
     },
     "chart": {
@@ -589,14 +589,14 @@
       }
     },
     "resizable": {
-      "name": "Resizable",
+      "name": "ResizablePanelGroup",
       "files": [
         "resizable",
         "demos/layout.tsx#DemoFrame"
       ],
       "usage": {
-        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function ResizableUsage() {\n  return (\n    <V.Resizable\n      first={<V.Text>Inbox</V.Text>}\n      second={<V.Text>Message</V.Text>}\n    />\n  )\n}",
-        "runs": "7a2c2a3b5a26d\n\n16a14e4b\n2b6a2b\n5b11c\n6b5e1a2b6c8b6c2b\n6b6e1a2b6c10b6c2b\n6b\n3b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function ResizablePanelGroupUsage() {\n  return (\n    <V.ResizablePanelGroup>\n      <V.ResizablePanel defaultSize={30} minSize={20}>\n        <V.Text>Inbox</V.Text>\n      </V.ResizablePanel>\n      <V.ResizableHandle withHandle />\n      <V.ResizablePanel>\n        <V.Text>Message</V.Text>\n      </V.ResizablePanel>\n    </V.ResizablePanelGroup>\n  )\n}",
+        "runs": "7a2c2a3b5a26d\n\n16a24e4b\n2b6a2b\n5b21c1b\n7b17c11e1a1b2c2b7e1a1b2c2b\n9b6c8b6c1b\n8b16c1b\n7b18c10e3b\n7b16c1b\n9b6c10b6c1b\n8b16c1b\n6b21c1b\n3b\n1b"
       }
     },
     "scroll-area": {
@@ -920,8 +920,8 @@
     },
     "carousel": {
       "path": "demos/navigation.tsx",
-      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { View } from \"react-native\"\nimport { DemoFrame } from \"./layout\"\n\nexport function CarouselDemo() {\n  return (\n    <DemoFrame width={416}>\n      <V.Carousel\n        gap={8}\n        aria-label=\"Numbered slides\"\n        slides={Array.from({ length: 5 }, (_, i) => ({\n          id: String(i + 1),\n          content: (\n            <V.Card\n              style={{\n                borderWidth: 0,\n                alignItems: \"center\",\n                justifyContent: \"center\",\n                paddingVertical: 24,\n                paddingHorizontal: 0,\n              }}\n            >\n              <View\n                style={{\n                  width: \"100%\",\n                  aspectRatio: 1,\n                  alignItems: \"center\",\n                  justifyContent: \"center\",\n                }}\n              >\n                <V.Text type=\"heading\" style={{ fontSize: 36, lineHeight: 40 }}>\n                  {i + 1}\n                </V.Text>\n              </View>\n            </V.Card>\n          ),\n        }))}\n      />\n    </DemoFrame>\n  )\n}",
-      "runs": "7a2c2a3b5a26d\n6a10b5a14d\n6a15b5a10d\n\n16a12e4b\n2b6a2b\n5b10c5e1a1b3c2b\n7b10c\n8b3e1a1b1c1b\n8b10e1a17d\n8b6e1a7b4e11b1c5b1f2b1f2b2a3b\n14b6e3b2a1c2b\n10b7e3b\n13b6c\n14b5e1a2b\n29b1c1b\n28b8d1b\n32b8d1b\n33b2c1b\n35b1c1b\n16b\n13b\n15b4c\n16b5e1a2b\n25b6d1b\n31b1c1b\n30b8d1b\n34b8d1b\n18b\n15b\n17b7c4e1a10d5e1a13b2c14b2c4b\n21b2a1c1b\n18b6c1b\n16b4c1b\n14b6c1b\n12b\n12b\n8b\n6b9c1b\n3b\n1b"
+      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { View } from \"react-native\"\nimport { DemoFrame } from \"./layout\"\n\nexport function CarouselDemo() {\n  return (\n    <DemoFrame width={416}>\n      <V.Carousel gap={8} aria-label=\"Numbered slides\">\n        <V.CarouselContent>\n          {Array.from({ length: 5 }, (_, i) => (\n            <V.CarouselItem key={i}>\n              <V.Card\n                style={{\n                  borderWidth: 0,\n                  alignItems: \"center\",\n                  justifyContent: \"center\",\n                  paddingVertical: 24,\n                  paddingHorizontal: 0,\n                }}\n              >\n                <View\n                  style={{\n                    width: \"100%\",\n                    aspectRatio: 1,\n                    alignItems: \"center\",\n                    justifyContent: \"center\",\n                  }}\n                >\n                  <V.Text\n                    type=\"heading\"\n                    style={{ fontSize: 36, lineHeight: 40 }}\n                  >\n                    {i + 1}\n                  </V.Text>\n                </View>\n              </V.Card>\n            </V.CarouselItem>\n          ))}\n        </V.CarouselContent>\n        <V.CarouselPrevious />\n        <V.CarouselNext />\n      </V.Carousel>\n    </DemoFrame>\n  )\n}",
+      "runs": "7a2c2a3b5a26d\n6a10b5a14d\n6a15b5a10d\n\n16a12e4b\n2b6a2b\n5b10c5e1a1b3c2b\n7b11c3e1a1b1c2b10e1a17d1b\n9b17c1b\n17b4e11b1c5b1f2b1f2b2a2b\n13b15c3e1a4b\n15b6c\n16b5e1a2b\n31b1c1b\n30b8d1b\n34b8d1b\n35b2c1b\n37b1c1b\n18b\n15b\n17b4c\n18b5e1a2b\n27b6d1b\n33b1c1b\n32b8d1b\n36b8d1b\n20b\n17b\n19b6c\n20b4e1a9d\n20b5e1a13b2c14b2c3b\n19b\n23b2a1c1b\n20b6c1b\n18b4c1b\n16b6c1b\n14b14c1b\n13b\n10b17c1b\n9b18c3b\n9b14c3b\n8b10c1b\n6b9c1b\n3b\n1b"
     },
     "chart": {
       "path": "demos/chart.tsx",
@@ -1180,8 +1180,8 @@
     },
     "resizable": {
       "path": "demos/navigation.tsx",
-      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { useWindowDimensions, View } from \"react-native\"\nimport { DemoFrame } from \"./layout\"\n\nexport function Panels() {\n  const { width } = useWindowDimensions()\n  const center = (name: string) => (\n    <View\n      style={{\n        flex: 1,\n        maxHeight: name === \"One\" ? 200 : undefined,\n        alignItems: \"center\",\n        justifyContent: \"center\",\n      }}\n    >\n      <V.Text type=\"label-strong\" style={{ fontSize: width < 768 ? 18.9 : 15 }}>\n        {name}\n      </V.Text>\n    </View>\n  )\n  return (\n    <DemoFrame width={384}>\n      <V.Resizable\n        style={{ height: 240 }}\n        first={center(\"One\")}\n        second={\n          <V.Resizable\n            style={{ flex: 1, borderWidth: 0 }}\n            orientation=\"vertical\"\n            initialSize={25}\n            first={center(\"Two\")}\n            second={center(\"Three\")}\n          />\n        }\n      />\n    </DemoFrame>\n  )\n}",
-      "runs": "7a2c2a3b5a26d\n6a31b5a14d\n6a15b5a10d\n\n16a6e4b\n2b5a3b5c3b2a19e2b\n2b6a7e1a2b4f2a6c2b2a2b\n5b4c\n6b5e1a2b\n14b1c1b\n24b4a6d2a4c2a9c1b\n20b8d1b\n24b8d1b\n8b\n5b\n7b7c4e1a15d5e1a19b2a4c2a5c2a2c4b\n14b\n8b6c1b\n6b4c1b\n3b\n2b6a2b\n5b10c5e1a1b3c2b\n7b11c\n8b5e1a11b3c3b\n8b5e1a1b6e1b5d2b\n8b6e1a1b\n11b11c\n12b5e1a9b1c15b1c3b\n12b11e1a10d\n12b11e1a1b2c1b\n12b5e1a1b6e1b5d2b\n12b6e1a1b6e1b7d2b\n12b\n9b\n8b\n6b9c1b\n3b\n1b"
+      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { useWindowDimensions, View } from \"react-native\"\nimport { DemoFrame } from \"./layout\"\n\nexport function Panels() {\n  const { width } = useWindowDimensions()\n  const center = (name: string) => (\n    <View\n      style={{\n        flex: 1,\n        maxHeight: name === \"One\" ? 200 : undefined,\n        alignItems: \"center\",\n        justifyContent: \"center\",\n      }}\n    >\n      <V.Text type=\"label-strong\" style={{ fontSize: width < 768 ? 18.9 : 15 }}>\n        {name}\n      </V.Text>\n    </View>\n  )\n  return (\n    <DemoFrame width={384}>\n      <V.ResizablePanelGroup style={{ height: 240 }}>\n        <V.ResizablePanel defaultSize={50}>{center(\"One\")}</V.ResizablePanel>\n        <V.ResizableHandle withHandle />\n        <V.ResizablePanel defaultSize={50}>\n          <V.ResizablePanelGroup\n            orientation=\"vertical\"\n            style={{ flex: 1, borderWidth: 0 }}\n          >\n            <V.ResizablePanel defaultSize={25}>\n              {center(\"Two\")}\n            </V.ResizablePanel>\n            <V.ResizableHandle withHandle />\n            <V.ResizablePanel defaultSize={75}>\n              {center(\"Three\")}\n            </V.ResizablePanel>\n          </V.ResizablePanelGroup>\n        </V.ResizablePanel>\n      </V.ResizablePanelGroup>\n    </DemoFrame>\n  )\n}",
+      "runs": "7a2c2a3b5a26d\n6a31b5a14d\n6a15b5a10d\n\n16a6e4b\n2b5a3b5c3b2a19e2b\n2b6a7e1a2b4f2a6c2b2a2b\n5b4c\n6b5e1a2b\n14b1c1b\n24b4a6d2a4c2a9c1b\n20b8d1b\n24b8d1b\n8b\n5b\n7b7c4e1a15d5e1a19b2a4c2a5c2a2c4b\n14b\n8b6c1b\n6b4c1b\n3b\n2b6a2b\n5b10c5e1a1b3c2b\n7b22c5e1a11b3c4b\n9b17c11e1a1b2c3b6e1b5d4b16c1b\n9b18c10e3b\n9b17c11e1a1b2c2b\n11b21c\n12b11e1a10d\n12b5e1a9b1c15b1c3b\n11b\n13b17c11e1a1b2c2b\n15b6e1b5d2b\n14b16c1b\n13b18c10e3b\n13b17c11e1a1b2c2b\n15b6e1b7d2b\n14b16c1b\n12b21c1b\n10b16c1b\n8b21c1b\n6b9c1b\n3b\n1b"
     },
     "scroll-area": {
       "path": "demos/navigation.tsx",
