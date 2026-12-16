@@ -27,10 +27,12 @@ import {
   motion,
   useMotionValue,
   usePalette,
+  DropdownMenuCheckboxItem,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
 } from "@jackkkonggg/vega-native"
 import { Animated, ScrollView, useWindowDimensions, View } from "react-native"
 
-import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "./glyph"
 import { sidebarData } from "./registry.generated"
 import {
@@ -471,13 +473,14 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
               side={wide ? "right" : "bottom"}
               align={wide ? "start" : "end"}
             >
-              <DemoMenuItems
-                items={matching.map((child) => ({
-                  value: label(child),
-                  label: label(child),
-                  onSelect: () => name(label(child)),
-                }))}
-              />
+              {matching.map((child) => (
+                <DropdownMenuItem
+                  key={label(child)}
+                  onSelect={() => name(label(child))}
+                >
+                  {label(child)}
+                </DropdownMenuItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         )
@@ -570,23 +573,25 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
                   }
                 </DropdownMenuTrigger>
                 <DropdownMenuContent>
-                  <DemoMenuItems
-                    items={
-                      d.versions
-                        ? d.versions.map((v) => ({
-                            value: v,
-                            label: "v" + v,
-                            checked: v === version,
-                            onSelect: () => setVersion(v),
-                          }))
-                        : (d.teams ?? []).map((t) => ({
-                            value: t.name,
-                            label: t.name,
-                            checked: t.name === team,
-                            onSelect: () => setTeam(t.name),
-                          }))
-                    }
-                  />
+                  {d.versions
+                    ? d.versions.map((v) => (
+                        <DropdownMenuCheckboxItem
+                          key={v}
+                          checked={v === version}
+                          onCheckedChange={() => setVersion(v)}
+                        >
+                          {"v" + v}
+                        </DropdownMenuCheckboxItem>
+                      ))
+                    : (d.teams ?? []).map((t) => (
+                        <DropdownMenuCheckboxItem
+                          key={t.name}
+                          checked={t.name === team}
+                          onCheckedChange={() => setTeam(t.name)}
+                        >
+                          {t.name}
+                        </DropdownMenuCheckboxItem>
+                      ))}
                 </DropdownMenuContent>
               </DropdownMenu>
             )
@@ -913,16 +918,17 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
               <Glyph name="DotsThreeOutline" size={16} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
-              <DemoMenuItems
-                items={(d.pageActions ?? []).flatMap((items, index) =>
-                  items.map((item) => ({
-                    value: item.label,
-                    label: item.label,
-                    group: "#" + index,
-                    icon: <Glyph name={item.icon} size={16} />,
-                  }))
-                )}
-              />
+              {(d.pageActions ?? []).map((items, index) => (
+                <React.Fragment key={index}>
+                  {index > 0 && <DropdownMenuSeparator />}
+                  {items.map((item) => (
+                    <DropdownMenuItem key={item.label}>
+                      <Glyph name={item.icon} size={16} />
+                      {item.label}
+                    </DropdownMenuItem>
+                  ))}
+                </React.Fragment>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </>

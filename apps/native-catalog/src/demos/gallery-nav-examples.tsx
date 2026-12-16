@@ -14,7 +14,6 @@ import { ExampleNavigation } from "../example-navigation"
 import { useArticleTop } from "../example-viewport"
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, DemoRow, Hint } from "./layout"
-import { DemoMenuItems } from "./menu-items"
 
 const crumbButton = {
   minHeight: 24,
@@ -84,12 +83,9 @@ function Crumbs({
             }
           </V.DropdownMenuTrigger>
           <V.DropdownMenuContent>
-            <DemoMenuItems
-              items={["Documentation", "Themes", "GitHub"].map((label) => ({
-                label,
-                value: label,
-              }))}
-            />
+            {["Documentation", "Themes", "GitHub"].map((label) => (
+              <V.DropdownMenuItem key={label}>{label}</V.DropdownMenuItem>
+            ))}
           </V.DropdownMenuContent>
         </V.DropdownMenu>
       ) : (

@@ -5,7 +5,6 @@ import { View } from "react-native"
 
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, DemoIcon, Hint } from "./layout"
-import { DemoMenuItems } from "./menu-items"
 
 const left = { borderTopRightRadius: 0, borderBottomRightRadius: 0 }
 const right = {
@@ -194,21 +193,19 @@ function GroupDropdown() {
           <Glyph name="CaretDown" size={16} />
         </V.DropdownMenuTrigger>
         <V.DropdownMenuContent align="end" width={192}>
-          <DemoMenuItems
-            items={conversationActions.map(([label, name], i) => ({
-              value: label,
-              label,
-              icon: (
+          {conversationActions.map(([label, name], i) => (
+            <React.Fragment key={label}>
+              {i === 6 && <V.DropdownMenuSeparator />}
+              <V.DropdownMenuItem variant={i === 6 ? "destructive" : "default"}>
                 <Glyph
                   name={name}
                   size={16}
                   color={i === 6 ? p.destructive : undefined}
                 />
-              ),
-              group: i === 6 ? "#danger" : undefined,
-              destructive: i === 6,
-            }))}
-          />
+                {label}
+              </V.DropdownMenuItem>
+            </React.Fragment>
+          ))}
         </V.DropdownMenuContent>
       </V.DropdownMenu>
     </View>

@@ -4,7 +4,6 @@ import { colors, radii } from "@jackkkonggg/vega-tokens"
 import { Image, useWindowDimensions, View, type TextStyle } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
-import { DemoMenuItems } from "./menu-items"
 
 const portraits = {
   shadcn: require("./assets/shadcn.jpg"),
@@ -116,16 +115,11 @@ function AvatarMenu() {
         <Portrait id="shadcnColor" />
       </V.DropdownMenuTrigger>
       <V.DropdownMenuContent width={128}>
-        <DemoMenuItems
-          items={["Profile", "Billing", "Settings", "Log out"].map(
-            (label, i) => ({
-              value: label,
-              label,
-              destructive: i === 3,
-              group: i === 3 ? "#account" : undefined,
-            })
-          )}
-        />
+        {["Profile", "Billing", "Settings"].map((label) => (
+          <V.DropdownMenuItem key={label}>{label}</V.DropdownMenuItem>
+        ))}
+        <V.DropdownMenuSeparator />
+        <V.DropdownMenuItem variant="destructive">Log out</V.DropdownMenuItem>
       </V.DropdownMenuContent>
     </V.DropdownMenu>
   )

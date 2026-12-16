@@ -4,7 +4,6 @@ import { radii } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
-import { DemoMenuItems } from "./menu-items"
 
 export function Order() {
   const [open, toggle] = useState(false),
@@ -162,15 +161,11 @@ export function SidebarSample() {
               }
             </V.DropdownMenuTrigger>
             <V.DropdownMenuContent>
-              <DemoMenuItems
-                items={["Acme Inc", "Acme Corp.", "Evil Corp."].map(
-                  (label) => ({
-                    value: label,
-                    label,
-                    onSelect: () => pick(label),
-                  })
-                )}
-              />
+              {["Acme Inc", "Acme Corp.", "Evil Corp."].map((label) => (
+                <V.DropdownMenuItem key={label} onSelect={() => pick(label)}>
+                  {label}
+                </V.DropdownMenuItem>
+              ))}
             </V.DropdownMenuContent>
           </V.DropdownMenu>
           <Hint>Platform</Hint>
@@ -271,17 +266,10 @@ export function PaginationDemo() {
   )
 }
 
-function useMenuActions() {
-  const [, pick] = useState("")
-  const actions = (names: string[]) =>
-    names.map((label) => ({ label, value: label, onSelect: () => pick(label) }))
-  return { actions, pick }
-}
-
 export function ButtonGroupDemo() {
   const { width } = useWindowDimensions()
   const [mailLabel, setMailLabel] = useState("Personal")
-  const { actions, pick } = useMenuActions()
+  const [, pick] = useState("")
   return (
     <DemoRow gap={8}>
       {width >= 640 && (
@@ -318,11 +306,17 @@ export function ButtonGroupDemo() {
             <DemoIcon name="DotsThree" />
           </V.DropdownMenuTrigger>
           <V.DropdownMenuContent align="end">
-            <DemoMenuItems items={actions(["Mark as Read", "Archive"])} />
+            {["Mark as Read", "Archive"].map((label) => (
+              <V.DropdownMenuItem key={label} onSelect={() => pick(label)}>
+                {label}
+              </V.DropdownMenuItem>
+            ))}
             <V.DropdownMenuSeparator />
-            <DemoMenuItems
-              items={actions(["Snooze", "Add to Calendar", "Add to List"])}
-            />
+            {["Snooze", "Add to Calendar", "Add to List"].map((label) => (
+              <V.DropdownMenuItem key={label} onSelect={() => pick(label)}>
+                {label}
+              </V.DropdownMenuItem>
+            ))}
             <V.DropdownMenuSub>
               <V.DropdownMenuSubTrigger>Label As...</V.DropdownMenuSubTrigger>
               <V.DropdownMenuSubContent>
@@ -353,7 +347,7 @@ export function ButtonGroupDemo() {
 }
 
 export function BreadcrumbDemo() {
-  const { actions, pick } = useMenuActions()
+  const [, pick] = useState("")
   return (
     <V.Breadcrumb>
       <V.BreadcrumbList>
@@ -372,9 +366,11 @@ export function BreadcrumbDemo() {
               <V.BreadcrumbEllipsis />
             </V.DropdownMenuTrigger>
             <V.DropdownMenuContent>
-              <DemoMenuItems
-                items={actions(["Documentation", "Themes", "GitHub"])}
-              />
+              {["Documentation", "Themes", "GitHub"].map((label) => (
+                <V.DropdownMenuItem key={label} onSelect={() => pick(label)}>
+                  {label}
+                </V.DropdownMenuItem>
+              ))}
             </V.DropdownMenuContent>
           </V.DropdownMenu>
         </V.BreadcrumbItem>

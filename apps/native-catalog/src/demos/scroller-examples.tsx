@@ -5,7 +5,6 @@ import { Animated, Easing, useWindowDimensions, View } from "react-native"
 
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, Hint } from "./layout"
-import { DemoMenuItems } from "./menu-items"
 import fixture from "./scroller-fixtures.json"
 
 type Kind = keyof typeof fixture
@@ -480,19 +479,20 @@ function Composer({
             <Glyph name="Plus" size={16} />
           </V.DropdownMenuTrigger>
           <V.DropdownMenuContent side="top" align="start" width={176}>
-            <DemoMenuItems
-              items={[
-                ["Add Photos & Files", "Paperclip"],
-                ["Create Image", "Image"],
-                ["Deep Research", "Binoculars"],
-                ["Web Search", "Globe"],
-              ].map(([label, icon], i) => ({
-                label,
-                value: label,
-                group: i ? "#actions" : undefined,
-                icon: <Glyph name={icon} size={16} />,
-              }))}
-            />
+            {[
+              ["Add Photos & Files", "Paperclip"],
+              ["Create Image", "Image"],
+              ["Deep Research", "Binoculars"],
+              ["Web Search", "Globe"],
+            ].map(([label, icon], i) => (
+              <React.Fragment key={label}>
+                {i === 1 && <V.DropdownMenuSeparator />}
+                <V.DropdownMenuItem>
+                  <Glyph name={icon} size={16} />
+                  {label}
+                </V.DropdownMenuItem>
+              </React.Fragment>
+            ))}
           </V.DropdownMenuContent>
         </V.DropdownMenu>
         {kind === "previous-context" && (
@@ -594,13 +594,11 @@ function TranscriptExample({ kind }: { kind: Kind }) {
         <V.DropdownMenuTrigger>Jump to...</V.DropdownMenuTrigger>
         <V.DropdownMenuContent align="end" width={256}>
           <V.DropdownMenuLabel>Conversations</V.DropdownMenuLabel>
-          <DemoMenuItems
-            items={userMessages.map((item) => ({
-              value: item.id,
-              label: trimmed(item.text),
-              onSelect: () => jump(item.id),
-            }))}
-          />
+          {userMessages.map((item) => (
+            <V.DropdownMenuItem key={item.id} onSelect={() => jump(item.id)}>
+              {trimmed(item.text)}
+            </V.DropdownMenuItem>
+          ))}
         </V.DropdownMenuContent>
       </V.DropdownMenu>
     )

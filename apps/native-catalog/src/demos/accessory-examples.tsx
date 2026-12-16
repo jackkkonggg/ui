@@ -4,7 +4,6 @@ import { Clipboard, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
-import { DemoMenuItems } from "./menu-items"
 import { OtpSlots } from "./otp-slots"
 
 function Accessory({
@@ -337,8 +336,6 @@ function GrowingGroup() {
 function GroupDropdown() {
   const [file, setFile] = useState(""),
     [search, setSearch] = useState("Search In...")
-  const choices = (names: string[], fn: (value: string) => void) =>
-    names.map((label) => ({ label, value: label, onSelect: () => fn(label) }))
   return (
     <DemoFrame width={384} gap={16}>
       <V.InputGroup>
@@ -362,14 +359,16 @@ function GroupDropdown() {
                 <DemoIcon name="DotsThree" />
               </V.DropdownMenuTrigger>
               <V.DropdownMenuContent align="end">
-                <DemoMenuItems
-                  items={choices(
-                    ["Settings", "Copy path", "Open location"],
-                    (v) => {
-                      if (v === "Copy path") Clipboard.setString(file)
-                    }
-                  )}
-                />
+                {["Settings", "Copy path", "Open location"].map((label) => (
+                  <V.DropdownMenuItem
+                    key={label}
+                    onSelect={() => {
+                      if (label === "Copy path") Clipboard.setString(file)
+                    }}
+                  >
+                    {label}
+                  </V.DropdownMenuItem>
+                ))}
               </V.DropdownMenuContent>
             </V.DropdownMenu>
           }
@@ -399,12 +398,14 @@ function GroupDropdown() {
                 }
               </V.DropdownMenuTrigger>
               <V.DropdownMenuContent align="end">
-                <DemoMenuItems
-                  items={choices(
-                    ["Documentation", "Blog Posts", "Changelog"],
-                    setSearch
-                  )}
-                />
+                {["Documentation", "Blog Posts", "Changelog"].map((label) => (
+                  <V.DropdownMenuItem
+                    key={label}
+                    onSelect={() => setSearch(label)}
+                  >
+                    {label}
+                  </V.DropdownMenuItem>
+                ))}
               </V.DropdownMenuContent>
             </V.DropdownMenu>
           }

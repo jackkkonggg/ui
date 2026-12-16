@@ -632,8 +632,8 @@ decision before more components follow.
     label and runs typeahead, and the open list renders them for real. Labels compose in a `Field` instead of a
     built-in `label`. Native Select reports values without `null`, since it never clears. Combobox chips
     (`ComboboxChips`, `ComboboxChip`, `ComboboxChipsInput`), `ComboboxTrigger` and `ComboboxValue` follow web's names
-    but sit outside the contract, as multiple selection does. The catalog's fixture menus render through a demo
-    helper (`apps/native-catalog/src/demos/menu-items.tsx`); hand-written menus compose the parts directly.
+    but sit outside the contract, as multiple selection does. Every catalog menu composes the parts directly; the
+    demo helper that rendered menus from data arrays is gone.
 20. **Combobox opens on typing, ArrowDown or a press (done).** Focus alone no longer opens the list, as on web, so
     tabbing through a form leaves it closed. A press on the field still opens it, which a touch user needs.
 21. **Combobox highlight.** Native highlighted the first match while typing and opened on the selected option, so

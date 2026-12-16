@@ -25,10 +25,11 @@ import {
   Switch,
   Textarea,
   usePalette,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
-import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "../galleries/glyph"
 import { Card, layout, Notice } from "./card"
 
@@ -183,17 +184,21 @@ export function UIElements({
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="end" width={160}>
               <DropdownMenuLabel>Quick Actions</DropdownMenuLabel>
-              <DemoMenuItems
-                items={quick.map((label) => ({
-                  value: label,
-                  label,
-                  ...(label === "Delete Conversation" && {
-                    group: "#destructive",
-                    destructive: true,
-                  }),
-                  onSelect: () => tell(label + " selected."),
-                }))}
-              />
+              {quick.map((label) => (
+                <React.Fragment key={label}>
+                  {label === "Delete Conversation" && <DropdownMenuSeparator />}
+                  <DropdownMenuItem
+                    variant={
+                      label === "Delete Conversation"
+                        ? "destructive"
+                        : "default"
+                    }
+                    onSelect={() => tell(label + " selected.")}
+                  >
+                    {label}
+                  </DropdownMenuItem>
+                </React.Fragment>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
         </ButtonGroup>

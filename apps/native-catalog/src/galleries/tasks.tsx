@@ -3,7 +3,6 @@ import * as V from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
-import { DemoMenuItems } from "../demos/menu-items"
 import startingTasks from "../tasks.json"
 import { Glyph } from "./glyph"
 
@@ -73,15 +72,16 @@ function Facet({
         }
       </V.DropdownMenuTrigger>
       <V.DropdownMenuContent>
-        <DemoMenuItems
-          items={options.map(({ value, label, icon }) => ({
-            value,
-            label,
-            icon: <Glyph name={icon} size={16} />,
-            checked: selected.includes(value),
-            onSelect: () => change(toggle(selected, value)),
-          }))}
-        />
+        {options.map(({ value, label, icon }) => (
+          <V.DropdownMenuCheckboxItem
+            key={value}
+            checked={selected.includes(value)}
+            onCheckedChange={() => change(toggle(selected, value))}
+          >
+            <Glyph name={icon} size={16} />
+            {label}
+          </V.DropdownMenuCheckboxItem>
+        ))}
       </V.DropdownMenuContent>
     </V.DropdownMenu>
   )
@@ -323,15 +323,11 @@ export function Tasks() {
           </V.DropdownMenuTrigger>
           <V.DropdownMenuContent align="end" width={224}>
             <V.DropdownMenuLabel>shadcn · m@example.com</V.DropdownMenuLabel>
-            <DemoMenuItems
-              items={[
-                "Profile",
-                "Billing",
-                "Settings",
-                "New Team",
-                "Log out",
-              ].map((label) => ({ label, value: label }))}
-            />
+            {["Profile", "Billing", "Settings", "New Team", "Log out"].map(
+              (label) => (
+                <V.DropdownMenuItem key={label}>{label}</V.DropdownMenuItem>
+              )
+            )}
           </V.DropdownMenuContent>
         </V.DropdownMenu>
       </View>
@@ -397,14 +393,15 @@ export function Tasks() {
               </V.DropdownMenuTrigger>
               <V.DropdownMenuContent align="end">
                 <V.DropdownMenuLabel>Toggle columns</V.DropdownMenuLabel>
-                <DemoMenuItems
-                  items={columns.slice(1).map((c) => ({
-                    value: c.key,
-                    label: c.label,
-                    checked: !hidden.includes(c.key),
-                    onSelect: () => hide((prev) => toggle(prev, c.key)),
-                  }))}
-                />
+                {columns.slice(1).map((c) => (
+                  <V.DropdownMenuCheckboxItem
+                    key={c.key}
+                    checked={!hidden.includes(c.key)}
+                    onCheckedChange={() => hide((prev) => toggle(prev, c.key))}
+                  >
+                    {c.label}
+                  </V.DropdownMenuCheckboxItem>
+                ))}
               </V.DropdownMenuContent>
             </V.DropdownMenu>
             <V.Button ref={trigger} size="sm" onClick={() => openEditor("new")}>

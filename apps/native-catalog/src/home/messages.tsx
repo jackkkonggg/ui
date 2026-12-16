@@ -9,11 +9,12 @@ import {
   MessageScroller,
   Text,
   usePalette,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
 } from "@jackkkonggg/vega-native"
 import { colors } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
-import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "../galleries/glyph"
 import { Card, CardHeading, IconAction, layout } from "./card"
 import data from "./fixtures.json"
@@ -183,20 +184,20 @@ export function ChatPreview() {
               <Glyph name="Plus" size={16} />
             </DropdownMenuTrigger>
             <DropdownMenuContent side="top" align="start" width={176}>
-              <DemoMenuItems
-                items={[
-                  ["Add Photos & Files", "Paperclip"],
-                  ["Create Image", "Image"],
-                  ["Deep Research", "Binoculars"],
-                  ["Web Search", "Globe"],
-                ].map(([label, icon], index) => ({
-                  value: label,
-                  label,
-                  group: index === 0 ? undefined : "#tools",
-                  icon: <Glyph name={icon} size={16} />,
-                  onSelect: () => setTool(label),
-                }))}
-              />
+              {[
+                ["Add Photos & Files", "Paperclip"],
+                ["Create Image", "Image"],
+                ["Deep Research", "Binoculars"],
+                ["Web Search", "Globe"],
+              ].map(([label, icon], index) => (
+                <React.Fragment key={label}>
+                  {index === 1 && <DropdownMenuSeparator />}
+                  <DropdownMenuItem onSelect={() => setTool(label)}>
+                    <Glyph name={icon} size={16} />
+                    {label}
+                  </DropdownMenuItem>
+                </React.Fragment>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
           {!!tool && (

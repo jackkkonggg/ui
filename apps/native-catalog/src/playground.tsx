@@ -3,7 +3,6 @@ import * as V from "@jackkkonggg/vega-native"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { Clipboard, StyleSheet, View } from "react-native"
 
-import { DemoMenuItems } from "./demos/menu-items"
 import fixtures from "./example-fixtures.json"
 import { Glyph } from "./galleries/glyph"
 
@@ -380,31 +379,28 @@ export function Playground() {
                 <Glyph name="ArrowClockwise" size={16} />
               </V.DropdownMenuTrigger>
               <V.DropdownMenuContent>
-                <DemoMenuItems
-                  items={
-                    history.length
-                      ? history.map((item, i) => ({
-                          value: String(i),
-                          label: (
-                            item.prompt ||
-                            item.insertion ||
-                            item.input ||
-                            item.mode
-                          ).slice(0, 60),
-                          onSelect: () => {
-                            edit(item)
-                            tell("Loaded from history.")
-                          },
-                        }))
-                      : [
-                          {
-                            value: "empty",
-                            label: "No submissions yet",
-                            disabled: true,
-                          },
-                        ]
-                  }
-                />
+                {history.length ? (
+                  history.map((item, i) => (
+                    <V.DropdownMenuItem
+                      key={i}
+                      onSelect={() => {
+                        edit(item)
+                        tell("Loaded from history.")
+                      }}
+                    >
+                      {(
+                        item.prompt ||
+                        item.insertion ||
+                        item.input ||
+                        item.mode
+                      ).slice(0, 60)}
+                    </V.DropdownMenuItem>
+                  ))
+                ) : (
+                  <V.DropdownMenuItem disabled>
+                    No submissions yet
+                  </V.DropdownMenuItem>
+                )}
               </V.DropdownMenuContent>
             </V.DropdownMenu>
           </View>

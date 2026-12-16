@@ -31,7 +31,6 @@ import {
 } from "@jackkkonggg/vega-native"
 import { ScrollView, View } from "react-native"
 
-import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "./glyph"
 import { charts, datasets, documents } from "./registry.generated"
 
@@ -372,19 +371,21 @@ export function DashboardTable({
               }
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" width={162}>
-              <DemoMenuItems
-                items={columns.slice(1).map(({ key, label }) => ({
-                  label,
-                  value: key,
-                  checked: !hidden.includes(key),
-                  onSelect: () =>
+              {columns.slice(1).map(({ key, label }) => (
+                <DropdownMenuCheckboxItem
+                  key={key}
+                  checked={!hidden.includes(key)}
+                  onCheckedChange={() =>
                     setHidden((current) =>
                       current.includes(key)
                         ? current.filter((item) => item !== key)
                         : [...current, key]
-                    ),
-                }))}
-              />
+                    )
+                  }
+                >
+                  {label}
+                </DropdownMenuCheckboxItem>
+              ))}
             </DropdownMenuContent>
           </DropdownMenu>
           {desktop ? (

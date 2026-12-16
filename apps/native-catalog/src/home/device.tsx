@@ -6,11 +6,11 @@ import {
   DropdownMenuTrigger,
   Text,
   usePalette,
+  DropdownMenuItem,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
-import { DemoMenuItems } from "../demos/menu-items"
 import { Glyph } from "../galleries/glyph"
 import { Card, CardHeading, layout, Notice } from "./card"
 import data from "./fixtures.json"
@@ -110,13 +110,11 @@ export function Payments() {
             <Glyph name="DotsThreeOutline" size={16} />
           </DropdownMenuTrigger>
           <DropdownMenuContent>
-            <DemoMenuItems
-              items={["Profile", "Statements", "Documents"].map((label) => ({
-                label,
-                value: label,
-                onSelect: () => setNotice(label),
-              }))}
-            />
+            {["Profile", "Statements", "Documents"].map((label) => (
+              <DropdownMenuItem key={label} onSelect={() => setNotice(label)}>
+                {label}
+              </DropdownMenuItem>
+            ))}
           </DropdownMenuContent>
         </DropdownMenu>
         <Glyph name="CaretRight" size={12} />
