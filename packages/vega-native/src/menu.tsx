@@ -52,6 +52,7 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
+import { useHoverIntent } from "./hover-intent"
 import {
   contextMenuHint,
   keyboardProps,
@@ -383,7 +384,8 @@ type LevelState = {
   subOpenChanged: (id: string, open: boolean) => void
   openBranch: (value: string) => void
   closeBranch: () => void
-  hoverRow: (value: string, submenu: boolean) => void
+  /** Highlights a row the pointer moved onto; a row that rendered under a resting pointer stays as it is. */
+  hoverRow: (value: string, submenu: boolean, event: unknown) => void
   leaveRow: () => void
   close: () => void
   onBarMove: ((by: 1 | -1) => void) | undefined
@@ -448,6 +450,7 @@ function MenuLevel({
     [subOpenChanged]
   )
   const viewport = useOptionListViewport<string>()
+  const hoverMoves = useHoverIntent(items)
   const started = useRef(false)
   const typeahead = useRef<TypeaheadState | undefined>(undefined)
   const hoverTimer = useRef<ReturnType<typeof setTimeout> | undefined>(
@@ -533,7 +536,8 @@ function MenuLevel({
           setBranch(value)
         },
         closeBranch,
-        hoverRow(value, submenu) {
+        hoverRow(value, submenu, event) {
+          if (!hoverMoves(event)) return
           clearTimeout(hoverTimer.current)
           setActive(value)
           hoverTimer.current = setTimeout(
@@ -634,7 +638,7 @@ function MenuRow({
           : { gap: 8 }
       }
       active={level.active === id}
-      onHoverIn={anchored ? () => level.hoverRow(id, submenu) : undefined}
+      onHoverIn={anchored ? (e) => level.hoverRow(id, submenu, e) : undefined}
       onHoverOut={anchored ? level.leaveRow : undefined}
       onFocus={() => {
         level.setActive(id)

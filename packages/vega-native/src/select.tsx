@@ -49,6 +49,7 @@ import {
   vegaFocusProps,
 } from "./focus"
 import { Icon, Text, textOf, usePalette } from "./foundations"
+import { useHoverIntent } from "./hover-intent"
 import { keyboardProps, keysPress } from "./keys"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
@@ -309,6 +310,8 @@ type ListState = {
   active: string | undefined
   hovered: string | undefined
   setHovered: (value: string | undefined) => void
+  /** Whether a row's hover-in comes from the pointer moving, so it may highlight the row. */
+  hoverMoves: (event: unknown) => boolean
   focus: (value: string) => void
   viewport: ReturnType<typeof useOptionListViewport<string>>
   /** Runs as each row lays out, so the list can focus its first row and line it up with the trigger. */
@@ -382,6 +385,7 @@ function SelectList({
   const [active, setActive] = useState(first)
   const [hovered, setHovered] = useState<string>()
   const viewport = useOptionListViewport<string>()
+  const hoverMoves = useHoverIntent(items)
   const initialFocus = useRef(false)
   const focus = (next: string) => {
     setActive(next)
@@ -431,6 +435,7 @@ function SelectList({
             active,
             hovered,
             setHovered,
+            hoverMoves,
             focus: (next) => {
               setActive(next)
               viewport.reveal(next)
@@ -487,7 +492,9 @@ export function SelectItem({
       accessibilityRole="radio"
       accessibilityLabel={textOf(children) ?? text}
       accessibilityState={{ disabled, checked, selected: checked }}
-      onHoverIn={() => list.setHovered(value)}
+      onHoverIn={(e) => {
+        if (list.hoverMoves(e)) list.setHovered(value)
+      }}
       onHoverOut={() => {
         if (list.hovered === value) list.setHovered(undefined)
       }}

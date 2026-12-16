@@ -51,6 +51,7 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
+import { useHoverIntent } from "./hover-intent"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 import { keyboardProps } from "./keys"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
@@ -75,6 +76,8 @@ type ComboState = {
   key: (key: string) => void
   highlighted: string | undefined
   highlight: (value: string) => void
+  /** Whether a row's hover-in comes from the pointer moving, so it may move the highlight. */
+  hoverMoves: (event: unknown) => boolean
   visible: ReadonlySet<string>
   labelFor: (value: string) => string
   collection: Collection<Entry>
@@ -169,6 +172,7 @@ export function Combobox(
     ? comboboxVisible(items, state, filter)
     : ([] as readonly Entry[])
   const viewport = useOptionListViewport<string>()
+  const hoverMoves = useHoverIntent(items, text)
   const anchor = useRef<View>(null)
   const input = useRef<TextInput>(null)
   const [triggered, setTriggered] = useState(false)
@@ -226,6 +230,7 @@ export function Combobox(
         },
         highlighted,
         highlight: setHighlighted,
+        hoverMoves,
         visible: new Set(visible.map((item) => item.value)),
         labelFor,
         collection,
@@ -680,7 +685,9 @@ export function ComboboxItem({
           ? { minHeight: 32, paddingVertical: 3, paddingHorizontal: 7, gap: 8 }
           : { gap: 8 }
       }
-      onHoverIn={() => !disabled && combo.highlight(value)}
+      onHoverIn={(e) => {
+        if (!disabled && combo.hoverMoves(e)) combo.highlight(value)
+      }}
       onPress={() => combo.choose(value)}
     >
       <Foreground color={p.foreground} iconSize={16}>

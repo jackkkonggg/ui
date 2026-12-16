@@ -70,6 +70,7 @@ export * from "./conversation"
 export { Action } from "./action"
 export { macCursor } from "./focus"
 export { keyboardProps, type KeyOptions } from "./keys"
+export { useHoverIntent } from "./hover-intent"
 export { ChoiceMark, DisclosureCaret, DisclosurePanel } from "./motion-parts"
 
 export { PanelMenu, type PanelMenuProps } from "./panel-menu"

@@ -7,6 +7,7 @@ import {
   Overlay,
   Text,
   keyboardProps,
+  useHoverIntent,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import {
@@ -67,6 +68,7 @@ function SearchContents({
   const latest = useRef({ query, selected })
   const locations = useRef(new Map<string, number>())
   const entries = pagesFor(query)
+  const hoverMoves = useHoverIntent(query)
   function choose(i: number) {
     latest.current.selected = i
     select(i)
@@ -174,7 +176,9 @@ function SearchContents({
               accessibilityLabel={entry.title}
               accessibilityState={{ selected: i === selected }}
               onPress={() => open(entry)}
-              onHoverIn={() => choose(i)}
+              onHoverIn={(e) => {
+                if (hoverMoves(e)) choose(i)
+              }}
               style={{
                 minHeight: desktop ? 34 : 44,
                 paddingVertical: 2,

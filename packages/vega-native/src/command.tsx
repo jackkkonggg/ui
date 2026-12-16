@@ -44,6 +44,7 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
+import { useHoverIntent } from "./hover-intent"
 import { keyboardProps } from "./keys"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
@@ -66,6 +67,8 @@ type CommandState = {
   setQuery: (query: string) => void
   highlighted: string | null
   highlight: (value: string | null) => void
+  /** Whether a row's hover-in comes from the pointer moving, so it may move the highlight. */
+  hoverMoves: (event: unknown) => boolean
   visible: ReadonlySet<string>
   groups: ReadonlySet<string>
   collection: Collection<CommandEntry>
@@ -105,6 +108,7 @@ export function Command({
       ? chosen
       : (firstEnabled(visible) ?? null)
   const viewport = useOptionListViewport<string>()
+  const hoverMoves = useHoverIntent(collection.items, query)
   return (
     <CommandContext
       value={{
@@ -120,6 +124,7 @@ export function Command({
           highlight(next)
           if (next !== null) viewport.reveal(next)
         },
+        hoverMoves,
         visible: new Set(visible.map((o) => o.value)),
         groups: new Set(
           visible.flatMap((o) => (o.group === undefined ? [] : [o.group]))
@@ -326,7 +331,9 @@ export function CommandItem({
         paddingHorizontal: 7,
         gap: 8,
       }}
-      onHoverIn={() => !disabled && command.highlight(id)}
+      onHoverIn={(e) => {
+        if (!disabled && command.hoverMoves(e)) command.highlight(id)
+      }}
       onPress={run}
     >
       <Foreground color={p.foreground} iconSize={16}>
