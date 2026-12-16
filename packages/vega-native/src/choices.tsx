@@ -1,5 +1,12 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { radioGroupBehaviour } from "@jackkkonggg/vega-ui/radio-group"
+import {
+  rovingFocusForKey,
+  rovingKeysFor,
+  rovingStop,
+} from "@jackkkonggg/vega-ui/roving"
+import { toggleGroupBehaviour } from "@jackkkonggg/vega-ui/toggle-group"
 import {
   Animated,
   I18nManager,
@@ -221,19 +228,18 @@ type GroupProps = {
   hideLabel?: boolean
 }
 type Orientation = "horizontal" | "vertical"
-function useChoiceKeys(
+/** Radio keys from the shared model, so they match web: all four arrows, wrapping, skipping disabled radios. */
+function useRadioKeys(
   options: readonly Choice[],
   value: string,
-  change: (next: string) => void,
-  orientation?: Orientation
+  change: (next: string) => void
 ) {
   const refs = useRef(new Map<string, View>())
   const pendingFocus = useRef<string | null>(null)
-  const enabled = options.filter((item) => !item.disabled)
-  const arrows = [
-    ...(orientation !== "vertical" ? ["ArrowLeft", "ArrowRight"] : []),
-    ...(orientation !== "horizontal" ? ["ArrowUp", "ArrowDown"] : []),
-  ]
+  const roving = radioGroupBehaviour.options(
+    undefined,
+    I18nManager.isRTL ? "rtl" : "ltr"
+  )
   useLayoutEffect(() => {
     if (pendingFocus.current !== value) return
     const frame = requestAnimationFrame(() => {
@@ -242,30 +248,19 @@ function useChoiceKeys(
     })
     return () => cancelAnimationFrame(frame)
   }, [value])
-  function select(next: string) {
-    if (next !== value) {
-      if (Platform.OS === "macos") pendingFocus.current = next
-      change(next)
-    }
-  }
   return {
     refs,
-    select,
-    keys: macKeys([...arrows, "Home", "End"], (key) => {
-      if (!enabled.length) return
-      const index = enabled.findIndex((item) => item.value === value)
-      const backwards = key === "ArrowLeft" || key === "ArrowUp"
-      const nextIndex =
-        key === "Home"
-          ? 0
-          : key === "End"
-            ? enabled.length - 1
-            : index === -1
-              ? backwards
-                ? enabled.length - 1
-                : 0
-              : (index + (backwards ? -1 : 1) + enabled.length) % enabled.length
-      select(enabled[nextIndex].value)
+    keys: macKeys([...rovingKeysFor(roving)], (key) => {
+      const next = rovingFocusForKey(options, value, key, roving)
+      if (next === undefined || next === value) return
+      if (Platform.OS === "macos") {
+        pendingFocus.current = next
+        // If no render takes the request by the next frame (a controlled parent kept its value), drop it.
+        requestAnimationFrame(() => {
+          if (pendingFocus.current === next) pendingFocus.current = null
+        })
+      }
+      change(next)
     }),
   }
 }
@@ -332,7 +327,7 @@ export function RadioGroup({
   invalid?: boolean
 }) {
   const p = usePalette(),
-    { refs, keys } = useChoiceKeys(options, value, onValueChange)
+    { refs, keys } = useRadioKeys(options, value, onValueChange)
   return (
     <View
       style={{
@@ -375,10 +370,18 @@ export function RadioGroup({
           hitSlop={Platform.OS === "ios" && !cards ? 6 : undefined}
           accessibilityRole="radio"
           accessibilityLabel={item.label}
+          focusable={
+            Platform.OS !== "macos" || item.value === rovingStop(options, value)
+          }
           accessibilityHint={item.description}
           disabled={item.disabled}
           accessibilityState={{ checked: value === item.value }}
-          onPress={() => onValueChange(item.value)}
+          onPress={() => {
+            // Pressing focuses the radio, as on web, so the arrows work after a click.
+            if (Platform.OS === "macos")
+              focusControl(refs.current.get(item.value) ?? null)
+            onValueChange(item.value)
+          }}
         >
           <RadioIndicator checked={value === item.value} invalid={invalid} />
           {!hideOptionLabels && (
@@ -502,27 +505,23 @@ export function ToggleGroup({
   const refs = useRef(new Map<string, View>()),
     [tabStop, setTabStop] = useState(value[0] ?? options[0]?.value)
   const vertical = orientation === "vertical",
-    enabled = options.filter((o) => !o.disabled),
-    first = enabled.some((o) => o.value === tabStop)
+    items = options.map((o) => ({
+      value: o.value,
+      disabled: disabled || o.disabled,
+    })),
+    // Focus can rest on a disabled item, as on web, so it keeps the tab stop once reached.
+    stop = items.some((o) => o.value === tabStop)
       ? tabStop
-      : enabled[0]?.value
-  const backward = vertical ? "ArrowUp" : "ArrowLeft",
-    forward = vertical ? "ArrowDown" : "ArrowRight"
+      : rovingStop(items, value[0]),
+    roving = toggleGroupBehaviour.options(
+      orientation,
+      I18nManager.isRTL ? "rtl" : "ltr"
+    )
   function focusItem(key: string, option: string) {
-    const current = enabled.findIndex((o) => o.value === option)
-    const target =
-      key === "Home"
-        ? enabled[0]
-        : key === "End"
-          ? enabled.at(-1)
-          : enabled[
-              (current + (key === backward ? -1 : 1) + enabled.length) %
-                enabled.length
-            ]
-    if (target) {
-      setTabStop(target.value)
-      focusControl(refs.current.get(target.value) ?? null)
-    }
+    const target = rovingFocusForKey(items, option, key, roving)
+    if (target === undefined) return
+    setTabStop(target)
+    focusControl(refs.current.get(target) ?? null)
   }
   return (
     <View style={{ gap: 6, alignSelf: "center", maxWidth: "100%" }}>
@@ -551,17 +550,19 @@ export function ToggleGroup({
               accessibilityLabel={o.accessibilityLabel ?? o.label}
               accessibilityState={{ selected: checked }}
               disabled={blocked}
-              focusable={
-                !blocked && (Platform.OS !== "macos" || o.value === first)
-              }
+              focusableWhenDisabled
+              focusable={Platform.OS !== "macos" || o.value === stop}
               active={checked}
               framed={variant === "outline"}
               onFocus={() => setTabStop(o.value)}
-              {...macKeys([forward, backward, "Home", "End"], (key) =>
+              {...macKeys([...rovingKeysFor(roving)], (key) =>
                 focusItem(key, o.value)
               )}
               onPress={() => {
                 setTabStop(o.value)
+                // Pressing focuses the item, as on web, so the arrows work after a click.
+                if (Platform.OS === "macos")
+                  focusControl(refs.current.get(o.value) ?? null)
                 onValueChange(
                   checked
                     ? value.filter((v) => v !== o.value)

@@ -59,8 +59,9 @@ comparison and XCUITests catch them there.
 3. **Per-platform, allowed in host files.**
    - **Rendering.** DOM and CSS on web, native views on Apple platforms. Includes effects one side lacks, such as CSS
      keyframes and blur on web or Liquid Glass on native.
-   - **Input and focus plumbing.** Web wraps Base UI for focus management, roving focus, positioning and dismissal.
-     Native uses one bridge shared by iOS, iPadOS and macOS. Both feed events into the shared model.
+   - **Input and focus plumbing.** Web wraps ui-sdk's primitives for focus management, roving focus, positioning and
+     dismissal. Native uses one bridge shared by iOS, iPadOS and macOS. ui-sdk keeps its keyboard logic internal, so the
+     shared model restates it and the contract cases check the model against the real web component.
    - **Scrolling and gestures.** Scroll-snap and container queries on web, `ScrollView`/`FlatList` and gesture hosts on
      native.
    - **Accessibility APIs.** ARIA on web, accessibility traits and VoiceOver on native.
@@ -199,7 +200,7 @@ first three close gaps Vega needs now.
   - It is the phone presentation for menus and choices; a regular-width layout uses a popover instead.
 - **Dropdown menu and context menu.**
   - Arrow keys, first-letter typeahead, Home and End, and cascading submenus on every client.
-  - On web they wrap Base UI's menu.
+  - On web they wrap ui-sdk's menu.
   - Today native has no menu typeahead, uses a drill-down stack on touch (macOS already has anchored submenus), and
     has keyboard support only on macOS.
 - **Carousel.**
@@ -258,9 +259,61 @@ first three close gaps Vega needs now.
 3. **Then, one component at a time.** Rebuild the remaining inventory to the same rules. Retire each component's
    `packages/vega-native` version and its registry-only web version as it lands.
 
+## Pilot: keyboard contracts
+
+Tabs is the first component on one contract. RadioGroup and ToggleGroup followed with keyboard contracts only.
+
+### How a keyboard contract works
+
+ui-sdk keeps its keyboard logic internal, so `packages/vega-ui` restates it and tests the restatement against the real
+web component:
+
+- **One roving-focus model** (`src/roving`) covers every set of items sharing one tab stop. Each component configures
+  it with values measured on the web host: which arrows it takes, whether disabled items take focus, whether Home and
+  End work, and whether selection follows focus.
+- **Each component has its own case table** (`<component>-contract-cases.ts`), because ui-sdk's rules differ per
+  component:
+
+  | | Arrows | Disabled items | Home / End | Selection |
+  |---|---|---|---|---|
+  | Tabs | List's axis | Take focus | Yes | Follows focus |
+  | RadioGroup | All four | Skipped | No | Follows focus |
+  | ToggleGroup | Group's axis | Take focus | Yes | Unchanged |
+
+- **Web:** `apps/v4/registry/<component>.contract.test.tsx` runs every case against the registry component in jsdom.
+  A failing case after a ui-sdk upgrade means web behaviour changed; update the cases, the model and native together.
+- **Native:** the host calls the model. macOS XCUITests (`test<Component>KeyboardMeetsSharedContract`) check a subset
+  on the real app.
+
+Measuring web changed native behaviour, which existing callers will notice:
+
+- Tabs and ToggleGroup focus disabled items, and a fully disabled ToggleGroup keeps a tab stop, as ui-sdk's does.
+- RadioGroup ignores Home and End. Its radios are now reachable by keyboard on macOS at all; they had no tab stop.
+- All three follow right-to-left, and pressing an item focuses it on macOS so the arrows work after a click.
+
+### Tabs
+
+The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
+on both platforms, the API registry users already have. Native callers moved from the `options` array, and
+`tabs.contract.test.tsx` also checks the web props against the contract.
+
+### Gaps to resolve
+
+- **Prop contracts (rule 2).** RadioGroup and ToggleGroup have no `.types.ts` yet. They still take data props
+  (`options`) on native and compound parts on web.
+- **One import path (rule 1).** Registry users copy the web host's source, so it can't import an unpublished package.
+  The hosts stay in their current packages until publishing is decided.
+- **Shared code (rule 2).** The model restates ui-sdk's unexported helpers (`stepFor`, `moveIndex`, `radioStep`). If
+  ui-sdk exports `foundation/focus/collection`, the model can call them and keep the case tables as regression tests.
+  The native Tabs indicator still carries raw colours and sizes.
+- **iPad keys (rule 4).** Native keyboard handling (`macKeys`) and focusability are macOS-only.
+- **Contract tests on every host (rule 5).** Native runs XCUITest subsets, not the full case tables, and can't test
+  right-to-left or disabled items with the current catalog examples. Running every case needs a native harness page.
+
 ## Open decisions
 
 - Whether this repo keeps light mode and reduced motion as options for other consumers, or is Vega-only.
-- Package names and publishing (today `@jackkkonggg/vega-native` and `@jackkkonggg/vega-tokens`).
+- Package names and publishing (today `@jackkkonggg/vega-native`, `@jackkkonggg/vega-ui` and
+  `@jackkkonggg/vega-tokens`, packed locally and unpublished).
 - Whether the shadcn registry and docs site stay the public face of the shared packages, or become a separate
   showcase.

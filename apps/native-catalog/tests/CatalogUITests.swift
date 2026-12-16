@@ -191,6 +191,61 @@ final class CatalogUITests: XCTestCase {
         XCTAssertTrue(password.isSelected, "A vertical list ignores ArrowRight")
     }
 
+    /// Mirrors cases in `packages/vega-ui/src/radio-group/radio-group-contract-cases.ts`.
+    func testRadioGroupKeyboardMeetsSharedContract() {
+        openComponent("radio-group")
+        func radio(_ label: String) -> XCUIElement {
+            let control = app.radioButtons.matching(NSPredicate(format: "label == %@", label)).firstMatch
+            XCTAssertTrue(control.waitForExistence(timeout: 10), "Missing \(label)")
+            return control
+        }
+        // AppKit reports a radio's state as "radio button, checked" or "radio button, unchecked".
+        func checked(_ control: XCUIElement) -> Bool {
+            (control.value as? String)?.hasSuffix(", checked") ?? false
+        }
+        let normal = radio("Default"), comfortable = radio("Comfortable"), compact = radio("Compact")
+        // The demo starts on Comfortable; clicking another radio must leave it focused for the arrows.
+        compact.click()
+        XCTAssertTrue(checked(compact), "Pressing selects the radio")
+        app.typeKey(.rightArrow, modifierFlags: [])
+        XCTAssertTrue(checked(normal), "ArrowRight wraps from the last radio to the first")
+        app.typeKey(.downArrow, modifierFlags: [])
+        XCTAssertTrue(checked(comfortable), "ArrowDown selects the next radio")
+        app.typeKey(.end, modifierFlags: [])
+        XCTAssertTrue(checked(comfortable), "End does nothing")
+        XCTAssertFalse(checked(normal) || checked(compact))
+    }
+
+    /// Mirrors cases in `packages/vega-ui/src/toggle-group/toggle-group-contract-cases.ts`.
+    func testToggleGroupKeyboardMeetsSharedContract() {
+        openComponent("toggle-group")
+        func item(_ label: String) -> XCUIElement {
+            let control = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+            XCTAssertTrue(control.waitForExistence(timeout: 10), "Missing \(label)")
+            return control
+        }
+        func focused(_ control: XCUIElement) -> Bool {
+            (control.value(forKey: "hasKeyboardFocus") as? Bool) ?? false
+        }
+        let bold = item("Toggle bold"), italic = item("Toggle italic"), underline = item("Toggle underline")
+        // Bold holds the tab stop at first; clicking another item must leave it focused for the arrows.
+        italic.click()
+        XCTAssertTrue(italic.isSelected, "Pressing toggles the item on")
+        app.typeKey(.rightArrow, modifierFlags: [])
+        XCTAssertTrue(focused(underline), "ArrowRight focuses the next item")
+        XCTAssertFalse(underline.isSelected, "Moving focus never toggles")
+        XCTAssertTrue(italic.isSelected)
+        app.typeKey(.downArrow, modifierFlags: [])
+        XCTAssertTrue(focused(underline), "A horizontal group ignores ArrowDown")
+        app.typeKey(.rightArrow, modifierFlags: [])
+        XCTAssertTrue(focused(bold), "ArrowRight wraps from the last item to the first")
+        app.typeKey(.end, modifierFlags: [])
+        XCTAssertTrue(focused(underline), "End focuses the last item")
+        app.typeKey(.home, modifierFlags: [])
+        XCTAssertTrue(focused(bold), "Home focuses the first item")
+        italic.click()
+    }
+
     func testSidebarSettingsAndGalleryBackHistory() {
         func title(_ title: String) -> XCUIElement {
             app.staticTexts.matching(identifier: "page-title").matching(

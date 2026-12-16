@@ -12,7 +12,11 @@
   "exports": {
     "./roving": "./src/roving/index.ts",
     "./tabs": "./src/tabs/index.ts",
-    "./tabs/contract-cases": "./src/tabs/tabs-contract-cases.ts"
+    "./tabs/contract-cases": "./src/tabs/tabs-contract-cases.ts",
+    "./radio-group": "./src/radio-group/index.ts",
+    "./radio-group/contract-cases": "./src/radio-group/radio-group-contract-cases.ts",
+    "./toggle-group": "./src/toggle-group/index.ts",
+    "./toggle-group/contract-cases": "./src/toggle-group/toggle-group-contract-cases.ts"
   },
   "files": [
     "src",

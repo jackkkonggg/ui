@@ -1,11 +1,19 @@
 import { describe, expect, it } from "vitest"
 
+import { radioGroupKeyCases } from "../radio-group/radio-group-contract-cases"
+import { radioGroupBehaviour } from "../radio-group/radio-group-model"
 import { tabsKeyCases } from "../tabs/tabs-contract-cases"
 import { tabsBehaviour } from "../tabs/tabs-model"
+import { toggleGroupKeyCases } from "../toggle-group/toggle-group-contract-cases"
+import { toggleGroupBehaviour } from "../toggle-group/toggle-group-model"
 import { replayCase } from "./roving-cases"
 import { rovingFocusForKey, rovingKeysFor, rovingStop } from "./roving-model"
 
-describe.each([["Tabs", tabsKeyCases, tabsBehaviour]] as const)(
+describe.each([
+  ["Tabs", tabsKeyCases, tabsBehaviour],
+  ["RadioGroup", radioGroupKeyCases, radioGroupBehaviour],
+  ["ToggleGroup", toggleGroupKeyCases, toggleGroupBehaviour],
+] as const)(
   "the %s model meets its keyboard contract",
   (_, cases, behaviour) => {
     it.each(cases)("$name", (c) => {
