@@ -27,7 +27,7 @@ export function ResearchSummaryPreview({
           The attachment trigger fills the card and opens the dialog, while the
           actions stay independently clickable above it.
         </Text>
-        <Button variant="outline" onPress={onDismiss}>
+        <Button variant="outline" onClick={onDismiss}>
           Close
         </Button>
       </View>

@@ -1,5 +1,10 @@
-import React, { createContext, useContext, useState } from "react"
+import React, { createContext, useContext, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
+import type {
+  ButtonProps as ButtonContract,
+  ButtonVariant,
+} from "@jackkkonggg/vega-ui/button"
+import type { InputProps as InputContract } from "@jackkkonggg/vega-ui/input"
 import {
   Animated,
   Platform,
@@ -15,6 +20,7 @@ import type {
   ViewStyle,
 } from "react-native"
 
+import { useFieldControl } from "./field"
 import {
   invalidBorder,
   invalidOutline,
@@ -23,10 +29,12 @@ import {
   vegaFocusProps,
 } from "./focus"
 import {
-  Icon,
+  Foreground,
   inputTextStyle,
   Text,
   TextDirection,
+  textOf,
+  textRuns,
   usePalette,
 } from "./foundations"
 import {
@@ -38,53 +46,30 @@ import {
 
 export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
 
-type ButtonVariant =
-  | "primary"
-  | "default"
-  | "secondary"
-  | "outline"
-  | "ghost"
-  | "destructive"
-  | "link"
-type ButtonSize = "default" | "xs" | "sm" | "lg"
 const buttonSizes = {
   xs: { height: 24, padding: 8, font: 12, gap: 4, icon: 12 },
   sm: { height: 32, padding: 12, font: 12, gap: 6, icon: 16 },
   default: { height: 38, padding: 14, font: 14, gap: 8, icon: 16 },
   lg: { height: 44, padding: 20, font: 16, gap: 8, icon: 16 },
 }
-type IconName = React.ComponentProps<typeof Icon>["name"]
-export type ButtonProps = Pick<
-  PressableProps,
-  | "accessibilityRole"
-  | "accessibilityValue"
-  | "accessibilityState"
-  | "disabled"
-  | "onPress"
-  | "onFocus"
-  | "onBlur"
-  | "testID"
-> & {
-  startIcon?: React.ReactNode
-  endIcon?: React.ReactNode
-  labelStyle?: TextStyle
-  variant?: ButtonVariant
-  ref?: React.Ref<View>
-  style?: ViewStyle
-} & (
-    | {
-        size?: ButtonSize
-        children: string
-        icon?: IconName
-        accessibilityLabel?: string
-      }
-    | {
-        size: "icon" | "icon-xs" | "icon-sm" | "icon-lg"
-        children?: never
-        icon: IconName
-        accessibilityLabel: string
-      }
-  )
+/**
+ * The shared Button contract, plus native extras: accessibility props for buttons that act as other roles, `style` and
+ * `labelStyle`. Children compose as on web: text, icons, or both, and both take the button's colour and icon size.
+ */
+export type ButtonProps = ButtonContract &
+  Pick<
+    PressableProps,
+    | "accessibilityRole"
+    | "accessibilityValue"
+    | "accessibilityState"
+    | "onFocus"
+    | "onBlur"
+    | "testID"
+  > & {
+    labelStyle?: TextStyle
+    ref?: React.Ref<View>
+    style?: ViewStyle
+  }
 
 function buttonColors(
   variant: ButtonVariant,
@@ -94,7 +79,6 @@ function buttonColors(
   const transparent = "transparent"
   const foreground = palette.foreground
   switch (variant) {
-    case "primary":
     case "default":
       return {
         background: active ? palette.primary + "cc" : palette.primary,
@@ -140,14 +124,13 @@ function buttonColors(
 }
 
 export function Button({
-  variant = "primary",
+  variant = "default",
   size = "default",
-  icon,
-  startIcon,
-  endIcon,
   labelStyle,
   children,
   disabled,
+  onClick,
+  "aria-label": ariaLabel,
   onFocus,
   onBlur,
   ref,
@@ -162,7 +145,9 @@ export function Button({
   const iconOnly = size.startsWith("icon")
   const dimensions =
     buttonSizes[
-      size === "icon" ? "default" : (size.replace("icon-", "") as ButtonSize)
+      size === "icon"
+        ? "default"
+        : (size.replace("icon-", "") as keyof typeof buttonSizes)
     ]
   const interactive =
     !disabled && (hovered || !!props.accessibilityState?.expanded)
@@ -198,7 +183,8 @@ export function Button({
       ref={ref}
       disabled={disabled}
       accessibilityRole={props.accessibilityRole ?? "button"}
-      accessibilityLabel={props.accessibilityLabel ?? children}
+      accessibilityLabel={ariaLabel ?? textOf(children)}
+      onPress={onClick && (() => onClick())}
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       hitSlop={touchPadding}
       onFocus={(event) => {
@@ -239,123 +225,133 @@ export function Button({
         macFocusOutline(focused && !disabled, focusColor),
       ]}
     >
-      {startIcon}
-      {icon && <Icon name={icon} color={color.text} size={dimensions.icon} />}
-      {children && (
-        <Text
-          accessible={false}
-          type="label"
-          style={{
-            color: color.text,
-            fontSize: dimensions.font,
-            lineHeight: Math.round(dimensions.font * 1.5),
-            textAlign: "center",
-            textDecorationLine:
-              variant === "link" && interactive ? "underline" : "none",
-            ...labelStyle,
-          }}
-        >
-          {children}
-        </Text>
-      )}
-      {endIcon}
+      <Foreground color={color.text} iconSize={dimensions.icon}>
+        {textRuns(children, (text) => (
+          <Text
+            accessible={false}
+            type="label"
+            style={{
+              fontSize: dimensions.font,
+              lineHeight: Math.round(dimensions.font * 1.5),
+              textAlign: "center",
+              textDecorationLine:
+                variant === "link" && interactive ? "underline" : "none",
+              ...labelStyle,
+            }}
+          >
+            {text}
+          </Text>
+        ))}
+      </Foreground>
     </AnimatedPressable>
   )
 }
 
 const AnimatedTextInput = Animated.createAnimatedComponent(TextInput)
 
-export function TextField({
-  label,
-  error,
-  invalid = false,
-  hideLabel = false,
+/**
+ * The shared Input contract, plus the native text-entry props (`keyboardType`, `onSubmitEditing`, `multiline` and so
+ * on). A visible label composes around it in a `Field`, as on web.
+ */
+export type InputProps = InputContract &
+  Omit<
+    TextInputProps,
+    "value" | "defaultValue" | "onChangeText" | "placeholder" | "editable"
+  > & {
+    ref?: React.Ref<TextInput>
+    "aria-invalid"?: boolean
+  }
+
+export function Input({
+  id,
+  value,
+  defaultValue,
+  onValueChange,
+  placeholder,
+  disabled = false,
+  "aria-label": ariaLabel,
+  "aria-invalid": ariaInvalid = false,
   style,
   onFocus,
   onBlur,
+  ref,
   ...props
-}: TextInputProps & {
-  ref?: React.Ref<TextInput>
-  label: string
-  invalid?: boolean
-  error?: string
-  hideLabel?: boolean
-}) {
+}: InputProps) {
   const palette = usePalette()
   const joined = useContext(JoinedButtonGroup)
   const direction = useContext(TextDirection)
-  const hasError = invalid || !!error
+  const editor = useRef<TextInput | null>(null)
+  const field = useFieldControl(id, {
+    disabled,
+    activate: () => editor.current?.focus(),
+  })
+  const invalid = ariaInvalid || field.invalid
   const { width } = useWindowDimensions()
   const [focused, setFocused] = useState(false)
   const tint = useMotionValue(Number(focused), motion.snap)
   return (
-    <View style={styles.field}>
-      {!hideLabel && (
-        <Text type="label" style={{ lineHeight: 14 }}>
-          {label}
-        </Text>
-      )}
-      <AnimatedTextInput
-        {...props}
-        {...vegaFocusProps}
-        accessibilityLabel={label}
-        accessibilityHint={error ?? props.accessibilityHint}
-        accessibilityState={{
-          ...props.accessibilityState,
-          disabled:
-            props.editable === false || props.accessibilityState?.disabled,
-        }}
-        onFocus={(event) => {
-          setFocused(true)
-          onFocus?.(event)
-        }}
-        onBlur={(event) => {
-          setFocused(false)
-          onBlur?.(event)
-        }}
-        placeholderTextColor={palette["muted-foreground"]}
-        selectionColor={palette.ring}
-        style={[
-          inputTextStyle(
-            Platform.OS === "macos" ? "body-sm" : "body",
-            props.multiline,
-            width
-          ),
-          styles.input,
-          direction && { textAlign: direction === "rtl" ? "right" : "left" },
-          Platform.OS === "macos" && !props.multiline && { paddingVertical: 9 },
-          {
-            color: palette.foreground,
-            backgroundColor:
-              palette === colors.dark
-                ? tint.interpolate({
-                    inputRange: [0, 1],
-                    outputRange: [
-                      palette.foreground + "12",
-                      palette.foreground + "1a",
-                    ],
-                  })
-                : "transparent",
-            borderColor: hasError
-              ? invalidBorder(palette)
-              : tint.interpolate({
+    <AnimatedTextInput
+      {...props}
+      {...vegaFocusProps}
+      ref={(node: TextInput | null) => {
+        editor.current = node
+        if (typeof ref === "function") ref(node)
+        else if (ref) (ref as React.RefObject<TextInput | null>).current = node
+      }}
+      value={value}
+      defaultValue={defaultValue}
+      onChangeText={onValueChange}
+      placeholder={placeholder}
+      editable={!disabled}
+      accessibilityLabel={ariaLabel ?? field.label}
+      accessibilityHint={field.hint ?? props.accessibilityHint}
+      accessibilityState={{ ...props.accessibilityState, disabled }}
+      onFocus={(event) => {
+        setFocused(true)
+        onFocus?.(event)
+      }}
+      onBlur={(event) => {
+        setFocused(false)
+        onBlur?.(event)
+      }}
+      placeholderTextColor={palette["muted-foreground"]}
+      selectionColor={palette.ring}
+      style={[
+        inputTextStyle(
+          Platform.OS === "macos" ? "body-sm" : "body",
+          props.multiline,
+          width
+        ),
+        styles.input,
+        direction && { textAlign: direction === "rtl" ? "right" : "left" },
+        Platform.OS === "macos" && !props.multiline && { paddingVertical: 9 },
+        {
+          color: palette.foreground,
+          backgroundColor:
+            palette === colors.dark
+              ? tint.interpolate({
                   inputRange: [0, 1],
-                  outputRange: [palette.input, palette.ring],
-                }),
-          },
-          hasError
-            ? invalidOutline(palette)
-            : macFocusOutline(focused, palette.ring),
-          joined,
-          style,
-        ]}
-      />
-      {error ? (
-        <Text type="caption" style={{ color: palette.destructive }}>
-          {error}
-        </Text>
-      ) : null}
-    </View>
+                  outputRange: [
+                    palette.foreground + "12",
+                    palette.foreground + "1a",
+                  ],
+                })
+              : "transparent",
+          borderColor: invalid
+            ? invalidBorder(palette)
+            : tint.interpolate({
+                inputRange: [0, 1],
+                outputRange: [palette.input, palette.ring],
+              }),
+        },
+        invalid
+          ? invalidOutline(palette)
+          : macFocusOutline(focused, palette.ring),
+        disabled && { opacity: 0.5 },
+        joined,
+        style,
+      ]}
+    />
   )
 }
 
@@ -369,7 +365,6 @@ const styles = StyleSheet.create({
     justifyContent: "center",
     alignItems: "center",
   },
-  field: { gap: 8 },
   input: {
     minHeight: 38,
     borderWidth: 1,

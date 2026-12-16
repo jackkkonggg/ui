@@ -5,14 +5,11 @@
  */
 import React, {
   createContext,
-  Fragment,
-  isValidElement,
   use,
   useCallback,
   useLayoutEffect,
   useRef,
   useState,
-  type ReactNode,
 } from "react"
 import { colors, motionDuration, radii } from "@jackkkonggg/vega-tokens"
 import {
@@ -41,7 +38,7 @@ import {
 import { Action } from "./action"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
-import { Text, usePalette } from "./foundations"
+import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { motion, useReducedMotion } from "./motion"
 
@@ -276,10 +273,7 @@ export function TabsTrigger({
   disabled = false,
   "aria-label": label,
   children,
-}: Omit<TabsTriggerProps, "children"> & {
-  /** Strings are drawn in the tab's colour. A function receives that colour for icons and badges. */
-  children?: ReactNode | ((color: string) => ReactNode)
-}) {
+}: TabsTriggerProps) {
   const p = usePalette()
   const tabs = useTabs()
   const list = use(ListContext)
@@ -295,7 +289,6 @@ export function TabsTrigger({
   const selected = value === tabs.value
   const color =
     selected || (!disabled && hovered) ? p.foreground : p["muted-foreground"]
-  const content = typeof children === "function" ? children(color) : children
   return (
     <Action
       ref={(node) => {
@@ -303,7 +296,7 @@ export function TabsTrigger({
       }}
       onLayout={({ nativeEvent: { layout } }) => list.measure(value, layout)}
       accessibilityRole="tab"
-      accessibilityLabel={label ?? textOf(content)}
+      accessibilityLabel={label ?? textOf(children)}
       accessibilityState={{ selected }}
       disabled={disabled}
       focusableWhenDisabled
@@ -325,7 +318,13 @@ export function TabsTrigger({
         paddingVertical: 0,
       }}
     >
-      {colored(content, color)}
+      <Foreground color={color} iconSize={16}>
+        {textRuns(children, (text) => (
+          <Text accessible={false} type="label">
+            {text}
+          </Text>
+        ))}
+      </Foreground>
     </Action>
   )
 }
@@ -338,33 +337,6 @@ export function TabsContent({ value, children }: TabsContentProps) {
       {children}
     </View>
   )
-}
-
-/** The plain text in a tab's content, used as its accessible name. Text inside other components is left out. */
-function textOf(node: ReactNode): string | undefined {
-  if (typeof node === "string" || typeof node === "number") return String(node)
-  const parts = Array.isArray(node)
-    ? node.map(textOf)
-    : isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment
-      ? [textOf(node.props.children)]
-      : []
-  return parts.filter(Boolean).join(" ") || undefined
-}
-
-function colored(node: ReactNode, color: string): ReactNode {
-  if (typeof node === "string" || typeof node === "number")
-    return (
-      <Text accessible={false} type="label" style={{ color }}>
-        {node}
-      </Text>
-    )
-  if (Array.isArray(node))
-    return node.map((child, index) => (
-      <Fragment key={index}>{colored(child, color)}</Fragment>
-    ))
-  if (isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment)
-    return colored(node.props.children, color)
-  return node
 }
 
 const tabEasing = motion.ease

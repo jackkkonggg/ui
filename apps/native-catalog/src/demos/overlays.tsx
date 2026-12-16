@@ -22,8 +22,7 @@ function Dimensions() {
           </V.Text>
           <View style={{ flex: 1 }}>
             <V.Input
-              hideLabel
-              label={label}
+              aria-label={label}
               autoFocus={i === 0}
               defaultValue={initial}
             />
@@ -37,8 +36,14 @@ function Profile({ close, sheet }: { close: () => void; sheet: boolean }) {
   return (
     <>
       <View style={{ gap: sheet ? 24 : 16 }}>
-        <V.Input autoFocus label="Name" defaultValue="Pedro Duarte" />
-        <V.Input label="Username" defaultValue="@peduarte" />
+        <V.Field>
+          <V.FieldLabel>Name</V.FieldLabel>
+          <V.Input autoFocus defaultValue="Pedro Duarte" />
+        </V.Field>
+        <V.Field>
+          <V.FieldLabel>Username</V.FieldLabel>
+          <V.Input defaultValue="@peduarte" />
+        </V.Field>
       </View>
       <View
         style={
@@ -48,14 +53,14 @@ function Profile({ close, sheet }: { close: () => void; sheet: boolean }) {
         }
       >
         {!sheet && (
-          <V.Button variant="outline" onPress={close}>
+          <V.Button variant="outline" onClick={close}>
             Cancel
           </V.Button>
         )}
         <V.Button
           variant="default"
           style={sheet ? { alignSelf: "stretch" } : undefined}
-          onPress={close}
+          onClick={close}
         >
           Save changes
         </V.Button>
@@ -63,7 +68,7 @@ function Profile({ close, sheet }: { close: () => void; sheet: boolean }) {
           <V.Button
             variant="outline"
             style={{ alignSelf: "stretch" }}
-            onPress={close}
+            onClick={close}
           >
             Close
           </V.Button>
@@ -136,7 +141,7 @@ function Delivery({
         <V.Button
           variant="default"
           style={{ alignSelf: "stretch" }}
-          onPress={() => {
+          onClick={() => {
             confirm()
             close()
           }}
@@ -146,7 +151,7 @@ function Delivery({
         <V.Button
           variant="outline"
           style={{ alignSelf: "stretch" }}
-          onPress={close}
+          onClick={close}
         >
           Cancel
         </V.Button>
@@ -489,7 +494,7 @@ function EventNotice({ variant }: { variant: "toast" | "sonner" }) {
     <OverlayFrame>
       <V.Button
         variant="outline"
-        onPress={() =>
+        onClick={() =>
           toast(
             variant === "toast" ? "Event created" : "Event has been created",
             variant === "toast"

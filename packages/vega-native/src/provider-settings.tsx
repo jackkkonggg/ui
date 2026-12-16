@@ -4,10 +4,13 @@ import { AccessibilityInfo, View } from "react-native"
 import {
   Button,
   ConfirmationSheet,
+  Field,
+  FieldError,
+  FieldLabel,
+  Input,
   Panel,
   Select,
   Text,
-  TextField,
   usePalette,
 } from "./index"
 import {
@@ -95,7 +98,7 @@ function SettingsForm({
             : "Loading provider settings…"}
         </Text>
         {readError && (
-          <Button onPress={() => setAttempt((number) => number + 1)}>
+          <Button onClick={() => setAttempt((number) => number + 1)}>
             Retry
           </Button>
         )}
@@ -152,17 +155,19 @@ function SettingsForm({
           Choose a provider name and playback language.
         </Text>
       </View>
-      <TextField
-        label="Provider name"
-        testID="settings-provider"
-        value={draft.providerName}
-        autoCorrect={false}
-        returnKeyType="done"
-        onChangeText={(value) => edit("providerName", value)}
-        error={
-          !draft.providerName.trim() ? "Enter a provider name." : undefined
-        }
-      />
+      <Field>
+        <FieldLabel>Provider name</FieldLabel>
+        <Input
+          testID="settings-provider"
+          value={draft.providerName}
+          autoCorrect={false}
+          returnKeyType="done"
+          onValueChange={(value) => edit("providerName", value)}
+        />
+        <FieldError>
+          {!draft.providerName.trim() ? "Enter a provider name." : undefined}
+        </FieldError>
+      </Field>
       <Select
         label="Playback language"
         testID="settings-language"
@@ -172,10 +177,9 @@ function SettingsForm({
       />
       <Button
         ref={saveButton}
-        variant="primary"
         testID="settings-save"
         disabled={!next || busy}
-        onPress={() => setConfirmation(next)}
+        onClick={() => setConfirmation(next)}
       >
         Save changes
       </Button>

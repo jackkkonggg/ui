@@ -99,7 +99,7 @@ function BlockInput({ end = false }: { end?: boolean }) {
             end && (
               <Accessory
                 action={
-                  <V.Button size="sm" variant="default" onPress={() => set("")}>
+                  <V.Button size="sm" variant="default" onClick={() => set("")}>
                     Post
                   </V.Button>
                 }
@@ -175,12 +175,9 @@ function SpinnerFields() {
         bottom={
           <Accessory
             action={
-              <V.Button
-                variant="default"
-                size="icon-sm"
-                accessibilityLabel="Send"
-                icon="arrow-up"
-              />
+              <V.Button variant="default" size="icon-sm" aria-label="Send">
+                <V.Icon name="arrow-up" />
+              </V.Button>
             }
           >
             <V.Spinner />
@@ -242,17 +239,12 @@ function GroupTextarea() {
           >
             <Accessory
               action={
-                <V.Button
-                  variant="default"
-                  size="sm"
-                  endIcon={
-                    <DemoIcon
-                      name="ArrowElbowDownLeft"
-                      color={p["primary-foreground"]}
-                    />
-                  }
-                >
+                <V.Button variant="default" size="sm">
                   Run
+                  <DemoIcon
+                    name="ArrowElbowDownLeft"
+                    color={p["primary-foreground"]}
+                  />
                 </V.Button>
               }
             >
@@ -286,7 +278,7 @@ function GrowingGroup() {
         bottom={
           <Accessory
             action={
-              <V.Button variant="default" size="sm" onPress={() => set("")}>
+              <V.Button variant="default" size="sm" onClick={() => set("")}>
                 Submit
               </V.Button>
             }
@@ -482,12 +474,12 @@ function OtpForm() {
               <V.Button
                 variant="outline"
                 size="xs"
-                startIcon={<DemoIcon name="ArrowClockwise" size={12} />}
-                onPress={() => {
+                onClick={() => {
                   set("")
                   mark(false)
                 }}
               >
+                <DemoIcon name="ArrowClockwise" size={12} />
                 Resend Code
               </V.Button>
             }
@@ -515,7 +507,7 @@ function OtpForm() {
         <V.Button
           style={{ alignSelf: "stretch" }}
           variant="default"
-          onPress={() => mark(true)}
+          onClick={() => mark(true)}
         >
           Verify
         </V.Button>
@@ -535,7 +527,6 @@ function OtpForm() {
   )
 }
 function KbdTooltips() {
-  const p = V.usePalette()
   return (
     <DemoRow gap={0}>
       {[
@@ -550,13 +541,9 @@ function KbdTooltips() {
           trigger={<V.Text type="label">{label}</V.Text>}
         >
           <DemoRow gap={6}>
-            <V.Text type="caption" style={{ color: p.background }}>
-              {hint}
-            </V.Text>
+            <V.Text type="caption">{hint}</V.Text>
             {(keys as string[]).map((k) => (
-              <V.Kbd key={k} inverse>
-                {k}
-              </V.Kbd>
+              <V.Kbd key={k}>{k}</V.Kbd>
             ))}
           </DemoRow>
         </V.HoverCard>

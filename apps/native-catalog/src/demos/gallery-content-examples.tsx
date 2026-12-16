@@ -141,12 +141,13 @@ function AvatarItems() {
         description="Last seen 5 months ago"
         trailing={
           <V.Button
-            accessibilityLabel="Invite"
-            icon="plus"
+            aria-label="Invite"
             size="icon-sm"
             variant="outline"
             style={{ borderRadius: 20 }}
-          />
+          >
+            <V.Icon name="plus" />
+          </V.Button>
         }
       />
       <V.Item
@@ -208,12 +209,13 @@ function PeopleItems() {
           description={person.name + "@vercel.com"}
           trailing={
             <V.Button
-              accessibilityLabel={"Add " + person.name}
-              icon="plus"
+              aria-label={"Add " + person.name}
               variant="ghost"
               size="icon"
               style={{ borderRadius: 20 }}
-            />
+            >
+              <V.Icon name="plus" />
+            </V.Button>
           }
         />
       ))}
@@ -287,11 +289,11 @@ function PeopleMenu() {
       <V.Button
         ref={anchor}
         variant="outline"
-        endIcon={<Glyph name="CaretDown" />}
         accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(!open)}
+        onClick={() => setOpen(!open)}
       >
         Select
+        <Glyph name="CaretDown" />
       </V.Button>
       {open && (
         <V.Overlay
@@ -387,7 +389,7 @@ function SmallCard() {
           ))}
         </View>
         <View style={{ gap: 8 }}>
-          <V.Button variant="primary" size="sm" style={stretch}>
+          <V.Button size="sm" style={stretch}>
             Set up scheduled reports
           </V.Button>
           <V.Button variant="outline" size="sm" style={stretch}>
@@ -432,11 +434,10 @@ function SpacingCard() {
           action={<V.Button variant="link">Sign Up</V.Button>}
         />
         <View style={{ gap: 24 }}>
-          <V.Input
-            label="Email"
-            keyboardType="email-address"
-            placeholder="m@example.com"
-          />
+          <V.Field>
+            <V.FieldLabel>Email</V.FieldLabel>
+            <V.Input keyboardType="email-address" placeholder="m@example.com" />
+          </V.Field>
           <View style={{ gap: 8 }}>
             <View
               style={{
@@ -457,13 +458,11 @@ function SpacingCard() {
                 Forgot your password?
               </V.Action>
             </View>
-            <V.Input label="Password" hideLabel secureTextEntry />
+            <V.Input aria-label="Password" secureTextEntry />
           </View>
         </View>
         <View style={{ gap: 8 }}>
-          <V.Button variant="primary" style={stretch}>
-            Login
-          </V.Button>
+          <V.Button style={stretch}>Login</V.Button>
           <V.Button variant="outline" style={stretch}>
             Login with Google
           </V.Button>
@@ -516,7 +515,7 @@ function EdgeCard() {
           }}
         >
           <V.Button variant="outline">Decline</V.Button>
-          <V.Button variant="primary">Accept</V.Button>
+          <V.Button>Accept</V.Button>
         </DemoRow>
       </V.Card>
     </DemoFrame>
@@ -551,9 +550,7 @@ function ImageCard() {
             description="A practical talk on component APIs, accessibility, and shipping faster."
             action={<V.Badge>Featured</V.Badge>}
           />
-          <V.Button variant="primary" style={stretch}>
-            View Event
-          </V.Button>
+          <V.Button style={stretch}>View Event</V.Button>
         </View>
       </V.Card>
     </DemoFrame>
@@ -660,17 +657,15 @@ function EmptyStates({ kind }: { kind: EmptyKind }) {
           </View>
         ) : (
           <V.Button
-            variant={icon ? "outline" : "primary"}
+            variant={icon ? "outline" : "default"}
             size={kind === "background" ? "default" : "sm"}
             style={{ alignSelf: "center", marginTop: 4 }}
-            startIcon={
-              kind === "background" ? (
-                <Glyph name="ArrowClockwise" />
-              ) : kind === "group" ? (
-                <Glyph name="Plus" color={p["primary-foreground"]} />
-              ) : undefined
-            }
           >
+            {kind === "background" ? (
+              <Glyph name="ArrowClockwise" />
+            ) : kind === "group" ? (
+              <Glyph name="Plus" color={p["primary-foreground"]} />
+            ) : undefined}
             {meta.action}
           </V.Button>
         )}

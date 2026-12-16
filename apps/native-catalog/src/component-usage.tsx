@@ -65,7 +65,7 @@ export function BubbleUsage() {
 export function ButtonUsage() {
   const [saved, setSaved] = useState(false)
   return (
-    <V.Button onPress={() => setSaved(true)}>
+    <V.Button onClick={() => setSaved(true)}>
       {saved ? "Saved" : "Save changes"}
     </V.Button>
   )
@@ -74,10 +74,10 @@ export function ButtonGroupUsage() {
   const [page, go] = useState(1)
   return (
     <V.ButtonGroup>
-      <V.Button disabled={page === 1} onPress={() => go(page - 1)}>
+      <V.Button disabled={page === 1} onClick={() => go(page - 1)}>
         Previous
       </V.Button>
-      <V.Button onPress={() => go(page + 1)}>Next</V.Button>
+      <V.Button onClick={() => go(page + 1)}>Next</V.Button>
     </V.ButtonGroup>
   )
 }
@@ -95,7 +95,7 @@ export function CardUsage() {
 export function CarouselUsage() {
   return (
     <V.Carousel
-      label="Gallery"
+      aria-label="Gallery"
       slides={["First", "Second"].map((title) => ({
         id: title,
         content: <V.Text>{title}</V.Text>,
@@ -119,11 +119,10 @@ export function ChartUsage() {
 export function CheckboxUsage() {
   const [accepted, setAccepted] = useState(false)
   return (
-    <V.Checkbox
-      label="Accept terms"
-      checked={accepted}
-      onCheckedChange={setAccepted}
-    />
+    <V.Field orientation="horizontal">
+      <V.Checkbox checked={accepted} onCheckedChange={setAccepted} />
+      <V.FieldLabel>Accept terms</V.FieldLabel>
+    </V.Field>
   )
 }
 export function CodeBlockUsage() {
@@ -192,7 +191,7 @@ export function DatePickerUsage() {
 export function DialogUsage() {
   return (
     <V.Dialog trigger="Details" title="Project details">
-      {(close) => <V.Button onPress={close}>Done</V.Button>}
+      {(close) => <V.Button onClick={close}>Done</V.Button>}
     </V.Dialog>
   )
 }
@@ -236,8 +235,10 @@ export function EmptyUsage() {
 }
 export function FieldUsage() {
   return (
-    <V.Field label="Name" description="Use your full name.">
-      <V.Input hideLabel label="Name" />
+    <V.Field>
+      <V.FieldLabel>Name</V.FieldLabel>
+      <V.Input aria-label="Name" />
+      <V.FieldDescription>Use your full name.</V.FieldDescription>
     </V.Field>
   )
 }
@@ -246,7 +247,10 @@ export function FormUsage() {
   const [saved, save] = useState("")
   return (
     <V.Form onSubmit={() => save(name)}>
-      <V.Input label="Name" value={name} onChangeText={edit} />
+      <V.Field>
+        <V.FieldLabel>Name</V.FieldLabel>
+        <V.Input value={name} onValueChange={edit} />
+      </V.Field>
       {saved && <V.Text>Saved {saved}</V.Text>}
     </V.Form>
   )
@@ -259,7 +263,12 @@ export function HoverCardUsage() {
   )
 }
 export function InputUsage() {
-  return <V.Input label="API key" secureTextEntry placeholder="sk-..." />
+  return (
+    <V.Field>
+      <V.FieldLabel>API key</V.FieldLabel>
+      <V.Input secureTextEntry placeholder="sk-..." />
+    </V.Field>
+  )
 }
 export function InputGroupUsage() {
   return <V.InputGroup label="Search" placeholder="Search projects" />
@@ -397,7 +406,10 @@ export function SeparatorUsage() {
 export function SheetUsage() {
   return (
     <V.Sheet trigger="Edit profile" title="Profile">
-      <V.Input label="Name" />
+      <V.Field>
+        <V.FieldLabel>Name</V.FieldLabel>
+        <V.Input />
+      </V.Field>
     </V.Sheet>
   )
 }
@@ -432,7 +444,12 @@ export function SonnerUsage() {
 }
 export function SliderUsage() {
   const [volume, change] = useState(50)
-  return <V.Slider label="Volume" value={volume} onValueChange={change} />
+  return (
+    <V.Field>
+      <V.FieldLabel>Volume</V.FieldLabel>
+      <V.Slider value={volume} onValueChange={change} />
+    </V.Field>
+  )
 }
 export function SpinnerUsage() {
   return <V.Spinner aria-label="Loading invoices" />
@@ -440,11 +457,10 @@ export function SpinnerUsage() {
 export function SwitchUsage() {
   const [enabled, toggle] = useState(false)
   return (
-    <V.Switch
-      label="Airplane mode"
-      checked={enabled}
-      onCheckedChange={toggle}
-    />
+    <V.Field orientation="horizontal">
+      <V.Switch checked={enabled} onCheckedChange={toggle} />
+      <V.FieldLabel>Airplane mode</V.FieldLabel>
+    </V.Field>
   )
 }
 export function TableUsage() {
@@ -466,7 +482,12 @@ export function TabsUsage() {
   )
 }
 export function TextareaUsage() {
-  return <V.Textarea label="Message" placeholder="Write a reply" />
+  return (
+    <V.Field>
+      <V.FieldLabel>Message</V.FieldLabel>
+      <V.Textarea placeholder="Write a reply" />
+    </V.Field>
+  )
 }
 export function ToastUsage() {
   const [open, show] = useState(true)

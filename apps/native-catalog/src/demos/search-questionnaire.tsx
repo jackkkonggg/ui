@@ -314,13 +314,12 @@ function Questions({
               paddingHorizontal: 10,
               paddingVertical: 4,
             }}
-            label={item.input.label}
-            hideLabel
+            aria-label={item.input.label}
             value={freeform}
             placeholder={item.input.placeholder}
             onFocus={() => edit(true)}
             onBlur={() => edit(false)}
-            onChangeText={(text) => write(text.length ? [text] : [])}
+            onValueChange={(text) => write(text.length ? [text] : [])}
           />
         )}
       </View>
@@ -354,7 +353,7 @@ function Questions({
       >
         <DemoRow>
           {!!close && (
-            <V.Button variant="outline" style={actionStyle} onPress={close}>
+            <V.Button variant="outline" style={actionStyle} onClick={close}>
               Cancel
             </V.Button>
           )}
@@ -362,7 +361,7 @@ function Questions({
             <V.Button
               variant="outline"
               style={actionStyle}
-              onPress={() => step(index - 1)}
+              onClick={() => step(index - 1)}
             >
               Previous
             </V.Button>
@@ -370,7 +369,7 @@ function Questions({
         </DemoRow>
         <DemoRow>
           {kind === "resume" && (
-            <V.Button variant="outline" style={actionStyle} onPress={reset}>
+            <V.Button variant="outline" style={actionStyle} onClick={reset}>
               Reset changes
             </V.Button>
           )}
@@ -378,7 +377,7 @@ function Questions({
             <V.Button
               variant="outline"
               style={actionStyle}
-              onPress={() => {
+              onClick={() => {
                 write([])
                 skip(item.name)
                 step(index + 1)
@@ -393,7 +392,7 @@ function Questions({
             variant={
               kind === "navigation-state" && !last ? "secondary" : "default"
             }
-            onPress={proceed}
+            onClick={proceed}
           >
             {last ? def.submit : "Next"}
           </V.Button>

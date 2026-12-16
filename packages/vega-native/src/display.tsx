@@ -2,7 +2,6 @@ import React, { useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
-import type { LabelProps } from "@jackkkonggg/vega-ui/label"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
 import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
 import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
@@ -20,7 +19,16 @@ import Svg, { Defs, Path, Pattern, Rect } from "react-native-svg"
 
 import { Action } from "./action"
 import { Button } from "./controls"
-import { Icon, Panel, Text, TextDirection, usePalette } from "./foundations"
+import {
+  Foreground,
+  Icon,
+  Panel,
+  Text,
+  TextDirection,
+  textRuns,
+  useForeground,
+  usePalette,
+} from "./foundations"
 import {
   motion,
   useMotionLoop,
@@ -30,38 +38,13 @@ import {
 import { ScrollFadeView } from "./scroll-fade"
 
 export { Panel as Card, Text as Typography }
-const isTextNode = (node: React.ReactNode): node is string | number =>
-  typeof node === "string" || typeof node === "number"
-
-/** Draws each run of text in `children` through `render`, since React Native only accepts text inside `<Text>`. */
-function textRuns(
-  children: React.ReactNode,
-  render: (text: string) => React.ReactNode
-): React.ReactNode {
-  const parts = React.Children.toArray(children)
-  if (parts.every(isTextNode))
-    return parts.length ? render(parts.join("")) : null
-  return parts.map((part, index) =>
-    isTextNode(part) ? (
-      <React.Fragment key={"text-" + index}>
-        {render(String(part))}
-      </React.Fragment>
-    ) : (
-      part
-    )
-  )
-}
-
+/** The shared Badge contract, plus native styling: `style`, and `textColor` for tinted badges. */
 export function Badge({
   children,
   variant = "default",
-  start,
-  end,
   style,
   textColor,
 }: BadgeProps & {
-  start?: React.ReactNode
-  end?: React.ReactNode
   style?: ViewStyle
   textColor?: string
 }) {
@@ -99,21 +82,20 @@ export function Badge({
         ...style,
       }}
     >
-      {start}
-      {textRuns(children, (text) => (
-        <Text
-          type="label"
-          style={{
-            color: textColor ?? color[variant],
-            fontSize: 12,
-            lineHeight: 16,
-            textDecorationLine: variant === "link" ? "underline" : "none",
-          }}
-        >
-          {text}
-        </Text>
-      ))}
-      {end}
+      <Foreground color={textColor ?? color[variant]} iconSize={12}>
+        {textRuns(children, (text) => (
+          <Text
+            type="label"
+            style={{
+              fontSize: 12,
+              lineHeight: 16,
+              textDecorationLine: variant === "link" ? "underline" : "none",
+            }}
+          >
+            {text}
+          </Text>
+        ))}
+      </Foreground>
     </View>
   )
 }
@@ -438,13 +420,11 @@ export function Item({
     </View>
   )
 }
-export function Kbd({
-  children,
-  inverse = false,
-}: KbdProps & {
-  inverse?: boolean
-}) {
+/** Muted, except on an inverted surface such as a tooltip, where it takes the surface's colour, as on web. */
+export function Kbd({ children }: KbdProps) {
   const p = usePalette()
+  const foreground = useForeground()
+  const surface = foreground?.inverse ? foreground.color.slice(0, 7) : undefined
   return (
     <View
       style={{
@@ -453,7 +433,7 @@ export function Kbd({
         justifyContent: "center",
         minWidth: 20,
         height: 20,
-        backgroundColor: inverse ? p.background + "30" : p.muted,
+        backgroundColor: surface ? surface + "30" : p.muted,
         paddingHorizontal: 4,
         borderRadius: radii.sm,
       }}
@@ -462,7 +442,7 @@ export function Kbd({
         <Text
           type="caption"
           style={{
-            color: inverse ? p.background : p["muted-foreground"],
+            color: surface ?? p["muted-foreground"],
             fontWeight: "500",
             fontSize: 12,
             lineHeight: 16,
@@ -474,13 +454,11 @@ export function Kbd({
     </View>
   )
 }
-export function Label({ children }: LabelProps) {
+export function KbdGroup({ children }: { children: React.ReactNode }) {
   return (
-    <>
-      {textRuns(children, (text) => (
-        <Text type="label-strong">{text}</Text>
-      ))}
-    </>
+    <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
+      {children}
+    </View>
   )
 }
 const sweepEase = Easing.bezier(0.42, 0, 0.58, 1)
@@ -581,7 +559,7 @@ export function Progress({
 }
 export function Spinner({
   "aria-label": label = "Loading",
-  size = 16,
+  size: sizeProp,
   color,
   icon = "spinner",
 }: SpinnerProps & {
@@ -590,6 +568,8 @@ export function Spinner({
   icon?: "spinner" | "circle-notch"
 }) {
   const phase = useMotionLoop(1000)
+  const foreground = useForeground()
+  const size = sizeProp ?? foreground?.iconSize ?? 16
   return (
     <Animated.View
       accessible
@@ -679,7 +659,7 @@ export function CodeBlock({
           {code}
         </Text>
       </ScrollFadeView>
-      {onCopy && <Button onPress={() => onCopy(code)}>Copy code</Button>}
+      {onCopy && <Button onClick={() => onCopy(code)}>Copy code</Button>}
     </Panel>
   )
 }

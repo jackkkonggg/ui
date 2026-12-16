@@ -159,20 +159,18 @@ function BubbleRow({
           <V.Button
             variant="link"
             accessibilityState={{ expanded }}
-            onPress={() => expand(!expanded)}
+            onClick={() => expand(!expanded)}
             labelStyle={{ color: p["muted-foreground"] }}
             style={{
               paddingHorizontal: 0,
               paddingVertical: 0,
               gap: 4,
             }}
-            endIcon={
-              <V.DisclosureCaret open={expanded}>
-                <DemoIcon name="CaretDown" size={14} muted />
-              </V.DisclosureCaret>
-            }
           >
             {expanded ? "Show less" : "Show more"}
+            <V.DisclosureCaret open={expanded}>
+              <DemoIcon name="CaretDown" size={14} muted />
+            </V.DisclosureCaret>
           </V.Button>
         </>
       ) : variant === "ghost" ? (
@@ -640,7 +638,7 @@ function ImageAttachment({
               source={photos[f.name]}
               label={f.alt ?? f.name}
             />
-            <V.Button variant="outline" onPress={() => show(false)}>
+            <V.Button variant="outline" onClick={() => show(false)}>
               Close
             </V.Button>
           </View>

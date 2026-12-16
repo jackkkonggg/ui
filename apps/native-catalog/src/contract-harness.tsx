@@ -504,7 +504,7 @@ function OutsideButton() {
     <Button
       ref={ref}
       variant="outline"
-      onPress={() => {
+      onClick={() => {
         if (Platform.OS === "macos") ref.current?.focus()
       }}
     >
@@ -590,7 +590,7 @@ function Harness() {
             key={name}
             testID={`harness-${name}`}
             variant={name === component ? "default" : "outline"}
-            onPress={() => {
+            onClick={() => {
               setComponent(name)
               setIndex(0)
             }}
@@ -601,7 +601,7 @@ function Harness() {
         <Button
           testID="harness-next"
           variant="outline"
-          onPress={() => setIndex((i) => i + 1)}
+          onClick={() => setIndex((i) => i + 1)}
         >
           Next case
         </Button>
@@ -618,7 +618,7 @@ function Harness() {
           ref={before}
           testID="harness-before"
           variant="outline"
-          onPress={() => {
+          onClick={() => {
             if (Platform.OS === "macos") before.current?.focus()
           }}
         >

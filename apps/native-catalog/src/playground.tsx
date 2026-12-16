@@ -189,15 +189,16 @@ export function Playground() {
               <V.Text type="body-sm" style={muted}>
                 Save this prompt and its settings on this device.
               </V.Text>
-              <V.TextField
-                label="Preset name"
-                value={values.title}
-                onChangeText={(title) => update({ title })}
-              />
+              <V.Field>
+                <V.FieldLabel>Preset name</V.FieldLabel>
+                <V.Input
+                  value={values.title}
+                  onValueChange={(title) => update({ title })}
+                />
+              </V.Field>
               <V.Button
-                variant="primary"
                 disabled={!ready || !title}
-                onPress={async () => {
+                onClick={async () => {
                   const ok = await persist(
                     [
                       { ...values, title },
@@ -216,7 +217,7 @@ export function Playground() {
                   {notice}
                 </V.Text>
               )}
-              <V.Button onPress={close}>Cancel</V.Button>
+              <V.Button onClick={close}>Cancel</V.Button>
             </>
           )}
         </V.Dialog>
@@ -240,8 +241,7 @@ export function Playground() {
                 Copy the current prompt and settings as JSON.
               </V.Text>
               <V.Button
-                variant="primary"
-                onPress={() => {
+                onClick={() => {
                   Clipboard.setString(snippet)
                   tell("Preset copied.")
                   close()
@@ -249,7 +249,7 @@ export function Playground() {
               >
                 Copy preset
               </V.Button>
-              <V.Button onPress={close}>Cancel</V.Button>
+              <V.Button onClick={close}>Cancel</V.Button>
             </>
           )}
         </V.Dialog>
@@ -283,11 +283,10 @@ export function Playground() {
         <View style={{ flex: wide ? 1 : undefined, minWidth: 0, gap: 16 }}>
           {values.mode === "Complete" ? (
             <V.Textarea
-              hideLabel
-              label="Prompt"
+              aria-label="Prompt"
               placeholder="Write a tagline for an ice cream shop"
               value={values.prompt}
-              onChangeText={(prompt) => update({ prompt })}
+              onValueChange={(prompt) => update({ prompt })}
               style={editorStyle}
             />
           ) : (
@@ -297,29 +296,31 @@ export function Playground() {
               >
                 {values.mode === "Insert" ? (
                   <V.Textarea
-                    hideLabel
-                    label="Insertion"
+                    aria-label="Insertion"
                     placeholder="Write your text with [insert] where the completion belongs"
                     value={values.insertion}
-                    onChangeText={(insertion) => update({ insertion })}
+                    onValueChange={(insertion) => update({ insertion })}
                     style={editorStyle}
                   />
                 ) : (
                   <>
                     <V.Textarea
-                      hideLabel
-                      label="Input"
+                      aria-label="Input"
                       placeholder="We is going to the market."
                       value={values.input}
-                      onChangeText={(input) => update({ input })}
+                      onValueChange={(input) => update({ input })}
                       style={{ ...editorStyle, minHeight: wide ? 560 : 210 }}
                     />
-                    <V.Textarea
-                      label="Instructions"
-                      placeholder="Fix the grammar."
-                      value={values.instructions}
-                      onChangeText={(instructions) => update({ instructions })}
-                    />
+                    <V.Field>
+                      <V.FieldLabel>Instructions</V.FieldLabel>
+                      <V.Textarea
+                        placeholder="Fix the grammar."
+                        value={values.instructions}
+                        onValueChange={(instructions) =>
+                          update({ instructions })
+                        }
+                      />
+                    </V.Field>
                   </>
                 )}
               </View>
@@ -344,8 +345,7 @@ export function Playground() {
             }}
           >
             <V.Button
-              variant="primary"
-              onPress={() => {
+              onClick={() => {
                 setHistory((old) => [values, ...old])
                 tell("Prompt added to local history.")
               }}
@@ -394,9 +394,7 @@ export function Playground() {
               <V.TabsList aria-label="Mode" stretch>
                 {modes.map((value, i) => (
                   <V.TabsTrigger key={value} value={value} aria-label={value}>
-                    {(color) => (
-                      <Glyph name={modeIcons[i]} size={16} color={color} />
-                    )}
+                    <Glyph name={modeIcons[i]} />
                   </V.TabsTrigger>
                 ))}
               </V.TabsList>
@@ -432,8 +430,7 @@ export function Playground() {
                 </V.Text>
               </View>
               <V.Slider
-                hideLabel
-                label={label}
+                aria-label={label}
                 value={values[key]}
                 min={0}
                 max={max}

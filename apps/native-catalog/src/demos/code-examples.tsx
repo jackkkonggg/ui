@@ -416,11 +416,11 @@ function CodeExample({ id }: { id: ExampleName }) {
   }, [length, total])
   const replay = (
     <V.Button
-      accessibilityLabel="Replay"
+      aria-label="Replay"
       size="sm"
       variant="outline"
       disabled={length < total}
-      onPress={() => reveal(0)}
+      onClick={() => reveal(0)}
       style={{ alignSelf: "flex-start" }}
     >
       Replay

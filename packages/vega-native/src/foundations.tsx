@@ -1,4 +1,10 @@
-import React, { createContext, useContext } from "react"
+import React, {
+  createContext,
+  Fragment,
+  isValidElement,
+  useContext,
+  type ReactNode,
+} from "react"
 import {
   colors,
   fontFamilies,
@@ -47,6 +53,59 @@ export function inputTextStyle(role: TypeRole, multiline = false, width = 0) {
 }
 
 export const TextDirection = createContext<"rtl" | "ltr" | undefined>(undefined)
+
+/**
+ * The colour and icon size that a surface such as a Button, Badge or tab gives its content, as CSS `color` and the
+ * web hosts' `[&_svg]` sizing do. `Text` and `Icon` read it, so callers compose `<Button><Icon name="plus" />Add</Button>`
+ * without passing colours down.
+ */
+type ForegroundStyle = {
+  color: string
+  iconSize?: number
+  /** An inverted surface such as a tooltip, where web's Kbd draws in the surface's colour instead of muted. */
+  inverse?: boolean
+}
+const ForegroundContext = createContext<ForegroundStyle | undefined>(undefined)
+export function Foreground({
+  children,
+  ...style
+}: ForegroundStyle & { children: ReactNode }) {
+  return <ForegroundContext value={style}>{children}</ForegroundContext>
+}
+export function useForeground() {
+  return useContext(ForegroundContext)
+}
+
+const isTextNode = (node: ReactNode): node is string | number =>
+  typeof node === "string" || typeof node === "number"
+
+/** Draws each run of text in `children` through `render`, since React Native only accepts text inside `<Text>`. */
+export function textRuns(
+  children: ReactNode,
+  render: (text: string) => ReactNode
+): ReactNode {
+  const parts = React.Children.toArray(children)
+  if (parts.every(isTextNode))
+    return parts.length ? render(parts.join("")) : null
+  return parts.map((part, index) =>
+    isTextNode(part) ? (
+      <Fragment key={"text-" + index}>{render(String(part))}</Fragment>
+    ) : (
+      part
+    )
+  )
+}
+
+/** The plain text in `node`, used as an accessible name. Text inside other components is left out. */
+export function textOf(node: ReactNode): string | undefined {
+  if (isTextNode(node)) return String(node)
+  const parts = Array.isArray(node)
+    ? node.map(textOf)
+    : isValidElement<{ children?: ReactNode }>(node) && node.type === Fragment
+      ? [textOf(node.props.children)]
+      : []
+  return parts.filter(Boolean).join(" ") || undefined
+}
 const InsideText = createContext(false)
 
 export function Text({
@@ -58,6 +117,7 @@ export function Text({
   const { width } = useWindowDimensions()
   const nested = useContext(InsideText)
   const direction = useContext(TextDirection)
+  const foreground = useForeground()
   const clickable =
     !!(props.onPress || props.onLongPress) &&
     !props.disabled &&
@@ -73,7 +133,7 @@ export function Text({
         {...props}
         style={[
           nativeTextStyle(type, width),
-          { color: palette.foreground },
+          { color: foreground?.color ?? palette.foreground },
           direction &&
             !nested && {
               writingDirection: direction,
@@ -147,25 +207,27 @@ const paths = {
 export function Icon({
   name,
   color,
-  size = 18,
+  size,
 }: {
   name: keyof typeof images | keyof typeof paths
   color?: string
   size?: number
 }) {
   const palette = usePalette()
-  const tint = color ?? palette.foreground
+  const foreground = useForeground()
+  const tint = color ?? foreground?.color ?? palette.foreground
+  const side = size ?? foreground?.iconSize ?? 18
   if (name === "check" || name === "caret-down") {
     return (
       <Image
         accessible={false}
         source={images[name]}
-        style={{ width: size, height: size, tintColor: tint }}
+        style={{ width: side, height: side, tintColor: tint }}
       />
     )
   }
   return (
-    <Svg accessible={false} width={size} height={size} viewBox="0 0 256 256">
+    <Svg accessible={false} width={side} height={side} viewBox="0 0 256 256">
       <Path d={paths[name]} fill={tint} />
     </Svg>
   )

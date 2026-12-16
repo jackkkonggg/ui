@@ -8,6 +8,10 @@ import {
   DisclosureCaret,
   DisclosurePanel,
   DropdownMenu,
+  Field,
+  FieldError,
+  FieldLabel,
+  Input,
   InputGroup,
   motion,
   OverlayHost,
@@ -15,7 +19,6 @@ import {
   SidebarPanel,
   Switch,
   Text,
-  TextField,
   useMotionValue,
   usePalette,
 } from "@jackkkonggg/vega-native"
@@ -209,17 +212,20 @@ function Calendars({ groups }: { groups: NonNullable<Source["calendars"]> }) {
           <DisclosurePanel open={opened.includes(group.name)}>
             <View style={{ gap: 4 }}>
               {[...group.items, ...(index === 0 ? added : [])].map((name) => (
-                <Checkbox
-                  key={name}
-                  label={name}
-                  checked={!hidden.includes(name)}
-                  style={{ minHeight: 32, paddingHorizontal: 4 }}
-                  onCheckedChange={(checked) =>
-                    setHidden((prev) =>
-                      checked ? prev.filter((v) => v !== name) : [...prev, name]
-                    )
-                  }
-                />
+                <Field key={name} orientation="horizontal">
+                  <Checkbox
+                    checked={!hidden.includes(name)}
+                    style={{ minHeight: 32, paddingHorizontal: 4 }}
+                    onCheckedChange={(checked) =>
+                      setHidden((prev) =>
+                        checked
+                          ? prev.filter((v) => v !== name)
+                          : [...prev, name]
+                      )
+                    }
+                  />
+                  <FieldLabel>{name}</FieldLabel>
+                </Field>
               ))}
             </View>
           </DisclosurePanel>
@@ -236,26 +242,27 @@ function Calendars({ groups }: { groups: NonNullable<Source["calendars"]> }) {
         </Action>
       ) : (
         <View style={{ gap: 6 }}>
-          <TextField
-            label="Calendar name"
-            autoFocus
-            value={draft}
-            onChangeText={setDraft}
-            onSubmitEditing={createCalendar}
-          />
+          <Field>
+            <FieldLabel>Calendar name</FieldLabel>
+            <Input
+              autoFocus
+              value={draft}
+              onValueChange={setDraft}
+              onSubmitEditing={createCalendar}
+            />
+          </Field>
           <View style={{ flexDirection: "row", gap: 4 }}>
-            <Button size="sm" variant="outline" onPress={() => setDraft(null)}>
+            <Button size="sm" variant="outline" onClick={() => setDraft(null)}>
               Cancel
             </Button>
             <Button
               size="sm"
-              variant="primary"
               disabled={
                 !draft.trim() ||
                 groups.some((g) => g.items.includes(draft.trim())) ||
                 added.includes(draft.trim())
               }
-              onPress={createCalendar}
+              onClick={createCalendar}
             >
               Add
             </Button>
@@ -278,23 +285,25 @@ function OptIn() {
       <Text type="body-sm" style={{ color: p["muted-foreground"] }}>
         Opt-in to receive updates and news about the sidebar.
       </Text>
-      <TextField
-        label="Email"
-        hideLabel
-        placeholder="Email"
-        keyboardType="email-address"
-        value={email}
-        autoCapitalize="none"
-        onChangeText={(v) => {
-          setEmail(v)
-          setSent(false)
-          setAttempt(false)
-        }}
-        error={attempt && !valid ? "Enter a valid email." : undefined}
-      />
+      <Field>
+        <Input
+          aria-label="Email"
+          placeholder="Email"
+          keyboardType="email-address"
+          value={email}
+          autoCapitalize="none"
+          onValueChange={(v) => {
+            setEmail(v)
+            setSent(false)
+            setAttempt(false)
+          }}
+        />
+        <FieldError>
+          {attempt && !valid ? "Enter a valid email." : undefined}
+        </FieldError>
+      </Field>
       <Button
-        variant="primary"
-        onPress={() => {
+        onClick={() => {
           setAttempt(true)
           setSent(valid)
         }}
@@ -671,11 +680,10 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
           }}
         >
           <Text type="body-strong">{selected}</Text>
-          <Switch
-            label="Unreads"
-            checked={unread}
-            onCheckedChange={setUnread}
-          />
+          <Field orientation="horizontal">
+            <Switch checked={unread} onCheckedChange={setUnread} />
+            <FieldLabel>Unreads</FieldLabel>
+          </Field>
         </View>
         <InputGroup
           label="Search mail"
@@ -924,7 +932,7 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
             {mail.email} · {mail.date}
           </Text>
           <Text>{mail.teaser}</Text>
-          <Button onPress={() => setMail(undefined)}>Back to messages</Button>
+          <Button onClick={() => setMail(undefined)}>Back to messages</Button>
         </View>
       ) : (
         <>

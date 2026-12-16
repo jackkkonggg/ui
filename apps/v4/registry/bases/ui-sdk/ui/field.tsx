@@ -65,7 +65,11 @@ function Field({
   className,
   orientation = "vertical",
   ...props
-}: React.ComponentProps<"div"> & VariantProps<typeof fieldVariants>) {
+}: React.ComponentProps<"div"> &
+  VariantProps<typeof fieldVariants> & {
+    /** Draws the field's label in the destructive colour, as the Field contract describes. */
+    "data-invalid"?: boolean | "true" | "false"
+  }) {
   return (
     <div
       role="group"

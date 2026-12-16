@@ -177,18 +177,20 @@ export function CardPreview({
               </V.Text>
               <Hint>{t[1]}</Hint>
             </View>
-            <V.Button variant="link" onPress={() => tell("Sign-up selected.")}>
+            <V.Button variant="link" onClick={() => tell("Sign-up selected.")}>
               {t[2]}
             </V.Button>
           </View>
-          <V.Input
-            label={t[3]}
-            keyboardType="email-address"
-            autoCapitalize="none"
-            placeholder="m@example.com"
-            value={email}
-            onChangeText={input}
-          />
+          <V.Field>
+            <V.FieldLabel>{t[3]}</V.FieldLabel>
+            <V.Input
+              keyboardType="email-address"
+              autoCapitalize="none"
+              placeholder="m@example.com"
+              value={email}
+              onValueChange={input}
+            />
+          </V.Field>
           <View style={{ gap: 8 }}>
             <View
               style={{
@@ -211,25 +213,24 @@ export function CardPreview({
               </V.Action>
             </View>
             <V.Input
-              hideLabel
-              label={t[4]}
+              aria-label={t[4]}
               secureTextEntry
               value={password}
-              onChangeText={secret}
+              onValueChange={secret}
             />
           </View>
           <View style={{ gap: 8 }}>
             <V.Button
               variant="default"
               style={{ alignSelf: "stretch" }}
-              onPress={login}
+              onClick={login}
             >
               {t[6]}
             </V.Button>
             <V.Button
               variant="outline"
               style={{ alignSelf: "stretch" }}
-              onPress={() => tell("Google login selected.")}
+              onClick={() => tell("Google login selected.")}
             >
               {t[7]}
             </V.Button>
@@ -295,7 +296,7 @@ export function EmptyPreview() {
         <V.Item
           title={selected === "new" ? "Untitled project" : "Imported project"}
           trailing={
-            <V.Button variant="outline" size="sm" onPress={() => set("")}>
+            <V.Button variant="outline" size="sm" onClick={() => set("")}>
               Back
             </V.Button>
           }
@@ -309,10 +310,10 @@ export function EmptyPreview() {
       description="You haven't created any projects yet. Get started by creating your first project."
     >
       <DemoRow>
-        <V.Button variant="default" onPress={() => set("new")}>
+        <V.Button variant="default" onClick={() => set("new")}>
           Create Project
         </V.Button>
-        <V.Button variant="outline" onPress={() => set("import")}>
+        <V.Button variant="outline" onClick={() => set("import")}>
           Import Project
         </V.Button>
       </DemoRow>
@@ -320,10 +321,10 @@ export function EmptyPreview() {
         size="sm"
         variant="link"
         style={{ alignSelf: "center" }}
-        endIcon={<DemoIcon name="ArrowUpRight" size={14} />}
-        onPress={() => set(selected ? "" : "help")}
+        onClick={() => set(selected ? "" : "help")}
       >
         Learn More
+        <DemoIcon name="ArrowUpRight" size={14} />
       </V.Button>
       {selected === "help" && (
         <Hint>Create a project to organize your work.</Hint>
@@ -344,7 +345,7 @@ export function ItemPreview() {
             variant="outline"
             size="sm"
             style={{ alignSelf: "center" }}
-            onPress={() => set(!selected)}
+            onClick={() => set(!selected)}
           >
             {selected ? "Done" : "Action"}
           </V.Button>

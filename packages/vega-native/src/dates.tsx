@@ -258,11 +258,12 @@ export function Calendar({
           <Button
             size="icon-sm"
             variant="ghost"
-            icon={rtl ? "caret-right" : "caret-left"}
-            accessibilityLabel="Previous month"
+            aria-label="Previous month"
             disabled={!!min && cursor.slice(0, 7) <= min.slice(0, 7)}
-            onPress={() => focusDate(adjacent(-1))}
-          />
+            onClick={() => focusDate(adjacent(-1))}
+          >
+            <Icon name={rtl ? "caret-right" : "caret-left"} />
+          </Button>
         )}
         {captionLayout === "dropdown" ? (
           <View
@@ -321,11 +322,12 @@ export function Calendar({
           <Button
             size="icon-sm"
             variant="ghost"
-            icon={rtl ? "caret-left" : "caret-right"}
-            accessibilityLabel="Next month"
+            aria-label="Next month"
             disabled={!!max && cursor.slice(0, 7) >= max.slice(0, 7)}
-            onPress={() => focusDate(adjacent(1))}
-          />
+            onClick={() => focusDate(adjacent(1))}
+          >
+            <Icon name={rtl ? "caret-left" : "caret-right"} />
+          </Button>
         )}
       </View>
       <View style={styles.week}>
@@ -529,22 +531,15 @@ export function DatePicker({
       <Button
         ref={trigger}
         variant="outline"
-        endIcon={
-          <Icon
-            name="caret-down"
-            size={16}
-            color={palette["muted-foreground"]}
-          />
-        }
         testID={testID}
-        accessibilityLabel={label}
+        aria-label={label}
         accessibilityValue={{ text: caption }}
         labelStyle={{
           fontWeight: "400",
           color: props.value ? palette.foreground : palette["muted-foreground"],
         }}
         accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(true)}
+        onClick={() => setOpen(true)}
         style={{
           width: "100%",
           maxWidth: 240,
@@ -552,6 +547,7 @@ export function DatePicker({
         }}
       >
         {caption}
+        <Icon name="caret-down" size={16} color={palette["muted-foreground"]} />
       </Button>
       {open && (
         <Overlay
@@ -577,7 +573,7 @@ export function DatePicker({
                 setOpen(false)
               }}
             />
-            {!desktop && <Button onPress={() => setOpen(false)}>Close</Button>}
+            {!desktop && <Button onClick={() => setOpen(false)}>Close</Button>}
           </View>
         </Overlay>
       )}

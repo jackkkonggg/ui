@@ -117,7 +117,7 @@ export function NoticeExample({
             <V.Button
               key={pos}
               variant="outline"
-              onPress={() => publish("Default", pos)}
+              onClick={() => publish("Default", pos)}
             >
               {pos
                 .split("-")
@@ -131,7 +131,7 @@ export function NoticeExample({
               <V.Button
                 key={type}
                 variant="outline"
-                onPress={() => publish(type)}
+                onClick={() => publish(type)}
               >
                 {type}
               </V.Button>
@@ -140,7 +140,7 @@ export function NoticeExample({
         ) : (
           <V.Button
             variant="outline"
-            onPress={() =>
+            onClick={() =>
               publish(example === "promise" ? "Promise" : "Default")
             }
           >

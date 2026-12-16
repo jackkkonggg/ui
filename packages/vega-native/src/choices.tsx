@@ -29,6 +29,7 @@ import {
 import { Action } from "./action"
 import { JoinedButtonGroup } from "./controls"
 import { useDirection } from "./direction"
+import { useFieldControl } from "./field"
 import { focusControl, invalidBorder, invalidOutline } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
@@ -37,21 +38,15 @@ import { ChoiceMark } from "./motion-parts"
 
 export type Choice = { value: string; label: string; disabled?: boolean }
 /**
- * Native extras on top of the Checkbox and Switch contracts: a visible `label` drawn beside the control (web composes
- * a separate `Label` instead) that also names it when `aria-label` is absent.
+ * Native styling on top of the Checkbox and Switch contracts. Labels and descriptions compose around the control in a
+ * `Field`, as on web, which names the control and lets a press on its label toggle it.
  */
-type CheckProps = {
-  label?: string
-  hideLabel?: boolean
-  testID?: string
-}
 type CheckPresentation = {
-  description?: string
+  testID?: string
   style?: ViewStyle
   checkedColor?: string
   checkedForeground?: string
-  invalid?: boolean
-  trailing?: boolean
+  "aria-invalid"?: boolean
   size?: "sm" | "default"
 }
 /** The shared keyboard model, applied to a Pressable, which on macOS presses on both Space and Enter by default. */
@@ -87,23 +82,19 @@ function useControllable<T>(
 
 function Check({
   kind,
-  label,
-  hideLabel,
+  id,
   checked: checkedProp,
   defaultChecked = false,
   onCheckedChange,
   disabled,
   "aria-label": ariaLabel,
   testID,
-  description,
   style,
   checkedColor,
   checkedForeground,
-  invalid = false,
-  trailing = false,
+  "aria-invalid": ariaInvalid = false,
   size = "default",
-}: CheckProps &
-  CheckPresentation &
+}: CheckPresentation &
   Omit<CheckboxProps, "checked" | "defaultChecked"> & {
     kind: "switch" | "checkbox"
     checked?: CheckboxCheckedState
@@ -117,6 +108,12 @@ function Check({
   )
   const indeterminate = state === "indeterminate"
   const checked = state === true
+  const field = useFieldControl(id, {
+    disabled: !!disabled,
+    checked,
+    activate: () => setState(pressedState(state)),
+  })
+  const invalid = ariaInvalid || field.invalid
   const toggle = kind === "switch"
   const fill = checkedColor ?? p.primary
   const small = toggle && size === "sm"
@@ -134,29 +131,23 @@ function Check({
       disabled={disabled}
       accessibilityRole={kind}
       accessibilityState={{ checked: indeterminate ? "mixed" : checked }}
-      accessibilityLabel={ariaLabel ?? label}
-      accessibilityHint={description}
+      accessibilityLabel={ariaLabel ?? field.label}
+      accessibilityHint={field.hint}
       {...activationKeyProps(kind)}
       focusOnPress
       onPress={() => setState(pressedState(state))}
       style={{
-        alignSelf: trailing ? "stretch" : "flex-start",
-        flexDirection: trailing ? "row-reverse" : "row",
-        justifyContent: trailing ? "space-between" : "flex-start",
-        maxWidth: "100%",
-        gap: toggle ? 8 : 12,
+        alignSelf: "flex-start",
         minHeight: 16,
         borderWidth: 0,
         paddingHorizontal: 0,
         paddingVertical: 0,
-        alignItems: description ? "flex-start" : "center",
         ...(invalid && { outlineWidth: 0, borderColor: "transparent" }),
         ...style,
       }}
     >
       <Animated.View
         style={{
-          marginTop: description ? 2 : 0,
           width: toggle ? (small ? 24 : 32) : 16,
           height: toggle ? (small ? 14 : 18.4) : 16,
           borderRadius: toggle ? 10 : radii.sm,
@@ -207,38 +198,13 @@ function Check({
           </ChoiceMark>
         )}
       </Animated.View>
-      {!hideLabel && label !== undefined && (
-        <View style={{ flexShrink: 1, gap: description ? 4 : 0 }}>
-          <Text
-            accessible={false}
-            type="label"
-            style={{
-              lineHeight: description || disabled ? 20 : 16,
-              color: invalid ? p.destructive : p.foreground,
-            }}
-          >
-            {label}
-          </Text>
-          {description && (
-            <Text
-              accessible={false}
-              type="body-sm"
-              style={{ color: p["muted-foreground"], lineHeight: 21 }}
-            >
-              {description}
-            </Text>
-          )}
-        </View>
-      )}
     </Action>
   )
 }
-export function Checkbox(
-  props: CheckboxProps & CheckProps & CheckPresentation
-) {
+export function Checkbox(props: CheckboxProps & CheckPresentation) {
   return <Check {...props} kind="checkbox" />
 }
-export function Switch(props: SwitchProps & CheckProps & CheckPresentation) {
+export function Switch(props: SwitchProps & CheckPresentation) {
   return <Check {...props} kind="switch" />
 }
 export function Toggle({

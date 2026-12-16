@@ -59,7 +59,7 @@ export function Dialog({
         style={triggerStyle}
         variant={triggerVariant}
         accessibilityState={{ expanded: open }}
-        onPress={() =>
+        onClick={() =>
           open
             ? overlayCloses(kind, "trigger-press") && dismiss()
             : setOpen(true)
@@ -115,7 +115,7 @@ export function Dialog({
             </View>
             {typeof children === "function" ? children(dismiss) : children}
             {typeof children !== "function" && (
-              <Button ref={close} onPress={dismiss}>
+              <Button ref={close} onClick={dismiss}>
                 Close
               </Button>
             )}
@@ -231,7 +231,7 @@ export function Drawer({
         size={triggerSize}
         style={props.triggerStyle}
         accessibilityState={{ expanded: open }}
-        onPress={() => setOpen(true)}
+        onClick={() => setOpen(true)}
       >
         {props.trigger}
       </Button>
@@ -288,7 +288,7 @@ export function Drawer({
               {content}
               {(props.showCloseButton ||
                 typeof props.children !== "function") && (
-                <Button onPress={close}>Close</Button>
+                <Button onClick={close}>Close</Button>
               )}
             </ScrollView>
           ) : (
@@ -321,7 +321,7 @@ export function AlertDialog({
     [open, setOpen] = useState(false)
   return (
     <>
-      <Button variant="outline" ref={ref} onPress={() => setOpen(true)}>
+      <Button variant="outline" ref={ref} onClick={() => setOpen(true)}>
         {trigger}
       </Button>
       {open && (

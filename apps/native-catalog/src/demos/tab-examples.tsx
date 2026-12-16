@@ -85,14 +85,8 @@ function Example({ example }: { example: TabExample }) {
             >
               {example.options.map(({ icon, label, ...item }) => (
                 <TabsTrigger key={item.value} {...item}>
-                  {icon
-                    ? (color) => (
-                        <>
-                          <Icon name={icon} color={color} size={16} />
-                          {label}
-                        </>
-                      )
-                    : label}
+                  {icon && <Icon name={icon} />}
+                  {label}
                 </TabsTrigger>
               ))}
             </TabsList>

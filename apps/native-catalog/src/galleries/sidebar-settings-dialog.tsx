@@ -109,7 +109,7 @@ export function SidebarSettingsDialog({
           </View>
         </Panel>
       ) : (
-        <Button onPress={() => setDialogOpen(true)}>Open Dialog</Button>
+        <Button onClick={() => setDialogOpen(true)}>Open Dialog</Button>
       )}
     </View>
   )

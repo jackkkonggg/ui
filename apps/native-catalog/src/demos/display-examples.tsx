@@ -200,7 +200,7 @@ function ControlledProgress() {
   return (
     <DemoFrame width={384} gap={16}>
       <V.Progress value={value} />
-      <V.Slider hideLabel value={value} onValueChange={set} label="Progress" />
+      <V.Slider value={value} onValueChange={set} aria-label="Progress" />
     </DemoFrame>
   )
 }

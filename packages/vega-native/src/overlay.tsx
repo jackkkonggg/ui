@@ -838,7 +838,7 @@ export function ConfirmationSheet({
               }}
               testID={testID && testID + "-cancel"}
               disabled={busy}
-              onPress={dismiss}
+              onClick={dismiss}
             >
               {cancelLabel}
             </Button>
@@ -849,8 +849,7 @@ export function ConfirmationSheet({
               }}
               testID={testID && testID + "-confirm"}
               disabled={busy}
-              variant="primary"
-              onPress={onConfirm}
+              onClick={onConfirm}
             >
               {confirmLabel}
             </Button>

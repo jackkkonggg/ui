@@ -7,7 +7,7 @@ import React, {
 import { Animated, ScrollView, View, type ViewStyle } from "react-native"
 
 import { Button } from "./controls"
-import { usePalette } from "./foundations"
+import { Icon, usePalette } from "./foundations"
 import { MessageBlur } from "./message-blur"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
 import { OverlayBackground } from "./overlay-background"
@@ -337,16 +337,17 @@ export function MessageScroller({
           <Button
             disabled={!canScrollDown}
             size="icon-sm"
-            icon="caret-down"
             variant="outline"
-            accessibilityLabel="Jump to latest"
+            aria-label="Jump to latest"
             style={{
               alignSelf: "center",
               borderRadius: 16,
               backgroundColor: p.background,
             }}
-            onPress={() => request("end")}
-          />
+            onClick={() => request("end")}
+          >
+            <Icon name="caret-down" />
+          </Button>
         </Animated.View>
       </OverlayBackground>
     </View>

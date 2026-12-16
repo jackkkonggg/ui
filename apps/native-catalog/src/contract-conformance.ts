@@ -8,8 +8,16 @@ import type { ComponentProps } from "react"
 import type {
   AspectRatio,
   Badge,
+  Button,
   ButtonGroup,
   Checkbox,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+  Input,
   Kbd,
   Label,
   Progress,
@@ -21,9 +29,19 @@ import type {
 } from "@jackkkonggg/vega-native"
 import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
+import type { ButtonProps } from "@jackkkonggg/vega-ui/button"
 import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
 import type { CheckboxProps } from "@jackkkonggg/vega-ui/checkbox"
 import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
+import type {
+  FieldContentProps,
+  FieldDescriptionProps,
+  FieldErrorProps,
+  FieldGroupProps,
+  FieldLabelProps,
+  FieldProps,
+} from "@jackkkonggg/vega-ui/field"
+import type { InputProps } from "@jackkkonggg/vega-ui/input"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
@@ -36,8 +54,18 @@ import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
 export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof AspectRatio>, AspectRatioProps>>,
   Expect<Conforms<ComponentProps<typeof Badge>, BadgeProps>>,
+  Expect<Conforms<ComponentProps<typeof Button>, ButtonProps>>,
   Expect<Conforms<ComponentProps<typeof ButtonGroup>, ButtonGroupProps>>,
   Expect<Conforms<ComponentProps<typeof Checkbox>, CheckboxProps>>,
+  Expect<Conforms<ComponentProps<typeof Field>, FieldProps>>,
+  Expect<Conforms<ComponentProps<typeof FieldContent>, FieldContentProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof FieldDescription>, FieldDescriptionProps>
+  >,
+  Expect<Conforms<ComponentProps<typeof FieldError>, FieldErrorProps>>,
+  Expect<Conforms<ComponentProps<typeof FieldGroup>, FieldGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof FieldLabel>, FieldLabelProps>>,
+  Expect<Conforms<ComponentProps<typeof Input>, InputProps>>,
   Expect<Conforms<ComponentProps<typeof Kbd>, KbdProps>>,
   Expect<Conforms<ComponentProps<typeof Label>, LabelProps>>,
   Expect<Conforms<ComponentProps<typeof Progress>, ProgressProps>>,

@@ -66,7 +66,7 @@ export function PanelTrigger({
         accessibilityState={{ expanded: open }}
         variant={variant}
         size={small ? "sm" : "default"}
-        onPress={() => set(true)}
+        onClick={() => set(true)}
       >
         {label}
       </V.Button>
@@ -139,11 +139,12 @@ function Dismiss({ close }: { close: () => void }) {
     <View style={{ position: "absolute", right: 12, top: 12 }}>
       <V.Button
         size="icon-xs"
-        icon="close"
-        accessibilityLabel="Close"
+        aria-label="Close"
         variant="ghost"
-        onPress={close}
-      />
+        onClick={close}
+      >
+        <V.Icon name="close" />
+      </V.Button>
     </View>
   )
 }
@@ -263,14 +264,14 @@ export function AlertExample({ name }: { name: keyof typeof alerts }) {
             <V.Button
               variant="outline"
               style={small ? { flex: 1 } : undefined}
-              onPress={close}
+              onClick={close}
             >
               {cancel}
             </V.Button>
             <V.Button
               variant={danger ? "destructive" : "default"}
               style={small ? { flex: 1 } : undefined}
-              onPress={close}
+              onClick={close}
             >
               {confirm}
             </V.Button>
@@ -319,9 +320,8 @@ export function DialogExample({
           </View>
           {share && (
             <V.Input
-              label="Link"
-              hideLabel
-              editable={false}
+              aria-label="Link"
+              disabled
               selectTextOnFocus
               defaultValue="https://ui.shadcn.com/docs/installation"
             />
@@ -331,7 +331,7 @@ export function DialogExample({
             <View style={{ alignItems: share ? "flex-start" : "flex-end" }}>
               <V.Button
                 variant={sticky ? "outline" : "default"}
-                onPress={close}
+                onClick={close}
               >
                 Close
               </V.Button>
@@ -380,14 +380,14 @@ export function SheetExample({ side }: { side?: Side }) {
                 <V.Button
                   variant="default"
                   style={{ alignSelf: "stretch" }}
-                  onPress={close}
+                  onClick={close}
                 >
                   Save changes
                 </V.Button>
                 <V.Button
                   style={{ alignSelf: "stretch" }}
                   variant="outline"
-                  onPress={close}
+                  onClick={close}
                 >
                   Cancel
                 </V.Button>
@@ -451,7 +451,7 @@ export function PopoverExample({
                       {label}
                     </V.Text>
                     <View style={{ flex: 1 }}>
-                      <V.Input hideLabel label={label} defaultValue={initial} />
+                      <V.Input aria-label={label} defaultValue={initial} />
                     </View>
                   </View>
                 ))}
@@ -576,7 +576,7 @@ export function DrawerExample({
             <V.Button
               style={{ alignSelf: "stretch" }}
               variant={nested ? "outline" : "default"}
-              onPress={close}
+              onClick={close}
             >
               Close
             </V.Button>
@@ -599,16 +599,21 @@ export function ResponsiveDrawer() {
       {(close) => (
         <View style={{ padding: desktop ? 24 : 16, gap: 24 }}>
           <Heading title="Edit profile" description={profileDescription} />
-          <V.Input
-            label="Email"
-            keyboardType="email-address"
-            defaultValue="shadcn@example.com"
-          />
-          <V.Input label="Username" defaultValue="@shadcn" />
+          <V.Field>
+            <V.FieldLabel>Email</V.FieldLabel>
+            <V.Input
+              keyboardType="email-address"
+              defaultValue="shadcn@example.com"
+            />
+          </V.Field>
+          <V.Field>
+            <V.FieldLabel>Username</V.FieldLabel>
+            <V.Input defaultValue="@shadcn" />
+          </V.Field>
           <V.Button
             style={{ alignSelf: "stretch" }}
             variant="default"
-            onPress={close}
+            onClick={close}
           >
             Save changes
           </V.Button>

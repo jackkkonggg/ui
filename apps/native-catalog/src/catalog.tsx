@@ -1,9 +1,11 @@
 import { useEffect, useEffectEvent, useReducer, useRef, useState } from "react"
 import {
   Action,
+  Field,
+  FieldLabel,
+  Input,
   OverlayHost,
   Text,
-  TextField,
   usePalette,
   VegaAppearanceProvider,
 } from "@jackkkonggg/vega-native"
@@ -462,13 +464,15 @@ function CatalogShell({
                   ) : overview ? (
                     <View style={{ width: "100%", maxWidth: 1600 }}>
                       {!mac && (
-                        <TextField
-                          label="Search catalog"
-                          testID="catalog-search"
-                          value={query}
-                          onChangeText={search}
-                          placeholder="Search"
-                        />
+                        <Field>
+                          <FieldLabel>Search catalog</FieldLabel>
+                          <Input
+                            testID="catalog-search"
+                            value={query}
+                            onValueChange={search}
+                            placeholder="Search"
+                          />
+                        </Field>
                       )}
                       {!mac && query.trim() ? (
                         <Directory page={page} query={query} open={navigate} />
@@ -589,16 +593,18 @@ function CatalogShell({
                       {showDirectory ? (
                         <>
                           {!mac && (
-                            <TextField
-                              label="Search catalog"
-                              testID="catalog-search"
-                              value={query}
-                              onChangeText={search}
-                              autoCorrect={false}
-                              autoCapitalize="none"
-                              returnKeyType="search"
-                              placeholder="Components, charts, blocks…"
-                            />
+                            <Field>
+                              <FieldLabel>Search catalog</FieldLabel>
+                              <Input
+                                testID="catalog-search"
+                                value={query}
+                                onValueChange={search}
+                                autoCorrect={false}
+                                autoCapitalize="none"
+                                returnKeyType="search"
+                                placeholder="Components, charts, blocks…"
+                              />
+                            </Field>
                           )}
                           <Directory
                             page={page}

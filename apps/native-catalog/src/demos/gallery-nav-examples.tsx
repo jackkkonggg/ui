@@ -148,8 +148,8 @@ function PageSize() {
             : { size: "icon" as const, icon: "caret-left" as const })}
           variant="ghost"
           accessibilityValue={{ text: "Page " + page }}
-          accessibilityLabel="Previous page"
-          onPress={() => setPage((n) => Math.max(1, n - 1))}
+          aria-label="Previous page"
+          onClick={() => setPage((n) => Math.max(1, n - 1))}
         />
         <V.Button
           {...(showLabels
@@ -160,8 +160,8 @@ function PageSize() {
             : { size: "icon" as const, icon: "caret-right" as const })}
           variant="ghost"
           accessibilityValue={{ text: "Page " + page }}
-          accessibilityLabel="Next page"
-          onPress={() => setPage((n) => n + 1)}
+          aria-label="Next page"
+          onClick={() => setPage((n) => n + 1)}
         />
       </DemoRow>
     </DemoRow>
@@ -215,9 +215,7 @@ function ProductDetails() {
                 This panel can be expanded or collapsed to reveal additional
                 content.
               </V.Text>
-              <V.Button variant="primary" size="xs">
-                Learn More
-              </V.Button>
+              <V.Button size="xs">Learn More</V.Button>
             </View>
           </V.DisclosurePanel>
         </View>
@@ -234,11 +232,10 @@ function RadiusSettings() {
         {["X", "Y"].map((axis, i) => (
           <View key={axis} style={{ flex: 1, minWidth: 0 }}>
             <V.Input
-              hideLabel
-              label={"Radius " + axis}
+              aria-label={"Radius " + axis}
               value={values[start + i]}
               keyboardType="numeric"
-              onChangeText={(value) =>
+              onValueChange={(value) =>
                 update((v) => v.map((x, j) => (j === start + i ? value : x)))
               }
             />
@@ -264,11 +261,12 @@ function RadiusSettings() {
           <V.Button
             variant="outline"
             size="icon"
-            icon={open ? "minus" : "plus"}
-            accessibilityLabel="Additional radius settings"
+            aria-label="Additional radius settings"
             accessibilityState={{ expanded: open }}
-            onPress={() => set(!open)}
-          />
+            onClick={() => set(!open)}
+          >
+            <V.Icon name={open ? "minus" : "plus"} />
+          </V.Button>
         </View>
       </V.Card>
     </DemoFrame>
@@ -424,7 +422,7 @@ function SlideCarousel({ kind }: { kind: CarouselKind }) {
       gap={8}
     >
       <V.Carousel
-        label="Numbered slides"
+        aria-label="Numbered slides"
         page={page}
         onPageChange={setPage}
         loop={auto}
@@ -481,7 +479,7 @@ function SlideCarousel({ kind }: { kind: CarouselKind }) {
           size="sm"
           style={{ alignSelf: "center" }}
           disabled={!motionKnown}
-          onPress={() => play(!playing)}
+          onClick={() => play(!playing)}
         >
           {playing ? "Pause rotation" : "Play slides"}
         </V.Button>

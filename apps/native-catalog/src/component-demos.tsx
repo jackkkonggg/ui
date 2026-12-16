@@ -64,18 +64,18 @@ const option = (label: string) => ({ label, value: label })
 function InputDemo() {
   const [value, set] = useState("")
   return (
-    <V.Field
-      label="API Key"
-      description="Your API key is encrypted and stored securely."
-    >
+    <V.Field>
+      <V.FieldLabel>API Key</V.FieldLabel>
       <V.Input
-        hideLabel
-        label="API Key"
+        aria-label="API Key"
         secureTextEntry
         placeholder="sk-..."
         value={value}
-        onChangeText={set}
+        onValueChange={set}
       />
+      <V.FieldDescription>
+        Your API key is encrypted and stored securely.
+      </V.FieldDescription>
     </V.Field>
   )
 }
@@ -84,12 +84,14 @@ function LabelDemo() {
   const [checked, toggle] = useState(false)
   return (
     <DemoRow>
-      <V.Checkbox
-        style={{ gap: 8 }}
-        label="Accept terms and conditions"
-        checked={checked}
-        onCheckedChange={toggle}
-      />
+      <V.Field orientation="horizontal">
+        <V.Checkbox
+          style={{ gap: 8 }}
+          checked={checked}
+          onCheckedChange={toggle}
+        />
+        <V.FieldLabel>Accept terms and conditions</V.FieldLabel>
+      </V.Field>
     </DemoRow>
   )
 }
@@ -98,11 +100,10 @@ function TextareaDemo() {
   const [value, set] = useState("")
   return (
     <V.Textarea
-      hideLabel
-      label="Message"
+      aria-label="Message"
       placeholder="Type your message here."
       value={value}
-      onChangeText={set}
+      onValueChange={set}
     />
   )
 }
@@ -140,43 +141,42 @@ function InputOtpDemo() {
 }
 
 function CheckboxDemo() {
-  const p = V.usePalette(),
-    [terms, setTerms] = useState(false),
+  const [terms, setTerms] = useState(false),
     [confirmed, setConfirmed] = useState(true),
     [notifications, setNotifications] = useState(false)
   return (
     <View style={{ gap: 28 }}>
-      <V.Checkbox
-        label="Accept terms and conditions"
-        checked={terms}
-        onCheckedChange={setTerms}
-      />
-      <V.Checkbox
-        label="Accept terms and conditions"
-        description="By clicking this checkbox, you agree to the terms."
-        checked={confirmed}
-        onCheckedChange={setConfirmed}
-      />
-      <V.Checkbox
-        label="Enable notifications"
-        disabled
-        checked={false}
-        onCheckedChange={() => {}}
-      />
-      <V.Checkbox
-        label="Enable notifications"
-        description="You can enable or disable notifications at any time."
-        checked={notifications}
-        onCheckedChange={setNotifications}
-        style={{
-          alignSelf: "stretch",
-          borderRadius: radii.lg,
-          paddingHorizontal: 12,
-          paddingVertical: 12,
-          borderWidth: 1,
-          borderColor: notifications ? p.primary : p.border,
-        }}
-      />
+      <V.Field orientation="horizontal">
+        <V.Checkbox checked={terms} onCheckedChange={setTerms} />
+        <V.FieldLabel>Accept terms and conditions</V.FieldLabel>
+      </V.Field>
+      <V.Field orientation="horizontal">
+        <V.Checkbox checked={confirmed} onCheckedChange={setConfirmed} />
+        <V.FieldContent>
+          <V.FieldLabel>Accept terms and conditions</V.FieldLabel>
+          <V.FieldDescription>
+            By clicking this checkbox, you agree to the terms.
+          </V.FieldDescription>
+        </V.FieldContent>
+      </V.Field>
+      <V.Field orientation="horizontal">
+        <V.Checkbox disabled checked={false} onCheckedChange={() => {}} />
+        <V.FieldLabel>Enable notifications</V.FieldLabel>
+      </V.Field>
+      <V.FieldLabel>
+        <V.Field orientation="horizontal">
+          <V.Checkbox
+            checked={notifications}
+            onCheckedChange={setNotifications}
+          />
+          <V.FieldContent>
+            <V.FieldTitle>Enable notifications</V.FieldTitle>
+            <V.FieldDescription>
+              You can enable or disable notifications at any time.
+            </V.FieldDescription>
+          </V.FieldContent>
+        </V.Field>
+      </V.FieldLabel>
     </View>
   )
 }
@@ -257,11 +257,10 @@ function SwitchDemo() {
   const [checked, toggle] = useState(false)
   return (
     <DemoRow>
-      <V.Switch
-        label="Airplane Mode"
-        checked={checked}
-        onCheckedChange={toggle}
-      />
+      <V.Field orientation="horizontal">
+        <V.Switch checked={checked} onCheckedChange={toggle} />
+        <V.FieldLabel>Airplane Mode</V.FieldLabel>
+      </V.Field>
     </DemoRow>
   )
 }
@@ -326,7 +325,7 @@ function SliderDemo() {
   const [amount, adjust] = useState(75)
   return (
     <DemoFrame width={336}>
-      <V.Slider hideLabel label="Value" value={amount} onValueChange={adjust} />
+      <V.Slider aria-label="Value" value={amount} onValueChange={adjust} />
     </DemoFrame>
   )
 }
@@ -419,17 +418,18 @@ function ButtonDemo() {
       <V.Button
         variant="outline"
         accessibilityValue={{ text: String(count) }}
-        onPress={() => set(count + 1)}
+        onClick={() => set(count + 1)}
       >
         Button
       </V.Button>
       <V.Button
         variant="outline"
         size="icon"
-        icon="arrow-up"
-        accessibilityLabel="Submit"
-        onPress={() => set(count + 1)}
-      />
+        aria-label="Submit"
+        onClick={() => set(count + 1)}
+      >
+        <V.Icon name="arrow-up" />
+      </V.Button>
     </DemoRow>
   )
 }

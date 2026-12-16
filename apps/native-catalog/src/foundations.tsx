@@ -1,6 +1,9 @@
 import React, { useState } from "react"
 import {
   Accordion,
+  Field,
+  FieldLabel,
+  Input,
   nativeTextStyle,
   Panel,
   Select,
@@ -8,7 +11,6 @@ import {
   TabsList,
   TabsTrigger,
   Text,
-  TextField,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import {
@@ -200,12 +202,14 @@ export function Typography() {
             {sample || "Gladly yours · 0123456789"}
           </Text>
         </View>
-        <TextField
-          label="Your sample"
-          placeholder="Gladly yours · 0123456789"
-          value={sample}
-          onChangeText={edit}
-        />
+        <Field>
+          <FieldLabel>Your sample</FieldLabel>
+          <Input
+            placeholder="Gladly yours · 0123456789"
+            value={sample}
+            onValueChange={edit}
+          />
+        </Field>
         <Select
           label="Letterforms"
           value={letters}

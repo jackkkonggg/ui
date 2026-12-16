@@ -12,7 +12,7 @@ import {
 
 import { Action } from "./action"
 import { Checkbox } from "./choices"
-import { Button, TextField } from "./controls"
+import { Button, Input } from "./controls"
 import { hoverEvents, macCursor } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
@@ -224,9 +224,8 @@ export function Table({
             {selection && (
               <View style={checkStyle}>
                 <Checkbox
-                  hideLabel
                   style={{ minHeight: 38, borderWidth: 0 }}
-                  label="Select all rows"
+                  aria-label="Select all rows"
                   checked={selectedCount > 0 && !all ? "indeterminate" : all}
                   onCheckedChange={(yes) =>
                     selection.change(
@@ -313,9 +312,8 @@ export function Table({
               {selection && (
                 <View style={checkStyle}>
                   <Checkbox
-                    hideLabel
                     style={{ minHeight: 38, borderWidth: 0 }}
-                    label={"Select " + row.id}
+                    aria-label={"Select " + row.id}
                     checked={selection.ids.has(row.id)}
                     onCheckedChange={(yes) => selection.change([row.id], yes)}
                   />
@@ -415,12 +413,11 @@ export function DataTable({
         }}
       >
         <View style={{ flex: 1, maxWidth: selectable ? 384 : undefined }}>
-          <TextField
-            hideLabel={selectable}
-            label={filterColumn ? "Filter " + filterColumn : "Filter rows"}
+          <Input
+            aria-label={filterColumn ? "Filter " + filterColumn : "Filter rows"}
             placeholder={filterPlaceholder}
             value={query}
-            onChangeText={(q) => {
+            onValueChange={(q) => {
               change(q)
               go(1)
             }}
@@ -505,7 +502,7 @@ export function DataTable({
               variant="outline"
               size="sm"
               disabled={current === 1}
-              onPress={() => go(current - 1)}
+              onClick={() => go(current - 1)}
             >
               Previous
             </Button>
@@ -513,7 +510,7 @@ export function DataTable({
               variant="outline"
               size="sm"
               disabled={current === count}
-              onPress={() => go(current + 1)}
+              onClick={() => go(current + 1)}
             >
               Next
             </Button>

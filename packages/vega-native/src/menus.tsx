@@ -25,12 +25,7 @@ import { Platform, ScrollView, TextInput, View } from "react-native"
 
 import { Action } from "./action"
 import type { Choice } from "./choices"
-import {
-  Button,
-  JoinedButtonGroup,
-  TextField,
-  type ButtonProps,
-} from "./controls"
+import { Button, Input, JoinedButtonGroup, type ButtonProps } from "./controls"
 import { useDirection } from "./direction"
 import { focusControl, invalidOutline } from "./focus"
 import { InputGroup } from "./forms"
@@ -192,10 +187,10 @@ function Menu({
           ref={anchor}
           disabled={disabled}
           testID={testID}
-          accessibilityLabel={label}
+          aria-label={label}
           accessibilityState={{ expanded: open }}
           style={{ alignSelf: "flex-start", ...triggerStyle }}
-          onPress={() => openAtTrigger()}
+          onClick={() => openAtTrigger()}
         >
           {label}
         </Button>
@@ -641,84 +636,91 @@ function MenuList({
           }
         )
   const command = mode === "command"
-  const Editor =
-    command || (field && (field.start || keepOpen)) ? InputGroup : TextField
-  const editor = search && (
-    <Editor
-      {...(Editor === InputGroup
-        ? {
-            start: command ? (
-              <Icon
-                name="magnifying-glass"
-                size={16}
-                color={p["muted-foreground"]}
-              />
-            ) : (
-              field?.start
-            ),
-            wrap: keepOpen,
-            containerStyle: {
-              paddingHorizontal: keepOpen ? 6 : 12,
-              paddingRight: field?.caret ? 34 : 6,
-              paddingVertical: keepOpen ? 4 : 0,
-              ...(command && {
-                minHeight: 32,
-                paddingHorizontal: 8,
-                marginHorizontal: 4,
-                marginTop: 4,
-              }),
-              ...(invalidAtAnchor && {
-                borderColor: p.destructive,
-                ...invalidOutline(p),
-              }),
-            },
-          }
-        : { invalid: editAtAnchor && invalidAtAnchor })}
-      label={label}
-      testID={field ? testID : testID && testID + "-input"}
-      ref={field?.input}
-      editable={!field?.disabled}
-      accessibilityState={field ? { expanded: field.open } : undefined}
-      onFocus={field?.openAtTrigger}
-      onPressIn={field?.disabled ? undefined : field?.openAtTrigger}
-      autoCorrect={false}
-      autoCapitalize="none"
-      {...(editAtAnchor ? arrows : {})}
-      style={
-        Editor === InputGroup
-          ? {
-              minWidth: 48,
-              flexBasis: 48,
-              flexGrow: 1,
-              ...(command && { height: 30 }),
-            }
-          : editAtAnchor
+  const grouped = command || !!(field && (field.start || keepOpen))
+  const editorProps = {
+    testID: field ? testID : testID && testID + "-input",
+    ref: field?.input,
+    accessibilityState: field ? { expanded: field.open } : undefined,
+    onFocus: field?.openAtTrigger,
+    onPressIn: field?.disabled ? undefined : field?.openAtTrigger,
+    autoCorrect: false,
+    autoCapitalize: "none",
+    ...(editAtAnchor ? arrows : {}),
+    autoFocus: field ? field.defaultOpen : !inline,
+    placeholder: placeholder ?? "Search…",
+    value:
+      field && !field.open
+        ? (actions.find((item) => item.value === selected)?.label ?? "")
+        : query,
+    submitBehavior: keepOpen ? "submit" : "blurAndSubmit",
+    returnKeyType: "go",
+    onSubmitEditing: submit,
+  } as const
+  const edit = (text: string) => {
+    if (field && !field.open) field.openAtTrigger()
+    change(text)
+    activate(mode === "command" ? firstEnabled(visibleFor(text)) : undefined)
+  }
+  const editor =
+    search &&
+    (grouped ? (
+      <InputGroup
+        {...editorProps}
+        start={
+          command ? (
+            <Icon
+              name="magnifying-glass"
+              size={16}
+              color={p["muted-foreground"]}
+            />
+          ) : (
+            field?.start
+          )
+        }
+        wrap={keepOpen}
+        containerStyle={{
+          paddingHorizontal: keepOpen ? 6 : 12,
+          paddingRight: field?.caret ? 34 : 6,
+          paddingVertical: keepOpen ? 4 : 0,
+          ...(command && {
+            minHeight: 32,
+            paddingHorizontal: 8,
+            marginHorizontal: 4,
+            marginTop: 4,
+          }),
+          ...(invalidAtAnchor && {
+            borderColor: p.destructive,
+            ...invalidOutline(p),
+          }),
+        }}
+        label={label}
+        hideLabel
+        editable={!field?.disabled}
+        onChangeText={edit}
+        style={{
+          minWidth: 48,
+          flexBasis: 48,
+          flexGrow: 1,
+          ...(command && { height: 30 }),
+        }}
+      />
+    ) : (
+      <Input
+        {...editorProps}
+        aria-label={label}
+        aria-invalid={editAtAnchor && invalidAtAnchor}
+        disabled={field?.disabled}
+        onValueChange={edit}
+        style={
+          editAtAnchor
             ? {
                 paddingRight: 34,
                 ...(invalidAtAnchor && { borderColor: p.destructive }),
               }
             : undefined
-      }
-      hideLabel
-      autoFocus={field ? field.defaultOpen : !inline}
-      placeholder={placeholder ?? "Search…"}
-      value={
-        field && !field.open
-          ? (actions.find((item) => item.value === selected)?.label ?? "")
-          : query
-      }
-      onChangeText={(text) => {
-        if (field && !field.open) field.openAtTrigger()
-        change(text)
-        activate(
-          mode === "command" ? firstEnabled(visibleFor(text)) : undefined
-        )
-      }}
-      submitBehavior={keepOpen ? "submit" : "blurAndSubmit"}
-      returnKeyType="go"
-      onSubmitEditing={submit}
-    />
-  )
+        }
+      />
+    ))
   const list = (
     <View
       style={{
@@ -897,7 +899,7 @@ function MenuList({
       {!inline &&
         !editAtAnchor &&
         (Platform.OS !== "macos" || !valid.length) && (
-          <Button variant="outline" onPress={close}>
+          <Button variant="outline" onClick={close}>
             Cancel
           </Button>
         )}
@@ -1151,14 +1153,15 @@ export function Combobox(props: ComboboxProps) {
               disabled={disabled}
               size="icon-xs"
               variant="ghost"
-              icon="close"
-              accessibilityLabel={"Clear " + label}
-              onPress={() =>
+              aria-label={"Clear " + label}
+              onClick={() =>
                 props.multiple
                   ? props.onValueChange([])
                   : props.onValueChange("")
               }
-            />
+            >
+              <Icon name="close" />
+            </Button>
           </View>
         )}
       </View>

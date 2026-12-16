@@ -6,6 +6,7 @@ import {
   MessageScroller,
   Text,
   usePalette,
+  Icon,
 } from "@jackkkonggg/vega-native"
 import { colors } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
@@ -200,12 +201,13 @@ export function ChatPreview() {
           )}
           <Button
             size="icon-sm"
-            icon="arrow-up"
-            accessibilityLabel="Send"
+            aria-label="Send"
             variant="default"
             disabled={waiting || count >= turns.length}
-            onPress={send}
-          />
+            onClick={send}
+          >
+            <Icon name="arrow-up" />
+          </Button>
         </View>
       </View>
     </Card>

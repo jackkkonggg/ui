@@ -143,8 +143,8 @@ export function Attachment({
         <Button
           size="sm"
           variant="ghost"
-          accessibilityLabel={"Remove " + filename}
-          onPress={onRemove}
+          aria-label={"Remove " + filename}
+          onClick={onRemove}
         >
           Remove
         </Button>

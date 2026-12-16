@@ -404,13 +404,13 @@ function SendButton({
 }) {
   return (
     <V.Button
-      variant="primary"
-      icon="arrow-up"
       size={small ? "icon-sm" : "icon"}
-      accessibilityLabel={label}
+      aria-label={label}
       disabled={disabled}
-      onPress={send}
-    />
+      onClick={send}
+    >
+      <V.Icon name="arrow-up" />
+    </V.Button>
   )
 }
 function Composer({
@@ -493,8 +493,7 @@ function Composer({
             <V.Text type="caption">{peek}px</V.Text>
             <View style={{ flex: 1 }}>
               <V.Slider
-                hideLabel
-                label="Previous context peek"
+                aria-label="Previous context peek"
                 min={64}
                 max={128}
                 step={1}
@@ -654,7 +653,7 @@ function TranscriptExample({ kind }: { kind: Kind }) {
         <V.Button
           style={{ alignSelf: "stretch" }}
           disabled={history ? loaded : complete}
-          onPress={
+          onClick={
             history
               ? () => {
                   load(true)

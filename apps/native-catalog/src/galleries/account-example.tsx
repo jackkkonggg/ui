@@ -101,10 +101,9 @@ export function AccountExample() {
               onSubmitEditing={() => signIn("Email")}
             />
             <Button
-              variant="primary"
               style={{ alignSelf: "stretch" }}
               testID="auth-submit"
-              onPress={() => signIn("Email")}
+              onClick={() => signIn("Email")}
               disabled={busy}
             >
               Sign In with Email
@@ -119,11 +118,11 @@ export function AccountExample() {
           </View>
           <Button
             variant="outline"
-            startIcon={<Glyph name="GithubLogo" size={16} />}
-            onPress={() => signIn("GitHub")}
+            onClick={() => signIn("GitHub")}
             disabled={busy}
             style={{ alignSelf: "stretch" }}
           >
+            <Glyph name="GithubLogo" size={16} />
             GitHub
           </Button>
           <Text type="body-sm" style={[muted, { textAlign: "center" }]}>
@@ -143,7 +142,7 @@ export function AccountExample() {
           top: wide ? 32 : 16,
         }}
       >
-        <Button variant="ghost" onPress={() => field.current?.focus()}>
+        <Button variant="ghost" onClick={() => field.current?.focus()}>
           Login
         </Button>
       </View>

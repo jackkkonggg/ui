@@ -36,10 +36,11 @@ function ButtonSizes() {
             </V.Button>
             <V.Button
               size={size === "default" ? "icon" : `icon-${size}`}
-              accessibilityLabel="Submit"
-              icon="arrow-up-right"
+              aria-label="Submit"
               variant="outline"
-            />
+            >
+              <V.Icon name="arrow-up-right" />
+            </V.Button>
           </DemoRow>
         ))}
       </View>
@@ -49,11 +50,13 @@ function ButtonSizes() {
 function ButtonLoading() {
   return (
     <DemoRow>
-      <V.Button variant="outline" disabled startIcon={<V.Spinner />}>
+      <V.Button variant="outline" disabled>
+        <V.Spinner />
         Generating
       </V.Button>
-      <V.Button variant="secondary" disabled endIcon={<V.Spinner />}>
+      <V.Button variant="secondary" disabled>
         Downloading
+        <V.Spinner />
       </V.Button>
     </DemoRow>
   )
@@ -68,13 +71,9 @@ function SpinnerButtons() {
           variant={v}
           size="sm"
           disabled
-          startIcon={
-            <V.Spinner
-              color={i === 0 ? p["primary-foreground"] : p.foreground}
-            />
-          }
           style={{ alignSelf: "center" }}
         >
+          <V.Spinner color={i === 0 ? p["primary-foreground"] : p.foreground} />
           {["Loading...", "Please wait", "Processing"][i]}
         </V.Button>
       ))}
@@ -86,17 +85,11 @@ function SpinnerBadges() {
   return (
     <DemoRow gap={16}>
       {(["default", "secondary", "outline"] as const).map((variant, i) => (
-        <V.Badge
-          key={variant}
-          variant={variant}
-          start={
-            <V.Spinner
-              size={12}
-              color={i === 0 ? p["primary-foreground"] : p.foreground}
-            />
-          }
-          style={{ borderRadius: 12 }}
-        >
+        <V.Badge key={variant} variant={variant} style={{ borderRadius: 12 }}>
+          <V.Spinner
+            size={12}
+            color={i === 0 ? p["primary-foreground"] : p.foreground}
+          />
           {["Syncing", "Updating", "Processing"][i]}
         </V.Badge>
       ))}
@@ -107,13 +100,14 @@ function BadgeSpinners() {
   const p = V.usePalette()
   return (
     <DemoRow>
-      <V.Badge
-        variant="destructive"
-        start={<V.Spinner size={12} color={p.destructive} />}
-      >
+      <V.Badge variant="destructive">
+        <V.Spinner size={12} color={p.destructive} />
         Deleting
       </V.Badge>
-      <V.Badge end={<V.Spinner size={12} />}>Generating</V.Badge>
+      <V.Badge>
+        Generating
+        <V.Spinner size={12} />
+      </V.Badge>
     </DemoRow>
   )
 }
@@ -215,7 +209,7 @@ function LoginLink() {
       style={{ alignSelf: "center" }}
       size="sm"
       variant="secondary"
-      onPress={top}
+      onClick={top}
     >
       Login
     </V.Button>
@@ -231,17 +225,13 @@ function LinkedBadge() {
       style={V.macCursor("pointer")}
       onPress={top}
     >
-      <V.Badge
-        variant="default"
-        end={
-          <DemoIcon
-            name="ArrowUpRight"
-            size={12}
-            color={p["primary-foreground"]}
-          />
-        }
-      >
+      <V.Badge variant="default">
         Open Link
+        <DemoIcon
+          name="ArrowUpRight"
+          size={12}
+          color={p["primary-foreground"]}
+        />
       </V.Badge>
     </Pressable>
   )
@@ -285,17 +275,20 @@ export const actionExamples = {
       style={{ alignSelf: "center" }}
       variant="outline"
       size="icon"
-      icon="arrow-circle-up"
-      accessibilityLabel="Move up"
-    />
+      aria-label="Move up"
+    >
+      <V.Icon name="arrow-circle-up" />
+    </V.Button>
   ),
   "button-with-icon": () => (
     <DemoRow>
-      <V.Button variant="outline" icon="git-branch">
+      <V.Button variant="outline">
+        <V.Icon name="git-branch" />
         New Branch
       </V.Button>
-      <V.Button variant="outline" endIcon={<DemoIcon name="GitFork" />}>
+      <V.Button variant="outline">
         Fork
+        <DemoIcon name="GitFork" />
       </V.Button>
     </DemoRow>
   ),
@@ -308,9 +301,10 @@ export const actionExamples = {
         variant="outline"
         size="icon"
         style={{ borderRadius: 24 }}
-        icon="arrow-up"
-        accessibilityLabel="Move up"
-      />
+        aria-label="Move up"
+      >
+        <V.Icon name="arrow-up" />
+      </V.Button>
     </DemoRow>
   ),
   "button-spinner": ButtonLoading,
@@ -326,11 +320,13 @@ export const actionExamples = {
   ),
   "badge-icon": () => (
     <DemoRow>
-      <V.Badge start={<DemoIcon name="CheckCircle" size={12} />}>
+      <V.Badge>
+        <DemoIcon name="CheckCircle" size={12} />
         Verified
       </V.Badge>
-      <V.Badge variant="outline" end={<DemoIcon name="Bookmark" size={12} />}>
+      <V.Badge variant="outline">
         Bookmark
+        <DemoIcon name="Bookmark" size={12} />
       </V.Badge>
     </DemoRow>
   ),

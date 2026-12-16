@@ -420,7 +420,7 @@ export function TraceSteps() {
             variant="outline"
             size="sm"
             style={{ alignSelf: "flex-start" }}
-            onPress={() => {
+            onClick={() => {
               setOpen({})
               setReplay({ stage: 0, words: 0 })
             }}

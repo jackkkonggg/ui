@@ -94,13 +94,13 @@ export function Home({
             flexWrap: "wrap",
           }}
         >
-          <Button testID="home-get-started" onPress={onGetStarted}>
+          <Button testID="home-get-started" onClick={onGetStarted}>
             Get Started
           </Button>
           <Button
             variant="secondary"
             testID="home-view-components"
-            onPress={onComponents}
+            onClick={onComponents}
           >
             View Components
           </Button>

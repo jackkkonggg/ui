@@ -127,10 +127,8 @@ function TimeField({
         }).format(new Date("2000-01-01T" + value + "Z"))
       : value
   return (
-    <V.Field
-      label={label}
-      error={touched && !times(value) ? "Use HH:MM or HH:MM:SS." : undefined}
-    >
+    <V.Field>
+      <V.FieldLabel>{label}</V.FieldLabel>
       <V.InputGroup
         hideLabel
         label={label}
@@ -145,6 +143,9 @@ function TimeField({
         keyboardType="numbers-and-punctuation"
         start={clock ? <Glyph name="Clock" size={16} /> : undefined}
       />
+      <V.FieldError>
+        {touched && !times(value) ? "Use HH:MM or HH:MM:SS." : undefined}
+      </V.FieldError>
     </V.Field>
   )
 }
@@ -263,7 +264,7 @@ function CalendarExample({
                   key={n}
                   size="sm"
                   variant="outline"
-                  onPress={() => {
+                  onClick={() => {
                     const day = addDays(now, Number(n))
                     browse(day.slice(0, 7))
                     set(day)
@@ -366,7 +367,8 @@ function Picker({
         style={{ flexDirection: kind === "time" ? "row" : "column", gap: 12 }}
       >
         <View style={{ flexGrow: kind === "time" ? 1 : 0, flexShrink: 1 }}>
-          <V.Field label={label}>
+          <V.Field>
+            <V.FieldLabel>{label}</V.FieldLabel>
             {editable ? (
               <V.InputGroup
                 hideLabel
@@ -400,21 +402,19 @@ function Picker({
                 ref={anchor}
                 variant="outline"
                 accessibilityState={{ expanded: open }}
-                icon={isRange ? "calendar" : undefined}
-                endIcon={
-                  kind === "time" ? (
-                    <V.Icon name="caret-down" size={14} />
-                  ) : undefined
-                }
                 labelStyle={{ fontWeight: "400" }}
-                onPress={() => show(true)}
+                onClick={() => show(true)}
                 style={{
                   width: "100%",
                   justifyContent:
                     kind === "time" ? "space-between" : "flex-start",
                 }}
               >
+                {isRange && <V.Icon name="calendar" />}
                 {labelButton}
+                {kind === "time" ? (
+                  <V.Icon name="caret-down" size={14} />
+                ) : undefined}
               </V.Button>
             )}
             {natural && date && (
@@ -466,7 +466,7 @@ function Picker({
               />
             )}
             {Platform.OS !== "macos" && (
-              <V.Button onPress={() => show(false)}>Close</V.Button>
+              <V.Button onClick={() => show(false)}>Close</V.Button>
             )}
           </View>
         </V.Overlay>

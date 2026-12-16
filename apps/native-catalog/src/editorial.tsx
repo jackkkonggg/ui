@@ -155,9 +155,7 @@ function Analytics() {
               onValueChange={pick}
             />
           </View>
-          <V.Button variant="primary" onPress={exportReport}>
-            Export Report
-          </V.Button>
+          <V.Button onClick={exportReport}>Export Report</V.Button>
         </View>
       </View>
       {Boolean(notice) && (
@@ -295,13 +293,15 @@ function ArticleDirectory({
     )
   return (
     <V.Panel>
-      <V.TextField
-        label="Search articles"
-        autoCorrect={false}
-        value={query}
-        onChangeText={filter}
-        placeholder="Title, author, or issue"
-      />
+      <V.Field>
+        <V.FieldLabel>Search articles</V.FieldLabel>
+        <V.Input
+          autoCorrect={false}
+          value={query}
+          onValueChange={filter}
+          placeholder="Title, author, or issue"
+        />
+      </V.Field>
       <View>
         {visible.map(({ article, index }) => (
           <View
@@ -385,18 +385,22 @@ function Editor({
       <View style={s.columns}>
         <V.Panel style={s.major}>
           <V.Text type="eyebrow">Manuscript</V.Text>
-          <V.TextField
-            label="Article title"
-            value={draft.title}
-            onChangeText={(title) => change({ title })}
-            placeholder="Untitled article"
-          />
-          <V.Textarea
-            label="Article body"
-            value={draft.body}
-            onChangeText={(body) => change({ body })}
-            style={{ minHeight: 205 }}
-          />
+          <V.Field>
+            <V.FieldLabel>Article title</V.FieldLabel>
+            <V.Input
+              value={draft.title}
+              onValueChange={(title) => change({ title })}
+              placeholder="Untitled article"
+            />
+          </V.Field>
+          <V.Field>
+            <V.FieldLabel>Article body</V.FieldLabel>
+            <V.Textarea
+              value={draft.body}
+              onValueChange={(body) => change({ body })}
+              style={{ minHeight: 205 }}
+            />
+          </V.Field>
           <V.Text type="metadata" style={{ color: p["muted-foreground"] }}>
             {count.toLocaleString()} / 2,000 words
           </V.Text>
@@ -411,42 +415,43 @@ function Editor({
               onValueChange={(issue) => change({ issue })}
               options={fixtures.issues}
             />
-            <V.TextField
-              label="Author"
-              value={draft.author}
-              onChangeText={(author) => change({ author })}
-            />
+            <V.Field>
+              <V.FieldLabel>Author</V.FieldLabel>
+              <V.Input
+                value={draft.author}
+                onValueChange={(author) => change({ author })}
+              />
+            </V.Field>
           </V.Panel>
           <V.Panel>
             <V.Text type="heading">Publication flow</V.Text>
             {fixtures.milestones.map((m, i) => (
-              <V.Checkbox
-                key={m.name}
-                label={m.name}
-                checked={draft.milestones[i]}
-                onCheckedChange={(checked) =>
-                  change({
-                    milestones: draft.milestones.map((prior, j) =>
-                      j === i ? checked : prior
-                    ),
-                  })
-                }
-              />
+              <V.Field key={m.name} orientation="horizontal">
+                <V.Checkbox
+                  checked={draft.milestones[i]}
+                  onCheckedChange={(checked) =>
+                    change({
+                      milestones: draft.milestones.map((prior, j) =>
+                        j === i ? checked : prior
+                      ),
+                    })
+                  }
+                />
+                <V.FieldLabel>{m.name}</V.FieldLabel>
+              </V.Field>
             ))}
-            <V.Textarea
-              label="Note for editor"
-              value={draft.note}
-              onChangeText={(note) => change({ note })}
-            />
+            <V.Field>
+              <V.FieldLabel>Note for editor</V.FieldLabel>
+              <V.Textarea
+                value={draft.note}
+                onValueChange={(note) => change({ note })}
+              />
+            </V.Field>
           </V.Panel>
         </View>
       </View>
       <V.ButtonGroup>
-        <V.Button
-          variant="primary"
-          disabled={!draft.title.trim()}
-          onPress={save}
-        >
+        <V.Button disabled={!draft.title.trim()} onClick={save}>
           Save article
         </V.Button>
       </V.ButtonGroup>
@@ -477,12 +482,14 @@ function MediaLibrary({ table }: { table: boolean }) {
       <V.Panel>
         <View style={s.columns}>
           <View style={{ flexGrow: 1, flexBasis: 220 }}>
-            <V.TextField
-              label="Search files"
-              placeholder="Files, tags, or metadata"
-              value={query}
-              onChangeText={filter}
-            />
+            <V.Field>
+              <V.FieldLabel>Search files</V.FieldLabel>
+              <V.Input
+                placeholder="Files, tags, or metadata"
+                value={query}
+                onValueChange={filter}
+              />
+            </V.Field>
           </View>
           <View style={{ flexGrow: 1, flexBasis: 140 }}>
             <V.Select
@@ -708,9 +715,7 @@ export function Editorial() {
           title="A blank canvas"
           description="Start your publication’s next issue by drafting the first piece."
         >
-          <V.Button variant="primary" onPress={() => edit(null)}>
-            Create first article
-          </V.Button>
+          <V.Button onClick={() => edit(null)}>Create first article</V.Button>
         </V.Empty>
       ) : (
         <MediaLibrary table={page === "Media table"} />

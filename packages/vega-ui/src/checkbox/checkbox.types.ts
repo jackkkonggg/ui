@@ -7,6 +7,8 @@
 export type CheckboxCheckedState = boolean | "indeterminate"
 
 export type CheckboxProps = {
+  /** Links the control to a `Label` whose `htmlFor` matches, which names it and activates it when pressed. */
+  id?: string
   checked?: CheckboxCheckedState
   defaultChecked?: CheckboxCheckedState
   /**

@@ -2,10 +2,13 @@ import React, { useState } from "react"
 import {
   Action,
   Button,
+  Field,
+  FieldError,
+  FieldLabel,
+  Input,
   InputGroup,
   Panel,
   Text,
-  TextField,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import { Image, useWindowDimensions, View } from "react-native"
@@ -174,26 +177,22 @@ export function Authentication({ slug }: { slug: string }) {
           <Button
             key={provider}
             variant="outline"
-            accessibilityLabel={label}
-            startIcon={
-              variant !== "01" && (
-                <Glyph
-                  name={
-                    provider === "GitHub" ? "GithubLogo" : provider + "Logo"
-                  }
-                  size={16}
-                />
-              )
-            }
+            aria-label={label}
             style={
               socialRow
                 ? { flex: 1, paddingHorizontal: 0 }
                 : { alignSelf: "stretch" }
             }
-            onPress={() =>
+            onClick={() =>
               setNotice(provider + " sign-in selected for this preview.")
             }
           >
+            {variant !== "01" && (
+              <Glyph
+                name={provider === "GitHub" ? "GithubLogo" : provider + "Logo"}
+                size={16}
+              />
+            )}
             {variant === "04" ? "" : label}
           </Button>
         )
@@ -292,26 +291,26 @@ export function Authentication({ slug }: { slug: string }) {
         </>
       )}
       {hasName && (
-        <TextField
-          label="Full Name"
-          placeholder="John Doe"
-          value={name}
-          onChangeText={setName}
-          error={attempt ? nameError : undefined}
-        />
+        <Field>
+          <FieldLabel>Full Name</FieldLabel>
+          <Input placeholder="John Doe" value={name} onValueChange={setName} />
+          <FieldError>{attempt ? nameError : undefined}</FieldError>
+        </Field>
       )}
       <View style={{ gap: 5 }}>
-        <TextField
-          label="Email"
-          autoCapitalize="none"
-          autoCorrect={false}
-          keyboardType="email-address"
-          placeholder="m@example.com"
-          value={email}
-          onChangeText={setEmail}
-          error={attempt ? emailError : undefined}
-          testID="auth-email"
-        />
+        <Field>
+          <FieldLabel>Email</FieldLabel>
+          <Input
+            autoCapitalize="none"
+            autoCorrect={false}
+            keyboardType="email-address"
+            placeholder="m@example.com"
+            value={email}
+            onValueChange={setEmail}
+            testID="auth-email"
+          />
+          <FieldError>{attempt ? emailError : undefined}</FieldError>
+        </Field>
         {signup &&
           ["01", "02", "04"].includes(variant) &&
           explanation(
@@ -329,13 +328,15 @@ export function Authentication({ slug }: { slug: string }) {
             {passwordField}
             {signup && (
               <View style={{ flex: pairedPasswords ? 1 : undefined, gap: 6 }}>
-                <TextField
-                  label="Confirm Password"
-                  secureTextEntry
-                  value={confirm}
-                  onChangeText={setConfirm}
-                  error={attempt ? confirmError : undefined}
-                />
+                <Field>
+                  <FieldLabel>Confirm Password</FieldLabel>
+                  <Input
+                    secureTextEntry
+                    value={confirm}
+                    onValueChange={setConfirm}
+                  />
+                  <FieldError>{attempt ? confirmError : undefined}</FieldError>
+                </Field>
                 {!pairedPasswords &&
                   explanation("Please confirm your password.")}
               </View>
@@ -347,9 +348,8 @@ export function Authentication({ slug }: { slug: string }) {
       <View style={{ gap: 10 }}>
         <Button
           testID="auth-submit"
-          variant="primary"
           style={{ alignSelf: "stretch" }}
-          onPress={submit}
+          onClick={submit}
         >
           {recovery
             ? "Preview reset request"
@@ -365,7 +365,7 @@ export function Authentication({ slug }: { slug: string }) {
         )}
         {!recovery && variant !== "05" && accountLink}
         {recovery && (
-          <Button variant="link" onPress={() => resetMode(false)}>
+          <Button variant="link" onClick={() => resetMode(false)}>
             Log in
           </Button>
         )}

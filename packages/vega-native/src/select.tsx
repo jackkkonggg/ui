@@ -401,7 +401,7 @@ function Options<Value extends string>({
       {Platform.OS !== "macos" && (
         <Button
           variant="outline"
-          onPress={onDismiss}
+          onClick={onDismiss}
           testID={testID && testID + "-cancel"}
         >
           Cancel

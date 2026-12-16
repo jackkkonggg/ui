@@ -240,21 +240,22 @@ export function ButtonGroupDemo() {
         <V.Button
           size="icon"
           variant="outline"
-          icon="arrow-left"
-          accessibilityLabel="Go Back"
-          onPress={() => pick("Go Back")}
-        />
+          aria-label="Go Back"
+          onClick={() => pick("Go Back")}
+        >
+          <V.Icon name="arrow-left" />
+        </V.Button>
       )}
       <V.ButtonGroup>
-        <V.Button variant="outline" onPress={() => pick("Archive")}>
+        <V.Button variant="outline" onClick={() => pick("Archive")}>
           Archive
         </V.Button>
-        <V.Button variant="outline" onPress={() => pick("Report")}>
+        <V.Button variant="outline" onClick={() => pick("Report")}>
           Report
         </V.Button>
       </V.ButtonGroup>
       <V.ButtonGroup>
-        <V.Button variant="outline" onPress={() => pick("Snooze")}>
+        <V.Button variant="outline" onClick={() => pick("Snooze")}>
           Snooze
         </V.Button>
         <V.DropdownMenu
@@ -319,7 +320,7 @@ export function CarouselDemo() {
     <DemoFrame width={416}>
       <V.Carousel
         gap={8}
-        label="Numbered slides"
+        aria-label="Numbered slides"
         slides={Array.from({ length: 5 }, (_, i) => ({
           id: String(i + 1),
           content: (

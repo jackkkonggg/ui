@@ -6,6 +6,8 @@
 export type SwitchSize = "sm" | "default"
 
 export type SwitchProps = {
+  /** Links the control to a `Label` whose `htmlFor` matches, which names it and activates it when pressed. */
+  id?: string
   checked?: boolean
   defaultChecked?: boolean
   onCheckedChange?: (checked: boolean) => void

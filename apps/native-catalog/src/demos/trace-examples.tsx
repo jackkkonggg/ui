@@ -177,10 +177,11 @@ function PanelRow({
               <V.Button
                 variant="ghost"
                 size="icon-xs"
-                accessibilityLabel="Close"
-                icon="close"
-                onPress={() => set(false)}
-              />
+                aria-label="Close"
+                onClick={() => set(false)}
+              >
+                <V.Icon name="close" />
+              </V.Button>
             </View>
             <View style={{ gap: 8 }}>{children}</View>
           </View>
@@ -411,7 +412,7 @@ function ConversationTrace({ thinking = false }: { thinking?: boolean }) {
             <V.Button
               variant="outline"
               size="sm"
-              onPress={() => {
+              onClick={() => {
                 expand(undefined)
                 set(done ? -1 : 0)
               }}
@@ -437,7 +438,7 @@ function OpenTrace() {
       >
         <Log>{"\u0024 pnpm --version\n10.33.4"}</Log>
       </V.TraceDisclosure>
-      <V.Button size="sm" variant="outline" onPress={() => setOpen(!open)}>
+      <V.Button size="sm" variant="outline" onClick={() => setOpen(!open)}>
         {open ? "Hide the pnpm output" : "Show the pnpm output"}
       </V.Button>
     </TraceCard>

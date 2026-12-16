@@ -8,6 +8,8 @@
 export type SliderValue = number | number[]
 
 export type SliderProps<Value extends SliderValue = SliderValue> = {
+  /** Links the control to a `Label` whose `htmlFor` matches, which names it and activates it when pressed. */
+  id?: string
   value?: Value
   defaultValue?: Value
   /** Runs on every step of a key or drag, with the whole value. */

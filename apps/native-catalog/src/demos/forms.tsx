@@ -26,23 +26,25 @@ export function PaymentFields() {
           <Hint>All transactions are secure and encrypted</Hint>
         </View>
         <View style={{ gap: 28 }}>
-          <V.Field label="Name on Card">
-            <V.Input hideLabel label="Name on Card" placeholder="Evil Rabbit" />
+          <V.Field>
+            <V.FieldLabel>Name on Card</V.FieldLabel>
+            <V.Input aria-label="Name on Card" placeholder="Evil Rabbit" />
           </V.Field>
-          <V.Field
-            label="Card Number"
-            description="Enter your 16-digit card number"
-          >
+          <V.Field>
+            <V.FieldLabel>Card Number</V.FieldLabel>
             <V.Input
-              hideLabel
-              label="Card Number"
+              aria-label="Card Number"
               placeholder="1234 5678 9012 3456"
               keyboardType="number-pad"
             />
+            <V.FieldDescription>
+              Enter your 16-digit card number
+            </V.FieldDescription>
           </V.Field>
           <View style={{ flexDirection: "row", gap: 16 }}>
             <View style={{ flex: 1 }}>
-              <V.Field label="Month">
+              <V.Field>
+                <V.FieldLabel>Month</V.FieldLabel>
                 <V.Select
                   hideLabel
                   label="Month"
@@ -54,7 +56,8 @@ export function PaymentFields() {
               </V.Field>
             </View>
             <View style={{ flex: 1 }}>
-              <V.Field label="Year">
+              <V.Field>
+                <V.FieldLabel>Year</V.FieldLabel>
                 <V.Select
                   hideLabel
                   label="Year"
@@ -66,10 +69,10 @@ export function PaymentFields() {
               </V.Field>
             </View>
             <View style={{ flex: 1 }}>
-              <V.Field label="CVV">
+              <V.Field>
+                <V.FieldLabel>CVV</V.FieldLabel>
                 <V.Input
-                  hideLabel
-                  label="CVV"
+                  aria-label="CVV"
                   placeholder="123"
                   maxLength={4}
                   keyboardType="number-pad"
@@ -85,28 +88,27 @@ export function PaymentFields() {
           </V.Text>
           <Hint>The billing address associated with your payment method</Hint>
         </View>
-        <V.Checkbox
-          label="Same as shipping address"
-          checked={same}
-          onCheckedChange={toggle}
-        />
-        <V.Field label="Comments">
+        <V.Field orientation="horizontal">
+          <V.Checkbox checked={same} onCheckedChange={toggle} />
+          <V.FieldLabel>Same as shipping address</V.FieldLabel>
+        </V.Field>
+        <V.Field>
+          <V.FieldLabel>Comments</V.FieldLabel>
           <V.Textarea
-            hideLabel
-            label="Comments"
+            aria-label="Comments"
             placeholder="Add any additional comments"
           />
         </V.Field>
         <DemoRow gap={12} style={{ justifyContent: "flex-start" }}>
           <V.Button
             variant="default"
-            onPress={() => say("Sample payment details submitted.")}
+            onClick={() => say("Sample payment details submitted.")}
           >
             Submit
           </V.Button>
           <V.Button
             variant="outline"
-            onPress={() => {
+            onClick={() => {
               m("")
               y("")
               toggle(true)
@@ -147,32 +149,35 @@ export function ProfileForm() {
           <Hint>Update your profile information below.</Hint>
         </View>
         <View style={{ gap: 12 }}>
-          <V.Field
-            label="Username"
-            description="This is your public display name. Must be between 3 and 10 characters. Must only contain letters, numbers, and underscores."
-          >
-            <V.Input
-              hideLabel
-              label="Username"
-              placeholder="shadcn"
-              autoCapitalize="none"
-              value={username}
-              error={(submitted && error) || undefined}
-              onChangeText={write}
-            />
+          <V.Field>
+            <V.FieldLabel>Username</V.FieldLabel>
+            <V.Field>
+              <V.Input
+                aria-label="Username"
+                placeholder="shadcn"
+                autoCapitalize="none"
+                value={username}
+                onValueChange={write}
+              />
+              <V.FieldError>{(submitted && error) || undefined}</V.FieldError>
+            </V.Field>
+            <V.FieldDescription>
+              This is your public display name. Must be between 3 and 10
+              characters. Must only contain letters, numbers, and underscores.
+            </V.FieldDescription>
           </V.Field>
         </View>
         <DemoRow style={{ justifyContent: "flex-start" }}>
           <V.Button
             variant="outline"
-            onPress={() => {
+            onClick={() => {
               write("")
               submit(false)
             }}
           >
             Reset
           </V.Button>
-          <V.Button variant="default" onPress={() => submit(true)}>
+          <V.Button variant="default" onClick={() => submit(true)}>
             Save
           </V.Button>
         </DemoRow>

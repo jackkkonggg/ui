@@ -575,14 +575,15 @@ decision before more components follow.
    `aria-label`. Native callers moved: Spinner and Progress `label` → `aria-label`, Separator `vertical` →
    `orientation`, Toggle `label`/`checked`/`onCheckedChange` → `aria-label`/`pressed`/`onPressedChange`. The
    alternative is React Native names (`onPress`, `accessibilityLabel`) in contracts, with web hosts translating.
-2. **Badge variants.** Native `tone` (`primary`, `neutral`, `destructive`, `outline`, `ghost`) became web's `variant`
-   (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`). Native gained `link`, drawn as underlined
-   primary text with no fill. Native keeps `start`/`end` icon slots as host extras, where web puts icons in
-   `children`. Alternative: drop `link` from the contract.
-3. **Checkbox and Switch labels.** Native draws a visible `label` beside the control; web composes a separate `Label`
-   or `Field`. The contract has no `label`: native keeps an optional `label` as a host extra and now accepts
-   `aria-label`. Alternatives: add `label` to the contract and the web hosts, or drop native's built-in label in favour
-   of composing `Field`.
+2. **Badge variants (done).** Native `tone` (`primary`, `neutral`, `destructive`, `outline`, `ghost`) became web's
+   `variant` (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`). Native gained `link`, drawn as
+   underlined primary text with no fill. Icons go in `children`, as on web: native dropped its `start`/`end` slots, and
+   a Badge gives its content its text colour and a 12-point icon size through `Foreground`.
+3. **Checkbox and Switch labels (done).** Native dropped its built-in `label`, `description` and `trailing`; callers
+   compose `Field`, `FieldLabel`, `FieldContent` and `FieldDescription`, as on web. A native `Field` links its labels
+   to its controls: a label names the control whose `id` matches its `htmlFor` (or the field's only control), pressing
+   the label activates that control, and the description and error become the control's hint. `FieldLabel` around a
+   `Field` draws web's choice card. `invalid` became `aria-invalid`, and `Field` takes `data-invalid`.
 4. **Indeterminate checkboxes.** Native's `indeterminate` boolean became `checked="indeterminate"`, as on web. Pressing
    an indeterminate checkbox still checks it.
 5. **Enter on Checkbox and Switch.** Web ignores Enter, which submits the form; a macOS `Pressable` pressed on Enter as
@@ -590,24 +591,25 @@ decision before more components follow.
 6. **Uncontrolled controls.** Native Checkbox, Switch and Toggle now accept `defaultChecked`/`defaultPressed`, as web
    does; they were controlled-only. Existing controlled callers behave as before.
 7. **Compound parts for composite components.** Alert, Avatar, Breadcrumb, Empty, Field, Item and Pagination contracts
-   use web's compound parts, following Tabs. Native still takes data props (`title`, `description`, `items`,
-   `page`/`count`), so it isn't checked yet; migrating it moves every catalog caller. Alternative: data props on both,
-   with web wrappers over the compound parts.
-8. **Button (native not migrated).** The contract takes `ReactNode` children, `onClick` and `aria-label`. Native takes
-   string children, icon names (`icon`, `startIcon`, `endIcon`) and `onPress`, and icon sizes require `icon` plus
-   `accessibilityLabel`; about 70 catalog callers. Options: native accepts `ReactNode` children (strings drawn in the
-   label colour; icon colour needs a function child, as `TabsTrigger` does), or the contract adopts native's icon
-   names.
-9. **Input (native not migrated).** The contract is web's `Input`: `value`, `defaultValue`, `onValueChange`, no label.
-   Native's `TextField` has a different name, requires a visible `label` and uses `onChangeText`. Open: the name, and
-   whether the label belongs to the field or to a composed `Field`.
+   use web's compound parts, following Tabs. Native Field now composes the same parts and is type-checked; Alert,
+   Avatar, Breadcrumb, Empty, Item and Pagination still take data props (`title`, `description`, `items`,
+   `page`/`count`) until they migrate.
+8. **Button (done).** Native Button takes the contract: `ReactNode` children, `onClick` and `aria-label`, and is
+   type-checked. Icons are children, as on web (`<Button><Icon name="plus" />Add</Button>`); the button gives them its
+   text colour and icon size through a `Foreground` context that `Text`, `Icon` and `Spinner` read, which replaces the
+   `icon`, `startIcon` and `endIcon` props and TabsTrigger's function child. The native-only `primary` variant is gone
+   (`default` is the same).
+9. **Input (done).** Native `TextField` became `Input`, with the contract's `value`, `defaultValue`, `onValueChange`,
+   `disabled` and `aria-label`; its visible label and error compose in a `Field`, as on web. Native keeps React
+   Native's text-entry props (`keyboardType`, `onSubmitEditing` and so on). Slider, Carousel and Resizable also lost
+   their built-in labels for `Field` or `aria-label`.
 10. **Textarea (no contract).** The registry Textarea is a plain `<textarea>` with only DOM `onChange`, so it has no
     value callback to share. Moving it to ui-sdk's `Textarea` would add one; that is a registry change.
 11. **Links without URLs.** Breadcrumb and Pagination links take `href` and `onClick`. Native has no URL routing, so it
     would rely on `onClick`; Vega's router decides whether `href` means anything there.
 12. **Left out of contracts.** Skeleton has no shared props: its size is host styling (`className` on web,
-    `width`/`height` on native). Web's `KbdGroup` has no native counterpart, and native's Kbd `inverse` is a host
-    extra.
+    `width`/`height` on native). Native gained `KbdGroup`, and Kbd lost `inverse`: as on web, it takes the colour of
+    an inverted surface (a tooltip) itself.
 13. **Menu parts.** The menu contract (`packages/vega-ui/src/menu/menu.types.ts`) is web's compound parts:
     `DropdownMenuTrigger`, `…Content`, `…Item`, `…CheckboxItem`, `…RadioGroup`, `…Sub` and so on, with `onSelect`,
     `onCheckedChange` and `onValueChange` receiving values. Native DropdownMenu, ContextMenu and Menubar take one

@@ -62,12 +62,12 @@ export function GalleryDirectory({
         </Text>
         {charts ? (
           <View style={{ flexDirection: "row", gap: 8, marginTop: 8 }}>
-            <Button variant="default" onPress={() => browse(top)}>
+            <Button variant="default" onClick={() => browse(top)}>
               Browse Charts
             </Button>
             <Button
               variant="secondary"
-              onPress={() =>
+              onClick={() =>
                 open(library.Components.find((p) => p.slug === "chart")!)
               }
             >

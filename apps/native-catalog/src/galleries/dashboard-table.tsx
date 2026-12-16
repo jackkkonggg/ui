@@ -5,18 +5,20 @@ import {
   Button,
   Chart,
   DropdownMenu,
+  Field,
+  FieldLabel,
   Icon,
+  Input,
   Overlay,
   Select,
   Table,
+  type TableColumn,
+  type TableRow,
   Tabs,
   TabsList,
   TabsTrigger,
   Text,
-  TextField,
   usePalette,
-  type TableColumn,
-  type TableRow,
 } from "@jackkkonggg/vega-native"
 import { ScrollView, View } from "react-native"
 
@@ -203,17 +205,12 @@ export function DashboardTable({
       label: "Status",
       width: 125,
       render: (row) => (
-        <Badge
-          variant="outline"
-          textColor={p["muted-foreground"]}
-          start={
-            row.cells.status === "Done" ? (
-              <Glyph name="CheckCircle" color="#22c55e" size={13} />
-            ) : (
-              <Icon name="spinner" size={13} />
-            )
-          }
-        >
+        <Badge variant="outline" textColor={p["muted-foreground"]}>
+          {row.cells.status === "Done" ? (
+            <Glyph name="CheckCircle" color="#22c55e" size={13} />
+          ) : (
+            <Icon name="spinner" size={13} />
+          )}
           {String(row.cells.status)}
         </Badge>
       ),
@@ -225,9 +222,8 @@ export function DashboardTable({
       width: 80,
       fixed: true,
       render: (row: TableRow) => (
-        <TextField
-          hideLabel
-          label={`${row.cells.header} ${key}`}
+        <Input
+          aria-label={`${row.cells.header} ${key}`}
           value={String(row.cells[key])}
           style={{
             width: 64,
@@ -238,7 +234,7 @@ export function DashboardTable({
             backgroundColor: "transparent",
             borderColor: "transparent",
           }}
-          onChangeText={(value) => save({ ...itemFor(row), [key]: value })}
+          onValueChange={(value) => save({ ...itemFor(row), [key]: value })}
         />
       ),
     })),
@@ -368,9 +364,9 @@ export function DashboardTable({
               ref={anchor}
               size="sm"
               variant="outline"
-              icon="plus"
-              onPress={() => add()}
+              onClick={() => add()}
             >
+              <Icon name="plus" />
               Add Section
             </Button>
           ) : (
@@ -378,10 +374,11 @@ export function DashboardTable({
               ref={anchor}
               size="icon-sm"
               variant="outline"
-              icon="plus"
-              accessibilityLabel="Add Section"
-              onPress={() => add()}
-            />
+              aria-label="Add Section"
+              onClick={() => add()}
+            >
+              <Icon name="plus" />
+            </Button>
           )}
         </View>
       </View>
@@ -390,14 +387,16 @@ export function DashboardTable({
           {searchable && (
             <View style={rowStyle}>
               <View style={{ flex: 1 }}>
-                <TextField
-                  label="Search documents"
-                  value={table.search}
-                  onChangeText={(value) => {
-                    table.setSearch(value)
-                    setPage(0)
-                  }}
-                />
+                <Field>
+                  <FieldLabel>Search documents</FieldLabel>
+                  <Input
+                    value={table.search}
+                    onValueChange={(value) => {
+                      table.setSearch(value)
+                      setPage(0)
+                    }}
+                  />
+                </Field>
               </View>
               <View style={{ width: 130 }}>
                 <Select
@@ -635,11 +634,13 @@ function DocumentEditor({
           <Text type="label">Trending up by 5.2% this month</Text>
         </>
       )}
-      <TextField
-        label="Header"
-        value={item.header}
-        onChangeText={(header) => table.edit({ ...item, header })}
-      />
+      <Field>
+        <FieldLabel>Header</FieldLabel>
+        <Input
+          value={item.header}
+          onValueChange={(header) => table.edit({ ...item, header })}
+        />
+      </Field>
       <View style={rowStyle}>
         <View style={{ flex: 1 }}>
           <Select
@@ -660,18 +661,22 @@ function DocumentEditor({
       </View>
       <View style={rowStyle}>
         <View style={{ flex: 1 }}>
-          <TextField
-            label="Target"
-            value={item.target}
-            onChangeText={(target) => table.edit({ ...item, target })}
-          />
+          <Field>
+            <FieldLabel>Target</FieldLabel>
+            <Input
+              value={item.target}
+              onValueChange={(target) => table.edit({ ...item, target })}
+            />
+          </Field>
         </View>
         <View style={{ flex: 1 }}>
-          <TextField
-            label="Limit"
-            value={item.limit}
-            onChangeText={(limit) => table.edit({ ...item, limit })}
-          />
+          <Field>
+            <FieldLabel>Limit</FieldLabel>
+            <Input
+              value={item.limit}
+              onValueChange={(limit) => table.edit({ ...item, limit })}
+            />
+          </Field>
         </View>
       </View>
       <Select
@@ -682,14 +687,14 @@ function DocumentEditor({
       />
       <Button
         disabled={!item.header.trim()}
-        onPress={() => {
+        onClick={() => {
           table.save(item)
           table.edit(null)
         }}
       >
         Submit
       </Button>
-      <Button variant="outline" onPress={() => table.edit(null)}>
+      <Button variant="outline" onClick={() => table.edit(null)}>
         Done
       </Button>
     </ScrollView>

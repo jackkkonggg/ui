@@ -18,7 +18,7 @@ import {
 } from "react-native"
 
 import { RadioGroup, type Choice } from "./choices"
-import { Button, TextField } from "./controls"
+import { Button, Input, type InputProps } from "./controls"
 import { Progress } from "./display"
 import {
   invalidOutline,
@@ -26,14 +26,13 @@ import {
   macFocusOutline,
   vegaFocusProps,
 } from "./focus"
-import { inputTextStyle, Text, usePalette } from "./foundations"
+import { Icon, inputTextStyle, Text, usePalette } from "./foundations"
 import { motion, useMotionLoop, useMotionValue } from "./motion"
 import { NotificationViewport, type NoticePosition } from "./overlay"
 
-export { TextField as Input }
-export function Textarea(props: React.ComponentProps<typeof TextField>) {
+export function Textarea(props: InputProps) {
   return (
-    <TextField
+    <Input
       {...props}
       multiline
       style={[
@@ -45,44 +44,6 @@ export function Textarea(props: React.ComponentProps<typeof TextField>) {
         props.style,
       ]}
     />
-  )
-}
-export function Field({
-  label,
-  description,
-  error,
-  children,
-}: {
-  label: string
-  description?: string
-  error?: string
-  children: React.ReactNode
-}) {
-  const p = usePalette()
-  return (
-    <View style={{ gap: 12 }}>
-      <Text type="label" style={{ lineHeight: 19 }}>
-        {label}
-      </Text>
-      {children}
-      {!!description && (
-        <Text
-          type="body-sm"
-          style={{ color: p["muted-foreground"], lineHeight: 21 }}
-        >
-          {description}
-        </Text>
-      )}
-      {!!error && (
-        <Text
-          accessibilityLiveRegion="polite"
-          type="caption"
-          style={{ color: p.destructive }}
-        >
-          {error}
-        </Text>
-      )}
-    </View>
   )
 }
 export function InputGroup({
@@ -430,7 +391,7 @@ export function Form({
   return (
     <View style={{ gap: 14 }}>
       {children}
-      <Button variant="primary" disabled={disabled} onPress={onSubmit}>
+      <Button disabled={disabled} onClick={onSubmit}>
         {submitLabel}
       </Button>
     </View>
@@ -463,15 +424,14 @@ export function Questionnaire({
         }
       />
       <View style={{ flexDirection: "row", justifyContent: "space-between" }}>
-        <Button disabled={index === 0} onPress={() => go((i) => i - 1)}>
+        <Button disabled={index === 0} onClick={() => go((i) => i - 1)}>
           Back
         </Button>
         <Button
-          variant="primary"
           disabled={
             !q.choices.some((c) => c.value === answers[q.id] && !c.disabled)
           }
-          onPress={() =>
+          onClick={() =>
             index < questions.length - 1
               ? go((i) => i + 1)
               : onComplete(answers)
@@ -561,7 +521,7 @@ export function Toast({
           <Button
             size="sm"
             variant="outline"
-            onPress={() => {
+            onClick={() => {
               message.action?.onPress()
               onDismiss()
             }}
@@ -572,10 +532,11 @@ export function Toast({
         <Button
           size="icon-xs"
           variant="ghost"
-          icon="close"
-          accessibilityLabel="Dismiss notification"
-          onPress={onDismiss}
-        />
+          aria-label="Dismiss notification"
+          onClick={onDismiss}
+        >
+          <Icon name="close" />
+        </Button>
       </View>
     </View>
   )

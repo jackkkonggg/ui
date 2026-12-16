@@ -1,5 +1,13 @@
 import React, { useEffect, useState } from "react"
-import { Button, Checkbox, Text } from "@jackkkonggg/vega-native"
+import {
+  Button,
+  Checkbox,
+  Field,
+  FieldContent,
+  FieldDescription,
+  FieldLabel,
+  Text,
+} from "@jackkkonggg/vega-native"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import { View } from "react-native"
 
@@ -64,20 +72,24 @@ export function Notifications() {
       />
       {notifications.map(([id, label, description]) => (
         <View key={id}>
-          <Checkbox
-            label={label}
-            description={description}
-            checked={selected.includes(id)}
-            disabled={busy}
-            onCheckedChange={(checked) => {
-              tell("")
-              setSelected((current) =>
-                checked
-                  ? [...current, id]
-                  : current.filter((value) => value !== id)
-              )
-            }}
-          />
+          <Field orientation="horizontal">
+            <Checkbox
+              checked={selected.includes(id)}
+              disabled={busy}
+              onCheckedChange={(checked) => {
+                tell("")
+                setSelected((current) =>
+                  checked
+                    ? [...current, id]
+                    : current.filter((value) => value !== id)
+                )
+              }}
+            />
+            <FieldContent>
+              <FieldLabel>{label}</FieldLabel>
+              <FieldDescription>{description}</FieldDescription>
+            </FieldContent>
+          </Field>
         </View>
       ))}
       <Button
@@ -85,7 +97,7 @@ export function Notifications() {
         testID="home-save-preferences"
         disabled={busy}
         style={layout.fillButton}
-        onPress={save}
+        onClick={save}
       >
         Save Preferences
       </Button>

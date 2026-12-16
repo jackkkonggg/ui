@@ -8,6 +8,7 @@ import {
   Text,
   ToggleGroup,
   usePalette,
+  Icon,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
@@ -184,13 +185,12 @@ export function Dashboard({ example = false }: { example?: boolean }) {
             <View style={{ flex: 1 }} />
             <Button
               size="sm"
-              icon="plus-circle"
-              variant="primary"
-              onPress={() => {
+              onClick={() => {
                 setSection("Data Library")
                 table.add()
               }}
             >
+              <Icon name="plus-circle" />
               Quick Create
             </Button>
           </View>

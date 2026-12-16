@@ -272,15 +272,12 @@ export function Pagination({
       }}
     >
       {compact ? (
-        <Button
-          {...previous}
-          variant="ghost"
-          size="icon"
-          icon="caret-left"
-          accessibilityLabel="Previous"
-        />
+        <Button {...previous} variant="ghost" size="icon" aria-label="Previous">
+          <Icon name="caret-left" />
+        </Button>
       ) : (
-        <Button {...previous} variant="ghost" icon="caret-left">
+        <Button {...previous} variant="ghost">
+          <Icon name="caret-left" />
           Previous
         </Button>
       )}
@@ -294,27 +291,20 @@ export function Pagination({
           variant={n === page ? "outline" : "ghost"}
           style={{ minWidth: 38, paddingHorizontal: 4 }}
           accessibilityState={{ selected: n === page }}
-          onPress={() => onPageChange(n)}
+          onClick={() => onPageChange(n)}
         >
           {String(n)}
         </Button>
       ))}
       {first + 2 < count && <Text accessible={false}>…</Text>}
       {compact ? (
-        <Button
-          {...next}
-          variant="ghost"
-          size="icon"
-          icon="caret-right"
-          accessibilityLabel="Next"
-        />
+        <Button {...next} variant="ghost" size="icon" aria-label="Next">
+          <Icon name="caret-right" />
+        </Button>
       ) : (
-        <Button
-          {...next}
-          variant="ghost"
-          endIcon={<Icon name="caret-right" size={16} />}
-        >
+        <Button {...next} variant="ghost">
           Next
+          <Icon name="caret-right" size={16} />
         </Button>
       )}
     </View>
@@ -323,7 +313,7 @@ export function Pagination({
 export function Carousel({
   slides,
   loop = false,
-  label = "Slides",
+  "aria-label": label = "Slides",
   page,
   onPageChange,
   orientation = "horizontal",
@@ -333,7 +323,7 @@ export function Carousel({
 }: {
   slides: readonly { id: string; content: React.ReactNode }[]
   loop?: boolean
-  label?: string
+  "aria-label"?: string
   page?: number
   onPageChange?: (page: number) => void
   orientation?: "horizontal" | "vertical"
@@ -407,12 +397,13 @@ export function Carousel({
       <Button
         size="icon-sm"
         variant="outline"
-        icon={vertical ? "caret-up" : "caret-left"}
         style={{ borderRadius: 16, alignSelf: "center" }}
-        accessibilityLabel="Previous slide"
+        aria-label="Previous slide"
         disabled={end === 1 || (!loop && current === 1)}
-        onPress={() => move(current - 1)}
-      />
+        onClick={() => move(current - 1)}
+      >
+        <Icon name={vertical ? "caret-up" : "caret-left"} />
+      </Button>
       <View
         style={
           vertical
@@ -468,12 +459,13 @@ export function Carousel({
       <Button
         size="icon-sm"
         variant="outline"
-        icon={vertical ? "caret-down" : "caret-right"}
         style={{ borderRadius: 16, alignSelf: "center" }}
-        accessibilityLabel="Next slide"
+        aria-label="Next slide"
         disabled={end === 1 || (!loop && current === end)}
-        onPress={() => move(current + 1)}
-      />
+        onClick={() => move(current + 1)}
+      >
+        <Icon name={vertical ? "caret-down" : "caret-right"} />
+      </Button>
     </View>
   )
 }
@@ -547,7 +539,7 @@ export function Sidebar(props: NavProps & { children?: React.ReactNode }) {
     <View style={{ gap: 6 }}>
       <Button
         accessibilityState={{ expanded: open }}
-        onPress={() => set(!open)}
+        onClick={() => set(!open)}
       >
         {open ? "Hide sidebar" : "Show sidebar"}
       </Button>

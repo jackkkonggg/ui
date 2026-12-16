@@ -16,18 +16,12 @@ const row = { flexDirection: "row" as const, alignItems: "center" as const }
 function VerticalGroup() {
   return (
     <V.ButtonGroup orientation="vertical">
-      <V.Button
-        accessibilityLabel="Increase"
-        size="icon"
-        variant="outline"
-        icon="plus"
-      />
-      <V.Button
-        accessibilityLabel="Decrease"
-        size="icon"
-        variant="outline"
-        icon="minus"
-      />
+      <V.Button aria-label="Increase" size="icon" variant="outline">
+        <V.Icon name="plus" />
+      </V.Button>
+      <V.Button aria-label="Decrease" size="icon" variant="outline">
+        <V.Icon name="minus" />
+      </V.Button>
     </V.ButtonGroup>
   )
 }
@@ -52,9 +46,10 @@ function GroupSizes() {
                   : "icon-lg"
             }
             variant="outline"
-            accessibilityLabel="Add"
-            icon="plus"
-          />
+            aria-label="Add"
+          >
+            <V.Icon name="plus" />
+          </V.Button>
         </V.ButtonGroup>
       ))}
     </View>
@@ -69,7 +64,9 @@ function GroupSplit({ clipboard = false }: { clipboard?: boolean }) {
       {clipboard ? (
         <V.Button size={size}>Paste</V.Button>
       ) : (
-        <V.Button size="icon" icon="plus" accessibilityLabel="Add" />
+        <V.Button size="icon" aria-label="Add">
+          <V.Icon name="plus" />
+        </V.Button>
       )}
     </V.ButtonGroup>
   )
@@ -79,20 +76,16 @@ function GroupSearch() {
     <DemoFrame width={230}>
       <View style={row}>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <V.Input
-            label="Search"
-            hideLabel
-            placeholder="Search..."
-            style={left}
-          />
+          <V.Input aria-label="Search" placeholder="Search..." style={left} />
         </View>
         <V.Button
-          accessibilityLabel="Search"
+          aria-label="Search"
           variant="outline"
           size="icon"
-          icon="magnifying-glass"
           style={{ ...right, paddingHorizontal: 14 }}
-        />
+        >
+          <V.Icon name="magnifying-glass" />
+        </V.Button>
       </View>
     </DemoFrame>
   )
@@ -106,11 +99,12 @@ function MessageGroup({ rounded = false }: { rounded?: boolean }) {
       <View style={{ ...row, gap: 8 }}>
         <V.Button
           variant="outline"
-          accessibilityLabel="Add attachment"
+          aria-label="Add attachment"
           size="icon"
-          icon="plus"
           style={{ borderRadius: rounded ? 24 : radii.md }}
-        />
+        >
+          <V.Icon name="plus" />
+        </V.Button>
         <View style={{ flex: 1, minWidth: 0 }}>
           <V.InputGroup
             hideLabel
@@ -237,8 +231,7 @@ function CurrencyGroup() {
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <V.Input
-              hideLabel
-              label="Amount"
+              aria-label="Amount"
               placeholder="10.00"
               keyboardType="decimal-pad"
               style={right}
@@ -266,23 +259,21 @@ function CopilotGroup() {
     anchor = useRef<View>(null)
   return (
     <View style={row}>
-      <V.Button
-        variant="outline"
-        startIcon={<Glyph name="Robot" />}
-        style={left}
-      >
+      <V.Button variant="outline" style={left}>
+        <Glyph name="Robot" />
         Copilot
       </V.Button>
       <V.Button
         ref={anchor}
         accessibilityState={{ expanded: open }}
-        accessibilityLabel="Open Popover"
+        aria-label="Open Popover"
         variant="outline"
         size="icon"
-        icon="caret-down"
         style={right}
-        onPress={() => setOpen(!open)}
-      />
+        onClick={() => setOpen(!open)}
+      >
+        <V.Icon name="caret-down" />
+      </V.Button>
       {open && (
         <V.Overlay
           anchor={anchor}
@@ -299,8 +290,7 @@ function CopilotGroup() {
             </View>
             <View style={{ gap: 8 }}>
               <V.Textarea
-                label="Task Description"
-                hideLabel
+                aria-label="Task Description"
                 placeholder="I need to..."
               />
               <Hint>Copilot will open a pull request for review.</Hint>

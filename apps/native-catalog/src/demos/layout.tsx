@@ -1,5 +1,5 @@
 import React from "react"
-import { Text, usePalette } from "@jackkkonggg/vega-native"
+import { Text, useForeground, usePalette } from "@jackkkonggg/vega-native"
 import { View, type ViewStyle } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
@@ -57,7 +57,7 @@ export function Hint({ children }: { children: React.ReactNode }) {
 }
 export function DemoIcon({
   name,
-  size = 16,
+  size,
   color,
   muted,
 }: {
@@ -67,13 +67,20 @@ export function DemoIcon({
   muted?: boolean
 }) {
   const p = usePalette()
+  const foreground = useForeground()
+  const side = size ?? foreground?.iconSize ?? 16
   return (
-    <Svg accessible={false} width={size} height={size} viewBox="0 0 256 256">
+    <Svg accessible={false} width={side} height={side} viewBox="0 0 256 256">
       {glyphs[name].map((d, i) => (
         <Path
           key={i}
           d={d}
-          fill={color ?? (muted ? p["muted-foreground"] : p.foreground)}
+          fill={
+            color ??
+            (muted
+              ? p["muted-foreground"]
+              : (foreground?.color ?? p.foreground))
+          }
         />
       ))}
     </Svg>

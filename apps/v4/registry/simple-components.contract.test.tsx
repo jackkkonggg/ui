@@ -37,8 +37,10 @@ import type {
   EmptyTitleProps,
 } from "@jackkkonggg/vega-ui/empty"
 import type {
+  FieldContentProps,
   FieldDescriptionProps,
   FieldErrorProps,
+  FieldGroupProps,
   FieldLabelProps,
   FieldProps,
 } from "@jackkkonggg/vega-ui/field"
@@ -106,8 +108,10 @@ import type {
 } from "./bases/ui-sdk/ui/empty"
 import type {
   Field,
+  FieldContent,
   FieldDescription,
   FieldError,
+  FieldGroup,
   FieldLabel,
 } from "./bases/ui-sdk/ui/field"
 import type { Input } from "./bases/ui-sdk/ui/input"
@@ -188,6 +192,8 @@ export type WebHostsMeetContracts = [
   Expect<Conforms<Props<typeof FieldLabel>, FieldLabelProps>>,
   Expect<Conforms<Props<typeof FieldDescription>, FieldDescriptionProps>>,
   Expect<Conforms<Props<typeof FieldError>, FieldErrorProps>>,
+  Expect<Conforms<Props<typeof FieldContent>, FieldContentProps>>,
+  Expect<Conforms<Props<typeof FieldGroup>, FieldGroupProps>>,
   Expect<Conforms<Props<typeof Input>, InputProps>>,
   Expect<Conforms<Props<typeof Item>, ItemProps>>,
   Expect<Conforms<Props<typeof ItemMedia>, ItemMediaProps>>,

@@ -57,13 +57,15 @@ function AlignedSelect() {
     [fruitValue, choose] = useState("banana")
   return (
     <DemoFrame width={320} gap={20}>
-      <V.Switch
-        label="Align Item"
-        description="Toggle to align the item with the trigger."
-        trailing
-        checked={align}
-        onCheckedChange={toggle}
-      />
+      <V.Field orientation="horizontal">
+        <V.FieldContent>
+          <V.FieldLabel>Align Item</V.FieldLabel>
+          <V.FieldDescription>
+            Toggle to align the item with the trigger.
+          </V.FieldDescription>
+        </V.FieldContent>
+        <V.Switch checked={align} onCheckedChange={toggle} />
+      </V.Field>
       <V.Select
         testID="aligned-fruit"
         value={fruitValue}
@@ -276,14 +278,13 @@ function RangeExample({
         </>
       )}
       <V.Slider
-        label={readout === "price" ? "Price Range" : "Value"}
+        aria-label={readout === "price" ? "Price Range" : "Value"}
         thumbLabels={labels}
         value={values}
         onValueChange={set}
         min={0}
         max={max}
         step={step}
-        hideLabel
       />
     </DemoFrame>
   )
@@ -294,15 +295,13 @@ function VerticalSliders() {
   return (
     <DemoRow gap={24}>
       <V.Slider
-        hideLabel
-        label="Value"
+        aria-label="Value"
         value={left}
         onValueChange={setLeft}
         orientation="vertical"
       />
       <V.Slider
-        hideLabel
-        label="Value"
+        aria-label="Value"
         value={right}
         onValueChange={setRight}
         orientation="vertical"
@@ -409,12 +408,9 @@ export const controlExamples = {
     </DemoFrame>
   ),
   "kbd-button": () => (
-    <V.Button
-      variant="outline"
-      style={{ alignSelf: "center" }}
-      endIcon={<V.Kbd>⏎</V.Kbd>}
-    >
+    <V.Button variant="outline" style={{ alignSelf: "center" }}>
       Accept
+      <V.Kbd>⏎</V.Kbd>
     </V.Button>
   ),
   "slider-range": () => (
@@ -454,10 +450,9 @@ export const controlExamples = {
     <DemoFrame width={320}>
       <V.Slider
         disabled
-        label="Value"
+        aria-label="Value"
         value={50}
         onValueChange={() => {}}
-        hideLabel
       />
     </DemoFrame>
   ),

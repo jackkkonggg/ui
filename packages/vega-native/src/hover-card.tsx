@@ -9,7 +9,7 @@ import { View } from "react-native"
 import { Action } from "./action"
 import type { ButtonProps } from "./controls"
 import { hoverEvents } from "./focus"
-import { Text, usePalette } from "./foundations"
+import { Foreground, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { Overlay } from "./overlay"
 import type { OverlaySide } from "./overlay-placement"
@@ -123,7 +123,13 @@ export function HoverCard({
               alignItems: tooltip ? "center" : "stretch",
             }}
           >
-            {children}
+            {tooltip ? (
+              <Foreground color={p.background} inverse>
+                {children}
+              </Foreground>
+            ) : (
+              children
+            )}
           </View>
         </Overlay>
       )}
@@ -141,7 +147,6 @@ export function Tooltip({
   side?: OverlaySide
   preferredWidth?: number
 }) {
-  const p = usePalette()
   return (
     <HoverCard
       label={label}
@@ -149,9 +154,7 @@ export function Tooltip({
       side={side}
       preferredWidth={preferredWidth}
     >
-      <Text type="caption" style={{ color: p.background }}>
-        {hint}
-      </Text>
+      <Text type="caption">{hint}</Text>
     </HoverCard>
   )
 }

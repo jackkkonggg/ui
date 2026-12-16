@@ -47,26 +47,20 @@ export function UIElements({
       <View style={[layout.row, wrapButtons && { flexWrap: "wrap" }]}>
         <Button
           variant="default"
-          endIcon={
-            <Glyph
-              name="ArrowRight"
-              size={16}
-              color={p["primary-foreground"]}
-            />
-          }
-          onPress={() => tell("Default button pressed.")}
+          onClick={() => tell("Default button pressed.")}
         >
           Button
+          <Glyph name="ArrowRight" size={16} color={p["primary-foreground"]} />
         </Button>
         <Button
           variant="secondary"
-          onPress={() => tell("Secondary button pressed.")}
+          onClick={() => tell("Secondary button pressed.")}
         >
           Secondary
         </Button>
         <Button
           variant="outline"
-          onPress={() => tell("Outline button pressed.")}
+          onClick={() => tell("Outline button pressed.")}
         >
           Outline
         </Button>
@@ -88,11 +82,10 @@ export function UIElements({
           }
         />
         <Textarea
-          hideLabel
-          label="Message"
+          aria-label="Message"
           placeholder="Message"
           value={message}
-          onChangeText={setMessage}
+          onValueChange={setMessage}
         />
       </View>
       <View style={[layout.between, { flexWrap: "wrap" }]}>
@@ -112,22 +105,19 @@ export function UIElements({
             onValueChange={setFruit}
           />
           <Checkbox
-            hideLabel
-            label="Enable email alerts"
+            aria-label="Enable email alerts"
             checked={email}
             onCheckedChange={setEmail}
           />
           {extraWide ? (
             <Checkbox
-              hideLabel
-              label="Enable push alerts"
+              aria-label="Enable push alerts"
               checked={push}
               onCheckedChange={setPush}
             />
           ) : (
             <Switch
-              hideLabel
-              label="Enable compact notifications"
+              aria-label="Enable compact notifications"
               checked={compact}
               onCheckedChange={setCompact}
             />
@@ -144,7 +134,7 @@ export function UIElements({
           onConfirm={() => tell("Accessory allowed in this example.")}
         />
         <ButtonGroup>
-          <Button variant="outline" onPress={() => tell("Group selected.")}>
+          <Button variant="outline" onClick={() => tell("Group selected.")}>
             Group
           </Button>
           <DropdownMenu
@@ -172,8 +162,7 @@ export function UIElements({
         </ButtonGroup>
         {extraWide && (
           <Switch
-            hideLabel
-            label="Enable advanced setting"
+            aria-label="Enable advanced setting"
             checked={compact}
             onCheckedChange={setCompact}
           />

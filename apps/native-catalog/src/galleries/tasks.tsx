@@ -348,13 +348,9 @@ export function Tasks() {
               }}
             />
             {!!(status.length || priority.length || query) && (
-              <V.Button
-                size="sm"
-                variant="ghost"
-                endIcon={<Glyph name="X" size={14} />}
-                onPress={reset}
-              >
+              <V.Button size="sm" variant="ghost" onClick={reset}>
                 Reset
+                <Glyph name="X" size={14} />
               </V.Button>
             )}
           </View>
@@ -381,12 +377,7 @@ export function Tasks() {
                 onSelect: () => hide((prev) => toggle(prev, c.key)),
               }))}
             />
-            <V.Button
-              ref={trigger}
-              size="sm"
-              variant="primary"
-              onPress={() => openEditor("new")}
-            >
+            <V.Button ref={trigger} size="sm" onClick={() => openEditor("new")}>
               Add Task
             </V.Button>
           </View>
@@ -513,22 +504,20 @@ export function Tasks() {
                 New tasks start in Todo with medium priority.
               </V.Text>
             )}
-            <V.TextField
-              autoFocus
-              label="Title"
-              value={title}
-              onChangeText={write}
-              onSubmitEditing={save}
-            />
+            <V.Field>
+              <V.FieldLabel>Title</V.FieldLabel>
+              <V.Input
+                autoFocus
+                value={title}
+                onValueChange={write}
+                onSubmitEditing={save}
+              />
+            </V.Field>
             <View style={{ ...row, justifyContent: "flex-end" }}>
-              <V.Button variant="outline" onPress={() => edit(null)}>
+              <V.Button variant="outline" onClick={() => edit(null)}>
                 Cancel
               </V.Button>
-              <V.Button
-                variant="primary"
-                disabled={!title.trim()}
-                onPress={save}
-              >
+              <V.Button disabled={!title.trim()} onClick={save}>
                 {editor === "new" ? "Create task" : "Save changes"}
               </V.Button>
             </View>

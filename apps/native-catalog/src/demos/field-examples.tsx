@@ -1,7 +1,7 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
-import { NativeModules, View, type TextInputProps } from "react-native"
+import { NativeModules, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"
 import { PaymentFields } from "./forms"
@@ -15,20 +15,18 @@ function FieldBox({
   required = false,
   badge,
   children,
-  disabled = false,
 }: {
   label: string
   description?: string
   before?: boolean
   invalid?: boolean
   required?: boolean
-  disabled?: boolean
   badge?: string
   children: React.ReactNode
 }) {
   const p = V.usePalette()
   return (
-    <View style={{ gap: 8 }}>
+    <V.Field data-invalid={invalid}>
       <View
         style={{
           flexDirection: "row",
@@ -36,46 +34,42 @@ function FieldBox({
           justifyContent: "space-between",
         }}
       >
-        <V.Text
-          type="label"
-          style={{
-            color: invalid ? p.destructive : p.foreground,
-            opacity: disabled ? 0.5 : 1,
-          }}
-        >
+        <V.FieldLabel>
           {label}
           {required && <V.Text style={{ color: p.destructive }}> *</V.Text>}
-        </V.Text>
+        </V.FieldLabel>
         {badge && <V.Badge>{badge}</V.Badge>}
       </View>
-      {before && description && <Hint>{description}</Hint>}
+      {before && description && (
+        <V.FieldDescription>{description}</V.FieldDescription>
+      )}
       {children}
-      {!before && description && <Hint>{description}</Hint>}
-    </View>
+      {!before && description && (
+        <V.FieldDescription>{description}</V.FieldDescription>
+      )}
+    </V.Field>
   )
 }
 type TextExampleProps = Omit<
   React.ComponentProps<typeof FieldBox>,
   "children"
-> & { placeholder: string; multiline?: boolean; input?: TextInputProps }
+> & {
+  placeholder: string
+  multiline?: boolean
+  disabled?: boolean
+  input?: Partial<V.InputProps>
+}
 function ExampleField({
   placeholder,
   multiline,
+  disabled,
   input,
   ...field
 }: TextExampleProps) {
   const Control = multiline ? V.Textarea : V.Input
   return (
     <FieldBox {...field}>
-      <Control
-        hideLabel
-        label={field.label}
-        invalid={field.invalid}
-        editable={!field.disabled}
-        placeholder={placeholder}
-        {...input}
-        style={[field.disabled && { opacity: 0.5 }, input?.style]}
-      />
+      <Control disabled={disabled} placeholder={placeholder} {...input} />
     </FieldBox>
   )
 }
@@ -87,7 +81,7 @@ function InputGroupFields() {
       <ExampleField
         label="Name"
         placeholder="Jordan Lee"
-        input={{ value: name, onChangeText: setName }}
+        input={{ value: name, onValueChange: setName }}
       />
       <ExampleField
         label="Email"
@@ -96,13 +90,13 @@ function InputGroupFields() {
         input={{
           keyboardType: "email-address",
           value: email,
-          onChangeText: setEmail,
+          onValueChange: setEmail,
         }}
       />
       <DemoRow style={{ justifyContent: "flex-start" }}>
         <V.Button
           variant="outline"
-          onPress={() => {
+          onClick={() => {
             setName("")
             setEmail("")
           }}
@@ -124,7 +118,7 @@ function InputForm() {
         label="Name"
         placeholder="Evil Rabbit"
         invalid={required && !name.trim()}
-        input={{ value: name, onChangeText: setName }}
+        input={{ value: name, onValueChange: setName }}
       />
       <ExampleField
         label="Email"
@@ -156,7 +150,7 @@ function InputForm() {
       <ExampleField label="Address" placeholder="123 Main St" />
       <DemoRow style={{ justifyContent: "flex-start" }}>
         <V.Button variant="outline">Cancel</V.Button>
-        <V.Button variant="default" onPress={() => markRequired(true)}>
+        <V.Button variant="default" onClick={() => markRequired(true)}>
           Submit
         </V.Button>
       </DemoRow>
@@ -166,11 +160,7 @@ function InputForm() {
 function TextareaButton() {
   return (
     <DemoFrame width={320} gap={8}>
-      <V.Textarea
-        hideLabel
-        label="Message"
-        placeholder="Type your message here."
-      />
+      <V.Textarea aria-label="Message" placeholder="Type your message here." />
       <V.Button variant="default" style={{ alignSelf: "stretch" }}>
         Send message
       </V.Button>
@@ -186,44 +176,67 @@ function TypedField(props: TextExampleProps) {
 }
 function Check({
   start = false,
+  label,
+  description,
+  "aria-invalid": invalid,
   ...props
 }: Omit<
   React.ComponentProps<typeof V.Checkbox>,
   "checked" | "onCheckedChange"
-> & { start?: boolean }) {
+> & { start?: boolean; label: string; description?: string }) {
   const [checked, set] = useState(start)
-  return <V.Checkbox {...props} checked={checked} onCheckedChange={set} />
+  return (
+    <V.Field orientation="horizontal" data-invalid={invalid}>
+      <V.Checkbox {...props} checked={checked} onCheckedChange={set} />
+      {description ? (
+        <V.FieldContent>
+          <V.FieldLabel>{label}</V.FieldLabel>
+          <V.FieldDescription>{description}</V.FieldDescription>
+        </V.FieldContent>
+      ) : (
+        <V.FieldLabel>{label}</V.FieldLabel>
+      )}
+    </V.Field>
+  )
 }
 function ToggleSwitch({
   start = false,
   card = false,
+  trailing = false,
+  label,
+  description,
+  "aria-invalid": invalid,
   ...props
 }: Omit<
   React.ComponentProps<typeof V.Switch>,
   "checked" | "onCheckedChange"
-> & { start?: boolean; card?: boolean }) {
-  const [checked, set] = useState(start),
-    p = V.usePalette()
-  return (
-    <V.Switch
-      {...props}
-      checked={checked}
-      onCheckedChange={set}
-      style={
-        card
-          ? {
-              paddingHorizontal: 16,
-              paddingVertical: 12,
-              backgroundColor: checked ? p.primary + "1a" : "transparent",
-              borderColor: checked ? p.primary + "33" : p.border,
-              borderRadius: radii.lg,
-            }
-          : props.trailing
-            ? { paddingHorizontal: 12 }
-            : { alignSelf: "center" }
-      }
-    />
+> & {
+  start?: boolean
+  card?: boolean
+  trailing?: boolean
+  label: string
+  description?: string
+}) {
+  const [checked, set] = useState(start)
+  const control = (
+    <V.Switch {...props} checked={checked} onCheckedChange={set} />
   )
+  const Title = card ? V.FieldTitle : V.FieldLabel
+  const content = description ? (
+    <V.FieldContent>
+      <Title>{label}</Title>
+      <V.FieldDescription>{description}</V.FieldDescription>
+    </V.FieldContent>
+  ) : (
+    <Title>{label}</Title>
+  )
+  const field = (
+    <V.Field orientation="horizontal" data-invalid={invalid}>
+      {trailing ? content : control}
+      {trailing ? control : content}
+    </V.Field>
+  )
+  return card ? <V.FieldLabel>{field}</V.FieldLabel> : field
 }
 const agreement = "Accept terms and conditions"
 const devices = "Share across devices",
@@ -344,7 +357,7 @@ function FileField() {
             minHeight: 38,
           }}
         >
-          <V.Button variant="ghost" size="sm" disabled={open} onPress={choose}>
+          <V.Button variant="ghost" size="sm" disabled={open} onClick={choose}>
             Choose File
           </V.Button>
           <V.Text numberOfLines={1} type="body-sm" style={{ flex: 1 }}>
@@ -412,27 +425,28 @@ function ResponsiveField() {
           <Hint>Provide your full name for identification</Hint>
         </View>
         <View style={{ width: wide ? 184 : "100%" }}>
-          <V.Input
-            label="Name"
-            hideLabel
-            placeholder="Evil Rabbit"
-            value={name}
-            onChangeText={set}
-            error={
-              submitted && !name.trim()
+          <V.Field>
+            <V.Input
+              aria-label="Name"
+              placeholder="Evil Rabbit"
+              value={name}
+              onValueChange={set}
+            />
+            <V.FieldError>
+              {submitted && !name.trim()
                 ? "Please fill in this field."
-                : undefined
-            }
-          />
+                : undefined}
+            </V.FieldError>
+          </V.Field>
         </View>
       </View>
       <DemoRow style={{ justifyContent: "flex-start" }}>
-        <V.Button variant="default" onPress={() => submit(true)}>
+        <V.Button variant="default" onClick={() => submit(true)}>
           Submit
         </V.Button>
         <V.Button
           variant="outline"
-          onPress={() => {
+          onClick={() => {
             set("")
             submit(false)
           }}
@@ -450,7 +464,7 @@ export const fieldExamples = {
   "field-demo": PaymentFields,
   "input-basic": () => (
     <DemoFrame width={320}>
-      <V.Input hideLabel label="Enter text" placeholder="Enter text" />
+      <V.Input aria-label="Enter text" placeholder="Enter text" />
     </DemoFrame>
   ),
   "input-field": () => (
@@ -482,7 +496,7 @@ export const fieldExamples = {
     <DemoFrame width={320}>
       <View style={{ flexDirection: "row", gap: 8 }}>
         <View style={{ flex: 1 }}>
-          <V.Input label="Search" hideLabel placeholder="Search..." />
+          <V.Input aria-label="Search" placeholder="Search..." />
         </View>
         <V.Button variant="default">Search</V.Button>
       </View>
@@ -534,8 +548,7 @@ export const fieldExamples = {
         <View style={{ flexDirection: "row" }}>
           <View style={{ flex: 1 }}>
             <V.Input
-              hideLabel
-              label="Search"
+              aria-label="Search"
               placeholder="Type to search..."
               style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
             />
@@ -602,7 +615,7 @@ export const fieldExamples = {
   ),
   "checkbox-invalid": () => (
     <DemoRow>
-      <Check label={agreement} invalid />
+      <Check label={agreement} aria-invalid />
     </DemoRow>
   ),
   "checkbox-group": () => <DesktopChecks />,
@@ -696,7 +709,7 @@ export const fieldExamples = {
     <DemoFrame width={384}>
       <ToggleSwitch
         trailing
-        invalid
+        aria-invalid
         label={agreement}
         description="You must accept the terms and conditions to continue."
       />

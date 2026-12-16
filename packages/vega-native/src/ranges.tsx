@@ -26,6 +26,7 @@ import {
 } from "react-native"
 
 import { useDirection } from "./direction"
+import { useFieldControl } from "./field"
 import {
   focusControl,
   hoverEvents,
@@ -33,7 +34,7 @@ import {
   macFocusOutline,
   vegaFocusProps,
 } from "./focus"
-import { Text, usePalette } from "./foundations"
+import { usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
 
@@ -45,7 +46,6 @@ type RangeProps = {
   max?: number
   step?: number
   disabled?: boolean
-  hideLabel?: boolean
 }
 function useRange({
   label,
@@ -92,12 +92,10 @@ function useRange({
   }
 }
 /**
- * The shared Slider contract, plus native-only extras: `label` draws a visible label with the values (unless
- * `hideLabel`) and names the thumbs when there's no `aria-label`; `height` sizes a vertical slider.
+ * The shared Slider contract, plus native extras: `height` sizes a vertical slider. A visible label composes around it
+ * in a `Field`, which names its thumbs, as on web.
  */
 type SliderProps<Value extends SliderValue> = SliderContract<Value> & {
-  label?: string
-  hideLabel?: boolean
   height?: number
 }
 
@@ -254,6 +252,11 @@ export function Slider<Value extends SliderValue = number>(
     latest = useRef<readonly number[]>(values),
     travel = Math.max(0, length - 16)
   latest.current = values
+  const field = useFieldControl(props.id, {
+    disabled,
+    activate: () => focusControl(thumbs.current[0] ?? null),
+  })
+  const label = props["aria-label"] ?? field.label
   function emit(next: readonly number[]) {
     latest.current = next
     const shaped = (single ? next[0] : [...next]) as Value
@@ -346,17 +349,9 @@ export function Slider<Value extends SliderValue = number>(
     span = Math.abs(last - first)
   const name = (i: number) =>
     props.thumbLabels?.[i] ??
-    props["aria-label"] ??
-    (props.label && values.length > 1
-      ? props.label + " " + (i + 1)
-      : props.label)
+    (label && values.length > 1 ? label + " " + (i + 1) : label)
   return (
     <View style={{ gap: 4, ...(vertical ? { width: 36 } : {}) }}>
-      {props.label && !props.hideLabel && (
-        <Text type="label-strong">
-          {props.label} · {values.join(", ")}
-        </Text>
-      )}
       <View
         onLayout={(e) =>
           setLength(
@@ -434,7 +429,7 @@ export function Resizable({
   withHandle = true,
   style,
   second,
-  label = "Resize panels",
+  "aria-label": label = "Resize panels",
 }: {
   orientation?: "horizontal" | "vertical"
   initialSize?: number
@@ -442,7 +437,7 @@ export function Resizable({
   style?: ViewStyle
   first: React.ReactNode
   second: React.ReactNode
-  label?: string
+  "aria-label"?: string
 }) {
   const p = usePalette(),
     [ratio, setRatio] = useState(() => clamp(initialSize, 15, 85)),
