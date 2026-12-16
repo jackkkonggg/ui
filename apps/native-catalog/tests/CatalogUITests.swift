@@ -510,6 +510,59 @@ final class CatalogUITests: XCTestCase {
     }
 
     #if targetEnvironment(simulator)
+    func testMenuSheetsShowTheirItems() throws {
+        let cases: [(slug: String, trigger: String, first: String, longPress: Bool)] = [
+            ("dropdown-menu", "Open", "Profile", false),
+            ("context-menu", "Long press here", "Back", true),
+            ("menubar", "File", "New Tab", false),
+            ("breadcrumb", "Toggle menu", "Documentation", false),
+        ]
+        for (slug, trigger, first, longPress) in cases {
+            element("mobile-search").tap()
+            element("catalog-search-input").typeText(slug)
+            element("entry-components-" + slug).tap()
+            XCTAssertTrue(element("route-components-" + slug).waitForExistence(timeout: 5), slug)
+            let control = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", trigger)).firstMatch
+            XCTAssertTrue(control.waitForExistence(timeout: 5), "Missing trigger for \(slug)")
+            if longPress { control.press(forDuration: 1) } else { control.tap() }
+            let cancel = app.buttons["Cancel"].firstMatch
+            XCTAssertTrue(cancel.waitForExistence(timeout: 5), "No menu sheet for \(slug)")
+            let item = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", first)).firstMatch
+            XCTAssertTrue(item.waitForExistence(timeout: 3), "Missing \(first) in \(slug)")
+            let frame = item.frame
+            XCTAssertTrue(item.isHittable, "\(first) in \(slug) is not hittable")
+            XCTAssertGreaterThan(frame.width, 0, slug)
+            XCTAssertGreaterThan(frame.height, 0, slug)
+            // The rows sit in the panel above its Cancel button, sharing the panel's inset.
+            XCTAssertLessThanOrEqual(frame.maxY, cancel.frame.minY, slug)
+            XCTAssertEqual(frame.minX, cancel.frame.minX, accuracy: 1, slug)
+            try assertShowsContent(in: frame, "\(first) in \(slug)")
+            cancel.tap()
+            XCTAssertTrue(cancel.waitForNonExistence(timeout: 3), slug)
+        }
+    }
+
+    /// Fails when a region of the screen is a single flat colour, as rows drawn in the panel's own colour would be.
+    private func assertShowsContent(in frame: CGRect, _ name: String) throws {
+        let image = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
+        let scale = CGFloat(image.width) / app.frame.width
+        let crop = try XCTUnwrap(image.cropping(to: CGRect(x: frame.minX * scale, y: frame.minY * scale,
+                                                           width: frame.width * scale, height: frame.height * scale)))
+        let width = crop.width, height = crop.height
+        var pixels = [UInt8](repeating: 0, count: width * height * 4)
+        let context = try XCTUnwrap(CGContext(data: &pixels, width: width, height: height, bitsPerComponent: 8,
+                                              bytesPerRow: width * 4, space: CGColorSpaceCreateDeviceRGB(),
+                                              bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue))
+        context.draw(crop, in: CGRect(x: 0, y: 0, width: width, height: height))
+        var darkest = 255, lightest = 0
+        for index in stride(from: 0, to: pixels.count, by: 4) {
+            let luma = (Int(pixels[index]) * 299 + Int(pixels[index + 1]) * 587 + Int(pixels[index + 2]) * 114) / 1000
+            darkest = min(darkest, luma)
+            lightest = max(lightest, luma)
+        }
+        XCTAssertGreaterThan(lightest - darkest, 80, "\(name) shows no visible content")
+    }
+
     func testCaptureComponentPreviews() throws {
         let request = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
             .appendingPathComponent("../out/ios/preview-request.json")
