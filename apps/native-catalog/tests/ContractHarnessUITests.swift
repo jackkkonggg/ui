@@ -2,7 +2,7 @@ import XCTest
 
 #if os(macOS)
 /// Replays every case in the vega-ui keyboard case tables against the native hosts: roving cases for Tabs, RadioGroup
-/// and ToggleGroup, activation cases for Checkbox, Switch and Toggle. The app's contract harness
+/// and ToggleGroup, activation cases for Checkbox, Switch and Toggle, menu cases for DropdownMenu and Menubar. The app's contract harness
 /// (`src/contract-harness.tsx`) mounts one case at a time and publishes it as JSON, so these tests read the same tables
 /// the web host and the model run.
 final class ContractHarnessUITests: XCTestCase {
@@ -40,6 +40,97 @@ final class ContractHarnessUITests: XCTestCase {
     func testCheckboxMeetsSharedKeyboardCases() { replayActivation("checkbox") }
     func testSwitchMeetsSharedKeyboardCases() { replayActivation("switch") }
     func testToggleMeetsSharedKeyboardCases() { replayActivation("toggle") }
+    func testMenusMeetSharedKeyboardCases() { replayMenu() }
+
+    private struct MenuCase: Decodable {
+        let component: String
+        let index: Int
+        let count: Int
+        let name: String
+        let fixture: String
+        let keys: [String]
+        let focused: String
+        let open: Int
+        let checked: [String]?
+        let top: [String]
+        let sub: [String]
+        let checkable: [String]
+        let triggers: [String]
+    }
+
+    private func mountedMenu(_ index: Int) -> MenuCase? {
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            if let c = try? JSONDecoder().decode(MenuCase.self, from: Data(element("harness-case").label.utf8)),
+                c.component == "menu", c.index == index
+            {
+                return c
+            }
+            usleep(100_000)
+        } while Date() < deadline
+        return nil
+    }
+
+    private func labelled(_ label: String) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", label)).firstMatch
+    }
+
+    /// Open levels, counted from which labels are on screen: any top-level item means a menu, any submenu item a submenu.
+    private func openLevels(_ c: MenuCase) -> Int {
+        let shown = { (labels: [String]) in labels.contains { self.labelled($0).exists } }
+        return (shown(c.top) ? 1 : 0) + (shown(c.sub) ? 1 : 0)
+    }
+
+    private func menuSettled(_ c: MenuCase) -> Bool {
+        focused(labelled(c.focused)) && openLevels(c) == c.open
+    }
+
+    private static let menuKeys: [String: XCUIKeyboardKey] = [
+        "ArrowLeft": .leftArrow, "ArrowRight": .rightArrow, "ArrowUp": .upArrow, "ArrowDown": .downArrow,
+        "Home": .home, "End": .end, "PageUp": .pageUp, "PageDown": .pageDown, "Escape": .escape, "Tab": .tab,
+        "Enter": .return, " ": .space,
+    ]
+
+    private func replayMenu() {
+        element("harness-menu").click()
+        guard let first = mountedMenu(0) else { return XCTFail("The harness did not switch to menus") }
+        for index in 0..<first.count {
+            if index > 0 { element("harness-next").click() }
+            guard let c = mountedMenu(index) else {
+                XCTFail("The harness did not mount menu case \(index)")
+                continue
+            }
+            // Clicking a trigger would open its menu, so focus the button before it and Tab onto the first trigger.
+            element("harness-before").click()
+            app.typeKey(.tab, modifierFlags: [])
+            let trigger = labelled(c.triggers[0])
+            let focusDeadline = Date().addingTimeInterval(2)
+            while !focused(trigger) && Date() < focusDeadline { usleep(50_000) }
+            XCTAssertTrue(focused(trigger), "\(c.name): Tab focuses \(c.triggers[0])")
+            for key in c.keys {
+                if key.hasPrefix("wait:"), let ms = UInt32(key.dropFirst(5)) {
+                    usleep(ms * 1000)
+                } else if let mapped = Self.menuKeys[key] {
+                    app.typeKey(mapped, modifierFlags: [])
+                } else {
+                    app.typeKey(key, modifierFlags: [])
+                }
+            }
+            let deadline = Date().addingTimeInterval(2)
+            while !menuSettled(c) && Date() < deadline { usleep(100_000) }
+            XCTAssertTrue(focused(labelled(c.focused)), "\(c.name): focus on \(c.focused)")
+            XCTAssertEqual(openLevels(c), c.open, "\(c.name): open menu levels")
+            if let checked = c.checked {
+                for label in c.checkable {
+                    XCTAssertEqual(
+                        activationState("checkbox", labelled(label)) == "true", checked.contains(label),
+                        "\(c.name): \(label) checked")
+                }
+            }
+            // Leave every menu closed for the next case.
+            for _ in 0..<c.open { app.typeKey(.escape, modifierFlags: []) }
+        }
+    }
 
     private struct ActivationCase: Decodable {
         let component: String

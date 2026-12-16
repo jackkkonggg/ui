@@ -202,8 +202,9 @@ first three close gaps Vega needs now.
 - **Dropdown menu and context menu.**
   - Arrow keys, first-letter typeahead, Home and End, and cascading submenus on every client.
   - On web they wrap ui-sdk's menu.
-  - Today native has no menu typeahead, uses a drill-down stack on touch (macOS already has anchored submenus), and
-    has keyboard support only on macOS.
+  - The keyboard contract and model are in `packages/vega-ui/src/menu` (see the pilot). Native DropdownMenu,
+    ContextMenu and Menubar follow the model on macOS, including typeahead; touch keeps its drill-down stack, and native
+    still takes data props (`actions`) where the contract has compound parts.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
@@ -303,6 +304,30 @@ disabled control can't take focus. jsdom doesn't activate buttons from the keybo
 browser does for a `<button>`: Enter clicks on keydown, Space on keyup, unless a handler prevented it. On macOS a
 `Pressable` presses on both keys, so the native Checkbox and Switch now block Enter to match.
 
+### Menus
+
+DropdownMenu, ContextMenu and Menubar share a third model (`src/menu`), measured on the web registry components
+(`apps/v4/registry/menu.contract.test.tsx` runs the 49 cases, and the context menu replays the dropdown cases once
+open):
+
+- **Opening.** ArrowDown, Enter and Space open at the first item; ArrowUp at the last. A context menu opened from the
+  keyboard (Shift+F10 or the context menu key) starts on its first item.
+- **Moving.** ArrowUp and ArrowDown wrap, Home and End (and PageUp and PageDown) jump to the ends, and disabled items
+  take focus but do nothing when chosen.
+- **Typeahead.** Letters build one query that clears 500 ms after the last one; repeating one letter cycles through
+  the items starting with it; matching ignores case and accents and includes disabled items. Space extends a running
+  query and otherwise chooses.
+- **Submenus.** ArrowRight, Enter and Space open a submenu at its first item; ArrowLeft and Escape close only the
+  submenu, back onto its item. Right-to-left swaps the two arrows.
+- **Closing.** Choosing a plain item closes every level and returns focus to the trigger; checkbox and radio items
+  toggle and keep the menu open. Escape at the top level and Tab close the menu.
+- **Menubar.** ArrowLeft and ArrowRight (swapped in right-to-left), Home, End and typeahead move between triggers,
+  including disabled ones, and wrap. With a menu open, the arrows on a plain item open the neighbouring menu at its
+  first item, or close and focus the neighbour if it's disabled.
+
+The cases are pure data with pauses as `{ wait: ms }`, so the model replays them on a clock it is given, web on fake
+timers, and the macOS harness with real pauses.
+
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
@@ -333,6 +358,17 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   ui-sdk exports `foundation/focus/collection`, the model can call them and keep the case tables as regression tests.
   The native Tabs indicator still carries raw colours and sizes.
 - **iPad keys (rule 4).** Native keyboard handling (`macKeys`) and focusability are macOS-only.
+- **Menus (rules 1, 2 and 5).**
+  - The contract is web's compound parts; native still takes `actions` data props, so the native menus aren't
+    type-checked against it (decision 13).
+  - The native harness replays the dropdown and menubar cases but not the context menu, which opens from a secondary
+    click or the context menu key.
+  - On macOS, Enter and Space go to the focused row's `Pressable`, so Space doesn't extend a running typeahead query
+    as it does on web. Typeahead claims only `a`–`z` and `0`–`9`.
+  - Submenus open to the right in right-to-left too; the keys follow the direction, the placement doesn't.
+  - `PanelMenu`, `Select`, `Combobox` and `Command` keep their own keyboard handling.
+  - The native menu tests haven't run yet. Moving between menubar menus closes one overlay and opens another, and
+    the order of focus return and first-item focus there is unverified on a real Mac.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
   test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
   right-to-left.
@@ -388,3 +424,22 @@ decision before more components follow.
 12. **Left out of contracts.** Skeleton has no shared props: its size is host styling (`className` on web,
     `width`/`height` on native). Web's `KbdGroup` has no native counterpart, and native's Kbd `inverse` is a host
     extra.
+13. **Menu parts.** The menu contract (`packages/vega-ui/src/menu/menu.types.ts`) is web's compound parts:
+    `DropdownMenuTrigger`, `…Content`, `…Item`, `…CheckboxItem`, `…RadioGroup`, `…Sub` and so on, with `onSelect`,
+    `onCheckedChange` and `onValueChange` receiving values. Native DropdownMenu, ContextMenu and Menubar take one
+    `actions` array, which they share with Command and Combobox, so migrating means every catalog menu caller and
+    splitting those four apart. Alternative: a data-prop contract, with web wrappers that render the parts.
+14. **Disabled menu items take focus.** On web, arrows and typeahead reach disabled items, which do nothing when
+    chosen. Native skipped them; on macOS it now matches web. A native menu also opens on its first item even when
+    that item is disabled, where it used to open on the first enabled one.
+15. **Checkbox and radio items keep the menu open.** Web keeps the menu open after toggling one; native closed it.
+    Native menus now stay open for items with `checkRole`, on every platform, so touch callers that expected the menu
+    to close will see it stay. Alternative: close on touch only.
+16. **ArrowLeft at a menu's top level.** Native closed the menu on ArrowLeft, like Escape. Web does nothing in a
+    dropdown and moves to the previous menu in a menubar; native now does the same.
+17. **Tab in an open menu.** Both close the menu. Web returns focus to a dropdown or menubar trigger, and the
+    browser's Tab then moves on; a context menu doesn't return focus to its region. Native returns focus to the
+    trigger, as the overlay always did.
+18. **Menubar across a disabled menu.** With a menu open, ArrowRight onto a disabled trigger closes the open menu and
+    focuses the disabled trigger, and the next ArrowRight leaves the menus closed. That is ui-sdk's behaviour, kept
+    on native; macOS's own menu bar skips disabled menus instead.

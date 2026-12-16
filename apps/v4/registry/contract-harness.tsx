@@ -4,9 +4,10 @@ import type {
   ActivationCase,
   ActivationState,
 } from "@jackkkonggg/vega-ui/activation"
+import type { MenuKeyCase, MenuOutcome } from "@jackkkonggg/vega-ui/menu"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
 import { createRoot } from "react-dom/client"
-import { afterAll, afterEach, beforeAll } from "vitest"
+import { afterAll, afterEach, beforeAll, vi } from "vitest"
 
 /**
  * Runs shared keyboard contract cases against a real web component in jsdom. Call `installContractHarness()` once at
@@ -32,6 +33,18 @@ export function installContractHarness() {
   })
   // jsdom has no Web Animations API; ui-sdk waits on exit animations, which a browser without any reports as none.
   Element.prototype.getAnimations ??= () => []
+  // Menus scroll the highlighted item into view, and the registry asks whether the viewport is phone sized.
+  Element.prototype.scrollIntoView ??= () => {}
+  window.matchMedia ??= ((media: string) => ({
+    matches: false,
+    media,
+    onchange: null,
+    addEventListener() {},
+    removeEventListener() {},
+    addListener() {},
+    removeListener() {},
+    dispatchEvent: () => false,
+  })) as typeof window.matchMedia
   afterEach(() => cleanup?.())
 }
 
@@ -115,4 +128,67 @@ export async function replayActivationOnWeb(
     : state === null
       ? undefined
       : state === "true"
+}
+
+/**
+ * Renders a menu fixture, focuses its first trigger (labelled by `aria-label`), plays the case's keys and pauses, and
+ * reports the focused element's label, how many menus are open and which items are checked. Pauses run on fake
+ * timers, so typeahead timing is exact. `open` replaces the first key when the menu opens another way, as a context
+ * menu does from the `contextmenu` event.
+ */
+export async function replayMenuOnWeb(
+  c: MenuKeyCase,
+  ui: ReactNode,
+  open?: (trigger: HTMLElement) => void
+): Promise<MenuOutcome> {
+  vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout", "Date"] })
+  // Menus render in a portal on the body, so they take their direction from the document, as an app sets it.
+  document.documentElement.dir = c.direction ?? "ltr"
+  const host = document.body.appendChild(document.createElement("div"))
+  const root = createRoot(host)
+  cleanup = () => {
+    act(() => root.unmount())
+    host.remove()
+    document.documentElement.removeAttribute("dir")
+    vi.useRealTimers()
+    cleanup = undefined
+  }
+  await act(async () => root.render(<div dir={c.direction ?? "ltr"}>{ui}</div>))
+  const trigger = host.querySelector<HTMLElement>("[aria-label]")
+  if (!trigger) throw new Error("No labelled trigger")
+  await act(async () => trigger.focus())
+  const keys = [...c.keys]
+  if (open) {
+    keys.shift()
+    await act(async () => open(trigger))
+  }
+  for (const step of keys) {
+    await act(async () => {
+      if (typeof step !== "string") {
+        vi.advanceTimersByTime(step.wait)
+        return
+      }
+      const target = document.activeElement as HTMLElement
+      const press = (type: string) =>
+        target.dispatchEvent(
+          new KeyboardEvent(type, {
+            key: step,
+            bubbles: true,
+            cancelable: true,
+          })
+        )
+      const down = press("keydown")
+      const button = target instanceof HTMLButtonElement && !target.disabled
+      if (button && down && step === "Enter") target.click()
+      const up = press("keyup")
+      if (button && down && up && step === " ") target.click()
+    })
+  }
+  return {
+    focused: document.activeElement?.getAttribute("aria-label") ?? "",
+    open: document.querySelectorAll('[role="menu"]').length,
+    checked: [...document.querySelectorAll('[aria-checked="true"]')]
+      .map((el) => el.getAttribute("aria-label") ?? "")
+      .sort(),
+  }
 }

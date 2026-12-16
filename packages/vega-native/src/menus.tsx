@@ -1,5 +1,14 @@
 import React, { useEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
+import {
+  menubarKey,
+  menubarNeighbour,
+  menuKey,
+  menuMoveKeys,
+  type MenubarTrigger,
+  type MenuNode,
+  type TypeaheadState,
+} from "@jackkkonggg/vega-ui/menu"
 import { fuzzyScore } from "@ui-sdk/core/text-match"
 import { Platform, ScrollView, TextInput, View } from "react-native"
 
@@ -11,6 +20,7 @@ import {
   TextField,
   type ButtonProps,
 } from "./controls"
+import { useDirection } from "./direction"
 import { focusControl, invalidOutline, macKeys } from "./focus"
 import { InputGroup } from "./forms"
 import { Icon, Text, usePalette } from "./foundations"
@@ -50,6 +60,33 @@ type MenuProps = {
   testID?: string
 }
 type MenuMode = "menu" | "context" | "command" | "combobox"
+type OpenFocus = "first" | "last"
+
+/** Printable keys a macOS menu or menubar claims for typeahead. */
+const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
+
+const menuNode = (item: MenuAction): MenuNode => ({
+  value: item.value,
+  label: item.label,
+  disabled: item.disabled,
+  kind: item.checkRole ?? "item",
+  items: item.children?.length ? item.children.map(menuNode) : undefined,
+})
+
+/** A menu inside a `Menubar`, which moves focus and the open menu between its neighbours. */
+type BarMember = {
+  anchor: React.RefObject<View | null>
+  open: (focus: OpenFocus) => void
+  close: () => void
+}
+type MenubarContextValue = {
+  stop: string | undefined
+  setStop: (label: string) => void
+  register: (label: string, member: BarMember) => () => void
+  triggerKey: (label: string, key: string) => void
+  move: (from: string, by: 1 | -1) => void
+}
+const MenubarContext = React.createContext<MenubarContextValue | null>(null)
 function Menu({
   label,
   trigger,
@@ -85,9 +122,11 @@ function Menu({
   const anchor = useRef<View>(null),
     pointAnchor = useRef<View>(null),
     [point, setPoint] = useState<{ x: number; y: number } | null>(null),
-    [open, setOpen] = useState(defaultOpen)
+    [open, setOpen] = useState(defaultOpen),
+    [openFocus, setOpenFocus] = useState<OpenFocus>("first")
   const p = usePalette()
   const joined = React.useContext(JoinedButtonGroup)
+  const bar = React.useContext(MenubarContext)
   const input = useRef<TextInput>(null)
   const [editorHeight, setEditorHeight] = useState(0)
   const editAtAnchor = mode === "combobox" && !searchInside
@@ -95,13 +134,41 @@ function Menu({
     setOpen(false)
     if (editAtAnchor) input.current?.blur()
   }
-  const openAtTrigger = () => {
+  const openAtTrigger = (focus: OpenFocus = "first") => {
     setPoint(null)
+    setOpenFocus(focus)
     setOpen(true)
   }
-  const menuKeys = macKeys(["ArrowDown", "ContextMenu"], () => {
-    if (!disabled) openAtTrigger()
-  })
+  const register = bar?.register
+  // The member only calls state setters and refs, so registering once per label keeps it current.
+  useEffect(
+    () =>
+      register?.(label, {
+        anchor,
+        open: (focus) => {
+          setPoint(null)
+          setOpenFocus(focus)
+          setOpen(true)
+        },
+        close: () => setOpen(false),
+      }),
+    [register, label]
+  )
+  // ArrowUp opens at the last item. In a menubar the arrows, Home, End and typeahead move between triggers.
+  const menuKeys = macKeys(
+    [
+      "ArrowDown",
+      "ArrowUp",
+      "ContextMenu",
+      ...(bar
+        ? ["ArrowLeft", "ArrowRight", "Home", "End", ...typeaheadKeys]
+        : []),
+    ],
+    (key) => {
+      if (bar && key !== "ContextMenu") return bar.triggerKey(label, key)
+      if (!disabled) openAtTrigger(key === "ArrowUp" ? "last" : "first")
+    }
+  )
   return (
     <>
       {editAtAnchor ? null : !bare &&
@@ -116,7 +183,7 @@ function Menu({
           accessibilityLabel={label}
           accessibilityState={{ expanded: open }}
           style={{ alignSelf: "flex-start", ...triggerStyle }}
-          onPress={openAtTrigger}
+          onPress={() => openAtTrigger()}
         >
           {label}
         </Button>
@@ -147,7 +214,11 @@ function Menu({
           testID={testID}
           accessibilityLabel={label}
           accessibilityState={{ expanded: open }}
-          onPress={openAtTrigger}
+          focusable={
+            bar && Platform.OS === "macos" ? bar.stop === label : undefined
+          }
+          onFocus={bar ? () => bar.setStop(label) : undefined}
+          onPress={() => openAtTrigger()}
           onLongPress={mode === "context" ? () => setOpen(true) : undefined}
           {...(mode === "context" && Platform.OS === "macos" && !disabled
             ? {
@@ -219,6 +290,8 @@ function Menu({
             (editAtAnchor || mode === "command" ? placeholder : undefined)
           }
           autoHighlight={autoHighlight}
+          openFocus={openFocus}
+          onBarMove={bar ? (by) => bar.move(label, by) : undefined}
           emptyLabel={emptyLabel}
           keepOpen={keepOpen}
           field={
@@ -301,7 +374,15 @@ function MenuList({
   keepOpen,
   returnToParent,
   present,
+  openFocus = "first",
+  onBarMove,
+  direction: directionOverride,
 }: MenuProps & {
+  openFocus?: OpenFocus
+  /** A submenu renders in the overlay host, outside any `Direction`, so its parent passes the direction down. */
+  direction?: "ltr" | "rtl"
+  /** Set for a menubar's menu: ArrowLeft and ArrowRight on its plain items reach the neighbouring menus. */
+  onBarMove?: (by: 1 | -1) => void
   field?: {
     start?: React.ReactNode
     input: React.RefObject<TextInput | null>
@@ -333,11 +414,19 @@ function MenuList({
     undefined
   )
   useEffect(() => () => clearTimeout(hoverTimer.current), [])
+  // A macOS menu opens on its first or last item, disabled or not, as on web.
   const [query, change] = useState(""),
     [active, activate] = useState(
-      selected ||
-        (autoHighlight ? actions.find((x) => !x.disabled)?.value : undefined)
+      desktopMenu
+        ? (openFocus === "last" ? actions.at(-1) : actions[0])?.value
+        : selected ||
+            (autoHighlight
+              ? actions.find((x) => !x.disabled)?.value
+              : undefined)
     )
+  const contextDirection = useDirection()
+  const direction = directionOverride ?? contextDirection
+  const typeaheadState = useRef<TypeaheadState | undefined>(undefined)
   const fieldOpen = field?.open
   useEffect(() => {
     if (fieldOpen === false) {
@@ -356,9 +445,10 @@ function MenuList({
         .map((x) => x.item)
     : options
   const valid = items.filter((x) => !x.disabled),
-    effective =
-      valid.find((x) => x.value === active)?.value ??
-      (autoHighlight ? valid[0]?.value : undefined)
+    effective = desktopMenu
+      ? (items.find((x) => x.value === active) ?? items[0])?.value
+      : (valid.find((x) => x.value === active)?.value ??
+        (autoHighlight ? valid[0]?.value : undefined))
   function openBranch(item: MenuAction) {
     clearTimeout(hoverTimer.current)
     branchAnchor.current = viewport.nodeFor(item.value)
@@ -390,7 +480,9 @@ function MenuList({
       activate(item.children.find((option) => !option.disabled)?.value)
       return
     }
-    if (!keepOpen) close()
+    // Checkbox and radio items keep a menu open, as on web, so several can be toggled in a row.
+    const toggles = !!item.checkRole && (mode === "menu" || mode === "context")
+    if (!keepOpen && !toggles) close()
     else if (field) change("")
     item.onSelect?.()
   }
@@ -401,41 +493,87 @@ function MenuList({
     setParents(parents.slice(0, -1))
     activate(last.value)
   }
-  const arrows = macKeys(
+  function highlight(value: string) {
+    activate(value)
+    viewport.reveal(value)
+    focusControl(viewport.nodeFor(value))
+  }
+  // A macOS menu follows the shared menu model. Enter and Space stay with the focused row, which presses it.
+  const desktopKeys = macKeys(
     [
-      "ArrowDown",
-      "ArrowUp",
-      "Home",
-      "End",
+      ...menuMoveKeys,
+      "ArrowLeft",
+      "ArrowRight",
       "Escape",
-      ...(!search ? ["Tab", "ArrowLeft", "ArrowRight"] : []),
+      "Tab",
+      ...typeaheadKeys,
     ],
     (key) => {
-      if (key === "Escape" || key === "ArrowLeft") return back()
-      if (key === "Tab") return close()
-      if (key === "ArrowRight") {
-        const submenu = items.find(
-          (i) => i.value === effective && i.children?.length
-        )
-        if (submenu) choose(submenu)
-        return
+      const result = menuKey(
+        {
+          items: items.map(menuNode),
+          highlighted: effective,
+          submenu: !!returnToParent,
+          inBar: !!onBarMove,
+          direction,
+          typeahead: typeaheadState.current,
+        },
+        key,
+        Date.now()
+      )
+      typeaheadState.current = result.typeahead
+      const { action } = result
+      switch (action.type) {
+        case "highlight":
+          return highlight(action.value)
+        case "open-submenu":
+          return choose(items.find((item) => item.value === action.value))
+        case "close-submenu":
+          return returnToParent?.()
+        case "bar":
+          return onBarMove?.(action.by)
+        case "close":
+          return close()
       }
-      if (!valid.length) return
-      const i = valid.findIndex((x) => x.value === effective),
-        next =
-          valid[
-            key === "Home"
-              ? 0
-              : key === "End" || (i < 0 && key === "ArrowUp")
-                ? valid.length - 1
-                : (i + (key === "ArrowDown" ? 1 : -1) + valid.length) %
-                  valid.length
-          ]
-      activate(next.value)
-      viewport.reveal(next.value)
-      if (!editAtAnchor) focusControl(viewport.nodeFor(next.value))
     }
   )
+  const arrows = desktopMenu
+    ? desktopKeys
+    : macKeys(
+        [
+          "ArrowDown",
+          "ArrowUp",
+          "Home",
+          "End",
+          "Escape",
+          ...(!search ? ["Tab", "ArrowLeft", "ArrowRight"] : []),
+        ],
+        (key) => {
+          if (key === "Escape" || key === "ArrowLeft") return back()
+          if (key === "Tab") return close()
+          if (key === "ArrowRight") {
+            const submenu = items.find(
+              (i) => i.value === effective && i.children?.length
+            )
+            if (submenu) choose(submenu)
+            return
+          }
+          if (!valid.length) return
+          const i = valid.findIndex((x) => x.value === effective),
+            next =
+              valid[
+                key === "Home"
+                  ? 0
+                  : key === "End" || (i < 0 && key === "ArrowUp")
+                    ? valid.length - 1
+                    : (i + (key === "ArrowDown" ? 1 : -1) + valid.length) %
+                      valid.length
+              ]
+          activate(next.value)
+          viewport.reveal(next.value)
+          if (!editAtAnchor) focusControl(viewport.nodeFor(next.value))
+        }
+      )
   const command = mode === "command"
   const Editor =
     command || (field && (field.start || keepOpen)) ? InputGroup : TextField
@@ -590,6 +728,7 @@ function MenuList({
               })}
               testID={testID && testID + "-option-" + item.value}
               disabled={item.disabled}
+              focusableWhenDisabled={desktopMenu}
               accessibilityLabel={item.label}
               accessibilityHint={
                 item.destructive ? "Destructive action" : undefined
@@ -757,6 +896,7 @@ function MenuList({
             mode="menu"
             close={close}
             returnToParent={returnFromBranch}
+            direction={direction}
           />
         </Overlay>
       </>
@@ -965,35 +1105,90 @@ export function Menubar({
   width?: number
 }) {
   const p = usePalette()
+  const direction = useDirection()
+  const members = useRef(new Map<string, BarMember>())
+  const typeaheadState = useRef<TypeaheadState | undefined>(undefined)
+  const [stop, setStop] = useState(menus[0]?.label)
+  const triggers: MenubarTrigger[] = menus.map((menu) => ({
+    value: menu.label,
+    label: menu.label,
+    disabled: menu.disabled,
+  }))
+  const latest = useRef(triggers)
+  latest.current = triggers
+  // The context is stable apart from the tab stop, so menus register once.
+  const bar = React.useMemo(() => {
+    function focusTrigger(label: string) {
+      setStop(label)
+      focusControl(members.current.get(label)?.anchor.current ?? null)
+    }
+    return {
+      register(label: string, member: BarMember) {
+        members.current.set(label, member)
+        return () => {
+          if (members.current.get(label) === member)
+            members.current.delete(label)
+        }
+      },
+      triggerKey(label: string, key: string) {
+        const result = menubarKey(
+          latest.current,
+          label,
+          key,
+          { direction, typeahead: typeaheadState.current },
+          Date.now()
+        )
+        typeaheadState.current = result.typeahead
+        const { action } = result
+        if (action.type === "focus") focusTrigger(action.value)
+        if (action.type === "open")
+          members.current.get(label)?.open(action.focus)
+      },
+      // From an open menu, the neighbour opens at its first item; a disabled neighbour only takes focus.
+      move(from: string, by: 1 | -1) {
+        const next = menubarNeighbour(latest.current, from, by)
+        if (!next) return
+        members.current.get(from)?.close()
+        setStop(next.value)
+        // Wait a frame so the closing menu's focus return lands first.
+        if (next.disabled) requestAnimationFrame(() => focusTrigger(next.value))
+        else members.current.get(next.value)?.open("first")
+      },
+    }
+  }, [direction])
+  const value = React.useMemo(() => ({ ...bar, stop, setStop }), [bar, stop])
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignSelf: "center",
-        width,
-        maxWidth: "100%",
-        alignItems: "center",
-        flexWrap: "wrap",
-        gap: 4,
-        borderWidth: 1,
-        borderColor: p.border,
-        borderRadius: radii.md,
-        paddingVertical: 3,
-        paddingHorizontal: 4,
-      }}
-    >
-      {menus.map((menu) => (
-        <DropdownMenu
-          key={menu.label}
-          bare
-          triggerStyle={{
-            minHeight: 28,
-            paddingVertical: 1,
-            paddingHorizontal: 7,
-          }}
-          {...menu}
-        />
-      ))}
-    </View>
+    <MenubarContext value={value}>
+      <View
+        accessibilityRole="menubar"
+        style={{
+          flexDirection: "row",
+          alignSelf: "center",
+          width,
+          maxWidth: "100%",
+          alignItems: "center",
+          flexWrap: "wrap",
+          gap: 4,
+          borderWidth: 1,
+          borderColor: p.border,
+          borderRadius: radii.md,
+          paddingVertical: 3,
+          paddingHorizontal: 4,
+        }}
+      >
+        {menus.map((menu) => (
+          <DropdownMenu
+            key={menu.label}
+            bare
+            triggerStyle={{
+              minHeight: 28,
+              paddingVertical: 1,
+              paddingHorizontal: 7,
+            }}
+            {...menu}
+          />
+        ))}
+      </View>
+    </MenubarContext>
   )
 }

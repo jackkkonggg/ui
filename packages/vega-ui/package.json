@@ -27,6 +27,8 @@
     "./item": "./src/item/index.ts",
     "./kbd": "./src/kbd/index.ts",
     "./label": "./src/label/index.ts",
+    "./menu": "./src/menu/index.ts",
+    "./menu/contract-cases": "./src/menu/menu-contract-cases.ts",
     "./pagination": "./src/pagination/index.ts",
     "./progress": "./src/progress/index.ts",
     "./radio-group": "./src/radio-group/index.ts",

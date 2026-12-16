@@ -2,13 +2,17 @@
  * Mounts one shared keyboard case at a time so the macOS XCUITests can replay the full vega-ui case tables against the
  * real native hosts. The app shows it instead of the catalog when launched with `--contract-harness`. Each case is
  * published as JSON in `harness-case`, so the tests read cases from the bundle rather than a copy that could drift.
- * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle.
+ * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle; menu cases
+ * cover DropdownMenu and Menubar.
  */
 import React, { useState } from "react"
 import {
   Button,
   Checkbox,
   Direction,
+  DropdownMenu,
+  Menubar,
+  type MenuAction,
   RadioGroup,
   Switch,
   Tabs,
@@ -22,6 +26,11 @@ import {
 } from "@jackkkonggg/vega-native"
 import type { ActivationCase } from "@jackkkonggg/vega-ui/activation"
 import { checkboxKeyCases } from "@jackkkonggg/vega-ui/checkbox/contract-cases"
+import type { MenuKeyCase, MenuNode } from "@jackkkonggg/vega-ui/menu"
+import {
+  menuFixtures,
+  menuKeyCases,
+} from "@jackkkonggg/vega-ui/menu/contract-cases"
 import { radioGroupKeyCases } from "@jackkkonggg/vega-ui/radio-group/contract-cases"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
 import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
@@ -40,10 +49,11 @@ const activationTables = {
   switch: switchKeyCases,
   toggle: toggleKeyCases,
 } as const satisfies Record<string, readonly ActivationCase[]>
-const tables = { ...rovingTables, ...activationTables }
+const menuTables = { menu: menuKeyCases } as const
+const tables = { ...rovingTables, ...activationTables, ...menuTables }
 type RovingComponent = keyof typeof rovingTables
 type ActivationComponent = keyof typeof activationTables
-type Component = RovingComponent | ActivationComponent
+type Component = RovingComponent | ActivationComponent | "menu"
 const isActivation = (component: Component): component is ActivationComponent =>
   component in activationTables
 
@@ -135,11 +145,64 @@ function ActivationHost({
   }
 }
 
+/** Native menus take data props: the shared fixture becomes `actions`, with the checkbox item's state kept here. */
+function menuActions(
+  nodes: readonly MenuNode[],
+  checked: readonly string[],
+  toggle: (label: string) => void
+): MenuAction[] {
+  return nodes.map((node) => ({
+    value: node.value,
+    label: node.label,
+    disabled: node.disabled,
+    ...(node.kind === "checkbox" && {
+      checkRole: "checkbox" as const,
+      checked: checked.includes(node.label),
+      onSelect: () => toggle(node.label),
+    }),
+    children: node.items && menuActions(node.items, checked, toggle),
+  }))
+}
+
+/** The labels each menu level shows, so the test can count open levels: top-level items, then submenu items. */
+export function menuLevelLabels(c: MenuKeyCase) {
+  const menus = menuFixtures[c.fixture].menus
+  const top = menus.flatMap((menu) => menu.items.map((item) => item.label))
+  const sub = menus.flatMap((menu) =>
+    menu.items.flatMap((item) => item.items?.map((child) => child.label) ?? [])
+  )
+  const checkable = menus.flatMap((menu) =>
+    menu.items
+      .filter((item) => item.kind === "checkbox")
+      .map((item) => item.label)
+  )
+  return { top, sub, checkable, triggers: menus.map((menu) => menu.trigger) }
+}
+
+function MenuHost({ c }: { c: MenuKeyCase }) {
+  const [checked, setChecked] = useState<string[]>([])
+  const toggle = (label: string) =>
+    setChecked((list) =>
+      list.includes(label) ? list.filter((x) => x !== label) : [...list, label]
+    )
+  const menus = menuFixtures[c.fixture].menus.map((menu) => ({
+    label: menu.trigger,
+    disabled: menu.disabled,
+    actions: menuActions(menu.items, checked, toggle),
+  }))
+  return c.fixture === "menubar" ? (
+    <Menubar menus={menus} />
+  ) : (
+    <DropdownMenu {...menus[0]} />
+  )
+}
+
 function Harness() {
   const p = usePalette()
   const [component, setComponent] = useState<Component>("tabs")
   const [index, setIndex] = useState(0)
-  const cases: readonly (RovingKeyCase | ActivationCase)[] = tables[component]
+  const cases: readonly (RovingKeyCase | ActivationCase | MenuKeyCase)[] =
+    tables[component]
   const c = cases[index % cases.length]
   const published = JSON.stringify({
     component,
@@ -150,6 +213,14 @@ function Harness() {
     ...("expected" in c && {
       start: String(c.start),
       expected: String(c.expected),
+    }),
+    // Menu pauses become "wait:<ms>" strings, so every key is a string for Swift.
+    ...("fixture" in c && {
+      keys: c.keys.map((step) =>
+        typeof step === "string" ? step : `wait:${step.wait}`
+      ),
+      checked: c.checked ?? null,
+      ...menuLevelLabels(c),
     }),
   })
   return (
@@ -182,8 +253,16 @@ function Harness() {
       <Text testID="harness-case" accessibilityLabel={published}>
         {c.name}
       </Text>
+      {/* Menu cases start with focus here: the test clicks it, then Tab moves focus to the first trigger. */}
+      {component === "menu" && (
+        <Button testID="harness-before" variant="outline">
+          Before
+        </Button>
+      )}
       <Direction direction={("direction" in c && c.direction) || "ltr"}>
-        {isActivation(component) ? (
+        {component === "menu" ? (
+          <MenuHost key={`menu-${index}`} c={c as MenuKeyCase} />
+        ) : isActivation(component) ? (
           <ActivationHost
             key={`${component}-${index}`}
             component={component}
