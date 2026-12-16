@@ -836,7 +836,6 @@ type SubState = {
   /** The collection id of the submenu's trigger row, which the level's open branch names. */
   id: string
   trigger: React.RefObject<View | null>
-  open: boolean
 }
 const SubContext = createContext<SubState | null>(null)
 
@@ -868,7 +867,7 @@ export function MenuSub({
     [registerSub, id]
   )
   useLayoutEffect(() => subOpenChanged(id, open), [subOpenChanged, id, open])
-  return <SubContext value={{ id, trigger, open }}>{children}</SubContext>
+  return <SubContext value={{ id, trigger }}>{children}</SubContext>
 }
 
 export function MenuSubTrigger({
@@ -899,7 +898,8 @@ export function MenuSubTrigger({
 export function MenuSubContent({ children }: MenuSubContentProps) {
   const sub = useRequired(SubContext, "A submenu's content", "a submenu")
   const level = useLevel("A submenu's content")
-  if (!sub.open) return null
+  // The level keeps one branch open, so two controlled submenus that both hold `open` still show one panel.
+  if (level.branch !== sub.id) return null
   return (
     <Overlay
       optionList
