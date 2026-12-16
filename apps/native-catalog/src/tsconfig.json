@@ -12,6 +12,7 @@
   },
   "include": [
     "./**/*.tsx",
+    "./**/*.ts",
     "../scripts/check-article-code.ts",
     "../../../packages/vega-native/src"
   ]

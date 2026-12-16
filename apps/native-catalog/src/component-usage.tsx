@@ -54,7 +54,7 @@ export function AvatarUsage() {
   return <V.Avatar name="Alex Chen" size={32} />
 }
 export function BadgeUsage() {
-  return <V.Badge tone="outline">Draft</V.Badge>
+  return <V.Badge variant="outline">Draft</V.Badge>
 }
 export function BreadcrumbUsage() {
   return <V.Breadcrumb items={[{ label: "Projects" }, { label: "Overview" }]} />
@@ -435,7 +435,7 @@ export function SliderUsage() {
   return <V.Slider label="Volume" value={volume} onValueChange={change} />
 }
 export function SpinnerUsage() {
-  return <V.Spinner label="Loading invoices" />
+  return <V.Spinner aria-label="Loading invoices" />
 }
 export function SwitchUsage() {
   const [enabled, toggle] = useState(false)
@@ -480,7 +480,9 @@ export function ToastUsage() {
 export function ToggleUsage() {
   const [checked, toggle] = useState(false)
   return (
-    <V.Toggle label="Bookmark" checked={checked} onCheckedChange={toggle} />
+    <V.Toggle aria-label="Bookmark" pressed={checked} onPressedChange={toggle}>
+      Bookmark
+    </V.Toggle>
   )
 }
 export function ToggleGroupUsage() {

@@ -191,7 +191,7 @@ function ProgressLabel() {
         <V.Text type="label">Upload progress</V.Text>
         <Hint>56%</Hint>
       </View>
-      <V.Progress value={56} label="Upload progress" />
+      <V.Progress value={56} aria-label="Upload progress" />
     </DemoFrame>
   )
 }
@@ -215,7 +215,7 @@ function SeparatorMenu() {
     <DemoRow gap={wide ? 16 : 8}>
       {items.slice(0, wide ? 3 : 2).map(([name, detail], i) => (
         <Fragment key={name}>
-          {i > 0 && <V.Separator vertical />}
+          {i > 0 && <V.Separator orientation="vertical" />}
           <View style={{ gap: 4 }}>
             <V.Text type="label">{name}</V.Text>
             <Hint>{detail}</Hint>
@@ -422,7 +422,7 @@ export const displayExamples = {
     <DemoRow gap={16}>
       {["Blog", "Docs", "Source"].map((t, i) => (
         <Fragment key={t}>
-          {i > 0 && <V.Separator vertical />}
+          {i > 0 && <V.Separator orientation="vertical" />}
           <V.Text type="body-sm">{t}</V.Text>
         </Fragment>
       ))}

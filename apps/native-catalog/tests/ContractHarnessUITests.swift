@@ -1,7 +1,8 @@
 import XCTest
 
 #if os(macOS)
-/// Replays every case in the vega-ui keyboard case tables against the native hosts. The app's contract harness
+/// Replays every case in the vega-ui keyboard case tables against the native hosts: roving cases for Tabs, RadioGroup
+/// and ToggleGroup, activation cases for Checkbox, Switch and Toggle. The app's contract harness
 /// (`src/contract-harness.tsx`) mounts one case at a time and publishes it as JSON, so these tests read the same tables
 /// the web host and the model run.
 final class ContractHarnessUITests: XCTestCase {
@@ -36,6 +37,84 @@ final class ContractHarnessUITests: XCTestCase {
     func testTabsMeetSharedKeyboardCases() { replay("tabs") }
     func testRadioGroupMeetsSharedKeyboardCases() { replay("radio-group") }
     func testToggleGroupMeetsSharedKeyboardCases() { replay("toggle-group") }
+    func testCheckboxMeetsSharedKeyboardCases() { replayActivation("checkbox") }
+    func testSwitchMeetsSharedKeyboardCases() { replayActivation("switch") }
+    func testToggleMeetsSharedKeyboardCases() { replayActivation("toggle") }
+
+    private struct ActivationCase: Decodable {
+        let component: String
+        let index: Int
+        let count: Int
+        let name: String
+        let start: String
+        let disabled: Bool?
+        let keys: [String]
+        let expected: String
+    }
+
+    private func currentActivation() -> ActivationCase? {
+        let label = element("harness-case").label
+        return try? JSONDecoder().decode(ActivationCase.self, from: Data(label.utf8))
+    }
+
+    private func mountedActivation(_ component: String, _ index: Int) -> ActivationCase? {
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            if let c = currentActivation(), c.component == component, c.index == index { return c }
+            usleep(100_000)
+        } while Date() < deadline
+        return nil
+    }
+
+    /// A checkbox or switch reports its state through its accessibility value, a toggle button through selection.
+    private func activationState(_ component: String, _ control: XCUIElement) -> String {
+        if component == "toggle" { return control.isSelected ? "true" : "false" }
+        let value = control.value
+        if let number = value as? NSNumber { return number.intValue == 2 ? "indeterminate" : (number.boolValue ? "true" : "false") }
+        let text = (value as? String)?.lowercased() ?? ""
+        if text.hasSuffix("mixed") { return "indeterminate" }
+        return text.hasSuffix(", checked") || text.hasSuffix(", on") || text == "1" ? "true" : "false"
+    }
+
+    private func replayActivation(_ component: String) {
+        element("harness-\(component)").click()
+        guard let first = mountedActivation(component, 0) else {
+            return XCTFail("The harness did not switch to \(component)")
+        }
+        var skipped: [String] = []
+        for index in 0..<first.count {
+            if index > 0 { element("harness-next").click() }
+            guard let c = mountedActivation(component, index) else {
+                XCTFail("The harness did not mount \(component) case \(index)")
+                continue
+            }
+            // A click can't leave a control indeterminate, and a disabled control can't take focus, so keys would go to
+            // the harness's own buttons. The web host and the model still run these cases.
+            if c.disabled == true || c.start == "indeterminate" {
+                skipped.append(c.name)
+                continue
+            }
+            let control = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "control")).firstMatch
+            XCTAssertTrue(control.waitForExistence(timeout: 5), "\(c.name): missing the control")
+            // The harness mounts the control one press away from `start`, so this click focuses it and sets `start`.
+            control.click()
+            let focusDeadline = Date().addingTimeInterval(2)
+            while !focused(control) && Date() < focusDeadline { usleep(50_000) }
+            XCTAssertTrue(focused(control), "\(c.name): clicking the control focuses it")
+            XCTAssertEqual(activationState(component, control), c.start, "\(c.name): starts as \(c.start)")
+            for key in c.keys {
+                switch key {
+                case " ": app.typeKey(.space, modifierFlags: [])
+                case "Enter": app.typeKey(.return, modifierFlags: [])
+                default: app.typeKey(key, modifierFlags: [])
+                }
+            }
+            let deadline = Date().addingTimeInterval(2)
+            while activationState(component, control) != c.expected && Date() < deadline { usleep(100_000) }
+            XCTAssertEqual(activationState(component, control), c.expected, "\(c.name): ends as \(c.expected)")
+        }
+        print("\(component): skipped \(skipped.count) of \(first.count) cases natively: \(skipped)")
+    }
 
     private func element(_ id: String) -> XCUIElement {
         app.descendants(matching: .any).matching(identifier: id).firstMatch

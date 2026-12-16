@@ -64,7 +64,7 @@ function Facet({
           <Glyph name="PlusCircle" size={16} />
           <V.Text type="label">{label}</V.Text>
           {!!selected.length && (
-            <V.Badge tone="outline">{String(selected.length)}</V.Badge>
+            <V.Badge variant="outline">{String(selected.length)}</V.Badge>
           )}
         </>
       }
@@ -103,7 +103,7 @@ const columns: V.TableColumn[] = [
     width: 220,
     render: ({ cells }) => (
       <View style={{ ...row, width: "100%" }}>
-        <V.Badge tone="outline">{capitalize(String(cells.label))}</V.Badge>
+        <V.Badge variant="outline">{capitalize(String(cells.label))}</V.Badge>
         <View style={{ flex: 1, minWidth: 0 }}>
           <V.Text
             type="body-sm"

@@ -27,7 +27,7 @@ Vega keeps its product views (title, player, downloads, settings sections) in `v
 
 ## Architecture rules
 
-Share what a component *is* and *decides*. Let each platform own how it *draws* and *plumbs*. Drift in the first
+Share what a component _is_ and _decides_. Let each platform own how it _draws_ and _plumbs_. Drift in the first
 half goes unnoticed, so it is shared. Mistakes in the second half break visibly on one platform, and the pixel
 comparison and XCUITests catch them there.
 
@@ -47,6 +47,7 @@ comparison and XCUITests catch them there.
    - A purely presentational component written fully in react-strict-dom has no host files: `.types.ts` and one
      `.tsx`.
    - A component without interaction state has no `-model.ts`.
+
 2. **Shared, decided once.**
    - **Contract.** Web and native take the same props: names, variants, sizes and callbacks. Each component chooses
      compound parts or data props once, not once per platform. Screens in Vega depend only on `.types.ts`.
@@ -81,13 +82,13 @@ comparison and XCUITests catch them there.
      motion recipe set. It is not read back out of web CSS.
    - Drift today:
 
-     | Token | Here | Vega |
-     |---|---|---|
-     | Radius | 4/6/8 px | 0 |
-     | Destructive | `.72 .14 25` | `.62 .13 25` |
-     | Focus ring | white/50% | white/30% |
-     | Accent | white/10% | `.224` |
-     | Motion | four durations | full recipe set |
+     | Token       | Here           | Vega            |
+     | ----------- | -------------- | --------------- |
+     | Radius      | 4/6/8 px       | 0               |
+     | Destructive | `.72 .14 25`   | `.62 .13 25`    |
+     | Focus ring  | white/50%      | white/30%       |
+     | Accent      | white/10%      | `.224`          |
+     | Motion      | four durations | full recipe set |
 8. **Product decisions are made once.**
    - Vega is dark-only, has square corners, and treats reduced motion and assistive technology as out of scope for its
      product.
@@ -166,13 +167,13 @@ disagreement.
 Use named tokens only; components contain no numeric durations or curves. Springs move position and scale. Opacity is
 a linear tween over the same duration.
 
-| Spring | Duration | Stiffness / damping (mass 1) | Use |
-|---|---|---|---|
-| snap | 0.15 s | 1218 / 69.8 | press, toggles, label swaps |
-| ui | 0.30 s | 305 / 33.2 | popovers, dialogs, tabs, selection |
-| gentle | 0.50 s | 110 / 19.9 | drawers, sheets, player chrome |
-| lively | 0.21 s | 622 / 17.5 | the only overshoot |
-| ambient | 0.80 s | 42.8 / 13.1, ease `[0.65, 0, 0.35, 1]` | slow background changes |
+| Spring  | Duration | Stiffness / damping (mass 1)           | Use                                |
+| ------- | -------- | -------------------------------------- | ---------------------------------- |
+| snap    | 0.15 s   | 1218 / 69.8                            | press, toggles, label swaps        |
+| ui      | 0.30 s   | 305 / 33.2                             | popovers, dialogs, tabs, selection |
+| gentle  | 0.50 s   | 110 / 19.9                             | drawers, sheets, player chrome     |
+| lively  | 0.21 s   | 622 / 17.5                             | the only overshoot                 |
+| ambient | 0.80 s   | 42.8 / 13.1, ease `[0.65, 0, 0.35, 1]` | slow background changes            |
 
 Other tokens:
 
@@ -261,7 +262,8 @@ first three close gaps Vega needs now.
 
 ## Pilot: keyboard contracts
 
-Tabs is the first component on one contract. RadioGroup and ToggleGroup followed with keyboard contracts only.
+Tabs is the first component on one contract. RadioGroup and ToggleGroup followed with keyboard contracts only. The
+static and single-control components followed with prop contracts (see [Prop contracts](#prop-contracts)).
 
 ### How a keyboard contract works
 
@@ -274,11 +276,11 @@ web component:
 - **Each component has its own case table** (`<component>-contract-cases.ts`), because ui-sdk's rules differ per
   component:
 
-  | | Arrows | Disabled items | Home / End | Selection |
-  |---|---|---|---|---|
-  | Tabs | List's axis | Take focus | Yes | Follows focus |
-  | RadioGroup | All four | Skipped | No | Follows focus |
-  | ToggleGroup | Group's axis | Take focus | Yes | Unchanged |
+  |             | Arrows       | Disabled items | Home / End | Selection     |
+  | ----------- | ------------ | -------------- | ---------- | ------------- |
+  | Tabs        | List's axis  | Take focus     | Yes        | Follows focus |
+  | RadioGroup  | All four     | Skipped        | No         | Follows focus |
+  | ToggleGroup | Group's axis | Take focus     | Yes        | Unchanged     |
 
 - **Web:** `apps/v4/registry/<component>.contract.test.tsx` runs every case against the registry component in jsdom.
   A failing case after a ui-sdk upgrade means web behaviour changed; update the cases, the model and native together.
@@ -295,11 +297,31 @@ Measuring web changed native behaviour, which existing callers will notice:
 - RadioGroup ignores Home and End. Its radios are now reachable by keyboard on macOS at all; they had no tab stop.
 - All three follow right-to-left, and pressing an item focuses it on macOS so the arrows work after a click.
 
+A second, smaller model (`src/activation`) covers single controls. Measured on web: Checkbox and Switch change on Space
+only, because ui-sdk keeps Enter for submitting the form; Toggle is a button, so Space and Enter both press it; a
+disabled control can't take focus. jsdom doesn't activate buttons from the keyboard, so the web harness does what a
+browser does for a `<button>`: Enter clicks on keydown, Space on keyup, unless a handler prevented it. On macOS a
+`Pressable` presses on both keys, so the native Checkbox and Switch now block Enter to match.
+
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
 on both platforms, the API registry users already have. Native callers moved from the `options` array, and
 `tabs.contract.test.tsx` also checks the web props against the contract.
+
+### Prop contracts
+
+Each component in `packages/vega-ui/src/<component>/<component>.types.ts` declares the props every host accepts.
+`@jackkkonggg/vega-ui/conformance` turns that into a compile-time check: `Expect<Conforms<HostProps, Contract>>` fails
+when a host lacks a contract prop, retypes one, or requires a prop the contract doesn't have.
+
+- **Web:** `apps/v4/registry/simple-components.contract.test.tsx` checks Alert, AspectRatio, Avatar, Badge,
+  Breadcrumb, Button, ButtonGroup, Checkbox, Empty, Field, Input, Item, Kbd, Label, Pagination, Progress, Separator,
+  Spinner, Switch and Toggle, and replays the Checkbox, Switch and Toggle key cases.
+- **Native:** `apps/native-catalog/src/contract-conformance.ts` checks AspectRatio, Badge, ButtonGroup, Checkbox, Kbd,
+  Label, Progress, Separator, Spinner, Switch and Toggle. The rest are recorded in [Decisions from the contract
+  rollout](#decisions-from-the-contract-rollout). The harness also replays the activation cases on macOS, skipping
+  indeterminate and disabled starts, which a click can't set up.
 
 ### Gaps to resolve
 
@@ -322,3 +344,47 @@ on both platforms, the API registry users already have. Native callers moved fro
   `@jackkkonggg/vega-tokens`, packed locally and unpublished).
 - Whether the shadcn registry and docs site stay the public face of the shared packages, or become a separate
   showcase.
+
+### Decisions from the contract rollout
+
+Each of these took web's behaviour as a provisional default. They change caller APIs or behaviour, so they need a
+decision before more components follow.
+
+1. **Prop names.** Contracts use web and ui-sdk names: `onClick`, `aria-label`, `checked`/`onCheckedChange`,
+   `pressed`/`onPressedChange`, `orientation`. These match react-strict-dom (rule 6), and Tabs already used
+   `aria-label`. Native callers moved: Spinner and Progress `label` → `aria-label`, Separator `vertical` →
+   `orientation`, Toggle `label`/`checked`/`onCheckedChange` → `aria-label`/`pressed`/`onPressedChange`. The
+   alternative is React Native names (`onPress`, `accessibilityLabel`) in contracts, with web hosts translating.
+2. **Badge variants.** Native `tone` (`primary`, `neutral`, `destructive`, `outline`, `ghost`) became web's `variant`
+   (`default`, `secondary`, `destructive`, `outline`, `ghost`, `link`). Native gained `link`, drawn as underlined
+   primary text with no fill. Native keeps `start`/`end` icon slots as host extras, where web puts icons in
+   `children`. Alternative: drop `link` from the contract.
+3. **Checkbox and Switch labels.** Native draws a visible `label` beside the control; web composes a separate `Label`
+   or `Field`. The contract has no `label`: native keeps an optional `label` as a host extra and now accepts
+   `aria-label`. Alternatives: add `label` to the contract and the web hosts, or drop native's built-in label in favour
+   of composing `Field`.
+4. **Indeterminate checkboxes.** Native's `indeterminate` boolean became `checked="indeterminate"`, as on web. Pressing
+   an indeterminate checkbox still checks it.
+5. **Enter on Checkbox and Switch.** Web ignores Enter, which submits the form; a macOS `Pressable` pressed on Enter as
+   well as Space. Native now blocks Enter. Alternative: let Enter toggle on both, which needs a web override.
+6. **Uncontrolled controls.** Native Checkbox, Switch and Toggle now accept `defaultChecked`/`defaultPressed`, as web
+   does; they were controlled-only. Existing controlled callers behave as before.
+7. **Compound parts for composite components.** Alert, Avatar, Breadcrumb, Empty, Field, Item and Pagination contracts
+   use web's compound parts, following Tabs. Native still takes data props (`title`, `description`, `items`,
+   `page`/`count`), so it isn't checked yet; migrating it moves every catalog caller. Alternative: data props on both,
+   with web wrappers over the compound parts.
+8. **Button (native not migrated).** The contract takes `ReactNode` children, `onClick` and `aria-label`. Native takes
+   string children, icon names (`icon`, `startIcon`, `endIcon`) and `onPress`, and icon sizes require `icon` plus
+   `accessibilityLabel`; about 70 catalog callers. Options: native accepts `ReactNode` children (strings drawn in the
+   label colour; icon colour needs a function child, as `TabsTrigger` does), or the contract adopts native's icon
+   names.
+9. **Input (native not migrated).** The contract is web's `Input`: `value`, `defaultValue`, `onValueChange`, no label.
+   Native's `TextField` has a different name, requires a visible `label` and uses `onChangeText`. Open: the name, and
+   whether the label belongs to the field or to a composed `Field`.
+10. **Textarea (no contract).** The registry Textarea is a plain `<textarea>` with only DOM `onChange`, so it has no
+    value callback to share. Moving it to ui-sdk's `Textarea` would add one; that is a registry change.
+11. **Links without URLs.** Breadcrumb and Pagination links take `href` and `onClick`. Native has no URL routing, so it
+    would rely on `onClick`; Vega's router decides whether `href` means anything there.
+12. **Left out of contracts.** Skeleton has no shared props: its size is host styling (`className` on web,
+    `width`/`height` on native). Web's `KbdGroup` has no native counterpart, and native's Kbd `inverse` is a host
+    extra.

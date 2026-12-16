@@ -85,9 +85,9 @@ export function BadgePreview() {
   return (
     <DemoRow>
       <V.Badge>Badge</V.Badge>
-      <V.Badge tone="neutral">Secondary</V.Badge>
-      <V.Badge tone="destructive">Destructive</V.Badge>
-      <V.Badge tone="outline">Outline</V.Badge>
+      <V.Badge variant="secondary">Secondary</V.Badge>
+      <V.Badge variant="destructive">Destructive</V.Badge>
+      <V.Badge variant="outline">Outline</V.Badge>
     </DemoRow>
   )
 }
@@ -380,7 +380,7 @@ export function SpinnerPreview() {
       <V.Item
         variant="muted"
         title="Processing payment..."
-        leading={<V.Spinner label="Processing payment" size={16} />}
+        leading={<V.Spinner aria-label="Processing payment" size={16} />}
         trailing={<V.Text type="body-sm">$100.00</V.Text>}
       />
     </DemoFrame>

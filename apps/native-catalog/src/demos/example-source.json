@@ -5533,8 +5533,8 @@
       "runs": "13a8f1a10b"
     },
     "action-examples.tsx/LinkedBadge": {
-      "code": "function LinkedBadge() {\n  const top = useArticleTop(),\n    p = V.usePalette()\n  return (\n    <Pressable\n      accessibilityRole=\"link\"\n      accessibilityLabel=\"Open Link\"\n      style={V.macCursor(\"pointer\")}\n      onPress={top}\n    >\n      <V.Badge\n        tone=\"primary\"\n        end={\n          <DemoIcon\n            name=\"ArrowUpRight\"\n            size={12}\n            color={p[\"primary-foreground\"]}\n          />\n        }\n      >\n        Open Link\n      </V.Badge>\n    </Pressable>\n  )\n}",
-      "runs": "9a11d4b\n2b6a4f2a13d3b\n4b2f2a1f1b10d2b\n2b6a2b\n5b9f\n6b17d1a6c\n6b18d1a11c\n6b5d1a1b1f1b9d1b9c2b\n6b7d1a5b\n5b\n7b7f\n8b4d1a9c\n8b3d1a1b\n11b8f\n12b4d1a14c\n12b4d1a1b2f1b\n12b5d1a3b20c2b\n12b\n9b\n7b\n17b\n8b7f1b\n6b9f1b\n3b\n1b"
+      "code": "function LinkedBadge() {\n  const top = useArticleTop(),\n    p = V.usePalette()\n  return (\n    <Pressable\n      accessibilityRole=\"link\"\n      accessibilityLabel=\"Open Link\"\n      style={V.macCursor(\"pointer\")}\n      onPress={top}\n    >\n      <V.Badge\n        variant=\"default\"\n        end={\n          <DemoIcon\n            name=\"ArrowUpRight\"\n            size={12}\n            color={p[\"primary-foreground\"]}\n          />\n        }\n      >\n        Open Link\n      </V.Badge>\n    </Pressable>\n  )\n}",
+      "runs": "9a11d4b\n2b6a4f2a13d3b\n4b2f2a1f1b10d2b\n2b6a2b\n5b9f\n6b17d1a6c\n6b18d1a11c\n6b5d1a1b1f1b9d1b9c2b\n6b7d1a5b\n5b\n7b7f\n8b7d1a9c\n8b3d1a1b\n11b8f\n12b4d1a14c\n12b4d1a1b2f1b\n12b5d1a3b20c2b\n12b\n9b\n7b\n17b\n8b7f1b\n6b9f1b\n3b\n1b"
     },
     "imports-11": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { Pressable } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoIcon } from \"./layout\";",
@@ -5617,16 +5617,16 @@
       "runs": "13a8d1a4b2a2b15f3b"
     },
     "action-examples.tsx/badge-variants": {
-      "code": "export const Example = () => (\n    <DemoRow>\n      <V.Badge tone=\"primary\">Default</V.Badge>\n      <V.Badge tone=\"neutral\">Secondary</V.Badge>\n      <V.Badge tone=\"destructive\">Destructive</V.Badge>\n      <V.Badge tone=\"outline\">Outline</V.Badge>\n      <V.Badge tone=\"ghost\">Ghost</V.Badge>\n    </DemoRow>\n  )",
-      "runs": "13a8d1a4b2a2b\n5b7f1b\n7b8f4d1a9c10b7f1b\n7b8f4d1a9c12b7f1b\n7b8f4d1a13c14b7f1b\n7b8f4d1a9c10b7f1b\n7b8f4d1a7c8b7f1b\n6b7f1b\n3b"
+      "code": "export const Example = () => (\n    <DemoRow>\n      <V.Badge variant=\"default\">Default</V.Badge>\n      <V.Badge variant=\"secondary\">Secondary</V.Badge>\n      <V.Badge variant=\"destructive\">Destructive</V.Badge>\n      <V.Badge variant=\"outline\">Outline</V.Badge>\n      <V.Badge variant=\"ghost\">Ghost</V.Badge>\n    </DemoRow>\n  )",
+      "runs": "13a8d1a4b2a2b\n5b7f1b\n7b8f7d1a9c10b7f1b\n7b8f7d1a11c12b7f1b\n7b8f7d1a13c14b7f1b\n7b8f7d1a9c10b7f1b\n7b8f7d1a7c8b7f1b\n6b7f1b\n3b"
     },
     "action-examples.tsx/badge-icon": {
-      "code": "export const Example = () => (\n    <DemoRow>\n      <V.Badge start={<DemoIcon name=\"CheckCircle\" size={12} />}>\n        Verified\n      </V.Badge>\n      <V.Badge tone=\"outline\" end={<DemoIcon name=\"Bookmark\" size={12} />}>\n        Bookmark\n      </V.Badge>\n    </DemoRow>\n  )",
-      "runs": "13a8d1a4b2a2b\n5b7f1b\n7b8f5d1a2b9f4d1a14c4d1a1b2f6b\n16b\n8b7f1b\n7b8f4d1a10c3d1a2b9f4d1a11c4d1a1b2f6b\n16b\n8b7f1b\n6b7f1b\n3b"
+      "code": "export const Example = () => (\n    <DemoRow>\n      <V.Badge start={<DemoIcon name=\"CheckCircle\" size={12} />}>\n        Verified\n      </V.Badge>\n      <V.Badge variant=\"outline\" end={<DemoIcon name=\"Bookmark\" size={12} />}>\n        Bookmark\n      </V.Badge>\n    </DemoRow>\n  )",
+      "runs": "13a8d1a4b2a2b\n5b7f1b\n7b8f5d1a2b9f4d1a14c4d1a1b2f6b\n16b\n8b7f1b\n7b8f7d1a10c3d1a2b9f4d1a11c4d1a1b2f6b\n16b\n8b7f1b\n6b7f1b\n3b"
     },
     "action-examples.tsx/BadgeSpinners": {
-      "code": "function BadgeSpinners() {\n  const p = V.usePalette()\n  return (\n    <DemoRow>\n      <V.Badge\n        tone=\"destructive\"\n        start={<V.Spinner size={12} color={p.destructive} />}\n      >\n        Deleting\n      </V.Badge>\n      <V.Badge end={<V.Spinner size={12} />}>Generating</V.Badge>\n    </DemoRow>\n  )\n}",
-      "runs": "9a13d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b7f1b\n7b7f\n8b4d1a13c\n8b5d1a2b10f4d1a1b2f2b5d1a19b\n7b\n16b\n8b7f1b\n7b8f3d1a2b10f4d1a1b2f18b7f1b\n6b7f1b\n3b\n1b"
+      "code": "function BadgeSpinners() {\n  const p = V.usePalette()\n  return (\n    <DemoRow>\n      <V.Badge\n        variant=\"destructive\"\n        start={<V.Spinner size={12} color={p.destructive} />}\n      >\n        Deleting\n      </V.Badge>\n      <V.Badge end={<V.Spinner size={12} />}>Generating</V.Badge>\n    </DemoRow>\n  )\n}",
+      "runs": "9a13d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b7f1b\n7b7f\n8b7d1a13c\n8b5d1a2b10f4d1a1b2f2b5d1a19b\n7b\n16b\n8b7f1b\n7b8f3d1a2b10f4d1a1b2f18b7f1b\n6b7f1b\n3b\n1b"
     },
     "action-examples.tsx/badge-spinner": {
       "code": "export const Example = BadgeSpinners",
@@ -5701,8 +5701,8 @@
       "runs": "13a8f1a15b"
     },
     "action-examples.tsx/SpinnerBadges": {
-      "code": "function SpinnerBadges() {\n  const p = V.usePalette()\n  return (\n    <DemoRow gap={16}>\n      {([\"primary\", \"neutral\", \"outline\"] as const).map((tone, i) => (\n        <V.Badge\n          key={tone}\n          tone={tone}\n          start={\n            <V.Spinner\n              size={12}\n              color={i === 0 ? p[\"primary-foreground\"] : p.foreground}\n            />\n          }\n          style={{ borderRadius: 12 }}\n        >\n          {[\"Syncing\", \"Updating\", \"Processing\"][i]}\n        </V.Badge>\n      ))}\n    </DemoRow>\n  )\n}",
-      "runs": "9a13d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b8f3d1a1b2f2b\n9b9c2b9c2b9c2b8a2b3d2b4e2b1e2b2a2b\n9b7f\n10b3d1a6b\n10b4d1a6b\n10b5d1a1b\n13b9f\n14b4d1a1b2f1b\n14b5d1a3b4a2f1a3b20c2b1a14b\n14b\n11b\n10b5d1a17b2f3b\n9b\n12b9c2b10c2b12c5b\n10b7f1b\n9b\n6b7f1b\n3b\n1b"
+      "code": "function SpinnerBadges() {\n  const p = V.usePalette()\n  return (\n    <DemoRow gap={16}>\n      {([\"default\", \"secondary\", \"outline\"] as const).map((variant, i) => (\n        <V.Badge\n          key={variant}\n          variant={variant}\n          start={\n            <V.Spinner\n              size={12}\n              color={i === 0 ? p[\"primary-foreground\"] : p.foreground}\n            />\n          }\n          style={{ borderRadius: 12 }}\n        >\n          {[\"Syncing\", \"Updating\", \"Processing\"][i]}\n        </V.Badge>\n      ))}\n    </DemoRow>\n  )\n}",
+      "runs": "9a13d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b8f3d1a1b2f2b\n9b9c2b11c2b9c2b8a2b3d2b7e2b1e2b2a2b\n9b7f\n10b3d1a9b\n10b7d1a9b\n10b5d1a1b\n13b9f\n14b4d1a1b2f1b\n14b5d1a3b4a2f1a3b20c2b1a14b\n14b\n11b\n10b5d1a17b2f3b\n9b\n12b9c2b10c2b12c5b\n10b7f1b\n9b\n6b7f1b\n3b\n1b"
     },
     "action-examples.tsx/spinner-badge": {
       "code": "export const Example = SpinnerBadges",
@@ -5713,8 +5713,8 @@
       "runs": "13a8d1a4b2a2b\n5b7f\n6b5d1a25c\n6b4d1a2b9f4b\n6b11d1a69c\n5b\n7b9f4d1a5c7d1a10c5d1a14b8c4b\n14b\n8b8f1b\n6b7f1b\n3b"
     },
     "action-examples.tsx/ToggleSample": {
-      "code": "function ToggleSample({\n  label,\n  icon,\n  text,\n  outline = false,\n  disabled = false,\n  size = \"default\",\n}: {\n  label: string\n  icon?: \"TextItalic\" | \"TextB\"\n  text: string\n  outline?: boolean\n  disabled?: boolean\n  size?: \"sm\" | \"default\" | \"lg\"\n}) {\n  const [checked, set] = useState(false)\n  return (\n    <V.Toggle\n      label={label}\n      checked={checked}\n      onCheckedChange={set}\n      disabled={disabled}\n      variant={outline ? \"outline\" : \"default\"}\n      size={size}\n    >\n      {icon && <DemoIcon name={icon} />}\n      <V.Text accessible={false} type=\"label\">\n        {text}\n      </V.Text>\n    </V.Toggle>\n  )\n}",
-      "runs": "9a12d2b\n2b5e1b\n2b4e1b\n2b4e1b\n2b8e2a5f1b\n2b9e2a5f1b\n2b5e2a9c1b\n1b1a2b\n2b5e2a6f\n2b4e3a13c2a7c\n2b4e2a6f\n2b7e3a7f\n2b8e3a7f\n2b4e3a5c2a10c2a4c\n4b\n2b5a2b7f2b3f2b2a8d1b5f1b\n2b6a2b\n5b8f\n6b5d1a7b\n6b7d1a9b\n6b15d1a5b\n6b8d1a10b\n6b7d1a9b2a10c2a9c1b\n6b4d1a6b\n5b\n12b2a2b9f4d1a10b\n7b7f10d1a1b5f2b4d1a7c1b\n14b\n8b6f1b\n6b8f1b\n3b\n1b"
+      "code": "function ToggleSample({\n  label,\n  icon,\n  text,\n  outline = false,\n  disabled = false,\n  size = \"default\",\n}: {\n  label: string\n  icon?: \"TextItalic\" | \"TextB\"\n  text: string\n  outline?: boolean\n  disabled?: boolean\n  size?: \"sm\" | \"default\" | \"lg\"\n}) {\n  const [checked, set] = useState(false)\n  return (\n    <V.Toggle\n      aria-label={label}\n      pressed={checked}\n      onPressedChange={set}\n      disabled={disabled}\n      variant={outline ? \"outline\" : \"default\"}\n      size={size}\n    >\n      {icon && <DemoIcon name={icon} />}\n      <V.Text accessible={false} type=\"label\">\n        {text}\n      </V.Text>\n    </V.Toggle>\n  )\n}",
+      "runs": "9a12d2b\n2b5e1b\n2b4e1b\n2b4e1b\n2b8e2a5f1b\n2b9e2a5f1b\n2b5e2a9c1b\n1b1a2b\n2b5e2a6f\n2b4e3a13c2a7c\n2b4e2a6f\n2b7e3a7f\n2b8e3a7f\n2b4e3a5c2a10c2a4c\n4b\n2b5a2b7f2b3f2b2a8d1b5f1b\n2b6a2b\n5b8f\n6b10d1a7b\n6b7d1a9b\n6b15d1a5b\n6b8d1a10b\n6b7d1a9b2a10c2a9c1b\n6b4d1a6b\n5b\n12b2a2b9f4d1a10b\n7b7f10d1a1b5f2b4d1a7c1b\n14b\n8b6f1b\n6b8f1b\n3b\n1b"
     },
     "imports-21": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoIcon, DemoRow } from \"./layout\";",
@@ -6289,8 +6289,8 @@
       "runs": "13a8f1a14b"
     },
     "display-examples.tsx/ProgressLabel": {
-      "code": "function ProgressLabel() {\n  return (\n    <DemoFrame width={384} gap={8}>\n      <View style={{ flexDirection: \"row\", justifyContent: \"space-between\" }}>\n        <V.Text type=\"label\">Upload progress</V.Text>\n        <Hint>56%</Hint>\n      </View>\n      <V.Progress value={56} label=\"Upload progress\" />\n    </DemoFrame>\n  )\n}",
-      "runs": "9a13d4b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b1f2b\n7b5f5d1a18b5c18b15c4b\n9b7f4d1a7c18b6f1b\n9b4f6b4f1b\n8b4f1b\n7b11f5d1a1b2f2b5d1a17c3b\n6b9f1b\n3b\n1b"
+      "code": "function ProgressLabel() {\n  return (\n    <DemoFrame width={384} gap={8}>\n      <View style={{ flexDirection: \"row\", justifyContent: \"space-between\" }}>\n        <V.Text type=\"label\">Upload progress</V.Text>\n        <Hint>56%</Hint>\n      </View>\n      <V.Progress value={56} aria-label=\"Upload progress\" />\n    </DemoFrame>\n  )\n}",
+      "runs": "9a13d4b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b1f2b\n7b5f5d1a18b5c18b15c4b\n9b7f4d1a7c18b6f1b\n9b4f6b4f1b\n8b4f1b\n7b11f5d1a1b2f2b10d1a17c3b\n6b9f1b\n3b\n1b"
     },
     "imports-41": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
@@ -6313,12 +6313,12 @@
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a13b5a10c1b"
     },
     "display-examples.tsx/separator-vertical": {
-      "code": "export const Example = () => (\n    <DemoRow gap={16}>\n      {[\"Blog\", \"Docs\", \"Source\"].map((t, i) => (\n        <Fragment key={t}>\n          {i > 0 && <V.Separator vertical />}\n          <V.Text type=\"body-sm\">{t}</V.Text>\n        </Fragment>\n      ))}\n    </DemoRow>\n  )",
-      "runs": "13a8d1a4b2a2b\n5b8f3d1a1b2f2b\n8b6c2b6c2b8c2b3d2b1e2b1e2b2a2b\n9b9f3d1a4b\n13b2a2f2a2b12f8d4b\n11b7f4d1a9c6b6f1b\n10b8f1b\n9b\n6b7f1b\n3b"
+      "code": "export const Example = () => (\n    <DemoRow gap={16}>\n      {[\"Blog\", \"Docs\", \"Source\"].map((t, i) => (\n        <Fragment key={t}>\n          {i > 0 && <V.Separator orientation=\"vertical\" />}\n          <V.Text type=\"body-sm\">{t}</V.Text>\n        </Fragment>\n      ))}\n    </DemoRow>\n  )",
+      "runs": "13a8d1a4b2a2b\n5b8f3d1a1b2f2b\n8b6c2b6c2b8c2b3d2b1e2b1e2b2a2b\n9b9f3d1a4b\n13b2a2f2a2b12f11d1a10c4b\n11b7f4d1a9c6b6f1b\n10b8f1b\n9b\n6b7f1b\n3b"
     },
     "display-examples.tsx/SeparatorMenu": {
-      "code": "function SeparatorMenu() {\n  const wide = useWindowDimensions().width >= 768\n  const items = [\n    [\"Settings\", \"Manage preferences\"],\n    [\"Account\", \"Profile & security\"],\n    [\"Help\", \"Support & docs\"],\n  ]\n  return (\n    <DemoRow gap={wide ? 16 : 8}>\n      {items.slice(0, wide ? 3 : 2).map(([name, detail], i) => (\n        <Fragment key={name}>\n          {i > 0 && <V.Separator vertical />}\n          <View style={{ gap: 4 }}>\n            <V.Text type=\"label\">{name}</V.Text>\n            <Hint>{detail}</Hint>\n          </View>\n        </Fragment>\n      ))}\n    </DemoRow>\n  )\n}",
-      "runs": "9a13d4b\n2b6a5f2a19d9b3a3f\n2b6a6f1a2b\n5b10c2b20c2b\n5b9c2b20c2b\n5b6c2b16c2b\n3b\n2b6a2b\n5b8f3d1a6b2a3f2a1f2b\n13b5d1b1f7b2a2f2a1f2b3d3b4e2b6e3b1e2b2a2b\n9b9f3d1a7b\n13b2a2f2a2b12f8d4b\n11b5f5d1a8b1f4b\n13b7f4d1a7c9b6f1b\n13b4f11b4f1b\n12b4f1b\n10b8f1b\n9b\n6b7f1b\n3b\n1b"
+      "code": "function SeparatorMenu() {\n  const wide = useWindowDimensions().width >= 768\n  const items = [\n    [\"Settings\", \"Manage preferences\"],\n    [\"Account\", \"Profile & security\"],\n    [\"Help\", \"Support & docs\"],\n  ]\n  return (\n    <DemoRow gap={wide ? 16 : 8}>\n      {items.slice(0, wide ? 3 : 2).map(([name, detail], i) => (\n        <Fragment key={name}>\n          {i > 0 && <V.Separator orientation=\"vertical\" />}\n          <View style={{ gap: 4 }}>\n            <V.Text type=\"label\">{name}</V.Text>\n            <Hint>{detail}</Hint>\n          </View>\n        </Fragment>\n      ))}\n    </DemoRow>\n  )\n}",
+      "runs": "9a13d4b\n2b6a5f2a19d9b3a3f\n2b6a6f1a2b\n5b10c2b20c2b\n5b9c2b20c2b\n5b6c2b16c2b\n3b\n2b6a2b\n5b8f3d1a6b2a3f2a1f2b\n13b5d1b1f7b2a2f2a1f2b3d3b4e2b6e3b1e2b2a2b\n9b9f3d1a7b\n13b2a2f2a2b12f11d1a10c4b\n11b5f5d1a8b1f4b\n13b7f4d1a7c9b6f1b\n13b4f11b4f1b\n12b4f1b\n10b8f1b\n9b\n6b7f1b\n3b\n1b"
     },
     "imports-43": {
       "code": "import React, { Fragment } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { useWindowDimensions, View } from \"react-native\";\nimport { DemoRow, Hint } from \"./layout\";",
@@ -6709,8 +6709,8 @@
       "runs": "13a8f1a11b"
     },
     "gallery-button-examples.tsx/GroupSplit": {
-      "code": "function GroupSplit({ clipboard = false }: { clipboard?: boolean }) {\n  const size = clipboard ? \"sm\" : \"default\"\n  return (\n    <V.ButtonGroup>\n      <V.Button size={size}>{clipboard ? \"Copy\" : \"Button\"}</V.Button>\n      <V.Separator vertical />\n      {clipboard ? (\n        <V.Button size={size}>Paste</V.Button>\n      ) : (\n        <V.Button size=\"icon\" icon=\"plus\" accessibilityLabel=\"Add\" />\n      )}\n    </V.ButtonGroup>\n  )\n}",
-      "runs": "9a10d3b10e2a5f2b1a3b9e3a7f5b\n2b6a5f1a11b2a5c2a9c\n2b6a2b\n5b13f1b\n7b9f4d1a18b2a7c2a8c3b8f1b\n7b12f8d3b\n17b1a2b\n9b9f4d1a14b8f1b\n8b1a2b\n9b9f4d1a7c4d1a7c18d1a5c3b\n8b\n6b13f1b\n3b\n1b"
+      "code": "function GroupSplit({ clipboard = false }: { clipboard?: boolean }) {\n  const size = clipboard ? \"sm\" : \"default\"\n  return (\n    <V.ButtonGroup>\n      <V.Button size={size}>{clipboard ? \"Copy\" : \"Button\"}</V.Button>\n      <V.Separator orientation=\"vertical\" />\n      {clipboard ? (\n        <V.Button size={size}>Paste</V.Button>\n      ) : (\n        <V.Button size=\"icon\" icon=\"plus\" accessibilityLabel=\"Add\" />\n      )}\n    </V.ButtonGroup>\n  )\n}",
+      "runs": "9a10d3b10e2a5f2b1a3b9e3a7f5b\n2b6a5f1a11b2a5c2a9c\n2b6a2b\n5b13f1b\n7b9f4d1a18b2a7c2a8c3b8f1b\n7b12f11d1a10c3b\n17b1a2b\n9b9f4d1a14b8f1b\n8b1a2b\n9b9f4d1a7c4d1a7c18d1a5c3b\n8b\n6b13f1b\n3b\n1b"
     },
     "gallery-button-examples.tsx/button-group-separator": {
       "code": "export const Example = () => <GroupSplit clipboard />",

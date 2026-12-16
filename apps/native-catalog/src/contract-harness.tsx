@@ -2,38 +2,62 @@
  * Mounts one shared keyboard case at a time so the macOS XCUITests can replay the full vega-ui case tables against the
  * real native hosts. The app shows it instead of the catalog when launched with `--contract-harness`. Each case is
  * published as JSON in `harness-case`, so the tests read cases from the bundle rather than a copy that could drift.
+ * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle.
  */
 import React, { useState } from "react"
 import {
   Button,
+  Checkbox,
   Direction,
   RadioGroup,
+  Switch,
   Tabs,
   TabsList,
   TabsTrigger,
   Text,
+  Toggle,
   ToggleGroup,
   VegaAppearanceProvider,
   usePalette,
 } from "@jackkkonggg/vega-native"
+import type { ActivationCase } from "@jackkkonggg/vega-ui/activation"
+import { checkboxKeyCases } from "@jackkkonggg/vega-ui/checkbox/contract-cases"
 import { radioGroupKeyCases } from "@jackkkonggg/vega-ui/radio-group/contract-cases"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
+import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
 import { tabsKeyCases } from "@jackkkonggg/vega-ui/tabs/contract-cases"
 import { toggleGroupKeyCases } from "@jackkkonggg/vega-ui/toggle-group/contract-cases"
+import { toggleKeyCases } from "@jackkkonggg/vega-ui/toggle/contract-cases"
 import { View } from "react-native"
 
-const tables = {
+const rovingTables = {
   tabs: tabsKeyCases,
   "radio-group": radioGroupKeyCases,
   "toggle-group": toggleGroupKeyCases,
 } as const satisfies Record<string, readonly RovingKeyCase[]>
-type Component = keyof typeof tables
+const activationTables = {
+  checkbox: checkboxKeyCases,
+  switch: switchKeyCases,
+  toggle: toggleKeyCases,
+} as const satisfies Record<string, readonly ActivationCase[]>
+const tables = { ...rovingTables, ...activationTables }
+type RovingComponent = keyof typeof rovingTables
+type ActivationComponent = keyof typeof activationTables
+type Component = RovingComponent | ActivationComponent
+const isActivation = (component: Component): component is ActivationComponent =>
+  component in activationTables
 
 /**
  * Every host starts with `start` selected, as the cases require. ToggleGroup starts empty instead: the test's click on
  * `start` presses it, where a click on an already pressed item would release it.
  */
-function Host({ component, c }: { component: Component; c: RovingKeyCase }) {
+function Host({
+  component,
+  c,
+}: {
+  component: RovingComponent
+  c: RovingKeyCase
+}) {
   const [radio, setRadio] = useState(c.start)
   const [toggled, setToggled] = useState<string[]>([])
   switch (component) {
@@ -85,17 +109,48 @@ function Host({ component, c }: { component: Component; c: RovingKeyCase }) {
   }
 }
 
+/**
+ * A single control labelled `control`, mounted one press away from the case's `start`, so the test's click that
+ * focuses it also leaves it in `start`. Indeterminate and disabled cases can't start that way; the test skips them.
+ */
+function ActivationHost({
+  component,
+  c,
+}: {
+  component: ActivationComponent
+  c: ActivationCase
+}) {
+  const mounted = c.start !== true
+  switch (component) {
+    case "checkbox":
+      return <Checkbox aria-label="control" defaultChecked={mounted} />
+    case "switch":
+      return <Switch aria-label="control" defaultChecked={mounted} />
+    case "toggle":
+      return (
+        <Toggle aria-label="control" defaultPressed={mounted}>
+          B
+        </Toggle>
+      )
+  }
+}
+
 function Harness() {
   const p = usePalette()
   const [component, setComponent] = useState<Component>("tabs")
   const [index, setIndex] = useState(0)
-  const cases = tables[component]
+  const cases: readonly (RovingKeyCase | ActivationCase)[] = tables[component]
   const c = cases[index % cases.length]
   const published = JSON.stringify({
     component,
     index,
     count: cases.length,
     ...c,
+    // Activation states can be booleans or "indeterminate"; strings keep the JSON one shape for Swift.
+    ...("expected" in c && {
+      start: String(c.start),
+      expected: String(c.expected),
+    }),
   })
   return (
     <View
@@ -127,8 +182,20 @@ function Harness() {
       <Text testID="harness-case" accessibilityLabel={published}>
         {c.name}
       </Text>
-      <Direction direction={c.direction ?? "ltr"}>
-        <Host key={`${component}-${index}`} component={component} c={c} />
+      <Direction direction={("direction" in c && c.direction) || "ltr"}>
+        {isActivation(component) ? (
+          <ActivationHost
+            key={`${component}-${index}`}
+            component={component}
+            c={c as ActivationCase}
+          />
+        ) : (
+          <Host
+            key={`${component}-${index}`}
+            component={component}
+            c={c as RovingKeyCase}
+          />
+        )}
       </Direction>
     </View>
   )

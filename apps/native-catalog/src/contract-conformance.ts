@@ -1,0 +1,46 @@
+import type { ComponentProps } from "react"
+/**
+ * Type-level proof that the native hosts accept their vega-ui contracts. The catalog typecheck compiles this file, so
+ * a native component that drops or retypes a contract prop fails `pnpm typecheck`. The web hosts have the same check in
+ * `apps/v4/registry/simple-components.contract.test.tsx`. Components whose native API hasn't moved to its contract
+ * yet are listed in "Decisions from the contract rollout" in `docs/vega-direction.md`, not here.
+ */
+import type {
+  AspectRatio,
+  Badge,
+  ButtonGroup,
+  Checkbox,
+  Kbd,
+  Label,
+  Progress,
+  Separator,
+  Spinner,
+  Switch,
+  Toggle,
+} from "@jackkkonggg/vega-native"
+import type { AspectRatioProps } from "@jackkkonggg/vega-ui/aspect-ratio"
+import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
+import type { ButtonGroupProps } from "@jackkkonggg/vega-ui/button-group"
+import type { CheckboxProps } from "@jackkkonggg/vega-ui/checkbox"
+import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
+import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
+import type { LabelProps } from "@jackkkonggg/vega-ui/label"
+import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
+import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
+import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
+import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
+import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
+
+export type NativeHostsMeetContracts = [
+  Expect<Conforms<ComponentProps<typeof AspectRatio>, AspectRatioProps>>,
+  Expect<Conforms<ComponentProps<typeof Badge>, BadgeProps>>,
+  Expect<Conforms<ComponentProps<typeof ButtonGroup>, ButtonGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof Checkbox>, CheckboxProps>>,
+  Expect<Conforms<ComponentProps<typeof Kbd>, KbdProps>>,
+  Expect<Conforms<ComponentProps<typeof Label>, LabelProps>>,
+  Expect<Conforms<ComponentProps<typeof Progress>, ProgressProps>>,
+  Expect<Conforms<ComponentProps<typeof Separator>, SeparatorProps>>,
+  Expect<Conforms<ComponentProps<typeof Spinner>, SpinnerProps>>,
+  Expect<Conforms<ComponentProps<typeof Switch>, SwitchProps>>,
+  Expect<Conforms<ComponentProps<typeof Toggle>, ToggleProps>>,
+]

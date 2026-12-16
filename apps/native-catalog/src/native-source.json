@@ -131,8 +131,8 @@
         "demos/layout.tsx#DemoRow"
       ],
       "usage": {
-        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function BadgeUsage() {\n  return <V.Badge tone=\"outline\">Draft</V.Badge>\n}",
-        "runs": "7a2c2a3b5a26d\n\n16a10e4b\n2b6a2b8c4e1a9d8b7c1b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function BadgeUsage() {\n  return <V.Badge variant=\"outline\">Draft</V.Badge>\n}",
+        "runs": "7a2c2a3b5a26d\n\n16a10e4b\n2b6a2b8c7e1a9d8b7c1b\n1b"
       }
     },
     "breadcrumb": {
@@ -689,8 +689,8 @@
         "demos/layout.tsx#DemoFrame"
       ],
       "usage": {
-        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function SpinnerUsage() {\n  return <V.Spinner label=\"Loading invoices\" />\n}",
-        "runs": "7a2c2a3b5a26d\n\n16a12e4b\n2b6a2b10c5e1a18d3b\n1b"
+        "code": "import * as V from \"@jackkkonggg/vega-native\"\n\nexport function SpinnerUsage() {\n  return <V.Spinner aria-label=\"Loading invoices\" />\n}",
+        "runs": "7a2c2a3b5a26d\n\n16a12e4b\n2b6a2b10c10e1a18d3b\n1b"
       }
     },
     "switch": {
@@ -753,8 +753,8 @@
         "demos/glyphs.json#"
       ],
       "usage": {
-        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function ToggleUsage() {\n  const [checked, toggle] = useState(false)\n  return (\n    <V.Toggle label=\"Bookmark\" checked={checked} onCheckedChange={toggle} />\n  )\n}",
-        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a11e4b\n2b5a2b7c2b6c2b2a8e1b5c1b\n2b6a2b\n5b9c5e1a11d7e1a10b15e1a11b\n3b\n1b"
+        "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\n\nexport function ToggleUsage() {\n  const [checked, toggle] = useState(false)\n  return (\n    <V.Toggle aria-label=\"Bookmark\" pressed={checked} onPressedChange={toggle}>\n      Bookmark\n    </V.Toggle>\n  )\n}",
+        "runs": "6a14b5a7d\n7a2c2a3b5a26d\n\n16a11e4b\n2b5a2b7c2b6c2b2a8e1b5c1b\n2b6a2b\n5b9c10e1a11d7e1a10b15e1a9b\n14b\n6b8c1b\n3b\n1b"
       }
     },
     "toggle-group": {
@@ -866,8 +866,8 @@
     },
     "badge": {
       "path": "demos/display.tsx",
-      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { DemoRow } from \"./layout\"\n\nexport function BadgePreview() {\n  return (\n    <DemoRow>\n      <V.Badge>Badge</V.Badge>\n      <V.Badge tone=\"neutral\">Secondary</V.Badge>\n      <V.Badge tone=\"destructive\">Destructive</V.Badge>\n      <V.Badge tone=\"outline\">Outline</V.Badge>\n    </DemoRow>\n  )\n}",
-      "runs": "7a2c2a3b5a26d\n6a13b5a10d\n\n16a12e4b\n2b6a2b\n5b7c1b\n7b7c8b7c1b\n7b8c4e1a9d12b7c1b\n7b8c4e1a13d14b7c1b\n7b8c4e1a9d10b7c1b\n6b7c1b\n3b\n1b"
+      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { DemoRow } from \"./layout\"\n\nexport function BadgePreview() {\n  return (\n    <DemoRow>\n      <V.Badge>Badge</V.Badge>\n      <V.Badge variant=\"secondary\">Secondary</V.Badge>\n      <V.Badge variant=\"destructive\">Destructive</V.Badge>\n      <V.Badge variant=\"outline\">Outline</V.Badge>\n    </DemoRow>\n  )\n}",
+      "runs": "7a2c2a3b5a26d\n6a13b5a10d\n\n16a12e4b\n2b6a2b\n5b7c1b\n7b7c8b7c1b\n7b8c7e1a11d12b7c1b\n7b8c7e1a13d14b7c1b\n7b8c7e1a9d10b7c1b\n6b7c1b\n3b\n1b"
     },
     "breadcrumb": {
       "path": "demos/navigation.tsx",
@@ -1221,8 +1221,8 @@
     },
     "spinner": {
       "path": "demos/display.tsx",
-      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { DemoFrame } from \"./layout\"\n\nexport function SpinnerPreview() {\n  return (\n    <DemoFrame width={320}>\n      <V.Item\n        variant=\"muted\"\n        title=\"Processing payment...\"\n        leading={<V.Spinner label=\"Processing payment\" size={16} />}\n        trailing={<V.Text type=\"body-sm\">$100.00</V.Text>}\n      />\n    </DemoFrame>\n  )\n}",
-      "runs": "7a2c2a3b5a26d\n6a15b5a10d\n\n16a14e4b\n2b6a2b\n5b10c5e1a1b3c2b\n7b6c\n8b7e1a7d\n8b5e1a23d\n8b7e1a2b10c5e1a21d4e1a1b2c5b\n8b8e1a2b7c4e1a9d10b6c2b\n8b\n6b9c1b\n3b\n1b"
+      "code": "import * as V from \"@jackkkonggg/vega-native\"\nimport { DemoFrame } from \"./layout\"\n\nexport function SpinnerPreview() {\n  return (\n    <DemoFrame width={320}>\n      <V.Item\n        variant=\"muted\"\n        title=\"Processing payment...\"\n        leading={<V.Spinner aria-label=\"Processing payment\" size={16} />}\n        trailing={<V.Text type=\"body-sm\">$100.00</V.Text>}\n      />\n    </DemoFrame>\n  )\n}",
+      "runs": "7a2c2a3b5a26d\n6a15b5a10d\n\n16a14e4b\n2b6a2b\n5b10c5e1a1b3c2b\n7b6c\n8b7e1a7d\n8b5e1a23d\n8b7e1a2b10c10e1a21d4e1a1b2c5b\n8b8e1a2b7c4e1a9d10b6c2b\n8b\n6b9c1b\n3b\n1b"
     },
     "switch": {
       "path": "component-demos.tsx",
@@ -1251,8 +1251,8 @@
     },
     "toggle": {
       "path": "component-demos.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoIcon, DemoRow } from \"./demos/layout\"\n\nexport function ToggleDemo() {\n  const [checked, toggle] = useState(false)\n  return (\n    <DemoRow>\n      <V.Toggle\n        label=\"Toggle bookmark\"\n        size=\"sm\"\n        variant=\"outline\"\n        checked={checked}\n        onCheckedChange={toggle}\n      >\n        <DemoIcon name={checked ? \"BookmarkFill\" : \"Bookmark\"} />\n        <V.Text type=\"label\" accessible={false}>\n          Bookmark\n        </V.Text>\n      </V.Toggle>\n    </DemoRow>\n  )\n}",
-      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a23b5a16d\n\n16a10e4b\n2b5a2b7c2b6c2b2a8e1b5c1b\n2b6a2b\n5b7c1b\n7b8c\n8b5e1a17d\n8b4e1a4d\n8b7e1a9d\n8b7e1a9b\n8b15e1a8b\n7b\n9b9c4e1a9b2a15d2a10d4b\n9b7c4e1a8d10e1a1b5c2b\n18b\n10b6c1b\n8b8c1b\n6b7c1b\n3b\n1b"
+      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { DemoIcon, DemoRow } from \"./demos/layout\"\n\nexport function ToggleDemo() {\n  const [checked, toggle] = useState(false)\n  return (\n    <DemoRow>\n      <V.Toggle\n        aria-label=\"Toggle bookmark\"\n        size=\"sm\"\n        variant=\"outline\"\n        pressed={checked}\n        onPressedChange={toggle}\n      >\n        <DemoIcon name={checked ? \"BookmarkFill\" : \"Bookmark\"} />\n        <V.Text type=\"label\" accessible={false}>\n          Bookmark\n        </V.Text>\n      </V.Toggle>\n    </DemoRow>\n  )\n}",
+      "runs": "6a14b5a7d\n7a2c2a3b5a26d\n6a23b5a16d\n\n16a10e4b\n2b5a2b7c2b6c2b2a8e1b5c1b\n2b6a2b\n5b7c1b\n7b8c\n8b10e1a17d\n8b4e1a4d\n8b7e1a9d\n8b7e1a9b\n8b15e1a8b\n7b\n9b9c4e1a9b2a15d2a10d4b\n9b7c4e1a8d10e1a1b5c2b\n18b\n10b6c1b\n8b8c1b\n6b7c1b\n3b\n1b"
     },
     "toggle-group": {
       "path": "component-demos.tsx",

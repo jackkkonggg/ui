@@ -252,7 +252,7 @@ function Analytics() {
                   <V.Text type="body-sm">{row.age}</V.Text>
                   <V.Text type="metadata">{row.percentage}%</V.Text>
                 </View>
-                <V.Progress label={row.age} value={row.percentage} />
+                <V.Progress aria-label={row.age} value={row.percentage} />
               </View>
             ))}
           </V.Panel>
@@ -328,7 +328,7 @@ function ArticleDirectory({
               <View style={{ width: 116, gap: 6 }}>
                 <V.Badge>{article.statusLabel}</V.Badge>
                 <V.Progress
-                  label={article.title + " progress"}
+                  aria-label={article.title + " progress"}
                   value={article.progress}
                 />
               </View>
@@ -400,7 +400,7 @@ function Editor({
           <V.Text type="metadata" style={{ color: p["muted-foreground"] }}>
             {count.toLocaleString()} / 2,000 words
           </V.Text>
-          <V.Progress label="Word count" value={count} max={2000} />
+          <V.Progress aria-label="Word count" value={count} max={2000} />
         </V.Panel>
         <View style={s.minor}>
           <V.Panel>

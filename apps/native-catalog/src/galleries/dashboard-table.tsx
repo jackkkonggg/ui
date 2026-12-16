@@ -193,7 +193,7 @@ export function DashboardTable({
       label: "Section Type",
       width: 165,
       render: (row) => (
-        <Badge tone="outline" textColor={p["muted-foreground"]}>
+        <Badge variant="outline" textColor={p["muted-foreground"]}>
           {String(row.cells.type)}
         </Badge>
       ),
@@ -204,7 +204,7 @@ export function DashboardTable({
       width: 125,
       render: (row) => (
         <Badge
-          tone="outline"
+          variant="outline"
           textColor={p["muted-foreground"]}
           start={
             row.cells.status === "Done" ? (
@@ -313,7 +313,7 @@ export function DashboardTable({
                   {option.label}
                   {(index === 1 || index === 2) && (
                     <Badge
-                      tone="neutral"
+                      variant="secondary"
                       style={{
                         borderRadius: 10,
                         paddingHorizontal: 5,

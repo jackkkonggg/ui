@@ -85,10 +85,10 @@ function SpinnerBadges() {
   const p = V.usePalette()
   return (
     <DemoRow gap={16}>
-      {(["primary", "neutral", "outline"] as const).map((tone, i) => (
+      {(["default", "secondary", "outline"] as const).map((variant, i) => (
         <V.Badge
-          key={tone}
-          tone={tone}
+          key={variant}
+          variant={variant}
           start={
             <V.Spinner
               size={12}
@@ -108,7 +108,7 @@ function BadgeSpinners() {
   return (
     <DemoRow>
       <V.Badge
-        tone="destructive"
+        variant="destructive"
         start={<V.Spinner size={12} color={p.destructive} />}
       >
         Deleting
@@ -193,9 +193,9 @@ function ToggleSample({
   const [checked, set] = useState(false)
   return (
     <V.Toggle
-      label={label}
-      checked={checked}
-      onCheckedChange={set}
+      aria-label={label}
+      pressed={checked}
+      onPressedChange={set}
       disabled={disabled}
       variant={outline ? "outline" : "default"}
       size={size}
@@ -232,7 +232,7 @@ function LinkedBadge() {
       onPress={top}
     >
       <V.Badge
-        tone="primary"
+        variant="default"
         end={
           <DemoIcon
             name="ArrowUpRight"
@@ -317,11 +317,11 @@ export const actionExamples = {
   "button-group-demo": () => <ButtonGroupDemo />,
   "badge-variants": () => (
     <DemoRow>
-      <V.Badge tone="primary">Default</V.Badge>
-      <V.Badge tone="neutral">Secondary</V.Badge>
-      <V.Badge tone="destructive">Destructive</V.Badge>
-      <V.Badge tone="outline">Outline</V.Badge>
-      <V.Badge tone="ghost">Ghost</V.Badge>
+      <V.Badge variant="default">Default</V.Badge>
+      <V.Badge variant="secondary">Secondary</V.Badge>
+      <V.Badge variant="destructive">Destructive</V.Badge>
+      <V.Badge variant="outline">Outline</V.Badge>
+      <V.Badge variant="ghost">Ghost</V.Badge>
     </DemoRow>
   ),
   "badge-icon": () => (
@@ -329,7 +329,7 @@ export const actionExamples = {
       <V.Badge start={<DemoIcon name="CheckCircle" size={12} />}>
         Verified
       </V.Badge>
-      <V.Badge tone="outline" end={<DemoIcon name="Bookmark" size={12} />}>
+      <V.Badge variant="outline" end={<DemoIcon name="Bookmark" size={12} />}>
         Bookmark
       </V.Badge>
     </DemoRow>

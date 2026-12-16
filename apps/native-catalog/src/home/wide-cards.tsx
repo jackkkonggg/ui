@@ -124,7 +124,7 @@ export function PayoutThreshold() {
           <Text type="label">Minimum Payout Amount</Text>
           <Text type="panel-title">$2500.00</Text>
         </View>
-        <Progress value={25} label="Minimum payout amount" />
+        <Progress value={25} aria-label="Minimum payout amount" />
         <View style={layout.between}>
           <Caption>$50 (MIN)</Caption>
           <Caption>$10,000 (MAX)</Caption>
@@ -271,7 +271,7 @@ export function Analytics() {
           <Text type="label-strong">Analytics</Text>
           <View style={layout.row}>
             <Caption>418.2K Visitors</Caption>
-            <Badge tone="primary">+10%</Badge>
+            <Badge variant="default">+10%</Badge>
           </View>
         </View>
         <Dialog

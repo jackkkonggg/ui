@@ -65,7 +65,7 @@ function GroupSplit({ clipboard = false }: { clipboard?: boolean }) {
   return (
     <V.ButtonGroup>
       <V.Button size={size}>{clipboard ? "Copy" : "Button"}</V.Button>
-      <V.Separator vertical />
+      <V.Separator orientation="vertical" />
       {clipboard ? (
         <V.Button size={size}>Paste</V.Button>
       ) : (

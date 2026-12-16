@@ -1,5 +1,11 @@
 import React, { useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
+import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
+import type { LabelProps } from "@jackkkonggg/vega-ui/label"
+import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
+import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
+import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
 import {
   Animated,
   Easing,
@@ -26,14 +32,12 @@ import { ScrollFadeView } from "./scroll-fade"
 export { Panel as Card, Text as Typography }
 export function Badge({
   children,
-  tone = "primary",
+  variant = "default",
   start,
   end,
   style,
   textColor,
-}: {
-  children: string
-  tone?: "neutral" | "primary" | "destructive" | "outline" | "ghost"
+}: BadgeProps & {
   start?: React.ReactNode
   end?: React.ReactNode
   style?: ViewStyle
@@ -41,18 +45,20 @@ export function Badge({
 }) {
   const p = usePalette()
   const background = {
-    neutral: p.secondary,
-    primary: p.primary,
+    default: p.primary,
+    secondary: p.secondary,
     destructive: p.destructive + "26",
     outline: "transparent",
     ghost: "transparent",
+    link: "transparent",
   }
   const color = {
-    neutral: p["secondary-foreground"],
-    primary: p["primary-foreground"],
+    default: p["primary-foreground"],
+    secondary: p["secondary-foreground"],
     destructive: p.destructive,
     outline: p.foreground,
     ghost: p.foreground,
+    link: p.primary,
   }
   return (
     <View
@@ -65,29 +71,35 @@ export function Badge({
         justifyContent: "center",
         paddingHorizontal: 8,
         borderWidth: 1,
-        borderColor: tone === "outline" ? p.border : "transparent",
-        backgroundColor: background[tone],
+        borderColor: variant === "outline" ? p.border : "transparent",
+        backgroundColor: background[variant],
         borderRadius: radii.sm,
         ...style,
       }}
     >
       {start}
-      <Text
-        type="label"
-        style={{
-          color: textColor ?? color[tone],
-          fontSize: 12,
-          lineHeight: 16,
-        }}
-      >
-        {children}
-      </Text>
+      {typeof children === "string" || typeof children === "number" ? (
+        <Text
+          type="label"
+          style={{
+            color: textColor ?? color[variant],
+            fontSize: 12,
+            lineHeight: 16,
+            textDecorationLine: variant === "link" ? "underline" : "none",
+          }}
+        >
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
       {end}
     </View>
   )
 }
-export function Separator({ vertical = false }: { vertical?: boolean }) {
+export function Separator({ orientation = "horizontal" }: SeparatorProps) {
   const p = usePalette()
+  const vertical = orientation === "vertical"
   return (
     <View
       style={{
@@ -409,8 +421,7 @@ export function Item({
 export function Kbd({
   children,
   inverse = false,
-}: {
-  children: string
+}: KbdProps & {
   inverse?: boolean
 }) {
   const p = usePalette()
@@ -427,22 +438,30 @@ export function Kbd({
         borderRadius: radii.sm,
       }}
     >
-      <Text
-        type="caption"
-        style={{
-          color: inverse ? p.background : p["muted-foreground"],
-          fontWeight: "500",
-          fontSize: 12,
-          lineHeight: 16,
-        }}
-      >
-        {children}
-      </Text>
+      {typeof children === "string" || typeof children === "number" ? (
+        <Text
+          type="caption"
+          style={{
+            color: inverse ? p.background : p["muted-foreground"],
+            fontWeight: "500",
+            fontSize: 12,
+            lineHeight: 16,
+          }}
+        >
+          {children}
+        </Text>
+      ) : (
+        children
+      )}
     </View>
   )
 }
-export function Label({ children }: { children: string }) {
-  return <Text type="label-strong">{children}</Text>
+export function Label({ children }: LabelProps) {
+  return typeof children === "string" || typeof children === "number" ? (
+    <Text type="label-strong">{children}</Text>
+  ) : (
+    <>{children}</>
+  )
 }
 const sweepEase = Easing.bezier(0.42, 0, 0.58, 1)
 
@@ -495,12 +514,8 @@ function IndeterminateFill({ color }: { color: string }) {
 export function Progress({
   value,
   max = 100,
-  label = "Progress",
-}: {
-  value?: number | null
-  max?: number
-  label?: string
-}) {
+  "aria-label": label = "Progress",
+}: ProgressProps) {
   const p = usePalette(),
     limit = Math.max(1, max),
     now = Math.max(0, Math.min(limit, value ?? 0))
@@ -545,12 +560,11 @@ export function Progress({
   )
 }
 export function Spinner({
-  label = "Loading",
+  "aria-label": label = "Loading",
   size = 16,
   color,
   icon = "spinner",
-}: {
-  label?: string
+}: SpinnerProps & {
   size?: number
   color?: string
   icon?: "spinner" | "circle-notch"

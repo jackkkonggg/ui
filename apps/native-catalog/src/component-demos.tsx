@@ -271,11 +271,11 @@ function ToggleDemo() {
   return (
     <DemoRow>
       <V.Toggle
-        label="Toggle bookmark"
+        aria-label="Toggle bookmark"
         size="sm"
         variant="outline"
-        checked={checked}
-        onCheckedChange={toggle}
+        pressed={checked}
+        onPressedChange={toggle}
       >
         <DemoIcon name={checked ? "BookmarkFill" : "Bookmark"} />
         <V.Text type="label" accessible={false}>

@@ -53,7 +53,7 @@ export function SavingsTargets() {
               {goal.target}
             </Text>
             <Progress
-              label={goal.name + " savings progress"}
+              aria-label={goal.name + " savings progress"}
               value={goal.progress}
             />
             <View style={layout.between}>

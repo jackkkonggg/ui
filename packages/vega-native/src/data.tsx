@@ -226,8 +226,7 @@ export function Table({
                   hideLabel
                   style={{ minHeight: 38, borderWidth: 0 }}
                   label="Select all rows"
-                  checked={all}
-                  indeterminate={selectedCount > 0 && !all}
+                  checked={selectedCount > 0 && !all ? "indeterminate" : all}
                   onCheckedChange={(yes) =>
                     selection.change(
                       rows.map((r) => r.id),

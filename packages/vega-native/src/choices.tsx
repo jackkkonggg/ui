@@ -1,11 +1,22 @@
 import React, { useLayoutEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
+import {
+  activates,
+  pressedState,
+  type ActivationKind,
+} from "@jackkkonggg/vega-ui/activation"
+import type {
+  CheckboxCheckedState,
+  CheckboxProps,
+} from "@jackkkonggg/vega-ui/checkbox"
 import { radioGroupBehaviour } from "@jackkkonggg/vega-ui/radio-group"
 import {
   rovingFocusForKey,
   rovingKeysFor,
   rovingStop,
 } from "@jackkkonggg/vega-ui/roving"
+import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
+import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
 import { toggleGroupBehaviour } from "@jackkkonggg/vega-ui/toggle-group"
 import {
   Animated,
@@ -24,12 +35,13 @@ import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 
 export type Choice = { value: string; label: string; disabled?: boolean }
+/**
+ * Native extras on top of the Checkbox and Switch contracts: a visible `label` drawn beside the control (web composes
+ * a separate `Label` instead) that also names it when `aria-label` is absent.
+ */
 type CheckProps = {
-  label: string
+  label?: string
   hideLabel?: boolean
-  checked: boolean
-  onCheckedChange: (next: boolean) => void
-  disabled?: boolean
   testID?: string
 }
 type CheckPresentation = {
@@ -41,14 +53,46 @@ type CheckPresentation = {
   trailing?: boolean
   size?: "sm" | "default"
 }
+/** The shared keyboard model, applied to a Pressable, which on macOS presses on both Space and Enter by default. */
+function activationKeyProps(kind: ActivationKind) {
+  if (Platform.OS !== "macos") return {}
+  return {
+    keyDownEvents: [{ key: " " }, { key: "Enter" }],
+    onKeyDown: (event: {
+      nativeEvent: { key: string }
+      preventDefault(): void
+    }) => {
+      if (!activates(kind, event.nativeEvent.key)) event.preventDefault()
+    },
+  }
+}
+
+/** A controlled or uncontrolled boolean-like state, as the contracts' `checked`/`defaultChecked` pairs describe. */
+function useControllable<T>(
+  value: T | undefined,
+  defaultValue: T,
+  onChange: ((next: boolean) => void) | undefined
+) {
+  const [own, setOwn] = useState(defaultValue)
+  const current = value === undefined ? own : value
+  return [
+    current,
+    (next: boolean) => {
+      if (value === undefined) setOwn(next as T)
+      onChange?.(next)
+    },
+  ] as const
+}
+
 function Check({
   kind,
-  indeterminate = false,
   label,
   hideLabel,
-  checked,
+  checked: checkedProp,
+  defaultChecked = false,
   onCheckedChange,
   disabled,
+  "aria-label": ariaLabel,
   testID,
   description,
   style,
@@ -58,11 +102,20 @@ function Check({
   trailing = false,
   size = "default",
 }: CheckProps &
-  CheckPresentation & {
+  CheckPresentation &
+  Omit<CheckboxProps, "checked" | "defaultChecked"> & {
     kind: "switch" | "checkbox"
-    indeterminate?: boolean
+    checked?: CheckboxCheckedState
+    defaultChecked?: CheckboxCheckedState
   }) {
   const p = usePalette()
+  const [state, setState] = useControllable(
+    checkedProp,
+    defaultChecked,
+    onCheckedChange
+  )
+  const indeterminate = state === "indeterminate"
+  const checked = state === true
   const toggle = kind === "switch"
   const fill = checkedColor ?? p.primary
   const small = toggle && size === "sm"
@@ -80,9 +133,10 @@ function Check({
       disabled={disabled}
       accessibilityRole={kind}
       accessibilityState={{ checked: indeterminate ? "mixed" : checked }}
-      accessibilityLabel={label}
+      accessibilityLabel={ariaLabel ?? label}
       accessibilityHint={description}
-      onPress={() => onCheckedChange(indeterminate || !checked)}
+      {...activationKeyProps(kind)}
+      onPress={() => setState(pressedState(state))}
       style={{
         alignSelf: trailing ? "stretch" : "flex-start",
         flexDirection: trailing ? "row-reverse" : "row",
@@ -151,7 +205,7 @@ function Check({
           </ChoiceMark>
         )}
       </Animated.View>
-      {!hideLabel && (
+      {!hideLabel && label !== undefined && (
         <View style={{ flexShrink: 1, gap: description ? 4 : 0 }}>
           <Text
             accessible={false}
@@ -178,27 +232,29 @@ function Check({
   )
 }
 export function Checkbox(
-  props: CheckProps & CheckPresentation & { indeterminate?: boolean }
+  props: CheckboxProps & CheckProps & CheckPresentation
 ) {
   return <Check {...props} kind="checkbox" />
 }
-export function Switch(props: CheckProps & CheckPresentation) {
+export function Switch(props: SwitchProps & CheckProps & CheckPresentation) {
   return <Check {...props} kind="switch" />
 }
 export function Toggle({
-  label,
-  checked,
-  onCheckedChange,
+  pressed: pressedProp,
+  defaultPressed = false,
+  onPressedChange,
   disabled,
+  "aria-label": ariaLabel,
   testID,
   children,
   variant = "default",
   size = "default",
-}: CheckProps & {
-  children?: React.ReactNode
-  variant?: "default" | "outline"
-  size?: "sm" | "default" | "lg"
-}) {
+}: ToggleProps & { testID?: string }) {
+  const [pressed, setPressed] = useControllable(
+    pressedProp,
+    defaultPressed,
+    onPressedChange
+  )
   return (
     <Action
       pressFeedback
@@ -210,14 +266,15 @@ export function Toggle({
         borderRadius: radii.md,
         gap: 4,
       }}
-      active={checked}
-      accessibilityLabel={label}
-      accessibilityState={{ selected: checked }}
+      active={pressed}
+      accessibilityLabel={ariaLabel}
+      accessibilityState={{ selected: pressed }}
       disabled={disabled}
       testID={testID}
-      onPress={() => onCheckedChange(!checked)}
+      {...activationKeyProps("toggle")}
+      onPress={() => setPressed(!pressed)}
     >
-      {children ?? label}
+      {children}
     </Action>
   )
 }

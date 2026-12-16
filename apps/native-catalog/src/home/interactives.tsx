@@ -97,9 +97,9 @@ export function UIElements({
       </View>
       <View style={[layout.between, { flexWrap: "wrap" }]}>
         <View style={layout.row}>
-          <Badge tone="primary">Badge</Badge>
-          <Badge tone="neutral">Secondary</Badge>
-          {extraWide && <Badge tone="outline">Outline</Badge>}
+          <Badge variant="default">Badge</Badge>
+          <Badge variant="secondary">Secondary</Badge>
+          {extraWide && <Badge variant="outline">Outline</Badge>}
         </View>
         <View style={layout.row}>
           <RadioGroup
