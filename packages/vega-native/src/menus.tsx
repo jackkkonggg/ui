@@ -202,6 +202,8 @@ function Menu({
         <Action
           framed={!bare}
           disabled={disabled}
+          // A disabled menubar trigger still takes focus, as on web, so the arrows can pass it and it can hold the tab stop.
+          focusableWhenDisabled={!!bar}
           style={
             mode === "context"
               ? {
@@ -958,6 +960,8 @@ function MenuList({
             close={close}
             returnToParent={returnFromBranch}
             direction={direction}
+            // In a menubar, ArrowRight on a plain submenu item moves to the next menu, as on web.
+            onBarMove={onBarMove}
           />
         </Overlay>
       </>

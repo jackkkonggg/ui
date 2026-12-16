@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
-import type { TypeaheadState } from "@jackkkonggg/vega-ui/menu"
+import { typeaheadActive, type TypeaheadState } from "@jackkkonggg/vega-ui/menu"
 import {
   selectListKey,
   selectListKeys,
@@ -115,22 +115,38 @@ export function Select<Value extends string>({
         onHoverIn={() => setHovered(true)}
         onHoverOut={() => setHovered(false)}
         onPress={() => {
+          // Space reaches the trigger as a press. While a typeahead query is running it extends the query instead
+          // of opening, as on web. A click in that half second does the same; there is no way to tell them apart.
+          if (
+            Platform.OS === "macos" &&
+            typeaheadActive(typeahead.current, Date.now())
+          ) {
+            const result = selectTriggerKey(
+              options,
+              value,
+              " ",
+              typeahead.current,
+              Date.now()
+            )
+            typeahead.current = result.typeahead
+            if (result.action.type === "change")
+              onValueChange(result.action.value as Value)
+            return
+          }
           setOpenFocus("selected")
           setOpen(true)
         }}
         onFocus={() => setFocused(true)}
         onBlur={() => setFocused(false)}
-        // The shared Select model: arrows, Home and End open; typing picks a match without opening. Enter and Space
-        // stay with the focused trigger, which presses it open.
+        // The shared Select model: arrows, Home, End and Enter open; typing picks a match without opening. Space stays
+        // with the focused trigger, which presses it (see onPress).
         {...macKeys(
-          [
-            ...selectTriggerKeys.filter(
-              (key) => key !== "Enter" && key !== " "
-            ),
-            ...typeaheadKeys,
-          ],
+          [...selectTriggerKeys.filter((key) => key !== " "), ...typeaheadKeys],
           (key) => {
             if (inactive) return
+            // Enter opens even mid-query, as on web. Ending the query first means a press Enter also produces opens
+            // the list rather than extending the query, whichever of the two handlers runs first.
+            if (key === "Enter") typeahead.current = undefined
             const result = selectTriggerKey(
               options,
               value,

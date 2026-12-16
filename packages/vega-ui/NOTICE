@@ -1,0 +1,20 @@
+@jackkkonggg/vega-ui
+
+This package restates behaviour from ui-sdk (@ui-sdk/core,
+https://github.com/vercel-labs/ui), Copyright 2026 Vercel, Inc., licensed
+under the Apache License, Version 2.0. A copy of that license is in
+LICENSE-ui-sdk.
+
+ui-sdk keeps this logic internal, so the following files restate it as
+plain TypeScript, modified to run without the DOM:
+
+- src/roving/roving-model.ts: roving focus steps (foundation/focus/collection)
+- src/menu/menu-model.ts: menu movement and typeahead
+- src/listbox/listbox-model.ts: option-list movement and typeahead
+- src/slider/slider-model.ts: slider stepping, grid snapping and thumb spacing
+- src/input-otp/input-otp-model.ts: one-time-code slot editing (otp-input-model)
+- src/calendar/calendar-model.ts: calendar date movement and selection
+- src/resizable/resizable-model.ts: resizable layout maths
+
+The contract cases in this package were measured against the web components
+built on ui-sdk; they contain no ui-sdk code.

@@ -38,9 +38,11 @@ describe("web Slider meets the Slider keyboard contract", () => {
     const thumbs = host.querySelectorAll<HTMLInputElement>(
       'input[type="range"]'
     )
-    // A disabled thumb can't take focus, so its keys reach nothing, as in a browser.
+    // A disabled thumb can't take focus, so a browser sends it no keys. The keys go to it
+    // directly anyway, so the case proves the control ignores them rather than that jsdom dropped them.
     await act(async () => thumbs[c.thumb ?? 0].focus())
-    for (const { key, shift } of c.keys) await pressKeyOnWeb(key, { shift })
+    for (const { key, shift } of c.keys)
+      await pressKeyOnWeb(key, { shift, target: thumbs[c.thumb ?? 0] })
     expect({ changes, commits }).toEqual({
       changes: c.changes,
       commits: c.commits,

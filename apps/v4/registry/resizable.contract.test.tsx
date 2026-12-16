@@ -56,9 +56,11 @@ describe("web Resizable meets the Resizable keyboard contract", () => {
     const handle = host.querySelector<HTMLElement>(
       `[aria-label="handle ${c.handle ?? 0}"]`
     )!
-    // A disabled handle leaves the tab order, so its keys reach nothing, as in a browser.
+    // A disabled handle leaves the tab order, so a browser sends it no keys. The keys go to it
+    // directly anyway, so the case proves the control ignores them rather than that jsdom dropped them.
     await act(async () => handle.focus())
-    for (const { key, shift } of c.keys) await pressKeyOnWeb(key, { shift })
+    for (const { key, shift } of c.keys)
+      await pressKeyOnWeb(key, { shift, target: handle })
     expect({ changes, commits }).toEqual({
       changes: c.changes,
       commits: c.commits,

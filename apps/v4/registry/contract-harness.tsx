@@ -443,11 +443,15 @@ export async function mountOnWeb(
  * does what a browser does for a `<button>`: Enter clicks on keydown and Space clicks on keyup, unless a handler
  * prevented the default.
  */
-export async function pressKeyOnWeb(key: string, { shift = false } = {}) {
+/** Presses a key on the focused element, or on `target` so a test can prove an unfocusable control ignores keys. */
+export async function pressKeyOnWeb(
+  key: string,
+  { shift = false, target }: { shift?: boolean; target?: HTMLElement } = {}
+) {
   await act(async () => {
-    const target = document.activeElement as HTMLElement
+    const element = target ?? (document.activeElement as HTMLElement)
     const press = (type: string) =>
-      target.dispatchEvent(
+      element.dispatchEvent(
         new KeyboardEvent(type, {
           key,
           shiftKey: shift,
@@ -456,10 +460,10 @@ export async function pressKeyOnWeb(key: string, { shift = false } = {}) {
         })
       )
     const down = press("keydown")
-    const button = target instanceof HTMLButtonElement && !target.disabled
-    if (button && down && key === "Enter") target.click()
+    const button = element instanceof HTMLButtonElement && !element.disabled
+    if (button && down && key === "Enter") element.click()
     const up = press("keyup")
-    if (button && down && up && key === " ") target.click()
+    if (button && down && up && key === " ") element.click()
   })
 }
 

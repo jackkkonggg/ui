@@ -30,6 +30,28 @@ import {
 import { ScrollFadeView } from "./scroll-fade"
 
 export { Panel as Card, Text as Typography }
+const isTextNode = (node: React.ReactNode): node is string | number =>
+  typeof node === "string" || typeof node === "number"
+
+/** Draws each run of text in `children` through `render`, since React Native only accepts text inside `<Text>`. */
+function textRuns(
+  children: React.ReactNode,
+  render: (text: string) => React.ReactNode
+): React.ReactNode {
+  const parts = React.Children.toArray(children)
+  if (parts.every(isTextNode))
+    return parts.length ? render(parts.join("")) : null
+  return parts.map((part, index) =>
+    isTextNode(part) ? (
+      <React.Fragment key={"text-" + index}>
+        {render(String(part))}
+      </React.Fragment>
+    ) : (
+      part
+    )
+  )
+}
+
 export function Badge({
   children,
   variant = "default",
@@ -78,7 +100,7 @@ export function Badge({
       }}
     >
       {start}
-      {typeof children === "string" || typeof children === "number" ? (
+      {textRuns(children, (text) => (
         <Text
           type="label"
           style={{
@@ -88,11 +110,9 @@ export function Badge({
             textDecorationLine: variant === "link" ? "underline" : "none",
           }}
         >
-          {children}
+          {text}
         </Text>
-      ) : (
-        children
-      )}
+      ))}
       {end}
     </View>
   )
@@ -438,7 +458,7 @@ export function Kbd({
         borderRadius: radii.sm,
       }}
     >
-      {typeof children === "string" || typeof children === "number" ? (
+      {textRuns(children, (text) => (
         <Text
           type="caption"
           style={{
@@ -448,19 +468,19 @@ export function Kbd({
             lineHeight: 16,
           }}
         >
-          {children}
+          {text}
         </Text>
-      ) : (
-        children
-      )}
+      ))}
     </View>
   )
 }
 export function Label({ children }: LabelProps) {
-  return typeof children === "string" || typeof children === "number" ? (
-    <Text type="label-strong">{children}</Text>
-  ) : (
-    <>{children}</>
+  return (
+    <>
+      {textRuns(children, (text) => (
+        <Text type="label-strong">{text}</Text>
+      ))}
+    </>
   )
 }
 const sweepEase = Easing.bezier(0.42, 0, 0.58, 1)
