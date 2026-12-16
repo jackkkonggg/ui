@@ -4,9 +4,13 @@ import {
   Chart,
   Panel,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Text,
-  usePalette,
   type ChartProps,
+  usePalette,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
@@ -146,28 +150,46 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
           >
             {entry.kind === "area" ? (
               <Select
-                label="Date range"
-                hideLabel
-                testID="chart-range"
                 value={period}
-                options={visitorRanges}
                 onValueChange={(value) => {
                   setPeriod(value)
                   setIndex(-1)
                 }}
-              />
+                testID="chart-range"
+              >
+                <SelectTrigger aria-label="Date range">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {visitorRanges.map((option) => (
+                    <SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
             ) : (
               <Select
-                label="Month"
-                hideLabel
-                testID="chart-month"
                 value={String(Math.max(0, index))}
-                options={data.map((r, i) => ({
-                  value: String(i),
-                  label: titleCase(r.label),
-                }))}
                 onValueChange={(value) => setIndex(Number(value))}
-              />
+                testID="chart-month"
+              >
+                <SelectTrigger aria-label="Month">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {data
+                    .map((r, i) => ({
+                      value: String(i),
+                      label: titleCase(r.label),
+                    }))
+                    .map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
             )}
           </View>
         )}

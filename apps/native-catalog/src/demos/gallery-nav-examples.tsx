@@ -125,18 +125,28 @@ function PageSize() {
       <V.Text type="label">Rows per page</V.Text>
       <View style={{ width: 80 }}>
         <V.Select
-          label="Rows per page"
-          hideLabel
           value={size}
-          options={["10", "25", "50", "100"].map((value) => ({
-            value,
-            label: value,
-          }))}
           onValueChange={(value) => {
             setSize(value)
             setPage(1)
           }}
-        />
+        >
+          <V.SelectTrigger aria-label="Rows per page">
+            <V.SelectValue />
+          </V.SelectTrigger>
+          <V.SelectContent>
+            {["10", "25", "50", "100"]
+              .map((value) => ({
+                value,
+                label: value,
+              }))
+              .map((option) => (
+                <V.SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </V.SelectItem>
+              ))}
+          </V.SelectContent>
+        </V.Select>
       </View>
       <DemoRow gap={4}>
         <V.Button

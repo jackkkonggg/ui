@@ -23,6 +23,14 @@ import type {
   Progress,
   RadioGroup,
   RadioGroupItem,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
   Separator,
   Slider,
   Spinner,
@@ -53,6 +61,16 @@ import type {
   RadioGroupItemProps,
   RadioGroupProps,
 } from "@jackkkonggg/vega-ui/radio-group"
+import type {
+  SelectContentProps,
+  SelectGroupProps,
+  SelectItemProps,
+  SelectLabelProps,
+  SelectRootProps,
+  SelectSeparatorProps,
+  SelectTriggerProps,
+  SelectValueProps,
+} from "@jackkkonggg/vega-ui/select"
 import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
 import type { SliderProps } from "@jackkkonggg/vega-ui/slider"
 import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
@@ -83,6 +101,16 @@ export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof Progress>, ProgressProps>>,
   Expect<Conforms<ComponentProps<typeof RadioGroup>, RadioGroupProps>>,
   Expect<Conforms<ComponentProps<typeof RadioGroupItem>, RadioGroupItemProps>>,
+  Expect<Conforms<ComponentProps<typeof Select>, SelectRootProps>>,
+  Expect<Conforms<ComponentProps<typeof SelectTrigger>, SelectTriggerProps>>,
+  Expect<Conforms<ComponentProps<typeof SelectValue>, SelectValueProps>>,
+  Expect<Conforms<ComponentProps<typeof SelectContent>, SelectContentProps>>,
+  Expect<Conforms<ComponentProps<typeof SelectItem>, SelectItemProps>>,
+  Expect<Conforms<ComponentProps<typeof SelectGroup>, SelectGroupProps>>,
+  Expect<Conforms<ComponentProps<typeof SelectLabel>, SelectLabelProps>>,
+  Expect<
+    Conforms<ComponentProps<typeof SelectSeparator>, SelectSeparatorProps>
+  >,
   Expect<Conforms<ComponentProps<typeof Separator>, SeparatorProps>>,
   Expect<Conforms<ComponentProps<typeof Slider<number>>, SliderProps<number>>>,
   Expect<

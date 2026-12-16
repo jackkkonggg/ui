@@ -4,13 +4,17 @@ import {
   Field,
   FieldLabel,
   Input,
-  nativeTextStyle,
   Panel,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Tabs,
   TabsList,
   TabsTrigger,
   Text,
+  nativeTextStyle,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import {
@@ -82,14 +86,26 @@ export function Typography() {
           </Note>
         </View>
         <View style={{ width: width >= 625 ? 192 : 155, maxWidth: "100%" }}>
-          <Select
-            label="Preview size"
-            value={size}
-            options={sizeOptions}
-            onValueChange={(next) => {
-              if (next in widths) resize(next as keyof typeof widths)
-            }}
-          />
+          <Field>
+            <FieldLabel>Preview size</FieldLabel>
+            <Select
+              value={size}
+              onValueChange={(next) => {
+                if (next in widths) resize(next as keyof typeof widths)
+              }}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {sizeOptions.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
         </View>
         {width >= 625 && (
           <Text
@@ -210,14 +226,26 @@ export function Typography() {
             onValueChange={edit}
           />
         </Field>
-        <Select
-          label="Letterforms"
-          value={letters}
-          options={fixtures.letterExamples
-            .filter((item) => ["original", "ss01", "ss02"].includes(item.value))
-            .map((item) => ({ value: item.value, label: item.label }))}
-          onValueChange={selectLetters}
-        />
+        <Field>
+          <FieldLabel>Letterforms</FieldLabel>
+          <Select value={letters} onValueChange={selectLetters}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {fixtures.letterExamples
+                .filter((item) =>
+                  ["original", "ss01", "ss02"].includes(item.value)
+                )
+                .map((item) => ({ value: item.value, label: item.label }))
+                .map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+            </SelectContent>
+          </Select>
+        </Field>
         {letters !== "original" && (
           <Note>
             {
@@ -226,15 +254,24 @@ export function Typography() {
             }
           </Note>
         )}
-        <Select
-          label="Digits"
-          value={digits}
-          options={[
-            { value: "proportional-nums", label: "Proportional" },
-            { value: "tabular-nums", label: "Tabular" },
-          ]}
-          onValueChange={selectDigits}
-        />
+        <Field>
+          <FieldLabel>Digits</FieldLabel>
+          <Select value={digits} onValueChange={selectDigits}>
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {[
+                { value: "proportional-nums", label: "Proportional" },
+                { value: "tabular-nums", label: "Tabular" },
+              ].map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Field>
         <Note>
           Tabular digits occupy equal widths, so changing numbers stay aligned.
           Proportional digits follow the shape of each character.

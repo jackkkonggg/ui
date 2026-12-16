@@ -3,6 +3,10 @@ import {
   Button,
   Panel,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
@@ -83,16 +87,23 @@ export function SidebarSettingsDialog({
               />
             </View>
             {!wide && (
-              <Select
-                hideLabel
-                label="Settings section"
-                value={selected}
-                options={entries.map((item) => ({
-                  label: label(item),
-                  value: label(item),
-                }))}
-                onValueChange={select}
-              />
+              <Select value={selected} onValueChange={select}>
+                <SelectTrigger aria-label="Settings section">
+                  <SelectValue />
+                </SelectTrigger>
+                <SelectContent>
+                  {entries
+                    .map((item) => ({
+                      label: label(item),
+                      value: label(item),
+                    }))
+                    .map((option) => (
+                      <SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </SelectItem>
+                    ))}
+                </SelectContent>
+              </Select>
             )}
             <ScrollView contentContainerStyle={{ gap: 16 }}>
               {Array.from({ length: 10 }, (_, i) => (

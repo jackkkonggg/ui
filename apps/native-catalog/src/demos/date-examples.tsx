@@ -235,17 +235,22 @@ function CalendarExample({
   return (
     <DemoFrame width={frameWidth} gap={8}>
       {rtl && (
-        <V.Select
-          hideLabel
-          label="Language"
-          value={locale}
-          onValueChange={localize}
-          options={[
-            { label: "Arabic", value: "ar" },
-            { label: "English", value: "en" },
-            { label: "Hebrew", value: "he" },
-          ]}
-        />
+        <V.Select value={locale} onValueChange={localize}>
+          <V.SelectTrigger aria-label="Language">
+            <V.SelectValue />
+          </V.SelectTrigger>
+          <V.SelectContent>
+            {[
+              { label: "Arabic", value: "ar" },
+              { label: "English", value: "en" },
+              { label: "Hebrew", value: "he" },
+            ].map((option) => (
+              <V.SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </V.SelectItem>
+            ))}
+          </V.SelectContent>
+        </V.Select>
       )}
       <CalendarFrame
         card={["weeks", "prices", "booked"].includes(kind)}

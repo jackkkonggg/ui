@@ -11,13 +11,17 @@ import {
   Input,
   Overlay,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Table,
-  type TableColumn,
-  type TableRow,
   Tabs,
   TabsList,
   TabsTrigger,
   Text,
+  type TableColumn,
+  type TableRow,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import { ScrollView, View } from "react-native"
@@ -246,27 +250,29 @@ export function DashboardTable({
         row.cells.reviewer === "Assign reviewer" ? (
           <View style={{ width: "100%" }}>
             <Select
-              hideLabel
-              compact
-              label={`Reviewer for ${row.cells.header}`}
-              value=""
-              placeholder="Assign reviewer"
-              options={reviewers}
+              value={null}
               onValueChange={(reviewer) => save({ ...itemFor(row), reviewer })}
-            />
+            >
+              <SelectTrigger
+                aria-label={`Reviewer for ${row.cells.header}`}
+                size="sm"
+              >
+                <SelectValue placeholder="Assign reviewer" />
+              </SelectTrigger>
+              <SelectContent>
+                {reviewers.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </View>
         ) : (
           <Text type="body-sm">{row.cells.reviewer}</Text>
         ),
     },
   ]
-  const control = {
-    label: "View",
-    hideLabel: true,
-    value: view,
-    onValueChange: setView,
-    options: views,
-  }
   const navigation = [
     {
       label: "first",
@@ -327,7 +333,18 @@ export function DashboardTable({
           <View
             style={{ width: view === "Outline" ? 108 : 164, flexShrink: 1 }}
           >
-            <Select {...control} compact menuWidth={180} />
+            <Select value={view} onValueChange={setView}>
+              <SelectTrigger aria-label="View" size="sm">
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent width={180}>
+                {views.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </View>
         )}
         <View style={rowStyle}>
@@ -399,15 +416,29 @@ export function DashboardTable({
                 </Field>
               </View>
               <View style={{ width: 130 }}>
-                <Select
-                  label="Status"
-                  value={table.status}
-                  options={[{ label: "All", value: "All" }, ...statuses]}
-                  onValueChange={(value) => {
-                    table.setStatus(value)
-                    setPage(0)
-                  }}
-                />
+                <Field>
+                  <FieldLabel>Status</FieldLabel>
+                  <Select
+                    value={table.status}
+                    onValueChange={(value) => {
+                      table.setStatus(value)
+                      setPage(0)
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent>
+                      {[{ label: "All", value: "All" }, ...statuses].map(
+                        (option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        )
+                      )}
+                    </SelectContent>
+                  </Select>
+                </Field>
               </View>
             </View>
           )}
@@ -528,16 +559,23 @@ export function DashboardTable({
                   <Text type="label">Rows per page</Text>
                   <View style={{ width: 80 }}>
                     <Select
-                      compact
-                      hideLabel
-                      label="Rows per page"
-                      options={pageSizes}
                       value={String(size)}
                       onValueChange={(value) => {
                         setPage(Math.floor((page * size) / Number(value)))
                         setSize(Number(value))
                       }}
-                    />
+                    >
+                      <SelectTrigger aria-label="Rows per page" size="sm">
+                        <SelectValue />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {pageSizes.map((option) => (
+                          <SelectItem key={option.value} value={option.value}>
+                            {option.label}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
                   </View>
                 </View>
               </>
@@ -643,20 +681,44 @@ function DocumentEditor({
       </Field>
       <View style={rowStyle}>
         <View style={{ flex: 1 }}>
-          <Select
-            label="Type"
-            value={item.type}
-            options={types}
-            onValueChange={(type) => table.edit({ ...item, type })}
-          />
+          <Field>
+            <FieldLabel>Type</FieldLabel>
+            <Select
+              value={item.type}
+              onValueChange={(type) => table.edit({ ...item, type })}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {types.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
         </View>
         <View style={{ flex: 1 }}>
-          <Select
-            label="Status"
-            value={item.status}
-            options={statuses}
-            onValueChange={(status) => table.edit({ ...item, status })}
-          />
+          <Field>
+            <FieldLabel>Status</FieldLabel>
+            <Select
+              value={item.status}
+              onValueChange={(status) => table.edit({ ...item, status })}
+            >
+              <SelectTrigger>
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {statuses.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </Field>
         </View>
       </View>
       <View style={rowStyle}>
@@ -679,12 +741,24 @@ function DocumentEditor({
           </Field>
         </View>
       </View>
-      <Select
-        label="Reviewer"
-        value={item.reviewer}
-        options={editorReviewers}
-        onValueChange={(reviewer) => table.edit({ ...item, reviewer })}
-      />
+      <Field>
+        <FieldLabel>Reviewer</FieldLabel>
+        <Select
+          value={item.reviewer}
+          onValueChange={(reviewer) => table.edit({ ...item, reviewer })}
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {editorReviewers.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
       <Button
         disabled={!item.header.trim()}
         onClick={() => {

@@ -9,6 +9,10 @@ import {
   Input,
   Progress,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Separator,
   Text,
   Textarea,
@@ -119,12 +123,21 @@ export function PayoutThreshold() {
           />
         }
       />
-      <Select
-        label="Preferred Currency"
-        options={currencies}
-        value={currency}
-        onValueChange={setCurrency}
-      />
+      <Field>
+        <FieldLabel>Preferred Currency</FieldLabel>
+        <Select value={currency} onValueChange={setCurrency}>
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {currencies.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
       <View style={{ gap: 8 }}>
         <View style={layout.between}>
           <Text type="label">Minimum Payout Amount</Text>

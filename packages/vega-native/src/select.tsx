@@ -1,4 +1,10 @@
-import React, { useRef, useState } from "react"
+import React, {
+  createContext,
+  use,
+  useLayoutEffect,
+  useRef,
+  useState,
+} from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
 import { typeaheadActive, type TypeaheadState } from "@jackkkonggg/vega-ui/menu"
 import {
@@ -7,6 +13,13 @@ import {
   selectOpenHighlight,
   selectTriggerKey,
   selectTriggerKeys,
+  type SelectContentProps,
+  type SelectGroupProps,
+  type SelectItemProps,
+  type SelectLabelProps,
+  type SelectRootProps,
+  type SelectTriggerProps,
+  type SelectValueProps,
 } from "@jackkkonggg/vega-ui/select"
 import {
   Platform,
@@ -17,7 +30,15 @@ import {
   type ViewStyle,
 } from "react-native"
 
+import {
+  useCollection,
+  useCollectionItem,
+  useRequired,
+  type Collection,
+} from "./collection"
+import { useControllableState } from "./controllable"
 import { Button } from "./controls"
+import { useFieldControl } from "./field"
 import {
   focusControl,
   invalidBorder,
@@ -26,7 +47,7 @@ import {
   macFocusOutline,
   vegaFocusProps,
 } from "./focus"
-import { Icon, Text, usePalette } from "./foundations"
+import { Icon, Text, textOf, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
@@ -35,256 +56,337 @@ import { Overlay } from "./overlay"
 /** Printable keys the trigger and list claim for typeahead on macOS. */
 const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
 
-export interface SelectOption<Value extends string = string> {
-  value: Value
-  label: string
-  group?: string
-  disabled?: boolean
+type SelectEntry = { value: string; label: string; disabled: boolean }
+type OpenFocus = "selected" | "first" | "last"
+type SelectState = {
+  value: string | null
+  choose: (value: string) => void
+  open: boolean
+  openAt: (focus: OpenFocus) => void
+  close: () => void
+  openFocus: OpenFocus
+  items: readonly SelectEntry[]
+  collection: Collection<SelectEntry>
+  inactive: boolean
+  typeahead: React.RefObject<TypeaheadState | undefined>
+  trigger: React.RefObject<View | null>
+  triggerHeight: number
+  setTriggerHeight: (height: number) => void
+  /** The trigger's accessible name, which titles the list in a phone's sheet. */
+  name: string | undefined
+  setName: (name: string | undefined) => void
+  testID: string | undefined
 }
-export interface SelectProps<Value extends string> {
-  label: string
-  value: Value
-  options: readonly SelectOption<Value>[]
-  onValueChange: (value: Value) => void
-  disabled?: boolean
-  hideLabel?: boolean
-  displayValue?: (option: SelectOption<Value>) => string
-  triggerStyle?: ViewStyle
-  menuWidth?: number
-  compact?: boolean
-  alignItemWithTrigger?: boolean
-  invalid?: boolean
-  groupLabel?: string
-  placeholder?: string
-  testID?: string
-}
+const SelectContext = createContext<SelectState | null>(null)
+const useSelect = (part: string) => useRequired(SelectContext, part, "Select")
 
-export function Select<Value extends string>({
-  label,
+/**
+ * Items render twice: once hidden, always mounted, so the closed trigger can show the chosen label and run typeahead
+ * over them; and once in the open list. Only the hidden copy registers with the collection.
+ */
+const Presenting = createContext(true)
+
+/**
+ * A select built from web's parts: `SelectTrigger` with a `SelectValue`, and `SelectContent` holding `SelectItem`s,
+ * optionally in `SelectGroup`s with a `SelectLabel`. Keys follow the shared Select model on macOS.
+ */
+export function Select<Value extends string = string>({
   value,
-  options,
+  defaultValue = null,
   onValueChange,
+  open: openProp,
+  defaultOpen = false,
+  onOpenChange,
   disabled = false,
-  invalid = false,
-  alignItemWithTrigger = false,
-  displayValue,
-  triggerStyle,
-  menuWidth,
-  hideLabel = false,
-  groupLabel,
-  compact = false,
-  placeholder = "Choose an option",
+  children,
   testID,
-}: SelectProps<Value>) {
-  const palette = usePalette()
-  const [open, setOpen] = useState(false)
-  // Which option the list highlights when it opens: the selected one, or the first or last for Home and End.
-  const [openFocus, setOpenFocus] = useState<"selected" | "first" | "last">(
-    "selected"
+}: Omit<SelectRootProps, "value" | "defaultValue" | "onValueChange"> & {
+  value?: Value | null
+  defaultValue?: Value | null
+  /** Native never clears the value, so it reports only values. */
+  onValueChange?: (value: Value) => void
+  /** Names the trigger, and each option as `<testID>-option-<value>`. */
+  testID?: string
+}) {
+  const [selected, setSelected] = useControllableState<string | null>(
+    value,
+    defaultValue,
+    (next) => next !== null && onValueChange?.(next as Value)
   )
+  const [open, setOpen] = useControllableState(
+    openProp,
+    defaultOpen,
+    onOpenChange
+  )
+  // Which option the list highlights when it opens: the selected one, or the first or last for Home and End.
+  const [openFocus, setOpenFocus] = useState<OpenFocus>("selected")
+  const [triggerHeight, setTriggerHeight] = useState(0)
+  const [name, setName] = useState<string>()
   // Shared by the closed trigger and the open list, as one query runs across both on web.
   const typeahead = useRef<TypeaheadState | undefined>(undefined)
-  const [triggerHeight, setTriggerHeight] = useState(0),
-    [itemCenter, setItemCenter] = useState(0)
+  const trigger = useRef<View>(null)
+  const collection = useCollection<SelectEntry>()
+  const items = collection.items
+  return (
+    <SelectContext
+      value={{
+        value: selected,
+        choose(next) {
+          setOpen(false)
+          if (next !== selected) setSelected(next)
+        },
+        open,
+        openAt(focus) {
+          setOpenFocus(focus)
+          setOpen(true)
+        },
+        close: () => setOpen(false),
+        openFocus,
+        items,
+        collection,
+        inactive:
+          disabled ||
+          (items.length > 0 && items.every((option) => option.disabled)),
+        typeahead,
+        trigger,
+        triggerHeight,
+        setTriggerHeight,
+        name,
+        setName,
+        testID,
+      }}
+    >
+      {children}
+    </SelectContext>
+  )
+}
+
+const TriggerSize = createContext<"sm" | "default">("default")
+
+export function SelectTrigger({
+  size = "default",
+  disabled = false,
+  id,
+  "aria-label": ariaLabel,
+  "aria-invalid": ariaInvalid = false,
+  children = <SelectValue />,
+  style,
+}: SelectTriggerProps & {
+  /** Links the trigger to a `FieldLabel` or `Label` whose `htmlFor` matches. */
+  id?: string
+  "aria-invalid"?: boolean
+  style?: ViewStyle
+}) {
+  const select = useSelect("SelectTrigger")
+  const palette = usePalette()
   const [focused, setFocused] = useState(false)
   const [hovered, setHovered] = useState(false)
-  const trigger = useRef<View>(null)
-  const selected = options.find((option) => option.value === value)
-  const inactive = disabled || options.every((option) => option.disabled)
+  const inactive = select.inactive || disabled
+  const field = useFieldControl(id, {
+    disabled: inactive,
+    activate: () => select.openAt("selected"),
+  })
+  const name = ariaLabel ?? field.label
+  const setName = select.setName
+  useLayoutEffect(() => setName(name), [setName, name])
+  const invalid = ariaInvalid || field.invalid
+  const chosen = select.items.find((option) => option.value === select.value)
+  const compact = size === "sm"
+  function typeKey(key: string) {
+    const result = selectTriggerKey(
+      select.items,
+      select.value ?? "",
+      key,
+      select.typeahead.current,
+      Date.now()
+    )
+    select.typeahead.current = result.typeahead
+    return result.action
+  }
   return (
-    <View style={[styles.field, compact && { flexShrink: 1 }]}>
-      {!hideLabel && (
-        <Text
-          type="label"
-          style={{ color: invalid ? palette.destructive : palette.foreground }}
-        >
-          {label}
-        </Text>
+    <Pressable
+      hitSlop={Platform.OS === "ios" ? 3 : undefined}
+      {...vegaFocusProps}
+      ref={select.trigger}
+      onLayout={(e) => select.setTriggerHeight(e.nativeEvent.layout.height)}
+      testID={select.testID}
+      accessibilityRole="button"
+      accessibilityLabel={name}
+      accessibilityHint={field.hint}
+      accessibilityValue={{ text: chosen?.label }}
+      accessibilityState={{ expanded: select.open, disabled: inactive }}
+      disabled={inactive}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      onPress={() => {
+        // Space reaches the trigger as a press. While a typeahead query is running it extends the query instead
+        // of opening, as on web. A click in that half second does the same; there is no way to tell them apart.
+        if (
+          Platform.OS === "macos" &&
+          typeaheadActive(select.typeahead.current, Date.now())
+        ) {
+          const action = typeKey(" ")
+          if (action.type === "change") select.choose(action.value)
+          return
+        }
+        select.openAt("selected")
+      }}
+      onFocus={() => setFocused(true)}
+      onBlur={() => setFocused(false)}
+      // The shared Select model: arrows, Home, End and Enter open; typing picks a match without opening. Space stays
+      // with the focused trigger, which presses it (see onPress).
+      {...keyboardProps(
+        [...selectTriggerKeys.filter((key) => key !== " "), ...typeaheadKeys],
+        (key) => {
+          if (inactive) return
+          // Enter opens even mid-query, as on web. Ending the query first means a press Enter also produces opens
+          // the list rather than extending the query, whichever of the two handlers runs first.
+          if (key === "Enter") select.typeahead.current = undefined
+          const action = typeKey(key)
+          if (action.type === "change") select.choose(action.value)
+          else if (action.type === "open")
+            select.openAt(
+              key === "Home" ? "first" : key === "End" ? "last" : "selected"
+            )
+        }
       )}
-      <Pressable
-        hitSlop={Platform.OS === "ios" ? 3 : undefined}
-        {...vegaFocusProps}
-        ref={trigger}
-        onLayout={(e) => setTriggerHeight(e.nativeEvent.layout.height)}
-        testID={testID}
-        accessibilityRole="button"
-        accessibilityLabel={label}
-        accessibilityValue={{ text: selected?.label ?? placeholder }}
-        accessibilityState={{ expanded: open, disabled: inactive }}
-        disabled={inactive}
-        onHoverIn={() => setHovered(true)}
-        onHoverOut={() => setHovered(false)}
-        onPress={() => {
-          // Space reaches the trigger as a press. While a typeahead query is running it extends the query instead
-          // of opening, as on web. A click in that half second does the same; there is no way to tell them apart.
-          if (
-            Platform.OS === "macos" &&
-            typeaheadActive(typeahead.current, Date.now())
-          ) {
-            const result = selectTriggerKey(
-              options,
-              value,
-              " ",
-              typeahead.current,
-              Date.now()
-            )
-            typeahead.current = result.typeahead
-            if (result.action.type === "change")
-              onValueChange(result.action.value as Value)
-            return
-          }
-          setOpenFocus("selected")
-          setOpen(true)
-        }}
-        onFocus={() => setFocused(true)}
-        onBlur={() => setFocused(false)}
-        // The shared Select model: arrows, Home, End and Enter open; typing picks a match without opening. Space stays
-        // with the focused trigger, which presses it (see onPress).
-        {...keyboardProps(
-          [...selectTriggerKeys.filter((key) => key !== " "), ...typeaheadKeys],
-          (key) => {
-            if (inactive) return
-            // Enter opens even mid-query, as on web. Ending the query first means a press Enter also produces opens
-            // the list rather than extending the query, whichever of the two handlers runs first.
-            if (key === "Enter") typeahead.current = undefined
-            const result = selectTriggerKey(
-              options,
-              value,
-              key,
-              typeahead.current,
-              Date.now()
-            )
-            typeahead.current = result.typeahead
-            const { action } = result
-            if (action.type === "change") onValueChange(action.value as Value)
-            else if (action.type === "open") {
-              setOpenFocus(
-                key === "Home" ? "first" : key === "End" ? "last" : "selected"
-              )
-              setOpen(true)
-            }
-          }
-        )}
-        style={({ pressed }) => [
-          styles.trigger,
-          macCursor(inactive ? "default" : "pointer"),
-          compact && {
-            minHeight: Platform.OS === "macos" ? 26 : 38,
-            paddingVertical: 1,
-            paddingHorizontal: 6,
-            gap: 2,
-          },
-          {
-            backgroundColor:
-              (pressed || hovered) && !inactive
-                ? palette.accent
-                : palette === colors.dark
-                  ? palette.foreground + "12"
-                  : "transparent",
-            opacity: inactive ? 0.45 : 1,
-            borderColor: invalid
-              ? invalidBorder(palette)
-              : focused || open
-                ? palette.ring
-                : palette.input,
-          },
-          triggerStyle,
-          invalid
-            ? invalidOutline(palette)
-            : macFocusOutline(focused && !inactive, palette.ring),
-        ]}
-      >
-        <Text
-          accessible={false}
-          numberOfLines={compact ? 1 : undefined}
-          type="body-sm"
-          style={[
-            styles.grow,
-            !selected && { color: palette["muted-foreground"] },
-          ]}
-        >
-          {selected
-            ? (displayValue?.(selected) ?? selected.label)
-            : placeholder}
-        </Text>
-        <DisclosureCaret open={open}>
-          <Icon
-            name="caret-down"
-            color={palette["muted-foreground"]}
-            size={16}
-          />
-        </DisclosureCaret>
-      </Pressable>
-      {open && !inactive && (
+      style={({ pressed }) => [
+        styles.trigger,
+        macCursor(inactive ? "default" : "pointer"),
+        compact && {
+          minHeight: Platform.OS === "macos" ? 26 : 38,
+          paddingVertical: 1,
+          paddingHorizontal: 6,
+          gap: 2,
+        },
+        {
+          backgroundColor:
+            (pressed || hovered) && !inactive
+              ? palette.accent
+              : palette === colors.dark
+                ? palette.foreground + "12"
+                : "transparent",
+          opacity: inactive ? 0.45 : 1,
+          borderColor: invalid
+            ? invalidBorder(palette)
+            : focused || select.open
+              ? palette.ring
+              : palette.input,
+        },
+        style,
+        invalid
+          ? invalidOutline(palette)
+          : macFocusOutline(focused && !inactive, palette.ring),
+      ]}
+    >
+      <TriggerSize value={size}>{children}</TriggerSize>
+      <DisclosureCaret open={select.open}>
+        <Icon name="caret-down" color={palette["muted-foreground"]} size={16} />
+      </DisclosureCaret>
+    </Pressable>
+  )
+}
+
+export function SelectValue({ placeholder }: SelectValueProps) {
+  const select = useSelect("SelectValue")
+  const palette = usePalette()
+  const compact = use(TriggerSize) === "sm"
+  const chosen = select.items.find((option) => option.value === select.value)
+  return (
+    <Text
+      accessible={false}
+      numberOfLines={compact ? 1 : undefined}
+      type="body-sm"
+      style={[styles.grow, !chosen && { color: palette["muted-foreground"] }]}
+    >
+      {chosen?.label ?? placeholder}
+    </Text>
+  )
+}
+
+type ListState = {
+  active: string | undefined
+  hovered: string | undefined
+  setHovered: (value: string | undefined) => void
+  focus: (value: string) => void
+  viewport: ReturnType<typeof useOptionListViewport<string>>
+  /** Runs as each row lays out, so the list can focus its first row and line it up with the trigger. */
+  rowLaidOut: (value: string, center: number) => void
+}
+const ListContext = createContext<ListState | null>(null)
+
+export function SelectContent({
+  side,
+  align,
+  alignItemWithTrigger = false,
+  width,
+  children,
+}: SelectContentProps & {
+  /** The list's width; by default it matches the trigger. */
+  width?: number
+}) {
+  const select = useSelect("SelectContent")
+  const [itemCenter, setItemCenter] = useState(0)
+  return (
+    <>
+      <Presenting value={false}>
+        <React.Fragment key={select.collection.generation}>
+          {children}
+        </React.Fragment>
+      </Presenting>
+      {select.open && !select.inactive && (
         <Overlay
-          anchor={trigger}
+          anchor={select.trigger}
           optionList
+          side={side}
+          align={align}
           alignedOption={alignItemWithTrigger}
           anchorOffsetY={
             alignItemWithTrigger && itemCenter
-              ? triggerHeight / 2 - itemCenter
+              ? select.triggerHeight / 2 - itemCenter
               : undefined
           }
-          preferredWidth={menuWidth ?? (compact ? 110 : undefined)}
-          returnFocus={trigger}
-          onDismiss={() => setOpen(false)}
+          preferredWidth={width}
+          returnFocus={select.trigger}
+          onDismiss={select.close}
         >
-          <Options
-            label={label}
-            groupLabel={groupLabel}
+          <SelectList
             onSelectedCenter={alignItemWithTrigger ? setItemCenter : undefined}
-            value={value}
-            options={options}
-            testID={testID}
-            openFocus={openFocus}
-            typeahead={typeahead}
-            onDismiss={() => setOpen(false)}
-            onValueChange={(next) => {
-              setOpen(false)
-              if (next !== value) onValueChange(next)
-            }}
-          />
+          >
+            {children}
+          </SelectList>
         </Overlay>
       )}
-    </View>
+    </>
   )
 }
 
-function Options<Value extends string>({
-  label,
-  value,
-  options,
-  onValueChange,
-  onDismiss,
+function SelectList({
+  children,
   onSelectedCenter,
-  groupLabel,
-  testID,
-  openFocus,
-  typeahead,
-}: SelectProps<Value> & {
-  onDismiss: () => void
+}: {
+  children: React.ReactNode
   onSelectedCenter?: (position: number) => void
-  openFocus: "selected" | "first" | "last"
-  typeahead: React.RefObject<TypeaheadState | undefined>
 }) {
-  const palette = usePalette()
-  const chosen = options.findIndex((o) => o.value === value && !o.disabled)
-  const target = selectOpenHighlight(options, value, openFocus)
-  const opened = options.findIndex((o) => o.value === target)
-  const first = opened >= 0 ? opened : 0
+  const select = useSelect("SelectContent")
+  const { items, value, typeahead } = select
+  const chosen = items.find((o) => o.value === value && !o.disabled)?.value
+  const first =
+    selectOpenHighlight(items, value ?? "", select.openFocus) ?? items[0]?.value
   const [active, setActive] = useState(first)
-  const [hovered, setHovered] = useState<number | null>(null)
-  const viewport = useOptionListViewport<number>()
+  const [hovered, setHovered] = useState<string>()
+  const viewport = useOptionListViewport<string>()
   const initialFocus = useRef(false)
-  const move = (index: number) => {
-    setActive(index)
-    viewport.reveal(index)
-    focusControl(viewport.nodeFor(index))
+  const focus = (next: string) => {
+    setActive(next)
+    viewport.reveal(next)
+    focusControl(viewport.nodeFor(next))
   }
   const start = () => {
-    if (initialFocus.current || !viewport.isMeasured(first)) return
+    if (initialFocus.current || first === undefined) return
+    if (!viewport.isMeasured(first)) return
     initialFocus.current = true
-    move(first)
+    focus(first)
   }
   // The shared Select model. Enter and Space stay with the focused row, which presses it and chooses.
   const keys = keyboardProps(
@@ -294,24 +396,23 @@ function Options<Value extends string>({
     ],
     (key) => {
       const result = selectListKey(
-        options,
-        options[active]?.value,
+        items,
+        active,
         key,
         typeahead.current,
         Date.now()
       )
       typeahead.current = result.typeahead
       const { action } = result
-      if (action.type === "close") return onDismiss()
-      if (action.type === "highlight")
-        move(options.findIndex((o) => o.value === action.value))
+      if (action.type === "close") return select.close()
+      if (action.type === "highlight") focus(action.value)
     }
   )
   return (
     <View style={styles.options} {...keys}>
-      {Platform.OS !== "macos" && (
+      {Platform.OS !== "macos" && select.name && (
         <Text type="heading" accessibilityRole="header" style={styles.title}>
-          {label}
+          {select.name}
         </Text>
       )}
       <ScrollView
@@ -319,90 +420,30 @@ function Options<Value extends string>({
         keyboardShouldPersistTaps="handled"
         style={styles.list}
       >
-        {groupLabel && (
-          <Text
-            type="caption"
-            style={{
-              paddingHorizontal: 8,
-              paddingVertical: 6,
-              color: palette["muted-foreground"],
-            }}
-          >
-            {groupLabel}
-          </Text>
-        )}
-        {options.map((option, index) => (
-          <React.Fragment key={option.value}>
-            {option.group && option.group !== options[index - 1]?.group && (
-              <Text
-                type="caption"
-                style={{
-                  color: palette["muted-foreground"],
-                  paddingHorizontal: 8,
-                  paddingVertical: 6,
-                  borderTopWidth: index ? 1 : 0,
-                  borderColor: palette.border,
-                }}
-              >
-                {option.group}
-              </Text>
-            )}
-            <Pressable
-              disabled={option.disabled}
-              {...vegaFocusProps}
-              key={option.value}
-              {...viewport.rowProps(index, (center) => {
-                if (index === (chosen >= 0 ? chosen : first))
-                  onSelectedCenter?.(5 + center)
-                start()
-              })}
-              testID={testID && testID + "-option-" + option.value}
-              accessibilityRole="radio"
-              accessibilityLabel={option.label}
-              accessibilityState={{
-                disabled: !!option.disabled,
-                checked: value === option.value,
-                selected: value === option.value,
-              }}
-              onHoverIn={() => setHovered(index)}
-              onHoverOut={() =>
-                setHovered((current) => (current === index ? null : current))
-              }
-              onFocus={() => {
-                setActive(index)
-                viewport.reveal(index)
-              }}
-              onPress={() => onValueChange(option.value)}
-              style={({ pressed }) => [
-                styles.option,
-                macCursor(option.disabled ? "default" : "pointer"),
-                {
-                  opacity: option.disabled ? 0.5 : 1,
-                  backgroundColor:
-                    !option.disabled &&
-                    (pressed ||
-                      hovered === index ||
-                      (Platform.OS === "macos" && active === index))
-                      ? palette.accent
-                      : palette.popover,
-                },
-              ]}
-            >
-              <Text type="body-sm" accessible={false} style={styles.grow}>
-                {option.label}
-              </Text>
-              <ChoiceMark selected={option.value === value}>
-                <Icon name="check" size={16} />
-              </ChoiceMark>
-            </Pressable>
-          </React.Fragment>
-        ))}
+        <ListContext
+          value={{
+            active,
+            hovered,
+            setHovered,
+            focus: (next) => {
+              setActive(next)
+              viewport.reveal(next)
+            },
+            viewport,
+            rowLaidOut(row, center) {
+              if (row === (chosen ?? first)) onSelectedCenter?.(5 + center)
+              start()
+            },
+          }}
+        >
+          {children}
+        </ListContext>
       </ScrollView>
       {Platform.OS !== "macos" && (
         <Button
           variant="outline"
-          onClick={onDismiss}
-          testID={testID && testID + "-cancel"}
+          onClick={select.close}
+          testID={select.testID && select.testID + "-cancel"}
         >
           Cancel
         </Button>
@@ -411,9 +452,105 @@ function Options<Value extends string>({
   )
 }
 
+export function SelectItem({
+  value,
+  disabled = false,
+  label,
+  children,
+}: SelectItemProps) {
+  const select = useSelect("SelectItem")
+  const presenting = use(Presenting)
+  const text = label ?? textOf(children) ?? value
+  useCollectionItem(presenting ? null : select.collection.registry, value, {
+    value,
+    label: text,
+    disabled,
+  })
+  const list = use(ListContext)
+  const palette = usePalette()
+  if (!presenting || !list) return null
+  const checked = select.value === value
+  return (
+    <Pressable
+      disabled={disabled}
+      {...vegaFocusProps}
+      {...list.viewport.rowProps(value, (center) =>
+        list.rowLaidOut(value, center)
+      )}
+      testID={select.testID && select.testID + "-option-" + value}
+      accessibilityRole="radio"
+      accessibilityLabel={textOf(children) ?? text}
+      accessibilityState={{ disabled, checked, selected: checked }}
+      onHoverIn={() => list.setHovered(value)}
+      onHoverOut={() => {
+        if (list.hovered === value) list.setHovered(undefined)
+      }}
+      onFocus={() => list.focus(value)}
+      onPress={() => select.choose(value)}
+      style={({ pressed }) => [
+        styles.option,
+        macCursor(disabled ? "default" : "pointer"),
+        {
+          opacity: disabled ? 0.5 : 1,
+          backgroundColor:
+            !disabled &&
+            (pressed ||
+              list.hovered === value ||
+              (Platform.OS === "macos" && list.active === value))
+              ? palette.accent
+              : palette.popover,
+        },
+      ]}
+    >
+      <Text type="body-sm" accessible={false} style={styles.grow}>
+        {children ?? text}
+      </Text>
+      <ChoiceMark selected={checked}>
+        <Icon name="check" size={16} />
+      </ChoiceMark>
+    </Pressable>
+  )
+}
+
+/** Groups options under a `SelectLabel`. Rows stay direct children of the list, so scrolling can measure them. */
+export function SelectGroup({ children }: SelectGroupProps) {
+  return <>{children}</>
+}
+
+export function SelectLabel({ children }: SelectLabelProps) {
+  const palette = usePalette()
+  if (!use(Presenting)) return null
+  return (
+    <Text
+      type="caption"
+      style={{
+        color: palette["muted-foreground"],
+        paddingHorizontal: 8,
+        paddingVertical: 6,
+      }}
+    >
+      {children}
+    </Text>
+  )
+}
+
+export function SelectSeparator() {
+  const palette = usePalette()
+  if (!use(Presenting)) return null
+  return (
+    <View
+      style={{
+        height: StyleSheet.hairlineWidth,
+        marginVertical: 4,
+        marginHorizontal: -4,
+        backgroundColor: palette.border,
+      }}
+    />
+  )
+}
+
 const styles = StyleSheet.create({
   grow: { flexShrink: 1, flexGrow: 1 },
-  field: { gap: 6 },
   trigger: {
     flexDirection: "row",
     alignItems: "center",

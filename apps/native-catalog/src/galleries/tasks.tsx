@@ -442,18 +442,28 @@ export function Tasks() {
               <V.Text type="label">Rows per page</V.Text>
               <View style={{ width: 70 }}>
                 <V.Select
-                  label="Rows per page"
-                  hideLabel
                   value={String(size)}
-                  options={[10, 20, 25, 30, 40, 50].map((n) => ({
-                    value: String(n),
-                    label: String(n),
-                  }))}
                   onValueChange={(v) => {
                     resize(Number(v))
                     go(1)
                   }}
-                />
+                >
+                  <V.SelectTrigger aria-label="Rows per page">
+                    <V.SelectValue />
+                  </V.SelectTrigger>
+                  <V.SelectContent>
+                    {[10, 20, 25, 30, 40, 50]
+                      .map((n) => ({
+                        value: String(n),
+                        label: String(n),
+                      }))
+                      .map((option) => (
+                        <V.SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </V.SelectItem>
+                      ))}
+                  </V.SelectContent>
+                </V.Select>
               </View>
             </View>
             <V.Text type="label">

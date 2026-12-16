@@ -1050,8 +1050,9 @@
     "select-groups": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-2",
+        "imports-25",
         "control-examples.tsx/fruit",
+        "control-examples.tsx/PickerOption",
         "control-examples.tsx/Picker",
         "control-examples.tsx/select-groups"
       ],
@@ -1062,8 +1063,9 @@
     "select-scrollable": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-25",
+        "imports-26",
         "control-examples.tsx/fruit",
+        "control-examples.tsx/PickerOption",
         "control-examples.tsx/Picker",
         "control-examples.tsx/select-scrollable"
       ],
@@ -1075,8 +1077,9 @@
     "select-disabled": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-2",
+        "imports-25",
         "control-examples.tsx/fruit",
+        "control-examples.tsx/PickerOption",
         "control-examples.tsx/Picker",
         "control-examples.tsx/select-disabled"
       ],
@@ -1087,8 +1090,9 @@
     "select-invalid": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-2",
+        "imports-25",
         "control-examples.tsx/fruit",
+        "control-examples.tsx/PickerOption",
         "control-examples.tsx/Picker",
         "control-examples.tsx/select-invalid"
       ],
@@ -1099,8 +1103,9 @@
     "field-select": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-2",
+        "imports-25",
         "control-examples.tsx/fruit",
+        "control-examples.tsx/PickerOption",
         "control-examples.tsx/Picker",
         "control-examples.tsx/divisions",
         "control-examples.tsx/field-select"
@@ -1112,7 +1117,7 @@
     "input-otp-pattern": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-pattern"
       ],
@@ -1121,7 +1126,7 @@
     "input-otp-four-digits": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-four-digits"
       ],
@@ -1130,7 +1135,7 @@
     "input-otp-controlled": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-controlled"
       ],
@@ -1139,7 +1144,7 @@
     "input-otp-separator": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-separator"
       ],
@@ -1148,7 +1153,7 @@
     "input-otp-disabled": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-disabled"
       ],
@@ -1157,7 +1162,7 @@
     "input-otp-invalid": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-invalid"
       ],
@@ -1166,7 +1171,7 @@
     "input-otp-alphanumeric": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "control-examples.tsx/Otp",
         "control-examples.tsx/input-otp-alphanumeric"
       ],
@@ -1175,7 +1180,7 @@
     "accordion-basic": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-28",
         "control-examples.tsx/Accordions",
         "control-examples.tsx/accordion-basic"
       ],
@@ -1187,7 +1192,7 @@
     "accordion-multiple": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-28",
         "control-examples.tsx/Accordions",
         "control-examples.tsx/accordion-multiple"
       ],
@@ -1199,7 +1204,7 @@
     "accordion-disabled": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-28",
         "control-examples.tsx/Accordions",
         "control-examples.tsx/accordion-disabled"
       ],
@@ -1211,7 +1216,7 @@
     "accordion-borders": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-28",
         "control-examples.tsx/Accordions",
         "control-examples.tsx/accordion-borders"
       ],
@@ -1223,7 +1228,7 @@
     "accordion-card": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-27",
+        "imports-28",
         "control-examples.tsx/Accordions",
         "control-examples.tsx/accordion-card"
       ],
@@ -1235,7 +1240,7 @@
     "input-group-inline-start": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-28",
+        "imports-29",
         "control-examples.tsx/input-group-inline-start"
       ],
       "files": [
@@ -1246,7 +1251,7 @@
     "input-group-inline-end": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-28",
+        "imports-29",
         "control-examples.tsx/input-group-inline-end"
       ],
       "files": [
@@ -1269,7 +1274,7 @@
     "input-group-spinner": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-29",
+        "imports-30",
         "control-examples.tsx/SpinnerInputs",
         "control-examples.tsx/input-group-spinner"
       ],
@@ -1299,7 +1304,7 @@
     "slider-range": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-30",
+        "imports-31",
         "control-examples.tsx/RangeExample",
         "control-examples.tsx/slider-range"
       ],
@@ -1310,7 +1315,7 @@
     "slider-multiple": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-30",
+        "imports-31",
         "control-examples.tsx/RangeExample",
         "control-examples.tsx/slider-multiple"
       ],
@@ -1321,7 +1326,7 @@
     "slider-controlled": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-30",
+        "imports-31",
         "control-examples.tsx/RangeExample",
         "control-examples.tsx/slider-controlled"
       ],
@@ -1332,7 +1337,7 @@
     "field-slider": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-30",
+        "imports-31",
         "control-examples.tsx/RangeExample",
         "control-examples.tsx/field-slider"
       ],
@@ -1343,7 +1348,7 @@
     "slider-vertical": {
       "path": "demos/control-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "control-examples.tsx/VerticalSliders",
         "control-examples.tsx/slider-vertical"
       ],
@@ -1364,7 +1369,7 @@
     "calendar-basic": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1382,7 +1387,7 @@
     "calendar-caption": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1400,7 +1405,7 @@
     "calendar-range": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-33",
+        "imports-34",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1415,7 +1420,7 @@
     "calendar-presets": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1433,7 +1438,7 @@
     "calendar-time": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1451,7 +1456,7 @@
     "calendar-booked-dates": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1469,7 +1474,7 @@
     "calendar-custom-days": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1487,7 +1492,7 @@
     "calendar-week-numbers": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1505,7 +1510,7 @@
     "calendar-hijri": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1523,7 +1528,7 @@
     "calendar-rtl": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-32",
+        "imports-33",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/CalendarFrame",
@@ -1541,7 +1546,7 @@
     "date-picker-basic": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-34",
+        "imports-35",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/MonthPair",
@@ -1560,7 +1565,7 @@
     "date-picker-range": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-34",
+        "imports-35",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/MonthPair",
@@ -1579,7 +1584,7 @@
     "date-picker-dob": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-34",
+        "imports-35",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/MonthPair",
@@ -1598,7 +1603,7 @@
     "date-picker-input": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-34",
+        "imports-35",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/MonthPair",
@@ -1617,7 +1622,7 @@
     "date-picker-time": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-34",
+        "imports-35",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/MonthPair",
@@ -1636,7 +1641,7 @@
     "date-picker-natural-language": {
       "path": "demos/date-examples.tsx",
       "sections": [
-        "imports-34",
+        "imports-35",
         "date-examples.tsx/Range",
         "date-examples.tsx/nextRange",
         "date-examples.tsx/MonthPair",
@@ -1655,7 +1660,7 @@
     "aspect-ratio-square": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-35",
+        "imports-36",
         "display-examples.tsx/Aspect",
         "display-examples.tsx/aspect-ratio-square"
       ],
@@ -1666,7 +1671,7 @@
     "aspect-ratio-portrait": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-35",
+        "imports-36",
         "display-examples.tsx/Aspect",
         "display-examples.tsx/aspect-ratio-portrait"
       ],
@@ -1687,7 +1692,7 @@
     "avatar-badge": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-36",
+        "imports-37",
         "display-examples.tsx/portraits",
         "display-examples.tsx/Portrait",
         "display-examples.tsx/AvatarBadge",
@@ -1701,7 +1706,7 @@
     "avatar-badge-icon": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-36",
+        "imports-37",
         "display-examples.tsx/portraits",
         "display-examples.tsx/Portrait",
         "display-examples.tsx/AvatarBadge",
@@ -1715,7 +1720,7 @@
     "avatar-group": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-37",
+        "imports-38",
         "display-examples.tsx/portraits",
         "display-examples.tsx/Portrait",
         "display-examples.tsx/AvatarGroup",
@@ -1729,7 +1734,7 @@
     "avatar-group-count": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-37",
+        "imports-38",
         "display-examples.tsx/portraits",
         "display-examples.tsx/Portrait",
         "display-examples.tsx/AvatarGroup",
@@ -1743,7 +1748,7 @@
     "avatar-group-count-icon": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-37",
+        "imports-38",
         "display-examples.tsx/portraits",
         "display-examples.tsx/Portrait",
         "display-examples.tsx/AvatarGroup",
@@ -1780,7 +1785,7 @@
     "skeleton-avatar": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-38",
+        "imports-39",
         "display-examples.tsx/skeleton-avatar"
       ],
       "files": [
@@ -1800,7 +1805,7 @@
     "skeleton-card": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-39",
+        "imports-40",
         "display-examples.tsx/SkeletonCard",
         "display-examples.tsx/skeleton-card"
       ],
@@ -1811,7 +1816,7 @@
     "skeleton-form": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "display-examples.tsx/SkeletonForm",
         "display-examples.tsx/skeleton-form"
       ],
@@ -1822,7 +1827,7 @@
     "skeleton-table": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "display-examples.tsx/SkeletonTable",
         "display-examples.tsx/skeleton-table"
       ],
@@ -1833,7 +1838,7 @@
     "progress-label": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-41",
+        "imports-42",
         "display-examples.tsx/ProgressLabel",
         "display-examples.tsx/progress-label"
       ],
@@ -1855,7 +1860,7 @@
     "separator-vertical": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-42",
+        "imports-43",
         "display-examples.tsx/separator-vertical"
       ],
       "files": [
@@ -1865,7 +1870,7 @@
     "separator-menu": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-43",
+        "imports-44",
         "display-examples.tsx/SeparatorMenu",
         "display-examples.tsx/separator-menu"
       ],
@@ -1876,7 +1881,7 @@
     "separator-list": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-44",
+        "imports-45",
         "display-examples.tsx/SeparatorList",
         "display-examples.tsx/separator-list"
       ],
@@ -1887,7 +1892,7 @@
     "typography-h1": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-h1"
       ],
@@ -1896,7 +1901,7 @@
     "typography-h2": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-46",
+        "imports-47",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/TypographyTwo",
         "display-examples.tsx/typography-h2"
@@ -1906,7 +1911,7 @@
     "typography-h3": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-h3"
       ],
@@ -1915,7 +1920,7 @@
     "typography-h4": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-h4"
       ],
@@ -1924,7 +1929,7 @@
     "typography-p": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-p"
       ],
@@ -1959,7 +1964,7 @@
     "typography-inline-code": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-47",
+        "imports-48",
         "display-examples.tsx/InlineCode",
         "display-examples.tsx/typography-inline-code"
       ],
@@ -1968,7 +1973,7 @@
     "typography-lead": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-lead"
       ],
@@ -1977,7 +1982,7 @@
     "typography-large": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-large"
       ],
@@ -1986,7 +1991,7 @@
     "typography-small": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-small"
       ],
@@ -1995,7 +2000,7 @@
     "typography-muted": {
       "path": "demos/display-examples.tsx",
       "sections": [
-        "imports-45",
+        "imports-46",
         "display-examples.tsx/TypeScale",
         "display-examples.tsx/typography-muted"
       ],
@@ -2004,7 +2009,7 @@
     "input-file": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-48",
+        "imports-49",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/FileField",
         "field-examples.tsx/input-file"
@@ -2016,7 +2021,7 @@
     "field-responsive": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-49",
+        "imports-50",
         "field-examples.tsx/ResponsiveField",
         "field-examples.tsx/field-responsive"
       ],
@@ -2027,7 +2032,7 @@
     "field-group": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-50",
+        "imports-51",
         "field-examples.tsx/Check",
         "field-examples.tsx/NotificationFields",
         "field-examples.tsx/field-group"
@@ -2040,7 +2045,7 @@
     "field-demo": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-51",
+        "imports-52",
         "field-examples.tsx/field-demo"
       ],
       "files": [
@@ -2061,7 +2066,7 @@
     "input-field": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2103,7 +2108,7 @@
     "input-disabled": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2117,7 +2122,7 @@
     "input-invalid": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2131,7 +2136,7 @@
     "input-inline": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/input-inline"
       ],
       "files": [
@@ -2141,7 +2146,7 @@
     "input-grid": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2154,7 +2159,7 @@
     "input-required": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2168,7 +2173,7 @@
     "input-badge": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2182,7 +2187,7 @@
     "input-input-group": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-28",
+        "imports-29",
         "field-examples.tsx/input-input-group"
       ],
       "files": [
@@ -2193,7 +2198,7 @@
     "input-button-group": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/input-button-group"
       ],
@@ -2204,7 +2209,7 @@
     "textarea-field": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2218,7 +2223,7 @@
     "textarea-disabled": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2232,7 +2237,7 @@
     "textarea-invalid": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2257,7 +2262,7 @@
     "checkbox-basic": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "field-examples.tsx/Check",
         "field-examples.tsx/agreement",
         "field-examples.tsx/checkbox-basic"
@@ -2281,7 +2286,7 @@
     "checkbox-disabled": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "field-examples.tsx/Check",
         "field-examples.tsx/checkbox-disabled"
       ],
@@ -2292,7 +2297,7 @@
     "checkbox-invalid": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "field-examples.tsx/Check",
         "field-examples.tsx/agreement",
         "field-examples.tsx/checkbox-invalid"
@@ -2316,7 +2321,7 @@
     "radio-group-description": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/radio-group-description"
@@ -2328,7 +2333,7 @@
     "radio-group-choice-card": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/radio-group-choice-card"
@@ -2340,7 +2345,7 @@
     "radio-group-fieldset": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/PlanSet",
@@ -2353,7 +2358,7 @@
     "radio-group-disabled": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/radio-group-disabled"
@@ -2365,7 +2370,7 @@
     "radio-group-invalid": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/radio-group-invalid"
@@ -2413,7 +2418,7 @@
     "switch-disabled": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "field-examples.tsx/ToggleSwitch",
         "field-examples.tsx/switch-disabled"
       ],
@@ -2435,7 +2440,7 @@
     "field-choice-card": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/field-choice-card"
@@ -2447,7 +2452,7 @@
     "field-fieldset": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-41",
+        "imports-42",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2460,7 +2465,7 @@
     "field-input": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2473,7 +2478,7 @@
     "field-textarea": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "field-examples.tsx/FieldBox",
         "field-examples.tsx/TextExampleProps",
         "field-examples.tsx/ExampleField",
@@ -2499,7 +2504,7 @@
     "field-switch": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "field-examples.tsx/ToggleSwitch",
         "field-examples.tsx/field-switch"
       ],
@@ -2510,7 +2515,7 @@
     "field-radio": {
       "path": "demos/field-examples.tsx",
       "sections": [
-        "imports-52",
+        "imports-25",
         "field-examples.tsx/RadioOption",
         "field-examples.tsx/Radio",
         "field-examples.tsx/PlanSet",
@@ -2572,7 +2577,7 @@
     "button-group-input": {
       "path": "demos/gallery-button-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "gallery-button-examples.tsx/left",
         "gallery-button-examples.tsx/right",
         "gallery-button-examples.tsx/row",
@@ -2778,7 +2783,7 @@
     "card-spacing": {
       "path": "demos/gallery-content-examples.tsx",
       "sections": [
-        "imports-49",
+        "imports-50",
         "gallery-content-examples.tsx/stretch",
         "gallery-content-examples.tsx/CardHeading",
         "gallery-content-examples.tsx/SpacingCard",
@@ -2912,7 +2917,7 @@
     "chart-example": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2923,7 +2928,7 @@
     "chart-example-grid": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2934,7 +2939,7 @@
     "chart-example-axis": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2945,7 +2950,7 @@
     "chart-example-tooltip": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -2956,7 +2961,7 @@
     "chart-example-legend": {
       "path": "demos/gallery-data-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "gallery-data-examples.tsx/monthly",
         "gallery-data-examples.tsx/series",
         "gallery-data-examples.tsx/IntroChart",
@@ -3091,7 +3096,7 @@
     "pagination-simple": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-31",
+        "imports-32",
         "gallery-nav-examples.tsx/PageNumbers",
         "gallery-nav-examples.tsx/pagination-simple"
       ],
@@ -3115,7 +3120,7 @@
     "resizable-vertical": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "gallery-nav-examples.tsx/SplitPanels",
         "gallery-nav-examples.tsx/resizable-vertical"
       ],
@@ -3126,7 +3131,7 @@
     "resizable-handle": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-40",
+        "imports-41",
         "gallery-nav-examples.tsx/SplitPanels",
         "gallery-nav-examples.tsx/resizable-handle"
       ],
@@ -3150,7 +3155,7 @@
     "collapsible-settings": {
       "path": "demos/gallery-nav-examples.tsx",
       "sections": [
-        "imports-30",
+        "imports-31",
         "gallery-nav-examples.tsx/RadiusSettings",
         "gallery-nav-examples.tsx/collapsible-settings"
       ],
@@ -3260,7 +3265,7 @@
     "toggle-group-sizes": {
       "path": "demos/group-examples.tsx",
       "sections": [
-        "imports-26",
+        "imports-27",
         "group-examples.tsx/positions",
         "group-examples.tsx/Positions",
         "group-examples.tsx/toggle-group-sizes"
@@ -5872,8 +5877,8 @@
       "runs": "13a8d1a4b2a2b12f2d1a10c3b"
     },
     "control-examples.tsx/AlignedSelect": {
-      "code": "function AlignedSelect() {\n  const [align, toggle] = useState(false),\n    [fruitValue, choose] = useState(\"banana\")\n  return (\n    <DemoFrame width={320} gap={20}>\n      <V.Field orientation=\"horizontal\">\n        <V.FieldContent>\n          <V.FieldLabel>Align Item</V.FieldLabel>\n          <V.FieldDescription>\n            Toggle to align the item with the trigger.\n          </V.FieldDescription>\n        </V.FieldContent>\n        <V.Switch checked={align} onCheckedChange={toggle} />\n      </V.Field>\n      <V.Select\n        testID=\"aligned-fruit\"\n        value={fruitValue}\n        onValueChange={choose}\n        options={fruit}\n        label=\"Fruit\"\n        hideLabel\n        alignItemWithTrigger={align}\n        placeholder=\"Select a fruit\"\n      />\n    </DemoFrame>\n  )\n}",
-      "runs": "9a13d4b\n2b5a2b5f2b6f2b2a8d1b5f2b\n5b10f2b6f2b2a8d1b8c1b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b8f11d1a12c1b\n9b14f1b\n11b12f13b12f1b\n11b18f1b\n54b\n12b18f1b\n10b14f1b\n9b9f7d1a8b15d1a11b\n8b7f1b\n7b8f\n8b6d1a15c\n8b5d1a12b\n8b13d1a8b\n8b7d1a7b\n8b5d1a7c\n8b9d\n8b20d1a7b\n8b11d1a16c\n8b\n6b9f1b\n3b\n1b"
+      "code": "function AlignedSelect() {\n  const [align, toggle] = useState(false),\n    [fruitValue, choose] = useState(\"banana\")\n  return (\n    <DemoFrame width={320} gap={20}>\n      <V.Field orientation=\"horizontal\">\n        <V.FieldContent>\n          <V.FieldLabel>Align Item</V.FieldLabel>\n          <V.FieldDescription>\n            Toggle to align the item with the trigger.\n          </V.FieldDescription>\n        </V.FieldContent>\n        <V.Switch checked={align} onCheckedChange={toggle} />\n      </V.Field>\n      <V.Select\n        value={fruitValue}\n        onValueChange={choose}\n        testID=\"aligned-fruit\"\n      >\n        <V.SelectTrigger aria-label=\"Fruit\">\n          <V.SelectValue placeholder=\"Select a fruit\" />\n        </V.SelectTrigger>\n        <V.SelectContent alignItemWithTrigger={align}>\n          {fruit.map((option) => (\n            <V.SelectItem key={option.value} value={option.value}>\n              {option.label}\n            </V.SelectItem>\n          ))}\n        </V.SelectContent>\n      </V.Select>\n    </DemoFrame>\n  )\n}",
+      "runs": "9a13d4b\n2b5a2b5f2b6f2b2a8d1b5f2b\n5b10f2b6f2b2a8d1b8c1b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b8f11d1a12c1b\n9b14f1b\n11b12f13b12f1b\n11b18f1b\n54b\n12b18f1b\n10b14f1b\n9b9f7d1a8b15d1a11b\n8b7f1b\n7b8f\n8b5d1a12b\n8b13d1a8b\n8b6d1a15c\n7b\n9b16f10d1a7c1b\n11b14f11d1a16c3b\n10b15f1b\n9b16f20d1a8b\n17b3d2b6e2b2a2b\n13b13f3d1a15b5d1a15b\n28b\n14b12f1b\n13b\n10b15f1b\n8b8f1b\n6b9f1b\n3b\n1b"
     },
     "control-examples.tsx/fruit": {
       "code": "const fruit = [\"Apple\", \"Banana\", \"Blueberry\", \"Grapes\", \"Pineapple\"].map(\n  (label) => ({ label, value: label.toLowerCase() })\n)",
@@ -5888,16 +5893,24 @@
       "runs": "13a8f1a14b"
     },
     "control-examples.tsx/Picker": {
-      "code": "function Picker({\n  label = \"Fruit\",\n  width = 192,\n  placeholder = \"Select a fruit\",\n  options = fruit,\n  disabled = false,\n  invalid = false,\n  showLabel = false,\n  description,\n}: {\n  label?: string\n  width?: number\n  placeholder?: string\n  options?: readonly V.SelectOption[]\n  disabled?: boolean\n  invalid?: boolean\n  showLabel?: boolean\n  description?: string\n}) {\n  const [value, set] = useState(\"\"),\n    p = V.usePalette()\n  return (\n    <DemoFrame width={width} gap={8}>\n      <V.Select\n        label={label}\n        hideLabel={!showLabel}\n        testID={\"select-variant-\" + label.toLowerCase().replaceAll(\" \", \"-\")}\n        value={value}\n        onValueChange={set}\n        options={options}\n        placeholder={placeholder}\n        disabled={disabled}\n        invalid={invalid}\n      />\n      {invalid && (\n        <V.Text type=\"body-sm\" style={{ color: p.destructive }}>\n          Please select a fruit.\n        </V.Text>\n      )}\n      {description && <Hint>{description}</Hint>}\n    </DemoFrame>\n  )\n}",
-      "runs": "9a6d2b\n2b6e2a7c1b\n2b6e2a3f1b\n2b12e2a16c1b\n2b8e1a7b\n2b9e2a5f1b\n2b8e2a5f1b\n2b10e2a5f1b\n2b11e1b\n1b1a2b\n2b5e3a6f\n2b5e3a6f\n2b11e3a6f\n2b7e12a1d1b12d2b\n2b8e3a7f\n2b7e3a7f\n2b9e3a7f\n2b11e3a6f\n4b\n2b5a2b5f2b3f2b2a8d1b2c2b\n4b2f2a1f1b10d2b\n2b6a2b\n5b10f5d1a8b3d1a1b1f2b\n7b8f\n8b5d1a7b\n8b9d1a1b1a10b\n8b6d1a1b18c1a7b11d3b10d1b3c2b3c2b\n8b5d1a7b\n8b13d1a5b\n8b7d1a9b\n8b11d1a13b\n8b8d1a10b\n8b7d1a9b\n8b\n15b2a2b\n9b7f4d1a10c5d1a27b\n32b\n10b6f1b\n8b\n19b2a2b4f16b4f2b\n6b9f1b\n3b\n1b"
+      "code": "function Picker({\n  label = \"Fruit\",\n  width = 192,\n  placeholder = \"Select a fruit\",\n  options = fruit,\n  disabled = false,\n  invalid = false,\n  showLabel = false,\n  description,\n}: {\n  label?: string\n  width?: number\n  placeholder?: string\n  options?: readonly PickerOption[]\n  disabled?: boolean\n  invalid?: boolean\n  showLabel?: boolean\n  description?: string\n}) {\n  const p = V.usePalette()\n  const groups = new Map<string | undefined, PickerOption[]>()\n  for (const option of options)\n    groups.set(option.group, [...(groups.get(option.group) ?? []), option])\n  const item = (option: PickerOption) => (\n    <V.SelectItem\n      key={option.value}\n      value={option.value}\n      disabled={option.disabled}\n    >\n      {option.label}\n    </V.SelectItem>\n  )\n  const select = (\n    <V.Select\n      disabled={disabled}\n      testID={\"select-variant-\" + label.toLowerCase().replaceAll(\" \", \"-\")}\n    >\n      <V.SelectTrigger\n        aria-label={showLabel ? undefined : label}\n        aria-invalid={invalid}\n      >\n        <V.SelectValue placeholder={placeholder} />\n      </V.SelectTrigger>\n      <V.SelectContent>\n        {[...groups].map(([group, members], index) =>\n          group ? (\n            <React.Fragment key={group}>\n              {index > 0 && <V.SelectSeparator />}\n              <V.SelectGroup>\n                <V.SelectLabel>{group}</V.SelectLabel>\n                {members.map(item)}\n              </V.SelectGroup>\n            </React.Fragment>\n          ) : (\n            members.map(item)\n          )\n        )}\n      </V.SelectContent>\n    </V.Select>\n  )\n  return (\n    <DemoFrame width={width} gap={8}>\n      {showLabel ? (\n        <V.Field data-invalid={invalid}>\n          <V.FieldLabel>{label}</V.FieldLabel>\n          {select}\n        </V.Field>\n      ) : (\n        select\n      )}\n      {invalid && (\n        <V.Text type=\"body-sm\" style={{ color: p.destructive }}>\n          Please select a fruit.\n        </V.Text>\n      )}\n      {description && <Hint>{description}</Hint>}\n    </DemoFrame>\n  )\n}",
+      "runs": "9a6d2b\n2b6e2a7c1b\n2b6e2a3f1b\n2b12e2a16c1b\n2b8e1a7b\n2b9e2a5f1b\n2b8e2a5f1b\n2b10e2a5f1b\n2b11e1b\n1b1a2b\n2b5e3a6f\n2b5e3a6f\n2b11e3a6f\n2b7e12a12d2b\n2b8e3a7f\n2b7e3a7f\n2b9e3a7f\n2b11e3a6f\n4b\n2b6a2f2a1f1b10d2b\n2b6a7f6a3d1b7f2a9f2b12d5b\n2b3a2b6a7f2a9b\n11b3d16b3a8b3d15b2a14b\n2b6a5d1a2b6e2a12d2b2a2b\n5b12f\n6b3d1a14b\n6b5d1a14b\n6b8d1a17b\n5b\n20b\n6b12f1b\n3b\n2b6a7d1a2b\n5b8f\n6b8d1a10b\n6b6d1a1b18c1a7b11d3b10d1b3c2b3c2b\n5b\n7b15f\n8b10d1a11b2a10f1a7b\n8b12d1a9b\n7b\n9b14f11d1a16b\n8b15f1b\n7b15f1b\n10b3a8b3d3b5e2b7e3b5e2b2a\n16b1a2b\n13b15f3d1a8b\n21b2a2f2a2b17f4b\n15b13f1b\n17b13f10b13f1b\n25b3d7b\n16b13f1b\n14b14f1b\n12b1a2b\n20b3d6b\n11b\n10b\n8b15f1b\n6b8f1b\n3b\n2b6a2b\n5b10f5d1a8b3d1a1b1f2b\n17b1a2b\n9b8f12d1a10b\n11b12f10b12f1b\n18b\n10b7f1b\n8b1a2b\n14b\n8b\n15b2a2b\n9b7f4d1a10c5d1a27b\n32b\n10b6f1b\n8b\n19b2a2b4f16b4f2b\n6b9f1b\n3b\n1b"
+    },
+    "control-examples.tsx/PickerOption": {
+      "code": "type PickerOption = {\n  value: string\n  label: string\n  disabled?: boolean\n  group?: string\n}",
+      "runs": "5a13d1a2b\n2b5e2a6f\n2b5e2a6f\n2b8e3a7f\n2b5e3a6f\n1b"
+    },
+    "imports-25": {
+      "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
+      "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a21b5a10c1b"
     },
     "control-examples.tsx/select-groups": {
       "code": "export const Example = () => (\n    <Picker\n      label=\"Fruit or vegetable\"\n      options={[\n        ...fruit.slice(0, 3).map((i) => ({ ...i, group: \"Fruits\" })),\n        ...[\"Carrot\", \"Broccoli\", \"Spinach\"].map((label) => ({\n          value: label.toLowerCase(),\n          label,\n          group: \"Vegetables\",\n        })),\n      ]}\n    />\n  )",
       "runs": "13a8d1a4b2a2b\n5b6f\n6b5d1a20c\n6b7d1a2b\n8b3a6b5d1b1f2b1f2b3d2b1e2b2a4b3a10b8c5b\n8b3a1b8c2b10c2b9c2b3d2b5e2b2a3b\n23b11d3b\n16b\n17b12c1b\n12b\n8b\n6b\n3b"
     },
-    "imports-25": {
-      "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport fixtures from \"./control-fixtures.json\";\nimport { DemoFrame, Hint } from \"./layout\";",
-      "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a25c1b\n6a21b5a10c1b"
+    "imports-26": {
+      "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport fixtures from \"./control-fixtures.json\";\nimport { DemoFrame, Hint } from \"./layout\";",
+      "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a25c1b\n6a21b5a10c1b"
     },
     "control-examples.tsx/select-scrollable": {
       "code": "export const Example = () => (\n    <Picker\n      label=\"Timezone\"\n      width={256}\n      placeholder=\"Select a timezone\"\n      options={fixtures.timezones}\n    />\n  )",
@@ -5923,7 +5936,7 @@
       "code": "function Otp({\n  size = 6,\n  group,\n  label = \"Verification code\",\n  showLabel = false,\n  initial = \"\",\n  disabled = false,\n  invalid = false,\n  controlled = false,\n  pattern = \"digits\",\n}: {\n  size?: number\n  group?: number\n  label?: string\n  showLabel?: boolean\n  initial?: string\n  disabled?: boolean\n  invalid?: boolean\n  controlled?: boolean\n  pattern?: \"digits\" | \"alphanumeric\"\n}) {\n  const [value, set] = useState(initial)\n  return (\n    <View style={{ gap: 8 }}>\n      <V.InputOTP\n        label={label}\n        hideLabel={!showLabel}\n        groupSize={group}\n        maxLength={size}\n        value={value}\n        onValueChange={set}\n        disabled={disabled}\n        invalid={invalid}\n        pattern={pattern}\n      />\n      {controlled && (\n        <V.Text type=\"body-sm\" style={{ textAlign: \"center\" }}>\n          {value ? \"You entered: \" + value : \"Enter your one-time password.\"}\n        </V.Text>\n      )}\n    </View>\n  )\n}",
       "runs": "9a3d2b\n2b5e2a1f1b\n2b5e1b\n2b6e2a19c1b\n2b10e2a5f1b\n2b8e2a2c1b\n2b9e2a5f1b\n2b8e2a5f1b\n2b11e2a5f1b\n2b8e2a8c1b\n1b1a2b\n2b4e3a6f\n2b5e3a6f\n2b5e3a6f\n2b9e3a7f\n2b7e3a6f\n2b8e3a7f\n2b7e3a7f\n2b10e3a7f\n2b7e3a9c2a14c\n4b\n2b5a2b5f2b3f2b2a8d9b\n2b6a2b\n5b5f5d1a8b1f4b\n7b10f\n8b5d1a7b\n8b9d1a1b1a10b\n8b9d1a7b\n8b9d1a6b\n8b5d1a7b\n8b13d1a5b\n8b8d1a10b\n8b7d1a9b\n8b7d1a9b\n8b\n18b2a2b\n9b7f4d1a10c5d1a14b8c4b\n17b2a16c1a7b2a31c1b\n10b6f1b\n8b\n6b4f1b\n3b\n1b"
     },
-    "imports-26": {
+    "imports-27": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b"
     },
@@ -5959,7 +5972,7 @@
       "code": "function Accordions({ variant }: { variant: keyof typeof fixtures.accordion }) {\n  const p = V.usePalette(),\n    items = fixtures.accordion[variant]\n  const content = (\n    <V.Accordion\n      multiple={variant === \"multiple\"}\n      defaultValue={variant === \"disabled\" ? [] : [items[0].id]}\n      items={items.map((item) => ({\n        ...item,\n        content: (\n          <V.Text type=\"body-sm\" style={{ lineHeight: 22 }}>\n            {item.body}\n          </V.Text>\n        ),\n      }))}\n    />\n  )\n  return (\n    <DemoFrame width={384}>\n      {variant === \"card\" ? (\n        <V.Card style={{ gap: 24, padding: 24 }}>\n          <View style={{ gap: 4 }}>\n            <V.Text\n              type=\"label-strong\"\n              style={{ fontSize: 16, lineHeight: 24, letterSpacing: -0.4 }}\n            >\n              Subscription &amp; Billing\n            </V.Text>\n            <Hint>\n              Common questions about your account, plans, payments and\n              cancellations.\n            </Hint>\n          </View>\n          {content}\n        </V.Card>\n      ) : variant === \"borders\" ? (\n        <View\n          style={{\n            borderWidth: 1,\n            borderRadius: radii.lg,\n            borderColor: p.border,\n            paddingHorizontal: 16,\n          }}\n        >\n          {content}\n        </View>\n      ) : (\n        content\n      )}\n    </DemoFrame>\n  )\n}",
       "runs": "9a10d3b7e2b1a3b7e14a24b\n2b6a2f2a1f1b10d3b\n4b6f1a28b\n2b6a8d1a2b\n5b11f\n6b8d1a9b4a10c1b\n6b12d1a9b4a11c1a4b1a8b1f6b\n6b5d1a7b3d2b4e2b2a3b\n8b3a5b\n8b7d3b\n11b7f4d1a10c5d1a15b2f4b\n23b\n12b6f1b\n10b\n10b\n6b\n3b\n2b6a2b\n5b10f5d1a1b3f2b\n15b4a7c1a2b\n9b7f5d1a8b2f11b2f4b\n11b5f5d1a8b1f4b\n13b6f\n14b4d1a14c\n14b5d1a13b2f14b2f17b1a3f3b\n13b\n27b5f8b\n14b6f1b\n13b4f1b\n70b\n28b\n14b4f1b\n12b4f1b\n19b\n10b6f1b\n8b1a9b4a10c1a2b\n9b4f\n10b5d1a2b\n25b1f1b\n35b\n34b\n31b2f1b\n12b\n9b\n19b\n10b4f1b\n8b1a2b\n15b\n8b\n6b9f1b\n3b\n1b"
     },
-    "imports-27": {
+    "imports-28": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport fixtures from \"./control-fixtures.json\";\nimport { DemoFrame, Hint } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a10b5a25c1b\n6a21b5a10c1b"
     },
@@ -5983,7 +5996,7 @@
       "code": "export const Example = () => <Accordions variant=\"card\" />",
       "runs": "13a8d1a4b2a2b11f7d1a6c3b"
     },
-    "imports-28": {
+    "imports-29": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a31b5a10c1b"
     },
@@ -6007,7 +6020,7 @@
       "code": "function SpinnerInputs() {\n  return (\n    <DemoFrame width={384} gap={24}>\n      <V.InputGroup\n        label=\"Search\"\n        hideLabel\n        placeholder=\"Searching...\"\n        end={<V.Spinner />}\n      />\n      <V.InputGroup\n        label=\"Process\"\n        hideLabel\n        placeholder=\"Processing...\"\n        start={<V.Spinner />}\n      />\n      <V.InputGroup\n        label=\"Save\"\n        hideLabel\n        placeholder=\"Saving changes...\"\n        end={\n          <DemoRow>\n            <Hint>Saving...</Hint>\n            <V.Spinner />\n          </DemoRow>\n        }\n      />\n      <V.InputGroup\n        label=\"Refresh\"\n        hideLabel\n        placeholder=\"Refreshing data...\"\n        start={<V.Spinner />}\n        end={<Hint>Please wait...</Hint>}\n      />\n    </DemoFrame>\n  )\n}",
       "runs": "9a13d4b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b12f\n8b5d1a8c\n8b9d\n8b11d1a14c\n8b3d1a2b9f4b\n8b\n7b12f\n8b5d1a9c\n8b9d\n8b11d1a15c\n8b5d1a2b9f4b\n8b\n7b12f\n8b5d1a6c\n8b9d\n8b11d1a19c\n8b3d1a1b\n11b7f1b\n13b4f12b4f1b\n13b9f3b\n12b7f1b\n9b\n8b\n7b12f\n8b5d1a9c\n8b9d\n8b11d1a20c\n8b5d1a2b9f4b\n8b3d1a2b4f17b4f2b\n8b\n6b9f1b\n3b\n1b"
     },
-    "imports-29": {
+    "imports-30": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoFrame, DemoRow, Hint } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a30b5a10c1b"
     },
@@ -6027,7 +6040,7 @@
       "code": "function RangeExample({\n  initial,\n  step = 1,\n  max = 100,\n  labels,\n  readout,\n}: {\n  initial: number[]\n  step?: number\n  max?: number\n  labels: string[]\n  readout?: \"temperature\" | \"price\"\n}) {\n  const [values, set] = useState(initial)\n  return (\n    <DemoFrame width={320} gap={12}>\n      {readout === \"temperature\" && (\n        <View style={{ flexDirection: \"row\", justifyContent: \"space-between\" }}>\n          <V.Text type=\"label\">Temperature</V.Text>\n          <Hint>{values.join(\", \")}</Hint>\n        </View>\n      )}\n      {readout === \"price\" && (\n        <>\n          <V.Text type=\"label\">Price Range</V.Text>\n          <Hint>\n            Set your budget range (${values[0]} - {values[1]}).\n          </Hint>\n        </>\n      )}\n      <V.Slider\n        aria-label={readout === \"price\" ? \"Price Range\" : \"Value\"}\n        thumbLabels={labels}\n        value={values}\n        onValueChange={set}\n        min={0}\n        max={max}\n        step={step}\n      />\n    </DemoFrame>\n  )\n}",
       "runs": "9a12d2b\n2b7e1b\n2b5e2a1f1b\n2b4e2a3f1b\n2b6e1b\n2b7e1b\n1b1a2b\n2b7e2a6f2b\n2b4e3a6f\n2b3e3a6f\n2b6e2a6f2b\n2b7e3a14c2a7c\n4b\n2b5a2b6f2b3f2b2a8d9b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n15b4a14c2a2b\n9b5f5d1a18b5c18b15c4b\n11b7f4d1a7c14b6f1b\n11b4f9b4d1b4c4b4f1b\n10b4f1b\n8b\n15b4a8c2a2b\n10b\n11b7f4d1a7c14b6f1b\n11b4f1b\n44b1f13b1f4b\n12b4f1b\n11b\n8b\n7b8f\n8b10d1a9b4a8c2a14c2a7c1b\n8b11d1a8b\n8b5d1a8b\n8b13d1a5b\n8b3d1a1b1f1b\n8b3d1a5b\n8b4d1a6b\n8b\n6b9f1b\n3b\n1b"
     },
-    "imports-30": {
+    "imports-31": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a21b5a10c1b"
     },
@@ -6051,7 +6064,7 @@
       "code": "function VerticalSliders() {\n  const [left, setLeft] = useState(50),\n    [right, setRight] = useState(25)\n  return (\n    <DemoRow gap={24}>\n      <V.Slider\n        aria-label=\"Value\"\n        value={left}\n        onValueChange={setLeft}\n        orientation=\"vertical\"\n      />\n      <V.Slider\n        aria-label=\"Value\"\n        value={right}\n        onValueChange={setRight}\n        orientation=\"vertical\"\n      />\n    </DemoRow>\n  )\n}",
       "runs": "9a15d4b\n2b5a2b4f2b7f2b2a8d1b2f2b\n5b5f2b8f2b2a8d1b2f1b\n2b6a2b\n5b8f3d1a1b2f2b\n7b8f\n8b10d1a7c\n8b5d1a6b\n8b13d1a9b\n8b11d1a10c\n8b\n7b8f\n8b10d1a7c\n8b5d1a7b\n8b13d1a10b\n8b11d1a10c\n8b\n6b7f1b\n3b\n1b"
     },
-    "imports-31": {
+    "imports-32": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoRow } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a13b5a10c1b"
     },
@@ -6064,8 +6077,8 @@
       "runs": "13a8d1a4b2a2b\n5b10f5d1a1b3f2b\n7b8f\n8b8d\n8b10d1a7c\n8b5d1a1b2f1b\n8b13d1a4b2a4b\n8b\n6b9f1b\n3b"
     },
     "date-examples.tsx/CalendarExample": {
-      "code": "function CalendarExample({\n  kind,\n}: {\n  kind:\n    | \"basic\"\n    | \"caption\"\n    | \"presets\"\n    | \"time\"\n    | \"booked\"\n    | \"prices\"\n    | \"weeks\"\n    | \"persian\"\n    | \"rtl\"\n}) {\n  const now = todayDate(),\n    year = now.slice(0, 4)\n  const initial: Partial<Record<typeof kind, string>> = {\n    presets: year + \"-02-12\",\n    time: now.slice(0, 7) + \"-12\",\n    booked: year + \"-01-06\",\n    prices: year + \"-12-08\",\n    weeks: year + \"-01-12\",\n    persian: \"2025-06-12\",\n    rtl: now,\n  }\n  const [date, set] = useState<string | undefined>(initial[kind]),\n    [month, browse] = useState(\n      kind === \"presets\" ? now.slice(0, 7) : undefined\n    ),\n    [locale, localize] = useState(\"ar\")\n  const [range, setRange] = useState<Range>([year + \"-12-08\", year + \"-12-18\"])\n  const persian = kind === \"persian\",\n    rtl = kind === \"rtl\",\n    prices = kind === \"prices\"\n  const daySize = prices ? 48 : kind === \"presets\" ? 38 : rtl ? 36 : 32\n  const frameWidth = prices\n    ? 360\n    : kind === \"presets\"\n      ? 300\n      : Platform.OS === \"macos\"\n        ? 26 + daySize * (kind === \"weeks\" ? 8 : 7)\n        : kind === \"weeks\"\n          ? 336\n          : 304\n  const calendar = (\n    <V.Calendar\n      daySize={daySize}\n      value={prices ? undefined : date}\n      month={month}\n      onMonthChange={browse}\n      onValueChange={(day) =>\n        prices\n          ? setRange(nextRange(range, day))\n          : set(date === day ? undefined : day)\n      }\n      range={prices ? range : undefined}\n      locale={persian ? \"fa-IR\" : rtl ? locale : \"en-US\"}\n      calendarSystem={persian ? \"persian\" : \"gregory\"}\n      rtl={persian || (rtl && locale !== \"en\")}\n      weekStartsOn={persian ? 6 : kind === \"weeks\" ? 0 : undefined}\n      captionLayout={kind === \"caption\" || prices || rtl ? \"dropdown\" : \"label\"}\n      fixedWeeks={kind === \"presets\"}\n      unavailable={\n        kind === \"booked\"\n          ? (day) => day >= year + \"-01-12\" && day <= year + \"-01-26\"\n          : undefined\n      }\n      dayDetail={\n        prices\n          ? (day) => ([0, 6].includes(weekday(day)) ? \"$120\" : \"$100\")\n          : undefined\n      }\n      renderWeekNumber={\n        kind === \"weeks\"\n          ? (day) => {\n              const end = addDays(day, 6),\n                first = startOfWeek(end.slice(0, 4) + \"-01-01\", 0)\n              return 1 + Math.floor(daysBetween(first, day) / 7)\n            }\n          : undefined\n      }\n    />\n  )\n  return (\n    <DemoFrame width={frameWidth} gap={8}>\n      {rtl && (\n        <V.Select\n          hideLabel\n          label=\"Language\"\n          value={locale}\n          onValueChange={localize}\n          options={[\n            { label: \"Arabic\", value: \"ar\" },\n            { label: \"English\", value: \"en\" },\n            { label: \"Hebrew\", value: \"he\" },\n          ]}\n        />\n      )}\n      <CalendarFrame\n        card={[\"weeks\", \"prices\", \"booked\"].includes(kind)}\n        width={frameWidth}\n        footer={\n          kind === \"presets\" ? (\n            <View style={{ flexDirection: \"row\", flexWrap: \"wrap\", gap: 8 }}>\n              {[\n                [\"Today\", 0],\n                [\"Tomorrow\", 1],\n                [\"In 3 days\", 3],\n                [\"In a week\", 7],\n                [\"In 2 weeks\", 14],\n              ].map(([label, n]) => (\n                <V.Button\n                  key={n}\n                  size=\"sm\"\n                  variant=\"outline\"\n                  onClick={() => {\n                    const day = addDays(now, Number(n))\n                    browse(day.slice(0, 7))\n                    set(day)\n                  }}\n                >\n                  {String(label)}\n                </V.Button>\n              ))}\n            </View>\n          ) : kind === \"time\" ? (\n            <>\n              <TimeField label=\"Start Time\" initial=\"10:30:00\" clock />\n              <TimeField label=\"End Time\" initial=\"12:30:00\" clock />\n            </>\n          ) : undefined\n        }\n      >\n        {calendar}\n      </CalendarFrame>\n    </DemoFrame>\n  )\n}",
-      "runs": "9a15d2b\n2b4e1b\n1b1a2b\n2b4e1a\n4b2a7c\n4b2a9c\n4b2a9c\n4b2a6c\n4b2a8c\n4b2a8c\n4b2a7c\n4b2a9c\n4b2a5c\n4b\n2b6a4f2a9d3b\n4b5f1a5b5d1b1f2b1f1b\n2b6a7f2a7d1b6d1b6a7b6f3b1a2b\n18b2a8c1b\n14b5d1b1f2b1f2b2a5c1b\n17b2a8c1b\n17b2a8c1b\n16b2a8c1b\n13b12c1b\n13b\n3b\n2b5a2b4f2b3f2b2a8d1b7f2a9f17b\n5b5f2b6f2b2a8d1b\n11b4a10c1a5b5d1b1f2b1f2b2a9f\n6b\n5b6f2b8f2b2a8d1b4c1b\n2b5a2b5f2b8f2b2a8d1b5d8b2a8c7b2a8c2b\n2b6a8f1a6b4a9c1b\n4b4f1a6b4a5c1b\n4b7f1a6b4a8c\n2b6a8f1a8b2a3f1a6b4a10c2a3f1a5b2a3f2a2f\n2b6a11f1a7b\n4b2a3f\n4b1a6b4a9c\n6b2a3f\n6b1a10b3f4a7c\n8b2a3f1a9b1a7b4a8c2a2f2a1f1b\n8b1a6b4a7c\n10b2a3f\n10b2a3f\n2b6a9d1a2b\n5b10f\n6b7d1a9b\n6b5d1a8b2a10f1a6b\n6b5d1a7b\n6b13d1a8b\n6b13d1a2b3e2b2a\n14b\n10b2a8d1b9d13b\n10b2a3d6b3a5b2a10f1a5b\n7b\n6b5d1a8b1a7b2a9f1b\n6b6d1a9b2a8c1a5b1a8b2a7c1b\n6b14d1a9b2a10c2a9c1b\n6b3d1a9b2a6b2a8b4a4c2b\n6b12d1a9b2a2f1a6b4a8c2a2f2a9f1b\n6b13d1a6b4a10c2a8b2a5b2a11c2a7c1b\n6b10d1a6b4a9c1b\n6b11d1a1b\n13b4a8c\n10b1a2b3e2b2a5b2a6b2a9c2a5b2a6b2a8c\n10b2a9f\n7b\n6b9d1a1b\n14b\n10b1a2b3e2b2a3b1f2b1f2b8d1b7d7b2a7c2a6c1b\n10b2a9f\n7b\n6b16d1a1b\n13b4a7c\n10b1a2b3e2b2a2b\n14b6a4f2a7d6b1f2b\n16b6f2a11d5b5d1b1f2b1f2b2a8c2b1f1b\n14b7a2f1a6b5d1b11d13b2a1f1b\n13b\n10b2a9f\n7b\n6b\n3b\n2b6a2b\n5b10f5d1a13b3d1a1b1f2b\n11b2a2b\n9b8f\n10b9d\n10b5d1a10c\n10b5d1a8b\n10b13d1a10b\n10b7d1a2b\n21b8c9b4c3b\n21b9c9b4c3b\n21b8c9b4c3b\n12b\n10b\n8b\n7b13f\n8b4d1a2b7c2b8c2b8c2b8d7b\n8b5d1a12b\n8b6d1a1b\n15b4a10c1a2b\n13b5f5d1a18b5c12b6c7b1f4b\n16b\n17b7c2b1f2b\n17b10c2b1f2b\n17b11c2b1f2b\n17b11c2b1f2b\n17b12c2b2f2b\n16b3d3b5e2b1e3b2a2b\n17b8f\n18b3d1a3b\n18b4d1a4c\n18b7d1a9c\n18b7d1a4b2a2b\n20b6a4f2a7d6b6d4b\n20b6d5b5d1b1f2b1f2b\n20b3d5b\n20b\n17b\n19b6d8b\n18b8f1b\n17b\n14b4f1b\n12b1a6b4a7c1a2b\n14b\n15b10f5d1a13c7d1a11c5d3b\n15b10f5d1a11c7d1a11c5d3b\n15b\n12b2a9f\n9b\n7b\n18b\n8b13f1b\n6b9f1b\n3b\n1b"
+      "code": "function CalendarExample({\n  kind,\n}: {\n  kind:\n    | \"basic\"\n    | \"caption\"\n    | \"presets\"\n    | \"time\"\n    | \"booked\"\n    | \"prices\"\n    | \"weeks\"\n    | \"persian\"\n    | \"rtl\"\n}) {\n  const now = todayDate(),\n    year = now.slice(0, 4)\n  const initial: Partial<Record<typeof kind, string>> = {\n    presets: year + \"-02-12\",\n    time: now.slice(0, 7) + \"-12\",\n    booked: year + \"-01-06\",\n    prices: year + \"-12-08\",\n    weeks: year + \"-01-12\",\n    persian: \"2025-06-12\",\n    rtl: now,\n  }\n  const [date, set] = useState<string | undefined>(initial[kind]),\n    [month, browse] = useState(\n      kind === \"presets\" ? now.slice(0, 7) : undefined\n    ),\n    [locale, localize] = useState(\"ar\")\n  const [range, setRange] = useState<Range>([year + \"-12-08\", year + \"-12-18\"])\n  const persian = kind === \"persian\",\n    rtl = kind === \"rtl\",\n    prices = kind === \"prices\"\n  const daySize = prices ? 48 : kind === \"presets\" ? 38 : rtl ? 36 : 32\n  const frameWidth = prices\n    ? 360\n    : kind === \"presets\"\n      ? 300\n      : Platform.OS === \"macos\"\n        ? 26 + daySize * (kind === \"weeks\" ? 8 : 7)\n        : kind === \"weeks\"\n          ? 336\n          : 304\n  const calendar = (\n    <V.Calendar\n      daySize={daySize}\n      value={prices ? undefined : date}\n      month={month}\n      onMonthChange={browse}\n      onValueChange={(day) =>\n        prices\n          ? setRange(nextRange(range, day))\n          : set(date === day ? undefined : day)\n      }\n      range={prices ? range : undefined}\n      locale={persian ? \"fa-IR\" : rtl ? locale : \"en-US\"}\n      calendarSystem={persian ? \"persian\" : \"gregory\"}\n      rtl={persian || (rtl && locale !== \"en\")}\n      weekStartsOn={persian ? 6 : kind === \"weeks\" ? 0 : undefined}\n      captionLayout={kind === \"caption\" || prices || rtl ? \"dropdown\" : \"label\"}\n      fixedWeeks={kind === \"presets\"}\n      unavailable={\n        kind === \"booked\"\n          ? (day) => day >= year + \"-01-12\" && day <= year + \"-01-26\"\n          : undefined\n      }\n      dayDetail={\n        prices\n          ? (day) => ([0, 6].includes(weekday(day)) ? \"$120\" : \"$100\")\n          : undefined\n      }\n      renderWeekNumber={\n        kind === \"weeks\"\n          ? (day) => {\n              const end = addDays(day, 6),\n                first = startOfWeek(end.slice(0, 4) + \"-01-01\", 0)\n              return 1 + Math.floor(daysBetween(first, day) / 7)\n            }\n          : undefined\n      }\n    />\n  )\n  return (\n    <DemoFrame width={frameWidth} gap={8}>\n      {rtl && (\n        <V.Select value={locale} onValueChange={localize}>\n          <V.SelectTrigger aria-label=\"Language\">\n            <V.SelectValue />\n          </V.SelectTrigger>\n          <V.SelectContent>\n            {[\n              { label: \"Arabic\", value: \"ar\" },\n              { label: \"English\", value: \"en\" },\n              { label: \"Hebrew\", value: \"he\" },\n            ].map((option) => (\n              <V.SelectItem key={option.value} value={option.value}>\n                {option.label}\n              </V.SelectItem>\n            ))}\n          </V.SelectContent>\n        </V.Select>\n      )}\n      <CalendarFrame\n        card={[\"weeks\", \"prices\", \"booked\"].includes(kind)}\n        width={frameWidth}\n        footer={\n          kind === \"presets\" ? (\n            <View style={{ flexDirection: \"row\", flexWrap: \"wrap\", gap: 8 }}>\n              {[\n                [\"Today\", 0],\n                [\"Tomorrow\", 1],\n                [\"In 3 days\", 3],\n                [\"In a week\", 7],\n                [\"In 2 weeks\", 14],\n              ].map(([label, n]) => (\n                <V.Button\n                  key={n}\n                  size=\"sm\"\n                  variant=\"outline\"\n                  onClick={() => {\n                    const day = addDays(now, Number(n))\n                    browse(day.slice(0, 7))\n                    set(day)\n                  }}\n                >\n                  {String(label)}\n                </V.Button>\n              ))}\n            </View>\n          ) : kind === \"time\" ? (\n            <>\n              <TimeField label=\"Start Time\" initial=\"10:30:00\" clock />\n              <TimeField label=\"End Time\" initial=\"12:30:00\" clock />\n            </>\n          ) : undefined\n        }\n      >\n        {calendar}\n      </CalendarFrame>\n    </DemoFrame>\n  )\n}",
+      "runs": "9a15d2b\n2b4e1b\n1b1a2b\n2b4e1a\n4b2a7c\n4b2a9c\n4b2a9c\n4b2a6c\n4b2a8c\n4b2a8c\n4b2a7c\n4b2a9c\n4b2a5c\n4b\n2b6a4f2a9d3b\n4b5f1a5b5d1b1f2b1f1b\n2b6a7f2a7d1b6d1b6a7b6f3b1a2b\n18b2a8c1b\n14b5d1b1f2b1f2b2a5c1b\n17b2a8c1b\n17b2a8c1b\n16b2a8c1b\n13b12c1b\n13b\n3b\n2b5a2b4f2b3f2b2a8d1b7f2a9f17b\n5b5f2b6f2b2a8d1b\n11b4a10c1a5b5d1b1f2b1f2b2a9f\n6b\n5b6f2b8f2b2a8d1b4c1b\n2b5a2b5f2b8f2b2a8d1b5d8b2a8c7b2a8c2b\n2b6a8f1a6b4a9c1b\n4b4f1a6b4a5c1b\n4b7f1a6b4a8c\n2b6a8f1a8b2a3f1a6b4a10c2a3f1a5b2a3f2a2f\n2b6a11f1a7b\n4b2a3f\n4b1a6b4a9c\n6b2a3f\n6b1a10b3f4a7c\n8b2a3f1a9b1a7b4a8c2a2f2a1f1b\n8b1a6b4a7c\n10b2a3f\n10b2a3f\n2b6a9d1a2b\n5b10f\n6b7d1a9b\n6b5d1a8b2a10f1a6b\n6b5d1a7b\n6b13d1a8b\n6b13d1a2b3e2b2a\n14b\n10b2a8d1b9d13b\n10b2a3d6b3a5b2a10f1a5b\n7b\n6b5d1a8b1a7b2a9f1b\n6b6d1a9b2a8c1a5b1a8b2a7c1b\n6b14d1a9b2a10c2a9c1b\n6b3d1a9b2a6b2a8b4a4c2b\n6b12d1a9b2a2f1a6b4a8c2a2f2a9f1b\n6b13d1a6b4a10c2a8b2a5b2a11c2a7c1b\n6b10d1a6b4a9c1b\n6b11d1a1b\n13b4a8c\n10b1a2b3e2b2a5b2a6b2a9c2a5b2a6b2a8c\n10b2a9f\n7b\n6b9d1a1b\n14b\n10b1a2b3e2b2a3b1f2b1f2b8d1b7d7b2a7c2a6c1b\n10b2a9f\n7b\n6b16d1a1b\n13b4a7c\n10b1a2b3e2b2a2b\n14b6a4f2a7d6b1f2b\n16b6f2a11d5b5d1b1f2b1f2b2a8c2b1f1b\n14b7a2f1a6b5d1b11d13b2a1f1b\n13b\n10b2a9f\n7b\n6b\n3b\n2b6a2b\n5b10f5d1a13b3d1a1b1f2b\n11b2a2b\n9b9f5d1a9b13d1a11b\n11b16f10d1a10c1b\n13b13f3b\n12b15f1b\n11b15f1b\n14b\n23b8c9b4c3b\n23b9c9b4c3b\n23b8c9b4c3b\n14b3d2b6e2b2a2b\n15b13f3d1a15b5d1a15b\n30b\n16b12f1b\n15b\n12b15f1b\n10b8f1b\n8b\n7b13f\n8b4d1a2b7c2b8c2b8c2b8d7b\n8b5d1a12b\n8b6d1a1b\n15b4a10c1a2b\n13b5f5d1a18b5c12b6c7b1f4b\n16b\n17b7c2b1f2b\n17b10c2b1f2b\n17b11c2b1f2b\n17b11c2b1f2b\n17b12c2b2f2b\n16b3d3b5e2b1e3b2a2b\n17b8f\n18b3d1a3b\n18b4d1a4c\n18b7d1a9c\n18b7d1a4b2a2b\n20b6a4f2a7d6b6d4b\n20b6d5b5d1b1f2b1f2b\n20b3d5b\n20b\n17b\n19b6d8b\n18b8f1b\n17b\n14b4f1b\n12b1a6b4a7c1a2b\n14b\n15b10f5d1a13c7d1a11c5d3b\n15b10f5d1a11c7d1a11c5d3b\n15b\n12b2a9f\n9b\n7b\n18b\n8b13f1b\n6b9f1b\n3b\n1b"
     },
     "date-examples.tsx/Range": {
       "code": "type Range = readonly [string, string?]",
@@ -6087,7 +6100,7 @@
       "code": "function times(value: string) {\n  return /^([01]\\d|2[0-3]):[0-5]\\d(:[0-5]\\d)?$/.test(value)\n}",
       "runs": "9a5d1b5e2a6f3b\n2b7a1c1a1i6f1a1i5f2i7f2i7f1i2a1c1b4d7b\n1b"
     },
-    "imports-32": {
+    "imports-33": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { addDays, daysBetween, startOfWeek, todayDate, weekday } from \"@ui-sdk/core/date\";\nimport { Platform, View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a59b5a19c1b\n6a20b5a14c1b\n6a11b5a20c1b\n6a15b5a10c1b"
     },
@@ -6107,7 +6120,7 @@
       "code": "function MonthPair({\n  start,\n  change,\n}: {\n  start: Range\n  change: (value: Range) => void\n}) {\n  const [month, browse] = useState(start[0].slice(0, 7))\n  const { width } = useWindowDimensions()\n  const double = Platform.OS === \"macos\" && width >= 840\n  return (\n    <View style={{ flexDirection: double ? \"row\" : \"column\", gap: 16 }}>\n      {Array.from({ length: 2 }, (_, i) => (\n        <View key={i} style={{ ...(double && { flex: 1 }) }}>\n          <V.Calendar\n            daySize={32}\n            panelPosition={i === 0 ? \"first\" : \"last\"}\n            locale=\"en-US\"\n            range={start}\n            month={addMonths(month + \"-01\", i).slice(0, 7)}\n            onMonthChange={(next) =>\n              browse(addMonths(next + \"-01\", -i).slice(0, 7))\n            }\n            onValueChange={(day) => change(nextRange(start, day))}\n          />\n        </View>\n      ))}\n    </View>\n  )\n}",
       "runs": "9a9d2b\n2b5e1b\n2b6e1b\n1b1a2b\n2b5e2a5d\n2b6d1a2b5e2a5d2b3a4f\n4b\n2b5a2b5f2b6f2b2a8d7b1f2b5d1b1f2b1f2b\n2b5a3b5f3b2a19d2b\n2b6a7f1a10b3f4a8c2a7b3a3f\n2b6a2b\n5b5f5d1a25b2a6c2a8c7b2f4b\n13b4d11b1f5b1e2b1e2b2a2b\n9b5f3d1a4b5d1a3b3a8b2a9b1f7b\n11b10f\n12b7d1a1b2f1b\n12b13d1a3b4a2f2a8c2a6c1b\n12b6d1a7c\n12b5d1a7b\n12b5d1a1b9d7b2a5c5b5d1b1f2b1f2b\n12b13d1a2b4e2b2a\n14b6d1b9d6b2a5c2b1a3b5d1b1f2b1f2b\n13b\n12b13d1a2b3e2b3a6d1b9d14b\n12b\n10b4f1b\n9b\n6b4f1b\n3b\n1b"
     },
-    "imports-33": {
+    "imports-34": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { addDays, addMonths, todayDate } from \"@ui-sdk/core/date\";\nimport { Platform, useWindowDimensions, View } from \"react-native\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a35b5a19c1b\n6a41b5a14c1b\n6a15b5a10c1b"
     },
@@ -6147,7 +6160,7 @@
       "code": "function Picker({\n  kind,\n}: {\n  kind: \"basic\" | \"dob\" | \"range\" | \"time\" | \"input\" | \"natural\"\n}) {\n  const now = todayDate(),\n    start = now.slice(0, 4) + \"-01-20\",\n    natural = kind === \"natural\",\n    editable = natural || kind === \"input\",\n    isRange = kind === \"range\"\n  const label = {\n    basic: \"Date\",\n    dob: \"Date of birth\",\n    range: \"Date Picker Range\",\n    time: \"Date\",\n    input: \"Subscription Date\",\n    natural: \"Schedule Date\",\n  }[kind]\n  const dateLabel = (day: string) =>\n    formatDate(day, \"en-US\", { year: \"numeric\", month: \"long\", day: \"2-digit\" })\n  const [date, choose] = useState<string | undefined>(\n    editable ? (natural ? addDays(now, 2) : \"2025-06-01\") : undefined\n  )\n  const [entry, setEntry] = useState(\n    natural ? \"In 2 days\" : date ? dateLabel(date) : \"\"\n  )\n  const [range, setRange] = useState<Range>([start, addDays(start, 20)]),\n    [open, show] = useState(false)\n  const anchor = useRef<View>(null),\n    { width } = useWindowDimensions()\n  function edit(text: string) {\n    setEntry(text)\n    const next = natural\n      ? toISODate(naturalDate(text))\n      : parseDate(text, \"en-US\")\n    if (next) choose(next)\n  }\n  function select(day: string) {\n    choose(day)\n    setEntry(dateLabel(day))\n    show(false)\n  }\n  const [first, last] = range\n  const labelButton = isRange\n    ? last && last !== first\n      ? formatDate(\n          first,\n          \"en-US\",\n          first.slice(0, 4) === last.slice(0, 4)\n            ? { month: \"short\", day: \"numeric\" }\n            : { dateStyle: \"medium\" }\n        ) +\n        \" – \" +\n        formatDate(last, \"en-US\", { dateStyle: \"medium\" })\n      : formatDate(first, \"en-US\", { dateStyle: \"medium\" })\n    : date\n      ? formatDate(date, \"en-US\", {\n          dateStyle: kind === \"dob\" ? \"short\" : \"long\",\n        })\n      : kind === \"dob\" || kind === \"time\"\n        ? \"Select date\"\n        : \"Pick a date\"\n  return (\n    <DemoFrame\n      width={\n        editable\n          ? natural\n            ? 320\n            : 192\n          : isRange\n            ? 240\n            : kind === \"time\"\n              ? 320\n              : 176\n      }\n    >\n      <View\n        style={{ flexDirection: kind === \"time\" ? \"row\" : \"column\", gap: 12 }}\n      >\n        <View style={{ flexGrow: kind === \"time\" ? 1 : 0, flexShrink: 1 }}>\n          <V.Field>\n            <V.FieldLabel>{label}</V.FieldLabel>\n            {editable ? (\n              <V.InputGroup\n                hideLabel\n                label={label}\n                value={entry}\n                onChangeText={edit}\n                placeholder={\n                  natural ? \"Tomorrow or next week\" : \"June 01, 2025\"\n                }\n                onKeyPress={(e) => {\n                  if (e.nativeEvent.key === \"ArrowDown\") show(true)\n                }}\n                end={\n                  <V.Action\n                    ref={anchor}\n                    accessibilityLabel=\"Select date\"\n                    accessibilityState={{ expanded: open }}\n                    onPress={() => show(true)}\n                    style={{\n                      paddingHorizontal: 2,\n                      paddingVertical: 0,\n                      minHeight: 26,\n                    }}\n                  >\n                    <DemoIcon name=\"Calendar\" muted />\n                  </V.Action>\n                }\n              />\n            ) : (\n              <V.Button\n                ref={anchor}\n                variant=\"outline\"\n                accessibilityState={{ expanded: open }}\n                labelStyle={{ fontWeight: \"400\" }}\n                onClick={() => show(true)}\n                style={{\n                  width: \"100%\",\n                  justifyContent:\n                    kind === \"time\" ? \"space-between\" : \"flex-start\",\n                }}\n              >\n                {isRange && <V.Icon name=\"calendar\" />}\n                {labelButton}\n                {kind === \"time\" ? (\n                  <V.Icon name=\"caret-down\" size={14} />\n                ) : undefined}\n              </V.Button>\n            )}\n            {natural && date && (\n              <Hint>Your post will be published on {dateLabel(date)}.</Hint>\n            )}\n          </V.Field>\n        </View>\n        {kind === \"time\" && (\n          <View style={{ width: 128 }}>\n            <TimeField label=\"Time\" initial=\"10:30:00\" />\n          </View>\n        )}\n      </View>\n      {open && (\n        <V.Overlay\n          anchor={anchor}\n          align={editable ? \"end\" : \"start\"}\n          returnFocus={anchor}\n          trapFocus\n          preferredWidth={\n            Platform.OS === \"macos\"\n              ? isRange && width >= 840\n                ? 490\n                : 250\n              : 304\n          }\n          onDismiss={() => show(false)}\n        >\n          <View style={{ padding: 12 }}>\n            {isRange ? (\n              <MonthPair start={range} change={setRange} />\n            ) : (\n              <V.Calendar\n                autoFocus\n                daySize={32}\n                value={date}\n                onValueChange={select}\n                captionLayout={\n                  kind === \"dob\" || kind === \"time\" || natural\n                    ? \"dropdown\"\n                    : \"label\"\n                }\n                min={\n                  kind === \"dob\"\n                    ? Number(now.slice(0, 4)) - 100 + \"-01-01\"\n                    : undefined\n                }\n                max={kind === \"dob\" ? now : undefined}\n              />\n            )}\n            {Platform.OS !== \"macos\" && (\n              <V.Button onClick={() => show(false)}>Close</V.Button>\n            )}\n          </View>\n        </V.Overlay>\n      )}\n    </DemoFrame>\n  )\n}",
       "runs": "9a6d2b\n2b4e1b\n1b1a2b\n2b4e2a8c2a6c2a8c2a7c2a8c2a9c\n4b\n2b6a4f2a9d3b\n4b6f1a5b5d1b1f2b1f2b2a8c1b\n4b8f1a6b4a9c1b\n4b9f1a9b2a6b4a7c1b\n4b8f1a6b4a7c\n2b6a6f1a2b\n11b6c1b\n9b15c1b\n11b19c1b\n10b6c1b\n11b19c1b\n13b15c1b\n9b\n2b6a10d1a2b3e2a6f2b2a\n4b10d6b7c10b9c9b6c7b9c3b\n2b5a2b4f2b6f2b2a8d1b7f2a9f2b\n13b1a10b2a7d6b1f2b2a12c2b2a9f\n3b\n2b5a2b5f2b8f2b2a8d1b\n12b2a12c1a6b2a9d7b2a2c\n3b\n2b5a2b5f2b8f2b2a8d1b5d10b7d8b2f4b\n5b4f2b4f2b2a8d1b5f1b\n2b6a7f2a6d1b4d2b4f2b\n6b5f3b2a19d2b\n2b9a4d1b4e2a6f3b\n4b8d6b\n4b6a5f1a8b\n6b2a9d1b11d7b\n6b2a9d7b7c1b\n4b2a8b6d6b\n3b\n2b9a6d1b3e2a6f3b\n4b6d5b\n4b8d1b9d6b\n4b4d1b5f1b\n3b\n2b5a2b5f2b4f2b1a6b\n2b6a12f1a8b\n4b1a6b2a6b3a6b\n6b2a10d1b\n16b\n10b7c1b\n16b5d1b1f2b1f2b3a6b5d1b1f2b1f1b\n12b1a10b7c7b9c2b\n12b1a14b8c2b\n10b1a\n8b6c1a\n8b10d7b7c15b8c3b\n6b2a10d8b7c15b8c3b\n4b1a5b\n6b2a10d7b7c3b\n26b4a6c2a8c2a6c1b\n10b\n6b1a6b4a6c2a6b4a6c\n8b2a13c\n8b2a13c\n2b6a2b\n5b9f\n6b5d1a1b\n16b\n10b1a8b\n12b2a3f\n12b2a3f\n10b1a8b\n12b2a3f\n12b1a6b4a6c\n14b2a3f\n14b2a3f\n7b\n5b\n7b4f\n8b5d1a23b4a7c2a6c2a8c7b2f3b\n7b\n9b5f5d1a18b4a7c2a2f2a1f14b1f4b\n11b7f1b\n13b12f10b12f1b\n22b1a2b\n15b12f\n16b9d\n16b5d1a7b\n16b5d1a7b\n16b12d1a6b\n16b11d1a1b\n26b2a24c2a15c\n17b\n16b10d1a2b1e2b2a2b\n18b2a20b4a11c2b4d1b4f1b\n18b\n16b3d1a1b\n19b8f\n20b3d1a8b\n20b18d1a13c\n20b18d1a20b\n20b7d1a4b3a4d1b4f2b\n20b5d1a2b\n41b1f1b\n39b1f1b\n33b2f1b\n22b\n19b\n21b9f4d1a11c5d3b\n20b8f1b\n17b\n16b\n14b1a2b\n15b8f\n16b3d1a8b\n16b7d1a9c\n16b18d1a20b\n16b10d1a15b5c3b\n16b7d1a4b3a4d1b4f2b\n16b5d1a2b\n25b6c1b\n33b\n25b4a7c2a16c2a12c1b\n18b\n15b\n25b2a2b7f4d1a10c4b\n29b\n22b4a7c1a2b\n19b7f4d1a13c4d1a1b2f4b\n18b2a9f1b\n16b8f1b\n14b\n21b2a6b2a2b\n15b4f33b9d10b4f1b\n14b\n12b7f1b\n10b4f1b\n14b4a7c2a2b\n11b5f5d1a10b3f4b\n13b10f5d1a7c7d1a10c3b\n12b4f1b\n10b\n8b4f1b\n12b2a2b\n9b9f\n10b6d1a8b\n10b5d1a10b2a6c2a7c1b\n10b11d1a8b\n10b9d\n10b14d1a1b\n21b3f4a7c\n14b1a9b2a7b3a3f\n16b2a3f\n16b2a3f\n14b2a3f\n11b\n10b9d1a4b3a4d1b5f2b\n9b\n11b5f5d1a12b2f4b\n21b1a2b\n15b10f5d1a8b6d1a13b\n14b1a2b\n15b10f\n16b9d\n16b7d1a1b2f1b\n16b5d1a6b\n16b13d1a8b\n16b13d1a1b\n23b4a6c2a6b4a7c2a8b\n20b2a10c\n20b2a7c\n17b\n16b3d1a1b\n23b4a5c\n20b2a6d5b5d1b1f2b1f3b2a4f2a8c\n20b2a9f\n17b\n16b3d1a6b4a6c1a5b2a9f1b\n16b\n14b\n22b3f4a8c2a2b\n15b9f7d1a4b3a4d1b5f10b8f1b\n14b\n12b4f1b\n10b9f1b\n8b\n6b9f1b\n3b\n1b"
     },
-    "imports-34": {
+    "imports-35": {
       "code": "import React, { useRef, useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { addDays, addMonths, formatDate, parseDate, todayDate, toISODate } from \"@ui-sdk/core/date\";\nimport { parseDate as naturalDate } from \"chrono-node/en\";\nimport { Platform, useWindowDimensions, View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoFrame, DemoIcon, Hint } from \"./layout\";",
       "runs": "6a29b5a7c1b\n7a2f2a3b5a26c1b\n6a69b5a19c1b\n6a13b2a15b5a16c1b\n6a41b5a14c1b\n6a11b5a20c1b\n6a31b5a10c1b"
     },
@@ -6179,7 +6192,7 @@
       "code": "function Aspect({ ratio, width }: { ratio: number; width: number }) {\n  const dark = V.usePalette() === colors.dark\n  return (\n    <DemoFrame width={width}>\n      <V.AspectRatio\n        ratio={ratio}\n        style={{ borderRadius: radii.lg, backgroundColor: \"#000\" }}\n      >\n        <Image\n          source={require(\"./assets/aspect.jpg\")}\n          accessibilityLabel=\"Photo\"\n          resizeMode=\"cover\"\n          style={{ width: \"100%\", height: \"100%\", opacity: dark ? 0.2 : 1 }}\n        />\n      </V.AspectRatio>\n    </DemoFrame>\n  )\n}",
       "runs": "9a6d3b5e2b5e2b1a3b5e2a6f2b5e2a6f5b\n2b6a5f2a1f1b10d3b3a12b\n2b6a2b\n5b10f5d1a8b\n7b13f\n8b5d1a7b\n8b5d1a44b6c3b\n7b\n9b5f\n10b6d1a1b7d1b21c2b\n10b18d1a7c\n10b10d1a7c\n10b5d1a10b6c10b6c16b2a4f2a1f3b\n10b\n8b13f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-35": {
+    "imports-36": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { colors, radii } from \"@jackkkonggg/vega-tokens\";\nimport { Image } from \"react-native\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a19b5a26c1b\n6a11b5a14c1b\n6a15b5a10c1b"
     },
@@ -6207,7 +6220,7 @@
       "code": "function AvatarBadge({ plus = false }: { plus?: boolean }) {\n  const p = V.usePalette()\n  return (\n    <View>\n      <Portrait id={plus ? \"pranathip\" : \"shadcnColor\"} />\n      <View\n        style={{\n          position: \"absolute\",\n          bottom: -1,\n          right: -1,\n          width: 14,\n          height: 14,\n          borderWidth: 2,\n          borderColor: p.background,\n          borderRadius: 7,\n          alignItems: \"center\",\n          justifyContent: \"center\",\n          backgroundColor: plus\n            ? p.primary\n            : p === colors.dark\n              ? \"#166534\"\n              : \"#16a34a\",\n        }}\n      >\n        {plus && (\n          <DemoIcon name=\"Plus\" size={9} color={p[\"primary-foreground\"]} />\n        )}\n      </View>\n    </View>\n  )\n}",
       "runs": "9a11d3b5e2a5f2b1a3b4e3a7f5b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b4f1b\n7b9f2d1a6b2a12c2a13c4b\n7b4f\n8b5d1a2b\n20b10c1b\n18b1a1f1b\n17b1a1f1b\n17b2f1b\n18b2f1b\n23b1f1b\n36b\n24b1f1b\n22b8c1b\n26b8c1b\n31b\n12b1a10b\n12b1a3b3a12b\n14b2a9c\n14b2a9c1b\n10b\n7b\n14b2a2b\n11b9f4d1a7c4d1a1b1f2b5d1a3b20c5b\n10b\n8b4f1b\n6b4f1b\n3b\n1b"
     },
-    "imports-36": {
+    "imports-37": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { colors } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { DemoIcon } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a12b5a26c1b\n6a10b5a14c1b\n6a14b5a10c1b"
     },
@@ -6223,7 +6236,7 @@
       "code": "function AvatarGroup({ count }: { count?: boolean | \"icon\" }) {\n  const p = V.usePalette()\n  return (\n    <DemoRow gap={0}>\n      {(\n        [\n          \"shadcn\",\n          \"maxleiter\",\n          \"evilrabbit\",\n          ...(count ? [\"count\" as const] : []),\n        ] as const\n      ).map((id, i) => (\n        <View\n          key={id}\n          style={{\n            marginLeft: i ? -10 : 0,\n            width: 36,\n            height: 36,\n            borderWidth: 2,\n            borderColor: p.background,\n            borderRadius: 18,\n            alignItems: \"center\",\n            justifyContent: \"center\",\n            backgroundColor: p.muted,\n          }}\n        >\n          {id === \"count\" ? (\n            count === \"icon\" ? (\n              <DemoIcon name=\"Plus\" />\n            ) : (\n              <V.Text type=\"caption\">+3</V.Text>\n            )\n          ) : (\n            <Portrait id={id} />\n          )}\n        </View>\n      ))}\n    </DemoRow>\n  )\n}",
       "runs": "9a11d3b5e2b1a3b5e3a8f2a6c5b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b8f3d1a1b1f2b\n8b\n9b\n10b8c1b\n10b11c1b\n10b12c1b\n10b3a7b1a2b8c8a2b1a5b\n10b8a\n8b3d2b2e2b1e2b2a2b\n9b4f\n10b3d1a4b\n10b5d1a2b\n26b3a3f2a1f1b\n19b2f1b\n20b2f1b\n25b1f1b\n38b\n26b2f1b\n24b8c1b\n28b8c1b\n37b\n12b\n9b\n14b4a8c1a2b\n18b4a7c1a2b\n15b9f4d1a6c3b\n14b1a2b\n15b7f4d1a9c5b6f1b\n13b\n12b1a2b\n13b9f2d1a7b\n12b\n10b4f1b\n9b\n6b7f1b\n3b\n1b"
     },
-    "imports-37": {
+    "imports-38": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoIcon, DemoRow } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a23b5a10c1b"
     },
@@ -6251,7 +6264,7 @@
       "code": "export const Example = AvatarMenu",
       "runs": "13a8f1a11b"
     },
-    "imports-38": {
+    "imports-39": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoRow } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a13b5a10c1b"
     },
@@ -6267,7 +6280,7 @@
       "code": "function SkeletonCard() {\n  const p = V.usePalette()\n  return (\n    <DemoFrame width={320}>\n      <V.Card style={{ padding: 24, gap: 24 }}>\n        <View style={{ gap: 6 }}>\n          <V.Skeleton width=\"66.67%\" />\n          <V.Skeleton width=\"50%\" />\n        </View>\n        <V.AspectRatio\n          style={{ borderRadius: radii.sm, backgroundColor: p.muted }}\n        />\n      </V.Card>\n    </DemoFrame>\n  )\n}",
       "runs": "9a12d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b10f5d1a1b3f2b\n7b7f5d1a12b2f7b2f4b\n9b5f5d1a8b1f4b\n11b11f5d1a8c3b\n11b11f5d1a5c3b\n10b4f1b\n9b13f\n10b5d1a54b\n10b\n8b6f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-39": {
+    "imports-40": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b\n6a15b5a10c1b"
     },
@@ -6279,7 +6292,7 @@
       "code": "function SkeletonForm() {\n  return (\n    <DemoFrame width={320} gap={28}>\n      {[80, 96].map((w) => (\n        <View key={w} style={{ gap: 12 }}>\n          <V.Skeleton width={w} />\n          <V.Skeleton height={32} />\n        </View>\n      ))}\n      <V.Skeleton width={96} height={32} />\n    </DemoFrame>\n  )\n}",
       "runs": "9a12d4b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n8b2f2b2f2b3d2b1e2b2a2b\n9b5f3d1a4b5d1a8b2f4b\n11b11f5d1a6b\n11b11f6d1a1b2f4b\n10b4f1b\n9b\n7b11f5d1a1b2f2b6d1a1b2f4b\n6b9f1b\n3b\n1b"
     },
-    "imports-40": {
+    "imports-41": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a15b5a10c1b"
     },
@@ -6299,7 +6312,7 @@
       "code": "function ProgressLabel() {\n  return (\n    <DemoFrame width={384} gap={8}>\n      <View style={{ flexDirection: \"row\", justifyContent: \"space-between\" }}>\n        <V.Text type=\"label\">Upload progress</V.Text>\n        <Hint>56%</Hint>\n      </View>\n      <V.Progress value={56} aria-label=\"Upload progress\" />\n    </DemoFrame>\n  )\n}",
       "runs": "9a13d4b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b1f2b\n7b5f5d1a18b5c18b15c4b\n9b7f4d1a7c18b6f1b\n9b4f6b4f1b\n8b4f1b\n7b11f5d1a1b2f2b10d1a17c3b\n6b9f1b\n3b\n1b"
     },
-    "imports-41": {
+    "imports-42": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a21b5a10c1b"
     },
@@ -6315,7 +6328,7 @@
       "code": "export const Example = ControlledProgress",
       "runs": "13a8f1a19b"
     },
-    "imports-42": {
+    "imports-43": {
       "code": "import React, { Fragment } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoRow } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a13b5a10c1b"
     },
@@ -6327,7 +6340,7 @@
       "code": "function SeparatorMenu() {\n  const wide = useWindowDimensions().width >= 768\n  const items = [\n    [\"Settings\", \"Manage preferences\"],\n    [\"Account\", \"Profile & security\"],\n    [\"Help\", \"Support & docs\"],\n  ]\n  return (\n    <DemoRow gap={wide ? 16 : 8}>\n      {items.slice(0, wide ? 3 : 2).map(([name, detail], i) => (\n        <Fragment key={name}>\n          {i > 0 && <V.Separator orientation=\"vertical\" />}\n          <View style={{ gap: 4 }}>\n            <V.Text type=\"label\">{name}</V.Text>\n            <Hint>{detail}</Hint>\n          </View>\n        </Fragment>\n      ))}\n    </DemoRow>\n  )\n}",
       "runs": "9a13d4b\n2b6a5f2a19d9b3a3f\n2b6a6f1a2b\n5b10c2b20c2b\n5b9c2b20c2b\n5b6c2b16c2b\n3b\n2b6a2b\n5b8f3d1a6b2a3f2a1f2b\n13b5d1b1f7b2a2f2a1f2b3d3b4e2b6e3b1e2b2a2b\n9b9f3d1a7b\n13b2a2f2a2b12f11d1a10c4b\n11b5f5d1a8b1f4b\n13b7f4d1a7c9b6f1b\n13b4f11b4f1b\n12b4f1b\n10b8f1b\n9b\n6b7f1b\n3b\n1b"
     },
-    "imports-43": {
+    "imports-44": {
       "code": "import React, { Fragment } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { useWindowDimensions, View } from \"react-native\";\nimport { DemoRow, Hint } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a31b5a14c1b\n6a19b5a10c1b"
     },
@@ -6339,7 +6352,7 @@
       "code": "function SeparatorList() {\n  return (\n    <DemoFrame width={384} gap={8}>\n      {[1, 2, 3].map((i) => (\n        <Fragment key={i}>\n          {i > 1 && <V.Separator />}\n          <View\n            style={{ flexDirection: \"row\", justifyContent: \"space-between\" }}\n          >\n            <V.Text type=\"body-sm\">Item {i}</V.Text>\n            <Hint>Value {i}</Hint>\n          </View>\n        </Fragment>\n      ))}\n    </DemoFrame>\n  )\n}",
       "runs": "9a13d4b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b1f2b\n8b1f2b1f2b1f2b3d2b1e2b2a2b\n9b9f3d1a4b\n13b2a2f2a2b11f4b\n11b4f\n12b5d1a18b5c18b15c3b\n11b\n13b7f4d1a9c11b6f1b\n13b4f12b4f1b\n12b4f1b\n10b8f1b\n9b\n6b9f1b\n3b\n1b"
     },
-    "imports-44": {
+    "imports-45": {
       "code": "import React, { Fragment } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a21b5a10c1b"
     },
@@ -6351,7 +6364,7 @@
       "code": "function TypeScale({\n  text,\n  size,\n  weight = \"400\",\n  muted = false,\n  line,\n  heading = false,\n}: {\n  text: string\n  size: number\n  weight?: TextStyle[\"fontWeight\"]\n  muted?: boolean\n  line?: number\n  heading?: boolean\n}) {\n  const p = V.usePalette()\n  const style: TextStyle = {\n    fontSize: size,\n    fontWeight: weight,\n    lineHeight: line ?? Math.round(size * 1.5),\n    color: muted ? p[\"muted-foreground\"] : p.foreground,\n  }\n  if (heading) {\n    style.letterSpacing = -size * 0.025\n    if (size === 36) {\n      style.textAlign = \"center\"\n      style.maxWidth = 400\n    }\n  }\n  return (\n    <V.Text accessibilityRole={heading ? \"header\" : \"text\"} style={style}>\n      {text}\n    </V.Text>\n  )\n}",
       "runs": "9a9d2b\n2b4e1b\n2b4e1b\n2b7e2a5c1b\n2b6e2a5f1b\n2b4e1b\n2b8e2a5f1b\n1b1a2b\n2b4e2a6f\n2b4e2a6f\n2b6e3a9d1b12c1b\n2b5e3a7f\n2b4e3a6f\n2b7e3a7f\n4b\n2b6a2f2a1f1b10d2b\n2b6a5f2a10d1a2b\n19b\n23b\n21b2a6b5d6b2a3f2b\n17b1a3b18c2b1a14b\n3b\n2b2a12b\n24b3a5b2a5f\n4b2a7b4a2f3b\n22b2a8c\n21b2a3f\n5b\n3b\n2b6a2b\n5b7f17d1a9b2a9c2a6c2b5d1a8b\n12b\n6b6f1b\n3b\n1b"
     },
-    "imports-45": {
+    "imports-46": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { type TextStyle } from \"react-native\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a3b4a13b5a14c1b"
     },
@@ -6363,7 +6376,7 @@
       "code": "function TypographyTwo() {\n  const p = V.usePalette()\n  return (\n    <View\n      style={{\n        alignSelf: \"center\",\n        borderBottomWidth: 1,\n        borderColor: p.border,\n        paddingBottom: 8,\n      }}\n    >\n      <TypeScale\n        heading\n        text=\"The People of the Kingdom\"\n        size={30}\n        line={36}\n        weight=\"600\"\n      />\n    </View>\n  )\n}",
       "runs": "9a13d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b4f\n6b5d1a2b\n19b8c1b\n27b1f1b\n30b\n23b1f1b\n8b\n5b\n7b9f\n8b7d\n8b4d1a27c\n8b4d1a1b2f1b\n8b4d1a1b2f1b\n8b6d1a5c\n8b\n6b4f1b\n3b\n1b"
     },
-    "imports-46": {
+    "imports-47": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View, type TextStyle } from \"react-native\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a9b4a13b5a14c1b"
     },
@@ -6407,7 +6420,7 @@
       "code": "function InlineCode() {\n  const p = V.usePalette()\n  return (\n    <View\n      style={{\n        backgroundColor: p.muted,\n        borderRadius: radii.sm,\n        paddingVertical: 3,\n        paddingHorizontal: 5,\n      }}\n    >\n      <V.Text type=\"metadata\" style={{ fontSize: 14, fontWeight: \"600\" }}>\n        @radix-ui/react-alert-dialog\n      </V.Text>\n    </View>\n  )\n}",
       "runs": "9a10d4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b4f\n6b5d1a2b\n33b\n31b\n25b1f1b\n27b1f1b\n8b\n5b\n7b7f4d1a11c5d1a13b2f14b5c4b\n36b\n8b6f1b\n6b4f1b\n3b\n1b"
     },
-    "imports-47": {
+    "imports-48": {
       "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { radii } from \"@jackkkonggg/vega-tokens\";\nimport { View } from \"react-native\";",
       "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a11b5a26c1b\n6a10b5a14c1b"
     },
@@ -6439,7 +6452,7 @@
       "code": "function FieldBox({\n  label,\n  description,\n  before = false,\n  invalid = false,\n  required = false,\n  badge,\n  children,\n}: {\n  label: string\n  description?: string\n  before?: boolean\n  invalid?: boolean\n  required?: boolean\n  badge?: string\n  children: React.ReactNode\n}) {\n  const p = V.usePalette()\n  return (\n    <V.Field data-invalid={invalid}>\n      <View\n        style={{\n          flexDirection: \"row\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n        }}\n      >\n        <V.FieldLabel>\n          {label}\n          {required && <V.Text style={{ color: p.destructive }}> *</V.Text>}\n        </V.FieldLabel>\n        {badge && <V.Badge>{badge}</V.Badge>}\n      </View>\n      {before && description && (\n        <V.FieldDescription>{description}</V.FieldDescription>\n      )}\n      {children}\n      {!before && description && (\n        <V.FieldDescription>{description}</V.FieldDescription>\n      )}\n    </V.Field>\n  )\n}",
       "runs": "9a8d2b\n2b5e1b\n2b11e1b\n2b7e2a5f1b\n2b8e2a5f1b\n2b9e2a5f1b\n2b5e1b\n2b8e1b\n1b1a2b\n2b5e2a6f\n2b11e3a6f\n2b6e3a7f\n2b7e3a7f\n2b8e3a7f\n2b5e3a6f\n2b8e2a5d1b9d\n4b\n2b6a2f2a1f1b10d2b\n2b6a2b\n5b8f12d1a10b\n7b4f\n8b5d1a2b\n25b5c1b\n22b8c1b\n26b15c1b\n10b\n7b\n9b12f1b\n17b\n20b2a2b7f5d1a31b6f2b\n10b12f1b\n15b2a2b7f10b7f2b\n8b4f1b\n14b2a13b2a2b\n9b18f16b18f1b\n8b\n16b\n7b1a7b2a13b2a2b\n9b18f16b18f1b\n8b\n6b7f1b\n3b\n1b"
     },
-    "imports-48": {
+    "imports-49": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { colors, radii } from \"@jackkkonggg/vega-tokens\";\nimport { NativeModules, View } from \"react-native\";\nimport { DemoFrame } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a19b5a26c1b\n6a25b5a14c1b\n6a15b5a10c1b"
     },
@@ -6451,7 +6464,7 @@
       "code": "function ResponsiveField() {\n  const [name, set] = useState(\"\"),\n    [submitted, submit] = useState(false),\n    [wide, width] = useState(false)\n  return (\n    <DemoFrame width={512} gap={16}>\n      <View style={{ gap: 4 }}>\n        <V.Text type=\"label\" style={{ fontSize: 16, lineHeight: 24 }}>\n          Profile\n        </V.Text>\n        <Hint>Fill in your profile information.</Hint>\n      </View>\n      <View\n        onLayout={(e) => width(e.nativeEvent.layout.width >= 448)}\n        style={{ gap: 16, flexDirection: wide ? \"row\" : \"column\" }}\n      >\n        <View style={{ flex: wide ? 1 : undefined, gap: 4 }}>\n          <V.Text type=\"label\">Name</V.Text>\n          <Hint>Provide your full name for identification</Hint>\n        </View>\n        <View style={{ width: wide ? 184 : \"100%\" }}>\n          <V.Field>\n            <V.Input\n              aria-label=\"Name\"\n              placeholder=\"Evil Rabbit\"\n              value={name}\n              onValueChange={set}\n            />\n            <V.FieldError>\n              {submitted && !name.trim()\n                ? \"Please fill in this field.\"\n                : undefined}\n            </V.FieldError>\n          </V.Field>\n        </View>\n      </View>\n      <DemoRow style={{ justifyContent: \"flex-start\" }}>\n        <V.Button variant=\"default\" onClick={() => submit(true)}>\n          Submit\n        </V.Button>\n        <V.Button\n          variant=\"outline\"\n          onClick={() => {\n            set(\"\")\n            submit(false)\n          }}\n        >\n          Cancel\n        </V.Button>\n      </DemoRow>\n    </DemoFrame>\n  )\n}",
       "runs": "9a15d4b\n2b5a2b4f2b3f2b2a8d1b2c2b\n5b9f2b6f2b2a8d1b5f2b\n5b4f2b5f2b2a8d1b5f1b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b5f5d1a8b1f4b\n9b7f4d1a8c5d1a13b2f14b2f4b\n17b\n10b6f1b\n9b4f36b4f1b\n8b4f1b\n7b4f\n8b8d1a2b1e2b3a5d28b3a3f2b\n8b5d1a8b2f22b2a6c2a8c3b\n7b\n9b5f5d1a14b2a2f2a9f7b1f4b\n11b7f4d1a7c7b6f1b\n11b4f44b4f1b\n10b4f1b\n9b5f5d1a15b2a4f2a6c4b\n11b7f1b\n13b7f\n14b10d1a6c\n14b11d1a13c\n14b5d1a6b\n14b13d1a5b\n14b\n13b12f1b\n25b4a5b4d2b\n16b2a28c\n16b2a9f1b\n14b12f1b\n12b7f1b\n10b4f1b\n8b4f1b\n7b8f5d1a19b12c4b\n9b9f7d1a10c7d1a4b3a6d1b4f3b\n16b\n10b8f1b\n9b8f\n10b7d1a9c\n10b7d1a4b2a2b\n12b3d1b2c1b\n12b6d1b5f1b\n12b\n9b\n16b\n10b8f1b\n8b7f1b\n6b9f1b\n3b\n1b"
     },
-    "imports-49": {
+    "imports-50": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { DemoFrame, DemoRow, Hint } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a30b5a10c1b"
     },
@@ -6467,7 +6480,7 @@
       "code": "function Check({\n  start = false,\n  label,\n  description,\n  \"aria-invalid\": invalid,\n  ...props\n}: Omit<\n  React.ComponentProps<typeof V.Checkbox>,\n  \"checked\" | \"onCheckedChange\"\n> & { start?: boolean; label: string; description?: string }) {\n  const [checked, set] = useState(start)\n  return (\n    <V.Field orientation=\"horizontal\" data-invalid={invalid}>\n      <V.Checkbox {...props} checked={checked} onCheckedChange={set} />\n      {description ? (\n        <V.FieldContent>\n          <V.FieldLabel>{label}</V.FieldLabel>\n          <V.FieldDescription>{description}</V.FieldDescription>\n        </V.FieldContent>\n      ) : (\n        <V.FieldLabel>{label}</V.FieldLabel>\n      )}\n    </V.Field>\n  )\n}",
       "runs": "9a5d2b\n2b6e2a5f1b\n2b5e1b\n2b11e1b\n2b14c2b7e1b\n2b3a5e\n1b2a4d1b\n2b5d1b14d1b7a1f11b\n2b10c2a17c\n2b1a3b5e3a7f2b5e2a6f2b11e3a6f5b\n2b5a2b7f2b3f2b2a8d7b\n2b6a2b\n5b8f11d1a13c12d1a10b\n7b10f2b3a7b7d1a10b15d1a8b\n19b1a2b\n9b14f1b\n11b12f10b12f1b\n11b18f16b18f1b\n10b14f1b\n8b1a2b\n9b12f10b12f1b\n8b\n6b7f1b\n3b\n1b"
     },
-    "imports-50": {
+    "imports-51": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { View } from \"react-native\";\nimport { useArticleTop } from \"../example-viewport\";\nimport { DemoFrame, Hint } from \"./layout\";",
       "runs": "6a21b5a7c1b\n7a2f2a3b5a26c1b\n6a10b5a14c1b\n6a19b5a21c1b\n6a21b5a10c1b"
     },
@@ -6475,7 +6488,7 @@
       "code": "export const Example = NotificationFields",
       "runs": "13a8f1a19b"
     },
-    "imports-51": {
+    "imports-52": {
       "code": "import React from \"react\";\nimport { PaymentFields } from \"./forms\";",
       "runs": "6a7b5a7c1b\n6a19b5a9c1b"
     },
@@ -6512,8 +6525,8 @@
       "runs": "13a8f1a17b"
     },
     "field-examples.tsx/InputForm": {
-      "code": "function InputForm() {\n  const [country, choose] = useState(\"us\"),\n    [name, setName] = useState(\"\"),\n    [required, markRequired] = useState(false)\n  return (\n    <DemoFrame width={384} gap={20}>\n      <ExampleField\n        label=\"Name\"\n        placeholder=\"Evil Rabbit\"\n        invalid={required && !name.trim()}\n        input={{ value: name, onValueChange: setName }}\n      />\n      <ExampleField\n        label=\"Email\"\n        placeholder=\"john@example.com\"\n        description=\"We'll never share your email with anyone.\"\n        input={{ keyboardType: \"email-address\" }}\n      />\n      <View style={{ flexDirection: \"row\", gap: 16 }}>\n        <View style={{ flex: 1 }}>\n          <ExampleField\n            label=\"Phone\"\n            placeholder=\"+1 (555) 123-4567\"\n            input={{ keyboardType: \"phone-pad\" }}\n          />\n        </View>\n        <View style={{ flex: 1 }}>\n          <V.Select\n            label=\"Country\"\n            value={country}\n            onValueChange={choose}\n            options={[\n              { label: \"United States\", value: \"us\" },\n              { label: \"United Kingdom\", value: \"uk\" },\n              { label: \"Canada\", value: \"ca\" },\n            ]}\n          />\n        </View>\n      </View>\n      <ExampleField label=\"Address\" placeholder=\"123 Main St\" />\n      <DemoRow style={{ justifyContent: \"flex-start\" }}>\n        <V.Button variant=\"outline\">Cancel</V.Button>\n        <V.Button variant=\"default\" onClick={() => markRequired(true)}>\n          Submit\n        </V.Button>\n      </DemoRow>\n    </DemoFrame>\n  )\n}",
-      "runs": "9a9d4b\n2b5a2b7f2b6f2b2a8d1b4c2b\n5b4f2b7f2b2a8d1b2c2b\n5b8f2b12f2b2a8d1b5f1b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b12f\n8b5d1a6c\n8b11d1a13c\n8b7d1a10b4a5b4d3b\n8b5d1a41b\n8b\n7b12f\n8b5d1a7c\n8b11d1a18c\n8b11d1a43c\n8b5d1a17b15c3b\n8b\n7b5f5d1a18b5c7b2f4b\n9b5f5d1a9b1f4b\n11b12f\n12b5d1a7c\n12b11d1a19c\n12b5d1a17b11c3b\n12b\n10b4f1b\n9b5f5d1a9b1f4b\n11b8f\n12b5d1a9c\n12b5d1a9b\n12b13d1a8b\n12b7d1a2b\n23b15c9b4c3b\n23b16c9b4c3b\n23b8c9b4c3b\n14b\n12b\n10b4f1b\n8b4f1b\n7b13f5d1a10c11d1a13c3b\n7b8f5d1a19b12c4b\n9b9f7d1a9c9b8f1b\n9b9f7d1a10c7d1a4b3a12d1b4f3b\n16b\n10b8f1b\n8b7f1b\n6b9f1b\n3b\n1b"
+      "code": "function InputForm() {\n  const [country, choose] = useState(\"us\"),\n    [name, setName] = useState(\"\"),\n    [required, markRequired] = useState(false)\n  return (\n    <DemoFrame width={384} gap={20}>\n      <ExampleField\n        label=\"Name\"\n        placeholder=\"Evil Rabbit\"\n        invalid={required && !name.trim()}\n        input={{ value: name, onValueChange: setName }}\n      />\n      <ExampleField\n        label=\"Email\"\n        placeholder=\"john@example.com\"\n        description=\"We'll never share your email with anyone.\"\n        input={{ keyboardType: \"email-address\" }}\n      />\n      <View style={{ flexDirection: \"row\", gap: 16 }}>\n        <View style={{ flex: 1 }}>\n          <ExampleField\n            label=\"Phone\"\n            placeholder=\"+1 (555) 123-4567\"\n            input={{ keyboardType: \"phone-pad\" }}\n          />\n        </View>\n        <View style={{ flex: 1 }}>\n          <V.Field>\n            <V.FieldLabel>Country</V.FieldLabel>\n            <V.Select value={country} onValueChange={choose}>\n              <V.SelectTrigger>\n                <V.SelectValue />\n              </V.SelectTrigger>\n              <V.SelectContent>\n                {[\n                  { label: \"United States\", value: \"us\" },\n                  { label: \"United Kingdom\", value: \"uk\" },\n                  { label: \"Canada\", value: \"ca\" },\n                ].map((option) => (\n                  <V.SelectItem key={option.value} value={option.value}>\n                    {option.label}\n                  </V.SelectItem>\n                ))}\n              </V.SelectContent>\n            </V.Select>\n          </V.Field>\n        </View>\n      </View>\n      <ExampleField label=\"Address\" placeholder=\"123 Main St\" />\n      <DemoRow style={{ justifyContent: \"flex-start\" }}>\n        <V.Button variant=\"outline\">Cancel</V.Button>\n        <V.Button variant=\"default\" onClick={() => markRequired(true)}>\n          Submit\n        </V.Button>\n      </DemoRow>\n    </DemoFrame>\n  )\n}",
+      "runs": "9a9d4b\n2b5a2b7f2b6f2b2a8d1b4c2b\n5b4f2b7f2b2a8d1b2c2b\n5b8f2b12f2b2a8d1b5f1b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b12f\n8b5d1a6c\n8b11d1a13c\n8b7d1a10b4a5b4d3b\n8b5d1a41b\n8b\n7b12f\n8b5d1a7c\n8b11d1a18c\n8b11d1a43c\n8b5d1a17b15c3b\n8b\n7b5f5d1a18b5c7b2f4b\n9b5f5d1a9b1f4b\n11b12f\n12b5d1a7c\n12b11d1a19c\n12b5d1a17b11c3b\n12b\n10b4f1b\n9b5f5d1a9b1f4b\n11b7f1b\n13b12f10b12f1b\n13b9f5d1a10b13d1a9b\n15b15f1b\n17b13f3b\n16b15f1b\n15b15f1b\n18b\n27b15c9b4c3b\n27b16c9b4c3b\n27b8c9b4c3b\n18b3d2b6e2b2a2b\n19b13f3d1a15b5d1a15b\n34b\n20b12f1b\n19b\n16b15f1b\n14b8f1b\n12b7f1b\n10b4f1b\n8b4f1b\n7b13f5d1a10c11d1a13c3b\n7b8f5d1a19b12c4b\n9b9f7d1a9c9b8f1b\n9b9f7d1a10c7d1a4b3a12d1b4f3b\n16b\n10b8f1b\n8b7f1b\n6b9f1b\n3b\n1b"
     },
     "field-examples.tsx/input-form": {
       "code": "export const Example = InputForm",
@@ -6606,10 +6619,6 @@
     "field-examples.tsx/RadioOption": {
       "code": "type RadioOption = {\n  value: string\n  label: string\n  description?: string\n  disabled?: boolean\n}",
       "runs": "5a12d1a2b\n2b5e2a6f\n2b5e2a6f\n2b11e3a6f\n2b8e3a7f\n1b"
-    },
-    "imports-52": {
-      "code": "import React from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { DemoFrame, Hint } from \"./layout\";",
-      "runs": "6a7b5a7c1b\n7a2f2a3b5a26c1b\n6a21b5a10c1b"
     },
     "field-examples.tsx/radio-group-description": {
       "code": "export const Example = () => (\n    <Radio\n      label=\"Density\"\n      start=\"comfortable\"\n      options={[\n        {\n          value: \"default\",\n          label: \"Default\",\n          description: \"Standard spacing for most use cases.\",\n        },\n        {\n          value: \"comfortable\",\n          label: \"Comfortable\",\n          description: \"More space between elements.\",\n        },\n        {\n          value: \"compact\",\n          label: \"Compact\",\n          description: \"Minimal spacing for dense layouts.\",\n        },\n      ]}\n    />\n  )",
@@ -6772,8 +6781,8 @@
       "runs": "13a8f1a14b"
     },
     "gallery-button-examples.tsx/CurrencyGroup": {
-      "code": "function CurrencyGroup() {\n  const [currency, setCurrency] = useState(\"$\")\n  return (\n    <DemoFrame width={280}>\n      <View style={{ ...row, gap: 8 }}>\n        <View style={{ ...row, flex: 1 }}>\n          <View style={{ width: 60 }}>\n            <V.Select\n              hideLabel\n              value={currency}\n              label=\"Currency\"\n              options={currencies}\n              onValueChange={setCurrency}\n              displayValue={(option) => option.value}\n              triggerStyle={{ ...left, paddingHorizontal: 10 }}\n              menuWidth={162}\n            />\n          </View>\n          <View style={{ flex: 1, minWidth: 0 }}>\n            <V.Input\n              aria-label=\"Amount\"\n              placeholder=\"10.00\"\n              keyboardType=\"decimal-pad\"\n              style={right}\n            />\n          </View>\n        </View>\n        <V.Action\n          framed\n          accessibilityLabel=\"Send\"\n          style={{\n            width: 38,\n            minHeight: 38,\n            paddingHorizontal: 0,\n            justifyContent: \"center\",\n          }}\n        >\n          <Glyph name=\"ArrowRight\" />\n        </V.Action>\n      </View>\n    </DemoFrame>\n  )\n}",
-      "runs": "9a13d4b\n2b5a2b8f2b11f2b2a8d1b3c1b\n2b6a2b\n5b10f5d1a1b3f2b\n7b5f5d1a3b3a10b1f4b\n9b5f5d1a3b3a11b1f4b\n11b5f5d1a10b2f4b\n13b8f\n14b9d\n14b5d1a10b\n14b5d1a10c\n14b7d1a12b\n14b13d1a13b\n14b12d1a2b6e2b2a14b\n14b12d1a3b3a25b2f3b\n14b9d1a1b3f1b\n14b\n12b4f1b\n11b5f5d1a9b1f12b1f4b\n13b7f\n14b10d1a8c\n14b11d1a7c\n14b12d1a13c\n14b5d1a7b\n14b\n12b4f1b\n10b4f1b\n9b8f\n10b6d\n10b18d1a6c\n10b5d1a2b\n19b2f1b\n23b2f1b\n31b1f1b\n28b8c1b\n12b\n9b\n11b6f4d1a12c3b\n10b8f1b\n8b4f1b\n6b9f1b\n3b\n1b"
+      "code": "function CurrencyGroup() {\n  const [currency, setCurrency] = useState(\"$\")\n  return (\n    <DemoFrame width={280}>\n      <View style={{ ...row, gap: 8 }}>\n        <View style={{ ...row, flex: 1 }}>\n          <View style={{ width: 60 }}>\n            <V.Select value={currency} onValueChange={setCurrency}>\n              <V.SelectTrigger\n                aria-label=\"Currency\"\n                style={{ ...left, paddingHorizontal: 10 }}\n              >\n                <V.SelectValue />\n              </V.SelectTrigger>\n              <V.SelectContent width={162}>\n                {currencies.map((option) => (\n                  <V.SelectItem\n                    key={option.value}\n                    value={option.value}\n                    label={option.value}\n                  >\n                    {option.label}\n                  </V.SelectItem>\n                ))}\n              </V.SelectContent>\n            </V.Select>\n          </View>\n          <View style={{ flex: 1, minWidth: 0 }}>\n            <V.Input\n              aria-label=\"Amount\"\n              placeholder=\"10.00\"\n              keyboardType=\"decimal-pad\"\n              style={right}\n            />\n          </View>\n        </View>\n        <V.Action\n          framed\n          accessibilityLabel=\"Send\"\n          style={{\n            width: 38,\n            minHeight: 38,\n            paddingHorizontal: 0,\n            justifyContent: \"center\",\n          }}\n        >\n          <Glyph name=\"ArrowRight\" />\n        </V.Action>\n      </View>\n    </DemoFrame>\n  )\n}",
+      "runs": "9a13d4b\n2b5a2b8f2b11f2b2a8d1b3c1b\n2b6a2b\n5b10f5d1a1b3f2b\n7b5f5d1a3b3a10b1f4b\n9b5f5d1a3b3a11b1f4b\n11b5f5d1a10b2f4b\n13b9f5d1a11b13d1a14b\n15b15f\n16b10d1a10c\n16b5d1a3b3a25b2f3b\n15b\n17b13f3b\n16b15f1b\n15b16f5d1a1b3f2b\n28b3d2b6e2b2a2b\n19b12f\n20b3d1a14b\n20b5d1a14b\n20b5d1a14b\n19b\n34b\n20b12f1b\n19b\n16b15f1b\n14b8f1b\n12b4f1b\n11b5f5d1a9b1f12b1f4b\n13b7f\n14b10d1a8c\n14b11d1a7c\n14b12d1a13c\n14b5d1a7b\n14b\n12b4f1b\n10b4f1b\n9b8f\n10b6d\n10b18d1a6c\n10b5d1a2b\n19b2f1b\n23b2f1b\n31b1f1b\n28b8c1b\n12b\n9b\n11b6f4d1a12c3b\n10b8f1b\n8b4f1b\n6b9f1b\n3b\n1b"
     },
     "gallery-button-examples.tsx/currencies": {
       "code": "const currencies = [\n  { label: \"$  US Dollar\", value: \"$\" },\n  { label: \"€  Euro\", value: \"€\" },\n  { label: \"£  British Pound\", value: \"£\" },\n]",
@@ -7132,8 +7141,8 @@
       "runs": "13a8f1a12b"
     },
     "gallery-nav-examples.tsx/PageSize": {
-      "code": "function PageSize() {\n  const [size, setSize] = useState(\"25\"),\n    [page, setPage] = useState(1)\n  const showLabels = useWindowDimensions().width >= 640\n  return (\n    <DemoRow gap={16}>\n      <V.Text type=\"label\">Rows per page</V.Text>\n      <View style={{ width: 80 }}>\n        <V.Select\n          label=\"Rows per page\"\n          hideLabel\n          value={size}\n          options={[\"10\", \"25\", \"50\", \"100\"].map((value) => ({\n            value,\n            label: value,\n          }))}\n          onValueChange={(value) => {\n            setSize(value)\n            setPage(1)\n          }}\n        />\n      </View>\n      <DemoRow gap={4}>\n        <V.Button\n          {...(showLabels\n            ? {\n                children: \"Previous\",\n                startIcon: <Glyph name=\"CaretLeft\" size={16} />,\n              }\n            : { size: \"icon\" as const, icon: \"caret-left\" as const })}\n          variant=\"ghost\"\n          accessibilityValue={{ text: \"Page \" + page }}\n          aria-label=\"Previous page\"\n          onClick={() => setPage((n) => Math.max(1, n - 1))}\n        />\n        <V.Button\n          {...(showLabels\n            ? {\n                children: \"Next\",\n                endIcon: <Glyph name=\"CaretRight\" size={16} />,\n              }\n            : { size: \"icon\" as const, icon: \"caret-right\" as const })}\n          variant=\"ghost\"\n          accessibilityValue={{ text: \"Page \" + page }}\n          aria-label=\"Next page\"\n          onClick={() => setPage((n) => n + 1)}\n        />\n      </DemoRow>\n    </DemoRow>\n  )\n}",
-      "runs": "9a8d4b\n2b5a2b4f2b7f2b2a8d1b4c2b\n5b4f2b7f2b2a8d1b1f1b\n2b6a11f2a19d9b3a3f\n2b6a2b\n5b8f3d1a1b2f2b\n7b7f4d1a7c16b6f1b\n7b5f5d1a10b2f4b\n9b8f\n10b5d1a15c\n10b9d\n10b5d1a6b\n10b7d1a2b4c2b4c2b4c2b5c2b3d2b5e2b2a3b\n18b\n25b\n14b\n10b13d1a2b5e2b2a2b\n12b7d7b\n12b7d1b1f1b\n12b\n10b\n8b4f1b\n7b8f3d1a1b1f2b\n9b8f\n11b3a11b\n12b1a2b\n26b10c1b\n28b6f4d1a12c4d1a1b2f5b\n15b\n12b1a9b7c8a8b13c8a4b\n10b7d1a7c\n10b18d1a9b8c1a8b\n10b10d1a15c\n10b7d1a4b3a7d2b1e2b2a6b3d1b1f4b2a1f3b\n10b\n9b8f\n11b3a11b\n12b1a2b\n26b6c1b\n26b6f4d1a13c4d1a1b2f5b\n15b\n12b1a9b7c8a8b14c8a4b\n10b7d1a7c\n10b18d1a9b8c1a8b\n10b10d1a11c\n10b7d1a4b3a7d2b1e2b2a3b2a1f2b\n10b\n8b7f1b\n6b7f1b\n3b\n1b"
+      "code": "function PageSize() {\n  const [size, setSize] = useState(\"25\"),\n    [page, setPage] = useState(1)\n  const showLabels = useWindowDimensions().width >= 640\n  return (\n    <DemoRow gap={16}>\n      <V.Text type=\"label\">Rows per page</V.Text>\n      <View style={{ width: 80 }}>\n        <V.Select\n          value={size}\n          onValueChange={(value) => {\n            setSize(value)\n            setPage(1)\n          }}\n        >\n          <V.SelectTrigger aria-label=\"Rows per page\">\n            <V.SelectValue />\n          </V.SelectTrigger>\n          <V.SelectContent>\n            {[\"10\", \"25\", \"50\", \"100\"]\n              .map((value) => ({\n                value,\n                label: value,\n              }))\n              .map((option) => (\n                <V.SelectItem key={option.value} value={option.value}>\n                  {option.label}\n                </V.SelectItem>\n              ))}\n          </V.SelectContent>\n        </V.Select>\n      </View>\n      <DemoRow gap={4}>\n        <V.Button\n          {...(showLabels\n            ? {\n                children: \"Previous\",\n                startIcon: <Glyph name=\"CaretLeft\" size={16} />,\n              }\n            : { size: \"icon\" as const, icon: \"caret-left\" as const })}\n          variant=\"ghost\"\n          accessibilityValue={{ text: \"Page \" + page }}\n          aria-label=\"Previous page\"\n          onClick={() => setPage((n) => Math.max(1, n - 1))}\n        />\n        <V.Button\n          {...(showLabels\n            ? {\n                children: \"Next\",\n                endIcon: <Glyph name=\"CaretRight\" size={16} />,\n              }\n            : { size: \"icon\" as const, icon: \"caret-right\" as const })}\n          variant=\"ghost\"\n          accessibilityValue={{ text: \"Page \" + page }}\n          aria-label=\"Next page\"\n          onClick={() => setPage((n) => n + 1)}\n        />\n      </DemoRow>\n    </DemoRow>\n  )\n}",
+      "runs": "9a8d4b\n2b5a2b4f2b7f2b2a8d1b4c2b\n5b4f2b7f2b2a8d1b1f1b\n2b6a11f2a19d9b3a3f\n2b6a2b\n5b8f3d1a1b2f2b\n7b7f4d1a7c16b6f1b\n7b5f5d1a10b2f4b\n9b8f\n10b5d1a6b\n10b13d1a2b5e2b2a2b\n12b7d7b\n12b7d1b1f1b\n12b\n9b\n11b16f10d1a15c1b\n13b13f3b\n12b15f1b\n11b15f1b\n14b4c2b4c2b4c2b5c1b\n15b3d2b5e2b2a3b\n22b\n29b\n17b\n15b3d2b6e2b2a2b\n17b13f3d1a15b5d1a15b\n32b\n18b12f1b\n17b\n12b15f1b\n10b8f1b\n8b4f1b\n7b8f3d1a1b1f2b\n9b8f\n11b3a11b\n12b1a2b\n26b10c1b\n28b6f4d1a12c4d1a1b2f5b\n15b\n12b1a9b7c8a8b13c8a4b\n10b7d1a7c\n10b18d1a9b8c1a8b\n10b10d1a15c\n10b7d1a4b3a7d2b1e2b2a6b3d1b1f4b2a1f3b\n10b\n9b8f\n11b3a11b\n12b1a2b\n26b6c1b\n26b6f4d1a13c4d1a1b2f5b\n15b\n12b1a9b7c8a8b14c8a4b\n10b7d1a7c\n10b18d1a9b8c1a8b\n10b10d1a11c\n10b7d1a4b3a7d2b1e2b2a3b2a1f2b\n10b\n8b7f1b\n6b7f1b\n3b\n1b"
     },
     "imports-70": {
       "code": "import React, { useState } from \"react\";\nimport * as V from \"@jackkkonggg/vega-native\";\nimport { useWindowDimensions, View } from \"react-native\";\nimport { Glyph } from \"../galleries/glyph\";\nimport { DemoRow } from \"./layout\";",
@@ -7576,8 +7585,8 @@
       "runs": "13a8d1a4b2a2b14f4d1a8c7d1a9c3b"
     },
     "scroller-examples.tsx/TranscriptExample": {
-      "code": "function TranscriptExample({ kind }: { kind: Kind }) {\n  const t = useTranscript(kind),\n    meta = fixture[kind],\n    p = V.usePalette()\n  const [role, setRole] = useState(\"user\"),\n    [preset, setPreset] = useState(\"fade\"),\n    [peek, setPeek] = useState(64),\n    [position, setPosition] = useState(\"last-anchor\")\n  const [loaded, load] = useState(false),\n    [notice, notify] = useState(false),\n    [revision, revise] = useState(0)\n  const [scrollState, track] = useState<V.MessageScrollerState>({\n    canScrollUp: false,\n    canScrollDown: false,\n  })\n  const controller = useRef<V.MessageScrollerHandle>(null)\n  const history = kind === \"load-history\",\n    group = kind === \"group-chat\",\n    anchors = kind === \"anchoring\",\n    animated = kind === \"animation\"\n  const items = history && !loaded ? t.entries.slice(-5) : t.items,\n    userMessages = t.entries.filter((item) => item.role === \"user\")\n  function reset() {\n    t.reset()\n    setPeek(64)\n    load(false)\n    notify(false)\n    revise((v) => v + 1)\n  }\n  const row = items.map((item, i) => ({\n    id: item.id,\n    anchor: group\n      ? item.scrollAnchor\n      : history\n        ? false\n        : item.role === (anchors ? role : \"user\"),\n    content: (\n      <TranscriptRow\n        item={item}\n        preset={animated ? preset : \"slide-up\"}\n        animate={\n          !!item.role &&\n          item.role === \"user\" &&\n          i >= t.initial &&\n          (anchors || streamingKinds.has(kind))\n        }\n      />\n    ),\n  }))\n  if (history)\n    row.push({\n      id: \"end\",\n      anchor: false,\n      content: <V.Marker>End of Conversation</V.Marker>,\n    })\n  function jump(id: string) {\n    controller.current?.scrollToMessage(id)\n  }\n  let header: React.ReactNode, footer: React.ReactNode, outline: React.ReactNode\n  const spread = {\n    flexDirection: \"row\" as const,\n    alignItems: \"center\" as const,\n    justifyContent: \"space-between\" as const,\n  }\n  if (kind === \"commands\") {\n    header = (\n      <V.DropdownMenu\n        label=\"Jump to...\"\n        align=\"end\"\n        menuWidth={256}\n        heading=\"Conversations\"\n        actions={userMessages.map((item) => ({\n          value: item.id,\n          label: trimmed(item.text),\n          onSelect: () => jump(item.id),\n        }))}\n      />\n    )\n  } else if (kind === \"visibility\") {\n    outline = (\n      <Outline\n        items={userMessages}\n        active={scrollState.currentAnchorId}\n        scrollTo={jump}\n      />\n    )\n  } else if (kind === \"scrollable\") {\n    const { canScrollUp: up, canScrollDown: down } = scrollState\n    const status =\n      up && down\n        ? \"You can scroll both ways.\"\n        : down\n          ? \"You are at the top. You can only scroll down.\"\n          : up\n            ? \"You are at the bottom. You can only scroll up.\"\n            : \"All messages fit in the viewport.\"\n    footer = (\n      <V.Text\n        type=\"body-sm\"\n        style={{ color: p[\"muted-foreground\"], textAlign: \"center\" }}\n      >\n        {status}\n      </V.Text>\n    )\n  } else if (kind === \"opening-position\") {\n    footer = (\n      <V.Tabs\n        value={position}\n        onValueChange={(value) => {\n          setPosition(value)\n          revise((v) => v + 1)\n        }}\n      >\n        <V.TabsList aria-label=\"Opening position\" stretch>\n          {placeOptions.map((item) => (\n            <V.TabsTrigger key={item.value} value={item.value}>\n              {item.label}\n            </V.TabsTrigger>\n          ))}\n        </V.TabsList>\n      </V.Tabs>\n    )\n  } else if (history || group) {\n    header = (\n      <Reset\n        label={history ? \"Reset loaded messages\" : \"Reset conversation\"}\n        disabled={history ? !loaded : t.items.length === 3}\n        reset={reset}\n      />\n    )\n    const complete = t.items.length === t.entries.length,\n      label = history\n        ? loaded\n          ? \"History Loaded\"\n          : \"Load History\"\n        : t.items.length === 3\n          ? \"Add Rocky\"\n          : \"Send Message as Rocky\"\n    footer = (\n      <View style={{ gap: 8, alignItems: \"center\" }}>\n        <V.Button\n          style={{ alignSelf: \"stretch\" }}\n          disabled={history ? loaded : complete}\n          onClick={\n            history\n              ? () => {\n                  load(true)\n                  notify(true)\n                }\n              : t.send\n          }\n        >\n          {label}\n        </V.Button>\n        <V.Text\n          type=\"caption\"\n          style={{ textAlign: \"center\", color: p[\"muted-foreground\"] }}\n        >\n          {history\n            ? \"Restore earlier messages while keeping your place.\"\n            : t.items.length === 3\n              ? \"This will create a marker and make it the anchor\"\n              : \"Now send Rocky's reply into the conversation\"}\n        </V.Text>\n      </View>\n    )\n  } else {\n    const resetLabel = anchors\n      ? \"Reset anchored turns\"\n      : animated\n        ? \"Reset animated messages\"\n        : kind === \"streaming\"\n          ? \"Reset stream\"\n          : \"Reset context example\"\n    header = (\n      <Reset\n        label={resetLabel}\n        disabled={t.busy || (!t.items.length && kind !== \"previous-context\")}\n        reset={reset}\n      />\n    )\n    if (anchors)\n      footer = (\n        <View style={spread}>\n          <View style={{ flexDirection: \"row\" }}>\n            {[\"user\", \"assistant\"].map((value) => (\n              <V.Action\n                key={value}\n                active={role === value}\n                accessibilityLabel={\"Anchor \" + value + \" messages\"}\n                accessibilityState={{ selected: role === value }}\n                onPress={() => {\n                  if (role !== value) {\n                    setRole(value)\n                    reset()\n                  }\n                }}\n              >\n                {value === \"user\" ? \"User\" : \"Assistant\"}\n              </V.Action>\n            ))}\n          </View>\n          <SendButton disabled={!t.next} send={t.send} />\n        </View>\n      )\n    else if (animated)\n      footer = (\n        <View style={spread}>\n          <View style={{ width: 146 }}>\n            <V.Select\n              hideLabel\n              label=\"Animation preset\"\n              menuWidth={170}\n              value={preset}\n              onValueChange={setPreset}\n              options={presets}\n            />\n          </View>\n          <SendButton disabled={!t.next || t.busy} send={t.send} />\n        </View>\n      )\n    else\n      footer = (\n        <Composer\n          kind={kind}\n          next={t.next}\n          busy={t.busy}\n          send={t.send}\n          peek={peek}\n          setPeek={setPeek}\n        />\n      )\n  }\n  return (\n    <>\n      <TranscriptCard\n        kind={kind}\n        headerAction={header}\n        footer={footer}\n        outline={outline}\n        body={\n          !items.length && meta.emptyTitle ? (\n            <EmptyThread kind={kind} />\n          ) : (\n            <V.MessageScroller\n              key={revision}\n              fill\n              items={row}\n              controllerRef={controller}\n              initialPosition={\n                kind === \"opening-position\"\n                  ? (position as \"start\" | \"end\" | \"last-anchor\")\n                  : kind === \"scrollable\"\n                    ? \"start\"\n                    : \"end\"\n              }\n              busy={t.busy}\n              autoScroll={kind === \"streaming\"}\n              scrollMargin={\n                kind === \"previous-context\"\n                  ? 24\n                  : kind === \"visibility\"\n                    ? 12\n                    : 0\n              }\n              previousItemPeek={peek}\n              onStateChange={track}\n              contentStyle={{ gap: kind === \"scrollable\" ? 16 : 32 }}\n            />\n          )\n        }\n      />\n      {notice && (\n        <V.Toast\n          floating\n          message={{\n            id: \"history\",\n            title: \"History loaded\",\n            description: \"Scroll up to see earlier messages.\",\n          }}\n          onDismiss={() => notify(false)}\n        />\n      )}\n    </>\n  )\n}",
-      "runs": "9a17d3b4e2b1a3b4e2a4d5b\n2b6a2f2a13d7b\n4b5f1a15b\n4b2f2a1f1b10d2b\n2b5a2b4f2b7f2b2a8d1b6c2b\n5b6f2b9f2b2a8d1b6c2b\n5b4f2b7f2b2a8d1b2f2b\n5b8f2b11f2b2a8d1b13c1b\n2b5a2b6f2b4f2b2a8d1b5f2b\n5b6f2b6f2b2a8d1b5f2b\n5b8f2b6f2b2a8d1b1f1b\n2b5a2b11f2b5f2b2a8d1b1d1b20d3b\n17b5f1b\n19b5f1b\n4b\n2b6a11f2a6d1b1d1b21d2b4f1b\n2b6a8f1a6b4a14c1b\n4b6f1a6b4a12c1b\n4b8f1a6b4a11c1b\n4b9f1a6b4a11c\n2b6a6f1a9b4a7b1a11b5d1b1a1f2b1a9b\n4b13f1a11b6d2b4e2b2a11b4a6c1b\n2b9a5d4b\n6b5d2b\n4b7d1b2f1b\n4b4d1b5f1b\n4b6d1b5f1b\n4b6d2b1e2b2a3b2a1f1b\n3b\n2b6a4f1a7b3d2b4e2b1e2b2a3b\n16b\n17b\n6b1a18b\n6b1a8b\n8b2a5f\n8b1a11b3a10b1a6b2a6c2b\n4b7d3b\n7b13f\n8b4d1a6b\n8b6d1a10b1a8b2a10c1b\n8b7d1a1b\n10b2a10b2a\n20b4a7c2a\n12b2a11b2a\n19b2a16b3d7b\n9b\n8b\n6b\n5b\n2b2a10b\n8b4d2b\n10b5c1b\n14b5f1b\n16b8f22b8f2b\n6b\n2b9a4d1b2e2a6f3b\n24b15d4b\n3b\n2b3a7b2a5d1b9d8b2a5d1b9d9b2a5d1b9d\n2b6a7f1a2b\n19b6c8a1b\n16b9c8a1b\n20b16c8a1b\n3b\n2b2a7b4a10c3b\n4b7d1a2b\n7b14f\n8b5d1a12c\n8b5d1a5c\n8b9d1a1b3f1b\n8b7d1a15c\n8b7d1a14b3d2b4e2b2a3b\n25b\n17b7d12b\n10b8d5b3a4d10b\n12b\n8b\n5b\n4b7a7b4a12c3b\n4b8d1a2b\n7b7f\n8b5d1a14b\n8b6d1a29b\n8b8d1a6b\n8b\n5b\n4b7a7b4a12c3b\n4b5a3b11e2b2f2b13e2b4f3b1a12b\n4b6a7f1a\n9b2a5b\n8b2a27c\n8b1a5b\n10b2a47c\n10b1a3b\n12b2a48c\n12b2a35c\n4b7d1a2b\n7b6f\n8b4d1a9c\n8b5d1a12b18c14b8c3b\n7b\n16b\n8b6f1b\n5b\n4b7a7b4a18c3b\n4b7d1a2b\n7b6f\n8b5d1a10b\n8b13d1a2b5e2b2a2b\n10b11d7b\n10b6d2b1e2b2a3b2a1f1b\n10b\n7b\n9b11f10d1a19c7d1b\n24b3d2b4e2b2a2b\n13b14f3d1a13b5d1a13b\n26b\n14b13f1b\n13b\n10b10f1b\n8b6f1b\n5b\n4b7a10b2a9b\n4b7d1a2b\n7b5f\n8b5d1a9b2a24c2a20c1b\n8b8d1a9b3a7b1a9b7f4a1f1b\n8b5d1a7b\n8b\n5b\n4b6a9f1a9b7f3a11b6f1b\n6b6f1a8b\n8b1a7b\n10b2a16c\n10b2a14c\n8b1a9b7f4a1f\n10b2a11c\n10b2a23c\n4b7d1a2b\n7b5f5d1a8b1f14b8c4b\n9b8f\n10b5d1a14b9c3b\n10b8d1a9b1a8b1a10b\n10b7d1a1b\n19b\n14b1a4b2a2b\n18b4d1b4f1b\n18b6d1b4f1b\n17b\n14b1a7b\n11b\n9b\n17b\n10b8f1b\n9b6f\n10b4d1a9c\n10b5d1a14b8c11b18c4b\n9b\n18b\n12b2a52c\n12b1a9b7f4a1f\n14b2a50c\n14b2a46c1b\n10b6f1b\n8b4f1b\n5b\n4b4a2b\n4b6a11f1a8b\n6b2a22c\n6b1a9b\n8b2a25c\n8b1a6b4a11c\n10b2a14c\n10b2a23c\n4b7d1a2b\n7b5f\n8b5d1a12b\n8b8d1a8b2a2b1a8b7f2a6b4a18c2b\n8b5d1a7b\n8b\n5b\n4b2a10b\n6b7d1a2b\n9b5f5d1a9b\n11b5f5d1a18b5c4b\n14b6c2b11c2b3d2b5e2b2a2b\n15b8f\n16b3d1a7b\n16b6d1a6b3a7b\n16b18d1a1b10c1a7b2a11c1b\n16b18d1a18b3a9b\n16b7d1a4b2a2b\n18b2a7b3a9b\n20b7d7b\n20b5d2b\n19b\n18b\n15b\n23b4a7c2a7c2a11c1b\n16b8f1b\n15b\n12b4f1b\n11b11f8d1a1b1a8b4d1a11b\n10b4f1b\n7b\n4b7a11b\n6b7d1a2b\n9b5f5d1a9b\n11b5f5d1a10b3f4b\n13b8f\n14b9d\n14b5d1a18c\n14b9d1a1b3f1b\n14b5d1a8b\n14b13d1a11b\n14b7d1a9b\n14b\n12b4f1b\n11b11f8d1a1b1a7b2a9b4d1a11b\n10b4f1b\n7b\n4b4a\n6b7d1a2b\n9b8f\n10b4d1a6b\n10b4d1a8b\n10b4d1a8b\n10b4d1a8b\n10b4d1a6b\n10b7d1a9b\n10b\n7b\n3b\n2b6a2b\n6b\n7b14f\n8b4d1a6b\n8b12d1a8b\n8b6d1a8b\n8b7d1a9b\n8b4d1a1b\n10b1a6b7f2a17b1a2b\n13b12f4d1a9b\n12b1a2b\n13b17f\n14b3d1a10b\n14b4d\n14b5d1a5b\n14b13d1a12b\n14b15d1a1b\n21b4a18c\n18b1a11b3a8c2a6c2a13c1b\n18b1a6b4a12c\n20b2a7c\n20b2a5c\n15b\n14b4d1a8b\n14b10d1a6b4a11c1b\n14b12d1a1b\n21b4a18c\n18b2a2f\n18b1a6b4a12c\n20b2a2f\n20b2a1f\n15b\n14b16d1a6b\n14b13d1a7b\n14b12d1a13b4a13c2a3f2a2f3b\n14b\n11b\n9b\n8b\n14b2a2b\n9b7f\n10b8d\n10b7d1a2b\n16b9c1b\n19b16c1b\n25b36c1b\n12b\n10b9d1a4b3a6d1b5f2b\n10b\n8b\n7b\n3b\n1b"
+      "code": "function TranscriptExample({ kind }: { kind: Kind }) {\n  const t = useTranscript(kind),\n    meta = fixture[kind],\n    p = V.usePalette()\n  const [role, setRole] = useState(\"user\"),\n    [preset, setPreset] = useState(\"fade\"),\n    [peek, setPeek] = useState(64),\n    [position, setPosition] = useState(\"last-anchor\")\n  const [loaded, load] = useState(false),\n    [notice, notify] = useState(false),\n    [revision, revise] = useState(0)\n  const [scrollState, track] = useState<V.MessageScrollerState>({\n    canScrollUp: false,\n    canScrollDown: false,\n  })\n  const controller = useRef<V.MessageScrollerHandle>(null)\n  const history = kind === \"load-history\",\n    group = kind === \"group-chat\",\n    anchors = kind === \"anchoring\",\n    animated = kind === \"animation\"\n  const items = history && !loaded ? t.entries.slice(-5) : t.items,\n    userMessages = t.entries.filter((item) => item.role === \"user\")\n  function reset() {\n    t.reset()\n    setPeek(64)\n    load(false)\n    notify(false)\n    revise((v) => v + 1)\n  }\n  const row = items.map((item, i) => ({\n    id: item.id,\n    anchor: group\n      ? item.scrollAnchor\n      : history\n        ? false\n        : item.role === (anchors ? role : \"user\"),\n    content: (\n      <TranscriptRow\n        item={item}\n        preset={animated ? preset : \"slide-up\"}\n        animate={\n          !!item.role &&\n          item.role === \"user\" &&\n          i >= t.initial &&\n          (anchors || streamingKinds.has(kind))\n        }\n      />\n    ),\n  }))\n  if (history)\n    row.push({\n      id: \"end\",\n      anchor: false,\n      content: <V.Marker>End of Conversation</V.Marker>,\n    })\n  function jump(id: string) {\n    controller.current?.scrollToMessage(id)\n  }\n  let header: React.ReactNode, footer: React.ReactNode, outline: React.ReactNode\n  const spread = {\n    flexDirection: \"row\" as const,\n    alignItems: \"center\" as const,\n    justifyContent: \"space-between\" as const,\n  }\n  if (kind === \"commands\") {\n    header = (\n      <V.DropdownMenu\n        label=\"Jump to...\"\n        align=\"end\"\n        menuWidth={256}\n        heading=\"Conversations\"\n        actions={userMessages.map((item) => ({\n          value: item.id,\n          label: trimmed(item.text),\n          onSelect: () => jump(item.id),\n        }))}\n      />\n    )\n  } else if (kind === \"visibility\") {\n    outline = (\n      <Outline\n        items={userMessages}\n        active={scrollState.currentAnchorId}\n        scrollTo={jump}\n      />\n    )\n  } else if (kind === \"scrollable\") {\n    const { canScrollUp: up, canScrollDown: down } = scrollState\n    const status =\n      up && down\n        ? \"You can scroll both ways.\"\n        : down\n          ? \"You are at the top. You can only scroll down.\"\n          : up\n            ? \"You are at the bottom. You can only scroll up.\"\n            : \"All messages fit in the viewport.\"\n    footer = (\n      <V.Text\n        type=\"body-sm\"\n        style={{ color: p[\"muted-foreground\"], textAlign: \"center\" }}\n      >\n        {status}\n      </V.Text>\n    )\n  } else if (kind === \"opening-position\") {\n    footer = (\n      <V.Tabs\n        value={position}\n        onValueChange={(value) => {\n          setPosition(value)\n          revise((v) => v + 1)\n        }}\n      >\n        <V.TabsList aria-label=\"Opening position\" stretch>\n          {placeOptions.map((item) => (\n            <V.TabsTrigger key={item.value} value={item.value}>\n              {item.label}\n            </V.TabsTrigger>\n          ))}\n        </V.TabsList>\n      </V.Tabs>\n    )\n  } else if (history || group) {\n    header = (\n      <Reset\n        label={history ? \"Reset loaded messages\" : \"Reset conversation\"}\n        disabled={history ? !loaded : t.items.length === 3}\n        reset={reset}\n      />\n    )\n    const complete = t.items.length === t.entries.length,\n      label = history\n        ? loaded\n          ? \"History Loaded\"\n          : \"Load History\"\n        : t.items.length === 3\n          ? \"Add Rocky\"\n          : \"Send Message as Rocky\"\n    footer = (\n      <View style={{ gap: 8, alignItems: \"center\" }}>\n        <V.Button\n          style={{ alignSelf: \"stretch\" }}\n          disabled={history ? loaded : complete}\n          onClick={\n            history\n              ? () => {\n                  load(true)\n                  notify(true)\n                }\n              : t.send\n          }\n        >\n          {label}\n        </V.Button>\n        <V.Text\n          type=\"caption\"\n          style={{ textAlign: \"center\", color: p[\"muted-foreground\"] }}\n        >\n          {history\n            ? \"Restore earlier messages while keeping your place.\"\n            : t.items.length === 3\n              ? \"This will create a marker and make it the anchor\"\n              : \"Now send Rocky's reply into the conversation\"}\n        </V.Text>\n      </View>\n    )\n  } else {\n    const resetLabel = anchors\n      ? \"Reset anchored turns\"\n      : animated\n        ? \"Reset animated messages\"\n        : kind === \"streaming\"\n          ? \"Reset stream\"\n          : \"Reset context example\"\n    header = (\n      <Reset\n        label={resetLabel}\n        disabled={t.busy || (!t.items.length && kind !== \"previous-context\")}\n        reset={reset}\n      />\n    )\n    if (anchors)\n      footer = (\n        <View style={spread}>\n          <View style={{ flexDirection: \"row\" }}>\n            {[\"user\", \"assistant\"].map((value) => (\n              <V.Action\n                key={value}\n                active={role === value}\n                accessibilityLabel={\"Anchor \" + value + \" messages\"}\n                accessibilityState={{ selected: role === value }}\n                onPress={() => {\n                  if (role !== value) {\n                    setRole(value)\n                    reset()\n                  }\n                }}\n              >\n                {value === \"user\" ? \"User\" : \"Assistant\"}\n              </V.Action>\n            ))}\n          </View>\n          <SendButton disabled={!t.next} send={t.send} />\n        </View>\n      )\n    else if (animated)\n      footer = (\n        <View style={spread}>\n          <View style={{ width: 146 }}>\n            <V.Select value={preset} onValueChange={setPreset}>\n              <V.SelectTrigger aria-label=\"Animation preset\">\n                <V.SelectValue />\n              </V.SelectTrigger>\n              <V.SelectContent width={170}>\n                {presets.map((option) => (\n                  <V.SelectItem key={option.value} value={option.value}>\n                    {option.label}\n                  </V.SelectItem>\n                ))}\n              </V.SelectContent>\n            </V.Select>\n          </View>\n          <SendButton disabled={!t.next || t.busy} send={t.send} />\n        </View>\n      )\n    else\n      footer = (\n        <Composer\n          kind={kind}\n          next={t.next}\n          busy={t.busy}\n          send={t.send}\n          peek={peek}\n          setPeek={setPeek}\n        />\n      )\n  }\n  return (\n    <>\n      <TranscriptCard\n        kind={kind}\n        headerAction={header}\n        footer={footer}\n        outline={outline}\n        body={\n          !items.length && meta.emptyTitle ? (\n            <EmptyThread kind={kind} />\n          ) : (\n            <V.MessageScroller\n              key={revision}\n              fill\n              items={row}\n              controllerRef={controller}\n              initialPosition={\n                kind === \"opening-position\"\n                  ? (position as \"start\" | \"end\" | \"last-anchor\")\n                  : kind === \"scrollable\"\n                    ? \"start\"\n                    : \"end\"\n              }\n              busy={t.busy}\n              autoScroll={kind === \"streaming\"}\n              scrollMargin={\n                kind === \"previous-context\"\n                  ? 24\n                  : kind === \"visibility\"\n                    ? 12\n                    : 0\n              }\n              previousItemPeek={peek}\n              onStateChange={track}\n              contentStyle={{ gap: kind === \"scrollable\" ? 16 : 32 }}\n            />\n          )\n        }\n      />\n      {notice && (\n        <V.Toast\n          floating\n          message={{\n            id: \"history\",\n            title: \"History loaded\",\n            description: \"Scroll up to see earlier messages.\",\n          }}\n          onDismiss={() => notify(false)}\n        />\n      )}\n    </>\n  )\n}",
+      "runs": "9a17d3b4e2b1a3b4e2a4d5b\n2b6a2f2a13d7b\n4b5f1a15b\n4b2f2a1f1b10d2b\n2b5a2b4f2b7f2b2a8d1b6c2b\n5b6f2b9f2b2a8d1b6c2b\n5b4f2b7f2b2a8d1b2f2b\n5b8f2b11f2b2a8d1b13c1b\n2b5a2b6f2b4f2b2a8d1b5f2b\n5b6f2b6f2b2a8d1b5f2b\n5b8f2b6f2b2a8d1b1f1b\n2b5a2b11f2b5f2b2a8d1b1d1b20d3b\n17b5f1b\n19b5f1b\n4b\n2b6a11f2a6d1b1d1b21d2b4f1b\n2b6a8f1a6b4a14c1b\n4b6f1a6b4a12c1b\n4b8f1a6b4a11c1b\n4b9f1a6b4a11c\n2b6a6f1a9b4a7b1a11b5d1b1a1f2b1a9b\n4b13f1a11b6d2b4e2b2a11b4a6c1b\n2b9a5d4b\n6b5d2b\n4b7d1b2f1b\n4b4d1b5f1b\n4b6d1b5f1b\n4b6d2b1e2b2a3b2a1f1b\n3b\n2b6a4f1a7b3d2b4e2b1e2b2a3b\n16b\n17b\n6b1a18b\n6b1a8b\n8b2a5f\n8b1a11b3a10b1a6b2a6c2b\n4b7d3b\n7b13f\n8b4d1a6b\n8b6d1a10b1a8b2a10c1b\n8b7d1a1b\n10b2a10b2a\n20b4a7c2a\n12b2a11b2a\n19b2a16b3d7b\n9b\n8b\n6b\n5b\n2b2a10b\n8b4d2b\n10b5c1b\n14b5f1b\n16b8f22b8f2b\n6b\n2b9a4d1b2e2a6f3b\n24b15d4b\n3b\n2b3a7b2a5d1b9d8b2a5d1b9d9b2a5d1b9d\n2b6a7f1a2b\n19b6c8a1b\n16b9c8a1b\n20b16c8a1b\n3b\n2b2a7b4a10c3b\n4b7d1a2b\n7b14f\n8b5d1a12c\n8b5d1a5c\n8b9d1a1b3f1b\n8b7d1a15c\n8b7d1a14b3d2b4e2b2a3b\n25b\n17b7d12b\n10b8d5b3a4d10b\n12b\n8b\n5b\n4b7a7b4a12c3b\n4b8d1a2b\n7b7f\n8b5d1a14b\n8b6d1a29b\n8b8d1a6b\n8b\n5b\n4b7a7b4a12c3b\n4b5a3b11e2b2f2b13e2b4f3b1a12b\n4b6a7f1a\n9b2a5b\n8b2a27c\n8b1a5b\n10b2a47c\n10b1a3b\n12b2a48c\n12b2a35c\n4b7d1a2b\n7b6f\n8b4d1a9c\n8b5d1a12b18c14b8c3b\n7b\n16b\n8b6f1b\n5b\n4b7a7b4a18c3b\n4b7d1a2b\n7b6f\n8b5d1a10b\n8b13d1a2b5e2b2a2b\n10b11d7b\n10b6d2b1e2b2a3b2a1f1b\n10b\n7b\n9b11f10d1a19c7d1b\n24b3d2b4e2b2a2b\n13b14f3d1a13b5d1a13b\n26b\n14b13f1b\n13b\n10b10f1b\n8b6f1b\n5b\n4b7a10b2a9b\n4b7d1a2b\n7b5f\n8b5d1a9b2a24c2a20c1b\n8b8d1a9b3a7b1a9b7f4a1f1b\n8b5d1a7b\n8b\n5b\n4b6a9f1a9b7f3a11b6f1b\n6b6f1a8b\n8b1a7b\n10b2a16c\n10b2a14c\n8b1a9b7f4a1f\n10b2a11c\n10b2a23c\n4b7d1a2b\n7b5f5d1a8b1f14b8c4b\n9b8f\n10b5d1a14b9c3b\n10b8d1a9b1a8b1a10b\n10b7d1a1b\n19b\n14b1a4b2a2b\n18b4d1b4f1b\n18b6d1b4f1b\n17b\n14b1a7b\n11b\n9b\n17b\n10b8f1b\n9b6f\n10b4d1a9c\n10b5d1a14b8c11b18c4b\n9b\n18b\n12b2a52c\n12b1a9b7f4a1f\n14b2a50c\n14b2a46c1b\n10b6f1b\n8b4f1b\n5b\n4b4a2b\n4b6a11f1a8b\n6b2a22c\n6b1a9b\n8b2a25c\n8b1a6b4a11c\n10b2a14c\n10b2a23c\n4b7d1a2b\n7b5f\n8b5d1a12b\n8b8d1a8b2a2b1a8b7f2a6b4a18c2b\n8b5d1a7b\n8b\n5b\n4b2a10b\n6b7d1a2b\n9b5f5d1a9b\n11b5f5d1a18b5c4b\n14b6c2b11c2b3d2b5e2b2a2b\n15b8f\n16b3d1a7b\n16b6d1a6b3a7b\n16b18d1a1b10c1a7b2a11c1b\n16b18d1a18b3a9b\n16b7d1a4b2a2b\n18b2a7b3a9b\n20b7d7b\n20b5d2b\n19b\n18b\n15b\n23b4a7c2a7c2a11c1b\n16b8f1b\n15b\n12b4f1b\n11b11f8d1a1b1a8b4d1a11b\n10b4f1b\n7b\n4b7a11b\n6b7d1a2b\n9b5f5d1a9b\n11b5f5d1a10b3f4b\n13b9f5d1a9b13d1a12b\n15b16f10d1a18c1b\n17b13f3b\n16b15f1b\n15b16f5d1a1b3f2b\n25b3d2b6e2b2a2b\n19b13f3d1a15b5d1a15b\n34b\n20b12f1b\n19b\n16b15f1b\n14b8f1b\n12b4f1b\n11b11f8d1a1b1a7b2a9b4d1a11b\n10b4f1b\n7b\n4b4a\n6b7d1a2b\n9b8f\n10b4d1a6b\n10b4d1a8b\n10b4d1a8b\n10b4d1a8b\n10b4d1a6b\n10b7d1a9b\n10b\n7b\n3b\n2b6a2b\n6b\n7b14f\n8b4d1a6b\n8b12d1a8b\n8b6d1a8b\n8b7d1a9b\n8b4d1a1b\n10b1a6b7f2a17b1a2b\n13b12f4d1a9b\n12b1a2b\n13b17f\n14b3d1a10b\n14b4d\n14b5d1a5b\n14b13d1a12b\n14b15d1a1b\n21b4a18c\n18b1a11b3a8c2a6c2a13c1b\n18b1a6b4a12c\n20b2a7c\n20b2a5c\n15b\n14b4d1a8b\n14b10d1a6b4a11c1b\n14b12d1a1b\n21b4a18c\n18b2a2f\n18b1a6b4a12c\n20b2a2f\n20b2a1f\n15b\n14b16d1a6b\n14b13d1a7b\n14b12d1a13b4a13c2a3f2a2f3b\n14b\n11b\n9b\n8b\n14b2a2b\n9b7f\n10b8d\n10b7d1a2b\n16b9c1b\n19b16c1b\n25b36c1b\n12b\n10b9d1a4b3a6d1b5f2b\n10b\n8b\n7b\n3b\n1b"
     },
     "scroller-examples.tsx/Kind": {
       "code": "type Kind = keyof typeof fixture",
@@ -8268,8 +8277,8 @@
     },
     "demos/forms.tsx#PaymentFields": {
       "path": "demos/forms.tsx",
-      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { View } from \"react-native\"\nimport { DemoFrame, DemoRow, Hint } from \"./layout\"\n\nexport function PaymentFields() {\n  const [month, m] = useState(\"\"),\n    [year, y] = useState(\"\"),\n    [same, toggle] = useState(true),\n    [notice, say] = useState(\"\"),\n    [version, reset] = useState(0)\n  const options = (start: number, n: number) =>\n    Array.from({ length: n }, (_, i) => {\n      const value = String(i + start).padStart(2, \"0\")\n      return { label: value, value }\n    })\n  return (\n    <DemoFrame width={448} gap={24}>\n      <View key={version} style={{ gap: 28 }}>\n        <View style={{ gap: 6 }}>\n          <V.Text type=\"label\" style={{ fontSize: 16, lineHeight: 24 }}>\n            Payment Method\n          </V.Text>\n          <Hint>All transactions are secure and encrypted</Hint>\n        </View>\n        <View style={{ gap: 28 }}>\n          <V.Field>\n            <V.FieldLabel>Name on Card</V.FieldLabel>\n            <V.Input aria-label=\"Name on Card\" placeholder=\"Evil Rabbit\" />\n          </V.Field>\n          <V.Field>\n            <V.FieldLabel>Card Number</V.FieldLabel>\n            <V.Input\n              aria-label=\"Card Number\"\n              placeholder=\"1234 5678 9012 3456\"\n              keyboardType=\"number-pad\"\n            />\n            <V.FieldDescription>\n              Enter your 16-digit card number\n            </V.FieldDescription>\n          </V.Field>\n          <View style={{ flexDirection: \"row\", gap: 16 }}>\n            <View style={{ flex: 1 }}>\n              <V.Field>\n                <V.FieldLabel>Month</V.FieldLabel>\n                <V.Select\n                  hideLabel\n                  label=\"Month\"\n                  value={month}\n                  options={options(1, 12)}\n                  onValueChange={m}\n                  placeholder=\"MM\"\n                />\n              </V.Field>\n            </View>\n            <View style={{ flex: 1 }}>\n              <V.Field>\n                <V.FieldLabel>Year</V.FieldLabel>\n                <V.Select\n                  hideLabel\n                  label=\"Year\"\n                  value={year}\n                  options={options(2024, 6)}\n                  onValueChange={y}\n                  placeholder=\"YYYY\"\n                />\n              </V.Field>\n            </View>\n            <View style={{ flex: 1 }}>\n              <V.Field>\n                <V.FieldLabel>CVV</V.FieldLabel>\n                <V.Input\n                  aria-label=\"CVV\"\n                  placeholder=\"123\"\n                  maxLength={4}\n                  keyboardType=\"number-pad\"\n                />\n              </V.Field>\n            </View>\n          </View>\n        </View>\n        <V.Separator />\n        <View style={{ gap: 6 }}>\n          <V.Text type=\"label\" style={{ fontSize: 16, lineHeight: 24 }}>\n            Billing Address\n          </V.Text>\n          <Hint>The billing address associated with your payment method</Hint>\n        </View>\n        <V.Field orientation=\"horizontal\">\n          <V.Checkbox checked={same} onCheckedChange={toggle} />\n          <V.FieldLabel>Same as shipping address</V.FieldLabel>\n        </V.Field>\n        <V.Field>\n          <V.FieldLabel>Comments</V.FieldLabel>\n          <V.Textarea\n            aria-label=\"Comments\"\n            placeholder=\"Add any additional comments\"\n          />\n        </V.Field>\n        <DemoRow gap={12} style={{ justifyContent: \"flex-start\" }}>\n          <V.Button\n            variant=\"default\"\n            onClick={() => say(\"Sample payment details submitted.\")}\n          >\n            Submit\n          </V.Button>\n          <V.Button\n            variant=\"outline\"\n            onClick={() => {\n              m(\"\")\n              y(\"\")\n              toggle(true)\n              say(\"\")\n              reset(version + 1)\n            }}\n          >\n            Cancel\n          </V.Button>\n        </DemoRow>\n        {!!notice && <Hint>{notice}</Hint>}\n      </View>\n    </DemoFrame>\n  )\n}",
-      "runs": "6a14b5a7c\n7a2f2a3b5a26c\n6a10b5a14c\n6a30b5a10c\n\n16a13d4b\n2b5a2b5f2b1f2b2a8d1b2c2b\n5b4f2b1f2b2a8d1b2c2b\n5b4f2b6f2b2a8d1b4f2b\n5b6f2b3f2b2a8d1b2c2b\n5b7f2b5f2b2a8d1b1f1b\n2b6a8d1a2b5e2a6f2b1e2a6f2b2a\n10b4d17b1e2b1e2b2a2b\n6b6a6f2a6d3b1a8b8d1b1f2b3c1b\n6b6a24b\n6b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b5f3d1a10b5d1a8b2f4b\n9b5f5d1a8b1f4b\n11b7f4d1a8c5d1a13b2f14b2f4b\n26b\n12b6f1b\n11b4f44b4f1b\n10b4f1b\n9b5f5d1a8b2f4b\n11b7f1b\n13b12f15b12f1b\n13b8f10d1a15c11d1a13c3b\n12b7f1b\n11b7f1b\n13b12f14b12f1b\n13b7f\n14b10d1a13c\n14b11d1a21c\n14b12d1a12c\n14b\n13b18f1b\n45b\n14b18f1b\n12b7f1b\n11b5f5d1a18b5c7b2f4b\n13b5f5d1a9b1f4b\n15b7f1b\n17b12f8b12f1b\n17b8f\n18b9d\n18b5d1a7c\n18b5d1a7b\n18b7d1a1b7d1b1f2b2f2b\n18b13d1a3b\n18b11d1a4c\n18b\n16b7f1b\n14b4f1b\n13b5f5d1a9b1f4b\n15b7f1b\n17b12f7b12f1b\n17b8f\n18b9d\n18b5d1a6c\n18b5d1a6b\n18b7d1a1b7d1b4f2b1f2b\n18b13d1a3b\n18b11d1a6c\n18b\n16b7f1b\n14b4f1b\n13b5f5d1a9b1f4b\n15b7f1b\n17b12f6b12f1b\n17b7f\n18b10d1a5c\n18b11d1a5c\n18b9d1a1b1f1b\n18b12d1a12c\n18b\n16b7f1b\n14b4f1b\n12b4f1b\n10b4f1b\n9b11f3b\n9b5f5d1a8b1f4b\n11b7f4d1a8c5d1a13b2f14b2f4b\n27b\n12b6f1b\n11b4f58b4f1b\n10b4f1b\n9b8f11d1a12c1b\n11b11f7d1a7b15d1a11b\n11b12f27b12f1b\n10b7f1b\n9b7f1b\n11b12f11b12f1b\n11b10f\n12b10d1a10c\n12b11d1a29c\n12b\n10b7f1b\n9b8f3d1a1b2f2b5d1a19b12c4b\n11b8f\n12b7d1a9c\n12b7d1a4b3a3d1b35c2b\n11b\n18b\n12b8f1b\n11b8f\n12b7d1a9c\n12b7d1a4b2a2b\n14b1d1b2c1b\n14b1d1b2c1b\n14b6d1b4f1b\n14b3d1b2c1b\n14b5d9b2a1f1b\n14b\n11b\n18b\n12b8f1b\n10b7f1b\n9b2a7b2a2b4f11b4f2b\n8b4f1b\n6b9f1b\n3b\n1b"
+      "code": "import { useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { View } from \"react-native\"\nimport { DemoFrame, DemoRow, Hint } from \"./layout\"\n\nexport function PaymentFields() {\n  const [month, m] = useState(\"\"),\n    [year, y] = useState(\"\"),\n    [same, toggle] = useState(true),\n    [notice, say] = useState(\"\"),\n    [version, reset] = useState(0)\n  const options = (start: number, n: number) =>\n    Array.from({ length: n }, (_, i) => {\n      const value = String(i + start).padStart(2, \"0\")\n      return { label: value, value }\n    })\n  return (\n    <DemoFrame width={448} gap={24}>\n      <View key={version} style={{ gap: 28 }}>\n        <View style={{ gap: 6 }}>\n          <V.Text type=\"label\" style={{ fontSize: 16, lineHeight: 24 }}>\n            Payment Method\n          </V.Text>\n          <Hint>All transactions are secure and encrypted</Hint>\n        </View>\n        <View style={{ gap: 28 }}>\n          <V.Field>\n            <V.FieldLabel>Name on Card</V.FieldLabel>\n            <V.Input aria-label=\"Name on Card\" placeholder=\"Evil Rabbit\" />\n          </V.Field>\n          <V.Field>\n            <V.FieldLabel>Card Number</V.FieldLabel>\n            <V.Input\n              aria-label=\"Card Number\"\n              placeholder=\"1234 5678 9012 3456\"\n              keyboardType=\"number-pad\"\n            />\n            <V.FieldDescription>\n              Enter your 16-digit card number\n            </V.FieldDescription>\n          </V.Field>\n          <View style={{ flexDirection: \"row\", gap: 16 }}>\n            <View style={{ flex: 1 }}>\n              <V.Field>\n                <V.FieldLabel>Month</V.FieldLabel>\n                <V.Select value={month} onValueChange={m}>\n                  <V.SelectTrigger aria-label=\"Month\">\n                    <V.SelectValue placeholder=\"MM\" />\n                  </V.SelectTrigger>\n                  <V.SelectContent>\n                    {options(1, 12).map((option) => (\n                      <V.SelectItem key={option.value} value={option.value}>\n                        {option.label}\n                      </V.SelectItem>\n                    ))}\n                  </V.SelectContent>\n                </V.Select>\n              </V.Field>\n            </View>\n            <View style={{ flex: 1 }}>\n              <V.Field>\n                <V.FieldLabel>Year</V.FieldLabel>\n                <V.Select value={year} onValueChange={y}>\n                  <V.SelectTrigger aria-label=\"Year\">\n                    <V.SelectValue placeholder=\"YYYY\" />\n                  </V.SelectTrigger>\n                  <V.SelectContent>\n                    {options(2024, 6).map((option) => (\n                      <V.SelectItem key={option.value} value={option.value}>\n                        {option.label}\n                      </V.SelectItem>\n                    ))}\n                  </V.SelectContent>\n                </V.Select>\n              </V.Field>\n            </View>\n            <View style={{ flex: 1 }}>\n              <V.Field>\n                <V.FieldLabel>CVV</V.FieldLabel>\n                <V.Input\n                  aria-label=\"CVV\"\n                  placeholder=\"123\"\n                  maxLength={4}\n                  keyboardType=\"number-pad\"\n                />\n              </V.Field>\n            </View>\n          </View>\n        </View>\n        <V.Separator />\n        <View style={{ gap: 6 }}>\n          <V.Text type=\"label\" style={{ fontSize: 16, lineHeight: 24 }}>\n            Billing Address\n          </V.Text>\n          <Hint>The billing address associated with your payment method</Hint>\n        </View>\n        <V.Field orientation=\"horizontal\">\n          <V.Checkbox checked={same} onCheckedChange={toggle} />\n          <V.FieldLabel>Same as shipping address</V.FieldLabel>\n        </V.Field>\n        <V.Field>\n          <V.FieldLabel>Comments</V.FieldLabel>\n          <V.Textarea\n            aria-label=\"Comments\"\n            placeholder=\"Add any additional comments\"\n          />\n        </V.Field>\n        <DemoRow gap={12} style={{ justifyContent: \"flex-start\" }}>\n          <V.Button\n            variant=\"default\"\n            onClick={() => say(\"Sample payment details submitted.\")}\n          >\n            Submit\n          </V.Button>\n          <V.Button\n            variant=\"outline\"\n            onClick={() => {\n              m(\"\")\n              y(\"\")\n              toggle(true)\n              say(\"\")\n              reset(version + 1)\n            }}\n          >\n            Cancel\n          </V.Button>\n        </DemoRow>\n        {!!notice && <Hint>{notice}</Hint>}\n      </View>\n    </DemoFrame>\n  )\n}",
+      "runs": "6a14b5a7c\n7a2f2a3b5a26c\n6a10b5a14c\n6a30b5a10c\n\n16a13d4b\n2b5a2b5f2b1f2b2a8d1b2c2b\n5b4f2b1f2b2a8d1b2c2b\n5b4f2b6f2b2a8d1b4f2b\n5b6f2b3f2b2a8d1b2c2b\n5b7f2b5f2b2a8d1b1f1b\n2b6a8d1a2b5e2a6f2b1e2a6f2b2a\n10b4d17b1e2b1e2b2a2b\n6b6a6f2a6d3b1a8b8d1b1f2b3c1b\n6b6a24b\n6b\n2b6a2b\n5b10f5d1a1b3f2b3d1a1b2f2b\n7b5f3d1a10b5d1a8b2f4b\n9b5f5d1a8b1f4b\n11b7f4d1a8c5d1a13b2f14b2f4b\n26b\n12b6f1b\n11b4f44b4f1b\n10b4f1b\n9b5f5d1a8b2f4b\n11b7f1b\n13b12f15b12f1b\n13b8f10d1a15c11d1a13c3b\n12b7f1b\n11b7f1b\n13b12f14b12f1b\n13b7f\n14b10d1a13c\n14b11d1a21c\n14b12d1a12c\n14b\n13b18f1b\n45b\n14b18f1b\n12b7f1b\n11b5f5d1a18b5c7b2f4b\n13b5f5d1a9b1f4b\n15b7f1b\n17b12f8b12f1b\n17b9f5d1a8b13d1a4b\n19b16f10d1a7c1b\n21b14f11d1a4c3b\n20b15f1b\n19b15f1b\n21b7d1b1f2b2f2b3d2b6e2b2a2b\n23b13f3d1a15b5d1a15b\n38b\n24b12f1b\n23b\n20b15f1b\n18b8f1b\n16b7f1b\n14b4f1b\n13b5f5d1a9b1f4b\n15b7f1b\n17b12f7b12f1b\n17b9f5d1a7b13d1a4b\n19b16f10d1a6c1b\n21b14f11d1a6c3b\n20b15f1b\n19b15f1b\n21b7d1b4f2b1f2b3d2b6e2b2a2b\n23b13f3d1a15b5d1a15b\n38b\n24b12f1b\n23b\n20b15f1b\n18b8f1b\n16b7f1b\n14b4f1b\n13b5f5d1a9b1f4b\n15b7f1b\n17b12f6b12f1b\n17b7f\n18b10d1a5c\n18b11d1a5c\n18b9d1a1b1f1b\n18b12d1a12c\n18b\n16b7f1b\n14b4f1b\n12b4f1b\n10b4f1b\n9b11f3b\n9b5f5d1a8b1f4b\n11b7f4d1a8c5d1a13b2f14b2f4b\n27b\n12b6f1b\n11b4f58b4f1b\n10b4f1b\n9b8f11d1a12c1b\n11b11f7d1a7b15d1a11b\n11b12f27b12f1b\n10b7f1b\n9b7f1b\n11b12f11b12f1b\n11b10f\n12b10d1a10c\n12b11d1a29c\n12b\n10b7f1b\n9b8f3d1a1b2f2b5d1a19b12c4b\n11b8f\n12b7d1a9c\n12b7d1a4b3a3d1b35c2b\n11b\n18b\n12b8f1b\n11b8f\n12b7d1a9c\n12b7d1a4b2a2b\n14b1d1b2c1b\n14b1d1b2c1b\n14b6d1b4f1b\n14b3d1b2c1b\n14b5d9b2a1f1b\n14b\n11b\n18b\n12b8f1b\n10b7f1b\n9b2a7b2a2b4f11b4f2b\n8b4f1b\n6b9f1b\n3b\n1b"
     },
     "demos/layout.tsx#Hint": {
       "path": "demos/layout.tsx",
@@ -8393,8 +8402,8 @@
     },
     "demos/search-questionnaire.tsx#QuestionnaireExample": {
       "path": "demos/search-questionnaire.tsx",
-      "code": "import React, { useRef, useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { Animated, Easing, useWindowDimensions, View } from \"react-native\"\nimport { DemoFrame, DemoRow, Hint } from \"./layout\"\nimport { PanelTrigger } from \"./overlay-panel\"\nimport fixtures from \"./search-fixtures.json\"\n\ntype Kind = keyof typeof fixtures.questions\n\ntype Answers = Record<string, string[]>\n\ntype Item = {\n  name: string\n  title: string\n  description?: string\n  required: boolean\n  multiple?: boolean\n  choices: readonly {\n    value: string\n    label: string\n    description?: string\n    checked?: boolean\n  }[]\n  input?: {\n    label: string\n    initial?: string\n    placeholder?: string\n  }\n}\n\ntype Definition = {\n  items: readonly Item[]\n  initial: string\n  submit: string\n  toast: string\n  progress: boolean\n  shortcuts?: string\n}\n\nfunction defaults(def: Definition, kind: Kind): Answers {\n  return Object.fromEntries(\n    def.items.map((q) => [\n      q.name,\n      kind === \"conditional\" && q.name === \"runtime\"\n        ? [\"local\"]\n        : q.input?.initial\n          ? [q.input.initial]\n          : q.choices.filter((c) => c.checked).map((c) => c.value),\n    ])\n  )\n}\n\nfunction StepTransition({\n  step,\n  children,\n}: {\n  step: string\n  children: React.ReactNode\n}) {\n  const t = useRef(new Animated.Value(1)).current\n  const reduced = V.useReducedMotion()\n  React.useLayoutEffect(() => {\n    if (reduced) {\n      t.setValue(1)\n      return\n    }\n    t.setValue(0)\n    const animation = Animated.timing(t, {\n      toValue: 1,\n      duration: 300,\n      easing: Easing.bezier(0.25, 0.1, 0.25, 1),\n      useNativeDriver: V.nativeMotionDriver,\n      isInteraction: false,\n    })\n    animation.start()\n    return () => animation.stop()\n  }, [step, reduced, t])\n  return (\n    <Animated.View\n      style={{\n        opacity: t,\n        transform: [\n          {\n            translateY: t.interpolate({\n              inputRange: [0, 1],\n              outputRange: [8, 0],\n            }),\n          },\n        ],\n      }}\n    >\n      {children}\n    </Animated.View>\n  )\n}\n\nconst keys: Record<string, string> = {\n  direction: \"Direction\",\n  signals: \"Progress signals\",\n  timing: \"Timing\",\n  context: \"Context\",\n  approach: \"Approach\",\n  task: \"Task\",\n  constraints: \"Constraints\",\n  review: \"Review\",\n  action: \"Action\",\n  detail: \"Detail\",\n  audience: \"Audience\",\n  scope: \"Scope\",\n  checks: \"Verification\",\n  output: \"Output\",\n  change: \"Migration\",\n  verification: \"Verification\",\n  notes: \"Notes\",\n  runtime: \"Runtime\",\n  environment: \"Environment\",\n  approval: \"Approval\",\n  permission: \"Permission\",\n  strategy: \"Commits\",\n  tests: \"Tests\",\n  delivery: \"Delivery\",\n}\n\nfunction summary(\n  kind: Kind,\n  def: Definition,\n  answers: Answers,\n  skippedItem: string | null,\n  shortcut: string\n) {\n  const fields = def.items.map((q) => {\n    const field =\n      kind === \"card\" && q.name === \"output\"\n        ? \"Handoff\"\n        : kind === \"dialog\" && q.name === \"tests\"\n          ? \"Verification\"\n          : keys[q.name]\n    let value = answers[q.name]?.join(\", \") || \"None\"\n    if (\n      kind === \"conditional\" &&\n      q.name === \"environment\" &&\n      answers.runtime[0] !== \"cloud\"\n    )\n      value = \"Not applicable\"\n    if (q.name === \"constraints\" && skippedItem === q.name) value = \"Skipped\"\n    return field + \": \" + value\n  })\n  if (kind === \"shortcuts\") fields.push(\"Shortcuts: \" + shortcut)\n  return fields.join(\" · \")\n}\n\nconst modes = [\n  { value: \"none\", label: \"No shortcuts\" },\n  { value: \"letters\", label: \"Letters\" },\n  { value: \"numbers\", label: \"Numbers\" },\n]\n\nconst checkpoints: Record<string, string> = {\n  scope: \"Change scope\",\n  checks: \"Verification\",\n  output: \"Final output\",\n}\n\nfunction Questions({\n  kind,\n  notify,\n  close,\n}: {\n  kind: Kind\n  notify: (title: string, description?: string) => void\n  close?: () => void\n}) {\n  const compact = useWindowDimensions().width < 640\n  const actionStyle = compact ? { minHeight: 44 } : undefined\n  const def: Definition = fixtures.questions[kind]\n  const [current, go] = useState(def.initial),\n    [answers, answer] = useState<Answers>(() => defaults(def, kind)),\n    [shortcut, mode] = useState(\n      def.shortcuts === \"shortcuts\" ? \"letters\" : (def.shortcuts ?? \"none\")\n    )\n  const [skippedItem, skip] = useState<string | null>(null),\n    [error, invalid] = useState(\"\"),\n    [editing, edit] = useState(false),\n    p = V.usePalette()\n  const steps = def.items.filter(\n    (q) =>\n      kind !== \"conditional\" ||\n      q.name !== \"environment\" ||\n      answers.runtime[0] === \"cloud\"\n  )\n  const index = Math.max(\n      0,\n      steps.findIndex((q) => q.name === current)\n    ),\n    item = steps[index],\n    values = answers[item.name],\n    last = index === steps.length - 1,\n    card = kind === \"card\" || kind === \"validation\"\n  const freeform =\n    values.find((value) => !item.choices.some((c) => c.value === value)) ?? \"\"\n  function write(next: string[]) {\n    answer((prev) => ({ ...prev, [item.name]: next }))\n    invalid(\"\")\n    if (skippedItem === item.name) skip(null)\n  }\n  function pick(value: string) {\n    write(\n      item.multiple\n        ? values.includes(value)\n          ? values.filter((v) => v !== value)\n          : [...values, value]\n        : [value]\n    )\n  }\n  function step(next: number) {\n    invalid(\"\")\n    edit(false)\n    go(steps[next].name)\n  }\n  function proceed() {\n    if (skippedItem !== item.name && !values.some((v) => v.trim())) {\n      invalid(\n        item.required\n          ? \"Choose an answer to continue.\"\n          : \"Choose an answer or skip this question.\"\n      )\n      return\n    }\n    if (!last) {\n      step(index + 1)\n      return\n    }\n    if (\n      kind === \"validation\" &&\n      answers.detail[0] === \"summary\" &&\n      answers.audience[0] === \"public\"\n    ) {\n      go(\"detail\")\n      invalid(\"Public answers need enough context. Choose a complete answer.\")\n      return\n    }\n    notify(def.toast, summary(kind, def, answers, skippedItem, shortcut))\n    close?.()\n  }\n  function reset() {\n    answer(defaults(def, kind))\n    go(def.initial)\n    invalid(\"\")\n    skip(null)\n    notify(\"Saved answers restored\")\n  }\n  const shortcuts =\n    shortcut === \"none\"\n      ? []\n      : item.choices.map((_, i) =>\n          shortcut === \"letters\" ? String.fromCharCode(65 + i) : String(i + 1)\n        )\n  const hotkeys = editing\n    ? {}\n    : V.keyboardProps(\n        shortcuts.map((key) => key.toLowerCase()),\n        (key) => pick(item.choices[shortcuts.indexOf(key.toUpperCase())].value)\n      )\n  const progress = def.progress && (\n    <View style={{ gap: 8 }}>\n      {kind === \"progress\" && (\n        <View style={{ flexDirection: \"row\", gap: 6 }}>\n          {steps.map((q, i) => (\n            <View\n              key={q.name}\n              style={{\n                height: 6,\n                flex: 1,\n                borderRadius: 3,\n                backgroundColor: i <= index ? p.primary : p.muted,\n              }}\n            />\n          ))}\n        </View>\n      )}\n      <V.Text\n        accessibilityLiveRegion=\"polite\"\n        type=\"caption\"\n        style={{ color: p[\"muted-foreground\"], lineHeight: 16 }}\n      >\n        {kind === \"validation\"\n          ? index + 1 + \" / \" + steps.length\n          : (kind === \"progress\" ? \"Checkpoint \" : \"Question \") +\n            (index + 1) +\n            \" of \" +\n            steps.length}\n      </V.Text>\n    </View>\n  )\n  const question = (\n    <View style={{ gap: 20 }}>\n      <View style={{ flexDirection: \"row\", gap: 12, alignItems: \"flex-start\" }}>\n        <View style={{ flex: 1 }}>\n          <V.Text\n            accessibilityRole=\"header\"\n            type=\"label-strong\"\n            style={{ fontSize: 16, lineHeight: 24 }}\n          >\n            {item.title}\n          </V.Text>\n          {!!item.description && <Hint>{item.description}</Hint>}\n        </View>\n        {card && progress}\n      </View>\n      <View style={{ gap: 12 }}>\n        {item.choices.map((c, i) => (\n          <V.QuestionnaireChoice\n            key={c.value}\n            label={c.label}\n            description={c.description}\n            checked={values.includes(c.value)}\n            multiple={item.multiple}\n            shortcut={shortcuts[i]}\n            invalid={!!error}\n            onPress={() => pick(c.value)}\n          />\n        ))}\n        {item.input && (\n          <V.Input\n            style={{\n              minHeight: compact ? 44 : 36,\n              paddingHorizontal: 10,\n              paddingVertical: 4,\n            }}\n            aria-label={item.input.label}\n            value={freeform}\n            placeholder={item.input.placeholder}\n            onFocus={() => edit(true)}\n            onBlur={() => edit(false)}\n            onValueChange={(text) => write(text.length ? [text] : [])}\n          />\n        )}\n      </View>\n      {!!error && (\n        <V.Text\n          type=\"body-sm\"\n          accessibilityLiveRegion=\"polite\"\n          style={{ color: p.destructive }}\n        >\n          {error}\n        </V.Text>\n      )}\n    </View>\n  )\n  const content = (\n    <View {...hotkeys} style={{ gap: 24 }}>\n      {!card && progress}\n      {kind === \"animated\" ? (\n        <StepTransition step={current}>{question}</StepTransition>\n      ) : (\n        question\n      )}\n      <View\n        style={{\n          flexDirection: \"row\",\n          flexWrap: \"wrap\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n          gap: 8,\n        }}\n      >\n        <DemoRow>\n          {!!close && (\n            <V.Button variant=\"outline\" style={actionStyle} onClick={close}>\n              Cancel\n            </V.Button>\n          )}\n          {index > 0 && (\n            <V.Button\n              variant=\"outline\"\n              style={actionStyle}\n              onClick={() => step(index - 1)}\n            >\n              Previous\n            </V.Button>\n          )}\n        </DemoRow>\n        <DemoRow>\n          {kind === \"resume\" && (\n            <V.Button variant=\"outline\" style={actionStyle} onClick={reset}>\n              Reset changes\n            </V.Button>\n          )}\n          {(kind === \"skip\" || kind === \"demo\") && !item.required && (\n            <V.Button\n              variant=\"outline\"\n              style={actionStyle}\n              onClick={() => {\n                write([])\n                skip(item.name)\n                step(index + 1)\n              }}\n            >\n              Skip\n            </V.Button>\n          )}\n          <V.Button\n            style={actionStyle}\n            disabled={kind === \"navigation-state\" && !values.length}\n            variant={\n              kind === \"navigation-state\" && !last ? \"secondary\" : \"default\"\n            }\n            onClick={proceed}\n          >\n            {last ? def.submit : \"Next\"}\n          </V.Button>\n        </DemoRow>\n      </View>\n    </View>\n  )\n  if (kind === \"controlled\" || kind === \"shortcuts\")\n    return (\n      <View\n        style={{\n          flexGrow: 1,\n          width: \"100%\",\n          maxWidth: 448,\n          alignSelf: \"center\",\n          justifyContent: \"space-between\",\n          gap: 24,\n        }}\n      >\n        <View style={{ alignSelf: \"flex-end\" }}>\n          {kind === \"controlled\" ? (\n            <Hint>Current checkpoint: {checkpoints[item.name]}</Hint>\n          ) : (\n            <V.Select\n              hideLabel\n              label=\"Shortcut style\"\n              options={modes}\n              value={shortcut}\n              onValueChange={mode}\n            />\n          )}\n        </View>\n        {content}\n      </View>\n    )\n  return (\n    <DemoFrame width={448}>\n      {card ? <V.Card style={{ padding: 24 }}>{content}</V.Card> : content}\n    </DemoFrame>\n  )\n}\n\nexport function QuestionnaireExample({ kind }: { kind: Kind }) {\n  const [notice, set] = useState<V.ToastMessage | null>(null)\n  const notify = (title: string, description?: string) =>\n    set({ id: String(Date.now()), title, description })\n  return (\n    <>\n      {kind === \"dialog\" ? (\n        <PanelTrigger label=\"Open clarification\" width={512}>\n          {(close) => (\n            <View style={{ padding: 24 }}>\n              <Questions kind={kind} close={close} notify={notify} />\n            </View>\n          )}\n        </PanelTrigger>\n      ) : (\n        <Questions kind={kind} notify={notify} />\n      )}\n      {notice && (\n        <V.Toast floating message={notice} onDismiss={() => set(null)} />\n      )}\n    </>\n  )\n}",
-      "runs": "6a29b5a7c\n7a2f2a3b5a26c\n6a49b5a14c\n6a30b5a10c\n6a18b5a17c\n6a10b5a24c\n\n5a5d14a19b\n\n5a8d2a6d1b6f2b6f3b\n\n5a5d1a2b\n2b4e2a6f\n2b5e2a6f\n2b11e3a6f\n2b8e2a7f\n2b8e3a7f\n2b7e10a2b\n4b5e2a6f\n4b5e2a6f\n4b11e3a6f\n4b7e3a7f\n5b\n2b5e2a2b\n4b5e2a6f\n4b7e3a6f\n4b11e3a6f\n3b\n1b\n\n5a11d1a2b\n2b5e11a4d2b\n2b7e2a6f\n2b6e2a6f\n2b5e2a6f\n2b8e2a7f\n2b9e3a6f\n1b\n\n9a8d1b3e2a10d2b4e2a4d1b2a7d2b\n2b6a8b11d1b\n14b3d2b1e2b2a2b\n13b\n11b4a14c2a8b4a9c\n8b1a2b7c1b\n8b1a17b\n10b1a18b\n10b1a11b6d2b1e2b2a12b3d2b1e2b2a10b\n6b\n3b\n1b\n\n9a14d2b\n2b4e1b\n2b8e1b\n1b1a2b\n2b4e2a6f\n2b8e2a5d1b9d\n4b\n2b6a2f2a6d1b3a10b5d1b1f10b\n2b6a8f2a1f1b16d2b\n8b15d4b2a2b\n4b2a12b\n8b8d1b1f1b\n6b6a\n5b\n6b8d1b1f1b\n4b6a10f1a10b6d5b\n15b1f1b\n16b3f1b\n21b6d1b4f2b3f2b4f2b1f2b\n23b1f20b\n21b5f1b\n6b\n14b5d2b\n4b6a4b2a11b4d2b\n24b\n2b6a2b\n5b13f\n6b5d1a2b\n19b\n20b\n11b\n26b11d2b\n27b1f2b1f2b\n28b1f2b1f2b\n15b\n12b\n10b\n8b\n5b\n16b\n6b13f1b\n3b\n1b\n\n6a4f2a6d1b6f2b6f2b1a2b\n13b11c1b\n11b18c1b\n10b8c1b\n11b9c1b\n12b10c1b\n8b6c1b\n15b13c1b\n10b8c1b\n10b8c1b\n10b8c1b\n12b10c1b\n9b7c1b\n10b14c1b\n10b8c1b\n10b11c1b\n16b14c1b\n9b7c1b\n11b9c1b\n15b13c1b\n12b10c1b\n14b12c1b\n12b9c1b\n9b7c1b\n12b10c1b\n1b\n\n9a7d1b\n2b4e2a4d1b\n2b3e2a10d1b\n2b7e2a7d1b\n2b11e2a7f2a4f1b\n2b8e2a6f\n3b\n2b6a7f1a11b3d2b1e2b2a2b\n4b6a6f1a\n11b4a7c2a8b4a8c\n8b2a9c\n8b1a6b4a9c2a8b4a7c\n10b2a14c\n10b1a13b\n4b3a7b1a18b4d1b4c2b3a6c\n4b2a2b\n11b4a14c2a\n13b4a14c2a\n22b1f2b4a7c\n5b\n12b2a16c\n4b2a9b4a14c2a13b3a15b2a9c\n4b6a7b2a5c1a6b\n4b\n2b2a7b4a11c9b4d1b14c1a10b\n2b6a8b4d1b5c1b\n1b\n\n6a6f1a2b\n11b6c9b14c3b\n11b9c9b9c3b\n11b9c9b9c3b\n1b\n\n6a11f2a6d1b6f2b6f2b1a2b\n9b14c1b\n10b14c1b\n10b14c1b\n1b\n\n9a9d2b\n2b4e1b\n2b6e1b\n2b5e1b\n1b1a2b\n2b4e2a4d\n2b6d1a2b5e2a6f2b11e3a6f2b3a4f\n2b5d2a4b3a4f\n4b\n2b6a8f2a19d9b2a3f\n2b6a12f1a9b1a14b2f3b2a9f\n2b6a3f2a11d1a25b\n2b5a2b7f2b2f2b2a8d14b\n5b7f2b6f2b2a8d1b7d5b3a8d13b\n5b8f2b4f2b2a8d1b\n20b4a12c2a10c1a16b3a6c1b\n5b\n2b5a2b11f2b4f2b2a8d1b7f2a4f2b4f2b\n5b5f2b7f2b2a8d1b2c2b\n5b7f2b4f2b2a8d1b5f2b\n4b2f2a1f1b10d2b\n2b6a6f1a11b6d1b\n5b1e2b2a\n11b4a14c2a\n13b4a14c2a\n22b1f2b4a7c\n3b\n2b6a6f1a6b3d1b\n6b1f1b\n12b9d2b1e2b2a8b3a9b\n6b\n4b5f1a14b\n4b7f1a20b\n4b5f1a7b3a7b7f2a1f1b\n4b5f1a6b4a7c2a6b4a12c\n2b6a9f1a\n11b4d2b5e2b4a13b4d2b1e2b2a9b3a9b3a2c\n2b9a5d1b4e2a6f5b\n4b6d2b4e2b2a4b3a27b\n4b7d1b2c1b\n4b2a14b3a12b4d1b4f1b\n3b\n2b9a4d1b5e2a6f3b\n4b5d1b\n19b\n8b1a8b8d7b\n10b1a8b6d2b1e2b2a3b3a7b\n10b1a2b3a14b\n8b1a8b\n5b\n3b\n2b9a4d1b4e2a6f3b\n4b7d1b2c1b\n4b4d1b5f1b\n4b2d18b\n3b\n2b9a7d4b\n4b2a14b3a11b4a7b4d2b1e2b2a3b4d6b\n6b7d1b\n21b\n10b2a31c\n10b2a41c\n7b\n6b6a\n5b\n4b2a2b1a7b\n6b4d7b2a1f1b\n6b6a\n5b\n4b2a2b\n11b4a13c2a\n21b1f2b4a10c2a\n23b1f2b4a8c\n7b\n6b2d1b8c1b\n6b7d1b63c1b\n6b6a\n5b\n4b6d12b7d44b\n4b5d4b\n3b\n2b9a5d4b\n4b6d1b8d12b\n4b2d13b\n4b7d1b2c1b\n4b4d1b4f1b\n4b6d1b24c1b\n3b\n2b6a10f1a\n13b4a6c\n6b1a3b\n6b1a14b3d2b1e2b1e2b2a\n19b4a10c1a8b12d1b3f1a4b2a6d3b2a1f1b\n9b\n2b6a8f1a8b\n4b1a3b\n4b2a1f1b13d1b\n18b3d2b3e2b2a5b11d4b\n9b3e2b3a4d24b7d5b11d11b\n7b\n2b6a9f1a14b2a2b\n5b5f5d1a8b1f4b\n12b4a11c2a2b\n9b5f5d1a18b5c7b1f4b\n17b3d2b1e2b1e2b2a2b\n13b4f\n14b3d1a8b\n14b5d1a2b\n24b1f1b\n22b1f1b\n30b1f1b\n35b2a7b1a11b1a9b\n16b\n14b\n13b\n10b4f1b\n8b\n7b6f\n8b23d1a8c\n8b4d1a9c\n8b5d1a12b18c15b2f3b\n7b\n14b4a12c\n10b1a7b2a2f2a6c1a7b6f\n10b1a7b4a11c2a14c2a11c2b1a\n19b2a1f2b1a\n12b7c1a\n18b6f1b\n8b6f1b\n6b4f1b\n3b\n2b6a9d1a2b\n5b5f5d1a8b2f4b\n7b5f5d1a18b5c7b2f14b12c4b\n9b5f5d1a9b1f4b\n11b6f\n12b17d1a8c\n12b4d1a14c\n12b5d1a13b2f14b2f3b\n11b\n24b\n12b6f1b\n11b2a17b2a2b4f21b4f2b\n10b4f1b\n14b2a10b\n8b4f1b\n7b5f5d1a8b2f4b\n22b3d2b1e2b1e2b2a2b\n11b21f\n12b3d1a9b\n12b5d1a9b\n12b11d1a15b\n12b7d1a8b8d10b\n12b8d1a15b\n12b8d1a14b\n12b7d1a1b2a6b\n12b7d1a4b3a4d10b\n12b\n11b\n20b2a2b\n11b7f\n12b5d1a2b\n33b2a3f2a2f1b\n33b2f1b\n31b1f1b\n14b\n12b10d1a18b\n12b5d1a10b\n12b11d1a24b\n12b7d1a4b3a4d1b4f2b\n12b6d1a4b3a4d1b5f2b\n12b13d1a2b4e2b3a5d6b7f1a8b1a5b\n12b\n10b\n8b4f1b\n7b2a6b2a2b\n9b6f\n10b4d1a9c\n10b23d1a8c\n10b5d1a26b\n9b\n17b\n10b6f1b\n8b\n6b4f1b\n3b\n2b6a8d1a2b\n5b4f2b3a9b5d1a8b2f4b\n7b1a5b2a10b\n12b4a11c1a2b\n9b15f4d1a22b14f1b\n8b1a2b\n16b\n8b\n7b4f\n8b5d1a2b\n25b5c1b\n20b6c1b\n22b8c1b\n26b15c1b\n15b1f1b\n10b\n7b\n9b7f1b\n11b2a6b2a2b\n13b9f7d1a10c5d1a14b7d1a8b\n20b\n14b8f1b\n12b\n17b2a2f2a2b\n13b8f\n14b7d1a9c\n14b5d1a13b\n14b7d1a4b3a4d7b2a1f2b\n13b\n22b\n14b8f1b\n12b\n10b7f1b\n9b7f1b\n16b4a9c2a2b\n13b9f7d1a10c5d1a14b7d1a8b\n27b\n14b8f1b\n12b\n17b4a7c2a6b4a6c2b4a14b2a2b\n13b8f\n14b7d1a9c\n14b5d1a13b\n14b7d1a4b2a2b\n16b5d4b\n16b4d11b\n16b4d7b2a1f1b\n16b\n13b\n18b\n14b8f1b\n12b\n11b8f\n12b5d1a13b\n12b8d1a6b4a19c4a7b6f1b\n12b7d1a1b\n19b4a19c4a5b2a12c2a9c\n13b\n12b7d1a9b\n11b\n18b1a12b2a6c1b\n12b8f1b\n10b7f1b\n8b4f1b\n6b4f1b\n3b\n2b2a7b4a13c2a6b4a11c1b\n4b6a2b\n7b4f\n8b5d1a2b\n20b1f1b\n17b6c1b\n20b3f1b\n21b8c1b\n26b15c1b\n15b2f1b\n10b\n7b\n9b5f5d1a14b10c4b\n16b4a13c1a2b\n13b4f47b4f1b\n12b1a2b\n13b8f\n14b9d\n14b5d1a16c\n14b7d1a7b\n14b5d1a10b\n14b13d1a6b\n14b\n12b\n10b4f1b\n17b\n8b4f1b\n5b\n2b6a2b\n5b10f5d1a1b3f2b\n12b1a2b7f5d1a12b2f15b6f2b1a9b\n6b9f1b\n3b\n1b\n\n16a20d3b4e2b1a3b4e2a4d5b\n2b5a2b6f2b3f2b2a8d1b1d1b13d2a4f2b4f1b\n2b6a7d1a2b5e2a6f2b11e3a6f2b2a\n4b3d7b6d6b3d26b\n2b6a2b\n6b\n12b4a9c1a2b\n9b13f5d1a21c5d1a1b3f2b\n12b5e2b2a2b\n13b5f5d1a12b2f4b\n15b10f4d1a7b5d1a8b6d1a11b\n14b4f1b\n12b\n10b12f1b\n8b1a2b\n9b10f4d1a7b6d1a11b\n8b\n14b2a2b\n9b8f16d1a9b9d1a4b3a3d1b4f5b\n8b\n7b\n3b\n1b"
+      "code": "import React, { useRef, useState } from \"react\"\nimport * as V from \"@jackkkonggg/vega-native\"\nimport { Animated, Easing, useWindowDimensions, View } from \"react-native\"\nimport { DemoFrame, DemoRow, Hint } from \"./layout\"\nimport { PanelTrigger } from \"./overlay-panel\"\nimport fixtures from \"./search-fixtures.json\"\n\ntype Kind = keyof typeof fixtures.questions\n\ntype Answers = Record<string, string[]>\n\ntype Item = {\n  name: string\n  title: string\n  description?: string\n  required: boolean\n  multiple?: boolean\n  choices: readonly {\n    value: string\n    label: string\n    description?: string\n    checked?: boolean\n  }[]\n  input?: {\n    label: string\n    initial?: string\n    placeholder?: string\n  }\n}\n\ntype Definition = {\n  items: readonly Item[]\n  initial: string\n  submit: string\n  toast: string\n  progress: boolean\n  shortcuts?: string\n}\n\nfunction defaults(def: Definition, kind: Kind): Answers {\n  return Object.fromEntries(\n    def.items.map((q) => [\n      q.name,\n      kind === \"conditional\" && q.name === \"runtime\"\n        ? [\"local\"]\n        : q.input?.initial\n          ? [q.input.initial]\n          : q.choices.filter((c) => c.checked).map((c) => c.value),\n    ])\n  )\n}\n\nfunction StepTransition({\n  step,\n  children,\n}: {\n  step: string\n  children: React.ReactNode\n}) {\n  const t = useRef(new Animated.Value(1)).current\n  const reduced = V.useReducedMotion()\n  React.useLayoutEffect(() => {\n    if (reduced) {\n      t.setValue(1)\n      return\n    }\n    t.setValue(0)\n    const animation = Animated.timing(t, {\n      toValue: 1,\n      duration: 300,\n      easing: Easing.bezier(0.25, 0.1, 0.25, 1),\n      useNativeDriver: V.nativeMotionDriver,\n      isInteraction: false,\n    })\n    animation.start()\n    return () => animation.stop()\n  }, [step, reduced, t])\n  return (\n    <Animated.View\n      style={{\n        opacity: t,\n        transform: [\n          {\n            translateY: t.interpolate({\n              inputRange: [0, 1],\n              outputRange: [8, 0],\n            }),\n          },\n        ],\n      }}\n    >\n      {children}\n    </Animated.View>\n  )\n}\n\nconst keys: Record<string, string> = {\n  direction: \"Direction\",\n  signals: \"Progress signals\",\n  timing: \"Timing\",\n  context: \"Context\",\n  approach: \"Approach\",\n  task: \"Task\",\n  constraints: \"Constraints\",\n  review: \"Review\",\n  action: \"Action\",\n  detail: \"Detail\",\n  audience: \"Audience\",\n  scope: \"Scope\",\n  checks: \"Verification\",\n  output: \"Output\",\n  change: \"Migration\",\n  verification: \"Verification\",\n  notes: \"Notes\",\n  runtime: \"Runtime\",\n  environment: \"Environment\",\n  approval: \"Approval\",\n  permission: \"Permission\",\n  strategy: \"Commits\",\n  tests: \"Tests\",\n  delivery: \"Delivery\",\n}\n\nfunction summary(\n  kind: Kind,\n  def: Definition,\n  answers: Answers,\n  skippedItem: string | null,\n  shortcut: string\n) {\n  const fields = def.items.map((q) => {\n    const field =\n      kind === \"card\" && q.name === \"output\"\n        ? \"Handoff\"\n        : kind === \"dialog\" && q.name === \"tests\"\n          ? \"Verification\"\n          : keys[q.name]\n    let value = answers[q.name]?.join(\", \") || \"None\"\n    if (\n      kind === \"conditional\" &&\n      q.name === \"environment\" &&\n      answers.runtime[0] !== \"cloud\"\n    )\n      value = \"Not applicable\"\n    if (q.name === \"constraints\" && skippedItem === q.name) value = \"Skipped\"\n    return field + \": \" + value\n  })\n  if (kind === \"shortcuts\") fields.push(\"Shortcuts: \" + shortcut)\n  return fields.join(\" · \")\n}\n\nconst modes = [\n  { value: \"none\", label: \"No shortcuts\" },\n  { value: \"letters\", label: \"Letters\" },\n  { value: \"numbers\", label: \"Numbers\" },\n]\n\nconst checkpoints: Record<string, string> = {\n  scope: \"Change scope\",\n  checks: \"Verification\",\n  output: \"Final output\",\n}\n\nfunction Questions({\n  kind,\n  notify,\n  close,\n}: {\n  kind: Kind\n  notify: (title: string, description?: string) => void\n  close?: () => void\n}) {\n  const compact = useWindowDimensions().width < 640\n  const actionStyle = compact ? { minHeight: 44 } : undefined\n  const def: Definition = fixtures.questions[kind]\n  const [current, go] = useState(def.initial),\n    [answers, answer] = useState<Answers>(() => defaults(def, kind)),\n    [shortcut, mode] = useState(\n      def.shortcuts === \"shortcuts\" ? \"letters\" : (def.shortcuts ?? \"none\")\n    )\n  const [skippedItem, skip] = useState<string | null>(null),\n    [error, invalid] = useState(\"\"),\n    [editing, edit] = useState(false),\n    p = V.usePalette()\n  const steps = def.items.filter(\n    (q) =>\n      kind !== \"conditional\" ||\n      q.name !== \"environment\" ||\n      answers.runtime[0] === \"cloud\"\n  )\n  const index = Math.max(\n      0,\n      steps.findIndex((q) => q.name === current)\n    ),\n    item = steps[index],\n    values = answers[item.name],\n    last = index === steps.length - 1,\n    card = kind === \"card\" || kind === \"validation\"\n  const freeform =\n    values.find((value) => !item.choices.some((c) => c.value === value)) ?? \"\"\n  function write(next: string[]) {\n    answer((prev) => ({ ...prev, [item.name]: next }))\n    invalid(\"\")\n    if (skippedItem === item.name) skip(null)\n  }\n  function pick(value: string) {\n    write(\n      item.multiple\n        ? values.includes(value)\n          ? values.filter((v) => v !== value)\n          : [...values, value]\n        : [value]\n    )\n  }\n  function step(next: number) {\n    invalid(\"\")\n    edit(false)\n    go(steps[next].name)\n  }\n  function proceed() {\n    if (skippedItem !== item.name && !values.some((v) => v.trim())) {\n      invalid(\n        item.required\n          ? \"Choose an answer to continue.\"\n          : \"Choose an answer or skip this question.\"\n      )\n      return\n    }\n    if (!last) {\n      step(index + 1)\n      return\n    }\n    if (\n      kind === \"validation\" &&\n      answers.detail[0] === \"summary\" &&\n      answers.audience[0] === \"public\"\n    ) {\n      go(\"detail\")\n      invalid(\"Public answers need enough context. Choose a complete answer.\")\n      return\n    }\n    notify(def.toast, summary(kind, def, answers, skippedItem, shortcut))\n    close?.()\n  }\n  function reset() {\n    answer(defaults(def, kind))\n    go(def.initial)\n    invalid(\"\")\n    skip(null)\n    notify(\"Saved answers restored\")\n  }\n  const shortcuts =\n    shortcut === \"none\"\n      ? []\n      : item.choices.map((_, i) =>\n          shortcut === \"letters\" ? String.fromCharCode(65 + i) : String(i + 1)\n        )\n  const hotkeys = editing\n    ? {}\n    : V.keyboardProps(\n        shortcuts.map((key) => key.toLowerCase()),\n        (key) => pick(item.choices[shortcuts.indexOf(key.toUpperCase())].value)\n      )\n  const progress = def.progress && (\n    <View style={{ gap: 8 }}>\n      {kind === \"progress\" && (\n        <View style={{ flexDirection: \"row\", gap: 6 }}>\n          {steps.map((q, i) => (\n            <View\n              key={q.name}\n              style={{\n                height: 6,\n                flex: 1,\n                borderRadius: 3,\n                backgroundColor: i <= index ? p.primary : p.muted,\n              }}\n            />\n          ))}\n        </View>\n      )}\n      <V.Text\n        accessibilityLiveRegion=\"polite\"\n        type=\"caption\"\n        style={{ color: p[\"muted-foreground\"], lineHeight: 16 }}\n      >\n        {kind === \"validation\"\n          ? index + 1 + \" / \" + steps.length\n          : (kind === \"progress\" ? \"Checkpoint \" : \"Question \") +\n            (index + 1) +\n            \" of \" +\n            steps.length}\n      </V.Text>\n    </View>\n  )\n  const question = (\n    <View style={{ gap: 20 }}>\n      <View style={{ flexDirection: \"row\", gap: 12, alignItems: \"flex-start\" }}>\n        <View style={{ flex: 1 }}>\n          <V.Text\n            accessibilityRole=\"header\"\n            type=\"label-strong\"\n            style={{ fontSize: 16, lineHeight: 24 }}\n          >\n            {item.title}\n          </V.Text>\n          {!!item.description && <Hint>{item.description}</Hint>}\n        </View>\n        {card && progress}\n      </View>\n      <View style={{ gap: 12 }}>\n        {item.choices.map((c, i) => (\n          <V.QuestionnaireChoice\n            key={c.value}\n            label={c.label}\n            description={c.description}\n            checked={values.includes(c.value)}\n            multiple={item.multiple}\n            shortcut={shortcuts[i]}\n            invalid={!!error}\n            onPress={() => pick(c.value)}\n          />\n        ))}\n        {item.input && (\n          <V.Input\n            style={{\n              minHeight: compact ? 44 : 36,\n              paddingHorizontal: 10,\n              paddingVertical: 4,\n            }}\n            aria-label={item.input.label}\n            value={freeform}\n            placeholder={item.input.placeholder}\n            onFocus={() => edit(true)}\n            onBlur={() => edit(false)}\n            onValueChange={(text) => write(text.length ? [text] : [])}\n          />\n        )}\n      </View>\n      {!!error && (\n        <V.Text\n          type=\"body-sm\"\n          accessibilityLiveRegion=\"polite\"\n          style={{ color: p.destructive }}\n        >\n          {error}\n        </V.Text>\n      )}\n    </View>\n  )\n  const content = (\n    <View {...hotkeys} style={{ gap: 24 }}>\n      {!card && progress}\n      {kind === \"animated\" ? (\n        <StepTransition step={current}>{question}</StepTransition>\n      ) : (\n        question\n      )}\n      <View\n        style={{\n          flexDirection: \"row\",\n          flexWrap: \"wrap\",\n          alignItems: \"center\",\n          justifyContent: \"space-between\",\n          gap: 8,\n        }}\n      >\n        <DemoRow>\n          {!!close && (\n            <V.Button variant=\"outline\" style={actionStyle} onClick={close}>\n              Cancel\n            </V.Button>\n          )}\n          {index > 0 && (\n            <V.Button\n              variant=\"outline\"\n              style={actionStyle}\n              onClick={() => step(index - 1)}\n            >\n              Previous\n            </V.Button>\n          )}\n        </DemoRow>\n        <DemoRow>\n          {kind === \"resume\" && (\n            <V.Button variant=\"outline\" style={actionStyle} onClick={reset}>\n              Reset changes\n            </V.Button>\n          )}\n          {(kind === \"skip\" || kind === \"demo\") && !item.required && (\n            <V.Button\n              variant=\"outline\"\n              style={actionStyle}\n              onClick={() => {\n                write([])\n                skip(item.name)\n                step(index + 1)\n              }}\n            >\n              Skip\n            </V.Button>\n          )}\n          <V.Button\n            style={actionStyle}\n            disabled={kind === \"navigation-state\" && !values.length}\n            variant={\n              kind === \"navigation-state\" && !last ? \"secondary\" : \"default\"\n            }\n            onClick={proceed}\n          >\n            {last ? def.submit : \"Next\"}\n          </V.Button>\n        </DemoRow>\n      </View>\n    </View>\n  )\n  if (kind === \"controlled\" || kind === \"shortcuts\")\n    return (\n      <View\n        style={{\n          flexGrow: 1,\n          width: \"100%\",\n          maxWidth: 448,\n          alignSelf: \"center\",\n          justifyContent: \"space-between\",\n          gap: 24,\n        }}\n      >\n        <View style={{ alignSelf: \"flex-end\" }}>\n          {kind === \"controlled\" ? (\n            <Hint>Current checkpoint: {checkpoints[item.name]}</Hint>\n          ) : (\n            <V.Select value={shortcut} onValueChange={mode}>\n              <V.SelectTrigger aria-label=\"Shortcut style\">\n                <V.SelectValue />\n              </V.SelectTrigger>\n              <V.SelectContent>\n                {modes.map((option) => (\n                  <V.SelectItem key={option.value} value={option.value}>\n                    {option.label}\n                  </V.SelectItem>\n                ))}\n              </V.SelectContent>\n            </V.Select>\n          )}\n        </View>\n        {content}\n      </View>\n    )\n  return (\n    <DemoFrame width={448}>\n      {card ? <V.Card style={{ padding: 24 }}>{content}</V.Card> : content}\n    </DemoFrame>\n  )\n}\n\nexport function QuestionnaireExample({ kind }: { kind: Kind }) {\n  const [notice, set] = useState<V.ToastMessage | null>(null)\n  const notify = (title: string, description?: string) =>\n    set({ id: String(Date.now()), title, description })\n  return (\n    <>\n      {kind === \"dialog\" ? (\n        <PanelTrigger label=\"Open clarification\" width={512}>\n          {(close) => (\n            <View style={{ padding: 24 }}>\n              <Questions kind={kind} close={close} notify={notify} />\n            </View>\n          )}\n        </PanelTrigger>\n      ) : (\n        <Questions kind={kind} notify={notify} />\n      )}\n      {notice && (\n        <V.Toast floating message={notice} onDismiss={() => set(null)} />\n      )}\n    </>\n  )\n}",
+      "runs": "6a29b5a7c\n7a2f2a3b5a26c\n6a49b5a14c\n6a30b5a10c\n6a18b5a17c\n6a10b5a24c\n\n5a5d14a19b\n\n5a8d2a6d1b6f2b6f3b\n\n5a5d1a2b\n2b4e2a6f\n2b5e2a6f\n2b11e3a6f\n2b8e2a7f\n2b8e3a7f\n2b7e10a2b\n4b5e2a6f\n4b5e2a6f\n4b11e3a6f\n4b7e3a7f\n5b\n2b5e2a2b\n4b5e2a6f\n4b7e3a6f\n4b11e3a6f\n3b\n1b\n\n5a11d1a2b\n2b5e11a4d2b\n2b7e2a6f\n2b6e2a6f\n2b5e2a6f\n2b8e2a7f\n2b9e3a6f\n1b\n\n9a8d1b3e2a10d2b4e2a4d1b2a7d2b\n2b6a8b11d1b\n14b3d2b1e2b2a2b\n13b\n11b4a14c2a8b4a9c\n8b1a2b7c1b\n8b1a17b\n10b1a18b\n10b1a11b6d2b1e2b2a12b3d2b1e2b2a10b\n6b\n3b\n1b\n\n9a14d2b\n2b4e1b\n2b8e1b\n1b1a2b\n2b4e2a6f\n2b8e2a5d1b9d\n4b\n2b6a2f2a6d1b3a10b5d1b1f10b\n2b6a8f2a1f1b16d2b\n8b15d4b2a2b\n4b2a12b\n8b8d1b1f1b\n6b6a\n5b\n6b8d1b1f1b\n4b6a10f1a10b6d5b\n15b1f1b\n16b3f1b\n21b6d1b4f2b3f2b4f2b1f2b\n23b1f20b\n21b5f1b\n6b\n14b5d2b\n4b6a4b2a11b4d2b\n24b\n2b6a2b\n5b13f\n6b5d1a2b\n19b\n20b\n11b\n26b11d2b\n27b1f2b1f2b\n28b1f2b1f2b\n15b\n12b\n10b\n8b\n5b\n16b\n6b13f1b\n3b\n1b\n\n6a4f2a6d1b6f2b6f2b1a2b\n13b11c1b\n11b18c1b\n10b8c1b\n11b9c1b\n12b10c1b\n8b6c1b\n15b13c1b\n10b8c1b\n10b8c1b\n10b8c1b\n12b10c1b\n9b7c1b\n10b14c1b\n10b8c1b\n10b11c1b\n16b14c1b\n9b7c1b\n11b9c1b\n15b13c1b\n12b10c1b\n14b12c1b\n12b9c1b\n9b7c1b\n12b10c1b\n1b\n\n9a7d1b\n2b4e2a4d1b\n2b3e2a10d1b\n2b7e2a7d1b\n2b11e2a7f2a4f1b\n2b8e2a6f\n3b\n2b6a7f1a11b3d2b1e2b2a2b\n4b6a6f1a\n11b4a7c2a8b4a8c\n8b2a9c\n8b1a6b4a9c2a8b4a7c\n10b2a14c\n10b1a13b\n4b3a7b1a18b4d1b4c2b3a6c\n4b2a2b\n11b4a14c2a\n13b4a14c2a\n22b1f2b4a7c\n5b\n12b2a16c\n4b2a9b4a14c2a13b3a15b2a9c\n4b6a7b2a5c1a6b\n4b\n2b2a7b4a11c9b4d1b14c1a10b\n2b6a8b4d1b5c1b\n1b\n\n6a6f1a2b\n11b6c9b14c3b\n11b9c9b9c3b\n11b9c9b9c3b\n1b\n\n6a11f2a6d1b6f2b6f2b1a2b\n9b14c1b\n10b14c1b\n10b14c1b\n1b\n\n9a9d2b\n2b4e1b\n2b6e1b\n2b5e1b\n1b1a2b\n2b4e2a4d\n2b6d1a2b5e2a6f2b11e3a6f2b3a4f\n2b5d2a4b3a4f\n4b\n2b6a8f2a19d9b2a3f\n2b6a12f1a9b1a14b2f3b2a9f\n2b6a3f2a11d1a25b\n2b5a2b7f2b2f2b2a8d14b\n5b7f2b6f2b2a8d1b7d5b3a8d13b\n5b8f2b4f2b2a8d1b\n20b4a12c2a10c1a16b3a6c1b\n5b\n2b5a2b11f2b4f2b2a8d1b7f2a4f2b4f2b\n5b5f2b7f2b2a8d1b2c2b\n5b7f2b4f2b2a8d1b5f2b\n4b2f2a1f1b10d2b\n2b6a6f1a11b6d1b\n5b1e2b2a\n11b4a14c2a\n13b4a14c2a\n22b1f2b4a7c\n3b\n2b6a6f1a6b3d1b\n6b1f1b\n12b9d2b1e2b2a8b3a9b\n6b\n4b5f1a14b\n4b7f1a20b\n4b5f1a7b3a7b7f2a1f1b\n4b5f1a6b4a7c2a6b4a12c\n2b6a9f1a\n11b4d2b5e2b4a13b4d2b1e2b2a9b3a9b3a2c\n2b9a5d1b4e2a6f5b\n4b6d2b4e2b2a4b3a27b\n4b7d1b2c1b\n4b2a14b3a12b4d1b4f1b\n3b\n2b9a4d1b5e2a6f3b\n4b5d1b\n19b\n8b1a8b8d7b\n10b1a8b6d2b1e2b2a3b3a7b\n10b1a2b3a14b\n8b1a8b\n5b\n3b\n2b9a4d1b4e2a6f3b\n4b7d1b2c1b\n4b4d1b5f1b\n4b2d18b\n3b\n2b9a7d4b\n4b2a14b3a11b4a7b4d2b1e2b2a3b4d6b\n6b7d1b\n21b\n10b2a31c\n10b2a41c\n7b\n6b6a\n5b\n4b2a2b1a7b\n6b4d7b2a1f1b\n6b6a\n5b\n4b2a2b\n11b4a13c2a\n21b1f2b4a10c2a\n23b1f2b4a8c\n7b\n6b2d1b8c1b\n6b7d1b63c1b\n6b6a\n5b\n4b6d12b7d44b\n4b5d4b\n3b\n2b9a5d4b\n4b6d1b8d12b\n4b2d13b\n4b7d1b2c1b\n4b4d1b4f1b\n4b6d1b24c1b\n3b\n2b6a10f1a\n13b4a6c\n6b1a3b\n6b1a14b3d2b1e2b1e2b2a\n19b4a10c1a8b12d1b3f1a4b2a6d3b2a1f1b\n9b\n2b6a8f1a8b\n4b1a3b\n4b2a1f1b13d1b\n18b3d2b3e2b2a5b11d4b\n9b3e2b3a4d24b7d5b11d11b\n7b\n2b6a9f1a14b2a2b\n5b5f5d1a8b1f4b\n12b4a11c2a2b\n9b5f5d1a18b5c7b1f4b\n17b3d2b1e2b1e2b2a2b\n13b4f\n14b3d1a8b\n14b5d1a2b\n24b1f1b\n22b1f1b\n30b1f1b\n35b2a7b1a11b1a9b\n16b\n14b\n13b\n10b4f1b\n8b\n7b6f\n8b23d1a8c\n8b4d1a9c\n8b5d1a12b18c15b2f3b\n7b\n14b4a12c\n10b1a7b2a2f2a6c1a7b6f\n10b1a7b4a11c2a14c2a11c2b1a\n19b2a1f2b1a\n12b7c1a\n18b6f1b\n8b6f1b\n6b4f1b\n3b\n2b6a9d1a2b\n5b5f5d1a8b2f4b\n7b5f5d1a18b5c7b2f14b12c4b\n9b5f5d1a9b1f4b\n11b6f\n12b17d1a8c\n12b4d1a14c\n12b5d1a13b2f14b2f3b\n11b\n24b\n12b6f1b\n11b2a17b2a2b4f21b4f2b\n10b4f1b\n14b2a10b\n8b4f1b\n7b5f5d1a8b2f4b\n22b3d2b1e2b1e2b2a2b\n11b21f\n12b3d1a9b\n12b5d1a9b\n12b11d1a15b\n12b7d1a8b8d10b\n12b8d1a15b\n12b8d1a14b\n12b7d1a1b2a6b\n12b7d1a4b3a4d10b\n12b\n11b\n20b2a2b\n11b7f\n12b5d1a2b\n33b2a3f2a2f1b\n33b2f1b\n31b1f1b\n14b\n12b10d1a18b\n12b5d1a10b\n12b11d1a24b\n12b7d1a4b3a4d1b4f2b\n12b6d1a4b3a4d1b5f2b\n12b13d1a2b4e2b3a5d6b7f1a8b1a5b\n12b\n10b\n8b4f1b\n7b2a6b2a2b\n9b6f\n10b4d1a9c\n10b23d1a8c\n10b5d1a26b\n9b\n17b\n10b6f1b\n8b\n6b4f1b\n3b\n2b6a8d1a2b\n5b4f2b3a9b5d1a8b2f4b\n7b1a5b2a10b\n12b4a11c1a2b\n9b15f4d1a22b14f1b\n8b1a2b\n16b\n8b\n7b4f\n8b5d1a2b\n25b5c1b\n20b6c1b\n22b8c1b\n26b15c1b\n15b1f1b\n10b\n7b\n9b7f1b\n11b2a6b2a2b\n13b9f7d1a10c5d1a14b7d1a8b\n20b\n14b8f1b\n12b\n17b2a2f2a2b\n13b8f\n14b7d1a9c\n14b5d1a13b\n14b7d1a4b3a4d7b2a1f2b\n13b\n22b\n14b8f1b\n12b\n10b7f1b\n9b7f1b\n16b4a9c2a2b\n13b9f7d1a10c5d1a14b7d1a8b\n27b\n14b8f1b\n12b\n17b4a7c2a6b4a6c2b4a14b2a2b\n13b8f\n14b7d1a9c\n14b5d1a13b\n14b7d1a4b2a2b\n16b5d4b\n16b4d11b\n16b4d7b2a1f1b\n16b\n13b\n18b\n14b8f1b\n12b\n11b8f\n12b5d1a13b\n12b8d1a6b4a19c4a7b6f1b\n12b7d1a1b\n19b4a19c4a5b2a12c2a9c\n13b\n12b7d1a9b\n11b\n18b1a12b2a6c1b\n12b8f1b\n10b7f1b\n8b4f1b\n6b4f1b\n3b\n2b2a7b4a13c2a6b4a11c1b\n4b6a2b\n7b4f\n8b5d1a2b\n20b1f1b\n17b6c1b\n20b3f1b\n21b8c1b\n26b15c1b\n15b2f1b\n10b\n7b\n9b5f5d1a14b10c4b\n16b4a13c1a2b\n13b4f47b4f1b\n12b1a2b\n13b9f5d1a11b13d1a7b\n15b16f10d1a16c1b\n17b13f3b\n16b15f1b\n15b15f1b\n23b3d2b6e2b2a2b\n19b13f3d1a15b5d1a15b\n34b\n20b12f1b\n19b\n16b15f1b\n14b8f1b\n12b\n10b4f1b\n17b\n8b4f1b\n5b\n2b6a2b\n5b10f5d1a1b3f2b\n12b1a2b7f5d1a12b2f15b6f2b1a9b\n6b9f1b\n3b\n1b\n\n16a20d3b4e2b1a3b4e2a4d5b\n2b5a2b6f2b3f2b2a8d1b1d1b13d2a4f2b4f1b\n2b6a7d1a2b5e2a6f2b11e3a6f2b2a\n4b3d7b6d6b3d26b\n2b6a2b\n6b\n12b4a9c1a2b\n9b13f5d1a21c5d1a1b3f2b\n12b5e2b2a2b\n13b5f5d1a12b2f4b\n15b10f4d1a7b5d1a8b6d1a11b\n14b4f1b\n12b\n10b12f1b\n8b1a2b\n9b10f4d1a7b6d1a11b\n8b\n14b2a2b\n9b8f16d1a9b9d1a4b3a3d1b4f5b\n8b\n7b\n3b\n1b"
     },
     "demos/overlay-panel.tsx#PanelTrigger": {
       "path": "demos/overlay-panel.tsx",

@@ -719,14 +719,18 @@ function TranscriptExample({ kind }: { kind: Kind }) {
       footer = (
         <View style={spread}>
           <View style={{ width: 146 }}>
-            <V.Select
-              hideLabel
-              label="Animation preset"
-              menuWidth={170}
-              value={preset}
-              onValueChange={setPreset}
-              options={presets}
-            />
+            <V.Select value={preset} onValueChange={setPreset}>
+              <V.SelectTrigger aria-label="Animation preset">
+                <V.SelectValue />
+              </V.SelectTrigger>
+              <V.SelectContent width={170}>
+                {presets.map((option) => (
+                  <V.SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </V.SelectItem>
+                ))}
+              </V.SelectContent>
+            </V.Select>
           </View>
           <SendButton disabled={!t.next || t.busy} send={t.send} />
         </View>

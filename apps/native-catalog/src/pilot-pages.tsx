@@ -1,5 +1,15 @@
 import React, { useState } from "react"
-import { Select } from "@jackkkonggg/vega-native"
+import {
+  Field,
+  FieldLabel,
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectTrigger,
+  SelectValue,
+} from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
 export { Typography } from "./foundations"
@@ -24,21 +34,41 @@ export function SelectExamples() {
     <View
       style={{ gap: 20, width: "100%", maxWidth: 320, alignSelf: "center" }}
     >
-      <Select
-        label="Language"
-        testID="select-demo"
-        value={value}
-        options={choices}
-        onValueChange={setValue}
-      />
-      <Select
-        label="Disabled language"
-        testID="select-disabled"
-        disabled
-        value={value}
-        options={choices}
-        onValueChange={setValue}
-      />
+      <Field>
+        <FieldLabel>Language</FieldLabel>
+        <Select value={value} onValueChange={setValue} testID="select-demo">
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {choices.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
+      <Field>
+        <FieldLabel>Disabled language</FieldLabel>
+        <Select
+          value={value}
+          onValueChange={setValue}
+          disabled
+          testID="select-disabled"
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {choices.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
     </View>
   )
 }
@@ -49,15 +79,20 @@ const fruits = ["Apple", "Banana", "Blueberry", "Grapes", "Pineapple"].map(
 export function SelectDemo() {
   const [value, choose] = useState("")
   return (
-    <Select
-      label="Fruit"
-      hideLabel
-      groupLabel="Fruits"
-      testID="fruit-select"
-      placeholder="Select a fruit"
-      options={fruits}
-      value={value}
-      onValueChange={choose}
-    />
+    <Select value={value} onValueChange={choose} testID="fruit-select">
+      <SelectTrigger aria-label="Fruit">
+        <SelectValue placeholder="Select a fruit" />
+      </SelectTrigger>
+      <SelectContent>
+        <SelectGroup>
+          <SelectLabel>Fruits</SelectLabel>
+          {fruits.map((option) => (
+            <SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectGroup>
+      </SelectContent>
+    </Select>
   )
 }

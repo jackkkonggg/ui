@@ -45,27 +45,35 @@ export function PaymentFields() {
             <View style={{ flex: 1 }}>
               <V.Field>
                 <V.FieldLabel>Month</V.FieldLabel>
-                <V.Select
-                  hideLabel
-                  label="Month"
-                  value={month}
-                  options={options(1, 12)}
-                  onValueChange={m}
-                  placeholder="MM"
-                />
+                <V.Select value={month} onValueChange={m}>
+                  <V.SelectTrigger aria-label="Month">
+                    <V.SelectValue placeholder="MM" />
+                  </V.SelectTrigger>
+                  <V.SelectContent>
+                    {options(1, 12).map((option) => (
+                      <V.SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </V.SelectItem>
+                    ))}
+                  </V.SelectContent>
+                </V.Select>
               </V.Field>
             </View>
             <View style={{ flex: 1 }}>
               <V.Field>
                 <V.FieldLabel>Year</V.FieldLabel>
-                <V.Select
-                  hideLabel
-                  label="Year"
-                  value={year}
-                  options={options(2024, 6)}
-                  onValueChange={y}
-                  placeholder="YYYY"
-                />
+                <V.Select value={year} onValueChange={y}>
+                  <V.SelectTrigger aria-label="Year">
+                    <V.SelectValue placeholder="YYYY" />
+                  </V.SelectTrigger>
+                  <V.SelectContent>
+                    {options(2024, 6).map((option) => (
+                      <V.SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </V.SelectItem>
+                    ))}
+                  </V.SelectContent>
+                </V.Select>
               </V.Field>
             </View>
             <View style={{ flex: 1 }}>

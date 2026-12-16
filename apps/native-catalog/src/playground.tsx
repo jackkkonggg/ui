@@ -174,14 +174,21 @@ export function Playground() {
         </View>
         <View style={{ width: wide ? 275 : 175, maxWidth: "100%" }}>
           <V.Select
-            hideLabel
-            label="Presets"
-            testID="playground-presets"
-            placeholder="Load a preset..."
             value={selected}
-            options={options}
             onValueChange={load}
-          />
+            testID="playground-presets"
+          >
+            <V.SelectTrigger aria-label="Presets">
+              <V.SelectValue placeholder="Load a preset..." />
+            </V.SelectTrigger>
+            <V.SelectContent>
+              {options.map((option) => (
+                <V.SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </V.SelectItem>
+              ))}
+            </V.SelectContent>
+          </V.Select>
         </View>
         <V.Dialog trigger="Save" triggerVariant="secondary" title="Save preset">
           {(close) => (
@@ -400,15 +407,29 @@ export function Playground() {
               </V.TabsList>
             </V.Tabs>
           </View>
-          <V.Select
-            label="Model"
-            value={values.model}
-            options={fixtures.models.map((m) => ({
-              value: m.id,
-              label: m.name,
-            }))}
-            onValueChange={(model) => update({ model })}
-          />
+          <V.Field>
+            <V.FieldLabel>Model</V.FieldLabel>
+            <V.Select
+              value={values.model}
+              onValueChange={(model) => update({ model })}
+            >
+              <V.SelectTrigger>
+                <V.SelectValue />
+              </V.SelectTrigger>
+              <V.SelectContent>
+                {fixtures.models
+                  .map((m) => ({
+                    value: m.id,
+                    label: m.name,
+                  }))
+                  .map((option) => (
+                    <V.SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </V.SelectItem>
+                  ))}
+              </V.SelectContent>
+            </V.Select>
+          </V.Field>
           {(
             [
               { key: "temperature", label: "Temperature", max: 1, step: 0.01 },

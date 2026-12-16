@@ -218,16 +218,25 @@ function CurrencyGroup() {
       <View style={{ ...row, gap: 8 }}>
         <View style={{ ...row, flex: 1 }}>
           <View style={{ width: 60 }}>
-            <V.Select
-              hideLabel
-              value={currency}
-              label="Currency"
-              options={currencies}
-              onValueChange={setCurrency}
-              displayValue={(option) => option.value}
-              triggerStyle={{ ...left, paddingHorizontal: 10 }}
-              menuWidth={162}
-            />
+            <V.Select value={currency} onValueChange={setCurrency}>
+              <V.SelectTrigger
+                aria-label="Currency"
+                style={{ ...left, paddingHorizontal: 10 }}
+              >
+                <V.SelectValue />
+              </V.SelectTrigger>
+              <V.SelectContent width={162}>
+                {currencies.map((option) => (
+                  <V.SelectItem
+                    key={option.value}
+                    value={option.value}
+                    label={option.value}
+                  >
+                    {option.label}
+                  </V.SelectItem>
+                ))}
+              </V.SelectContent>
+            </V.Select>
           </View>
           <View style={{ flex: 1, minWidth: 0 }}>
             <V.Input

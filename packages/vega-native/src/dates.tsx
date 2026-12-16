@@ -20,7 +20,13 @@ import { focusControl } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { Overlay } from "./overlay"
-import { Select } from "./select"
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "./select"
 
 export type CalendarProps = {
   value?: string
@@ -275,41 +281,61 @@ export function Calendar({
             }}
           >
             <Select
-              compact
-              hideLabel
-              triggerStyle={{
-                minHeight: 32,
-                paddingLeft: 8,
-                paddingRight: 8,
-                gap: 6,
-              }}
-              label="Month"
               value={cursor.slice(5, 7)}
-              options={months}
               onValueChange={(month) =>
                 focusDate(
                   clampDate(cursor.slice(0, 4) + "-" + month + "-01", min, max)
                 )
               }
-            />
+            >
+              <SelectTrigger
+                aria-label="Month"
+                size="sm"
+                style={{
+                  minHeight: 32,
+                  paddingLeft: 8,
+                  paddingRight: 8,
+                  gap: 6,
+                }}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {months.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
             <Select
-              compact
-              hideLabel
-              triggerStyle={{
-                minHeight: 32,
-                paddingLeft: 8,
-                paddingRight: 8,
-                gap: 6,
-              }}
-              label="Year"
               value={cursor.slice(0, 4)}
-              options={years}
               onValueChange={(year) =>
                 focusDate(
                   clampDate(year + cursor.slice(4, 7) + "-01", min, max)
                 )
               }
-            />
+            >
+              <SelectTrigger
+                aria-label="Year"
+                size="sm"
+                style={{
+                  minHeight: 32,
+                  paddingLeft: 8,
+                  paddingRight: 8,
+                  gap: 6,
+                }}
+              >
+                <SelectValue />
+              </SelectTrigger>
+              <SelectContent>
+                {years.map((option) => (
+                  <SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
           </View>
         ) : (
           <Text type="label" accessibilityRole="header">

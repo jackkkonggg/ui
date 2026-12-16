@@ -272,19 +272,26 @@ export function LanguagePicker({
       }}
     >
       <V.Select
-        compact
-        hideLabel
-        label="Preview language"
-        options={[
-          { label: "English", value: "en" },
-          { label: "Arabic (العربية)", value: "ar" },
-          { label: "Hebrew (עברית)", value: "he" },
-        ]}
         value={language}
         onValueChange={(value) => {
           if (value === "en" || value === "ar" || value === "he") choose(value)
         }}
-      />
+      >
+        <V.SelectTrigger aria-label="Preview language" size="sm">
+          <V.SelectValue />
+        </V.SelectTrigger>
+        <V.SelectContent>
+          {[
+            { label: "English", value: "en" },
+            { label: "Arabic (العربية)", value: "ar" },
+            { label: "Hebrew (עברית)", value: "he" },
+          ].map((option) => (
+            <V.SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </V.SelectItem>
+          ))}
+        </V.SelectContent>
+      </V.Select>
     </View>
   )
 }

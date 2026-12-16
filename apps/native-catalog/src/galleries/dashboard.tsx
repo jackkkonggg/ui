@@ -3,13 +3,17 @@ import {
   Action,
   Button,
   Chart,
+  Icon,
   Panel,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Text,
   ToggleGroup,
   ToggleGroupItem,
   usePalette,
-  Icon,
 } from "@jackkkonggg/vega-native"
 import { View } from "react-native"
 
@@ -348,14 +352,21 @@ export function Dashboard({ example = false }: { example?: boolean }) {
                       </ToggleGroup>
                     ) : (
                       <View style={{ width: 156 }}>
-                        <Select
-                          hideLabel
-                          compact
-                          label="Date range"
-                          value={range}
-                          options={visitorRanges}
-                          onValueChange={setRange}
-                        />
+                        <Select value={range} onValueChange={setRange}>
+                          <SelectTrigger aria-label="Date range" size="sm">
+                            <SelectValue />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {visitorRanges.map((option) => (
+                              <SelectItem
+                                key={option.value}
+                                value={option.value}
+                              >
+                                {option.label}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
                       </View>
                     )}
                   </View>

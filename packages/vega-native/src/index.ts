@@ -20,7 +20,16 @@ export {
   VegaAppearanceProvider,
 } from "./foundations"
 export { ConfirmationSheet, Overlay, OverlayHost } from "./overlay"
-export { Select, type SelectOption, type SelectProps } from "./select"
+export {
+  Select,
+  SelectContent,
+  SelectGroup,
+  SelectItem,
+  SelectLabel,
+  SelectSeparator,
+  SelectTrigger,
+  SelectValue,
+} from "./select"
 export {
   Chart,
   type ChartProps,

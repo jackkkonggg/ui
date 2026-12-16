@@ -147,13 +147,18 @@ function Analytics() {
           }}
         >
           <View style={{ width: 142 }}>
-            <V.Select
-              hideLabel
-              label="Report date range"
-              options={ranges}
-              value={range}
-              onValueChange={pick}
-            />
+            <V.Select value={range} onValueChange={pick}>
+              <V.SelectTrigger aria-label="Report date range">
+                <V.SelectValue />
+              </V.SelectTrigger>
+              <V.SelectContent>
+                {ranges.map((option) => (
+                  <V.SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </V.SelectItem>
+                ))}
+              </V.SelectContent>
+            </V.Select>
           </View>
           <V.Button onClick={exportReport}>Export Report</V.Button>
         </View>
@@ -409,12 +414,24 @@ function Editor({
         <View style={s.minor}>
           <V.Panel>
             <V.Text type="heading">Article details</V.Text>
-            <V.Select
-              label="Issue"
-              value={draft.issue}
-              onValueChange={(issue) => change({ issue })}
-              options={fixtures.issues}
-            />
+            <V.Field>
+              <V.FieldLabel>Issue</V.FieldLabel>
+              <V.Select
+                value={draft.issue}
+                onValueChange={(issue) => change({ issue })}
+              >
+                <V.SelectTrigger>
+                  <V.SelectValue />
+                </V.SelectTrigger>
+                <V.SelectContent>
+                  {fixtures.issues.map((option) => (
+                    <V.SelectItem key={option.value} value={option.value}>
+                      {option.label}
+                    </V.SelectItem>
+                  ))}
+                </V.SelectContent>
+              </V.Select>
+            </V.Field>
             <V.Field>
               <V.FieldLabel>Author</V.FieldLabel>
               <V.Input
@@ -492,17 +509,26 @@ function MediaLibrary({ table }: { table: boolean }) {
             </V.Field>
           </View>
           <View style={{ flexGrow: 1, flexBasis: 140 }}>
-            <V.Select
-              label="File type"
-              value={type}
-              options={["All", "JPEG", "PNG", "WEBP", "MP4", "PDF"].map(
-                (value) => ({
-                  value,
-                  label: value === "All" ? "All files" : value,
-                })
-              )}
-              onValueChange={chooseType}
-            />
+            <V.Field>
+              <V.FieldLabel>File type</V.FieldLabel>
+              <V.Select value={type} onValueChange={chooseType}>
+                <V.SelectTrigger>
+                  <V.SelectValue />
+                </V.SelectTrigger>
+                <V.SelectContent>
+                  {["All", "JPEG", "PNG", "WEBP", "MP4", "PDF"]
+                    .map((value) => ({
+                      value,
+                      label: value === "All" ? "All files" : value,
+                    }))
+                    .map((option) => (
+                      <V.SelectItem key={option.value} value={option.value}>
+                        {option.label}
+                      </V.SelectItem>
+                    ))}
+                </V.SelectContent>
+              </V.Select>
+            </V.Field>
           </View>
         </View>
       </V.Panel>
@@ -721,12 +747,23 @@ export function Editorial() {
         <MediaLibrary table={page === "Media table"} />
       )}
       <View style={{ width: 230, maxWidth: "100%" }}>
-        <V.Select
-          label="Editorial preview"
-          value={page}
-          options={previews.map((value) => ({ value, label: value }))}
-          onValueChange={select}
-        />
+        <V.Field>
+          <V.FieldLabel>Editorial preview</V.FieldLabel>
+          <V.Select value={page} onValueChange={select}>
+            <V.SelectTrigger>
+              <V.SelectValue />
+            </V.SelectTrigger>
+            <V.SelectContent>
+              {previews
+                .map((value) => ({ value, label: value }))
+                .map((option) => (
+                  <V.SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </V.SelectItem>
+                ))}
+            </V.SelectContent>
+          </V.Select>
+        </V.Field>
       </View>
     </View>
   )

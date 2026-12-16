@@ -135,16 +135,25 @@ function InputForm() {
           />
         </View>
         <View style={{ flex: 1 }}>
-          <V.Select
-            label="Country"
-            value={country}
-            onValueChange={choose}
-            options={[
-              { label: "United States", value: "us" },
-              { label: "United Kingdom", value: "uk" },
-              { label: "Canada", value: "ca" },
-            ]}
-          />
+          <V.Field>
+            <V.FieldLabel>Country</V.FieldLabel>
+            <V.Select value={country} onValueChange={choose}>
+              <V.SelectTrigger>
+                <V.SelectValue />
+              </V.SelectTrigger>
+              <V.SelectContent>
+                {[
+                  { label: "United States", value: "us" },
+                  { label: "United Kingdom", value: "uk" },
+                  { label: "Canada", value: "ca" },
+                ].map((option) => (
+                  <V.SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </V.SelectItem>
+                ))}
+              </V.SelectContent>
+            </V.Select>
+          </V.Field>
         </View>
       </View>
       <ExampleField label="Address" placeholder="123 Main St" />

@@ -21,12 +21,15 @@ import {
   FieldLabel,
   HoverCard,
   Menubar,
-  type MenuAction,
   OverlayHost,
   Popover,
   RadioGroup,
   RadioGroupItem,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Sheet,
   Slider,
   Switch,
@@ -39,6 +42,7 @@ import {
   ToggleGroupItem,
   Tooltip,
   VegaAppearanceProvider,
+  type MenuAction,
   usePalette,
 } from "@jackkkonggg/vega-native"
 import type { ActivationCase } from "@jackkkonggg/vega-ui/activation"
@@ -364,13 +368,25 @@ function SelectHost({ c }: { c: SelectKeyCase }) {
   return (
     <View style={{ gap: 8, alignSelf: "flex-start", minWidth: 220 }}>
       <Select
-        label="Fruit"
-        hideLabel
         value={value}
-        options={selectFixtures[c.fixture]}
         onValueChange={setValue}
         testID="harness-select-trigger"
-      />
+      >
+        <SelectTrigger aria-label="Fruit">
+          <SelectValue />
+        </SelectTrigger>
+        <SelectContent>
+          {selectFixtures[c.fixture].map((option) => (
+            <SelectItem
+              key={option.value}
+              value={option.value}
+              disabled={option.disabled}
+            >
+              {option.label}
+            </SelectItem>
+          ))}
+        </SelectContent>
+      </Select>
       {/* An empty label would fall back to the visible text, so "nothing selected" is published as `null`. */}
       <Text
         testID="harness-value"

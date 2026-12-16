@@ -9,6 +9,12 @@ import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
 const fruit = ["Apple", "Banana", "Blueberry", "Grapes", "Pineapple"].map(
   (label) => ({ label, value: label.toLowerCase() })
 )
+type PickerOption = {
+  value: string
+  label: string
+  disabled?: boolean
+  group?: string
+}
 function Picker({
   label = "Fruit",
   width = 192,
@@ -22,27 +28,63 @@ function Picker({
   label?: string
   width?: number
   placeholder?: string
-  options?: readonly V.SelectOption[]
+  options?: readonly PickerOption[]
   disabled?: boolean
   invalid?: boolean
   showLabel?: boolean
   description?: string
 }) {
-  const [value, set] = useState(""),
-    p = V.usePalette()
+  const p = V.usePalette()
+  const groups = new Map<string | undefined, PickerOption[]>()
+  for (const option of options)
+    groups.set(option.group, [...(groups.get(option.group) ?? []), option])
+  const item = (option: PickerOption) => (
+    <V.SelectItem
+      key={option.value}
+      value={option.value}
+      disabled={option.disabled}
+    >
+      {option.label}
+    </V.SelectItem>
+  )
+  const select = (
+    <V.Select
+      disabled={disabled}
+      testID={"select-variant-" + label.toLowerCase().replaceAll(" ", "-")}
+    >
+      <V.SelectTrigger
+        aria-label={showLabel ? undefined : label}
+        aria-invalid={invalid}
+      >
+        <V.SelectValue placeholder={placeholder} />
+      </V.SelectTrigger>
+      <V.SelectContent>
+        {[...groups].map(([group, members], index) =>
+          group ? (
+            <React.Fragment key={group}>
+              {index > 0 && <V.SelectSeparator />}
+              <V.SelectGroup>
+                <V.SelectLabel>{group}</V.SelectLabel>
+                {members.map(item)}
+              </V.SelectGroup>
+            </React.Fragment>
+          ) : (
+            members.map(item)
+          )
+        )}
+      </V.SelectContent>
+    </V.Select>
+  )
   return (
     <DemoFrame width={width} gap={8}>
-      <V.Select
-        label={label}
-        hideLabel={!showLabel}
-        testID={"select-variant-" + label.toLowerCase().replaceAll(" ", "-")}
-        value={value}
-        onValueChange={set}
-        options={options}
-        placeholder={placeholder}
-        disabled={disabled}
-        invalid={invalid}
-      />
+      {showLabel ? (
+        <V.Field data-invalid={invalid}>
+          <V.FieldLabel>{label}</V.FieldLabel>
+          {select}
+        </V.Field>
+      ) : (
+        select
+      )}
       {invalid && (
         <V.Text type="body-sm" style={{ color: p.destructive }}>
           Please select a fruit.
@@ -67,15 +109,21 @@ function AlignedSelect() {
         <V.Switch checked={align} onCheckedChange={toggle} />
       </V.Field>
       <V.Select
-        testID="aligned-fruit"
         value={fruitValue}
         onValueChange={choose}
-        options={fruit}
-        label="Fruit"
-        hideLabel
-        alignItemWithTrigger={align}
-        placeholder="Select a fruit"
-      />
+        testID="aligned-fruit"
+      >
+        <V.SelectTrigger aria-label="Fruit">
+          <V.SelectValue placeholder="Select a fruit" />
+        </V.SelectTrigger>
+        <V.SelectContent alignItemWithTrigger={align}>
+          {fruit.map((option) => (
+            <V.SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </V.SelectItem>
+          ))}
+        </V.SelectContent>
+      </V.Select>
     </DemoFrame>
   )
 }

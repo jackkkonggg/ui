@@ -10,6 +10,10 @@ import {
   Input,
   Panel,
   Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
   Text,
   usePalette,
 } from "./index"
@@ -168,13 +172,25 @@ function SettingsForm({
           {!draft.providerName.trim() ? "Enter a provider name." : undefined}
         </FieldError>
       </Field>
-      <Select
-        label="Playback language"
-        testID="settings-language"
-        value={draft.language}
-        options={languages}
-        onValueChange={(language) => edit("language", language)}
-      />
+      <Field>
+        <FieldLabel>Playback language</FieldLabel>
+        <Select
+          value={draft.language}
+          onValueChange={(language) => edit("language", language)}
+          testID="settings-language"
+        >
+          <SelectTrigger>
+            <SelectValue />
+          </SelectTrigger>
+          <SelectContent>
+            {languages.map((option) => (
+              <SelectItem key={option.value} value={option.value}>
+                {option.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+      </Field>
       <Button
         ref={saveButton}
         testID="settings-save"

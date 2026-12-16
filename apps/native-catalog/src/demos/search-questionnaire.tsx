@@ -416,13 +416,18 @@ function Questions({
           {kind === "controlled" ? (
             <Hint>Current checkpoint: {checkpoints[item.name]}</Hint>
           ) : (
-            <V.Select
-              hideLabel
-              label="Shortcut style"
-              options={modes}
-              value={shortcut}
-              onValueChange={mode}
-            />
+            <V.Select value={shortcut} onValueChange={mode}>
+              <V.SelectTrigger aria-label="Shortcut style">
+                <V.SelectValue />
+              </V.SelectTrigger>
+              <V.SelectContent>
+                {modes.map((option) => (
+                  <V.SelectItem key={option.value} value={option.value}>
+                    {option.label}
+                  </V.SelectItem>
+                ))}
+              </V.SelectContent>
+            </V.Select>
           )}
         </View>
         {content}

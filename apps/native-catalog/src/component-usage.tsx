@@ -393,12 +393,21 @@ export function ScrollAreaUsage() {
 export function SelectUsage() {
   const [view, choose] = useState("overview")
   return (
-    <V.Select
-      label="View"
-      options={views}
-      value={view}
-      onValueChange={choose}
-    />
+    <V.Field>
+      <V.FieldLabel>View</V.FieldLabel>
+      <V.Select value={view} onValueChange={choose}>
+        <V.SelectTrigger>
+          <V.SelectValue />
+        </V.SelectTrigger>
+        <V.SelectContent>
+          {views.map((option) => (
+            <V.SelectItem key={option.value} value={option.value}>
+              {option.label}
+            </V.SelectItem>
+          ))}
+        </V.SelectContent>
+      </V.Select>
+    </V.Field>
   )
 }
 export function SeparatorUsage() {
