@@ -1,28 +1,40 @@
-import React, { use, useLayoutEffect, useMemo, useRef, useState } from "react"
+import React, {
+  createContext,
+  use,
+  useLayoutEffect,
+  useMemo,
+  useReducer,
+  useState,
+} from "react"
 
 /**
  * The items a compound component's parts register, in the order they render, so a root can run a shared vega-ui model
  * over parts it doesn't render itself. Web hosts sort registered elements by document order; native has no document,
- * so parts register from a layout effect, which React runs in tree order for parts that mount together. A part that
- * mounts later can't know where it sits, so the root remounts its parts (`generation` keys them) to register again in
- * order.
+ * so order comes from React's commit order instead: each root render opens a pass, `CollectionScope` makes every part
+ * under it re-render with that pass, the parts' layout effects register in tree order, and the root's own layout effect
+ * (which runs after its descendants') closes the pass and publishes the list. Parts never remount to register.
  *
  * Entries hold plain data, compared field by field, so a re-render that changes nothing doesn't publish a new list.
  * Callbacks such as `onSelect` live beside the entries and change without publishing.
  */
 export type Collection<T> = {
   items: readonly T[]
-  /** Key the parts' subtree with this, so a late insertion remounts it and the parts register again in order. */
-  generation: number
   registry: Registry<T>
   /** The latest callback a part registered for `id`. */
   handler: (id: string) => (() => void) | undefined
+  /** This root render's pass; `CollectionScope` hands it to the parts. */
+  pass: Pass
 }
 
-type Registry<T> = {
-  set(id: string, item: T, handler?: () => void): void
+type Pass = object
+
+export type Registry<T> = {
+  set(id: string, item: T, handler: (() => void) | undefined, pass?: Pass): void
   remove(id: string): void
+  finish(pass: Pass): void
 }
+
+type List<T> = { ids: readonly string[]; items: readonly T[] }
 
 function sameFields<T>(a: T, b: T) {
   if (a === b) return true
@@ -34,50 +46,126 @@ function sameFields<T>(a: T, b: T) {
   )
 }
 
-export function useCollection<T>(): Collection<T> {
-  const entries = useRef(new Map<string, T>())
-  const handlers = useRef(new Map<string, () => void>())
-  const [items, setItems] = useState<readonly T[]>([])
-  const [generation, setGeneration] = useState(0)
-  const registry = useMemo(() => {
-    let settled = false,
-      scheduled = false
-    function publish() {
-      if (scheduled) return
-      scheduled = true
-      // Parts that mount together all register before this runs, so they publish as one list.
-      queueMicrotask(() => {
-        scheduled = false
-        settled = true
-        setItems([...entries.current.values()])
-      })
-    }
-    return {
-      set(id: string, item: T, handler?: () => void) {
-        if (handler) handlers.current.set(id, handler)
-        const known = entries.current.get(id)
-        if (known !== undefined && sameFields(known, item)) return
-        if (known === undefined && settled) {
-          settled = false
-          entries.current = new Map()
-          setGeneration((count) => count + 1)
-          return
+function sameList<T>(a: List<T>, b: List<T>) {
+  return (
+    a.ids.length === b.ids.length &&
+    a.ids.every((id, index) => id === b.ids[index]) &&
+    a.items.every((item, index) => item === b.items[index])
+  )
+}
+
+/** Creates the registry a root's parts register with. Exported for tests; components use `useCollection`. */
+export function createRegistry<T>(
+  publish: (list: List<T>) => void,
+  refresh: () => void
+): Registry<T> {
+  const entries = new Map<string, T>()
+  let order: readonly string[] = []
+  let open: Pass | undefined
+  let finished: Pass | undefined
+  let seen: string[] = []
+  let published: List<T> = { ids: [], items: [] }
+
+  function listFrom(ids: readonly string[]): List<T> {
+    const kept = ids.filter((id) => entries.has(id))
+    return { ids: kept, items: kept.map((id) => entries.get(id)!) }
+  }
+  function republish() {
+    const next = listFrom(order)
+    order = next.ids
+    if (sameList(published, next)) return
+    published = next
+    publish(next)
+  }
+
+  return {
+    set(id, item, _handler, pass) {
+      const known = entries.get(id)
+      const changed = known === undefined || !sameFields(known, item)
+      if (changed) entries.set(id, item)
+      if (pass && pass !== finished) {
+        // A root render's pass: record where this part sits; the root publishes when the pass closes.
+        if (pass !== open) {
+          open = pass
+          seen = []
         }
-        entries.current.set(id, item)
-        publish()
+        if (!seen.includes(id)) seen.push(id)
+        return
+      }
+      // The part re-rendered on its own. A known part keeps its place; a new one asks the root for a pass to find it.
+      if (known === undefined) refresh()
+      else if (changed) republish()
+    },
+    remove(id) {
+      if (entries.delete(id)) republish()
+    },
+    finish(pass) {
+      const registered = open === pass ? seen : []
+      finished = pass
+      open = undefined
+      seen = []
+      // Parts that kept their place without re-rendering this pass stay after the ones that did.
+      order = [
+        ...registered,
+        ...order.filter((id) => !registered.includes(id)),
+        ...[...entries.keys()].filter(
+          (id) => !registered.includes(id) && !order.includes(id)
+        ),
+      ]
+      republish()
+    },
+  }
+}
+
+const empty: List<never> = { ids: [], items: [] }
+
+export function useCollection<T>(): Collection<T> {
+  const [list, setList] = useState<List<T>>(empty)
+  const [, refresh] = useReducer((count: number) => count + 1, 0)
+  const handlers = useMemo(() => new Map<string, () => void>(), [])
+  const registry = useMemo(() => {
+    const inner = createRegistry<T>(setList, refresh)
+    return {
+      ...inner,
+      set(id: string, item: T, handler?: () => void, pass?: Pass) {
+        if (handler) handlers.set(id, handler)
+        inner.set(id, item, handler, pass)
       },
       remove(id: string) {
-        handlers.current.delete(id)
-        if (entries.current.delete(id)) publish()
+        handlers.delete(id)
+        inner.remove(id)
       },
     }
-  }, [])
+  }, [handlers])
+  // A fresh object each render, so every root render opens its own pass.
+  const pass: Pass = {}
+  useLayoutEffect(() => registry.finish(pass))
   return {
-    items,
-    generation,
+    items: list.items,
     registry,
-    handler: (id) => handlers.current.get(id),
+    handler: (id) => handlers.get(id),
+    pass,
   }
+}
+
+const Passes = createContext<ReadonlyMap<Registry<never>, Pass> | null>(null)
+
+/**
+ * Wraps the subtree a collection's parts render in, so they re-render, and register again in tree order, whenever the
+ * root does. Nested scopes keep the outer ones' passes, so a part of an outer collection inside an inner one still
+ * follows its own root.
+ */
+export function CollectionScope<T>({
+  collection,
+  children,
+}: {
+  collection: Collection<T>
+  children?: React.ReactNode
+}) {
+  const outer = use(Passes)
+  const passes = new Map(outer ?? [])
+  passes.set(collection.registry as Registry<never>, collection.pass)
+  return React.createElement(Passes.Provider, { value: passes }, children)
 }
 
 /** Registers `item` under `id` with the nearest collection for as long as the part is mounted. */
@@ -87,8 +175,9 @@ export function useCollectionItem<T>(
   item: T,
   handler?: () => void
 ) {
+  const pass = use(Passes)?.get(registry as Registry<never>)
   useLayoutEffect(() => {
-    registry?.set(id, item, handler)
+    registry?.set(id, item, handler, pass)
   })
   useLayoutEffect(() => () => registry?.remove(id), [registry, id])
 }
