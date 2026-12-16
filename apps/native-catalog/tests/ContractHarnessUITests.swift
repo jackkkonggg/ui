@@ -3,8 +3,8 @@ import XCTest
 #if os(macOS)
 /// Replays every case in the vega-ui keyboard case tables against the native hosts: roving cases for Tabs, RadioGroup
 /// and ToggleGroup, activation cases for Checkbox, Switch and Toggle, menu cases for DropdownMenu and Menubar, and
-/// Select cases for Select, and the overlay cases the native hosts can play (the harness's `nativeOverlaySkip` says why
-/// the rest can't). The app's contract harness
+/// Select cases for Select, slider cases for Slider, calendar cases for Calendar (as far as `nativeCalendarSkip` allows),
+/// and the overlay cases the native hosts can play (the harness's `nativeOverlaySkip` says why the rest can't). The app's contract harness
 /// (`src/contract-harness.tsx`) mounts one case at a time and publishes it as JSON, so these tests read the same tables
 /// the web host and the model run.
 final class ContractHarnessUITests: XCTestCase {
@@ -45,6 +45,7 @@ final class ContractHarnessUITests: XCTestCase {
     func testMenusMeetSharedKeyboardCases() { replayMenu() }
     func testSelectMeetsSharedKeyboardCases() { replaySelect() }
     func testSliderMeetsSharedKeyboardCases() { replaySlider() }
+    func testCalendarMeetsSharedKeyboardCases() { replayCalendar() }
     func testOverlaysMeetSharedCases() { replayOverlay() }
 
     private struct OverlayCase: Decodable {
@@ -211,6 +212,99 @@ final class ContractHarnessUITests: XCTestCase {
             XCTAssertEqual(log?.commits, expected.commits, "\(c.name): onValueCommit calls")
         }
         print("slider: skipped \(skipped.count) of \(first.count) cases natively: \(skipped)")
+    }
+
+    private struct CalendarCase: Decodable {
+        let component: String
+        let index: Int
+        let count: Int
+        let name: String
+        let start: String
+        let keys: [String]
+        let focused: String
+    }
+
+    private func mountedCalendar(_ index: Int) -> CalendarCase? {
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            if let c = try? JSONDecoder().decode(CalendarCase.self, from: Data(element("harness-case").label.utf8)),
+                c.component == "calendar", c.index == index
+            {
+                return c
+            }
+            usleep(100_000)
+        } while Date() < deadline
+        return nil
+    }
+
+    /// `changes` and `months` from a JSON label, as Foundation arrays so dates and nulls compare alike.
+    private func calendarLog(_ label: String) -> (changes: NSArray, months: NSArray)? {
+        guard let json = try? JSONSerialization.jsonObject(with: Data(label.utf8)) as? [String: Any],
+            let changes = json["changes"] as? NSArray, let months = json["months"] as? NSArray
+        else { return nil }
+        return (changes, months)
+    }
+
+    /// Clicks the case's start day, which focuses and picks it, plays the keys, then compares the focused day and what
+    /// the keys added to the change and month logs after the click. The harness leaves out the cases native Calendar
+    /// can't play (`nativeCalendarSkip`), so the count printed is what ran.
+    private func replayCalendar() {
+        element("harness-calendar").click()
+        guard let first = mountedCalendar(0) else { return XCTFail("The harness did not switch to Calendar") }
+        for index in 0..<first.count {
+            if index > 0 { element("harness-next").click() }
+            guard let c = mountedCalendar(index) else {
+                XCTFail("The harness did not mount Calendar case \(index)")
+                continue
+            }
+            let start = element("day-\(c.start)")
+            XCTAssertTrue(start.waitForExistence(timeout: 5), "\(c.name): missing day \(c.start)")
+            start.click()
+            let focusDeadline = Date().addingTimeInterval(2)
+            while !focused(start) && Date() < focusDeadline { usleep(50_000) }
+            XCTAssertTrue(focused(start), "\(c.name): a click focuses the day")
+            usleep(200_000)
+            guard let before = calendarLog(element("harness-value").label) else {
+                XCTFail("\(c.name): unreadable log")
+                continue
+            }
+            for key in c.keys {
+                let shift = key.hasPrefix("shift+")
+                let name = shift ? String(key.dropFirst(6)) : key
+                if name == "Enter" {
+                    app.typeKey(.enter, modifierFlags: [])
+                } else if name == " " {
+                    app.typeKey(.space, modifierFlags: [])
+                } else if let mapped = Self.sliderKeys[name] {
+                    app.typeKey(mapped, modifierFlags: shift ? .shift : [])
+                } else {
+                    XCTFail("\(c.name): no XCUIKeyboardKey for \(name)")
+                }
+            }
+            guard let expected = calendarLog(element("harness-case").label) else {
+                XCTFail("\(c.name): unreadable case")
+                continue
+            }
+            let added = { (log: (changes: NSArray, months: NSArray)) -> (NSArray, NSArray) in
+                (
+                    log.changes.subarray(with: NSRange(location: before.changes.count, length: log.changes.count - before.changes.count)) as NSArray,
+                    log.months.subarray(with: NSRange(location: before.months.count, length: log.months.count - before.months.count)) as NSArray
+                )
+            }
+            let day = element("day-\(c.focused)")
+            let deadline = Date().addingTimeInterval(2)
+            var log = calendarLog(element("harness-value").label).map(added)
+            while (log.map({ $0.0 != expected.changes || $0.1 != expected.months }) ?? true || !focused(day)),
+                Date() < deadline
+            {
+                usleep(100_000)
+                log = calendarLog(element("harness-value").label).map(added)
+            }
+            XCTAssertTrue(focused(day), "\(c.name): focus ends on \(c.focused)")
+            XCTAssertEqual(log?.0, expected.changes, "\(c.name): onValueChange calls after the click")
+            XCTAssertEqual(log?.1, expected.months, "\(c.name): onMonthChange calls after the click")
+        }
+        print("calendar: ran \(first.count) cases natively")
     }
 
     private struct SelectCase: Decodable {

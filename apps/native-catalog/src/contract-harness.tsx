@@ -5,12 +5,13 @@
  * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle; menu cases
  * cover DropdownMenu and Menubar; Select cases cover Select; overlay cases cover Dialog, Sheet, Drawer, Popover,
  * AlertDialog, Tooltip and HoverCard, as far as the native hosts can play them (see `nativeOverlaySkip`); slider cases
- * cover Slider.
+ * cover Slider; calendar cases cover Calendar, as far as it can play them (see `nativeCalendarSkip`).
  */
 import React, { useState } from "react"
 import {
   AlertDialog,
   Button,
+  Calendar,
   Checkbox,
   Dialog,
   Direction,
@@ -37,6 +38,13 @@ import {
   usePalette,
 } from "@jackkkonggg/vega-native"
 import type { ActivationCase } from "@jackkkonggg/vega-ui/activation"
+import {
+  caseWeekStart,
+  pickDate,
+  type CalendarKeyCase,
+  type CalendarValue,
+} from "@jackkkonggg/vega-ui/calendar"
+import { calendarKeyCases } from "@jackkkonggg/vega-ui/calendar/contract-cases"
 import { checkboxKeyCases } from "@jackkkonggg/vega-ui/checkbox/contract-cases"
 import type { MenuKeyCase, MenuNode } from "@jackkkonggg/vega-ui/menu"
 import {
@@ -73,6 +81,35 @@ const activationTables = {
 const menuTables = { menu: menuKeyCases } as const
 const selectTables = { select: selectKeyCases } as const
 const sliderTables = { slider: sliderKeyCases } as const
+
+/**
+ * Why native Calendar can't play a calendar case, or `undefined` when it can. The direction doc lists these as gaps;
+ * the model and the web host play every case.
+ */
+export function nativeCalendarSkip(c: CalendarKeyCase): string | undefined {
+  if (c.props.mode === "multiple" || c.props.mode === "range")
+    return "native Calendar selects one date; its range prop only draws a range"
+  if (c.props.deselectable || c.props.readOnly)
+    return "native Calendar has no deselectable or readOnly prop"
+  // Native reports a press on the selected date again, where web reports nothing (decision in the direction doc).
+  const selected =
+    typeof c.props.defaultValue === "string" ? c.props.defaultValue : null
+  const repicks = c.keys.some(
+    ({ key }, index) =>
+      (key === "Enter" || key === " ") &&
+      selected !== null &&
+      c.keys
+        .slice(0, index)
+        .every(({ key }) => key === "Enter" || key === " ") &&
+      pickDate({ value: selected, anchor: null }, c.start, c.props).value ===
+        undefined
+  )
+  if (repicks) return "native Calendar reports picking the selected date again"
+  return undefined
+}
+const calendarTables = {
+  calendar: calendarKeyCases.filter((c) => !nativeCalendarSkip(c)),
+} as const
 
 /**
  * Why the native hosts can't play an overlay case, or `undefined` when they can. The direction doc lists these as
@@ -112,6 +149,7 @@ const tables = {
   ...menuTables,
   ...selectTables,
   ...sliderTables,
+  ...calendarTables,
   ...overlayTables,
 }
 type RovingComponent = keyof typeof rovingTables
@@ -122,6 +160,7 @@ type Component =
   | "menu"
   | "select"
   | "slider"
+  | "calendar"
   | "overlay"
 const isActivation = (component: Component): component is ActivationComponent =>
   component in activationTables
@@ -319,6 +358,46 @@ function SliderHost({ c }: { c: SliderKeyCase }) {
   )
 }
 
+/**
+ * Native Calendar showing the case's start month, with every `onValueChange` and `onMonthChange` value published as
+ * JSON in `harness-value`. Days are named `day-<date>` for the test to click. The test's click on `start` picks it,
+ * so the test compares only what the keys add after the click.
+ */
+function CalendarHost({ c }: { c: CalendarKeyCase }) {
+  const [value, setValue] = useState(
+    typeof c.props.defaultValue === "string" ? c.props.defaultValue : undefined
+  )
+  const [month, setMonth] = useState(c.start.slice(0, 7))
+  const [log, setLog] = useState<{
+    changes: CalendarValue[]
+    months: string[]
+  }>({ changes: [], months: [] })
+  const json = JSON.stringify(log)
+  return (
+    <View style={{ gap: 8, width: 320 }}>
+      <Calendar
+        value={value}
+        month={month}
+        min={c.props.min}
+        max={c.props.max}
+        weekStartsOn={caseWeekStart(c)}
+        unavailable={(date) => c.props.unavailable?.includes(date) ?? false}
+        onValueChange={(date) => {
+          setValue(date)
+          setLog((l) => ({ ...l, changes: [...l.changes, date] }))
+        }}
+        onMonthChange={(next) => {
+          setMonth(next)
+          setLog((l) => ({ ...l, months: [...l.months, next] }))
+        }}
+      />
+      <Text testID="harness-value" accessibilityLabel={json}>
+        {json}
+      </Text>
+    </View>
+  )
+}
+
 /** Text that shows only while each kind of overlay is open, so the test can tell open from closed. */
 const overlayOpenProbe: Record<OverlayKind, string> = {
   dialog: "Title",
@@ -393,6 +472,7 @@ function Harness() {
     | MenuKeyCase
     | SelectKeyCase
     | SliderKeyCase
+    | CalendarKeyCase
     | OverlayCase
   )[] = tables[component]
   const c = cases[index % cases.length]
@@ -409,8 +489,8 @@ function Harness() {
     // Slider keys become "shift+<key>" strings when Shift is held.
     ...("props" in c && {
       keys: c.keys.map(({ key, shift }) => (shift ? `shift+${key}` : key)),
-      thumb: c.thumb ?? 0,
-      disabled: !!c.props.disabled,
+      thumb: ("thumb" in c && c.thumb) || 0,
+      disabled: !!("disabled" in c.props && c.props.disabled),
     }),
     // Overlay pauses become "wait:<ms>" strings, and each case names the text that shows while it's open.
     ...("kind" in c && {
@@ -493,6 +573,8 @@ function Harness() {
           />
         ) : component === "select" ? (
           <SelectHost key={`select-${index}`} c={c as SelectKeyCase} />
+        ) : component === "calendar" ? (
+          <CalendarHost key={`calendar-${index}`} c={c as CalendarKeyCase} />
         ) : component === "slider" ? (
           <SliderHost key={`slider-${index}`} c={c as SliderKeyCase} />
         ) : component === "menu" ? (

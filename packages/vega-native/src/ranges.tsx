@@ -1,6 +1,11 @@
 import React, { useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
 import {
+  panelConstraints,
+  resizableKey,
+  resizableKeys,
+} from "@jackkkonggg/vega-ui/resizable"
+import {
   moveThumb,
   normalizeSliderValues,
   sliderKey,
@@ -402,6 +407,12 @@ export function Slider<Value extends SliderValue = number>(
     </View>
   )
 }
+/** Native Resizable's two panels each keep between 15% and 85% of the group. */
+const resizablePanels = [
+  panelConstraints({ minSize: 15, maxSize: 85 }),
+  panelConstraints({ minSize: 15, maxSize: 85 }),
+]
+
 export function Resizable({
   first,
   orientation = "horizontal",
@@ -440,6 +451,24 @@ export function Resizable({
     outputRange: [p.border, p["muted-foreground"]],
   })
   const vertical = orientation === "vertical"
+  const direction = useDirection()
+  // Keys follow the shared Resizable model, as on web: arrows on the axis only, Shift for a large step, right-to-left
+  // swapping Left and Right, and Home and End to the first panel's limits.
+  const keys = macKeys(
+    [...resizableKeys(orientation)],
+    (key, shift) => {
+      const next = resizableKey(
+        [ratio, 100 - ratio],
+        resizablePanels,
+        0,
+        key,
+        {},
+        { orientation, direction, shift }
+      )
+      if (next) setRatio(next[0])
+    },
+    { withShift: ["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"] }
+  )
   return (
     <View
       onLayout={(e) =>
@@ -464,6 +493,7 @@ export function Resizable({
       </View>
       <Animated.View
         {...props}
+        {...keys}
         hitSlop={{ top: 6, left: 6, bottom: 6, right: 6 }}
         onFocus={() => focus(true)}
         onBlur={() => focus(false)}

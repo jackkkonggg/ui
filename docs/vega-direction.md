@@ -228,8 +228,15 @@ first three close gaps Vega needs now.
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
   - Optional timed advance that pauses on hover and focus.
-- Everything else in the current inventory, one component at a time: button, tabs, switch, checkbox, radio group,
-  calendar and date picker, table, toast, and the rest.
+  - The keyboard contract and model are in `packages/vega-ui/src/carousel` (see the pilot). Native Carousel follows the
+    model on macOS; it still takes `slides` where the contract has compound parts.
+- **Calendar, NavigationMenu and Resizable.**
+  - A calendar model with its own date maths (`packages/vega-ui/src/calendar`), a navigation menu model
+    (`src/navigation-menu`) and a layout model (`src/resizable`); see the pilot.
+  - On web they wrap ui-sdk's calendar, navigation menu and resizable.
+  - Native Calendar and Resizable take their keys from the models on macOS. Native NavigationMenu is a different
+    component, a row of links with one selected, so it follows none of the contract yet (decision 41).
+- Everything else in the current inventory, one component at a time: button, table, toast, and the rest.
 
 ### New components
 
@@ -426,6 +433,29 @@ Measured on the web registry components in jsdom. `accordion.contract.test.tsx`,
   `disabled`; native InputOTP gains `defaultValue`, `onValueCommit`, the `letters` and regular-expression patterns, and
   `maxLength` in place of `length`.
 
+### Calendars, navigation menus, carousels and panels
+
+Measured on the web registry components in jsdom. `calendar.contract.test.tsx`, `navigation-menu.contract.test.tsx`,
+`carousel.contract.test.tsx` and `resizable.contract.test.tsx` replay every case on them and check their props against
+the contracts.
+
+|                | Keys                                                                                                                                                                                                             | Values and callbacks                                                                                                                                                                                         |
+| -------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Calendar       | Arrows move a day or a week; right-to-left swaps Left and Right. Home and End go to the week's ends, following `weekStartsOn`. Page Up and Page Down move a month, or a year with Shift, keeping the day where they can. Focus stops at `min` and `max`; unavailable dates take focus. | Enter and Space pick the focused date. Single mode replaces the value (no call for the same date) or clears it when `deselectable`; multiple mode toggles dates, sorted; range mode starts, then ends, the earlier date first, refusing ends that cross an unavailable date or break `minDays`/`maxDays`, and Escape forgets the start. `onMonthChange` as focus crosses into another month. |
+| NavigationMenu | Arrows along the list step through triggers and links, skipping disabled triggers, and stop at the ends (no wrap); right-to-left swaps Left and Right. Home and End jump. The arrow towards the panel (Down, or the inline end on a vertical list) opens the trigger's panel and enters it. | Enter and Space toggle a trigger's panel; Escape closes it and leaves focus on the trigger. Moving to another trigger leaves the panel open. `onValueChange(value \| null)`. Hover opens after 50 ms and closes 50 ms after leaving (read from ui-sdk's source; jsdom can't hover). |
+| Carousel       | The arrows on its axis step a page and stop at the ends unless `loop`; right-to-left swaps Left and Right. Home and End jump. The arrows across the axis do nothing. Focus moves to the slide that leads the new page. | `onPageChange(page)`, pages from 1.                                                                                                                                                                         |
+| Resizable      | The arrows on the group's axis move the focused handle `step` percent (1), or `largeStep` (10) with Shift; right-to-left swaps Left and Right. Home and End take the panel before the handle to its lowest and largest sizes. Enter collapses the collapsible panel beside the handle, the one before it first, or expands it to its size before collapsing. | Layouts are percentages summing to 100. A growing panel takes room from the nearest panels first, each down to its lowest size; a collapsed panel grows straight to its minimum. `onLayoutChange` on every key, `onLayoutCommit` once per key. |
+
+- The calendar date maths and the resizable layout maths restate ui-sdk's, so vega-ui keeps no runtime dependency.
+  `calendar-model.test.ts` checks the date helpers against ui-sdk's public `@ui-sdk/core/date`; the layout maths has no
+  public counterpart, so only the cases check it. It covers percentage sizes, not `px` or `rem` strings.
+- jsdom lays nothing out, so `carousel.contract.test.tsx` gives each slide a 100 px box in a 100 px viewport, as a
+  browser would for one slide per page. jsdom also can't show focus entering a navigation panel, which ui-sdk does once
+  the panel lays out, so those two cases check the value only.
+- Native Calendar follows the model on macOS: Shift with Page keys is new, unavailable dates now take focus, and the
+  arrows also follow the nearest `Direction`. Native Carousel gains Home, End and right-to-left. Native Resizable's
+  handle moves on its axis only and gains Shift and right-to-left.
+
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
@@ -500,6 +530,16 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - Native Slider commits on every changing key, not on key-up (decision 36). Native InputOTP keeps a text caret
     rather than a selected slot (decision 38).
   - The native Slider tests haven't run yet.
+- **Calendars, navigation menus, carousels and panels (rules 1, 2 and 5).**
+  - Native Calendar selects one date and takes `rtl`, `range` (drawn only) and an `unavailable` function; native
+    Carousel takes `slides`; native Resizable takes `first` and `second` with fixed 15–85% limits and no layout
+    callbacks. None is type-checked against its contract (decisions 39, 42 and 43).
+  - The native harness replays the Calendar cases native can play; `nativeCalendarSkip` leaves out the multiple and
+    range cases, `deselectable` and `readOnly`, and picking the selected date again (decision 40). It doesn't replay
+    Carousel, whose keys go to the row rather than a focused control, or Resizable, which publishes no layout.
+  - Native NavigationMenu follows none of the contract (decision 41).
+  - A Persian native calendar's Page keys still turn Persian months, which the model doesn't know.
+  - The native Calendar tests haven't run yet.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
   test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
   right-to-left.
@@ -639,3 +679,24 @@ decision before more components follow.
     Native's text field keeps a caret, so the arrows move AppKit's caret and typing inserts at it until the code is
     full. Left unchanged until it can be tried on a Mac; the alternative is to drive the text field's `selection` from
     the model (`otpKey`).
+39. **Native Calendar's props.** The contract is web's: a `mode` (single, multiple or range), `value`/`defaultValue`,
+    `onMonthChange`, `unavailable` as data, `readOnly` and `deselectable`. Native selects one date, requires
+    `onValueChange`, draws a `range` it doesn't select, takes `unavailable` as a function and a native-only `rtl`, and
+    has no `readOnly` or `deselectable`. Left unchanged; the alternative is to move native onto the contract and give
+    DatePicker the range mode.
+40. **Picking the selected date again.** Web reports nothing when Enter or a press picks the date already selected.
+    Native calls `onValueChange` again, which DatePicker relies on to close. Left unchanged; the alternative is to match
+    web and close DatePicker some other way, as web's does (ui-sdk tells the picker a date was picked).
+41. **Native NavigationMenu is a different component.** Web's is a row of triggers that open panels of links, with
+    `value` naming the open panel. Native's is a row of links with one selected (`items`, `value`, `onValueChange`),
+    closer to Tabs, or a `PanelMenu`. Left unchanged; the alternatives are to rebuild native on the contract with
+    anchored panels, or to rename native's to say what it is.
+42. **Native Carousel's props.** The contract is web's compound parts with `defaultPage` and `aria-label`. Native takes
+    `slides`, `label` and a `slidesPerView` web sets with item widths. Its keys now follow the model: Home and End are
+    new, and right-to-left swaps the arrows.
+43. **Native Resizable's props.** The contract is web's compound parts with per-panel `minSize`, `maxSize` and
+    `collapsible`, layout callbacks and `step`/`largeStep`. Native takes `first`, `second` and `initialSize`, keeps
+    each panel between 15% and 85% and reports nothing. Its handle keys now follow the model, moving on the group's axis
+    only (it used to take every arrow) with Shift for a large step and right-to-left.
+44. **Unavailable dates take focus on native.** Native disabled them, so the arrows could land on a date that couldn't
+    take focus. They now take focus and refuse a press, as on web.

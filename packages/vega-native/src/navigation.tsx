@@ -4,12 +4,14 @@ import {
   accordionLocked,
   accordionToggle,
 } from "@jackkkonggg/vega-ui/accordion"
+import { carouselKey, carouselKeys } from "@jackkkonggg/vega-ui/carousel"
 import { clamp, wrap } from "@ui-sdk/core/number"
 import { Animated, I18nManager, Platform, ScrollView, View } from "react-native"
 
 import { Action } from "./action"
 import type { Choice } from "./choices"
 import { Button } from "./controls"
+import { useDirection } from "./direction"
 import { Separator } from "./display"
 import { macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
@@ -343,6 +345,7 @@ export function Carousel({
     [width, resize] = useState(0)
   const ref = useRef<ScrollView>(null),
     reduce = useReducedMotion()
+  const direction = useDirection()
   const vertical = orientation === "vertical"
   const visible = clamp(
     Math.floor(slidesPerView),
@@ -382,7 +385,6 @@ export function Carousel({
       )
   }
   if (!slides.length) return null
-  const keys = vertical ? ["ArrowUp", "ArrowDown"] : ["ArrowLeft", "ArrowRight"]
   return (
     <View
       accessibilityLabel={label}
@@ -391,7 +393,16 @@ export function Carousel({
         alignItems: "center",
         gap: 16,
       }}
-      {...macKeys(keys, (k) => move(current + (k === keys[1] ? 1 : -1)))}
+      {...macKeys([...carouselKeys(orientation)], (key) => {
+        // Keys follow the shared Carousel model, as on web: Home and End jump, and the arrows follow reading direction.
+        const next = carouselKey(current, key, {
+          count: end,
+          loop,
+          orientation,
+          direction,
+        })
+        if (next !== undefined) move(next)
+      })}
     >
       <Button
         size="icon-sm"

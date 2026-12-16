@@ -1,0 +1,28 @@
+/**
+ * Carousel's contract. Web (`apps/v4/registry/bases/ui-sdk/ui/carousel.tsx`) is compound: `Carousel` holds
+ * `CarouselContent` with one `CarouselItem` per slide, plus `CarouselPrevious` and `CarouselNext`. Hosts accept at least
+ * these props with these meanings and may add platform props, but never rename or reinterpret them. Pages count from 1.
+ */
+import type * as React from "react"
+
+export type CarouselOrientation = "horizontal" | "vertical"
+
+export type CarouselProps = {
+  /** The page shown, from 1. */
+  page?: number
+  defaultPage?: number
+  /** Runs when a key, a button, a swipe or a scroll moves to another page. */
+  onPageChange?: (page: number) => void
+  /** @defaultValue "horizontal" */
+  orientation?: CarouselOrientation
+  /** Next on the last page goes to the first, and Previous on the first to the last. */
+  loop?: boolean
+  /** Names the carousel for assistive technology. */
+  "aria-label"?: string
+  children?: React.ReactNode
+}
+
+export type CarouselContentProps = { children?: React.ReactNode }
+export type CarouselItemProps = { children?: React.ReactNode }
+export type CarouselPreviousProps = { "aria-label"?: string }
+export type CarouselNextProps = { "aria-label"?: string }

@@ -1,13 +1,12 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import { calendarKey, calendarKeys } from "@jackkkonggg/vega-ui/calendar"
 import {
-  addDays,
   addMonths,
   clampDate,
   formatDate,
   isISODate,
   monthGrid,
-  startOfWeek,
   toISODate,
   weekdayNames,
 } from "@ui-sdk/core/date"
@@ -16,6 +15,7 @@ import { Platform, StyleSheet, View } from "react-native"
 import { Action } from "./action"
 import { calendarWeekStart, persianMonth } from "./calendar-month"
 import { Button } from "./controls"
+import { useDirection } from "./direction"
 import { focusControl, macKeys } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { Overlay } from "./overlay"
@@ -46,12 +46,6 @@ export type CalendarProps = {
 // Date-fns-jalali's short Persian weekday labels, localized as in the web calendar.
 const persianShortWeekdays = ["۱ش", "۲ش", "۳ش", "۴ش", "۵ش", "ج", "ش"]
 
-const dayOffsets: Record<string, number> = {
-  ArrowLeft: -1,
-  ArrowRight: 1,
-  ArrowUp: -7,
-  ArrowDown: 7,
-}
 const desktop = Platform.OS === "macos"
 const styles = StyleSheet.create({
   calendar: {
@@ -100,6 +94,7 @@ export function Calendar({
   captionLayout = "label",
 }: CalendarProps) {
   const palette = usePalette()
+  const readingDirection = useDirection()
   const today = toISODate(new Date())!
   const [cursor, setCursor] = useState(() =>
     clampDate(
@@ -226,23 +221,22 @@ export function Calendar({
     shouldFocus.current = true
     focusDate(next)
   }
+  // Keys follow the shared Calendar model, as on web. A Persian calendar's Page keys turn its own months instead.
   const keys = macKeys(
-    [...Object.keys(dayOffsets), "Home", "End", "PageDown", "PageUp"],
-    (key) => {
-      if (key === "PageDown" || key === "PageUp")
+    [...calendarKeys],
+    (key, shift) => {
+      if (persian && !shift && (key === "PageDown" || key === "PageUp"))
         return moveCursor(adjacent(key === "PageDown" ? 1 : -1))
-      if (key === "Home" || key === "End")
-        return moveCursor(
-          addDays(startOfWeek(cursor, weekStart), key === "Home" ? 0 : 6)
-        )
-      moveCursor(
-        addDays(
-          cursor,
-          dayOffsets[key] *
-            (rtl && (key === "ArrowLeft" || key === "ArrowRight") ? -1 : 1)
-        )
-      )
-    }
+      const next = calendarKey(cursor, key, {
+        shift,
+        direction: rtl ? "rtl" : readingDirection,
+        weekStartsOn: weekStart,
+        min,
+        max,
+      })
+      if (next !== undefined) moveCursor(next)
+    },
+    { withShift: ["PageUp", "PageDown"] }
   )
   return (
     <View
@@ -429,6 +423,10 @@ export function Calendar({
                     focusable={cursor === day}
                     disabled={
                       !!((min && day < min) || (max && day > max) || blocked)
+                    }
+                    // An unavailable date still takes keyboard focus, as on web; it just can't be picked.
+                    focusableWhenDisabled={
+                      !!blocked && !(min && day < min) && !(max && day > max)
                     }
                     onPress={() => {
                       focusDate(day)
