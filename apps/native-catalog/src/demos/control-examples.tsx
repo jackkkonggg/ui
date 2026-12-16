@@ -105,7 +105,7 @@ function Otp({
         label={label}
         hideLabel={!showLabel}
         groupSize={group}
-        length={size}
+        maxLength={size}
         value={value}
         onValueChange={set}
         disabled={disabled}

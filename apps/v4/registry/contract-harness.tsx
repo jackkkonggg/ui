@@ -421,3 +421,109 @@ export async function replayOverlayOnWeb(
         : (active?.getAttribute("aria-label") ?? ""),
   }
 }
+
+/** Renders `ui` inside `direction` for one test; the next test's cleanup unmounts it. */
+export async function mountOnWeb(
+  ui: ReactNode,
+  direction: "ltr" | "rtl" = "ltr"
+): Promise<HTMLElement> {
+  const host = document.body.appendChild(document.createElement("div"))
+  const root = createRoot(host)
+  cleanup = () => {
+    act(() => root.unmount())
+    host.remove()
+    cleanup = undefined
+  }
+  await act(async () => root.render(<div dir={direction}>{ui}</div>))
+  return host
+}
+
+/**
+ * Presses `key` on whatever holds focus: keydown, then keyup. jsdom doesn't activate buttons from the keyboard, so this
+ * does what a browser does for a `<button>`: Enter clicks on keydown and Space clicks on keyup, unless a handler
+ * prevented the default.
+ */
+export async function pressKeyOnWeb(key: string, { shift = false } = {}) {
+  await act(async () => {
+    const target = document.activeElement as HTMLElement
+    const press = (type: string) =>
+      target.dispatchEvent(
+        new KeyboardEvent(type, {
+          key,
+          shiftKey: shift,
+          bubbles: true,
+          cancelable: true,
+        })
+      )
+    const down = press("keydown")
+    const button = target instanceof HTMLButtonElement && !target.disabled
+    if (button && down && key === "Enter") target.click()
+    const up = press("keyup")
+    if (button && down && up && key === " ") target.click()
+  })
+}
+
+const setInputValue = Object.getOwnPropertyDescriptor(
+  HTMLInputElement.prototype,
+  "value"
+)!.set!
+
+/**
+ * Edits the focused text field as a browser would, which jsdom doesn't: a key goes down, then a printable character or
+ * Backspace/Delete that no handler prevented fires a cancelable `beforeinput`, replaces the selection (or the character
+ * before or after a caret), moves the caret and fires `input`. A `{ paste }` step fires a `paste` event carrying the
+ * text, and the field handles it.
+ */
+export async function editTextOnWeb(step: string | { paste: string }) {
+  await act(async () => {
+    const field = document.activeElement as HTMLInputElement
+    if (typeof step !== "string") {
+      const paste = new Event("paste", { bubbles: true, cancelable: true })
+      Object.defineProperty(paste, "clipboardData", {
+        value: { getData: () => step.paste },
+      })
+      field.dispatchEvent(paste)
+      return
+    }
+    const down = field.dispatchEvent(
+      new KeyboardEvent("keydown", {
+        key: step,
+        bubbles: true,
+        cancelable: true,
+      })
+    )
+    const deleting = step === "Backspace" || step === "Delete"
+    if (!down || (Array.from(step).length !== 1 && !deleting)) return
+    const inputType =
+      step === "Backspace"
+        ? "deleteContentBackward"
+        : step === "Delete"
+          ? "deleteContentForward"
+          : "insertText"
+    const data = deleting ? null : step
+    const allowed = field.dispatchEvent(
+      new InputEvent("beforeinput", {
+        inputType,
+        data,
+        bubbles: true,
+        cancelable: true,
+      })
+    )
+    if (!allowed) return
+    const value = field.value
+    let start = field.selectionStart ?? value.length
+    let end = field.selectionEnd ?? value.length
+    if (start === end && step === "Backspace") start = Math.max(0, start - 1)
+    if (start === end && step === "Delete")
+      end = Math.min(value.length, end + 1)
+    const text = deleting ? "" : step
+    const next = value.slice(0, start) + text + value.slice(end)
+    if (next === value) return
+    if (field.maxLength >= 0 && next.length > field.maxLength) return
+    setInputValue.call(field, next)
+    field.setSelectionRange(start + text.length, start + text.length)
+    field.dispatchEvent(
+      new InputEvent("input", { inputType, data, bubbles: true })
+    )
+  })
+}

@@ -14,6 +14,7 @@ import type {
   Label,
   Progress,
   Separator,
+  Slider,
   Spinner,
   Switch,
   Toggle,
@@ -27,6 +28,7 @@ import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
 import type { SeparatorProps } from "@jackkkonggg/vega-ui/separator"
+import type { SliderProps } from "@jackkkonggg/vega-ui/slider"
 import type { SpinnerProps } from "@jackkkonggg/vega-ui/spinner"
 import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
 import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
@@ -40,6 +42,10 @@ export type NativeHostsMeetContracts = [
   Expect<Conforms<ComponentProps<typeof Label>, LabelProps>>,
   Expect<Conforms<ComponentProps<typeof Progress>, ProgressProps>>,
   Expect<Conforms<ComponentProps<typeof Separator>, SeparatorProps>>,
+  Expect<Conforms<ComponentProps<typeof Slider<number>>, SliderProps<number>>>,
+  Expect<
+    Conforms<ComponentProps<typeof Slider<number[]>>, SliderProps<number[]>>
+  >,
   Expect<Conforms<ComponentProps<typeof Spinner>, SpinnerProps>>,
   Expect<Conforms<ComponentProps<typeof Switch>, SwitchProps>>,
   Expect<Conforms<ComponentProps<typeof Toggle>, ToggleProps>>,

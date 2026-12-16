@@ -44,6 +44,7 @@ final class ContractHarnessUITests: XCTestCase {
     func testToggleMeetsSharedKeyboardCases() { replayActivation("toggle") }
     func testMenusMeetSharedKeyboardCases() { replayMenu() }
     func testSelectMeetsSharedKeyboardCases() { replaySelect() }
+    func testSliderMeetsSharedKeyboardCases() { replaySlider() }
     func testOverlaysMeetSharedCases() { replayOverlay() }
 
     private struct OverlayCase: Decodable {
@@ -124,6 +125,92 @@ final class ContractHarnessUITests: XCTestCase {
             }
             if labelled(c.openProbe).exists { app.typeKey(.escape, modifierFlags: []) }
         }
+    }
+
+    private struct SliderCase: Decodable {
+        let component: String
+        let index: Int
+        let count: Int
+        let name: String
+        let keys: [String]
+        let thumb: Int
+        let disabled: Bool
+    }
+
+    private func mountedSlider(_ index: Int) -> SliderCase? {
+        let deadline = Date().addingTimeInterval(5)
+        repeat {
+            if let c = try? JSONDecoder().decode(SliderCase.self, from: Data(element("harness-case").label.utf8)),
+                c.component == "slider", c.index == index
+            {
+                return c
+            }
+            usleep(100_000)
+        } while Date() < deadline
+        return nil
+    }
+
+    /// `changes` and `commits` from a JSON label, as Foundation arrays so numbers and ranges compare alike.
+    private func sliderLog(_ label: String) -> (changes: NSArray, commits: NSArray)? {
+        guard let json = try? JSONSerialization.jsonObject(with: Data(label.utf8)) as? [String: Any],
+            let changes = json["changes"] as? NSArray, let commits = json["commits"] as? NSArray
+        else { return nil }
+        return (changes, commits)
+    }
+
+    private static let sliderKeys: [String: XCUIKeyboardKey] = [
+        "ArrowLeft": .leftArrow, "ArrowRight": .rightArrow, "ArrowUp": .upArrow, "ArrowDown": .downArrow,
+        "Home": .home, "End": .end, "PageUp": .pageUp, "PageDown": .pageDown,
+    ]
+
+    /// Clicks the case's thumb, which focuses it without moving it, plays the keys and compares every change and commit.
+    /// A disabled thumb can't take focus, so a click can't start those cases; they are skipped and counted.
+    private func replaySlider() {
+        element("harness-slider").click()
+        guard let first = mountedSlider(0) else { return XCTFail("The harness did not switch to Slider") }
+        var skipped: [String] = []
+        for index in 0..<first.count {
+            if index > 0 { element("harness-next").click() }
+            guard let c = mountedSlider(index) else {
+                XCTFail("The harness did not mount Slider case \(index)")
+                continue
+            }
+            if c.disabled {
+                skipped.append(c.name)
+                continue
+            }
+            let thumb = app.descendants(matching: .any).matching(NSPredicate(format: "label == %@", "thumb-\(c.thumb)"))
+                .firstMatch
+            XCTAssertTrue(thumb.waitForExistence(timeout: 5), "\(c.name): missing thumb \(c.thumb)")
+            thumb.click()
+            let focusDeadline = Date().addingTimeInterval(2)
+            while !focused(thumb) && Date() < focusDeadline { usleep(50_000) }
+            XCTAssertTrue(focused(thumb), "\(c.name): a click focuses the thumb")
+            for key in c.keys {
+                let shift = key.hasPrefix("shift+")
+                let name = shift ? String(key.dropFirst(6)) : key
+                guard let mapped = Self.sliderKeys[name] else {
+                    XCTFail("\(c.name): no XCUIKeyboardKey for \(name)")
+                    continue
+                }
+                app.typeKey(mapped, modifierFlags: shift ? .shift : [])
+            }
+            guard let expected = sliderLog(element("harness-case").label) else {
+                XCTFail("\(c.name): unreadable case")
+                continue
+            }
+            let deadline = Date().addingTimeInterval(2)
+            var log = sliderLog(element("harness-value").label)
+            while log.map({ $0.changes != expected.changes || $0.commits != expected.commits }) ?? true,
+                Date() < deadline
+            {
+                usleep(100_000)
+                log = sliderLog(element("harness-value").label)
+            }
+            XCTAssertEqual(log?.changes, expected.changes, "\(c.name): onValueChange calls")
+            XCTAssertEqual(log?.commits, expected.commits, "\(c.name): onValueCommit calls")
+        }
+        print("slider: skipped \(skipped.count) of \(first.count) cases natively: \(skipped)")
     }
 
     private struct SelectCase: Decodable {

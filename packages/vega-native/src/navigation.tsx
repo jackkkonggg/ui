@@ -1,5 +1,9 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import {
+  accordionLocked,
+  accordionToggle,
+} from "@jackkkonggg/vega-ui/accordion"
 import { clamp, wrap } from "@ui-sdk/core/number"
 import { Animated, I18nManager, Platform, ScrollView, View } from "react-native"
 
@@ -48,6 +52,8 @@ export function Collapsible({
         onHoverIn={underlineOnHover ? () => setHovered(true) : undefined}
         onHoverOut={underlineOnHover ? () => setHovered(false) : undefined}
         disabled={disabled}
+        // As on web, a disabled trigger keeps focus and ignores presses.
+        focusableWhenDisabled
         accessibilityState={{ expanded }}
         accessibilityLabel={title}
         onPress={() => {
@@ -84,10 +90,19 @@ export function Collapsible({
     </View>
   )
 }
+/**
+ * Open state follows the shared Accordion model: one item open at a time unless `multiple`, and the open item can close
+ * unless `collapsible` is off, in which case its trigger reads as disabled. Disabled triggers keep focus but ignore
+ * presses. Enter and Space press the focused trigger, and no other key does anything, as on web.
+ */
 export function Accordion({
   items,
   multiple = false,
+  collapsible = true,
+  disabled = false,
+  value,
   defaultValue = [],
+  onValueChange,
 }: {
   items: readonly {
     id: string
@@ -96,29 +111,36 @@ export function Accordion({
     disabled?: boolean
   }[]
   multiple?: boolean
+  collapsible?: boolean
+  disabled?: boolean
+  value?: string[]
   defaultValue?: readonly string[]
+  onValueChange?: (value: string[]) => void
 }) {
-  const [open, set] = useState<string[]>(() => [
+  const [own, set] = useState<string[]>(() => [
     ...(multiple ? defaultValue : defaultValue.slice(0, 1)),
   ])
+  const open = value ?? own
+  const options = { multiple, collapsible }
   return (
     <View>
       {items.map((item, index) => (
         <View key={item.id}>
           <Collapsible
             title={item.title}
-            disabled={item.disabled}
+            disabled={
+              disabled ||
+              item.disabled ||
+              accordionLocked(open, item.id, options)
+            }
             underlineOnHover
             open={open.includes(item.id)}
-            onOpenChange={(yes) =>
-              set((prev) =>
-                yes
-                  ? multiple
-                    ? [...prev, item.id]
-                    : [item.id]
-                  : prev.filter((x) => x !== item.id)
-              )
-            }
+            onOpenChange={() => {
+              const next = accordionToggle(open, item.id, options)
+              if (!next) return
+              if (value === undefined) set(next)
+              onValueChange?.(next)
+            }}
           >
             {item.content}
           </Collapsible>

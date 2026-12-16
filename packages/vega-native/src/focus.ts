@@ -64,14 +64,21 @@ type KeyboardProps = {
   }) => void
   keyDownEvents?: { key: string; shiftKey?: boolean }[]
 }
+/**
+ * Claims `keys` on macOS. AppKit delivers only the registered combinations, so Tab always registers Shift+Tab too, and
+ * `withShift` lists other keys that should also arrive with Shift held, like a slider's arrows.
+ */
 export function macKeys(
   keys: string[],
-  handle: (key: string, shift: boolean) => void
+  handle: (key: string, shift: boolean) => void,
+  { withShift = [] }: { withShift?: readonly string[] } = {}
 ): KeyboardProps {
   if (Platform.OS !== "macos") return {}
   return {
     keyDownEvents: keys.flatMap((key) =>
-      key === "Tab" ? [{ key }, { key, shiftKey: true }] : [{ key }]
+      key === "Tab" || withShift.includes(key)
+        ? [{ key }, { key, shiftKey: true }]
+        : [{ key }]
     ),
     onKeyDown: (event) => {
       const { key, shiftKey } = event.nativeEvent

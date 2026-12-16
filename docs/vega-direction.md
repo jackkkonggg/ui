@@ -217,12 +217,19 @@ first three close gaps Vega needs now.
   - On web they wrap ui-sdk's dialog, alert dialog, drawer, popover, tooltip and hover card.
   - Native AlertDialog, HoverCard and Tooltip take their dismissal and timing from the model; native still takes data
     props (`trigger`, `title`, `label`) where the contracts have compound parts.
+- **Accordion, Collapsible, Slider and InputOTP.**
+  - A disclosure model (`packages/vega-ui/src/disclosure`) shared by `src/accordion` and `src/collapsible`, a slider
+    model (`src/slider`) and a one-time-code model (`src/input-otp`); see the pilot.
+  - On web they wrap ui-sdk's accordion, collapsible, slider and OTP input.
+  - Native Accordion, Slider and InputOTP take their open state, keys and edits from the models. Native Slider takes
+    the contract; native Accordion, Collapsible and InputOTP still take data props (`items`, `title`) or draw their own
+    parts where the contracts have compound parts.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
   - Optional timed advance that pauses on hover and focus.
 - Everything else in the current inventory, one component at a time: button, tabs, switch, checkbox, radio group,
-  slider, calendar and date picker, table, toast, and the rest.
+  calendar and date picker, table, toast, and the rest.
 
 ### New components
 
@@ -397,6 +404,28 @@ the web registry components, plus the nested-dialog Escape order.
 - A tooltip opened while another is open, or within 400 ms of one closing, skips its delay. The registry Tooltip's
   delay is 0, so this matters only for callers that raise it.
 
+### Disclosures, sliders and codes
+
+Measured on the web registry components in jsdom. `accordion.contract.test.tsx`, `slider.contract.test.tsx` and
+`input-otp.contract.test.tsx` replay every case on them and check their props against the contracts.
+
+|             | Keys                                                                                                                                                       | Values and callbacks                                                                                                                       |
+| ----------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Accordion   | Enter and Space press the focused header. No arrow, Home or End navigation between headers. A disabled header keeps focus and ignores presses.            | `onValueChange(string[])`. One item open unless `multiple`; the open item closes unless `collapsible` is off, when its header reads as disabled. |
+| Collapsible | Enter and Space toggle. A disabled trigger keeps focus and ignores presses.                                                                                | `onOpenChange(boolean)`.                                                                                                                   |
+| Slider      | Every arrow steps, whatever the orientation; right-to-left swaps Left and Right on a horizontal slider only. Page Up, Page Down and Shift with an arrow move `largeStep` (10 steps). Home and End go as far as the neighbouring thumbs allow. | A number, or one per thumb. Values snap to the step grid from `min`, whose last step may fall short of `max`. Thumbs stay `minStepsBetweenThumbs` apart and never pass. `onValueChange` on every step; `onValueCommit` once per key, on key-up. |
+| InputOTP    | Left and Right select one slot at a time, Home the first, End the slot after the last character; right-to-left swaps Left and Right. Backspace and Delete edit as a text field and leave a caret. | Typing replaces the selected slot and selects the next. Characters outside the pattern are ignored; a paste is cleaned (spaces and dashes dropped, other scripts' digits read as 0–9) or ignored whole. `onValueCommit` when a change fills every slot, again on each change while full. |
+
+- The slider maths restates ui-sdk's, so vega-ui keeps no runtime dependency; `slider-model.test.ts` checks it against
+  ui-sdk's public `@ui-sdk/core/number` helpers (`maxOnGrid`, `scrubTo`, `stepBy`). The OTP editing restates ui-sdk's
+  unexported `otp-input-model`.
+- jsdom doesn't edit text fields, so `editTextOnWeb` in the harness does what a browser does: a cancelable
+  `beforeinput`, then the selection replaced and an `input` event. ui-sdk's OTP field relies on exactly that.
+- Native Slider follows the model on macOS: Page keys, Shift with an arrow and right-to-left are new, and pressing a
+  thumb or the track focuses the thumb that moves. Native Accordion gains `value`, `onValueChange`, `collapsible` and
+  `disabled`; native InputOTP gains `defaultValue`, `onValueCommit`, the `letters` and regular-expression patterns, and
+  `maxLength` in place of `length`.
+
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
@@ -413,7 +442,7 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   Breadcrumb, Button, ButtonGroup, Checkbox, Empty, Field, Input, Item, Kbd, Label, Pagination, Progress, Separator,
   Spinner, Switch and Toggle, and replays the Checkbox, Switch and Toggle key cases.
 - **Native:** `apps/native-catalog/src/contract-conformance.ts` checks AspectRatio, Badge, ButtonGroup, Checkbox, Kbd,
-  Label, Progress, Separator, Spinner, Switch and Toggle. The rest are recorded in [Decisions from the contract
+  Label, Progress, Separator, Slider (single and range), Spinner, Switch and Toggle. The rest are recorded in [Decisions from the contract
   rollout](#decisions-from-the-contract-rollout). The harness also replays the activation cases on macOS, skipping
   indeterminate and disabled starts, which a click can't set up.
 
@@ -462,6 +491,15 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
   - Native has no tooltip warm-up; at the default delay of 0 nothing differs.
   - The native overlay tests haven't run yet. The harness now mounts `OverlayHost`, which the menu and Select cases
     also need.
+- **Disclosures, sliders and codes (rules 1, 2 and 5).**
+  - The Accordion, Collapsible and InputOTP contracts are web's compound parts; native takes `items`, `title` and draws
+    its own slots, so they aren't type-checked against the contracts (decision 32).
+  - The native harness replays the Slider cases, skipping the disabled one, which a click can't start. It doesn't
+    replay Accordion or Collapsible, since the click that focuses a header also presses it, nor InputOTP, whose slot
+    selection native doesn't expose to accessibility.
+  - Native Slider commits on every changing key, not on key-up (decision 36). Native InputOTP keeps a text caret
+    rather than a selected slot (decision 38).
+  - The native Slider tests haven't run yet.
 - **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
   test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
   right-to-left.
@@ -575,3 +613,29 @@ decision before more components follow.
     moved.
 31. **Pressing a hover card's trigger.** Native pins the card open on press, since touch has no hover; on web the
     trigger is a link and pressing it navigates. Kept as native's touch presentation.
+32. **Disclosure and code parts.** The Accordion, Collapsible and InputOTP contracts are web's compound parts
+    (`AccordionItem`, `AccordionTrigger`, `CollapsibleTrigger`, `InputOTPSlot` and so on). Native keeps data props
+    (`items`, `title`) and draws its own OTP slots with `groupSize`, as with menus, option lists and overlays (decisions
+    13, 19 and 26).
+33. **No arrows between accordion headers.** Web has none: ui-sdk's headers are plain buttons, and the APG lists arrow
+    navigation as optional. Native matches. The alternative is roving arrows, Home and End on both, which on web needs a
+    wrapper around ui-sdk or an upstream change.
+34. **Disabled disclosure triggers keep focus.** Web's are `aria-disabled`, so Tab reaches them and presses do nothing.
+    Native Collapsible and Accordion headers were skipped by focus; they now stay focusable and ignore presses. An
+    accordion's locked open header (single, not collapsible) reads as disabled and dims, as on web.
+35. **Native Slider keys.** Native moved only on the arrows, Home and End, and ignored right-to-left. It now follows the
+    model: Page Up, Page Down and Shift with an arrow move a large step, right-to-left swaps Left and Right on a
+    horizontal slider, and Home and End respect `minStepsBetweenThumbs`, a new prop with `largeStep`, `defaultValue` and
+    `onValueCommit`. `label` stays as a native-only visible label (as decision 3), and the contract's `aria-label`
+    names the thumbs when given.
+36. **When a native slider commits.** Web commits once per key, on key-up, so a held key commits once. `macKeys`
+    delivers no key-up, so native commits on every key that changes the value, including each repeat of a held key; a
+    drag commits on release on both. The alternative is key-up events in `macKeys`, or a short settle delay.
+37. **What a native code field accepts.** Native stripped every character outside the pattern from a change, so a paste
+    of `12a4` became `124`. Web ignores that paste whole and drops a typed character that doesn't fit. Native now
+    accepts changes through the shared model (`acceptOtpText`), commits when a change fills every slot, and takes
+    `maxLength` (was `length`), `letters` and regular-expression patterns.
+38. **Native code slots.** Web keeps one slot selected, so typing replaces it and Left and Right move a slot at a time.
+    Native's text field keeps a caret, so the arrows move AppKit's caret and typing inserts at it until the code is
+    full. Left unchanged until it can be tried on a Mac; the alternative is to drive the text field's `selection` from
+    the model (`otpKey`).

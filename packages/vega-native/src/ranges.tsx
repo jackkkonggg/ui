@@ -1,15 +1,28 @@
 import React, { useRef, useState } from "react"
 import { radii } from "@jackkkonggg/vega-tokens"
+import {
+  moveThumb,
+  normalizeSliderValues,
+  sliderKey,
+  sliderKeys,
+  sliderRange,
+  thumbBounds,
+  type SliderProps as SliderContract,
+  type SliderValue,
+} from "@jackkkonggg/vega-ui/slider"
 import { clamp, scrubTo, stepValue } from "@ui-sdk/core/number"
 import {
   Animated,
   Easing,
+  Platform,
   View,
   type GestureResponderEvent,
   type ViewStyle,
 } from "react-native"
 
+import { useDirection } from "./direction"
 import {
+  focusControl,
   hoverEvents,
   macCursor,
   macFocusOutline,
@@ -73,47 +86,66 @@ function useRange({
     },
   }
 }
-type SliderProps = Omit<RangeProps, "value" | "onValueChange"> & {
-  orientation?: "horizontal" | "vertical"
+/**
+ * The shared Slider contract, plus native-only extras: `label` draws a visible label with the values (unless
+ * `hideLabel`) and names the thumbs when there's no `aria-label`; `height` sizes a vertical slider.
+ */
+type SliderProps<Value extends SliderValue> = SliderContract<Value> & {
+  label?: string
+  hideLabel?: boolean
   height?: number
-  thumbLabels?: readonly string[]
-} & (
-    | { value: number; onValueChange: (value: number) => void }
-    | { value: readonly number[]; onValueChange: (values: number[]) => void }
-  )
-
-function singleThumb(
-  props: SliderProps
-): props is Extract<SliderProps, { value: number }> {
-  return typeof props.value === "number"
 }
+
 const thumbEase = Easing.bezier(0.4, 0, 0.2, 1)
 
 function SliderThumb({
-  range,
+  ref,
+  label,
+  value,
+  bounds,
+  disabled,
   position,
   vertical,
   gestures,
   dragging,
+  onKey,
 }: {
-  range: RangeProps
+  ref: React.Ref<View>
+  label: string | undefined
+  value: number
+  bounds: { lower: number; upper: number }
+  disabled: boolean
   position: number
   vertical: boolean
   gestures: ReturnType<typeof sliderGestures>
   dragging: boolean
+  /** Handles a slider key. Accessibility increments arrive as ArrowUp and ArrowDown. */
+  onKey: (key: string, shift: boolean) => void
 }) {
   const p = usePalette(),
     [focus, setFocus] = useState(false),
     [hover, setHover] = useState(false)
-  const { props } = useRange(range)
   const halo = useMotionValue(
-    Number(!range.disabled && (focus || hover || dragging)),
+    Number(!disabled && (focus || hover || dragging)),
     motion.snap,
     thumbEase
   )
   return (
     <View
-      {...props}
+      ref={ref}
+      {...vegaFocusProps}
+      focusable={!disabled}
+      accessible
+      accessibilityRole="adjustable"
+      accessibilityLabel={label}
+      accessibilityState={{ disabled }}
+      accessibilityValue={{ min: bounds.lower, max: bounds.upper, now: value }}
+      accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
+      onAccessibilityAction={(e) => {
+        if (e.nativeEvent.actionName === "increment") onKey("ArrowUp", false)
+        if (e.nativeEvent.actionName === "decrement") onKey("ArrowDown", false)
+      }}
+      {...macKeys([...sliderKeys], onKey, { withShift: arrowKeys })}
       {...gestures}
       onFocus={() => setFocus(true)}
       onBlur={() => setFocus(false)}
@@ -166,6 +198,7 @@ function SliderThumb({
     </View>
   )
 }
+const arrowKeys = ["ArrowUp", "ArrowDown", "ArrowLeft", "ArrowRight"]
 function sliderGestures(
   disabled: boolean,
   grant: (event: GestureResponderEvent) => void,
@@ -180,39 +213,64 @@ function sliderGestures(
     onResponderTerminate: release,
   }
 }
-export function Slider(
-  props: Extract<SliderProps, { value: number }>
-): React.JSX.Element
-export function Slider(
-  props: Extract<SliderProps, { value: readonly number[] }>
-): React.JSX.Element
-export function Slider(props: SliderProps) {
+/**
+ * Keys follow the shared Slider model: every arrow steps, Page Up, Page Down and Shift with an arrow move a large step,
+ * Home and End go as far as the neighbouring thumbs allow, and right-to-left swaps Left and Right on a horizontal
+ * slider. AppKit reports no key-up here, so a key commits as it changes the value; a drag commits on release.
+ */
+export function Slider<Value extends SliderValue = number>(
+  props: SliderProps<Value>
+) {
   const p = usePalette(),
+    direction = useDirection(),
     [length, setLength] = useState(0),
     [dragged, setDragged] = useState<number | null>(null),
-    drag = useRef({ index: 0, origin: 0 }),
+    [own, setOwn] = useState<Value | undefined>(props.defaultValue),
+    drag = useRef({ index: 0, origin: 0, start: [] as readonly number[] }),
+    thumbs = useRef<(View | null)[]>([]),
     vertical = props.orientation === "vertical",
-    min = props.min ?? 0,
-    max = Math.max(min, props.max ?? 100),
-    step = props.step && props.step > 0 ? props.step : 1,
-    values = (
-      typeof props.value === "number" ? [props.value] : props.value
-    ).map((n) => clamp(n, min, max)),
+    disabled = !!props.disabled,
+    range = sliderRange(props),
+    { min, max } = range,
+    current = props.value ?? own ?? min,
+    single = typeof current === "number",
+    values = normalizeSliderValues(
+      typeof current === "number" ? [current] : current,
+      range
+    ),
+    latest = useRef<readonly number[]>(values),
     travel = Math.max(0, length - 16)
-  function update(index: number, number: number) {
-    const next = clamp(
-      scrubTo(number, { min, max, step }).value,
-      values[index - 1] ?? min,
-      values[index + 1] ?? max
+  latest.current = values
+  function emit(next: readonly number[], commit: boolean) {
+    latest.current = next
+    const shaped = (single ? next[0] : [...next]) as Value
+    if (props.value === undefined) setOwn(shaped)
+    props.onValueChange?.(shaped)
+    if (commit) props.onValueCommit?.(shaped)
+  }
+  function commitDrag() {
+    const start = drag.current.start
+    if (
+      props.onValueCommit &&
+      start.some((value, i) => value !== latest.current[i])
     )
-    if (props.disabled || next === values[index]) return
-    if (singleThumb(props)) {
-      props.onValueChange(next)
-      return
-    }
-    const updated = [...values]
-    updated[index] = next
-    props.onValueChange(updated)
+      props.onValueCommit(
+        (single ? latest.current[0] : [...latest.current]) as Value
+      )
+  }
+  function update(index: number, number: number) {
+    if (disabled) return
+    const next = moveThumb(latest.current, index, number, range)
+    if (next !== latest.current) emit(next, false)
+  }
+  function key(index: number, key: string, shift: boolean) {
+    if (disabled) return
+    const next = sliderKey(latest.current, index, key, range, {
+      shift,
+      direction,
+      orientation: props.orientation,
+    })
+    if (next && next !== latest.current) emit(next, true)
   }
   function offset(value: number) {
     const progress = (value - min) / (max - min || 1)
@@ -232,7 +290,7 @@ export function Slider(props: SliderProps) {
   }
   function gestures(index?: number) {
     return sliderGestures(
-      !!props.disabled,
+      disabled,
       (e) => {
         if (!values.length) return
         const start =
@@ -247,21 +305,36 @@ export function Slider(props: SliderProps) {
                 : best,
             0
           )
-        drag.current = { index: nearest, origin: point(e) - start }
+        drag.current = {
+          index: nearest,
+          origin: point(e) - start,
+          start: latest.current,
+        }
+        // Pressing a thumb or the track focuses the thumb that moves, as on web, so the keys work after a click.
+        if (Platform.OS === "macos") focusControl(thumbs.current[nearest])
         setDragged(nearest)
         if (index === undefined) move(e)
       },
       move,
-      () => setDragged(null)
+      () => {
+        setDragged(null)
+        commitDrag()
+      }
     )
   }
   const first = offset(values.length > 1 ? values[0] : min),
     last = offset(values.at(-1) ?? min),
     from = Math.min(first, last),
     span = Math.abs(last - first)
+  const name = (i: number) =>
+    props.thumbLabels?.[i] ??
+    props["aria-label"] ??
+    (props.label && values.length > 1
+      ? props.label + " " + (i + 1)
+      : props.label)
   return (
     <View style={{ gap: 4, ...(vertical ? { width: 36 } : {}) }}>
-      {!props.hideLabel && (
+      {props.label && !props.hideLabel && (
         <Text type="label-strong">
           {props.label} · {values.join(", ")}
         </Text>
@@ -276,8 +349,8 @@ export function Slider(props: SliderProps) {
           ...(vertical
             ? { height: props.height ?? 160, width: 36 }
             : { height: 36 }),
-          ...macCursor(props.disabled ? "default" : "pointer"),
-          opacity: props.disabled ? 0.5 : 1,
+          ...macCursor(disabled ? "default" : "pointer"),
+          opacity: disabled ? 0.5 : 1,
         }}
       >
         <View
@@ -311,23 +384,18 @@ export function Slider(props: SliderProps) {
         {values.map((value, i) => (
           <SliderThumb
             key={i}
-            range={{
-              value,
-              label:
-                props.thumbLabels?.[i] ??
-                (values.length === 1
-                  ? props.label
-                  : props.label + " " + (i + 1)),
-              min: values[i - 1] ?? min,
-              max: values[i + 1] ?? max,
-              step,
-              disabled: props.disabled,
-              onValueChange: (n) => update(i, n),
+            ref={(view) => {
+              thumbs.current[i] = view
             }}
+            label={name(i)}
+            value={value}
+            bounds={thumbBounds(values, i, range)}
+            disabled={disabled}
             position={offset(value)}
             vertical={vertical}
             gestures={gestures(i)}
             dragging={dragged === i}
+            onKey={(k, shift) => key(i, k, shift)}
           />
         ))}
       </View>

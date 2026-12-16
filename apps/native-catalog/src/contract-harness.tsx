@@ -4,7 +4,8 @@
  * published as JSON in `harness-case`, so the tests read cases from the bundle rather than a copy that could drift.
  * Roving cases cover Tabs, RadioGroup and ToggleGroup; activation cases cover Checkbox, Switch and Toggle; menu cases
  * cover DropdownMenu and Menubar; Select cases cover Select; overlay cases cover Dialog, Sheet, Drawer, Popover,
- * AlertDialog, Tooltip and HoverCard, as far as the native hosts can play them (see `nativeOverlaySkip`).
+ * AlertDialog, Tooltip and HoverCard, as far as the native hosts can play them (see `nativeOverlaySkip`); slider cases
+ * cover Slider.
  */
 import React, { useState } from "react"
 import {
@@ -23,6 +24,7 @@ import {
   RadioGroup,
   Select,
   Sheet,
+  Slider,
   Switch,
   Tabs,
   TabsList,
@@ -50,6 +52,8 @@ import {
   selectFixtures,
   selectKeyCases,
 } from "@jackkkonggg/vega-ui/select/contract-cases"
+import type { SliderKeyCase, SliderValue } from "@jackkkonggg/vega-ui/slider"
+import { sliderKeyCases } from "@jackkkonggg/vega-ui/slider/contract-cases"
 import { switchKeyCases } from "@jackkkonggg/vega-ui/switch/contract-cases"
 import { tabsKeyCases } from "@jackkkonggg/vega-ui/tabs/contract-cases"
 import { toggleGroupKeyCases } from "@jackkkonggg/vega-ui/toggle-group/contract-cases"
@@ -68,6 +72,7 @@ const activationTables = {
 } as const satisfies Record<string, readonly ActivationCase[]>
 const menuTables = { menu: menuKeyCases } as const
 const selectTables = { select: selectKeyCases } as const
+const sliderTables = { slider: sliderKeyCases } as const
 
 /**
  * Why the native hosts can't play an overlay case, or `undefined` when they can. The direction doc lists these as
@@ -106,6 +111,7 @@ const tables = {
   ...activationTables,
   ...menuTables,
   ...selectTables,
+  ...sliderTables,
   ...overlayTables,
 }
 type RovingComponent = keyof typeof rovingTables
@@ -115,6 +121,7 @@ type Component =
   | ActivationComponent
   | "menu"
   | "select"
+  | "slider"
   | "overlay"
 const isActivation = (component: Component): component is ActivationComponent =>
   component in activationTables
@@ -282,6 +289,36 @@ function SelectHost({ c }: { c: SelectKeyCase }) {
   )
 }
 
+/**
+ * Native Slider with the case's props. Thumbs are named `thumb-0` and `thumb-1` for the test to click, and every
+ * `onValueChange` and `onValueCommit` value is published as JSON in `harness-value`.
+ */
+function SliderHost({ c }: { c: SliderKeyCase }) {
+  const [log, setLog] = useState<{
+    changes: SliderValue[]
+    commits: SliderValue[]
+  }>({ changes: [], commits: [] })
+  const json = JSON.stringify(log)
+  return (
+    <View style={{ gap: 8, width: 320 }}>
+      <Slider<SliderValue>
+        {...c.props}
+        aria-label="slider"
+        thumbLabels={["thumb-0", "thumb-1"]}
+        onValueChange={(value) =>
+          setLog((l) => ({ ...l, changes: [...l.changes, value] }))
+        }
+        onValueCommit={(value) =>
+          setLog((l) => ({ ...l, commits: [...l.commits, value] }))
+        }
+      />
+      <Text testID="harness-value" accessibilityLabel={json}>
+        {json}
+      </Text>
+    </View>
+  )
+}
+
 /** Text that shows only while each kind of overlay is open, so the test can tell open from closed. */
 const overlayOpenProbe: Record<OverlayKind, string> = {
   dialog: "Title",
@@ -355,6 +392,7 @@ function Harness() {
     | ActivationCase
     | MenuKeyCase
     | SelectKeyCase
+    | SliderKeyCase
     | OverlayCase
   )[] = tables[component]
   const c = cases[index % cases.length]
@@ -367,6 +405,12 @@ function Harness() {
     ...("expected" in c && {
       start: String(c.start),
       expected: String(c.expected),
+    }),
+    // Slider keys become "shift+<key>" strings when Shift is held.
+    ...("props" in c && {
+      keys: c.keys.map(({ key, shift }) => (shift ? `shift+${key}` : key)),
+      thumb: c.thumb ?? 0,
+      disabled: !!c.props.disabled,
     }),
     // Overlay pauses become "wait:<ms>" strings, and each case names the text that shows while it's open.
     ...("kind" in c && {
@@ -449,6 +493,8 @@ function Harness() {
           />
         ) : component === "select" ? (
           <SelectHost key={`select-${index}`} c={c as SelectKeyCase} />
+        ) : component === "slider" ? (
+          <SliderHost key={`slider-${index}`} c={c as SliderKeyCase} />
         ) : component === "menu" ? (
           <MenuHost key={`menu-${index}`} c={c as MenuKeyCase} />
         ) : isActivation(component) ? (

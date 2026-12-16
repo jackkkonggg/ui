@@ -1,6 +1,11 @@
 import React, { useEffect, useRef, useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
 import {
+  acceptOtpText,
+  otpCommits,
+  type InputOTPProps as InputOTPContract,
+} from "@jackkkonggg/vega-ui/input-otp"
+import {
   AccessibilityInfo,
   Animated,
   Platform,
@@ -221,36 +226,42 @@ function OTPCaret() {
     />
   )
 }
+/**
+ * Takes the shared InputOTP root props, and draws its own slots (`groupSize`, `size`) rather than taking web's slot
+ * parts. A change the text field makes is accepted as the shared model decides: a fitting edit stands, anything else
+ * is cleaned as a paste or dropped whole, and a change that fills every slot commits. `label` is a native-only visible
+ * label that also names the field when there's no `aria-label`.
+ */
 export function InputOTP({
   label,
-  value,
+  "aria-label": ariaLabel,
+  value: controlled,
+  defaultValue = "",
   onValueChange,
-  length = 6,
+  onValueCommit,
+  maxLength = 6,
   hideLabel = false,
   disabled = false,
-  groupSize = length,
+  groupSize = maxLength,
   size = "default",
   pattern = "digits",
   invalid = false,
-}: {
-  label: string
-  value: string
-  onValueChange: (next: string) => void
-  length?: number
+}: Omit<InputOTPContract, "children"> & {
+  label?: string
   hideLabel?: boolean
-  disabled?: boolean
   groupSize?: number
   size?: "default" | "lg"
-  pattern?: "digits" | "alphanumeric"
   invalid?: boolean
 }) {
   const p = usePalette(),
+    [own, setOwn] = useState(defaultValue),
+    value = controlled ?? own,
     [focus, set] = useState(false),
     [selection, setSelection] = useState({
       start: value.length,
       end: value.length,
     }),
-    count = Math.min(12, Math.max(1, Math.trunc(length)))
+    count = Math.min(12, Math.max(1, Math.trunc(maxLength)))
   const insertion = Math.min(selection.start, value.length, count - 1)
   const perGroup = Math.min(count, Math.max(1, Math.trunc(groupSize) || count))
   const groups = Array.from(
@@ -263,7 +274,7 @@ export function InputOTP({
   )
   return (
     <View style={{ gap: 6, opacity: disabled ? 0.5 : 1 }}>
-      {!hideLabel && <Text type="label">{label}</Text>}
+      {label && !hideLabel && <Text type="label">{label}</Text>}
       <View
         style={{
           position: "relative",
@@ -273,7 +284,7 @@ export function InputOTP({
       >
         <TextInput
           {...vegaFocusProps}
-          accessibilityLabel={label}
+          accessibilityLabel={ariaLabel ?? label}
           accessibilityState={{ disabled }}
           editable={!disabled}
           value={value}
@@ -288,13 +299,16 @@ export function InputOTP({
           onSelectionChange={({ nativeEvent: { selection } }) =>
             setSelection(selection)
           }
-          onChangeText={(t) =>
-            onValueChange(
-              t
-                .replace(pattern === "digits" ? /\D/g : /[^a-z\d]/gi, "")
-                .slice(0, count)
-            )
-          }
+          onChangeText={(text) => {
+            const next = acceptOtpText(value, text, {
+              pattern,
+              maxLength: count,
+            })
+            if (next === value) return
+            if (controlled === undefined) setOwn(next)
+            onValueChange?.(next)
+            if (otpCommits(value, next, count)) onValueCommit?.(next)
+          }}
           style={{
             position: "absolute",
             top: 0,
