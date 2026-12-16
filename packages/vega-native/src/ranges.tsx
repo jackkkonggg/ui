@@ -12,7 +12,6 @@ import {
 import {
   Animated,
   Easing,
-  Platform,
   View,
   type GestureResponderEvent,
 } from "react-native"
@@ -21,7 +20,7 @@ import { useDirection } from "./direction"
 import { useFieldControl } from "./field"
 import { focusControl, hoverEvents, macCursor, vegaFocusProps } from "./focus"
 import { usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
+import { keyboardProps, pressFocuses } from "./keys"
 import { motion, useMotionValue } from "./motion"
 
 /**
@@ -265,7 +264,7 @@ export function Slider<Value extends SliderValue = number>(
           start: latest.current,
         }
         // Pressing a thumb or the track focuses the thumb that moves, as on web, so the keys work after a click.
-        if (Platform.OS === "macos") focusControl(thumbs.current[nearest])
+        if (pressFocuses) focusControl(thumbs.current[nearest])
         setDragged(nearest)
         if (index === undefined) move(e)
       },

@@ -39,7 +39,7 @@ import { Action } from "./action"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
+import { keyboardProps, pressFocuses } from "./keys"
 import { motion, useReducedMotion } from "./motion"
 
 type TabsState = {
@@ -185,7 +185,7 @@ export function TabsList({
     // Pressing a tab focuses it, as on web, so the keys work after a click.
     pressed: (tab) => {
       setCursor(undefined)
-      if (Platform.OS === "macos") {
+      if (pressFocuses) {
         if (tab === stop) focusControl(views.current.get(tab) ?? null)
         else {
           pendingFocus.current = tab

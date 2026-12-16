@@ -49,7 +49,7 @@ import {
   vegaFocusProps,
 } from "./focus"
 import { Icon, Text, textOf, usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
+import { keyboardProps, keysPress } from "./keys"
 import { ChoiceMark, DisclosureCaret } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
@@ -223,7 +223,7 @@ export function SelectTrigger({
         // Space reaches the trigger as a press. While a typeahead query is running it extends the query instead
         // of opening, as on web. A click in that half second does the same; there is no way to tell them apart.
         if (
-          Platform.OS === "macos" &&
+          keysPress &&
           typeaheadActive(select.typeahead.current, Date.now())
         ) {
           const action = typeKey(" ")

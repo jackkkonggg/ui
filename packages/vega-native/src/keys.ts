@@ -31,3 +31,19 @@ export type KeyboardPropsFor = (
 ) => KeyboardProps
 
 export const keyboardProps: KeyboardPropsFor = () => ({})
+
+/** Lets a focused Pressable press on Space or Enter only where `allow` says so, as the activation model decides. */
+export type PressKeyFilterFor = (
+  allow: (key: string) => boolean
+) => KeyboardProps
+
+export const pressKeyFilter: PressKeyFilterFor = () => ({})
+
+/**
+ * Whether a press moves keyboard focus to what was pressed, as a click does on web. AppKit doesn't focus on click, so
+ * macOS does it by hand; iOS has no keyboard focus to move, and a tvOS press lands where focus already is.
+ */
+export const pressFocuses: boolean = false
+
+/** Whether Space and Enter reach a focused Pressable as presses, so a press may really be a key. */
+export const keysPress: boolean = false

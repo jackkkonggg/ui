@@ -37,7 +37,7 @@ import { useDirection } from "./direction"
 import { useFieldControl } from "./field"
 import { focusControl } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
-import { keyboardProps } from "./keys"
+import { keyboardProps, pressFocuses } from "./keys"
 import { Overlay } from "./overlay"
 import {
   Select,
@@ -578,8 +578,8 @@ function CalendarGrid({
                           // An unavailable date still takes keyboard focus, as on web; it just can't be picked.
                           focusableWhenDisabled={!disabled && !outOfBounds}
                           onPress={() => {
-                            // A press focuses the day on macOS, as a click does on web, so the arrows carry on from it.
-                            if (Platform.OS === "macos") {
+                            // A press focuses the day, as a click does on web, so the arrows carry on from it.
+                            if (pressFocuses) {
                               if (day === cursor)
                                 focusControl(nodes.current.get(day) ?? null)
                               else shouldFocus.current = true

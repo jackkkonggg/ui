@@ -1,4 +1,4 @@
-import type { KeyboardPropsFor } from "./keys"
+import type { KeyboardPropsFor, PressKeyFilterFor } from "./keys"
 
 /**
  * Claims `keys` from AppKit. It delivers only the registered combinations, so Tab always registers Shift+Tab too, and
@@ -35,3 +35,15 @@ export const keyboardProps: KeyboardPropsFor = (
     }),
   }
 }
+
+/** AppKit presses a focused Pressable on both Space and Enter; this swallows the ones `allow` rejects. */
+export const pressKeyFilter: PressKeyFilterFor = (allow) => ({
+  keyDownEvents: [{ key: " " }, { key: "Enter" }],
+  onKeyDown: (event) => {
+    if (!allow(event.nativeEvent.key)) event.preventDefault()
+  },
+})
+
+export const pressFocuses: boolean = true
+
+export const keysPress: boolean = true

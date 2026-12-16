@@ -25,6 +25,7 @@ import { JoinedButtonGroup, joinedStyle } from "./controls"
 import { useFieldControl } from "./field"
 import { invalidBorder, invalidOutline } from "./focus"
 import { Icon, usePalette } from "./foundations"
+import { pressKeyFilter } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 
@@ -43,19 +44,9 @@ type CheckPresentation = {
   "aria-invalid"?: boolean
   size?: "sm" | "default"
 }
-/** The shared keyboard model, applied to a Pressable, which on macOS presses on both Space and Enter by default. */
-function activationKeyProps(kind: ActivationKind) {
-  if (Platform.OS !== "macos") return {}
-  return {
-    keyDownEvents: [{ key: " " }, { key: "Enter" }],
-    onKeyDown: (event: {
-      nativeEvent: { key: string }
-      preventDefault(): void
-    }) => {
-      if (!activates(kind, event.nativeEvent.key)) event.preventDefault()
-    },
-  }
-}
+/** The shared keyboard model, applied to a Pressable's own key presses. */
+const activationKeyProps = (kind: ActivationKind) =>
+  pressKeyFilter((key) => activates(kind, key))
 
 function Check({
   kind,

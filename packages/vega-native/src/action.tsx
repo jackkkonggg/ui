@@ -16,6 +16,7 @@ import {
 } from "./focus"
 import { useFocusStop } from "./focus-scope"
 import { Text, usePalette } from "./foundations"
+import { pressFocuses } from "./keys"
 import {
   AnimatedPressable,
   motion,
@@ -92,8 +93,7 @@ export function Action({
         disabled
           ? undefined
           : (event) => {
-              if (focusOnPress && Platform.OS === "macos")
-                focusControl(own.current)
+              if (focusOnPress && pressFocuses) focusControl(own.current)
               onPress?.(event)
             }
       }
