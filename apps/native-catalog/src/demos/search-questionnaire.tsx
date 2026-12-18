@@ -1,6 +1,12 @@
 import React, { useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { Animated, Easing, useWindowDimensions, View } from "react-native"
+import {
+  Animated,
+  Easing,
+  Platform,
+  useWindowDimensions,
+  View,
+} from "react-native"
 
 import { DemoFrame, DemoRow, Hint } from "./layout"
 import { PanelTrigger } from "./overlay-panel"
@@ -268,7 +274,11 @@ function Questions({
       <V.Text
         accessibilityLiveRegion="polite"
         type="caption"
-        style={{ color: p["muted-foreground"], lineHeight: 16 }}
+        style={{
+          color: p["muted-foreground"],
+          lineHeight: 16,
+          fontWeight: "500",
+        }}
       >
         {kind === "validation"
           ? index + 1 + " / " + steps.length
@@ -312,7 +322,7 @@ function Questions({
             style={{
               minHeight: compact ? 44 : 36,
               paddingHorizontal: 10,
-              paddingVertical: 4,
+              paddingVertical: Platform.OS === "macos" ? 8 : 4,
             }}
             aria-label={item.input.label}
             value={freeform}

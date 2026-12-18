@@ -43,6 +43,8 @@ function SliderThumb({
   vertical,
   gestures,
   dragging,
+  pointerFocused,
+  clearPointerFocus,
   onKey,
   onKeyCommit,
 }: {
@@ -55,6 +57,8 @@ function SliderThumb({
   vertical: boolean
   gestures: ReturnType<typeof sliderGestures>
   dragging: boolean
+  pointerFocused: boolean
+  clearPointerFocus: () => void
   /** Handles a slider key. Accessibility increments arrive as ArrowUp and ArrowDown. */
   onKey: (key: string, shift: boolean) => void
   /** Commits what the keys changed, on key-up or after an accessibility increment. */
@@ -64,7 +68,7 @@ function SliderThumb({
     [focus, setFocus] = useState(false),
     [hover, setHover] = useState(false)
   const halo = useMotionValue(
-    Number(!disabled && (focus || hover || dragging)),
+    disabled ? 0 : focus && !pointerFocused ? 1 : hover || dragging ? 0.5 : 0,
     motion.snap,
     thumbEase
   )
@@ -90,7 +94,10 @@ function SliderThumb({
       })}
       {...gestures}
       onFocus={() => setFocus(true)}
-      onBlur={() => setFocus(false)}
+      onBlur={() => {
+        setFocus(false)
+        clearPointerFocus()
+      }}
       {...hoverEvents(
         () => setHover(true),
         () => setHover(false)
@@ -113,15 +120,12 @@ function SliderThumb({
           inset: -4,
           borderRadius: 12,
           backgroundColor: p.ring,
-          opacity: halo.interpolate({
-            inputRange: [0, 1],
-            outputRange: [0, 0.5],
-          }),
+          opacity: halo,
           transform: [
             {
               scale: halo.interpolate({
-                inputRange: [0, 1],
-                outputRange: [2 / 3, 1],
+                inputRange: [0, 0.5, 1],
+                outputRange: [2 / 3, 1, 1],
               }),
             },
           ],
@@ -166,6 +170,8 @@ export function Slider<Value extends SliderValue = number>(
   const p = usePalette(),
     direction = useDirection(),
     [length, setLength] = useState(0),
+    // A range input keeps its pointer focus style through arrow presses until focus leaves.
+    [pointerThumb, setPointerThumb] = useState<number | null>(null),
     [dragged, setDragged] = useState<number | null>(null),
     [own, setOwn] = useState<Value | undefined>(props.defaultValue),
     drag = useRef({ index: 0, origin: 0, start: [] as readonly number[] }),
@@ -225,9 +231,9 @@ export function Slider<Value extends SliderValue = number>(
     keyStart.current ??= latest.current
     emit(next)
   }
-  function offset(value: number) {
+  function offset(value: number, extent = travel) {
     const progress = (value - min) / (max - min || 1)
-    return travel * (vertical ? 1 - progress : progress)
+    return extent * (vertical ? 1 - progress : progress)
   }
   const point = (e: GestureResponderEvent) =>
     vertical ? e.nativeEvent.pageY : e.nativeEvent.pageX
@@ -264,7 +270,10 @@ export function Slider<Value extends SliderValue = number>(
           start: latest.current,
         }
         // Pressing a thumb or the track focuses the thumb that moves, as on web, so the keys work after a click.
-        if (pressFocuses) focusControl(thumbs.current[nearest])
+        if (pressFocuses) {
+          setPointerThumb(nearest)
+          focusControl(thumbs.current[nearest])
+        }
         setDragged(nearest)
         if (index === undefined) move(e)
       },
@@ -275,8 +284,8 @@ export function Slider<Value extends SliderValue = number>(
       }
     )
   }
-  const first = offset(values.length > 1 ? values[0] : min),
-    last = offset(values.at(-1) ?? min),
+  const first = offset(values.length > 1 ? values[0] : min, length),
+    last = offset(values.at(-1) ?? min, length),
     from = Math.min(first, last),
     span = Math.abs(last - first)
   const name = (i: number) =>
@@ -308,8 +317,8 @@ export function Slider<Value extends SliderValue = number>(
             style={{
               position: "absolute",
               ...(vertical
-                ? { top: 8, bottom: 8, width: 6, left: 15 }
-                : { left: 8, right: 8, height: 6, top: 15 }),
+                ? { top: 0, bottom: 0, width: 6, left: 15 }
+                : { left: 0, right: 0, height: 6, top: 15 }),
               backgroundColor: p.muted,
               borderRadius: 3,
             }}
@@ -340,6 +349,10 @@ export function Slider<Value extends SliderValue = number>(
             vertical={vertical}
             gestures={gestures(i)}
             dragging={dragged === i}
+            pointerFocused={pointerThumb === i}
+            clearPointerFocus={() =>
+              setPointerThumb((current) => (current === i ? null : current))
+            }
             onKey={(k, shift) => key(i, k, shift)}
             onKeyCommit={commitKey}
           />

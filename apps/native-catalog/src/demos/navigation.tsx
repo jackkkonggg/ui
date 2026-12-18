@@ -134,7 +134,11 @@ export function SidebarSample() {
   ]
   return (
     <View
-      style={{ flex: 1, flexDirection: "row" }}
+      style={{
+        flexDirection: "row",
+        // The web iframe fills a 4:2.5 frame including its 1pt border.
+        height: width ? (width + 2) / 1.6 - 2 : undefined,
+      }}
       onLayout={(e) => resize(e.nativeEvent.layout.width)}
     >
       <V.SidebarPanel open={open} width={Math.min(220, width * 0.78)}>

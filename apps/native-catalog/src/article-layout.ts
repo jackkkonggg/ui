@@ -55,7 +55,7 @@ export function previewLayout(
   if (slug === "skeleton") paddingHorizontal = 24
   if (slug === "typography")
     paddingHorizontal = Math.min(40, Math.max(16, (viewport - 34 - 299) / 2))
-  if (slug === "sidebar") return { aspectRatio: 1.6 }
+  if (slug === "sidebar") return {}
   const justifyContent =
     align === "end" && viewport >= 640
       ? "flex-end"
@@ -116,7 +116,6 @@ const intrinsic = new Set([
 export function previewContent(slug: string, width: number) {
   return {
     width: "100%",
-    ...(slug === "sidebar" && { flex: 1 }),
     maxWidth: slug === "combobox" && width < 768 ? 224 : previewWidths[slug],
     gap: 8,
     alignItems: intrinsic.has(slug) ? "center" : "stretch",

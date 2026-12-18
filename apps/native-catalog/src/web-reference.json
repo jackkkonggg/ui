@@ -1,0 +1,2949 @@
+{
+  "accordion": {
+    "items": [
+      "accordion"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `Accordion`:",
+          "```text\nAccordion\n├── AccordionItem\n│   ├── AccordionTrigger\n│   └── AccordionContent\n└── AccordionItem\n    ├── AccordionTrigger\n    └── AccordionContent\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/components/accordion) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "alert": {
+    "items": [
+      "alert"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `Alert`:",
+          "```text\nAlert\n├── Icon\n├── AlertTitle\n├── AlertDescription\n└── AlertAction\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Alert",
+        "blocks": [
+          "The `Alert` component displays a callout for user attention.",
+          "| Prop      | Type                         | Default     |\n| --------- | ---------------------------- | ----------- |\n| `variant` | `\"default\" \\| \"destructive\"` | `\"default\"` |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "AlertTitle",
+        "blocks": [
+          "The `AlertTitle` component displays the title of the alert.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "AlertDescription",
+        "blocks": [
+          "The `AlertDescription` component displays the description or content of the alert.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "AlertAction",
+        "blocks": [
+          "The `AlertAction` component displays an action element (like a button) positioned absolutely in the top-right corner of the alert.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 3
+      }
+    ]
+  },
+  "alert-dialog": {
+    "items": [
+      "alert-dialog"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `AlertDialog`:",
+          "```text\nAlertDialog\n├── AlertDialogTrigger\n└── AlertDialogContent\n    ├── AlertDialogHeader\n    │   ├── AlertDialogMedia\n    │   ├── AlertDialogTitle\n    │   └── AlertDialogDescription\n    └── AlertDialogFooter\n        ├── AlertDialogCancel\n        └── AlertDialogAction\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "size",
+        "blocks": [
+          "Use the `size` prop on the `AlertDialogContent` component to control the size of the alert dialog. It accepts the following values:",
+          "| Prop   | Type                | Default     |\n| ------ | ------------------- | ----------- |\n| `size` | `\"default\" \\| \"sm\"` | `\"default\"` |",
+          "For more information about the other components and their props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/components/alert-dialog)."
+        ],
+        "apiIndex": 0
+      }
+    ]
+  },
+  "aspect-ratio": {
+    "items": [
+      "aspect-ratio"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "AspectRatio",
+        "blocks": [
+          "The `AspectRatio` component displays content within a desired ratio.",
+          "| Prop        | Type     | Default | Required |\n| ----------- | -------- | ------- | -------- |\n| `ratio`     | `number` | -       | Yes      |\n| `className` | `string` | -       | No       |",
+          "For more information, see the [ui-sdk documentation](https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/aspect-ratio)."
+        ],
+        "apiIndex": 0
+      }
+    ]
+  },
+  "attachment": {
+    "items": [
+      "attachment"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an attachment:",
+          "```text\nAttachment\n├── AttachmentMedia\n├── AttachmentContent\n│   ├── AttachmentTitle\n│   └── AttachmentDescription\n├── AttachmentActions\n│   └── AttachmentAction\n└── AttachmentTrigger\n```",
+          "Use `AttachmentGroup` to lay out multiple attachments in a scrollable row:",
+          "```text\nAttachmentGroup\n├── Attachment\n└── Attachment\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Features",
+        "blocks": [
+          "- Icon and image media through `AttachmentMedia`\n- Upload states: `idle`, `uploading`, `processing`, `error`, and `done` with built-in styling and a shimmer while in progress\n- Three sizes and horizontal or vertical orientation\n- A full-card `AttachmentTrigger` that opens a link or dialog while the actions stay independently clickable\n- Scrollable, snapping `AttachmentGroup` with an edge fade\n- Customizable styling through the `className` prop on every part"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Attachment",
+        "blocks": [
+          "The root attachment container.",
+          "| Prop          | Type                                                         | Default        | Description                                       |\n| ------------- | ------------------------------------------------------------ | -------------- | ------------------------------------------------- |\n| `state`       | `\"idle\" \\| \"uploading\" \\| \"processing\" \\| \"error\" \\| \"done\"` | `\"done\"`       | The upload state. Drives styling and the shimmer. |\n| `size`        | `\"default\" \\| \"sm\" \\| \"xs\"`                                  | `\"default\"`    | The attachment size.                              |\n| `orientation` | `\"horizontal\" \\| \"vertical\"`                                 | `\"horizontal\"` | Lay the media beside or above the content.        |\n| `className`   | `string`                                                     | -              | Additional classes to apply to the root element.  |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "AttachmentMedia",
+        "blocks": [
+          "The media slot for an icon or image preview.",
+          "| Prop        | Type                | Default  | Description                                    |\n| ----------- | ------------------- | -------- | ---------------------------------------------- |\n| `variant`   | `\"icon\" \\| \"image\"` | `\"icon\"` | Whether the media holds an icon or an `<img>`. |\n| `className` | `string`            | -        | Additional classes to apply to the media slot. |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "AttachmentContent",
+        "blocks": [
+          "Wraps the title and description.",
+          "| Prop        | Type     | Default | Description                                      |\n| ----------- | -------- | ------- | ------------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the content slot. |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "AttachmentTitle",
+        "blocks": [
+          "The attachment name. Shimmers while the attachment is `uploading` or `processing`.",
+          "| Prop        | Type     | Default | Description                               |\n| ----------- | -------- | ------- | ----------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the title. |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "AttachmentDescription",
+        "blocks": [
+          "Secondary metadata such as the file type, size, or upload status.",
+          "| Prop        | Type     | Default | Description                                     |\n| ----------- | -------- | ------- | ----------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the description. |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "AttachmentActions",
+        "blocks": [
+          "A container for one or more actions, aligned to the end of the attachment.",
+          "| Prop        | Type     | Default | Description                                 |\n| ----------- | -------- | ------- | ------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the actions. |"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "AttachmentAction",
+        "blocks": [
+          "An action button. Renders a [`Button`](/docs/components/button) and accepts all of its props.",
+          "| Prop       | Type                                  | Default     | Description                              |\n| ---------- | ------------------------------------- | ----------- | ---------------------------------------- |\n| `size`     | `Button[\"size\"]`                      | `\"icon-xs\"` | The button size.                         |\n| `...props` | `React.ComponentProps<typeof Button>` | -           | Props spread to the underlying `Button`. |"
+        ],
+        "apiIndex": 6
+      },
+      {
+        "id": "api-7",
+        "title": "AttachmentTrigger",
+        "blocks": [
+          "A full-card overlay that activates the attachment. Renders a `<button>` by default.",
+          "| Prop       | Type                             | Default | Description                                    |\n| ---------- | -------------------------------- | ------- | ---------------------------------------------- |\n| `render`   | `ReactElement \\| function`       | -       | Render as a different element, such as a link. |\n| `...props` | `React.ComponentProps<\"button\">` | -       | Props spread to the trigger element.           |"
+        ],
+        "apiIndex": 7
+      },
+      {
+        "id": "api-8",
+        "title": "AttachmentGroup",
+        "blocks": [
+          "Lays out attachments in a horizontally scrollable, snapping row.",
+          "| Prop        | Type     | Default | Description                               |\n| ----------- | -------- | ------- | ----------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the group. |"
+        ],
+        "apiIndex": 8
+      }
+    ]
+  },
+  "avatar": {
+    "items": [
+      "avatar"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `Avatar`:",
+          "```text\nAvatar\n├── AvatarImage\n├── AvatarFallback\n└── AvatarBadge\n```",
+          "Use the following composition to build an `AvatarGroup`:",
+          "```text\nAvatarGroup\n├── Avatar\n│   ├── AvatarImage\n│   ├── AvatarFallback\n│   └── AvatarBadge\n├── Avatar\n│   ├── AvatarImage\n│   ├── AvatarFallback\n│   └── AvatarBadge\n└── AvatarGroupCount\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Avatar",
+        "blocks": [
+          "The `Avatar` component is the root component that wraps the avatar image and fallback.",
+          "| Prop        | Type                        | Default     |\n| ----------- | --------------------------- | ----------- |\n| `size`      | `\"default\" \\| \"sm\" \\| \"lg\"` | `\"default\"` |\n| `className` | `string`                    | -           |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "AvatarImage",
+        "blocks": [
+          "The `AvatarImage` component displays the avatar image. It accepts all ui-sdk Avatar Image props.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `src`       | `string` | -       |\n| `alt`       | `string` | -       |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "AvatarFallback",
+        "blocks": [
+          "The `AvatarFallback` component displays a fallback when the image fails to load. It accepts all ui-sdk Avatar Fallback props.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "AvatarBadge",
+        "blocks": [
+          "The `AvatarBadge` component displays a badge indicator on the avatar, typically positioned at the bottom right.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "AvatarGroup",
+        "blocks": [
+          "The `AvatarGroup` component displays a group of avatars with overlapping styling.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "AvatarGroupCount",
+        "blocks": [
+          "The `AvatarGroupCount` component displays a count indicator in an avatar group, typically showing the number of additional avatars.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |",
+          "For more information about ui-sdk Avatar props, see the [ui-sdk documentation](https://ui-sdk.dev/docs/components/avatar)."
+        ],
+        "apiIndex": 5
+      }
+    ]
+  },
+  "badge": {
+    "items": [
+      "badge"
+    ],
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Badge",
+        "blocks": [
+          "The `Badge` component displays a badge or a component that looks like a badge.",
+          "| Prop        | Type                                                                          | Default     |\n| ----------- | ----------------------------------------------------------------------------- | ----------- |\n| `variant`   | `\"default\" \\| \"secondary\" \\| \"destructive\" \\| \"outline\" \\| \"ghost\" \\| \"link\"` | `\"default\"` |\n| `className` | `string`                                                                      | -           |"
+        ],
+        "apiIndex": 0
+      }
+    ]
+  },
+  "breadcrumb": {
+    "items": [
+      "breadcrumb"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Breadcrumb`:",
+          "```text\nBreadcrumb\n└── BreadcrumbList\n    ├── BreadcrumbItem\n    │   └── BreadcrumbLink\n    ├── BreadcrumbSeparator\n    ├── BreadcrumbItem\n    │   └── BreadcrumbLink\n    ├── BreadcrumbSeparator\n    └── BreadcrumbItem\n        └── BreadcrumbPage\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Breadcrumb",
+        "blocks": [
+          "The `Breadcrumb` component is the root navigation element that wraps all breadcrumb components.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "BreadcrumbList",
+        "blocks": [
+          "The `BreadcrumbList` component displays the ordered list of breadcrumb items.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "BreadcrumbItem",
+        "blocks": [
+          "The `BreadcrumbItem` component wraps individual breadcrumb items.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "BreadcrumbLink",
+        "blocks": [
+          "The `BreadcrumbLink` component displays a clickable link in the breadcrumb.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "BreadcrumbPage",
+        "blocks": [
+          "The `BreadcrumbPage` component displays the current page in the breadcrumb (non-clickable).",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "BreadcrumbSeparator",
+        "blocks": [
+          "The `BreadcrumbSeparator` component displays a separator between breadcrumb items. You can pass custom children to override the default separator icon.",
+          "| Prop        | Type              | Default |\n| ----------- | ----------------- | ------- |\n| `children`  | `React.ReactNode` | -       |\n| `className` | `string`          | -       |"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "BreadcrumbEllipsis",
+        "blocks": [
+          "The `BreadcrumbEllipsis` component displays an ellipsis indicator for collapsed breadcrumb items.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 6
+      }
+    ]
+  },
+  "bubble": {
+    "items": [
+      "bubble"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a bubble:",
+          "```text\nBubble\n├── BubbleContent\n└── BubbleReactions\n```",
+          "Use `BubbleGroup` to group consecutive bubbles from the same sender:",
+          "```text\nBubbleGroup\n├── Bubble\n│   └── BubbleContent\n└── Bubble\n    └── BubbleContent\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Features",
+        "blocks": [
+          "- Seven visual variants, from a strong primary bubble to unframed ghost content\n- Start and end alignment for sender and receiver bubbles\n- Reactions that anchor to the bubble edge with configurable side and alignment\n- Bubbles size to their content, up to 80% of the container width\n- Polymorphic content via `render` for link and button bubbles\n- Customizable styling through the `className` prop on every part"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Bubble",
+        "blocks": [
+          "The root bubble wrapper.",
+          "| Prop        | Type                                                                                       | Default     | Description                                      |\n| ----------- | ------------------------------------------------------------------------------------------ | ----------- | ------------------------------------------------ |\n| `variant`   | `\"default\" \\| \"secondary\" \\| \"muted\" \\| \"tinted\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\"` | `\"default\"` | The bubble visual treatment.                     |\n| `align`     | `\"start\" \\| \"end\"`                                                                         | `\"start\"`   | The inline alignment of the bubble.              |\n| `className` | `string`                                                                                   | -           | Additional classes to apply to the root element. |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "BubbleContent",
+        "blocks": [
+          "The bubble content wrapper.",
+          "| Prop        | Type                       | Default | Description                                               |\n| ----------- | -------------------------- | ------- | --------------------------------------------------------- |\n| `render`    | `ReactElement \\| function` | -       | Render the content as a different element such as a link. |\n| `className` | `string`                   | -       | Additional classes to apply to the content element.       |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "BubbleReactions",
+        "blocks": [
+          "Displays overlapped reactions for a bubble.",
+          "| Prop        | Type                | Default    | Description                                      |\n| ----------- | ------------------- | ---------- | ------------------------------------------------ |\n| `side`      | `\"top\" \\| \"bottom\"` | `\"bottom\"` | The side of the bubble to anchor the reactions.  |\n| `align`     | `\"start\" \\| \"end\"`  | `\"end\"`    | The inline alignment of the reactions.           |\n| `className` | `string`            | -          | Additional classes to apply to the reaction row. |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "BubbleGroup",
+        "blocks": [
+          "Groups consecutive bubbles from the same sender.",
+          "| Prop        | Type     | Default | Description                                    |\n| ----------- | -------- | ------- | ---------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the group root. |"
+        ],
+        "apiIndex": 3
+      }
+    ]
+  },
+  "button": {
+    "items": [
+      "button"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Cursor",
+        "blocks": [
+          "Tailwind v4 [switched](https://tailwindcss.com/docs/upgrade-guide#buttons-use-the-default-cursor) from `cursor: pointer` to `cursor: default` for the button component.",
+          "If you want to keep the `cursor: pointer` behavior, add the following code to your CSS file:",
+          "You can also enable this during project setup with `npx shadcn@latest init --pointer`.",
+          "```css\n@layer base {\n  button:not(:disabled),\n  [role=\"button\"]:not(:disabled) {\n    cursor: pointer;\n  }\n}\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Button",
+        "blocks": [
+          "The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.",
+          "| Prop      | Type                                                                                 | Default     |\n| --------- | ------------------------------------------------------------------------------------ | ----------- |\n| `variant` | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`        | `\"default\"` |\n| `size`    | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"` | `\"default\"` |"
+        ],
+        "apiIndex": 0
+      }
+    ]
+  },
+  "button-group": {
+    "items": [
+      "button-group"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `ButtonGroup`:",
+          "```text\nButtonGroup\n├── Button or Input\n├── ButtonGroupSeparator\n└── ButtonGroupText\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "ButtonGroup vs ToggleGroup",
+        "blocks": [
+          "- Use the `ButtonGroup` component when you want to group buttons that perform an action.\n- Use the `ToggleGroup` component when you want to group buttons that toggle a state."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "ButtonGroup",
+        "blocks": [
+          "The `ButtonGroup` component is a container that groups related buttons together with consistent styling.",
+          "| Prop          | Type                         | Default        |\n| ------------- | ---------------------------- | -------------- |\n| `orientation` | `\"horizontal\" \\| \"vertical\"` | `\"horizontal\"` |",
+          "```tsx\n<ButtonGroup>\n  <Button>Button 1</Button>\n  <Button>Button 2</Button>\n</ButtonGroup>\n```",
+          "Nest multiple button groups to create complex layouts with spacing. See the [nested](#nested) example for more details.",
+          "```tsx\n<ButtonGroup>\n  <ButtonGroup />\n  <ButtonGroup />\n</ButtonGroup>\n```"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "ButtonGroupSeparator",
+        "blocks": [
+          "The `ButtonGroupSeparator` component visually divides buttons within a group.",
+          "| Prop          | Type                         | Default      |\n| ------------- | ---------------------------- | ------------ |\n| `orientation` | `\"horizontal\" \\| \"vertical\"` | `\"vertical\"` |",
+          "```tsx\n<ButtonGroup>\n  <Button>Button 1</Button>\n  <ButtonGroupSeparator />\n  <Button>Button 2</Button>\n</ButtonGroup>\n```"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "ButtonGroupText",
+        "blocks": [
+          "Use this component to display text within a button group.",
+          "| Prop     | Type                 | Default |\n| -------- | -------------------- | ------- |\n| `render` | `React.ReactElement` |         |",
+          "```tsx\n<ButtonGroup>\n  <ButtonGroupText>Text</ButtonGroupText>\n  <Button>Button</Button>\n</ButtonGroup>\n```",
+          "Use the `render` prop to render a custom component as the text, for example a label.",
+          "```tsx\nimport { ButtonGroupText } from \"@/components/ui/button-group\"\nimport { Label } from \"@/components/ui/label\"\n\nexport function ButtonGroupTextDemo() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText render={<Label htmlFor=\"name\" />}>Text</ButtonGroupText>\n      <Input placeholder=\"Type something here...\" id=\"name\" />\n    </ButtonGroup>\n  )\n}\n```"
+        ],
+        "apiIndex": 2
+      }
+    ]
+  },
+  "calendar": {
+    "items": [
+      "calendar"
+    ],
+    "examplesHeading": true,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "The [ui-sdk Calendar API](https://ui-sdk.dev/docs/react/components/calendar#api-reference) defines date values, keyboard navigation and selection. Use `renderDay` to customize a day’s contents or `renderWeekNumber` to add a row header using the week’s first ISO date."
+        ]
+      }
+    ]
+  },
+  "card": {
+    "items": [
+      "card"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Card`:",
+          "```text\nCard\n├── CardHeader\n│   ├── CardTitle\n│   ├── CardDescription\n│   └── CardAction\n├── CardContent\n└── CardFooter\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Card",
+        "blocks": [
+          "The `Card` component is the root container for card content.",
+          "| Prop        | Type                | Default     |\n| ----------- | ------------------- | ----------- |\n| `size`      | `\"default\" \\| \"sm\"` | `\"default\"` |\n| `className` | `string`            | -           |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "CardHeader",
+        "blocks": [
+          "The `CardHeader` component is used for a title, description, and optional action.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "CardTitle",
+        "blocks": [
+          "The `CardTitle` component is used for the card title.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "CardDescription",
+        "blocks": [
+          "The `CardDescription` component is used for helper text under the title.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "CardAction",
+        "blocks": [
+          "The `CardAction` component places content in the top-right of the header (for example, a button or a badge).",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "CardContent",
+        "blocks": [
+          "The `CardContent` component is used for the main card body.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "CardFooter",
+        "blocks": [
+          "The `CardFooter` component is used for actions and secondary content at the bottom of the card.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | -       |"
+        ],
+        "apiIndex": 6
+      }
+    ]
+  },
+  "carousel": {
+    "items": [
+      "carousel"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Carousel`:",
+          "```text\nCarousel\n├── CarouselContent\n│   ├── CarouselItem\n│   └── CarouselItem\n├── CarouselPrevious\n└── CarouselNext\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Controller",
+        "blocks": [
+          "Create a controller once when another part of the page needs to change slides.",
+          "```tsx\nconst [controller] = React.useState(createCarouselController)\n\nreturn (\n  <>\n    <Button onClick={() => controller.next()}>Next photo</Button>\n    <Carousel aria-label=\"Photos\" controller={controller}>\n      <CarouselContent>\n        <CarouselItem>First photo</CarouselItem>\n        <CarouselItem>Second photo</CarouselItem>\n      </CarouselContent>\n    </Carousel>\n  </>\n)\n```",
+          "Import `createCarouselController` from `@/components/ui/carousel` and `Button` from `@/components/ui/button`."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Carousel API](https://ui-sdk.dev/docs/react/components/carousel#api-reference) for options, state, and controller methods."
+        ]
+      }
+    ]
+  },
+  "chart": {
+    "items": [
+      "chart"
+    ],
+    "dependencies": "recharts",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Component",
+        "blocks": [
+          "We use [Recharts](https://recharts.org/) under the hood.",
+          "We designed the `chart` component with composition in mind. **You build your charts using Recharts components and only bring in custom components, such as `ChartTooltip`, when and where you need it**.",
+          "```tsx\nimport { Bar, BarChart } from \"recharts\"\n\nimport { ChartContainer, ChartTooltipContent } from \"@/components/ui/chart\"\n\nexport function MyChart() {\n  return (\n    <ChartContainer>\n      <BarChart data={data}>\n        <Bar dataKey=\"value\" />\n        <ChartTooltip content={<ChartTooltipContent />} />\n      </BarChart>\n    </ChartContainer>\n  )\n}\n```",
+          "We do not wrap Recharts. This means you're not locked into an abstraction. When a new Recharts version is released, you can follow the official upgrade path to upgrade your charts.",
+          "**The components are yours**."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Updating to Recharts v3",
+        "blocks": [
+          "If you're updating older chart code to Recharts v3:",
+          "- Use `var(--chart-1)` instead of `hsl(var(--chart-1))` when you reference chart tokens from your CSS variables.\n- Use `ChartTooltip.defaultIndex` for initial tooltip state only. Keep persistent active shapes in your own chart state.\n- Remove `layout` from `<Bar>` when the parent `<BarChart>` already defines it.\n- Keep a height, `min-h-*`, or `aspect-*` on `ChartContainer` so `ResponsiveContainer` can measure on first render."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Chart Config",
+        "blocks": [
+          "The chart config is where you define the labels, icons and colors for a chart.",
+          "It is intentionally decoupled from chart data.",
+          "This allows you to share config and color tokens between charts. It can also work independently for cases where your data or color tokens live remotely or in a different format.",
+          "```tsx\nimport { MonitorIcon as Monitor } from \"@phosphor-icons/react/ssr\"\n\nimport { type ChartConfig } from \"@/components/ui/chart\"\n\nconst chartConfig = {\n  desktop: {\n    label: \"Desktop\",\n    icon: Monitor,\n    // A color like 'hsl(220, 98%, 61%)' or 'var(--color-name)'\n    color: \"#2563eb\",\n    // OR a theme object with 'light' and 'dark' keys\n    theme: {\n      light: \"#2563eb\",\n      dark: \"#dc2626\",\n    },\n  },\n} satisfies ChartConfig\n```"
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Accessibility",
+        "blocks": [
+          "You can turn on the `accessibilityLayer` prop to add an accessible layer to your chart.",
+          "This prop adds keyboard access and screen reader support to your charts.",
+          "```tsx\n<LineChart accessibilityLayer />\n```"
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "checkbox": {
+    "items": [
+      "checkbox"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Checked State",
+        "blocks": [
+          "Use `defaultChecked` for uncontrolled checkboxes, or `checked` and\n`onCheckedChange` to control the state.",
+          "```tsx\nimport * as React from \"react\"\n\nexport function Example() {\n  const [checked, setChecked] = React.useState(false)\n\n  return <Checkbox checked={checked} onCheckedChange={setChecked} />\n}\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/components/checkbox) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "code-block": {
+    "items": [
+      "code-block"
+    ],
+    "dependencies": "shiki",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "```text\nCodeBlock\n├── CodeBlockHeader\n│   ├── CodeBlockTitle\n│   └── CodeBlockActions\n│       └── CodeBlockCopyButton\n├── CodeBlockActions (floating, when there is no header)\n├── CodeBlockContent\n│   └── CodeBlockLine\n└── CodeBlockFooter\n```",
+          "`CodeBlockContent` takes a string or a list of `CodeBlockLine`. Use lines when you need line variants or highlighted tokens."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Features",
+        "blocks": [
+          "- **It streams cheaply.** A string child renders as one text node, and the highlighter tokenizes only the new lines as code arrives.\n- **It copies cleanly.** Line numbers and diff markers are left out of a selection, and blank lines survive the copy.\n- **It reads left to right.** The content is always `dir=\"ltr\"`. The header follows the page direction.\n- **It highlights without WASM.** `useHighlightedCode` uses Shiki's JavaScript engine, loads each language on first use and renders ANSI colors in terminal output. On the server, `highlightCode` keeps Shiki out of the client bundle.\n- **It fits where code shows up.** Use it in a message, a Markdown fence, a Trace line, Tabs, a Dialog or a `typeset` container.\n- **It scrolls by keyboard.** The content is focusable, and floating actions show on focus as well as on hover."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Accessibility",
+        "blocks": [
+          "- `CodeBlockContent` is a `pre` with a `code` element and always sets `dir=\"ltr\"`, so code reads left to right on an RTL page.\n- `CodeBlockContent` has `tabIndex={0}`, so keyboard users can focus it and scroll it. Pass `tabIndex={-1}` to remove the tab stop.\n- Floating actions show when focus is inside the block, not only on hover, so keyboard users can reach them.\n- Line numbers are hidden from screen readers.\n- Diff lines carry a `+` or `−` marker as well as a tint, so the change does not rely on color.\n- `CodeBlockCopyButton` is labelled \"Copy\", and a polite live region announces \"Copied\" after a successful copy.\n- Give a wrap toggle `aria-pressed` so its state is announced.\n- Give a Show More button `aria-expanded` and point `aria-controls` at the `id` of `CodeBlockContent`."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "CodeBlock",
+        "blocks": [
+          "The surface that holds the header, the content and the footer.",
+          "| Prop        | Type                         | Default     | Description                                                     |\n| ----------- | ---------------------------- | ----------- | --------------------------------------------------------------- |\n| `variant`   | `\"default\" \\| \"destructive\"` | `\"default\"` | The tone of the block.                                          |\n| `size`      | `\"default\" \\| \"sm\"`          | `\"default\"` | `\"sm\"` has tighter padding and `text-xs` code, for tool output. |\n| `className` | `string`                     | -           | Additional classes to apply to the block.                       |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "CodeBlockHeader",
+        "blocks": [
+          "A row above the content for a title and actions.",
+          "| Prop        | Type     | Default | Description                                |\n| ----------- | -------- | ------- | ------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the header. |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "CodeBlockTitle",
+        "blocks": [
+          "A filename or a label, with an optional icon. It truncates.",
+          "| Prop        | Type     | Default | Description                               |\n| ----------- | -------- | ------- | ----------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the title. |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "CodeBlockActions",
+        "blocks": [
+          "Holds buttons at the end of the header. As a direct child of `CodeBlock`, it floats.",
+          "| Prop        | Type     | Default | Description                                 |\n| ----------- | -------- | ------- | ------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the actions. |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "CodeBlockCopyButton",
+        "blocks": [
+          "A ghost icon button that copies `value` to the clipboard. It accepts the props of [`Button`](/docs/components/ui-sdk/button).",
+          "| Prop        | Type     | Default | Description                                |\n| ----------- | -------- | ------- | ------------------------------------------ |\n| `value`     | `string` | -       | Required. The text to copy.                |\n| `className` | `string` | -       | Additional classes to apply to the button. |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "CodeBlockContent",
+        "blocks": [
+          "The `pre` that scrolls or wraps.",
+          "| Prop          | Type              | Default | Description                                                     |\n| ------------- | ----------------- | ------- | --------------------------------------------------------------- |\n| `children`    | `React.ReactNode` | -       | A string, or a list of `CodeBlockLine`.                         |\n| `wrap`        | `boolean`         | `false` | Wrap long lines instead of scrolling.                           |\n| `lineNumbers` | `boolean`         | `false` | Number each line. A string child is split into lines.           |\n| `startLine`   | `number`          | `1`     | The number of the first line, when `lineNumbers` is set.        |\n| `tabIndex`    | `number`          | `0`     | Makes the content focusable so it can be scrolled by keyboard.  |\n| `className`   | `string`          | -       | Additional classes to apply to the content, such as `max-h-72`. |"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "CodeBlockLine",
+        "blocks": [
+          "One line of code.",
+          "| Prop        | Type                                                 | Default     | Description                              |\n| ----------- | ---------------------------------------------------- | ----------- | ---------------------------------------- |\n| `variant`   | `\"default\" \\| \"added\" \\| \"removed\" \\| \"highlighted\"` | `\"default\"` | The state of the line.                   |\n| `className` | `string`                                             | -           | Additional classes to apply to the line. |"
+        ],
+        "apiIndex": 6
+      },
+      {
+        "id": "api-7",
+        "title": "CodeBlockFooter",
+        "blocks": [
+          "A row below the content, such as for a Show More button.",
+          "| Prop        | Type     | Default | Description                                |\n| ----------- | -------- | ------- | ------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the footer. |"
+        ],
+        "apiIndex": 7
+      },
+      {
+        "id": "api-8",
+        "title": "useHighlightedCode",
+        "blocks": [
+          "```tsx\nconst lines = useHighlightedCode(code, language)\n```",
+          "Returns one React node per line. It returns plain lines until the first pass finishes, and for a language that is not in the list.",
+          "| Argument   | Type     | Description                                                  |\n| ---------- | -------- | ------------------------------------------------------------ |\n| `code`     | `string` | The code to highlight. A trailing newline is ignored.        |\n| `language` | `string` | A language or alias from `lib/highlighter.tsx`, or `\"ansi\"`. |"
+        ],
+        "apiIndex": 8
+      }
+    ]
+  },
+  "collapsible": {
+    "items": [
+      "collapsible"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Collapsible`:",
+          "```text\nCollapsible\n├── CollapsibleTrigger\n└── CollapsibleContent\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Controlled State",
+        "blocks": [
+          "Use the `open` and `onOpenChange` props to control the state.",
+          "```tsx\nimport * as React from \"react\"\n\nexport function Example() {\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <Collapsible open={open} onOpenChange={setOpen}>\n      <CollapsibleTrigger>Toggle</CollapsibleTrigger>\n      <CollapsibleContent>Content</CollapsibleContent>\n    </Collapsible>\n  )\n}\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/components/collapsible) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "combobox": {
+    "items": [
+      "combobox"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Custom Items",
+        "blocks": [
+          "Use `itemToStringValue` when your items are objects.",
+          "```tsx\nimport * as React from \"react\"\n\nimport {\n  Combobox,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n} from \"@/components/ui/combobox\"\n\ntype Framework = {\n  label: string\n  value: string\n}\n\nconst frameworks: Framework[] = [\n  { label: \"Next.js\", value: \"next\" },\n  { label: \"SvelteKit\", value: \"sveltekit\" },\n  { label: \"Nuxt\", value: \"nuxt\" },\n]\n\nexport function ExampleComboboxCustomItems() {\n  return (\n    <Combobox\n      items={frameworks}\n      itemToStringValue={(framework) => framework.label}\n    >\n      <ComboboxInput placeholder=\"Select a framework\" />\n      <ComboboxContent>\n        <ComboboxEmpty>No items found.</ComboboxEmpty>\n        <ComboboxList>\n          {(framework) => (\n            <ComboboxItem key={framework.value} value={framework}>\n              {framework.label}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Multiple Selection",
+        "blocks": [
+          "Use `multiple` with chips for multi-select behavior.",
+          "```tsx\nimport * as React from \"react\"\n\nimport {\n  Combobox,\n  ComboboxChip,\n  ComboboxChips,\n  ComboboxChipsInput,\n  ComboboxContent,\n  ComboboxEmpty,\n  ComboboxInput,\n  ComboboxItem,\n  ComboboxList,\n  ComboboxValue,\n} from \"@/components/ui/combobox\"\n\nconst frameworks = [\"Next.js\", \"SvelteKit\", \"Nuxt.js\", \"Remix\", \"Astro\"]\n\nexport function ExampleComboboxMultiple() {\n  const [value, setValue] = React.useState<string[]>([])\n\n  return (\n    <Combobox\n      items={frameworks}\n      multiple\n      value={value}\n      onValueChange={setValue}\n    >\n      <ComboboxChips>\n        <ComboboxValue>\n          {value.map((item) => (\n            <ComboboxChip key={item}>{item}</ComboboxChip>\n          ))}\n        </ComboboxValue>\n        <ComboboxChipsInput placeholder=\"Add framework\" />\n      </ComboboxChips>\n      <ComboboxContent>\n        <ComboboxEmpty>No items found.</ComboboxEmpty>\n        <ComboboxList>\n          {(item) => (\n            <ComboboxItem key={item} value={item}>\n              {item}\n            </ComboboxItem>\n          )}\n        </ComboboxList>\n      </ComboboxContent>\n    </Combobox>\n  )\n}\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/components/combobox) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "command": {
+    "items": [
+      "command"
+    ],
+    "dependencies": "cn@^0.2.2 @ui-sdk/react@0.1.0-beta.24 @phosphor-icons/react@^2.1.10",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "About",
+        "blocks": [
+          "The command palette filters its items as you type and supports arrow-key navigation."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Command`:",
+          "```text\nCommand\n├── CommandInput\n└── CommandList\n    ├── CommandEmpty\n    ├── CommandGroup\n    │   ├── CommandItem\n    │   └── CommandItem\n    ├── CommandSeparator\n    └── CommandGroup\n        ├── CommandItem\n        └── CommandItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk command documentation](https://ui-sdk.dev/docs/react/components/command) for supported props and behavior."
+        ]
+      }
+    ]
+  },
+  "context-menu": {
+    "items": [
+      "context-menu"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `ContextMenu`:",
+          "```text\nContextMenu\n├── ContextMenuTrigger\n└── ContextMenuContent\n    ├── ContextMenuGroup\n    │   ├── ContextMenuLabel\n    │   ├── ContextMenuItem\n    │   └── ContextMenuItem\n    ├── ContextMenuSeparator\n    ├── ContextMenuGroup\n    │   ├── ContextMenuLabel\n    │   ├── ContextMenuCheckboxItem\n    │   └── ContextMenuCheckboxItem\n    ├── ContextMenuSeparator\n    ├── ContextMenuGroup\n    │   ├── ContextMenuLabel\n    │   └── ContextMenuRadioGroup\n    │       ├── ContextMenuRadioItem\n    │       └── ContextMenuRadioItem\n    └── ContextMenuSub\n        ├── ContextMenuSubTrigger\n        └── ContextMenuSubContent\n            └── ContextMenuGroup\n                ├── ContextMenuItem\n                └── ContextMenuItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/react/components/menu#context-menu) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "data-table": {
+    "items": [
+      "table"
+    ],
+    "dependencies": "@tanstack/react-table",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Introduction",
+        "blocks": [
+          "Every data table or datagrid I've created has been unique. They all behave differently, have specific sorting and filtering requirements, and work with different data sources.",
+          "It doesn't make sense to combine all of these variations into a single component. If we do that, we'll lose the flexibility that [headless UI](https://tanstack.com/table/latest/docs/overview#what-is-headless-ui) provides.",
+          "So instead of a data-table component, I thought it would be more helpful to provide a guide on how to build your own.",
+          "We'll start with the basic `<Table />` component and build a complex data table from scratch.",
+          "**Tip:** If you find yourself using the same table in multiple places in your app, you can always extract it into a reusable component."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Table of Contents",
+        "blocks": [
+          "This guide will show you how to use [TanStack Table](https://tanstack.com/table) and the `<Table />` component to build your own custom data table. We'll cover the following topics:",
+          "- [Set up Table Features](#set-up-table-features)\n- [Basic Table](#basic-table)\n- [Row Actions](#row-actions)\n- [Pagination](#pagination)\n- [Sorting](#sorting)\n- [Filtering](#filtering)\n- [Visibility](#visibility)\n- [Row Selection](#row-selection)\n- [Reusable Components](#reusable-components)"
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Prerequisites",
+        "blocks": [
+          "We are going to build a table to show recent payments. Here's what our data looks like:",
+          "```tsx\ntype Payment = {\n  id: string\n  amount: number\n  status: \"pending\" | \"processing\" | \"success\" | \"failed\"\n  email: string\n}\n\nexport const payments: Payment[] = [\n  {\n    id: \"728ed52f\",\n    amount: 100,\n    status: \"pending\",\n    email: \"m@example.com\",\n  },\n  {\n    id: \"489e1d42\",\n    amount: 125,\n    status: \"processing\",\n    email: \"example@gmail.com\",\n  },\n  // ...\n]\n```"
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Project Structure",
+        "blocks": [
+          "Start by creating the following file structure:",
+          "I'm using a Next.js example here but this works for any other React framework.",
+          "- `columns.tsx` (client component) will contain our column definitions.\n- `data-table-features.ts` will contain the shared `features` object that tells TanStack Table which behavior to enable.\n- `data-table.tsx` (client component) will contain our `<DataTable />` component.\n- `page.tsx` (server component) is where we'll fetch data and render our table."
+        ]
+      },
+      {
+        "id": "guide-4",
+        "title": "Set up Table Features",
+        "blocks": [
+          "TanStack Table v9 is feature-based: you opt into the behavior you want — sorting, filtering, pagination, and so on — by declaring it with `tableFeatures()`. Anything you don't list is tree-shaken out of your bundle. That includes the built-in filter and sort functions: register the ones your columns rely on under `filterFns` and `sortFns` (our email filter uses `includesString`, and string columns sort with `text` / `alphanumeric`).",
+          "```tsx\nimport {\n  columnFilteringFeature,\n  columnVisibilityFeature,\n  createFilteredRowModel,\n  createPaginatedRowModel,\n  createSortedRowModel,\n  filterFn_includesString,\n  rowPaginationFeature,\n  rowSelectionFeature,\n  rowSortingFeature,\n  sortFn_alphanumeric,\n  sortFn_text,\n  tableFeatures,\n} from \"@tanstack/react-table\"\n\n// New in v9: declare the features this table uses — anything you don't\n// register is tree-shaken out of the bundle.\nexport const features = tableFeatures({\n  columnFilteringFeature,\n  columnVisibilityFeature,\n  rowPaginationFeature,\n  rowSelectionFeature,\n  rowSortingFeature,\n  filteredRowModel: createFilteredRowModel(),\n  paginatedRowModel: createPaginatedRowModel(),\n  sortedRowModel: createSortedRowModel(),\n  filterFns: { includesString: filterFn_includesString },\n  sortFns: { alphanumeric: sortFn_alphanumeric, text: sortFn_text },\n})\n\n// Pass this as the first generic argument to `ColumnDef`, `Column`, `Table`,\n// and `Row` so each type knows which feature APIs are available.\nexport type DataTableFeatures = typeof features\n```",
+          "**Note:** The core row model is always included, so you never register it yourself. Row models for optional features are created with `create*RowModel()` and registered on the features object — there are no more `get*RowModel` table options."
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "date-picker": {
+    "items": [
+      "button",
+      "popover",
+      "calendar"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "A date picker is built from `Popover` and `Calendar` (there is no `DatePicker` root component):",
+          "```text\nPopover\n├── PopoverTrigger\n└── PopoverContent\n    └── Calendar\n```"
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "dialog": {
+    "items": [
+      "dialog"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Dialog`:",
+          "```text\nDialog\n├── DialogTrigger\n└── DialogContent\n    ├── DialogHeader\n    │   ├── DialogTitle\n    │   └── DialogDescription\n    └── DialogFooter\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/components/dialog) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "direction": {
+    "items": [
+      "direction"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "useDirection",
+        "blocks": [
+          "The `useDirection` hook is used to get the current direction of the application.",
+          "```tsx\nimport { useDirection } from \"@/components/ui/direction\"\n\nfunction MyComponent() {\n  const direction = useDirection()\n  return <div>Current direction: {direction}</div>\n}\n```"
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "drawer": {
+    "items": [
+      "drawer"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Drawer`:",
+          "```text\nDrawer\n├── DrawerTrigger\n└── DrawerContent\n    ├── DrawerHeader\n    │   ├── DrawerTitle\n    │   └── DrawerDescription\n    └── DrawerFooter\n```",
+          "`DrawerContent` includes a backdrop for modal drawers. Set `showSwipeHandle` on `Drawer` to include a handle."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Custom Sizes",
+        "blocks": [
+          "A vertical drawer sizes itself to its content and is capped at `calc(100dvh - 6rem)` by default. A side drawer spans `75%` of the viewport width, or `24rem` on larger screens.",
+          "To customize the height of a vertical drawer, use the `h-*` and `max-h-*` utilities on `DrawerContent`.",
+          "```tsx\n<DrawerContent className=\"h-[50vh]\">\n```",
+          "To customize the width of a side drawer, use the `w-*` and `max-w-*` utilities on `DrawerContent`.",
+          "```tsx\n<DrawerContent className=\"w-96\">\n```",
+          "When the same component renders in multiple directions, scope an override to one axis using the `data-[swipe-axis=*]` variants.",
+          "```tsx\n<DrawerContent className=\"data-[swipe-axis=y]:max-h-[50vh] data-[swipe-axis=x]:w-96\">\n```",
+          "To make a region of the drawer scrollable, make the scroll container a flex item. Avoid `h-full`, which does not resolve inside a content-sized drawer.",
+          "```tsx\n<DrawerContent>\n  <DrawerHeader>...</DrawerHeader>\n  <div className=\"flex-1 overflow-y-auto p-4\">{/* Scrollable content */}</div>\n  <DrawerFooter>...</DrawerFooter>\n</DrawerContent>\n```"
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Styling",
+        "blocks": [
+          "Use `[data-slot=\"drawer-backdrop\"]` to change the backdrop color. ui-sdk controls its opacity as the drawer moves. On `DrawerContent`, you can read these CSS variables to style elements inside the drawer.",
+          "| Variable            | Meaning                                                                |\n| ------------------- | ---------------------------------------------------------------------- |\n| `--drawer-progress` | How far the drawer is open, from 0 to 1.                               |\n| `--drawer-dim`      | How much the drawer dims the page, from 0 to 1.                        |\n| `--drawer-expand`   | Progress between the two largest snap points, from 0 to 1.             |\n| `--drawer-stack`    | The number of drawers open above this one, interpolated during a drag. |",
+          "The drawer also sets data attributes you can target with variants such as `data-[swipe-direction=down]:` on `DrawerContent`, or `group-data-[swipe-axis=y]/drawer-popup:` on its descendants.",
+          "| Attribute              | Values                        | Set when                              |\n| ---------------------- | ----------------------------- | ------------------------------------- |\n| `data-swipe-direction` | `up`, `right`, `down`, `left` | Always.                               |\n| `data-swipe-axis`      | `x`, `y`                      | Always.                               |\n| `data-snap-points`     | Present                       | The drawer has snap points.           |\n| `data-expanded`        | Present                       | The drawer is at the full snap point. |\n| `data-dragging`        | Present                       | A swipe is in progress.               |\n| `data-nested-open`     | Present                       | A nested drawer is open on top.       |"
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Migrating from Vaul",
+        "blocks": [
+          "The base drawer now uses [ui-sdk](https://ui-sdk.dev/docs/components/drawer)\ninstead of Vaul. If you installed the previous base drawer, update your usage\nto the ui-sdk API.",
+          "Use `down` instead of `bottom`, and `up` instead of `top`. `left` and `right`\nstay the same.",
+          "For `DrawerTrigger`, pass the trigger element to the `render` prop.",
+          "For `DrawerClose`, pass the close element to the `render` prop.",
+          "Rename the controlled snap point props. Remove `snapToSequentialPoint`. With ui-sdk, a fast swipe can skip an intermediate snap point.",
+          "Use `dismissible={false}` to prevent dismissal by Escape, an outside press, or a swipe. A `DrawerClose` button still closes the drawer. To disable only outside presses, set `closeOnOutsidePress={false}`.",
+          "Replace Vaul's `data-vaul-drawer-direction` selectors with ui-sdk's\n`data-swipe-direction` selectors.",
+          "ui-sdk also exposes attributes like `data-dragging`, `data-starting-style`, and\n`data-ending-style` for swipe and transition states. Descendants inside\n`DrawerContent` can use `group-data-[swipe-axis=x]/drawer-popup` and\n`group-data-[swipe-axis=y]/drawer-popup` for axis-specific styling."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk documentation](https://ui-sdk.dev/docs/components/drawer) for the full API reference."
+        ]
+      }
+    ]
+  },
+  "dropdown-menu": {
+    "items": [
+      "dropdown-menu"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `DropdownMenu`:",
+          "```text\nDropdownMenu\n├── DropdownMenuTrigger\n└── DropdownMenuContent\n    ├── DropdownMenuGroup\n    │   ├── DropdownMenuLabel\n    │   ├── DropdownMenuItem\n    │   └── DropdownMenuItem\n    ├── DropdownMenuSeparator\n    ├── DropdownMenuGroup\n    │   ├── DropdownMenuLabel\n    │   ├── DropdownMenuCheckboxItem\n    │   └── DropdownMenuCheckboxItem\n    ├── DropdownMenuSeparator\n    ├── DropdownMenuGroup\n    │   ├── DropdownMenuLabel\n    │   └── DropdownMenuRadioGroup\n    │       ├── DropdownMenuRadioItem\n    │       └── DropdownMenuRadioItem\n    └── DropdownMenuSub\n        ├── DropdownMenuSubTrigger\n        └── DropdownMenuSubContent\n            └── DropdownMenuGroup\n                ├── DropdownMenuLabel\n                ├── DropdownMenuItem\n                └── DropdownMenuItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk documentation](https://ui-sdk.dev/docs/components/menu) for the full API reference."
+        ]
+      }
+    ]
+  },
+  "empty": {
+    "items": [
+      "empty"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `Empty` state:",
+          "```text\nEmpty\n├── EmptyHeader\n│   ├── EmptyMedia\n│   ├── EmptyTitle\n│   └── EmptyDescription\n└── EmptyContent\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Empty",
+        "blocks": [
+          "The main component of the empty state. Wraps the `EmptyHeader` and `EmptyContent` components.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<Empty>\n  <EmptyHeader />\n  <EmptyContent />\n</Empty>\n```"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "EmptyHeader",
+        "blocks": [
+          "The `EmptyHeader` component wraps the empty media, title, and description.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<EmptyHeader>\n  <EmptyMedia />\n  <EmptyTitle />\n  <EmptyDescription />\n</EmptyHeader>\n```"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "EmptyMedia",
+        "blocks": [
+          "Use the `EmptyMedia` component to display the media of the empty state such as an icon or an image. You can also use it to display other components such as an avatar.",
+          "| Prop        | Type                  | Default   |\n| ----------- | --------------------- | --------- |\n| `variant`   | `\"default\" \\| \"icon\"` | `default` |\n| `className` | `string`              |           |",
+          "```tsx\n<EmptyMedia variant=\"icon\">\n  <Icon />\n</EmptyMedia>\n```",
+          "```tsx\n<EmptyMedia>\n  <Avatar>\n    <AvatarImage src=\"...\" />\n    <AvatarFallback>CN</AvatarFallback>\n  </Avatar>\n</EmptyMedia>\n```"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "EmptyTitle",
+        "blocks": [
+          "Use the `EmptyTitle` component to display the title of the empty state.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<EmptyTitle>No data</EmptyTitle>\n```"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "EmptyDescription",
+        "blocks": [
+          "Use the `EmptyDescription` component to display the description of the empty state.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<EmptyDescription>You do not have any notifications.</EmptyDescription>\n```"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "EmptyContent",
+        "blocks": [
+          "Use the `EmptyContent` component to display the content of the empty state such as a button, input or a link.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<EmptyContent>\n  <Button>Add Project</Button>\n</EmptyContent>\n```"
+        ],
+        "apiIndex": 5
+      }
+    ]
+  },
+  "field": {
+    "items": [
+      "field"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Anatomy",
+        "blocks": [
+          "The `Field` family is designed for composing accessible forms. A typical field is structured as follows:",
+          "```tsx\n<Field>\n  <FieldLabel htmlFor=\"input-id\">Label</FieldLabel>\n  {/* Input, Select, Switch, etc. */}\n  <FieldDescription>Optional helper text.</FieldDescription>\n  <FieldError>Validation message.</FieldError>\n</Field>\n```",
+          "- `Field` is the core wrapper for a single field.\n- `FieldContent` is a flex column that groups label and description. Not required if you have no description.\n- Wrap related fields with `FieldGroup`, and use `FieldSet` with `FieldLegend` for semantic grouping."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Form",
+        "blocks": [
+          "See [Forms](/docs/forms) for a working example with validation and submission."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Validation and Errors",
+        "blocks": [
+          "- Add `data-invalid` to `Field` to switch the entire block into an error state.\n- Add `aria-invalid` on the input itself for assistive technologies.\n- Render `FieldError` immediately after the control or inside `FieldContent` to keep error messages aligned with the field.",
+          "```tsx\n<Field data-invalid>\n  <FieldLabel htmlFor=\"email\">Email</FieldLabel>\n  <Input id=\"email\" type=\"email\" aria-invalid />\n  <FieldError>Enter a valid email address.</FieldError>\n</Field>\n```"
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Accessibility",
+        "blocks": [
+          "- `FieldSet` and `FieldLegend` keep related controls grouped for keyboard and assistive tech users.\n- `Field` outputs `role=\"group\"` so nested controls inherit labeling from `FieldLabel` and `FieldLegend` when combined.\n- Apply `FieldSeparator` sparingly to ensure screen readers encounter clear section boundaries."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "FieldSet",
+        "blocks": [
+          "Container that renders a semantic `fieldset` with spacing presets.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<FieldSet>\n  <FieldLegend>Delivery</FieldLegend>\n  <FieldGroup>{/* Fields */}</FieldGroup>\n</FieldSet>\n```"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "FieldLegend",
+        "blocks": [
+          "Legend element for a `FieldSet`. Switch to the `label` variant to align with label sizing.",
+          "| Prop        | Type                  | Default    |\n| ----------- | --------------------- | ---------- |\n| `variant`   | `\"legend\" \\| \"label\"` | `\"legend\"` |\n| `className` | `string`              |            |",
+          "```tsx\n<FieldLegend variant=\"label\">Notification Preferences</FieldLegend>\n```",
+          "The `FieldLegend` has two variants: `legend` and `label`. The `label` variant applies label sizing and alignment. Handy if you have nested `FieldSet`."
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "FieldGroup",
+        "blocks": [
+          "Layout wrapper that stacks `Field` components and enables container queries for responsive orientations.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<FieldGroup className=\"@container/field-group flex flex-col gap-6\">\n  <Field>{/* ... */}</Field>\n  <Field>{/* ... */}</Field>\n</FieldGroup>\n```"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "Field",
+        "blocks": [
+          "The core wrapper for a single field. Provides orientation control, invalid state styling, and spacing.",
+          "| Prop           | Type                                         | Default      |\n| -------------- | -------------------------------------------- | ------------ |\n| `orientation`  | `\"vertical\" \\| \"horizontal\" \\| \"responsive\"` | `\"vertical\"` |\n| `className`    | `string`                                     |              |\n| `data-invalid` | `boolean`                                    |              |",
+          "```tsx\n<Field orientation=\"horizontal\">\n  <FieldLabel htmlFor=\"remember\">Remember me</FieldLabel>\n  <Switch id=\"remember\" />\n</Field>\n```"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "FieldContent",
+        "blocks": [
+          "Flex column that groups control and descriptions when the label sits beside the control. Not required if you have no description.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<Field>\n  <Checkbox id=\"notifications\" />\n  <FieldContent>\n    <FieldLabel htmlFor=\"notifications\">Notifications</FieldLabel>\n    <FieldDescription>Email, SMS, and push options.</FieldDescription>\n  </FieldContent>\n</Field>\n```"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "FieldLabel",
+        "blocks": [
+          "Label styled for both direct inputs and nested `Field` children.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<FieldLabel htmlFor=\"email\">Email</FieldLabel>\n```"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "FieldTitle",
+        "blocks": [
+          "Renders a title with label styling inside `FieldContent`.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<FieldContent>\n  <FieldTitle>Enable Touch ID</FieldTitle>\n  <FieldDescription>Unlock your device faster.</FieldDescription>\n</FieldContent>\n```"
+        ],
+        "apiIndex": 6
+      },
+      {
+        "id": "api-7",
+        "title": "FieldDescription",
+        "blocks": [
+          "Helper text slot that automatically balances long lines in horizontal layouts.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<FieldDescription>We never share your email with anyone.</FieldDescription>\n```"
+        ],
+        "apiIndex": 7
+      },
+      {
+        "id": "api-8",
+        "title": "FieldSeparator",
+        "blocks": [
+          "Visual divider to separate sections inside a `FieldGroup`. Accepts optional inline content.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<FieldSeparator>Or continue with</FieldSeparator>\n```"
+        ],
+        "apiIndex": 8
+      },
+      {
+        "id": "api-9",
+        "title": "FieldError",
+        "blocks": [
+          "Accessible error container that accepts children or an `errors` array (e.g., from `react-hook-form`).",
+          "| Prop        | Type                                       | Default |\n| ----------- | ------------------------------------------ | ------- |\n| `errors`    | `Array<{ message?: string } \\| undefined>` |         |\n| `className` | `string`                                   |         |",
+          "```tsx\n<FieldError errors={errors.username} />\n```",
+          "When the `errors` array contains multiple messages, the component renders a list automatically.",
+          "`FieldError` also accepts issues produced by any validator that implements [Standard Schema](https://standardschema.dev/), including Zod, Valibot, and ArkType. Pass the `issues` array from the schema result directly to render a unified error list across libraries."
+        ],
+        "apiIndex": 9
+      }
+    ]
+  },
+  "form": {
+    "items": [
+      "form",
+      "input"
+    ],
+    "examplesHeading": false,
+    "guides": [],
+    "sections": []
+  },
+  "hover-card": {
+    "items": [
+      "hover-card"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `HoverCard`:",
+          "```text\nHoverCard\n├── HoverCardTrigger\n└── HoverCardContent\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Trigger Delays",
+        "blocks": [
+          "Use `delay` and `closeDelay` on the trigger to control when the card opens and\ncloses.",
+          "```tsx\n<HoverCard>\n  <HoverCardTrigger delay={100} closeDelay={200}>\n    Hover\n  </HoverCardTrigger>\n  <HoverCardContent>Content</HoverCardContent>\n</HoverCard>\n```"
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Positioning",
+        "blocks": [
+          "Use the `side` and `align` props on `HoverCardContent` to control placement.",
+          "```tsx\n<HoverCard>\n  <HoverCardTrigger>Hover</HoverCardTrigger>\n  <HoverCardContent side=\"top\" align=\"start\">\n    Content\n  </HoverCardContent>\n</HoverCard>\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk](https://ui-sdk.dev/docs/components/hover-card) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "input": {
+    "items": [
+      "input"
+    ],
+    "examplesHeading": false,
+    "guides": [],
+    "sections": []
+  },
+  "input-group": {
+    "items": [
+      "input-group"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `InputGroup`:",
+          "```text\nInputGroup\n├── InputGroupInput or InputGroupTextarea\n├── InputGroupAddon\n├── InputGroupButton\n└── InputGroupText\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "InputGroup",
+        "blocks": [
+          "The main component that wraps inputs and addons.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "```tsx\n<InputGroup>\n  <InputGroupInput />\n  <InputGroupAddon />\n</InputGroup>\n```"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "InputGroupAddon",
+        "blocks": [
+          "Displays icons, text, buttons, or other content alongside inputs.",
+          "For proper focus navigation, the `InputGroupAddon` component should be placed\n  after the input. Set the `align` prop to position the addon.",
+          "| Prop        | Type                                                             | Default          |\n| ----------- | ---------------------------------------------------------------- | ---------------- |\n| `align`     | `\"inline-start\" \\| \"inline-end\" \\| \"block-start\" \\| \"block-end\"` | `\"inline-start\"` |\n| `className` | `string`                                                         |                  |",
+          "```tsx\n<InputGroupAddon align=\"inline-end\">\n  <SearchIcon />\n</InputGroupAddon>\n```",
+          "**For `<InputGroupInput />`, use the `inline-start` or `inline-end` alignment. For `<InputGroupTextarea />`, use the `block-start` or `block-end` alignment.**",
+          "The `InputGroupAddon` component can have multiple `InputGroupButton` components and icons.",
+          "```tsx\n<InputGroupAddon>\n  <InputGroupButton>Button</InputGroupButton>\n  <InputGroupButton>Button</InputGroupButton>\n</InputGroupAddon>\n```"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "InputGroupButton",
+        "blocks": [
+          "Displays buttons within input groups.",
+          "| Prop        | Type                                                                          | Default   |\n| ----------- | ----------------------------------------------------------------------------- | --------- |\n| `size`      | `\"xs\" \\| \"icon-xs\" \\| \"sm\" \\| \"icon-sm\"`                                      | `\"xs\"`    |\n| `variant`   | `\"default\" \\| \"destructive\" \\| \"outline\" \\| \"secondary\" \\| \"ghost\" \\| \"link\"` | `\"ghost\"` |\n| `className` | `string`                                                                      |           |",
+          "```tsx\n<InputGroupButton>Button</InputGroupButton>\n<InputGroupButton size=\"icon-xs\" aria-label=\"Copy\">\n  <CopyIcon />\n</InputGroupButton>\n```"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "InputGroupInput",
+        "blocks": [
+          "Replacement for `<Input />` when building input groups. This component has the input group styles pre-applied and uses the unified `data-slot=\"input-group-control\"` for focus state handling.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "All other props are passed through to the underlying `<Input />` component.",
+          "```tsx\n<InputGroup>\n  <InputGroupInput placeholder=\"Enter text...\" />\n  <InputGroupAddon>\n    <SearchIcon />\n  </InputGroupAddon>\n</InputGroup>\n```"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "InputGroupTextarea",
+        "blocks": [
+          "Replacement for `<Textarea />` when building input groups. This component has the textarea group styles pre-applied and uses the unified `data-slot=\"input-group-control\"` for focus state handling.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` |         |",
+          "All other props are passed through to the underlying `<Textarea />` component.",
+          "```tsx\n<InputGroup>\n  <InputGroupTextarea placeholder=\"Enter message...\" />\n  <InputGroupAddon align=\"block-end\">\n    <InputGroupButton>Send</InputGroupButton>\n  </InputGroupAddon>\n</InputGroup>\n```"
+        ],
+        "apiIndex": 4
+      }
+    ]
+  },
+  "input-otp": {
+    "items": [
+      "input-otp"
+    ],
+    "dependencies": "cn@^0.2.2 @ui-sdk/react@0.1.0-beta.24 @phosphor-icons/react@^2.1.10",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "About",
+        "blocks": [
+          "The OTP input splits a single code across visual slots while keeping one input for typing, pasting and autofill."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `InputOTP`:",
+          "```text\nInputOTP\n├── InputOTPGroup\n│   ├── InputOTPSlot\n│   ├── InputOTPSlot\n│   └── InputOTPSlot\n├── InputOTPSeparator\n├── InputOTPGroup\n│   ├── InputOTPSlot\n│   ├── InputOTPSlot\n│   └── InputOTPSlot\n├── InputOTPSeparator\n└── InputOTPGroup\n    ├── InputOTPSlot\n    └── InputOTPSlot\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk otp-input documentation](https://ui-sdk.dev/docs/react/components/otp-input) for supported props and behavior."
+        ]
+      }
+    ]
+  },
+  "item": {
+    "items": [
+      "item"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build an `Item`:",
+          "```text\nItemGroup\n└── Item\n    ├── ItemHeader\n    ├── ItemMedia\n    ├── ItemContent\n    │   ├── ItemTitle\n    │   └── ItemDescription\n    ├── ItemActions\n    └── ItemFooter\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Item vs Field",
+        "blocks": [
+          "Use `Field` if you need to display a form input such as a checkbox, input, radio, or select.",
+          "If you only need to display content such as a title, description, and actions, use `Item`."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Item",
+        "blocks": [
+          "The main component for displaying content with media, title, description, and actions.",
+          "| Prop      | Type                                | Default     |\n| --------- | ----------------------------------- | ----------- |\n| `variant` | `\"default\" \\| \"outline\" \\| \"muted\"` | `\"default\"` |\n| `size`    | `\"default\" \\| \"sm\" \\| \"xs\"`         | `\"default\"` |\n| `render`  | `React.ReactElement`                |             |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "ItemGroup",
+        "blocks": [
+          "A container that groups related items together with consistent styling.",
+          "```tsx\n<ItemGroup>\n  <Item />\n  <Item />\n</ItemGroup>\n```"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "ItemSeparator",
+        "blocks": [
+          "A separator between items in a group.",
+          "```tsx\n<ItemGroup>\n  <Item />\n  <ItemSeparator />\n  <Item />\n</ItemGroup>\n```"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "ItemMedia",
+        "blocks": [
+          "Use `ItemMedia` to display media content such as icons, images, or avatars.",
+          "| Prop      | Type                             | Default     |\n| --------- | -------------------------------- | ----------- |\n| `variant` | `\"default\" \\| \"icon\" \\| \"image\"` | `\"default\"` |",
+          "```tsx\n<ItemMedia variant=\"icon\">\n  <Icon />\n</ItemMedia>\n```",
+          "```tsx\n<ItemMedia variant=\"image\">\n  <img src=\"...\" alt=\"...\" />\n</ItemMedia>\n```"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "ItemContent",
+        "blocks": [
+          "Wraps the title and description of the item.",
+          "```tsx\n<ItemContent>\n  <ItemTitle>Title</ItemTitle>\n  <ItemDescription>Description</ItemDescription>\n</ItemContent>\n```"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "ItemTitle",
+        "blocks": [
+          "Displays the title of the item.",
+          "```tsx\n<ItemTitle>Item Title</ItemTitle>\n```"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "ItemDescription",
+        "blocks": [
+          "Displays the description of the item.",
+          "```tsx\n<ItemDescription>Item description</ItemDescription>\n```"
+        ],
+        "apiIndex": 6
+      },
+      {
+        "id": "api-7",
+        "title": "ItemActions",
+        "blocks": [
+          "Container for action buttons or other interactive elements.",
+          "```tsx\n<ItemActions>\n  <Button>Action</Button>\n</ItemActions>\n```"
+        ],
+        "apiIndex": 7
+      },
+      {
+        "id": "api-8",
+        "title": "ItemHeader",
+        "blocks": [
+          "Displays a header above the item content.",
+          "```tsx\n<Item>\n  <ItemHeader>Header</ItemHeader>\n  <ItemContent>...</ItemContent>\n</Item>\n```"
+        ],
+        "apiIndex": 8
+      },
+      {
+        "id": "api-9",
+        "title": "ItemFooter",
+        "blocks": [
+          "Displays a footer below the item content.",
+          "```tsx\n<Item>\n  <ItemContent>...</ItemContent>\n  <ItemFooter>Footer</ItemFooter>\n</Item>\n```"
+        ],
+        "apiIndex": 9
+      }
+    ]
+  },
+  "kbd": {
+    "items": [
+      "kbd"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build `Kbd` and `KbdGroup`:",
+          "```text\nKbd\nKbdGroup\n├── Kbd\n└── Kbd\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Kbd",
+        "blocks": [
+          "Use the `Kbd` component to display a keyboard key.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | ``      |",
+          "```tsx\n<Kbd>Ctrl</Kbd>\n```"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "KbdGroup",
+        "blocks": [
+          "Use the `KbdGroup` component to group `Kbd` components together.",
+          "| Prop        | Type     | Default |\n| ----------- | -------- | ------- |\n| `className` | `string` | ``      |",
+          "```tsx\n<KbdGroup>\n  <Kbd>Ctrl</Kbd>\n  <Kbd>B</Kbd>\n</KbdGroup>\n```"
+        ],
+        "apiIndex": 1
+      }
+    ]
+  },
+  "label": {
+    "items": [
+      "label"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Label](https://ui-sdk.dev/docs/components/label) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "marker": {
+    "items": [
+      "marker"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a marker:",
+          "```text\nMarker\n├── MarkerIcon\n└── MarkerContent\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Features",
+        "blocks": [
+          "- Inline marker, bordered row, and labeled separator variants\n- Decorative icon slot that is hidden from assistive tech\n- Polymorphic root via `render` for link and button markers\n- Pairs with the [`shimmer`](/docs/utils/shimmer) utility for streaming status text\n- Customizable styling through the `className` prop on every part"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Marker",
+        "blocks": [
+          "The root marker element. The file also exports `markerVariants` for composing the marker styles into custom components.",
+          "| Prop        | Type                                   | Default     | Description                                      |\n| ----------- | -------------------------------------- | ----------- | ------------------------------------------------ |\n| `variant`   | `\"default\" \\| \"border\" \\| \"separator\"` | `\"default\"` | The marker layout.                               |\n| `render`    | `ReactElement \\| function`             | -           | Render as a different element, such as a link.   |\n| `className` | `string`                               | -           | Additional classes to apply to the root element. |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "MarkerIcon",
+        "blocks": [
+          "A decorative icon slot. Hidden from assistive tech with `aria-hidden`.",
+          "| Prop        | Type     | Default | Description                                   |\n| ----------- | -------- | ------- | --------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the icon slot. |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "MarkerContent",
+        "blocks": [
+          "The marker text content.",
+          "| Prop        | Type     | Default | Description                                      |\n| ----------- | -------- | ------- | ------------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the content slot. |"
+        ],
+        "apiIndex": 2
+      }
+    ]
+  },
+  "menubar": {
+    "items": [
+      "menubar"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Menubar`:",
+          "```text\nMenubar\n├── MenubarMenu\n│   ├── MenubarTrigger\n│   └── MenubarContent\n│       ├── MenubarGroup\n│       │   ├── MenubarLabel\n│       │   ├── MenubarItem\n│       │   └── MenubarItem\n│       ├── MenubarSeparator\n│       ├── MenubarGroup\n│       │   ├── MenubarLabel\n│       │   ├── MenubarCheckboxItem\n│       │   └── MenubarCheckboxItem\n│       ├── MenubarSeparator\n│       ├── MenubarGroup\n│       │   ├── MenubarLabel\n│       │   └── MenubarRadioGroup\n│       │       ├── MenubarRadioItem\n│       │       └── MenubarRadioItem\n│       └── MenubarSub\n│           ├── MenubarSubTrigger\n│           └── MenubarSubContent\n│               └── MenubarGroup\n│                   ├── MenubarLabel\n│                   ├── MenubarItem\n│                   └── MenubarItem\n└── MenubarMenu\n    ├── MenubarTrigger\n    └── MenubarContent\n        └── MenubarGroup\n            ├── MenubarLabel\n            ├── MenubarItem\n            └── MenubarItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Menubar](https://ui-sdk.dev/docs/components/menubar) documentation."
+        ]
+      }
+    ]
+  },
+  "message": {
+    "items": [
+      "message"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a message:",
+          "```text\nMessage\n├── MessageAvatar\n└── MessageContent\n    ├── MessageHeader\n    ├── Bubble\n    └── MessageFooter\n```",
+          "Use `MessageGroup` to stack consecutive messages from the same sender:",
+          "```text\nMessageGroup\n├── Message\n└── Message\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Features",
+        "blocks": [
+          "- Start and end alignment for sender and receiver rows via the `align` prop\n- Avatar slot that anchors to the bottom of the message and stays clear of the footer\n- Header and footer slots for sender names, status, and message actions\n- Footer follows the message side; actions stay aligned on `align=\"end\"` rows\n- Group wrapper for stacking consecutive messages from the same sender\n- Customizable styling through the `className` prop on every part"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Message",
+        "blocks": [
+          "The message row wrapper.",
+          "| Prop        | Type               | Default   | Description                                       |\n| ----------- | ------------------ | --------- | ------------------------------------------------- |\n| `align`     | `\"start\" \\| \"end\"` | `\"start\"` | The alignment of the message in the conversation. |\n| `className` | `string`           | -         | Additional classes to apply to the row.           |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "MessageGroup",
+        "blocks": [
+          "Groups consecutive messages from the same sender.",
+          "| Prop        | Type     | Default | Description                                    |\n| ----------- | -------- | ------- | ---------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the group root. |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "MessageAvatar",
+        "blocks": [
+          "The avatar slot, aligned to the bottom of the message. When the message has a `MessageFooter`, the avatar shifts up to stay aligned with the message surface instead of the footer.",
+          "| Prop        | Type     | Default | Description                                     |\n| ----------- | -------- | ------- | ----------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the avatar slot. |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "MessageContent",
+        "blocks": [
+          "Wraps the header, message surface, and footer.",
+          "| Prop        | Type     | Default | Description                                      |\n| ----------- | -------- | ------- | ------------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the content slot. |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "MessageHeader",
+        "blocks": [
+          "Displays content above the message, such as a sender name. Stays aligned to the start regardless of `align`.",
+          "| Prop        | Type     | Default | Description                                |\n| ----------- | -------- | ------- | ------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the header. |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "MessageFooter",
+        "blocks": [
+          "Displays content below the message, such as status or actions. Aligns to the message side.",
+          "| Prop        | Type     | Default | Description                                |\n| ----------- | -------- | ------- | ------------------------------------------ |\n| `className` | `string` | -       | Additional classes to apply to the footer. |"
+        ],
+        "apiIndex": 5
+      }
+    ]
+  },
+  "message-scroller": {
+    "items": [
+      "message-scroller"
+    ],
+    "dependencies": "@shadcn/react",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "What Makes a Great Streaming Chat Experience",
+        "blocks": [
+          "Building a chat interface used to be simple. You create an inverted list with\nan input. Type a message, it appends at the bottom. When a reply comes in, the\nlist grows and scrolls. Done.",
+          "Streaming breaks that model. Messages arrive in chunks while you may still be\nreading, scrolling, or looking somewhere else entirely.",
+          "Now the challenge is preserving the reader's place while the conversation keeps\nchanging. Get that wrong and the experience feels jumpy: people are pulled to\nthe bottom, lose context, and have to find their way back.",
+          "In practice, this comes down to scroll: when to follow, when to hold, and when\nto let the reader decide. A great streaming chat should:",
+          "1. **Move only when the reader asked to move.** If someone is reading, don’t pull them somewhere else. Auto-scroll should never be the default.\n2. **Follow only while they’re following.** If they’re at the live edge, keep the stream in view. If they scroll away, leave them there.\n3. **Every interaction is a signal.** Scrolling is not the only one. Selecting text, using the keyboard, opening a link, or searching should all stop the interface from moving.\n4. **Start a new turn near the top of the viewport.** This gives the new turn somewhere it can be read from the beginning.\n5. **Then stream in the answer.** The answer should grow into the screen, not immediately push everything away.\n6. **Keep part of the previous conversation in context.** The prompt and reply should stay visually connected, and enough of the previous turn should remain visible so the reader knows where they are.\n7. **Let new content arrive offscreen.** The conversation can keep streaming without changing what the reader is looking at.\n8. **Show what’s happening out of view.** Make it clear when a response is still streaming or when new messages have arrived.\n9. **Make it easy to return to the latest reply.** A “Jump to latest” action should bring the reader back and resume following.\n10. **Let people jump anywhere in the conversation.** Long threads need message links, search, unread markers, and direct navigation.\n11. **Reopen where the reader left off.** A saved conversation should open at the last meaningful turn. Often this is the last user message. Not the absolute bottom.\n12. **Keep the reader’s place when layout changes.** Images load. Markdown expands. Code blocks render. Older messages appear above. None of that should make the reader lose their place.\n13. **Handle interruptions without stealing position.** Stopping, retrying, regenerating, branching, or errors should not unexpectedly move the conversation.\n14. **Stay responsive in long threads.** Streaming text, markdown, code, images, and long history should still feel responsive.\n15. **Be accessible without the noise.** Keep the transcript navigable, preserve keyboard focus, and announce important events at a comfortable pace.",
+          "**Never move the reader against their intent.**"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "MessageScroller",
+        "blocks": [
+          "MessageScroller is a chat transcript scroller built for these behaviors.\n`MessageScrollerProvider` owns the scroll state and transcript-row behavior:\nopening position, streamed output, new-turn anchoring, prepended history,\nvisibility, and scroll controls. `MessageScroller` is the styled frame that\nrenders inside it.",
+          "MessageScroller is scoped to the scroll viewport. It does not own messages, AI state,\ntransport, persistence, branching, or model state. Your product code stays\nfocused on composing messages, markers, tools, attachments, and prompt inputs.",
+          "It gives you the scroll behavior that chat needs, without taking over the rest\nof the chat UI. And it stays fast, even in long conversations with rich\nmarkdown."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Composition",
+        "blocks": [
+          "```tsx\n<MessageScrollerProvider>\n  <MessageScroller>\n    <MessageScrollerViewport>\n      <MessageScrollerContent>\n        <MessageScrollerItem>\n          {/* a message, marker, or row */}\n        </MessageScrollerItem>\n        <MessageScrollerItem />\n        <MessageScrollerItem />\n      </MessageScrollerContent>\n    </MessageScrollerViewport>\n    <MessageScrollerButton />\n  </MessageScroller>\n</MessageScrollerProvider>\n```",
+          "- **`MessageScrollerProvider`** — the headless root. Owns scroll state and the\n  behavior props for opening position, auto-scroll, anchoring, scroll commands,\n  and visibility tracking.\n- **`MessageScroller`** — the styled frame. Lays out the viewport, content, and\n  controls inside the provider.\n- **`MessageScrollerViewport`** — the scrollable element. Receives native scroll\n  events and preserves the visible row when older messages are prepended.\n- **`MessageScrollerContent`** — the transcript container. Holds the rows and\n  provides the live-region defaults for new messages.\n- **`MessageScrollerItem`** — the transcript row boundary. Wrap every direct\n  child of the content so the scroller can measure, anchor, preserve position,\n  track visibility, and jump to it. An item can be a message, marker, typing\n  indicator, separator, join/leave event, or \"load earlier\" row.\n- **`MessageScrollerButton`** — the scroll control. Scrolls to the start or end of the transcript and is inert until there is content in its direction."
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Performance",
+        "blocks": [
+          "`MessageScroller` is benchmarked against large transcripts with markdown and\ncomposed message rows.",
+          "Our performance goal for `MessageScroller` is to keep the scroll hot path outside of React state: no React rerenders for\ntranscript rows, no forced layout on every scroll, and as little off-screen paint\nwork as the browser can avoid.",
+          "Scroll position, anchoring, and follow-output are tracked imperatively and mirrored onto the root and viewport through `data-*` attributes, so scrolling and streaming do not rerender transcript rows.",
+          "The styled `MessageScrollerItem` also ships with `content-visibility: auto` and\n`contain-intrinsic-size`. Rows stay in the DOM for selection, copy,\nfind-in-page, SSR, and assistive tech, but the browser can skip rendering work\nfor rows far outside the viewport.",
+          "Visibility tracking is pay-for-what-you-use. A jump menu or active\nturn indicator costs nothing until something subscribes to\n`useMessageScrollerVisibility`.",
+          "This is comfortable for the expected range of a chat transcript: hundreds to low\nthousands of turns, including messages with markdown and composed components."
+        ]
+      },
+      {
+        "id": "guide-4",
+        "title": "Virtualization",
+        "blocks": [
+          "Virtualization is intentionally left outside the primitive. `MessageScroller`\nrenders real DOM rows and stays fast well into the thousands of turns (see\n[Performance](#performance)), so most transcripts never need it.",
+          "When a transcript is large enough to need virtualization, use\n`MessageScrollerViewport` as the scroll element and let the virtualizer own the\nrows.",
+          "```tsx\nimport * as React from \"react\"\nimport { useVirtualizer } from \"@tanstack/react-virtual\"\n\nfunction VirtualizedTranscript({\n  messages,\n}: {\n  messages: Array<{ id: string; content: React.ReactNode }>\n}) {\n  const viewportRef = React.useRef<HTMLDivElement>(null)\n\n  const virtualizer = useVirtualizer({\n    count: messages.length,\n    getScrollElement: () => viewportRef.current,\n    estimateSize: () => 86,\n    getItemKey: (index) => messages[index]?.id ?? index,\n    overscan: 8,\n  })\n\n  return (\n    <MessageScrollerProvider>\n      <MessageScroller>\n        <MessageScrollerViewport ref={viewportRef}>\n          <MessageScrollerContent className=\"block min-h-full\">\n            <div\n              className=\"relative w-full\"\n              style={{ height: virtualizer.getTotalSize() }}\n            >\n              {virtualizer.getVirtualItems().map((virtualItem) => {\n                const message = messages[virtualItem.index]\n\n                if (!message) {\n                  return null\n                }\n\n                return (\n                  <div\n                    key={virtualItem.key}\n                    ref={virtualizer.measureElement}\n                    data-index={virtualItem.index}\n                    className=\"absolute start-0 top-0 w-full\"\n                    style={{\n                      transform: `translateY(${virtualItem.start}px)`,\n                    }}\n                  >\n                    <Message>{message.content}</Message>\n                  </div>\n                )\n              })}\n            </div>\n          </MessageScrollerContent>\n        </MessageScrollerViewport>\n        <MessageScrollerButton />\n      </MessageScroller>\n    </MessageScrollerProvider>\n  )\n}\n```"
+        ]
+      },
+      {
+        "id": "guide-5",
+        "title": "Accessibility",
+        "blocks": [
+          "`MessageScroller` keeps the scroll container keyboard reachable and the\ntranscript announceable without forcing a specific message UI.",
+          "`MessageScrollerViewport` is a labelled, keyboard-focusable scroll region by\ndefault. It uses `role=\"region\"`, `aria-label=\"Messages\"`, and `tabIndex={0}`,\nso keyboard users can focus the transcript and scroll it directly.",
+          "`MessageScrollerContent` marks the transcript as a live region with\n`role=\"log\"` and `aria-relevant=\"additions\"`. New rows can be announced, but\nstreamed text mutations do not have to be announced token by token.",
+          "```tsx\n<MessageScrollerContent aria-busy={status === \"streaming\"}>\n  {/* messages */}\n</MessageScrollerContent>\n```",
+          "Pass `aria-busy` while a turn streams if announcements should wait for the\ncompleted message row.",
+          "`MessageScrollerButton` renders a real button. When there is nothing to scroll\ntoward, it sets `inert`, uses `tabIndex={-1}`, and exposes `data-active=\"false\"`\nso inactive scroll controls do not create extra focus stops."
+        ]
+      },
+      {
+        "id": "guide-6",
+        "title": "Unstyled",
+        "blocks": [
+          "The behavior in `MessageScroller` comes from the `@shadcn/react` package. To use\nit directly with your own markup and styles, see\n[Message Scroller](/docs/react/message-scroller) under @shadcn/react."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "The props, data attributes, and hooks for every part are documented on the\n[@shadcn/react Message Scroller](/docs/react/message-scroller#api-reference) page.\nThey are identical for the styled component and the unstyled parts."
+        ]
+      }
+    ]
+  },
+  "navigation-menu": {
+    "items": [
+      "navigation-menu"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `NavigationMenu`:",
+          "```text\nNavigationMenu\n├── NavigationMenuList\n│   ├── NavigationMenuItem\n│   │   ├── NavigationMenuTrigger\n│   │   └── NavigationMenuContent\n│   │       ├── NavigationMenuLink\n│   │       └── NavigationMenuLink\n│   └── NavigationMenuItem\n│       └── NavigationMenuLink\n└── NavigationMenuIndicator\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Link Component",
+        "blocks": [
+          "Use the `render` prop to compose a custom link component such as Next.js `Link`.",
+          "```tsx\nimport Link from \"next/link\"\n\nimport {\n  NavigationMenuItem,\n  NavigationMenuLink,\n  navigationMenuTriggerStyle,\n} from \"@/components/ui/navigation-menu\"\n\nexport function NavigationMenuDemo() {\n  return (\n    <NavigationMenuItem>\n      <NavigationMenuLink\n        render={<Link href=\"/docs\" />}\n        className={navigationMenuTriggerStyle()}\n      >\n        Documentation\n      </NavigationMenuLink>\n    </NavigationMenuItem>\n  )\n}\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Navigation Menu](https://ui-sdk.dev/docs/components/navigation-menu) documentation for more information."
+        ]
+      }
+    ]
+  },
+  "pagination": {
+    "items": [
+      "pagination"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Pagination`:",
+          "```text\nPagination\n└── PaginationContent\n    ├── PaginationItem\n    │   └── PaginationPrevious\n    ├── PaginationItem\n    │   └── PaginationLink\n    ├── PaginationItem\n    │   └── PaginationEllipsis\n    └── PaginationItem\n        └── PaginationNext\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Next.js",
+        "blocks": [
+          "By default the `<PaginationLink />` component will render an `<a />` tag.",
+          "To use the Next.js `<Link />` component, make the following updates to `pagination.tsx`.",
+          "**Note:** We are making updates to the cli to automatically do this for you."
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "popover": {
+    "items": [
+      "popover"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Popover`:",
+          "```text\nPopover\n├── PopoverTrigger\n└── PopoverContent\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Popover](https://ui-sdk.dev/docs/components/popover) documentation."
+        ]
+      }
+    ]
+  },
+  "progress": {
+    "items": [
+      "progress"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Progress](https://ui-sdk.dev/docs/components/progress) documentation."
+        ]
+      }
+    ]
+  },
+  "questionnaire": {
+    "items": [
+      "questionnaire"
+    ],
+    "dependencies": "@shadcn/react",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "```text\nQuestionnaire\n├── QuestionnaireProgress\n├── QuestionnaireItem\n│   ├── QuestionnaireTitle\n│   ├── QuestionnaireDescription\n│   ├── QuestionnaireChoices\n│   │   ├── QuestionnaireChoice\n│   │   └── QuestionnaireInput\n│   └── QuestionnaireError\n└── QuestionnaireActions\n    ├── QuestionnairePrevious\n    ├── QuestionnaireSkip\n    ├── QuestionnaireNext\n    └── QuestionnaireSubmit\n```",
+          "Questionnaire owns the ordered items, active item, answer state, validation,\nprogress, and navigation. The containing page, card, dialog, or drawer owns\nclose and cancellation behavior, persistence, transport, and branching."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Server Rendering",
+        "blocks": [
+          "Pass `items` to server-render the active item, progress, actions, and answer\nshortcuts. See the\n[headless Questionnaire](/docs/react/questionnaire) for the complete behavior."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Accessibility",
+        "blocks": [
+          "`QuestionnaireItem` renders a `fieldset`, and `QuestionnaireTitle` renders its\n`legend`. Descriptions and active errors are associated with the current item,\nand invalid items and answer controls expose `aria-invalid`.",
+          "Fixed choices preserve native radio and checkbox behavior. Progress is exposed\nas a named progressbar, navigation uses real buttons, and inactive items and\nactions are hidden and inert. Successful navigation focuses the newly active\nitem; failed validation focuses an available answer control.",
+          "Always give `QuestionnaireInput` an accessible name with a visible label,\n`aria-label`, or `aria-labelledby`. A placeholder is not a label. See the\n[Questionnaire accessibility guide](/docs/react/questionnaire#accessibility)\nfor labeling custom compositions and the complete keyboard behavior."
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Unstyled",
+        "blocks": [
+          "The behavior in `Questionnaire` comes from the `@shadcn/react` package. To use\nit directly with your own markup and styles, see\n[Questionnaire](/docs/react/questionnaire) under @shadcn/react."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "The props, data attributes, and render states for every part are documented on\nthe [@shadcn/react Questionnaire](/docs/react/questionnaire#api-reference) page.\nThe styled components inherit the corresponding unstyled props. Navigation\ncomponents also accept Button `size` and `variant` props, and\n`QuestionnaireActions` is a styled-only layout helper."
+        ]
+      }
+    ]
+  },
+  "radio-group": {
+    "items": [
+      "radio-group"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `RadioGroup`:",
+          "```text\nRadioGroup\n├── RadioGroupItem\n└── RadioGroupItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Radio Group](https://ui-sdk.dev/docs/react/components/radio) documentation."
+        ]
+      }
+    ]
+  },
+  "resizable": {
+    "items": [
+      "resizable"
+    ],
+    "dependencies": "cn@^0.2.2 @ui-sdk/react@0.1.0-beta.24",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "About",
+        "blocks": [
+          "Users can drag a handle or focus it and use the arrow keys to resize adjacent panels."
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `ResizablePanelGroup`:",
+          "```text\nResizablePanelGroup\n├── ResizablePanel\n├── ResizableHandle\n└── ResizablePanel\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk resizable documentation](https://ui-sdk.dev/docs/react/components/resizable) for supported props and behavior."
+        ]
+      }
+    ]
+  },
+  "scroll-area": {
+    "items": [
+      "scroll-area"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `ScrollArea`:",
+          "```text\nScrollArea\n└── ScrollBar\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Scroll Area](https://ui-sdk.dev/docs/components/scroll-area) documentation."
+        ]
+      }
+    ]
+  },
+  "select": {
+    "items": [
+      "select"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Select`:",
+          "```text\nSelect\n├── SelectTrigger\n│   └── SelectValue\n└── SelectContent\n    ├── SelectGroup\n    │   ├── SelectLabel\n    │   ├── SelectItem\n    │   └── SelectItem\n    ├── SelectSeparator\n    └── SelectGroup\n        ├── SelectLabel\n        ├── SelectItem\n        └── SelectItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Select](https://ui-sdk.dev/docs/components/select) documentation."
+        ]
+      }
+    ]
+  },
+  "separator": {
+    "items": [
+      "separator"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Separator](https://ui-sdk.dev/docs/components/separator) documentation."
+        ]
+      }
+    ]
+  },
+  "sheet": {
+    "items": [
+      "sheet"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Sheet`:",
+          "```text\nSheet\n├── SheetTrigger\n└── SheetContent\n    ├── SheetHeader\n    │   ├── SheetTitle\n    │   └── SheetDescription\n    └── SheetFooter\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Dialog](https://ui-sdk.dev/docs/components/dialog) documentation."
+        ]
+      }
+    ]
+  },
+  "sidebar": {
+    "items": [
+      "sidebar"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Sidebar` layout:",
+          "```text\nSidebarProvider\n├── Sidebar\n│   ├── SidebarHeader\n│   ├── SidebarContent\n│   │   ├── SidebarGroup\n│   │   │   ├── SidebarGroupLabel\n│   │   │   ├── SidebarGroupAction\n│   │   │   ├── SidebarGroupContent\n│   │   │   └── SidebarMenu\n│   │   │       ├── SidebarMenuItem\n│   │   │       │   ├── SidebarMenuButton\n│   │   │       │   ├── SidebarMenuAction\n│   │   │       │   └── SidebarMenuBadge\n│   │   │       └── SidebarMenuItem\n│   │   │           ├── SidebarMenuButton\n│   │   │           └── SidebarMenuSub\n│   │   │               ├── SidebarMenuSubItem\n│   │   │               └── SidebarMenuSubItem\n│   │   └── SidebarGroup\n│   │       └── SidebarMenu\n│   │           ├── SidebarMenuItem\n│   │           └── SidebarMenuItem\n│   ├── SidebarFooter\n│   └── SidebarRail\n├── SidebarInset\n└── SidebarTrigger\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Structure",
+        "blocks": [
+          "- **SidebarProvider** — Handles collapsible state and provides sidebar context to child components.\n- **Sidebar** — The main collapsible sidebar panel.\n- **SidebarHeader** — Sticky at the top; use for branding, titles, or workspace switchers.\n- **SidebarFooter** — Sticky at the bottom; use for user menus, settings, or actions.\n- **SidebarContent** — Scrollable region between the header and footer.\n- **SidebarGroup** — Groups related navigation with optional label, action, and content areas.\n- **SidebarMenu** / **SidebarMenuItem** — Menu structure for links, badges, actions, and nested submenus.\n- **SidebarRail** — Resize handle for adjusting sidebar width when applicable.\n- **SidebarInset** — Wraps main content when using the `inset` variant.\n- **SidebarTrigger** — Control that toggles the sidebar open or collapsed."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "useSidebar",
+        "blocks": [
+          "The `useSidebar` hook is used to control the sidebar.",
+          "```tsx\nimport { useSidebar } from \"@/components/ui/sidebar\"\n\nexport function AppSidebar() {\n  const {\n    state,\n    open,\n    setOpen,\n    openMobile,\n    setOpenMobile,\n    isMobile,\n    toggleSidebar,\n  } = useSidebar()\n}\n```",
+          "| Property        | Type                      | Description                                   |\n| --------------- | ------------------------- | --------------------------------------------- |\n| `state`         | `expanded` or `collapsed` | The current state of the sidebar.             |\n| `open`          | `boolean`                 | Whether the sidebar is open.                  |\n| `setOpen`       | `(open: boolean) => void` | Sets the open state of the sidebar.           |\n| `openMobile`    | `boolean`                 | Whether the sidebar is open on mobile.        |\n| `setOpenMobile` | `(open: boolean) => void` | Sets the open state of the sidebar on mobile. |\n| `isMobile`      | `boolean`                 | Whether the sidebar is on mobile.             |\n| `toggleSidebar` | `() => void`              | Toggles the sidebar. Desktop and mobile.      |"
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "SidebarHeader",
+        "blocks": [
+          "Use the `SidebarHeader` component to add a sticky header to the sidebar.",
+          "```tsx\n<Sidebar>\n  <SidebarHeader>\n    <SidebarMenu>\n      <SidebarMenuItem>\n        <DropdownMenu>\n          <DropdownMenuTrigger render={<SidebarMenuButton />}>\n            Select Workspace\n            <ChevronDown className=\"ml-auto\" />\n          </DropdownMenuTrigger>\n          <DropdownMenuContent>\n            <DropdownMenuItem>\n              <span>Acme Inc</span>\n            </DropdownMenuItem>\n          </DropdownMenuContent>\n        </DropdownMenu>\n      </SidebarMenuItem>\n    </SidebarMenu>\n  </SidebarHeader>\n</Sidebar>\n```"
+        ]
+      },
+      {
+        "id": "guide-4",
+        "title": "SidebarFooter",
+        "blocks": [
+          "Use the `SidebarFooter` component to add a sticky footer to the sidebar.",
+          "```tsx\n<Sidebar>\n  <SidebarFooter>\n    <SidebarMenu>\n      <SidebarMenuItem>\n        <SidebarMenuButton>\n          <User2 /> Username\n        </SidebarMenuButton>\n      </SidebarMenuItem>\n    </SidebarMenu>\n  </SidebarFooter>\n</Sidebar>\n```"
+        ]
+      },
+      {
+        "id": "guide-5",
+        "title": "SidebarContent",
+        "blocks": [
+          "The `SidebarContent` component is used to wrap the content of the sidebar. This is where you add your `SidebarGroup` components. It is scrollable.",
+          "```tsx\n<Sidebar>\n  <SidebarContent>\n    <SidebarGroup />\n    <SidebarGroup />\n  </SidebarContent>\n</Sidebar>\n```"
+        ]
+      },
+      {
+        "id": "guide-6",
+        "title": "SidebarGroup",
+        "blocks": [
+          "Use the `SidebarGroup` component to create a section within the sidebar.",
+          "A `SidebarGroup` has a `SidebarGroupLabel`, a `SidebarGroupContent` and an optional `SidebarGroupAction`.",
+          "```tsx\n<SidebarGroup>\n  <SidebarGroupLabel>Application</SidebarGroupLabel>\n  <SidebarGroupAction>\n    <Plus /> <span className=\"sr-only\">Add Project</span>\n  </SidebarGroupAction>\n  <SidebarGroupContent></SidebarGroupContent>\n</SidebarGroup>\n```",
+          "To make a `SidebarGroup` collapsible, wrap it in a `Collapsible`.",
+          "```tsx\n<Collapsible defaultOpen className=\"group/collapsible\">\n  <SidebarGroup>\n    <SidebarGroupLabel render={<CollapsibleTrigger />}>\n      Help\n      <ChevronDown className=\"ml-auto transition-transform group-data-open/collapsible:rotate-180\" />\n    </SidebarGroupLabel>\n    <CollapsibleContent>\n      <SidebarGroupContent />\n    </CollapsibleContent>\n  </SidebarGroup>\n</Collapsible>\n```"
+        ]
+      },
+      {
+        "id": "guide-7",
+        "title": "SidebarMenu",
+        "blocks": [
+          "The `SidebarMenu` component is used for building a menu within a `SidebarGroup`.",
+          "```tsx\n<SidebarMenu>\n  {projects.map((project) => (\n    <SidebarMenuItem key={project.name}>\n      <SidebarMenuButton render={<a href={project.url} />}>\n        <project.icon />\n        <span>{project.name}</span>\n      </SidebarMenuButton>\n    </SidebarMenuItem>\n  ))}\n</SidebarMenu>\n```"
+        ]
+      },
+      {
+        "id": "guide-8",
+        "title": "SidebarMenuButton",
+        "blocks": [
+          "The `SidebarMenuButton` component is used to render a menu button within a `SidebarMenuItem`.",
+          "By default, the `SidebarMenuButton` renders a button but you can use the `render` prop to render a different component such as a `Link` or an `a` tag.",
+          "Use the `isActive` prop to mark a menu item as active.",
+          "```tsx\n<SidebarMenuButton render={<a href=\"#\" />} isActive>\n  Home\n</SidebarMenuButton>\n```"
+        ]
+      },
+      {
+        "id": "guide-9",
+        "title": "SidebarMenuAction",
+        "blocks": [
+          "The `SidebarMenuAction` component is used to render a menu action within a `SidebarMenuItem`.",
+          "```tsx\n<SidebarMenuItem>\n  <SidebarMenuButton render={<a href=\"#\" />}>\n    <Home />\n    <span>Home</span>\n  </SidebarMenuButton>\n  <SidebarMenuAction>\n    <Plus /> <span className=\"sr-only\">Add Project</span>\n  </SidebarMenuAction>\n</SidebarMenuItem>\n```"
+        ]
+      },
+      {
+        "id": "guide-10",
+        "title": "SidebarMenuSub",
+        "blocks": [
+          "The `SidebarMenuSub` component is used to render a submenu within a `SidebarMenu`.",
+          "```tsx\n<SidebarMenuItem>\n  <SidebarMenuButton />\n  <SidebarMenuSub>\n    <SidebarMenuSubItem>\n      <SidebarMenuSubButton />\n    </SidebarMenuSubItem>\n  </SidebarMenuSub>\n</SidebarMenuItem>\n```"
+        ]
+      },
+      {
+        "id": "guide-11",
+        "title": "SidebarMenuBadge",
+        "blocks": [
+          "The `SidebarMenuBadge` component is used to render a badge within a `SidebarMenuItem`.",
+          "```tsx\n<SidebarMenuItem>\n  <SidebarMenuButton />\n  <SidebarMenuBadge>24</SidebarMenuBadge>\n</SidebarMenuItem>\n```"
+        ]
+      },
+      {
+        "id": "guide-12",
+        "title": "SidebarMenuSkeleton",
+        "blocks": [
+          "The `SidebarMenuSkeleton` component is used to render a skeleton for a `SidebarMenu`.",
+          "```tsx\n<SidebarMenu>\n  {Array.from({ length: 5 }).map((_, index) => (\n    <SidebarMenuItem key={index}>\n      <SidebarMenuSkeleton />\n    </SidebarMenuItem>\n  ))}\n</SidebarMenu>\n```"
+        ]
+      },
+      {
+        "id": "guide-13",
+        "title": "SidebarTrigger",
+        "blocks": [
+          "Use the `SidebarTrigger` component to render a button that toggles the sidebar.",
+          "```tsx\nimport { useSidebar } from \"@/components/ui/sidebar\"\n\nexport function CustomTrigger() {\n  const { toggleSidebar } = useSidebar()\n\n  return <button onClick={toggleSidebar}>Toggle Sidebar</button>\n}\n```"
+        ]
+      },
+      {
+        "id": "guide-14",
+        "title": "SidebarRail",
+        "blocks": [
+          "The `SidebarRail` component is used to render a rail within a `Sidebar`. This rail can be used to toggle the sidebar.",
+          "```tsx\n<Sidebar>\n  <SidebarHeader />\n  <SidebarContent>\n    <SidebarGroup />\n  </SidebarContent>\n  <SidebarFooter />\n  <SidebarRail />\n</Sidebar>\n```"
+        ]
+      },
+      {
+        "id": "guide-15",
+        "title": "Controlled Sidebar",
+        "blocks": [
+          "Use the `open` and `onOpenChange` props to control the sidebar.",
+          "```tsx\nexport function AppSidebar() {\n  const [open, setOpen] = React.useState(false)\n\n  return (\n    <SidebarProvider open={open} onOpenChange={setOpen}>\n      <Sidebar />\n    </SidebarProvider>\n  )\n}\n```"
+        ]
+      },
+      {
+        "id": "guide-16",
+        "title": "Theming",
+        "blocks": [
+          "We use the following CSS variables to theme the sidebar.",
+          "```css\n:root {\n  --sidebar: oklch(0.985 0 0);\n  --sidebar-foreground: oklch(0.145 0 0);\n  --sidebar-primary: oklch(0.205 0 0);\n  --sidebar-primary-foreground: oklch(0.985 0 0);\n  --sidebar-accent: oklch(0.97 0 0);\n  --sidebar-accent-foreground: oklch(0.205 0 0);\n  --sidebar-border: oklch(0.922 0 0);\n  --sidebar-ring: oklch(0.708 0 0);\n}\n\n.dark {\n  --sidebar: oklch(0.205 0 0);\n  --sidebar-foreground: oklch(0.985 0 0);\n  --sidebar-primary: oklch(0.488 0.243 264.376);\n  --sidebar-primary-foreground: oklch(0.985 0 0);\n  --sidebar-accent: oklch(0.269 0 0);\n  --sidebar-accent-foreground: oklch(0.985 0 0);\n  --sidebar-border: oklch(1 0 0 / 10%);\n  --sidebar-ring: oklch(0.439 0 0);\n}\n```"
+        ]
+      },
+      {
+        "id": "guide-17",
+        "title": "Styling",
+        "blocks": [
+          "Here are some tips for styling the sidebar based on different states.",
+          "```tsx\n<Sidebar collapsible=\"icon\">\n  <SidebarContent>\n    <SidebarGroup className=\"group-data-[collapsible=icon]:hidden\" />\n  </SidebarContent>\n</Sidebar>\n```",
+          "```tsx\n<SidebarMenuItem>\n  <SidebarMenuButton />\n  <SidebarMenuAction className=\"peer-data-[active=true]/menu-button:opacity-100\" />\n</SidebarMenuItem>\n```"
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "skeleton": {
+    "items": [
+      "skeleton"
+    ],
+    "examplesHeading": false,
+    "guides": [],
+    "sections": []
+  },
+  "sonner": {
+    "items": [
+      "sonner"
+    ],
+    "dependencies": "sonner next-themes",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "About",
+        "blocks": [
+          "Use Sonner for notifications in new Vega web surfaces. Mount the Vega Sonner Toaster once in the app layout and call `toast` from `sonner`. Some upstream blocks use the separate [ui-sdk Toast](/docs/components/toast) manager and its matching Toaster.",
+          "Sonner is built and maintained by [emilkowalski](https://twitter.com/emilkowalski)."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [Sonner API Reference](https://sonner.emilkowal.ski/getting-started) for more information."
+        ]
+      }
+    ]
+  },
+  "slider": {
+    "items": [
+      "slider"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Slider](https://ui-sdk.dev/docs/components/slider) documentation."
+        ]
+      }
+    ]
+  },
+  "spinner": {
+    "items": [
+      "spinner"
+    ],
+    "examplesHeading": false,
+    "guides": [],
+    "sections": []
+  },
+  "switch": {
+    "items": [
+      "switch"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Switch](https://ui-sdk.dev/docs/components/switch) documentation."
+        ]
+      }
+    ]
+  },
+  "table": {
+    "items": [
+      "table"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Table`:",
+          "```text\nTable\n├── TableCaption\n├── TableHeader\n│   └── TableRow\n│       ├── TableHead\n│       ├── TableHead\n│       ├── TableHead\n│       └── TableHead\n├── TableBody\n│   ├── TableRow\n│   │   ├── TableCell\n│   │   ├── TableCell\n│   │   ├── TableCell\n│   │   └── TableCell\n│   └── TableRow\n│       ├── TableCell\n│       ├── TableCell\n│       ├── TableCell\n│       └── TableCell\n└── TableFooter\n```"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Data Table",
+        "blocks": [
+          "You can use the `<Table />` component to build more complex data tables. Combine it with [@tanstack/react-table](https://tanstack.com/table/latest) to create tables with sorting, filtering and pagination.",
+          "See the [Data Table](/docs/components/data-table) documentation for more information.",
+          "You can also see an example of a data table in the [Tasks](/examples/tasks) demo."
+        ]
+      }
+    ],
+    "sections": []
+  },
+  "tabs": {
+    "items": [
+      "tabs"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build `Tabs`:",
+          "```text\nTabs\n├── TabsList\n│   ├── TabsTrigger\n│   └── TabsTrigger\n├── TabsContent\n└── TabsContent\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Tabs](https://ui-sdk.dev/docs/components/tabs) documentation."
+        ]
+      }
+    ]
+  },
+  "textarea": {
+    "items": [
+      "textarea"
+    ],
+    "examplesHeading": false,
+    "guides": [],
+    "sections": []
+  },
+  "toast": {
+    "items": [
+      "toast"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Action",
+        "blocks": [
+          "Pass button props with `actionProps` to render an action.",
+          "```tsx\nconst id = toast.add({\n  title: \"Event created\",\n  actionProps: {\n    children: \"Undo\",\n    onClick() {\n      toast.close(id)\n    },\n  },\n})\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Toast documentation](https://ui-sdk.dev/docs/components/toast)\nfor details about manager options, stacking, swipe dismissal, and the primitive\nAPI."
+        ]
+      }
+    ]
+  },
+  "toggle": {
+    "items": [
+      "toggle"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Toggle](https://ui-sdk.dev/docs/components/toggle) documentation."
+        ]
+      }
+    ]
+  },
+  "toggle-group": {
+    "items": [
+      "toggle-group"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `ToggleGroup`:",
+          "```text\nToggleGroup\n├── ToggleGroupItem\n└── ToggleGroupItem\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Toggle Group](https://ui-sdk.dev/docs/react/components/toggle) documentation."
+        ]
+      }
+    ]
+  },
+  "tooltip": {
+    "items": [
+      "tooltip"
+    ],
+    "dependencies": "@ui-sdk/react @ui-sdk/core",
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a `Tooltip`:",
+          "```text\nTooltip\n├── TooltipTrigger\n└── TooltipContent\n```"
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": [
+          "See the [ui-sdk Tooltip](https://ui-sdk.dev/docs/components/tooltip) documentation."
+        ]
+      }
+    ]
+  },
+  "trace": {
+    "items": [
+      "trace"
+    ],
+    "examplesHeading": false,
+    "guides": [
+      {
+        "id": "guide-0",
+        "title": "Built with Trace",
+        "blocks": [
+          "Every pattern below is a composition of `Trace` parts. See [AI Elements](/docs/ai-elements) for examples and code.",
+          "| Pattern                                                       | Shows                                                            |\n| ------------------------------------------------------------- | ---------------------------------------------------------------- |\n| [Chain of Thought](/docs/ai-elements/ui-sdk/chain-of-thought) | A summary that expands into the steps behind it.                 |\n| [Plan](/docs/ai-elements/ui-sdk/plan)                         | The steps the agent plans to take, and how far it has got.       |\n| [Queue](/docs/ai-elements/ui-sdk/queue)                       | The agent's todo list, split into what is left and what is done. |\n| [Reasoning](/docs/ai-elements/ui-sdk/reasoning)               | The agent's thinking as it streams.                              |\n| [Sources](/docs/ai-elements/ui-sdk/sources)                   | The links the agent used for a reply.                            |\n| [Stack Trace](/docs/ai-elements/ui-sdk/stack-trace)           | A failed tool call and its stack frames.                         |\n| [Subagent](/docs/ai-elements/ui-sdk/subagent)                 | A subagent run, with its tool calls and result.                  |\n| [Task](/docs/ai-elements/ui-sdk/task)                         | The steps the agent takes, as it takes them.                     |\n| [Terminal](/docs/ai-elements/ui-sdk/terminal)                 | A command the agent runs, with its output as it streams.         |\n| [Test Results](/docs/ai-elements/ui-sdk/test-results)         | A test run by the agent, with its suites and failures.           |\n| [Tool](/docs/ai-elements/ui-sdk/tool)                         | A tool call the agent makes, from input to output.               |"
+        ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Composition",
+        "blocks": [
+          "Use the following composition to build a trace line:",
+          "```text\nTrace\n└── TraceLine\n    ├── TraceIcon\n    ├── TraceTitle\n    ├── TraceDescription\n    └── TraceIcon\n```",
+          "Wrap the line in a `TraceCollapsible` to show more detail when it expands:",
+          "```text\nTrace\n└── TraceCollapsible\n    ├── TraceCollapsibleTrigger\n    │   └── TraceLine\n    └── TraceCollapsibleContent\n```",
+          "`TraceLine` is always the line. To make a line do something, wrap it in that thing's trigger."
+        ]
+      },
+      {
+        "id": "guide-2",
+        "title": "Features",
+        "blocks": [
+          "- One row for reasoning, tool calls, sources, plans and tasks\n- Rows that expand, link out, or open a dialog, sheet, drawer or popover\n- `running`, `error` and `pending` states, with a shimmer while running\n- Nested rows, so a summary expands into steps and a step into its output\n- Works with reasoning, tool and source parts from the AI SDK\n- Keyboard and screen reader support from the trigger that wraps each row\n- Customizable styling through the `className` prop on every part"
+        ]
+      },
+      {
+        "id": "guide-3",
+        "title": "Accessibility",
+        "blocks": [
+          "`Trace` adds no roles of its own. Each line gets its semantics from the element that wraps it.",
+          "- A `TraceLine` on its own is a `span`. It is read as text and is not a tab stop.\n- Wrap it in a `TraceCollapsibleTrigger` and it becomes a button with `aria-expanded`. Wrap it in a link, or in the trigger for a dialog or sheet, and it takes the keyboard and focus behavior of that element.\n- `TraceIcon` is hidden from assistive tech, so `TraceTitle` is the accessible name. Write it as a sentence that says what happened, like \"Edited trace.tsx\", not just \"trace.tsx\".\n- When a link opens a new tab, add \"(opens in a new tab)\" to the title with `sr-only`.\n- Status is shown with color and motion, so put it in the title too. Write \"Running pnpm build\" while it runs and \"Failed to run pnpm build\" when it errors.\n- The shimmer on a running title stops when the reader prefers reduced motion. The title still says what is happening.\n- Inside a [Message Scroller](/docs/components/ui-sdk/message-scroller), each line is announced once when it is added.\n- `TraceCollapsibleContent` mutes its text. If you put a block with a muted background inside it, give the block `text-foreground` so it keeps its contrast. `CodeBlock` sets its own text color."
+        ]
+      }
+    ],
+    "sections": [
+      {
+        "id": "API Reference",
+        "title": "API Reference",
+        "blocks": []
+      },
+      {
+        "id": "api-0",
+        "title": "Trace",
+        "blocks": [
+          "A list of rows. It also styles any trigger or link that wraps a `TraceLine`.",
+          "| Prop        | Type     | Default | Description                              |\n| ----------- | -------- | ------- | ---------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the list. |"
+        ],
+        "apiIndex": 0
+      },
+      {
+        "id": "api-1",
+        "title": "TraceLine",
+        "blocks": [
+          "One line: an icon and a title. It is a span, so it is not a button or a tab stop. Wrap it in a trigger or a link to make it do something.",
+          "| Prop        | Type                                | Default | Description                              |\n| ----------- | ----------------------------------- | ------- | ---------------------------------------- |\n| `status`    | `\"running\" \\| \"error\" \\| \"pending\"` | -       | The state of the work the line reports.  |\n| `className` | `string`                            | -       | Additional classes to apply to the line. |"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
+        "title": "TraceIcon",
+        "blocks": [
+          "A decorative icon slot, hidden from assistive tech. Before the title it names the action; after it, it is the indicator.",
+          "| Prop        | Type     | Default | Description                                   |\n| ----------- | -------- | ------- | --------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the icon slot. |"
+        ],
+        "apiIndex": 2
+      },
+      {
+        "id": "api-3",
+        "title": "TraceTitle",
+        "blocks": [
+          "One sentence on one line. It truncates and shimmers while the line is running.",
+          "| Prop        | Type     | Default | Description                               |\n| ----------- | -------- | ------- | ----------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the title. |"
+        ],
+        "apiIndex": 3
+      },
+      {
+        "id": "api-4",
+        "title": "TraceDescription",
+        "blocks": [
+          "Secondary text after the title, such as a count or a duration. It does not truncate.",
+          "| Prop        | Type     | Default | Description                                     |\n| ----------- | -------- | ------- | ----------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the description. |"
+        ],
+        "apiIndex": 4
+      },
+      {
+        "id": "api-5",
+        "title": "TraceCollapsible",
+        "blocks": [
+          "A row that expands. It accepts the props of [`Collapsible`](/docs/components/ui-sdk/collapsible).",
+          "| Prop           | Type                      | Default | Description                                             |\n| -------------- | ------------------------- | ------- | ------------------------------------------------------- |\n| `open`         | `boolean`                 | -       | The controlled open state. Pass it with `onOpenChange`. |\n| `defaultOpen`  | `boolean`                 | `false` | Whether the row starts open.                            |\n| `onOpenChange` | `(open: boolean) => void` | -       | Called when the open state changes.                     |\n| `className`    | `string`                  | -       | Additional classes to apply to the row.                 |"
+        ],
+        "apiIndex": 5
+      },
+      {
+        "id": "api-6",
+        "title": "TraceCollapsibleTrigger",
+        "blocks": [
+          "The button that opens and closes the row. Put a `TraceLine` inside it. It adds a chevron after the line.",
+          "| Prop        | Type     | Default | Description                                 |\n| ----------- | -------- | ------- | ------------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the trigger. |"
+        ],
+        "apiIndex": 6
+      },
+      {
+        "id": "api-7",
+        "title": "TraceCollapsibleContent",
+        "blocks": [
+          "The detail of a row that expands.",
+          "| Prop          | Type      | Default | Description                                                                 |\n| ------------- | --------- | ------- | --------------------------------------------------------------------------- |\n| `keepMounted` | `boolean` | `false` | Keep the detail mounted while closed, so nested rows keep their open state. |\n| `className`   | `string`  | -       | Additional classes to apply to the content.                                 |"
+        ],
+        "apiIndex": 7
+      }
+    ]
+  },
+  "typography": {
+    "examplesHeading": false,
+    "guides": [],
+    "sections": []
+  }
+}

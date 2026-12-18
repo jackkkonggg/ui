@@ -1,7 +1,8 @@
+import { useState } from "react"
 import { Text } from "@jackkkonggg/vega-native"
 import { ProviderSettingsForm } from "@jackkkonggg/vega-native/provider-settings"
 import AsyncStorage from "@react-native-async-storage/async-storage"
-import { View } from "react-native"
+import { Platform, View } from "react-native"
 
 import { Authentication } from "./authentication"
 import { Dashboard } from "./dashboard"
@@ -15,12 +16,20 @@ export function BlockGalleryPage({
   slug: string
   example?: boolean
 }) {
+  const [wide, setWide] = useState(false)
   const entry = blocks.find((b) => b.slug === slug)
   if (!entry) return <Text>Block unavailable</Text>
   switch (entry.group) {
     case "Settings":
       return (
-        <View style={{ width: "100%", alignItems: "center", padding: 16 }}>
+        <View
+          onLayout={(e) => setWide(e.nativeEvent.layout.width >= 640)}
+          style={{
+            width: "100%",
+            alignItems: "center",
+            padding: Platform.OS === "macos" && wide ? 32 : 16,
+          }}
+        >
           <View style={{ width: "100%", maxWidth: 512 }}>
             <ProviderSettingsForm
               headingTestID={example ? "page-title" : undefined}

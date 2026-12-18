@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Pressable, View } from "react-native"
+import { Platform, Pressable, View } from "react-native"
 import Svg from "react-native-svg"
 
 import { macCursor, macFocusOutline, vegaFocusProps } from "../focus"
@@ -69,7 +69,13 @@ export function Chart({
     palette["chart-4"],
     palette["chart-5"],
   ]
+  const dateAxis =
+    Platform.OS === "macos" &&
+    variant === "interactive" &&
+    (kind === "bar" || kind === "line" || (kind === "area" && legend)) &&
+    /^\d{4}-\d{2}-\d{2}$/.test(data[0].label)
   const plot: PlotProps = {
+    dateAxis,
     kind,
     data,
     series,
@@ -110,7 +116,12 @@ export function Chart({
           icon: s.icon,
         }))
   return (
-    <View style={{ gap: 10 }}>
+    <View
+      style={{
+        gap: dateAxis ? 7 : 10,
+        paddingBottom: dateAxis && legend ? 5 : 0,
+      }}
+    >
       <ChartHover
         onHover={(point) => {
           if (!point.inside) inspect("idle")
@@ -183,17 +194,20 @@ export function Chart({
           style={{
             flexDirection: "row",
             justifyContent: "center",
-            gap: kind === "pie" ? 8 : 12,
+            gap: kind === "pie" ? 8 : dateAxis ? 16 : 12,
             flexWrap: "wrap",
           }}
         >
-          {legendItems.map((item) => (
+          {(dateAxis
+            ? legendItems.sort((a, b) => a.label.localeCompare(b.label))
+            : legendItems
+          ).map((item) => (
             <View
               key={item.label}
               style={{
                 flexDirection: "row",
                 alignItems: "center",
-                gap: 5,
+                gap: dateAxis ? 6 : 5,
                 ...(kind === "pie"
                   ? { flexBasis: "25%", justifyContent: "center" }
                   : {}),
@@ -209,7 +223,12 @@ export function Chart({
                   }}
                 />
               )}
-              <Text type="caption">{item.label}</Text>
+              <Text
+                type="caption"
+                style={dateAxis ? { lineHeight: 16 } : undefined}
+              >
+                {item.label}
+              </Text>
             </View>
           ))}
         </View>

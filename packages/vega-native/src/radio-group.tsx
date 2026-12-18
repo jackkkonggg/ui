@@ -1,4 +1,4 @@
-import React, { createContext, useLayoutEffect, useRef } from "react"
+import { createContext, useLayoutEffect, useRef } from "react"
 import { colors } from "@jackkkonggg/vega-tokens"
 import type {
   RadioGroupItemProps,
@@ -22,7 +22,7 @@ import {
 } from "./collection"
 import { useControllableState } from "./controllable"
 import { useDirection } from "./direction"
-import { useFieldControl } from "./field"
+import { useChoiceField } from "./field"
 import { focusControl, invalidBorder, invalidOutline } from "./focus"
 import { usePalette } from "./foundations"
 import { keyboardProps, rovingTabStop } from "./keys"
@@ -124,11 +124,16 @@ export function RadioGroupItem({
   const blocked = group.disabled || disabled
   useCollectionItem(group.registry, value, { value, disabled: blocked })
   const checked = group.value === value
-  const field = useFieldControl(id, {
-    disabled: blocked,
-    checked,
-    activate: () => group.select(value),
-  })
+  const field = useChoiceField(
+    id,
+    {
+      disabled: blocked,
+      checked,
+      activate: () => group.select(value),
+    },
+    ariaInvalid
+  )
+  const { focused, invalid, setFocus } = field
   return (
     <Action
       ref={(node) => {
@@ -143,6 +148,7 @@ export function RadioGroupItem({
       accessibilityState={{ checked }}
       focusable={!rovingTabStop || value === group.stop}
       disabled={blocked}
+      onFocusVisibleChange={setFocus}
       focusOnPress
       onPress={() => group.select(value)}
       style={{
@@ -151,22 +157,25 @@ export function RadioGroupItem({
         borderWidth: 0,
         paddingHorizontal: 0,
         paddingVertical: 0,
-        outlineWidth: ariaInvalid || field.invalid ? 0 : undefined,
+        borderRadius: 8,
+        backgroundColor: "transparent",
+        ...(field.hideOutline && {
+          outlineWidth: 0,
+        }),
       }}
     >
-      <RadioIndicator
-        checked={checked}
-        invalid={ariaInvalid || field.invalid}
-      />
+      <RadioIndicator focused={focused} checked={checked} invalid={invalid} />
     </Action>
   )
 }
 
 export function RadioIndicator({
+  focused = false,
   checked,
   invalid = false,
 }: {
   checked: boolean
+  focused?: boolean
   invalid?: boolean
 }) {
   const p = usePalette()
@@ -177,10 +186,13 @@ export function RadioIndicator({
         width: 16,
         height: 16,
         borderWidth: 1,
-        borderColor: tint.interpolate({
-          inputRange: [0, 1],
-          outputRange: [invalid ? invalidBorder(p) : p.input, p.primary],
-        }),
+        borderColor:
+          focused && !invalid
+            ? p.ring
+            : tint.interpolate({
+                inputRange: [0, 1],
+                outputRange: [invalid ? invalidBorder(p) : p.input, p.primary],
+              }),
         ...(invalid && invalidOutline(p)),
         backgroundColor: tint.interpolate({
           inputRange: [0, 1],

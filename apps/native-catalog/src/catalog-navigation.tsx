@@ -9,9 +9,11 @@ import {
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { Platform, ScrollView, View } from "react-native"
+import { radii } from "@jackkkonggg/vega-tokens"
+import { Platform, ScrollView, View, useWindowDimensions } from "react-native"
 
 import {
+  indexOf,
   gettingStarted,
   groupPages,
   library,
@@ -52,7 +54,19 @@ export function Directory({
     : page.section === "Components"
       ? [["", items] as const]
       : groupPages(items)
-  const columns = width >= 540 ? 3 : width >= 300 ? 2 : 1
+  const screen = useWindowDimensions().width
+  const spaced = mac && page.section === "Components" && !found
+  const [hover, setHover] = useState("")
+  const gap = screen >= 1280 ? 80 : screen >= 1024 ? 64 : 32
+  const columns = spaced
+    ? screen >= 768
+      ? 3
+      : 2
+    : width >= 540
+      ? 3
+      : width >= 300
+        ? 2
+        : 1
   return (
     <View
       onLayout={(event) => resize(event.nativeEvent.layout.width)}
@@ -65,24 +79,51 @@ export function Directory({
               {group}
             </Text>
           )}
-          <View style={{ flexDirection: "row", flexWrap: "wrap" }}>
+          <View
+            style={{
+              flexDirection: "row",
+              flexWrap: "wrap",
+              ...(spaced && {
+                columnGap: gap,
+                rowGap: screen >= 1024 ? 24 : 16,
+              }),
+            }}
+          >
             {entries.map((item) => (
               <View
                 key={item.section + item.slug}
                 style={{
-                  width:
-                    columns === 3 ? "33.333%" : columns === 2 ? "50%" : "100%",
+                  width: spaced
+                    ? Math.max(
+                        0,
+                        Math.floor((width - gap * (columns - 1)) / columns)
+                      )
+                    : columns === 3
+                      ? "33.333%"
+                      : columns === 2
+                        ? "50%"
+                        : "100%",
                   paddingRight: 5,
-                  marginVertical: 2,
+                  marginVertical: spaced ? 0 : 2,
                 }}
               >
                 <Action
+                  onHoverIn={() => setHover(item.slug)}
+                  onHoverOut={() => setHover("")}
                   style={{
-                    paddingHorizontal: 4,
-                    minHeight: Platform.OS === "macos" ? 34 : 44,
+                    paddingHorizontal: spaced ? 0 : 4,
+                    ...(spaced && {
+                      borderWidth: 0,
+                      backgroundColor: "transparent",
+                    }),
+                    minHeight: spaced ? 24 : mac ? 34 : 44,
+                    paddingVertical: mac ? 0 : 5,
                   }}
                   testID={
-                    "entry-" + item.section.toLowerCase() + "-" + item.slug
+                    (mac ? "directory-" : "entry-") +
+                    item.section.toLowerCase() +
+                    "-" +
+                    item.slug
                   }
                   accessibilityLabel={item.title}
                   onPress={() => open(item)}
@@ -93,11 +134,28 @@ export function Directory({
                     style={{
                       color: p.foreground,
                       fontWeight: "500",
+                      ...(spaced && {
+                        fontSize: 16,
+                        lineHeight: 24,
+                        textDecorationLine:
+                          hover === item.slug ? "underline" : "none",
+                      }),
                       flexShrink: 1,
                     }}
                   >
                     {item.title}
                   </Text>
+                  {mac && item.isNew && (
+                    <View
+                      accessibilityLabel="New"
+                      style={{
+                        width: 8,
+                        height: 8,
+                        borderRadius: 4,
+                        backgroundColor: "#2563eb",
+                      }}
+                    />
+                  )}
                 </Action>
               </View>
             ))}
@@ -118,13 +176,18 @@ export function Directory({
   )
 }
 
+const mac = Platform.OS === "macos"
+const docsLinks = gettingStarted.filter((item) => item.slug !== "colors")
+
 function SidebarItem({
+  ref,
   item,
   title = item.title,
   open,
   active,
   testID,
 }: {
+  ref?: React.Ref<View>
   item: Page
   title?: string
   open: (p: Page) => void
@@ -134,7 +197,11 @@ function SidebarItem({
   const p = usePalette()
   return (
     <Action
+      ref={ref}
       testID={testID}
+      hitSlop={mac ? { top: 3, bottom: 3 } : undefined}
+      highlightDuration={mac ? 0 : undefined}
+      focusOnPress={mac}
       accessibilityLabel={title}
       accessibilityState={{ selected: active }}
       active={active}
@@ -142,9 +209,14 @@ function SidebarItem({
       style={{
         alignSelf: "flex-start",
         maxWidth: "100%",
-        minHeight: Platform.OS === "macos" ? 32 : 44,
-        paddingHorizontal: 10,
+        minHeight: mac ? 30 : 44,
+        paddingHorizontal: mac ? 8 : 10,
         paddingVertical: 3,
+        ...(mac && {
+          borderRadius: radii.md,
+          borderColor: active ? p.accent : "transparent",
+          outlineColor: p["sidebar-ring"],
+        }),
       }}
     >
       <Text
@@ -152,7 +224,9 @@ function SidebarItem({
         numberOfLines={2}
         type="label"
         style={{
-          fontSize: 13,
+          ...(mac
+            ? { fontSize: 12.8, lineHeight: (12.8 * 10) / 7, top: -0.5 }
+            : { fontSize: 13 }),
           color: p.foreground,
         }}
       >
@@ -161,20 +235,40 @@ function SidebarItem({
     </Action>
   )
 }
-function GroupLabel({ children }: { children: string }) {
+function SidebarGroup({
+  title,
+  children,
+}: {
+  title: string
+  children: React.ReactNode
+}) {
   const p = usePalette()
   return (
-    <Text
-      type="label-strong"
-      style={{
-        fontSize: 13,
-        paddingHorizontal: 10,
-        marginBottom: 5,
-        color: p.foreground,
-      }}
-    >
-      {children}
-    </Text>
+    <View>
+      <View style={mac && { minHeight: 32, justifyContent: "center" }}>
+        <Text
+          type={mac ? "label" : "label-strong"}
+          style={
+            mac
+              ? {
+                  fontSize: 12,
+                  lineHeight: 16,
+                  paddingHorizontal: 8,
+                  color: p["muted-foreground"],
+                }
+              : {
+                  fontSize: 13,
+                  paddingHorizontal: 10,
+                  marginBottom: 5,
+                  color: p.foreground,
+                }
+          }
+        >
+          {title}
+        </Text>
+      </View>
+      <View style={{ gap: mac ? 2 : 0 }}>{children}</View>
+    </View>
   )
 }
 
@@ -191,10 +285,16 @@ export function Sidebar({
   const viewport = useRef(0),
     offset = useRef(0)
   const detail = page.slug !== "/"
-  const foundationDocs = page.section === "Foundations"
-  const groups = foundationDocs
+  const desktop = mac && !compact
+  const docs =
+    page.section === "Foundations" ||
+    (desktop && page.section === "Components" && detail)
+  const groups = docs
     ? ([
-        ["Getting Started", gettingStarted],
+        [
+          "Getting Started",
+          desktop && page.slug !== "colors" ? docsLinks : gettingStarted,
+        ],
         ["Components", library.Components],
       ] as const)
     : page.section === "Components"
@@ -235,15 +335,17 @@ export function Sidebar({
       }}
       keyboardShouldPersistTaps="handled"
       contentContainerStyle={{
-        paddingHorizontal: compact ? 14 : 24,
-        paddingTop: 20,
+        paddingHorizontal: compact ? 14 : 26,
         paddingBottom: 26,
       }}
     >
-      <View ref={bounds} collapsable={false} style={{ gap: 22 }}>
+      <View
+        ref={bounds}
+        collapsable={false}
+        style={{ paddingTop: desktop ? 46 : 20, gap: mac ? 24 : 22 }}
+      >
         {compact && (
-          <View>
-            <GroupLabel>Browse</GroupLabel>
+          <SidebarGroup title="Browse">
             {sections.map((section) => (
               <SidebarItem
                 key={section}
@@ -253,11 +355,10 @@ export function Sidebar({
                 open={open}
               />
             ))}
-          </View>
+          </SidebarGroup>
         )}
-        {(compact || !foundationDocs) && (
-          <View>
-            <GroupLabel>Quick access</GroupLabel>
+        {(compact || !docs) && (
+          <SidebarGroup title="Quick access">
             {shortcuts.map((item) => (
               <SidebarItem
                 key={item.slug}
@@ -269,44 +370,32 @@ export function Sidebar({
                 open={open}
               />
             ))}
-          </View>
+          </SidebarGroup>
         )}
         {groups.map(([title, items]) => (
-          <View key={title}>
-            <GroupLabel>{title}</GroupLabel>
+          <SidebarGroup key={title} title={title}>
             {items.map((item) => {
               const active =
                 item.slug === page.slug && page.section === item.section
               return (
-                <View
+                <SidebarItem
                   key={item.section + item.slug}
-                  collapsable={!active}
                   ref={active ? activeRow : undefined}
-                >
-                  <SidebarItem
-                    item={item}
-                    title={
-                      title === "Getting Started" && item.slug === "overview"
-                        ? "Overview"
-                        : title === "Getting Started" && item.slug === "form"
-                          ? "Forms"
-                          : item.title
-                    }
-                    active={active}
-                    open={open}
-                    testID={
-                      title === "Getting Started" && item.slug === "form"
-                        ? "sidebar-foundations-forms"
-                        : "sidebar-" +
-                          item.section.toLowerCase() +
-                          "-" +
-                          item.slug
-                    }
-                  />
-                </View>
+                  item={item}
+                  title={
+                    title === "Getting Started" && item.slug === "overview"
+                      ? "Overview"
+                      : item.title
+                  }
+                  active={active}
+                  open={open}
+                  testID={
+                    "sidebar-" + item.section.toLowerCase() + "-" + item.slug
+                  }
+                />
               )
             })}
-          </View>
+          </SidebarGroup>
         ))}
       </View>
     </ScrollFadeView>
@@ -316,16 +405,26 @@ export function Sidebar({
 export function SectionArrows({
   page,
   open,
+  labels = false,
 }: {
+  labels?: boolean
   page: Page
   open: (p: Page) => void
 }) {
   const items =
-      page.section === "Foundations" ? gettingStarted : library[page.section],
-    index = items.findIndex((item) => item.slug === page.slug),
+      mac && (page.section === "Foundations" || page.section === "Components")
+        ? [...docsLinks, indexOf("Components"), ...library.Components]
+        : page.section === "Foundations"
+          ? gettingStarted
+          : library[page.section],
+    index = items.findIndex(
+      (item) => item.slug === page.slug && item.section === page.section
+    ),
     p = usePalette()
   return (
-    <View style={{ flexDirection: "row", gap: 8 }}>
+    <View
+      style={{ flexDirection: "row", gap: 8, ...(labels && { marginTop: 40 }) }}
+    >
       {([-1, 1] as const).map((dir) => {
         const target = items[index + dir],
           name = dir < 0 ? "Previous" : "Next"
@@ -333,20 +432,24 @@ export function SectionArrows({
         return (
           <Action
             key={dir}
-            testID={"page-" + name.toLowerCase()}
+            testID={(labels ? "bottom-" : "page-") + name.toLowerCase()}
+            restingBackgroundColor={p.secondary}
+            highlightDuration={150}
             accessibilityLabel={name + ": " + target.title}
             onPress={() => open(target)}
             style={{
-              width: 28,
+              width: labels ? undefined : 28,
+              marginLeft: labels && dir > 0 ? "auto" : undefined,
               minHeight: 28,
               paddingVertical: 0,
               borderColor: p.input,
-              paddingHorizontal: 0,
+              paddingHorizontal: labels ? 10 : 0,
               justifyContent: "center",
-              backgroundColor: p.secondary,
             }}
           >
+            {labels && dir > 0 && <Text type="label">{target.title}</Text>}
             <Glyph name={dir < 0 ? "ArrowLeft" : "ArrowRight"} size={15} />
+            {labels && dir < 0 && <Text type="label">{target.title}</Text>}
           </Action>
         )
       })}

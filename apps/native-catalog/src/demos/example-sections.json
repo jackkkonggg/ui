@@ -1,6 +1,7 @@
 {
   "accordion": [
     {
+      "id": "accordion-basic-0",
       "name": "accordion-basic",
       "title": "Basic",
       "prose": "A basic accordion that shows one item at a time. The first item is open by default.",
@@ -9,6 +10,7 @@
       "hideCode": false
     },
     {
+      "id": "accordion-multiple-1",
       "name": "accordion-multiple",
       "title": "Multiple",
       "prose": "Use the `multiple` prop to allow multiple items to be open at the same time.",
@@ -17,6 +19,7 @@
       "hideCode": false
     },
     {
+      "id": "accordion-disabled-2",
       "name": "accordion-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop on `AccordionItem` to disable individual items.",
@@ -25,6 +28,7 @@
       "hideCode": false
     },
     {
+      "id": "accordion-borders-3",
       "name": "accordion-borders",
       "title": "Borders",
       "prose": "Add `border` to the `Accordion` and `border-b last:border-b-0` to the `AccordionItem` to add borders to the items.",
@@ -33,6 +37,7 @@
       "hideCode": false
     },
     {
+      "id": "accordion-card-4",
       "name": "accordion-card",
       "title": "Card",
       "prose": "Wrap the `Accordion` in a `Card` component.",
@@ -43,6 +48,7 @@
   ],
   "alert-dialog": [
     {
+      "id": "alert-dialog-basic-0",
       "name": "alert-dialog-basic",
       "title": "Basic",
       "prose": "A basic alert dialog with a title, description, and cancel and continue buttons.",
@@ -51,6 +57,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-dialog-small-1",
       "name": "alert-dialog-small",
       "title": "Small",
       "prose": "Use the `size=\"sm\"` prop to make the alert dialog smaller.",
@@ -59,6 +66,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-dialog-media-2",
       "name": "alert-dialog-media",
       "title": "Media",
       "prose": "Use the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.",
@@ -67,6 +75,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-dialog-small-media-3",
       "name": "alert-dialog-small-media",
       "title": "Small with Media",
       "prose": "Use the `size=\"sm\"` prop to make the alert dialog smaller and the `AlertDialogMedia` component to add a media element such as an icon or image to the alert dialog.",
@@ -75,6 +84,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-dialog-destructive-4",
       "name": "alert-dialog-destructive",
       "title": "Destructive",
       "prose": "Use the `AlertDialogAction` component to add a destructive action button to the alert dialog.",
@@ -85,6 +95,7 @@
   ],
   "alert": [
     {
+      "id": "alert-basic-0",
       "name": "alert-basic",
       "title": "Basic",
       "prose": "A basic alert with an icon, title and description.",
@@ -93,6 +104,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-destructive-1",
       "name": "alert-destructive",
       "title": "Destructive",
       "prose": "Use `variant=\"destructive\"` to create a destructive alert.",
@@ -101,6 +113,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-action-2",
       "name": "alert-action",
       "title": "Action",
       "prose": "Use `AlertAction` to add a button or other action element to the alert.",
@@ -109,6 +122,7 @@
       "hideCode": false
     },
     {
+      "id": "alert-colors-3",
       "name": "alert-colors",
       "title": "Custom Colors",
       "prose": "You can customize the alert colors by adding custom classes such as `bg-amber-50 dark:bg-amber-950` to the `Alert` component.",
@@ -119,6 +133,7 @@
   ],
   "aspect-ratio": [
     {
+      "id": "aspect-ratio-square-0",
       "name": "aspect-ratio-square",
       "title": "Square",
       "prose": "A square aspect ratio component using the `ratio={1 / 1}` prop. This is useful for displaying images in a square format.",
@@ -127,6 +142,7 @@
       "hideCode": false
     },
     {
+      "id": "aspect-ratio-portrait-1",
       "name": "aspect-ratio-portrait",
       "title": "Portrait",
       "prose": "A portrait aspect ratio component using the `ratio={9 / 16}` prop. This is useful for displaying images in a portrait format.",
@@ -137,6 +153,7 @@
   ],
   "attachment": [
     {
+      "id": "attachment-image-0",
       "name": "attachment-image",
       "title": "Image",
       "prose": "Set `variant=\"image\"` on `AttachmentMedia` and render an `<img>` inside it. Use `orientation=\"vertical\"` to stack the media above the content.",
@@ -145,6 +162,7 @@
       "hideCode": false
     },
     {
+      "id": "attachment-states-1",
       "name": "attachment-states",
       "title": "States",
       "prose": "Set `state` to reflect the upload lifecycle. `uploading` and `processing` shimmer the title, and `error` switches to a destructive treatment.",
@@ -153,6 +171,7 @@
       "hideCode": false
     },
     {
+      "id": "attachment-sizes-2",
       "name": "attachment-sizes",
       "title": "Sizes",
       "prose": "Use `size` to switch between `default`, `sm`, and `xs`.",
@@ -161,6 +180,7 @@
       "hideCode": false
     },
     {
+      "id": "attachment-group-3",
       "name": "attachment-group",
       "title": "Group",
       "prose": "Wrap attachments in `AttachmentGroup` to lay them out in a horizontally scrollable, snapping row with an edge fade.",
@@ -169,6 +189,7 @@
       "hideCode": false
     },
     {
+      "id": "attachment-trigger-4",
       "name": "attachment-trigger",
       "title": "Trigger",
       "prose": "Add an `AttachmentTrigger` to make the whole card open a link or dialog. It fills the card behind the actions, so the actions stay clickable.",
@@ -179,6 +200,7 @@
   ],
   "avatar": [
     {
+      "id": "avatar-basic-0",
       "name": "avatar-basic",
       "title": "Basic",
       "prose": "A basic avatar component with an image and a fallback.",
@@ -187,6 +209,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-badge-1",
       "name": "avatar-badge",
       "title": "Badge",
       "prose": "Use the `AvatarBadge` component to add a badge to the avatar. The badge is positioned at the bottom right of the avatar.",
@@ -195,6 +218,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-badge-icon-2",
       "name": "avatar-badge-icon",
       "title": "Badge with Icon",
       "prose": "You can also use an icon inside `<AvatarBadge>`.",
@@ -203,6 +227,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-group-3",
       "name": "avatar-group",
       "title": "Avatar Group",
       "prose": "Use the `AvatarGroup` component to add a group of avatars.",
@@ -211,6 +236,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-group-count-4",
       "name": "avatar-group-count",
       "title": "Avatar Group Count",
       "prose": "Use `<AvatarGroupCount>` to add a count to the group.",
@@ -219,6 +245,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-group-count-icon-5",
       "name": "avatar-group-count-icon",
       "title": "Avatar Group with Icon",
       "prose": "You can also use an icon inside `<AvatarGroupCount>`.",
@@ -227,6 +254,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-size-6",
       "name": "avatar-size",
       "title": "Sizes",
       "prose": "Use the `size` prop to change the size of the avatar.",
@@ -235,6 +263,7 @@
       "hideCode": false
     },
     {
+      "id": "avatar-dropdown-7",
       "name": "avatar-dropdown",
       "title": "Dropdown",
       "prose": "You can use the `Avatar` component as a trigger for a dropdown menu.",
@@ -245,6 +274,7 @@
   ],
   "badge": [
     {
+      "id": "badge-variants-0",
       "name": "badge-variants",
       "title": "Variants",
       "prose": "Use the `variant` prop to change the variant of the badge.",
@@ -253,6 +283,7 @@
       "hideCode": false
     },
     {
+      "id": "badge-icon-1",
       "name": "badge-icon",
       "title": "With Icon",
       "prose": "You can render an icon inside the badge. Use `data-icon=\"inline-start\"` to render the icon on the left and `data-icon=\"inline-end\"` to render the icon on the right.",
@@ -261,6 +292,7 @@
       "hideCode": false
     },
     {
+      "id": "badge-spinner-2",
       "name": "badge-spinner",
       "title": "With Spinner",
       "prose": "You can render a spinner inside the badge. Remember to add the `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` prop to the spinner.",
@@ -269,6 +301,7 @@
       "hideCode": false
     },
     {
+      "id": "badge-link-3",
       "name": "badge-link",
       "title": "Link",
       "prose": "Use the `render` prop to render a link as a badge.",
@@ -277,6 +310,7 @@
       "hideCode": false
     },
     {
+      "id": "badge-colors-4",
       "name": "badge-colors",
       "title": "Custom Colors",
       "prose": "You can customize the colors of a badge by adding custom classes such as `bg-green-50 dark:bg-green-800` to the `Badge` component.",
@@ -287,6 +321,7 @@
   ],
   "breadcrumb": [
     {
+      "id": "breadcrumb-basic-0",
       "name": "breadcrumb-basic",
       "title": "Basic",
       "prose": "A basic breadcrumb with a home link and a components link.",
@@ -295,6 +330,7 @@
       "hideCode": false
     },
     {
+      "id": "breadcrumb-separator-1",
       "name": "breadcrumb-separator",
       "title": "Custom separator",
       "prose": "Use a custom component as `children` for `<BreadcrumbSeparator />` to create a custom separator.",
@@ -303,6 +339,7 @@
       "hideCode": false
     },
     {
+      "id": "breadcrumb-dropdown-2",
       "name": "breadcrumb-dropdown",
       "title": "Dropdown",
       "prose": "You can compose `<BreadcrumbItem />` with a `<DropdownMenu />` to create a dropdown in the breadcrumb.",
@@ -311,6 +348,7 @@
       "hideCode": false
     },
     {
+      "id": "breadcrumb-ellipsis-3",
       "name": "breadcrumb-ellipsis",
       "title": "Collapsed",
       "prose": "We provide a `<BreadcrumbEllipsis />` component to show a collapsed state when the breadcrumb is too long.",
@@ -319,6 +357,7 @@
       "hideCode": false
     },
     {
+      "id": "breadcrumb-link-4",
       "name": "breadcrumb-link",
       "title": "Link component",
       "prose": "To use a custom link component from your routing library, you can use the `render` prop on `<BreadcrumbLink />`.",
@@ -329,6 +368,7 @@
   ],
   "bubble": [
     {
+      "id": "bubble-variants-0",
       "name": "bubble-variants",
       "title": "Variants",
       "prose": "Use `variant` to change the visual treatment of the bubble.",
@@ -337,6 +377,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-alignment-1",
       "name": "bubble-alignment",
       "title": "Alignment",
       "prose": "Use `align` on `Bubble` to align the bubble to the start or end of the conversation.",
@@ -345,6 +386,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-group-demo-2",
       "name": "bubble-group-demo",
       "title": "Bubble Group",
       "prose": "",
@@ -353,6 +395,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-link-button-3",
       "name": "bubble-link-button",
       "title": "Links and Buttons",
       "prose": "You can turn a bubble into a link or button by using the `render` prop on `BubbleContent`.",
@@ -361,6 +404,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-reactions-4",
       "name": "bubble-reactions",
       "title": "Reactions",
       "prose": "Use `BubbleReactions` for bubble reactions. You can use it to display reactions or quick action buttons. Use `side` and `align` to position the row — `side=\"top\"` anchors it to the upper edge. Reactions overlap the bubble edge, so leave vertical space between rows — the examples below use a larger `gap` for this reason.",
@@ -369,6 +413,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-collapsible-5",
       "name": "bubble-collapsible",
       "title": "Show More / Collapsible",
       "prose": "Long bubble content can be composed with `Collapsible` to allow for a show more or show less interaction. Use the `CollapsibleTrigger` component to trigger the collapsible content.",
@@ -377,6 +422,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-tooltip-6",
       "name": "bubble-tooltip",
       "title": "Tooltip",
       "prose": "Wrap a bubble in a `Tooltip` to reveal metadata on hover, such as when a message was read.",
@@ -385,6 +431,7 @@
       "hideCode": false
     },
     {
+      "id": "bubble-popover-7",
       "name": "bubble-popover",
       "title": "Popover",
       "prose": "Pair a bubble with a `Popover` to surface more information on demand, such as the full error message for a failed action.",
@@ -395,6 +442,7 @@
   ],
   "button-group": [
     {
+      "id": "button-group-orientation-0",
       "name": "button-group-orientation",
       "title": "Orientation",
       "prose": "Set the `orientation` prop to change the button group layout.",
@@ -403,6 +451,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-size-1",
       "name": "button-group-size",
       "title": "Size",
       "prose": "Control the size of buttons using the `size` prop on individual buttons.",
@@ -411,6 +460,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-nested-2",
       "name": "button-group-nested",
       "title": "Nested",
       "prose": "Nest `<ButtonGroup>` components to create button groups with spacing.",
@@ -419,6 +469,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-separator-3",
       "name": "button-group-separator",
       "title": "Separator",
       "prose": "The `ButtonGroupSeparator` component visually divides buttons within a group.\n Buttons with variant `outline` do not need a separator since they have a border. For other variants, a separator is recommended to improve the visual hierarchy.",
@@ -427,6 +478,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-split-4",
       "name": "button-group-split",
       "title": "Split",
       "prose": "Create a split button group by adding two buttons separated by a `ButtonGroupSeparator`.",
@@ -435,6 +487,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-input-5",
       "name": "button-group-input",
       "title": "Input",
       "prose": "Wrap an `Input` component with buttons.",
@@ -443,6 +496,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-input-group-6",
       "name": "button-group-input-group",
       "title": "Input Group",
       "prose": "Wrap an `InputGroup` component to create complex input layouts.",
@@ -451,6 +505,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-dropdown-7",
       "name": "button-group-dropdown",
       "title": "Dropdown Menu",
       "prose": "Create a split button group with a `DropdownMenu` component.",
@@ -459,6 +514,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-select-8",
       "name": "button-group-select",
       "title": "Select",
       "prose": "Pair with a `Select` component.",
@@ -467,6 +523,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-popover-9",
       "name": "button-group-popover",
       "title": "Popover",
       "prose": "Use with a `Popover` component.",
@@ -477,6 +534,7 @@
   ],
   "button": [
     {
+      "id": "button-size-0",
       "name": "button-size",
       "title": "Size",
       "prose": "Use the `size` prop to change the size of the button.",
@@ -485,6 +543,7 @@
       "hideCode": false
     },
     {
+      "id": "button-default-1",
       "name": "button-default",
       "title": "Default",
       "prose": "",
@@ -493,6 +552,7 @@
       "hideCode": false
     },
     {
+      "id": "button-outline-2",
       "name": "button-outline",
       "title": "Outline",
       "prose": "",
@@ -501,6 +561,7 @@
       "hideCode": false
     },
     {
+      "id": "button-secondary-3",
       "name": "button-secondary",
       "title": "Secondary",
       "prose": "",
@@ -509,6 +570,7 @@
       "hideCode": false
     },
     {
+      "id": "button-ghost-4",
       "name": "button-ghost",
       "title": "Ghost",
       "prose": "",
@@ -517,6 +579,7 @@
       "hideCode": false
     },
     {
+      "id": "button-destructive-5",
       "name": "button-destructive",
       "title": "Destructive",
       "prose": "",
@@ -525,6 +588,7 @@
       "hideCode": false
     },
     {
+      "id": "button-link-6",
       "name": "button-link",
       "title": "Link",
       "prose": "",
@@ -533,6 +597,7 @@
       "hideCode": false
     },
     {
+      "id": "button-icon-7",
       "name": "button-icon",
       "title": "Icon",
       "prose": "",
@@ -541,6 +606,7 @@
       "hideCode": false
     },
     {
+      "id": "button-with-icon-8",
       "name": "button-with-icon",
       "title": "With Icon",
       "prose": "Remember to add the `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` attribute to the icon for the correct spacing.",
@@ -549,6 +615,7 @@
       "hideCode": false
     },
     {
+      "id": "button-rounded-9",
       "name": "button-rounded",
       "title": "Rounded",
       "prose": "Use the `rounded-full` class to make the button rounded.",
@@ -557,6 +624,7 @@
       "hideCode": false
     },
     {
+      "id": "button-spinner-10",
       "name": "button-spinner",
       "title": "Spinner",
       "prose": "Render a `<Spinner />` component inside the button to show a loading state. Remember to add the `data-icon=\"inline-start\"` or `data-icon=\"inline-end\"` attribute to the spinner for the correct spacing.",
@@ -565,6 +633,7 @@
       "hideCode": false
     },
     {
+      "id": "button-group-demo-11",
       "name": "button-group-demo",
       "title": "Button Group",
       "prose": "To create a button group, use the `ButtonGroup` component. See the Button Group documentation for more details.",
@@ -573,6 +642,7 @@
       "hideCode": false
     },
     {
+      "id": "button-render-12",
       "name": "button-render",
       "title": "As Link",
       "prose": "You can use the `buttonVariants` helper to make a link look like a button.\n **Do not use `<Button render={<a />} nativeButton={false} />` for links.** The ui-sdk `Button` component always applies `role=\"button\"`, which overrides the semantic link role on `<a>` elements. Use `buttonVariants` with a plain `<a>` tag instead.",
@@ -583,6 +653,7 @@
   ],
   "calendar": [
     {
+      "id": "calendar-basic-0",
       "name": "calendar-basic",
       "title": "Basic",
       "prose": "",
@@ -591,6 +662,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-caption-1",
       "name": "calendar-caption",
       "title": "Month and year selectors",
       "prose": "Use `captionLayout=\"dropdown\"` to select a month and year from the heading.",
@@ -599,6 +671,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-range-2",
       "name": "calendar-range",
       "title": "Range selection",
       "prose": "",
@@ -607,6 +680,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-presets-3",
       "name": "calendar-presets",
       "title": "Presets",
       "prose": "",
@@ -615,6 +689,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-time-4",
       "name": "calendar-time",
       "title": "Date and time",
       "prose": "",
@@ -623,6 +698,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-booked-dates-5",
       "name": "calendar-booked-dates",
       "title": "Booked dates",
       "prose": "",
@@ -631,6 +707,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-custom-days-6",
       "name": "calendar-custom-days",
       "title": "Custom cells",
       "prose": "",
@@ -639,6 +716,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-week-numbers-7",
       "name": "calendar-week-numbers",
       "title": "Week numbers",
       "prose": "",
@@ -647,6 +725,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-hijri-8",
       "name": "calendar-hijri",
       "title": "Persian calendar",
       "prose": "",
@@ -655,6 +734,7 @@
       "hideCode": false
     },
     {
+      "id": "calendar-rtl-9",
       "name": "calendar-rtl",
       "title": "Right-to-left layout",
       "prose": "",
@@ -665,6 +745,7 @@
   ],
   "card": [
     {
+      "id": "card-small-0",
       "name": "card-small",
       "title": "Size",
       "prose": "Use the `size=\"sm\"` prop to set the size of the card to small. The small size variant uses smaller spacing.",
@@ -673,6 +754,7 @@
       "hideCode": false
     },
     {
+      "id": "card-spacing-1",
       "name": "card-spacing",
       "title": "Spacing",
       "prose": "In addition to the `size` prop, you can use the `--card-spacing` CSS variable to control the spacing between sections and the inset of card parts.",
@@ -681,6 +763,7 @@
       "hideCode": false
     },
     {
+      "id": "card-edge-to-edge-2",
       "name": "card-edge-to-edge",
       "title": "Spacing",
       "prose": "",
@@ -689,6 +772,7 @@
       "hideCode": false
     },
     {
+      "id": "card-image-3",
       "name": "card-image",
       "title": "Image",
       "prose": "Add an image before the card header to create a card with an image.",
@@ -699,6 +783,7 @@
   ],
   "carousel": [
     {
+      "id": "carousel-size-0",
       "name": "carousel-size",
       "title": "Sizes",
       "prose": "To set the size of the items, you can use the `basis` utility class on the `<CarouselItem />`.",
@@ -707,6 +792,7 @@
       "hideCode": false
     },
     {
+      "id": "carousel-spacing-1",
       "name": "carousel-spacing",
       "title": "Spacing",
       "prose": "With the default start alignment, put the gap after each slide. Use `pe-4` on `CarouselItem` and `-me-4` on `CarouselContent` to keep the first item flush in both reading directions. For a vertical carousel, use `pb-4` and `-mb-4`.",
@@ -715,6 +801,7 @@
       "hideCode": false
     },
     {
+      "id": "carousel-orientation-2",
       "name": "carousel-orientation",
       "title": "Orientation",
       "prose": "Use the `orientation` prop to set the orientation of the carousel.",
@@ -723,6 +810,7 @@
       "hideCode": false
     },
     {
+      "id": "carousel-api-3",
       "name": "carousel-api",
       "title": "Controlled page",
       "prose": "",
@@ -731,6 +819,7 @@
       "hideCode": false
     },
     {
+      "id": "carousel-plugin-4",
       "name": "carousel-plugin",
       "title": "Autoplay",
       "prose": "Set `defaultPlaying` to start rotation and `interval` to set the delay in milliseconds. Put a `CarouselPlayToggle` before the slides so keyboard users can control rotation. Hover pauses it, keyboard navigation stops it, and visitors who prefer reduced motion can start it manually.",
@@ -741,6 +830,7 @@
   ],
   "chart": [
     {
+      "id": "chart-example-0",
       "name": "chart-example",
       "title": "Your First Chart",
       "prose": "",
@@ -749,6 +839,7 @@
       "hideCode": false
     },
     {
+      "id": "chart-example-grid-1",
       "name": "chart-example-grid",
       "title": "Add a Grid",
       "prose": "",
@@ -757,6 +848,7 @@
       "hideCode": false
     },
     {
+      "id": "chart-example-axis-2",
       "name": "chart-example-axis",
       "title": "Add an Axis",
       "prose": "",
@@ -765,6 +857,7 @@
       "hideCode": false
     },
     {
+      "id": "chart-example-tooltip-3",
       "name": "chart-example-tooltip",
       "title": "Add Tooltip",
       "prose": "",
@@ -773,6 +866,7 @@
       "hideCode": false
     },
     {
+      "id": "chart-example-legend-4",
       "name": "chart-example-legend",
       "title": "Add Legend",
       "prose": "",
@@ -781,6 +875,7 @@
       "hideCode": false
     },
     {
+      "id": "chart-tooltip-5",
       "name": "chart-tooltip",
       "title": "Tooltip",
       "prose": "A chart tooltip contains a label, name, indicator and value. You can use a combination of these to customize your tooltip.",
@@ -791,6 +886,7 @@
   ],
   "checkbox": [
     {
+      "id": "checkbox-invalid-0",
       "name": "checkbox-invalid",
       "title": "Invalid State",
       "prose": "Set `aria-invalid` on the checkbox and `data-invalid` on the field wrapper to show the invalid styles.",
@@ -799,6 +895,7 @@
       "hideCode": false
     },
     {
+      "id": "checkbox-basic-1",
       "name": "checkbox-basic",
       "title": "Basic",
       "prose": "Pair the checkbox with `Field` and `FieldLabel` for proper layout and labeling.",
@@ -807,6 +904,7 @@
       "hideCode": false
     },
     {
+      "id": "checkbox-description-2",
       "name": "checkbox-description",
       "title": "Description",
       "prose": "Use `FieldContent` and `FieldDescription` for helper text.",
@@ -815,6 +913,7 @@
       "hideCode": false
     },
     {
+      "id": "checkbox-disabled-3",
       "name": "checkbox-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop to prevent interaction and add the `data-disabled` attribute to the `<Field>` component for disabled styles.",
@@ -823,6 +922,7 @@
       "hideCode": false
     },
     {
+      "id": "checkbox-group-4",
       "name": "checkbox-group",
       "title": "Group",
       "prose": "Use multiple fields to create a checkbox list.",
@@ -831,6 +931,7 @@
       "hideCode": false
     },
     {
+      "id": "checkbox-table-5",
       "name": "checkbox-table",
       "title": "Table",
       "prose": "",
@@ -841,6 +942,7 @@
   ],
   "code-block": [
     {
+      "id": "code-block-basic-0",
       "name": "code-block-basic",
       "title": "Basic",
       "prose": "Pass a string to `CodeBlockContent`. It renders as one text node, so it stays cheap while output streams.",
@@ -849,6 +951,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-header-1",
       "name": "code-block-header",
       "title": "Header",
       "prose": "`CodeBlockHeader` holds a `CodeBlockTitle` and `CodeBlockActions`. `CodeBlockCopyButton` copies its `value`.",
@@ -857,6 +960,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-actions-2",
       "name": "code-block-actions",
       "title": "Actions",
       "prose": "`CodeBlockActions` holds any number of buttons. For a wrap toggle, keep the state yourself and pass it to `wrap`.",
@@ -865,6 +969,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-floating-actions-3",
       "name": "code-block-floating-actions",
       "title": "Floating Actions",
       "prose": "Without a header, put `CodeBlockActions` directly inside `CodeBlock`. The actions float at the top end and stay hidden until the block is hovered or focused. They always show on touch screens.",
@@ -873,6 +978,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-line-numbers-4",
       "name": "code-block-line-numbers",
       "title": "Line Numbers",
       "prose": "Add `lineNumbers` to `CodeBlockContent`. A string child is split into lines, and the numbers are not copied with a selection.",
@@ -881,6 +987,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-start-line-5",
       "name": "code-block-start-line",
       "title": "Start Line",
       "prose": "Set `startLine` to number lines from a given line, for a snippet from the middle of a file. The gutter grows to fit the widest number.",
@@ -889,6 +996,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-wrap-6",
       "name": "code-block-wrap",
       "title": "Wrap",
       "prose": "Long lines scroll by default. Add `wrap` to wrap them, which suits tool output and error messages. To let the reader toggle it, see Actions.",
@@ -897,6 +1005,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-highlighted-lines-7",
       "name": "code-block-highlighted-lines",
       "title": "Highlighted Lines",
       "prose": "Render each line as a `CodeBlockLine` and set `variant=\"highlighted\"` on the lines to call out.",
@@ -905,6 +1014,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-diff-8",
       "name": "code-block-diff",
       "title": "Diff",
       "prose": "Set `variant=\"added\"` or `variant=\"removed\"` on a `CodeBlockLine`. Each one adds a `+` or `−` marker.",
@@ -913,6 +1023,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-height-9",
       "name": "code-block-height",
       "title": "Height",
       "prose": "Cap the height with a `max-h-*` class on `CodeBlockContent`. The content scrolls inside the block.",
@@ -921,6 +1032,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-show-more-10",
       "name": "code-block-show-more",
       "title": "Show More",
       "prose": "`CodeBlockFooter` is a slot below the content. For Show More, cap the content while it is collapsed and put a ghost `xs` `Button` in the footer.",
@@ -929,6 +1041,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-show-more-scroll-11",
       "name": "code-block-show-more-scroll",
       "title": "Max Height",
       "prose": "To keep a long block from taking over the page, raise the cap instead of removing it. The expanded content scrolls, and the edges fade as you scroll.",
@@ -937,6 +1050,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-size-12",
       "name": "code-block-size",
       "title": "Size",
       "prose": "Use `size=\"sm\"` for tool and Trace output. It has tighter padding and `text-xs` text.",
@@ -945,6 +1059,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-destructive-13",
       "name": "code-block-destructive",
       "title": "Destructive",
       "prose": "Use `variant=\"destructive\"` for errors and failed output.",
@@ -953,6 +1068,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-trace-14",
       "name": "code-block-trace",
       "title": "Trace",
       "prose": "Put a `CodeBlock` with `size=\"sm\"` in `TraceCollapsibleContent` for tool and terminal output. Add `wrap` and a `max-h-64` class to `CodeBlockContent` so long output wraps and scrolls inside the trace. The block sets its own text color, so `TraceCollapsibleContent` does not mute it.",
@@ -961,6 +1077,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-tabs-15",
       "name": "code-block-tabs",
       "title": "Tabs",
       "prose": "Show several files with Tabs, one `CodeBlock` in each `TabsContent`.",
@@ -969,6 +1086,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-chat-16",
       "name": "code-block-chat",
       "title": "Message",
       "prose": "Put a `CodeBlock` between paragraphs inside a Message.",
@@ -977,6 +1095,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-typeset-17",
       "name": "code-block-typeset",
       "title": "Typeset",
       "prose": "A `CodeBlock` inside a `typeset` container keeps its own styles and gets the same space above as a paragraph.",
@@ -985,6 +1104,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-highlighting-18",
       "name": "code-block-highlighting",
       "title": "Syntax Highlighting",
       "prose": "`useHighlightedCode` highlights with Shiki and returns one React node per line for `CodeBlockLine`.",
@@ -993,6 +1113,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-languages-19",
       "name": "code-block-languages",
       "title": "Languages",
       "prose": "Each language loads the first time it is used. Edit the list in `lib/highlighter.tsx`. A language that is not in the list renders as plain text.",
@@ -1001,6 +1122,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-ansi-20",
       "name": "code-block-ansi",
       "title": "Terminal Output",
       "prose": "Pass `\"ansi\"` as the language to render the colors in terminal output. Without it, escape codes show as text.",
@@ -1009,6 +1131,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-streaming-21",
       "name": "code-block-streaming",
       "title": "Streaming",
       "prose": "While the code streams, the hook tokenizes only the new lines, starting where the last line left off. Lines that did not change keep the same nodes, so React skips them.",
@@ -1017,6 +1140,7 @@
       "hideCode": false
     },
     {
+      "id": "code-block-markdown-22",
       "name": "code-block-markdown",
       "title": "Markdown",
       "prose": "Render the message with Streamdown and route fenced code to a `CodeBlock` with `components.code`. Streamdown sets `data-block` on fenced code only, so inline code stays inline.",
@@ -1027,6 +1151,7 @@
   ],
   "collapsible": [
     {
+      "id": "collapsible-basic-0",
       "name": "collapsible-basic",
       "title": "Basic",
       "prose": "",
@@ -1035,6 +1160,7 @@
       "hideCode": false
     },
     {
+      "id": "collapsible-settings-1",
       "name": "collapsible-settings",
       "title": "Settings Panel",
       "prose": "Use a trigger button to reveal additional settings.",
@@ -1043,6 +1169,7 @@
       "hideCode": false
     },
     {
+      "id": "collapsible-file-tree-2",
       "name": "collapsible-file-tree",
       "title": "File Tree",
       "prose": "Use nested collapsibles to build a file tree. In a conversation, this is the File Tree pattern.",
@@ -1053,6 +1180,7 @@
   ],
   "combobox": [
     {
+      "id": "combobox-basic-0",
       "name": "combobox-basic",
       "title": "Basic",
       "prose": "A simple combobox with a list of frameworks.",
@@ -1061,6 +1189,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-multiple-1",
       "name": "combobox-multiple",
       "title": "Multiple",
       "prose": "A combobox with multiple selection using `multiple` and `ComboboxChips`.",
@@ -1069,6 +1198,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-clear-2",
       "name": "combobox-clear",
       "title": "Clear Button",
       "prose": "Use the `showClear` prop to show a clear button.",
@@ -1077,6 +1207,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-groups-3",
       "name": "combobox-groups",
       "title": "Groups",
       "prose": "Use `ComboboxGroup` and `ComboboxSeparator` to group items.",
@@ -1085,6 +1216,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-custom-4",
       "name": "combobox-custom",
       "title": "Custom Items",
       "prose": "You can render a custom component inside `ComboboxItem`.",
@@ -1093,6 +1225,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-invalid-5",
       "name": "combobox-invalid",
       "title": "Invalid",
       "prose": "Use the `aria-invalid` prop to make the combobox invalid.",
@@ -1101,6 +1234,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-disabled-6",
       "name": "combobox-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop to disable the combobox.",
@@ -1109,6 +1243,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-auto-highlight-7",
       "name": "combobox-auto-highlight",
       "title": "Auto Highlight",
       "prose": "Use the `autoHighlight` prop to automatically highlight the first item on filter.",
@@ -1117,6 +1252,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-popup-8",
       "name": "combobox-popup",
       "title": "Popup",
       "prose": "You can trigger the combobox from a button or any other component by using the `render` prop. Move the `ComboboxInput` inside the `ComboboxContent`.",
@@ -1125,6 +1261,7 @@
       "hideCode": false
     },
     {
+      "id": "combobox-input-group-9",
       "name": "combobox-input-group",
       "title": "Input Group",
       "prose": "You can add an addon to the combobox by using the `InputGroupAddon` component inside the `ComboboxInput`.",
@@ -1135,6 +1272,7 @@
   ],
   "command": [
     {
+      "id": "command-basic-0",
       "name": "command-basic",
       "title": "Basic",
       "prose": "A simple command menu in a dialog.",
@@ -1143,6 +1281,7 @@
       "hideCode": false
     },
     {
+      "id": "command-shortcuts-1",
       "name": "command-shortcuts",
       "title": "Shortcuts",
       "prose": "",
@@ -1151,6 +1290,7 @@
       "hideCode": false
     },
     {
+      "id": "command-groups-2",
       "name": "command-groups",
       "title": "Groups",
       "prose": "A command menu with groups, icons and separators.",
@@ -1159,6 +1299,7 @@
       "hideCode": false
     },
     {
+      "id": "command-scrollable-3",
       "name": "command-scrollable",
       "title": "Scrollable",
       "prose": "Scrollable command menu with multiple items.",
@@ -1169,6 +1310,7 @@
   ],
   "context-menu": [
     {
+      "id": "context-menu-basic-0",
       "name": "context-menu-basic",
       "title": "Basic",
       "prose": "A simple context menu with a few actions.",
@@ -1177,6 +1319,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-submenu-1",
       "name": "context-menu-submenu",
       "title": "Submenu",
       "prose": "Use `ContextMenuSub` to nest secondary actions.",
@@ -1185,6 +1328,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-shortcuts-2",
       "name": "context-menu-shortcuts",
       "title": "Shortcuts",
       "prose": "Add `ContextMenuShortcut` to show keyboard hints.",
@@ -1193,6 +1337,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-groups-3",
       "name": "context-menu-groups",
       "title": "Groups",
       "prose": "Group related actions and separate them with dividers.",
@@ -1201,6 +1346,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-icons-4",
       "name": "context-menu-icons",
       "title": "Icons",
       "prose": "Combine icons with labels for quick scanning.",
@@ -1209,6 +1355,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-checkboxes-5",
       "name": "context-menu-checkboxes",
       "title": "Checkboxes",
       "prose": "Use `ContextMenuCheckboxItem` for toggles.",
@@ -1217,6 +1364,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-radio-6",
       "name": "context-menu-radio",
       "title": "Radio",
       "prose": "Use `ContextMenuRadioItem` for exclusive choices.",
@@ -1225,6 +1373,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-destructive-7",
       "name": "context-menu-destructive",
       "title": "Destructive",
       "prose": "Use `variant=\"destructive\"` to style the menu item as destructive.",
@@ -1233,6 +1382,7 @@
       "hideCode": false
     },
     {
+      "id": "context-menu-sides-8",
       "name": "context-menu-sides",
       "title": "Sides",
       "prose": "Control submenu placement with side and align props.",
@@ -1243,6 +1393,7 @@
   ],
   "date-picker": [
     {
+      "id": "date-picker-basic-0",
       "name": "date-picker-basic",
       "title": "Basic",
       "prose": "A basic date picker component.",
@@ -1251,6 +1402,7 @@
       "hideCode": false
     },
     {
+      "id": "date-picker-range-1",
       "name": "date-picker-range",
       "title": "Range Picker",
       "prose": "A date picker component for selecting a range of dates.",
@@ -1259,6 +1411,7 @@
       "hideCode": false
     },
     {
+      "id": "date-picker-dob-2",
       "name": "date-picker-dob",
       "title": "Date of Birth",
       "prose": "A date picker component for selecting a date of birth. This component includes a dropdown caption layout for date and month selection.",
@@ -1267,6 +1420,7 @@
       "hideCode": false
     },
     {
+      "id": "date-picker-input-3",
       "name": "date-picker-input",
       "title": "Input",
       "prose": "A date picker component with an input field for selecting a date.",
@@ -1275,6 +1429,7 @@
       "hideCode": false
     },
     {
+      "id": "date-picker-time-4",
       "name": "date-picker-time",
       "title": "Time Picker",
       "prose": "A date picker component with a time input field for selecting a time.",
@@ -1283,6 +1438,7 @@
       "hideCode": false
     },
     {
+      "id": "date-picker-natural-language-5",
       "name": "date-picker-natural-language",
       "title": "Natural Language Picker",
       "prose": "This component uses the `chrono-node` library to parse natural language dates.",
@@ -1293,6 +1449,7 @@
   ],
   "dialog": [
     {
+      "id": "dialog-close-button-0",
       "name": "dialog-close-button",
       "title": "Custom Close Button",
       "prose": "Replace the default close control with your own button.",
@@ -1301,6 +1458,7 @@
       "hideCode": false
     },
     {
+      "id": "dialog-no-close-button-1",
       "name": "dialog-no-close-button",
       "title": "No Close Button",
       "prose": "Use `showCloseButton={false}` to hide the close button.",
@@ -1309,6 +1467,7 @@
       "hideCode": false
     },
     {
+      "id": "dialog-sticky-footer-2",
       "name": "dialog-sticky-footer",
       "title": "Sticky Footer",
       "prose": "Keep actions visible while the content scrolls.",
@@ -1317,6 +1476,7 @@
       "hideCode": false
     },
     {
+      "id": "dialog-scrollable-content-3",
       "name": "dialog-scrollable-content",
       "title": "Scrollable Content",
       "prose": "Long content can scroll while the header stays in view.",
@@ -1327,6 +1487,7 @@
   ],
   "drawer": [
     {
+      "id": "drawer-sides-0",
       "name": "drawer-sides",
       "title": "Position",
       "prose": "Use the `swipeDirection` prop to set the side of the drawer.\n Available options are `up`, `right`, `down`, and `left`.",
@@ -1335,6 +1496,7 @@
       "hideCode": false
     },
     {
+      "id": "drawer-swipe-handle-1",
       "name": "drawer-swipe-handle",
       "title": "Swipe Handle",
       "prose": "Use `showSwipeHandle` on `Drawer` to render a swipe handle.",
@@ -1343,6 +1505,7 @@
       "hideCode": false
     },
     {
+      "id": "drawer-nested-2",
       "name": "drawer-nested",
       "title": "Nested",
       "prose": "Open drawers from inside another drawer. Parent drawers stay mounted and stack behind the frontmost drawer.",
@@ -1351,6 +1514,7 @@
       "hideCode": false
     },
     {
+      "id": "drawer-non-modal-3",
       "name": "drawer-non-modal",
       "title": "Non Modal",
       "prose": "Set `modal={false}` to allow interaction with the rest of the page while the drawer is open. A non-modal drawer stays open when you press outside. Set `closeOnOutsidePress` to close it on an outside press. Use `modal=\"trap-focus\"` to keep focus inside the drawer while leaving scroll and pointer interaction unrestricted.",
@@ -1359,6 +1523,7 @@
       "hideCode": false
     },
     {
+      "id": "drawer-snap-points-4",
       "name": "drawer-snap-points",
       "title": "Snap Points",
       "prose": "Use `snapPoints` to snap a drawer to preset heights. Numbers between `0` and `1` represent fractions of the viewport. Numbers greater than `1` are treated as pixel values. String values can use `px`, `rem`, `%`, or `\"content\"` for the drawer’s own size.\n Track the active snap point with the controlled `snapPoint` and `onSnapPointChange` props. At the full snap point, the drawer gets a `data-expanded` attribute you can style with the `data-expanded:` variant.",
@@ -1367,6 +1532,7 @@
       "hideCode": false
     },
     {
+      "id": "drawer-dialog-5",
       "name": "drawer-dialog",
       "title": "Responsive",
       "prose": "You can combine the `Dialog` and `Drawer` components to create a responsive dialog. This renders a `Dialog` component on desktop and a `Drawer` on mobile.",
@@ -1377,6 +1543,7 @@
   ],
   "dropdown-menu": [
     {
+      "id": "dropdown-menu-basic-0",
       "name": "dropdown-menu-basic",
       "title": "Basic",
       "prose": "A basic dropdown menu with labels and separators.",
@@ -1385,6 +1552,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-submenu-1",
       "name": "dropdown-menu-submenu",
       "title": "Submenu",
       "prose": "Use `DropdownMenuSub` to nest secondary actions.",
@@ -1393,6 +1561,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-shortcuts-2",
       "name": "dropdown-menu-shortcuts",
       "title": "Shortcuts",
       "prose": "Add `DropdownMenuShortcut` to show keyboard hints.",
@@ -1401,6 +1570,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-icons-3",
       "name": "dropdown-menu-icons",
       "title": "Icons",
       "prose": "Combine icons with labels for quick scanning.",
@@ -1409,6 +1579,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-checkboxes-4",
       "name": "dropdown-menu-checkboxes",
       "title": "Checkboxes",
       "prose": "Use `DropdownMenuCheckboxItem` for toggles.",
@@ -1417,6 +1588,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-checkboxes-icons-5",
       "name": "dropdown-menu-checkboxes-icons",
       "title": "Checkboxes Icons",
       "prose": "Add icons to checkbox items.",
@@ -1425,6 +1597,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-radio-group-6",
       "name": "dropdown-menu-radio-group",
       "title": "Radio Group",
       "prose": "Use `DropdownMenuRadioGroup` for exclusive choices.",
@@ -1433,6 +1606,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-radio-icons-7",
       "name": "dropdown-menu-radio-icons",
       "title": "Radio Icons",
       "prose": "Show radio options with icons.",
@@ -1441,6 +1615,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-destructive-8",
       "name": "dropdown-menu-destructive",
       "title": "Destructive",
       "prose": "Use `variant=\"destructive\"` for irreversible actions.",
@@ -1449,6 +1624,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-avatar-9",
       "name": "dropdown-menu-avatar",
       "title": "Avatar",
       "prose": "An account switcher dropdown triggered by an avatar.",
@@ -1457,6 +1633,7 @@
       "hideCode": false
     },
     {
+      "id": "dropdown-menu-complex-10",
       "name": "dropdown-menu-complex",
       "title": "Complex",
       "prose": "A richer example combining groups, icons, and submenus.",
@@ -1467,6 +1644,7 @@
   ],
   "empty": [
     {
+      "id": "empty-outline-0",
       "name": "empty-outline",
       "title": "Outline",
       "prose": "Use the `border` utility class to create an outline empty state.",
@@ -1475,6 +1653,7 @@
       "hideCode": false
     },
     {
+      "id": "empty-background-1",
       "name": "empty-background",
       "title": "Background",
       "prose": "Use the `bg-*` and `bg-gradient-*` utilities to add a background to the empty state.",
@@ -1483,6 +1662,7 @@
       "hideCode": false
     },
     {
+      "id": "empty-avatar-2",
       "name": "empty-avatar",
       "title": "Avatar",
       "prose": "Use the `EmptyMedia` component to display an avatar in the empty state.",
@@ -1491,6 +1671,7 @@
       "hideCode": false
     },
     {
+      "id": "empty-avatar-group-3",
       "name": "empty-avatar-group",
       "title": "Avatar Group",
       "prose": "Use the `EmptyMedia` component to display an avatar group in the empty state.",
@@ -1499,6 +1680,7 @@
       "hideCode": false
     },
     {
+      "id": "empty-input-group-4",
       "name": "empty-input-group",
       "title": "InputGroup",
       "prose": "You can add an `InputGroup` component to the `EmptyContent` component.",
@@ -1509,6 +1691,7 @@
   ],
   "field": [
     {
+      "id": "field-input-0",
       "name": "field-input",
       "title": "Input",
       "prose": "",
@@ -1517,6 +1700,7 @@
       "hideCode": false
     },
     {
+      "id": "field-textarea-1",
       "name": "field-textarea",
       "title": "Textarea",
       "prose": "",
@@ -1525,6 +1709,7 @@
       "hideCode": false
     },
     {
+      "id": "field-select-2",
       "name": "field-select",
       "title": "Select",
       "prose": "",
@@ -1533,6 +1718,7 @@
       "hideCode": false
     },
     {
+      "id": "field-slider-3",
       "name": "field-slider",
       "title": "Slider",
       "prose": "",
@@ -1541,6 +1727,7 @@
       "hideCode": false
     },
     {
+      "id": "field-fieldset-4",
       "name": "field-fieldset",
       "title": "Fieldset",
       "prose": "",
@@ -1549,6 +1736,7 @@
       "hideCode": false
     },
     {
+      "id": "field-checkbox-5",
       "name": "field-checkbox",
       "title": "Checkbox",
       "prose": "",
@@ -1557,6 +1745,7 @@
       "hideCode": false
     },
     {
+      "id": "field-radio-6",
       "name": "field-radio",
       "title": "Radio",
       "prose": "",
@@ -1565,6 +1754,7 @@
       "hideCode": false
     },
     {
+      "id": "field-switch-7",
       "name": "field-switch",
       "title": "Switch",
       "prose": "",
@@ -1573,6 +1763,7 @@
       "hideCode": false
     },
     {
+      "id": "field-choice-card-8",
       "name": "field-choice-card",
       "title": "Choice Card",
       "prose": "Wrap `Field` components inside `FieldLabel` to create selectable field groups. This works with `RadioItem`, `Checkbox` and `Switch` components.",
@@ -1581,6 +1772,7 @@
       "hideCode": false
     },
     {
+      "id": "field-group-9",
       "name": "field-group",
       "title": "Field Group",
       "prose": "Stack `Field` components with `FieldGroup`. Add `FieldSeparator` to divide them.",
@@ -1589,6 +1781,7 @@
       "hideCode": false
     },
     {
+      "id": "field-responsive-10",
       "name": "field-responsive",
       "title": "Responsive Layout",
       "prose": "- **Vertical fields:** Default orientation stacks label, control, and helper text—ideal for mobile-first layouts. - **Horizontal fields:** Set `orientation=\"horizontal\"` on `Field` to align the label and control side-by-side. Pair with `FieldContent` to keep descriptions aligned. - **Responsive fields:** Set `orientation=\"responsive\"` for automatic column layouts inside container-aware parents. Apply `@container/field-group` classes on `FieldGroup` to switch orientations at specific breakpoints.",
@@ -1599,6 +1792,7 @@
   ],
   "hover-card": [
     {
+      "id": "hover-card-demo-0",
       "name": "hover-card-demo",
       "title": "Basic",
       "prose": "",
@@ -1607,6 +1801,7 @@
       "hideCode": false
     },
     {
+      "id": "hover-card-sides-1",
       "name": "hover-card-sides",
       "title": "Sides",
       "prose": "",
@@ -1617,6 +1812,7 @@
   ],
   "input-group": [
     {
+      "id": "input-group-inline-start-0",
       "name": "input-group-inline-start",
       "title": "inline-start",
       "prose": "Use `align=\"inline-start\"` to position the addon at the start of the input. This is the default.",
@@ -1625,6 +1821,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-inline-end-1",
       "name": "input-group-inline-end",
       "title": "inline-end",
       "prose": "Use `align=\"inline-end\"` to position the addon at the end of the input.",
@@ -1633,6 +1830,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-block-start-2",
       "name": "input-group-block-start",
       "title": "block-start",
       "prose": "Use `align=\"block-start\"` to position the addon above the input.",
@@ -1641,6 +1839,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-block-end-3",
       "name": "input-group-block-end",
       "title": "block-end",
       "prose": "Use `align=\"block-end\"` to position the addon below the input.",
@@ -1649,6 +1848,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-icon-4",
       "name": "input-group-icon",
       "title": "Icon",
       "prose": "",
@@ -1657,6 +1857,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-text-5",
       "name": "input-group-text",
       "title": "Text",
       "prose": "",
@@ -1665,6 +1866,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-button-6",
       "name": "input-group-button",
       "title": "Button",
       "prose": "",
@@ -1673,6 +1875,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-kbd-7",
       "name": "input-group-kbd",
       "title": "Kbd",
       "prose": "",
@@ -1681,6 +1884,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-dropdown-8",
       "name": "input-group-dropdown",
       "title": "Dropdown",
       "prose": "",
@@ -1689,6 +1893,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-spinner-9",
       "name": "input-group-spinner",
       "title": "Spinner",
       "prose": "",
@@ -1697,6 +1902,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-textarea-10",
       "name": "input-group-textarea",
       "title": "Textarea",
       "prose": "",
@@ -1705,6 +1911,7 @@
       "hideCode": false
     },
     {
+      "id": "input-group-custom-11",
       "name": "input-group-custom",
       "title": "Custom Input",
       "prose": "Add the `data-slot=\"input-group-control\"` attribute to your custom input for automatic focus state handling.\n Here's an example of a custom resizable textarea from a third-party library.",
@@ -1715,6 +1922,7 @@
   ],
   "input-otp": [
     {
+      "id": "input-otp-pattern-0",
       "name": "input-otp-pattern",
       "title": "Pattern",
       "prose": "",
@@ -1723,6 +1931,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-separator-1",
       "name": "input-otp-separator",
       "title": "Separator",
       "prose": "Use the `<InputOTPSeparator />` component to add a separator between input groups.",
@@ -1731,6 +1940,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-disabled-2",
       "name": "input-otp-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop to disable the input.",
@@ -1739,6 +1949,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-controlled-3",
       "name": "input-otp-controlled",
       "title": "Controlled",
       "prose": "Use the `value` and `onValueChange` props to control the input value.",
@@ -1747,6 +1958,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-invalid-4",
       "name": "input-otp-invalid",
       "title": "Invalid",
       "prose": "Use `aria-invalid` on the slots to show an error state.",
@@ -1755,6 +1967,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-four-digits-5",
       "name": "input-otp-four-digits",
       "title": "Four Digits",
       "prose": "A common pattern for PIN codes. This uses the `pattern={REGEXP_ONLY_DIGITS}` prop.",
@@ -1763,6 +1976,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-alphanumeric-6",
       "name": "input-otp-alphanumeric",
       "title": "Alphanumeric",
       "prose": "Use `REGEXP_ONLY_DIGITS_AND_CHARS` to accept both letters and numbers.",
@@ -1771,6 +1985,7 @@
       "hideCode": false
     },
     {
+      "id": "input-otp-form-7",
       "name": "input-otp-form",
       "title": "Form",
       "prose": "",
@@ -1781,6 +1996,7 @@
   ],
   "input": [
     {
+      "id": "input-basic-0",
       "name": "input-basic",
       "title": "Basic",
       "prose": "",
@@ -1789,6 +2005,7 @@
       "hideCode": false
     },
     {
+      "id": "input-field-1",
       "name": "input-field",
       "title": "Field",
       "prose": "Use `Field`, `FieldLabel`, and `FieldDescription` to create an input with a label and description.",
@@ -1797,6 +2014,7 @@
       "hideCode": false
     },
     {
+      "id": "input-fieldgroup-2",
       "name": "input-fieldgroup",
       "title": "Field Group",
       "prose": "Use `FieldGroup` to show multiple `Field` blocks and to build forms.",
@@ -1805,6 +2023,7 @@
       "hideCode": false
     },
     {
+      "id": "input-disabled-3",
       "name": "input-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop to disable the input. To style the disabled state, add the `data-disabled` attribute to the `Field` component.",
@@ -1813,6 +2032,7 @@
       "hideCode": false
     },
     {
+      "id": "input-invalid-4",
       "name": "input-invalid",
       "title": "Invalid",
       "prose": "Use the `aria-invalid` prop to mark the input as invalid. To style the invalid state, add the `data-invalid` attribute to the `Field` component.",
@@ -1821,6 +2041,7 @@
       "hideCode": false
     },
     {
+      "id": "input-file-5",
       "name": "input-file",
       "title": "File",
       "prose": "Use the `type=\"file\"` prop to create a file input.",
@@ -1829,6 +2050,7 @@
       "hideCode": false
     },
     {
+      "id": "input-inline-6",
       "name": "input-inline",
       "title": "Inline",
       "prose": "Use `Field` with `orientation=\"horizontal\"` to create an inline input. Pair with `Button` to create a search input with a button.",
@@ -1837,6 +2059,7 @@
       "hideCode": false
     },
     {
+      "id": "input-grid-7",
       "name": "input-grid",
       "title": "Grid",
       "prose": "Use a grid layout to place multiple inputs side by side.",
@@ -1845,6 +2068,7 @@
       "hideCode": false
     },
     {
+      "id": "input-required-8",
       "name": "input-required",
       "title": "Required",
       "prose": "Use the `required` attribute to indicate required inputs.",
@@ -1853,6 +2077,7 @@
       "hideCode": false
     },
     {
+      "id": "input-badge-9",
       "name": "input-badge",
       "title": "Badge",
       "prose": "Use `Badge` in the label to highlight a recommended field.",
@@ -1861,6 +2086,7 @@
       "hideCode": false
     },
     {
+      "id": "input-input-group-10",
       "name": "input-input-group",
       "title": "Input Group",
       "prose": "To add icons, text, or buttons inside an input, use the `InputGroup` component. See the Input Group component for more examples.",
@@ -1869,6 +2095,7 @@
       "hideCode": false
     },
     {
+      "id": "input-button-group-11",
       "name": "input-button-group",
       "title": "Button Group",
       "prose": "To add buttons to an input, use the `ButtonGroup` component. See the Button Group component for more examples.",
@@ -1877,6 +2104,7 @@
       "hideCode": false
     },
     {
+      "id": "input-form-12",
       "name": "input-form",
       "title": "Form",
       "prose": "A full form example with multiple inputs, a select, and a button.",
@@ -1887,6 +2115,7 @@
   ],
   "item": [
     {
+      "id": "item-variant-0",
       "name": "item-variant",
       "title": "Variant",
       "prose": "Use the `variant` prop to change the visual style of the item.",
@@ -1895,6 +2124,7 @@
       "hideCode": false
     },
     {
+      "id": "item-size-1",
       "name": "item-size",
       "title": "Size",
       "prose": "Use the `size` prop to change the size of the item. Available sizes are `default`, `sm`, and `xs`.",
@@ -1903,6 +2133,7 @@
       "hideCode": false
     },
     {
+      "id": "item-icon-2",
       "name": "item-icon",
       "title": "Icon",
       "prose": "Use `ItemMedia` with `variant=\"icon\"` to display an icon.",
@@ -1911,6 +2142,7 @@
       "hideCode": false
     },
     {
+      "id": "item-avatar-3",
       "name": "item-avatar",
       "title": "Avatar",
       "prose": "You can use `ItemMedia` with `variant=\"avatar\"` to display an avatar.",
@@ -1919,6 +2151,7 @@
       "hideCode": false
     },
     {
+      "id": "item-image-4",
       "name": "item-image",
       "title": "Image",
       "prose": "Use `ItemMedia` with `variant=\"image\"` to display an image.",
@@ -1927,6 +2160,7 @@
       "hideCode": false
     },
     {
+      "id": "item-group-5",
       "name": "item-group",
       "title": "Group",
       "prose": "Use `ItemGroup` to group related items together.",
@@ -1935,6 +2169,7 @@
       "hideCode": false
     },
     {
+      "id": "item-header-6",
       "name": "item-header",
       "title": "Header",
       "prose": "Use `ItemHeader` to add a header above the item content.",
@@ -1943,6 +2178,7 @@
       "hideCode": false
     },
     {
+      "id": "item-link-7",
       "name": "item-link",
       "title": "Link",
       "prose": "Use the `render` prop to render the item as a link. The hover and focus states will be applied to the anchor element.",
@@ -1951,6 +2187,7 @@
       "hideCode": false
     },
     {
+      "id": "item-dropdown-8",
       "name": "item-dropdown",
       "title": "Dropdown",
       "prose": "",
@@ -1961,6 +2198,7 @@
   ],
   "kbd": [
     {
+      "id": "kbd-group-0",
       "name": "kbd-group",
       "title": "Group",
       "prose": "Use the `KbdGroup` component to group keyboard keys together.",
@@ -1969,6 +2207,7 @@
       "hideCode": false
     },
     {
+      "id": "kbd-button-1",
       "name": "kbd-button",
       "title": "Button",
       "prose": "Use the `Kbd` component inside a `Button` component to display a keyboard key inside a button.",
@@ -1977,6 +2216,7 @@
       "hideCode": false
     },
     {
+      "id": "kbd-tooltip-2",
       "name": "kbd-tooltip",
       "title": "Tooltip",
       "prose": "You can use the `Kbd` component inside a `Tooltip` component to display a tooltip with a keyboard key.",
@@ -1985,6 +2225,7 @@
       "hideCode": false
     },
     {
+      "id": "kbd-input-group-3",
       "name": "kbd-input-group",
       "title": "Input Group",
       "prose": "You can use the `Kbd` component inside a `InputGroupAddon` component to display a keyboard key inside an input group.",
@@ -1995,6 +2236,7 @@
   ],
   "label": [
     {
+      "id": "field-demo-0",
       "name": "field-demo",
       "title": "Label in Field",
       "prose": "",
@@ -2005,6 +2247,7 @@
   ],
   "marker": [
     {
+      "id": "marker-variants-0",
       "name": "marker-variants",
       "title": "Variants",
       "prose": "Use `variant` to switch between an inline marker, bordered row, and labeled separator.",
@@ -2013,6 +2256,7 @@
       "hideCode": false
     },
     {
+      "id": "marker-status-1",
       "name": "marker-status",
       "title": "Status",
       "prose": "Set `role=\"status\"` and include a `Spinner` for streaming or in-progress markers so updates are announced.",
@@ -2021,6 +2265,7 @@
       "hideCode": false
     },
     {
+      "id": "marker-shimmer-2",
       "name": "marker-shimmer",
       "title": "Shimmer",
       "prose": "Add the `shimmer` utility class to `MarkerContent` for an animated streaming-text effect. The utility ships with the `shadcn` package — see the shimmer docs for installation.",
@@ -2029,6 +2274,7 @@
       "hideCode": false
     },
     {
+      "id": "marker-separator-3",
       "name": "marker-separator",
       "title": "Separator",
       "prose": "Use the `separator` variant for labeled dividers, such as dates or section breaks, in a conversation. A Checkpoint is a separator with a button that restores the thread to that point.",
@@ -2037,6 +2283,7 @@
       "hideCode": false
     },
     {
+      "id": "marker-border-4",
       "name": "marker-border",
       "title": "Border",
       "prose": "Use the `border` variant for status rows that should keep the default marker alignment while separating the next row.",
@@ -2045,6 +2292,7 @@
       "hideCode": false
     },
     {
+      "id": "marker-icon-5",
       "name": "marker-icon",
       "title": "With Icon",
       "prose": "Use `MarkerIcon` to render an icon alongside the content. Use `flex-col` to stack the icon above the content.",
@@ -2053,6 +2301,7 @@
       "hideCode": false
     },
     {
+      "id": "marker-link-button-6",
       "name": "marker-link-button",
       "title": "Links and Buttons",
       "prose": "Turn a marker into a link or button with the `render` prop on `Marker`.",
@@ -2063,6 +2312,7 @@
   ],
   "menubar": [
     {
+      "id": "menubar-checkbox-0",
       "name": "menubar-checkbox",
       "title": "Checkbox",
       "prose": "Use `MenubarCheckboxItem` for toggleable options.",
@@ -2071,6 +2321,7 @@
       "hideCode": false
     },
     {
+      "id": "menubar-radio-1",
       "name": "menubar-radio",
       "title": "Radio",
       "prose": "Use `MenubarRadioGroup` and `MenubarRadioItem` for single-select options.",
@@ -2079,6 +2330,7 @@
       "hideCode": false
     },
     {
+      "id": "menubar-submenu-2",
       "name": "menubar-submenu",
       "title": "Submenu",
       "prose": "Use `MenubarSub`, `MenubarSubTrigger`, and `MenubarSubContent` for nested menus.",
@@ -2087,6 +2339,7 @@
       "hideCode": false
     },
     {
+      "id": "menubar-icons-3",
       "name": "menubar-icons",
       "title": "With Icons",
       "prose": "",
@@ -2097,6 +2350,7 @@
   ],
   "message-scroller": [
     {
+      "id": "message-scroller-anchoring-0",
       "name": "message-scroller-anchoring",
       "title": "Anchoring Turns",
       "prose": "",
@@ -2105,6 +2359,7 @@
       "hideCode": false
     },
     {
+      "id": "message-scroller-group-chat-1",
       "name": "message-scroller-group-chat",
       "title": "Group Chat",
       "prose": "",
@@ -2113,6 +2368,7 @@
       "hideCode": false
     },
     {
+      "id": "message-scroller-previous-context-2",
       "name": "message-scroller-previous-context",
       "title": "Keeping Context Visible",
       "prose": "",
@@ -2121,6 +2377,7 @@
       "hideCode": false
     },
     {
+      "id": "message-scroller-streaming-3",
       "name": "message-scroller-streaming",
       "title": "Following the Live Edge",
       "prose": "",
@@ -2129,6 +2386,7 @@
       "hideCode": false
     },
     {
+      "id": "message-scroller-opening-position-4",
       "name": "message-scroller-opening-position",
       "title": "Opening Saved Threads",
       "prose": "",
@@ -2137,6 +2395,7 @@
       "hideCode": true
     },
     {
+      "id": "message-scroller-load-history-5",
       "name": "message-scroller-load-history",
       "title": "Loading Earlier Messages",
       "prose": "Loading earlier messages should not move the conversation the reader is already looking at. When older rows are prepended above the current transcript, `MessageScrollerViewport` preserves the visible row so the reader stays in the same place while history loads above them.\n This is enabled by default through `preserveScrollOnPrepend`.",
@@ -2145,6 +2404,7 @@
       "hideCode": false
     },
     {
+      "id": "message-scroller-animation-6",
       "name": "message-scroller-animation",
       "title": "Animating New Messages",
       "prose": "",
@@ -2153,6 +2413,7 @@
       "hideCode": false
     },
     {
+      "id": "message-scroller-commands-7",
       "name": "message-scroller-commands",
       "title": "Jumping to Messages",
       "prose": "",
@@ -2161,6 +2422,7 @@
       "hideCode": true
     },
     {
+      "id": "message-scroller-visibility-8",
       "name": "message-scroller-visibility",
       "title": "Tracking the Reader's Position",
       "prose": "",
@@ -2169,6 +2431,7 @@
       "hideCode": true
     },
     {
+      "id": "message-scroller-scrollable-9",
       "name": "message-scroller-scrollable",
       "title": "Reading Scroll State",
       "prose": "",
@@ -2179,6 +2442,7 @@
   ],
   "message": [
     {
+      "id": "message-avatar-0",
       "name": "message-avatar",
       "title": "Avatar",
       "prose": "Use `MessageAvatar` to render an avatar next to the message. Set `align=\"end\"` on the message to align the avatar to the end of the message.",
@@ -2187,6 +2451,7 @@
       "hideCode": false
     },
     {
+      "id": "message-group-1",
       "name": "message-group",
       "title": "Group",
       "prose": "Use `MessageGroup` to stack consecutive messages from the same sender. Render an empty `MessageAvatar` on the earlier messages to keep them aligned with the avatar on the last one.",
@@ -2195,6 +2460,7 @@
       "hideCode": false
     },
     {
+      "id": "message-header-footer-2",
       "name": "message-header-footer",
       "title": "Header and Footer",
       "prose": "Use `MessageHeader` for a sender name and `MessageFooter` for metadata such as a delivery or read status.",
@@ -2203,6 +2469,7 @@
       "hideCode": false
     },
     {
+      "id": "message-actions-3",
       "name": "message-actions",
       "title": "Actions",
       "prose": "Place message-level actions in `MessageFooter`, such as copy, retry, or feedback buttons.",
@@ -2211,6 +2478,7 @@
       "hideCode": false
     },
     {
+      "id": "message-attachment-4",
       "name": "message-attachment",
       "title": "Attachment",
       "prose": "",
@@ -2221,6 +2489,7 @@
   ],
   "pagination": [
     {
+      "id": "pagination-simple-0",
       "name": "pagination-simple",
       "title": "Simple",
       "prose": "A simple pagination with only page numbers.",
@@ -2229,6 +2498,7 @@
       "hideCode": false
     },
     {
+      "id": "pagination-icons-only-1",
       "name": "pagination-icons-only",
       "title": "Icons Only",
       "prose": "Use just the previous and next buttons without page numbers. This is useful for data tables with a rows per page selector.",
@@ -2239,6 +2509,7 @@
   ],
   "popover": [
     {
+      "id": "popover-basic-0",
       "name": "popover-basic",
       "title": "Basic",
       "prose": "A simple popover with a header, title, and description.",
@@ -2247,6 +2518,7 @@
       "hideCode": false
     },
     {
+      "id": "popover-alignments-1",
       "name": "popover-alignments",
       "title": "Align",
       "prose": "Use the `align` prop on `PopoverContent` to control the horizontal alignment.",
@@ -2255,6 +2527,7 @@
       "hideCode": false
     },
     {
+      "id": "popover-form-2",
       "name": "popover-form",
       "title": "With Form",
       "prose": "A popover with form fields inside.",
@@ -2265,6 +2538,7 @@
   ],
   "progress": [
     {
+      "id": "progress-label-0",
       "name": "progress-label",
       "title": "Label",
       "prose": "Use `ProgressLabel` and `ProgressValue` to add a label and value display.",
@@ -2273,6 +2547,7 @@
       "hideCode": false
     },
     {
+      "id": "progress-controlled-1",
       "name": "progress-controlled",
       "title": "Controlled",
       "prose": "A progress bar that can be controlled by a slider.",
@@ -2283,6 +2558,7 @@
   ],
   "questionnaire": [
     {
+      "id": "questionnaire-multiple-0",
       "name": "questionnaire-multiple",
       "title": "Multiple Selection",
       "prose": "Use `multiple` for an item that accepts more than one fixed answer.",
@@ -2291,6 +2567,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-freeform-1",
       "name": "questionnaire-freeform",
       "title": "Freeform Answer",
       "prose": "Compose `QuestionnaireInput` with fixed choices when the user can provide another answer.",
@@ -2299,6 +2576,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-skip-2",
       "name": "questionnaire-skip",
       "title": "Explicit Skip",
       "prose": "Add `QuestionnaireSkip` when an optional item may be intentionally left unanswered.",
@@ -2307,6 +2585,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-shortcuts-3",
       "name": "questionnaire-shortcuts",
       "title": "Shortcuts",
       "prose": "Assign a letter or number key to each answer with `shortcuts`.",
@@ -2315,6 +2594,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-validation-4",
       "name": "questionnaire-validation",
       "title": "Custom Validation",
       "prose": "Combine controlled navigation with an external schema such as Zod to return to an invalid item and present its error.",
@@ -2323,6 +2603,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-controlled-5",
       "name": "questionnaire-controlled",
       "title": "Controlled",
       "prose": "Control the active item from host state, such as returning to an invalid step.",
@@ -2331,6 +2612,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-resume-6",
       "name": "questionnaire-resume",
       "title": "Resume",
       "prose": "Restore a saved active item and default answers, then reset changes back to that saved state.",
@@ -2339,6 +2621,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-conditional-7",
       "name": "questionnaire-conditional",
       "title": "Conditional Items",
       "prose": "Disable items that do not apply to the user's earlier answers.",
@@ -2347,6 +2630,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-navigation-state-8",
       "name": "questionnaire-navigation-state",
       "title": "Navigation State",
       "prose": "Read item status to opt into disabled navigation and custom action styling.",
@@ -2355,6 +2639,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-progress-9",
       "name": "questionnaire-progress",
       "title": "Custom Progress",
       "prose": "Use the Progress render state to build a custom progress indicator.",
@@ -2363,6 +2648,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-animated-10",
       "name": "questionnaire-animated",
       "title": "Animated Items",
       "prose": "Animate the active item while keeping progress and navigation stationary.",
@@ -2371,6 +2657,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-card-11",
       "name": "questionnaire-card",
       "title": "Card",
       "prose": "Compose Questionnaire with Card slots while keeping the question title and description semantic.",
@@ -2379,6 +2666,7 @@
       "hideCode": false
     },
     {
+      "id": "questionnaire-dialog-12",
       "name": "questionnaire-dialog",
       "title": "Dialog",
       "prose": "Compose Questionnaire inside a Dialog while keeping cancellation and dismissal host-owned.",
@@ -2389,6 +2677,7 @@
   ],
   "radio-group": [
     {
+      "id": "radio-group-description-0",
       "name": "radio-group-description",
       "title": "Description",
       "prose": "Radio group items with a description using the `Field` component.",
@@ -2397,6 +2686,7 @@
       "hideCode": false
     },
     {
+      "id": "radio-group-choice-card-1",
       "name": "radio-group-choice-card",
       "title": "Choice Card",
       "prose": "Use `FieldLabel` to wrap the entire `Field` for a clickable card-style selection.",
@@ -2405,6 +2695,7 @@
       "hideCode": false
     },
     {
+      "id": "radio-group-fieldset-2",
       "name": "radio-group-fieldset",
       "title": "Fieldset",
       "prose": "Use `FieldSet` and `FieldLegend` to group radio items with a label and description.",
@@ -2413,6 +2704,7 @@
       "hideCode": false
     },
     {
+      "id": "radio-group-disabled-3",
       "name": "radio-group-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop on `RadioGroup` to disable all items.",
@@ -2421,6 +2713,7 @@
       "hideCode": false
     },
     {
+      "id": "radio-group-invalid-4",
       "name": "radio-group-invalid",
       "title": "Invalid",
       "prose": "Use `aria-invalid` on `RadioGroupItem` and `data-invalid` on `Field` to show validation errors.",
@@ -2431,6 +2724,7 @@
   ],
   "resizable": [
     {
+      "id": "resizable-vertical-0",
       "name": "resizable-vertical",
       "title": "Vertical",
       "prose": "Use `orientation=\"vertical\"` for vertical resizing.",
@@ -2439,6 +2733,7 @@
       "hideCode": false
     },
     {
+      "id": "resizable-handle-1",
       "name": "resizable-handle",
       "title": "Handle",
       "prose": "Use the `withHandle` prop on `ResizableHandle` to show a visible handle.",
@@ -2449,6 +2744,7 @@
   ],
   "scroll-area": [
     {
+      "id": "scroll-area-horizontal-demo-0",
       "name": "scroll-area-horizontal-demo",
       "title": "Horizontal",
       "prose": "Use `ScrollBar` with `orientation=\"horizontal\"` for horizontal scrolling.",
@@ -2459,6 +2755,7 @@
   ],
   "select": [
     {
+      "id": "select-align-item-0",
       "name": "select-align-item",
       "title": "Align Item With Trigger",
       "prose": "`SelectContent` opens 4px below the trigger, aligned to its starting edge, and flips above when space is limited. Both grouped and ungrouped options have a 4px inset. Set `alignItemWithTrigger` to place the selected option over the trigger when space and input method allow.",
@@ -2467,6 +2764,7 @@
       "hideCode": false
     },
     {
+      "id": "select-groups-1",
       "name": "select-groups",
       "title": "Groups",
       "prose": "Use `SelectGroup`, `SelectLabel`, and `SelectSeparator` to organize items.",
@@ -2475,6 +2773,7 @@
       "hideCode": false
     },
     {
+      "id": "select-scrollable-2",
       "name": "select-scrollable",
       "title": "Scrollable",
       "prose": "A select with many items that scrolls.",
@@ -2483,6 +2782,7 @@
       "hideCode": false
     },
     {
+      "id": "select-disabled-3",
       "name": "select-disabled",
       "title": "Disabled",
       "prose": "",
@@ -2491,6 +2791,7 @@
       "hideCode": false
     },
     {
+      "id": "select-invalid-4",
       "name": "select-invalid",
       "title": "Invalid",
       "prose": "",
@@ -2501,6 +2802,7 @@
   ],
   "separator": [
     {
+      "id": "separator-vertical-0",
       "name": "separator-vertical",
       "title": "Vertical",
       "prose": "Use `orientation=\"vertical\"` for a vertical separator.",
@@ -2509,6 +2811,7 @@
       "hideCode": false
     },
     {
+      "id": "separator-menu-1",
       "name": "separator-menu",
       "title": "Menu",
       "prose": "Vertical separators between menu items with descriptions.",
@@ -2517,6 +2820,7 @@
       "hideCode": false
     },
     {
+      "id": "separator-list-2",
       "name": "separator-list",
       "title": "List",
       "prose": "Horizontal separators between list items.",
@@ -2527,6 +2831,7 @@
   ],
   "sheet": [
     {
+      "id": "sheet-side-0",
       "name": "sheet-side",
       "title": "Side",
       "prose": "Use the `side` prop on `SheetContent` to set the edge of the screen where the sheet appears. Values are `top`, `right`, `bottom`, or `left`.",
@@ -2535,6 +2840,7 @@
       "hideCode": false
     },
     {
+      "id": "sheet-no-close-button-1",
       "name": "sheet-no-close-button",
       "title": "No Close Button",
       "prose": "Use `showCloseButton={false}` on `SheetContent` to hide the close button.",
@@ -2545,6 +2851,7 @@
   ],
   "skeleton": [
     {
+      "id": "skeleton-avatar-0",
       "name": "skeleton-avatar",
       "title": "Avatar",
       "prose": "",
@@ -2553,6 +2860,7 @@
       "hideCode": false
     },
     {
+      "id": "skeleton-card-1",
       "name": "skeleton-card",
       "title": "Card",
       "prose": "",
@@ -2561,6 +2869,7 @@
       "hideCode": false
     },
     {
+      "id": "skeleton-text-2",
       "name": "skeleton-text",
       "title": "Text",
       "prose": "",
@@ -2569,6 +2878,7 @@
       "hideCode": false
     },
     {
+      "id": "skeleton-form-3",
       "name": "skeleton-form",
       "title": "Form",
       "prose": "",
@@ -2577,6 +2887,7 @@
       "hideCode": false
     },
     {
+      "id": "skeleton-table-4",
       "name": "skeleton-table",
       "title": "Table",
       "prose": "",
@@ -2587,6 +2898,7 @@
   ],
   "slider": [
     {
+      "id": "slider-range-0",
       "name": "slider-range",
       "title": "Range",
       "prose": "Use an array with two values for a range slider.",
@@ -2595,6 +2907,7 @@
       "hideCode": false
     },
     {
+      "id": "slider-multiple-1",
       "name": "slider-multiple",
       "title": "Multiple Thumbs",
       "prose": "Use an array with multiple values for multiple thumbs.",
@@ -2603,6 +2916,7 @@
       "hideCode": false
     },
     {
+      "id": "slider-vertical-2",
       "name": "slider-vertical",
       "title": "Vertical",
       "prose": "Use `orientation=\"vertical\"` for a vertical slider.",
@@ -2611,6 +2925,7 @@
       "hideCode": false
     },
     {
+      "id": "slider-controlled-3",
       "name": "slider-controlled",
       "title": "Controlled",
       "prose": "",
@@ -2619,6 +2934,7 @@
       "hideCode": false
     },
     {
+      "id": "slider-disabled-4",
       "name": "slider-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop to disable the slider.",
@@ -2629,6 +2945,7 @@
   ],
   "sonner": [
     {
+      "id": "sonner-types-0",
       "name": "sonner-types",
       "title": "Types",
       "prose": "",
@@ -2637,6 +2954,7 @@
       "hideCode": false
     },
     {
+      "id": "sonner-description-1",
       "name": "sonner-description",
       "title": "Description",
       "prose": "",
@@ -2645,6 +2963,7 @@
       "hideCode": false
     },
     {
+      "id": "sonner-position-2",
       "name": "sonner-position",
       "title": "Position",
       "prose": "Use the `position` prop to change the position of the toast.",
@@ -2655,6 +2974,7 @@
   ],
   "spinner": [
     {
+      "id": "spinner-custom-0",
       "name": "spinner-custom",
       "title": "Customization",
       "prose": "You can replace the default spinner icon with any other icon by editing the `Spinner` component.",
@@ -2663,6 +2983,7 @@
       "hideCode": false
     },
     {
+      "id": "spinner-size-1",
       "name": "spinner-size",
       "title": "Size",
       "prose": "Use the `size-*` utility class to change the size of the spinner.",
@@ -2671,6 +2992,7 @@
       "hideCode": false
     },
     {
+      "id": "spinner-button-2",
       "name": "spinner-button",
       "title": "Button",
       "prose": "Add a spinner to a button to indicate a loading state. Place the `<Spinner />` before the label with `data-icon=\"inline-start\"` for a start position, or after the label with `data-icon=\"inline-end\"` for an end position.",
@@ -2679,6 +3001,7 @@
       "hideCode": false
     },
     {
+      "id": "spinner-badge-3",
       "name": "spinner-badge",
       "title": "Badge",
       "prose": "Add a spinner to a badge to indicate a loading state. Place the `<Spinner />` before the label with `data-icon=\"inline-start\"` for a start position, or after the label with `data-icon=\"inline-end\"` for an end position.",
@@ -2687,6 +3010,7 @@
       "hideCode": false
     },
     {
+      "id": "spinner-input-group-4",
       "name": "spinner-input-group",
       "title": "Input Group",
       "prose": "",
@@ -2695,6 +3019,7 @@
       "hideCode": false
     },
     {
+      "id": "spinner-empty-5",
       "name": "spinner-empty",
       "title": "Empty",
       "prose": "",
@@ -2705,6 +3030,7 @@
   ],
   "switch": [
     {
+      "id": "switch-description-0",
       "name": "switch-description",
       "title": "Description",
       "prose": "",
@@ -2713,6 +3039,7 @@
       "hideCode": false
     },
     {
+      "id": "switch-choice-card-1",
       "name": "switch-choice-card",
       "title": "Choice Card",
       "prose": "Card-style selection where `FieldLabel` wraps the entire `Field` for a clickable card pattern.",
@@ -2721,6 +3048,7 @@
       "hideCode": false
     },
     {
+      "id": "switch-disabled-2",
       "name": "switch-disabled",
       "title": "Disabled",
       "prose": "Add the `disabled` prop to the `Switch` component to disable the switch. Add the `data-disabled` prop to the `Field` component for styling.",
@@ -2729,6 +3057,7 @@
       "hideCode": false
     },
     {
+      "id": "switch-invalid-3",
       "name": "switch-invalid",
       "title": "Invalid",
       "prose": "Add the `aria-invalid` prop to the `Switch` component to indicate an invalid state. Add the `data-invalid` prop to the `Field` component for styling.",
@@ -2737,6 +3066,7 @@
       "hideCode": false
     },
     {
+      "id": "switch-sizes-4",
       "name": "switch-sizes",
       "title": "Size",
       "prose": "Use the `size` prop to change the size of the switch.",
@@ -2747,6 +3077,7 @@
   ],
   "table": [
     {
+      "id": "table-footer-0",
       "name": "table-footer",
       "title": "Footer",
       "prose": "Use the `<TableFooter />` component to add a footer to the table.",
@@ -2755,6 +3086,7 @@
       "hideCode": false
     },
     {
+      "id": "table-actions-1",
       "name": "table-actions",
       "title": "Actions",
       "prose": "A table showing actions for each row using a `<DropdownMenu />` component.",
@@ -2765,6 +3097,7 @@
   ],
   "textarea": [
     {
+      "id": "textarea-field-0",
       "name": "textarea-field",
       "title": "Field",
       "prose": "Use `Field`, `FieldLabel`, and `FieldDescription` to create a textarea with a label and description.",
@@ -2773,6 +3106,7 @@
       "hideCode": false
     },
     {
+      "id": "textarea-disabled-1",
       "name": "textarea-disabled",
       "title": "Disabled",
       "prose": "Use the `disabled` prop to disable the textarea. To style the disabled state, add the `data-disabled` attribute to the `Field` component.",
@@ -2781,6 +3115,7 @@
       "hideCode": false
     },
     {
+      "id": "textarea-invalid-2",
       "name": "textarea-invalid",
       "title": "Invalid",
       "prose": "Use the `aria-invalid` prop to mark the textarea as invalid. To style the invalid state, add the `data-invalid` attribute to the `Field` component.",
@@ -2789,6 +3124,7 @@
       "hideCode": false
     },
     {
+      "id": "textarea-button-3",
       "name": "textarea-button",
       "title": "Button",
       "prose": "Pair with `Button` to create a textarea with a submit button.",
@@ -2799,6 +3135,7 @@
   ],
   "toast": [
     {
+      "id": "toast-types-0",
       "name": "toast-types",
       "title": "Types",
       "prose": "Set the `type` option to render a status icon. The built-in renderer recognizes `success`, `info`, `warning`, `error`, and `loading`.",
@@ -2807,6 +3144,7 @@
       "hideCode": false
     },
     {
+      "id": "toast-promise-1",
       "name": "toast-promise",
       "title": "Promise",
       "prose": "Use `toast.promise` to update one toast as an asynchronous task moves through loading, success, and error states.",
@@ -2817,6 +3155,7 @@
   ],
   "toggle-group": [
     {
+      "id": "toggle-group-outline-0",
       "name": "toggle-group-outline",
       "title": "Outline",
       "prose": "Use `variant=\"outline\"` for an outline style.",
@@ -2825,6 +3164,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-group-sizes-1",
       "name": "toggle-group-sizes",
       "title": "Size",
       "prose": "Use the `size` prop to change the size of the toggle group.",
@@ -2833,6 +3173,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-group-spacing-2",
       "name": "toggle-group-spacing",
       "title": "Spacing",
       "prose": "Use `spacing` to add spacing between toggle group items.",
@@ -2841,6 +3182,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-group-vertical-3",
       "name": "toggle-group-vertical",
       "title": "Vertical",
       "prose": "Use `orientation=\"vertical\"` for vertical toggle groups.",
@@ -2849,6 +3191,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-group-disabled-4",
       "name": "toggle-group-disabled",
       "title": "Disabled",
       "prose": "",
@@ -2857,6 +3200,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-group-font-weight-selector-5",
       "name": "toggle-group-font-weight-selector",
       "title": "Custom",
       "prose": "A custom toggle group example.",
@@ -2867,6 +3211,7 @@
   ],
   "toggle": [
     {
+      "id": "toggle-outline-0",
       "name": "toggle-outline",
       "title": "Outline",
       "prose": "Use `variant=\"outline\"` for an outline style.",
@@ -2875,6 +3220,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-text-1",
       "name": "toggle-text",
       "title": "With Text",
       "prose": "",
@@ -2883,6 +3229,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-sizes-2",
       "name": "toggle-sizes",
       "title": "Size",
       "prose": "Use the `size` prop to change the size of the toggle.",
@@ -2891,6 +3238,7 @@
       "hideCode": false
     },
     {
+      "id": "toggle-disabled-3",
       "name": "toggle-disabled",
       "title": "Disabled",
       "prose": "",
@@ -2901,6 +3249,7 @@
   ],
   "tooltip": [
     {
+      "id": "tooltip-sides-0",
       "name": "tooltip-sides",
       "title": "Side",
       "prose": "Use the `side` prop to change the position of the tooltip.",
@@ -2909,6 +3258,7 @@
       "hideCode": false
     },
     {
+      "id": "tooltip-keyboard-1",
       "name": "tooltip-keyboard",
       "title": "With Keyboard Shortcut",
       "prose": "",
@@ -2917,6 +3267,7 @@
       "hideCode": false
     },
     {
+      "id": "tooltip-disabled-2",
       "name": "tooltip-disabled",
       "title": "Disabled Button",
       "prose": "Show a tooltip on a disabled button by wrapping it with a span.",
@@ -2927,6 +3278,7 @@
   ],
   "trace": [
     {
+      "id": "trace-static-0",
       "name": "trace-static",
       "title": "Trace Line",
       "prose": "Use a `TraceLine` on its own for a step with no detail to show. It reads as plain text.",
@@ -2935,6 +3287,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-status-1",
       "name": "trace-status",
       "title": "Status",
       "prose": "Set `status` on `TraceLine` when a step is running, has failed or hasn't started yet.",
@@ -2943,6 +3296,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-description-2",
       "name": "trace-description",
       "title": "Description",
       "prose": "Put secondary text such as a diff stat, a duration or a count in a `TraceDescription` after the `TraceTitle`. It does not truncate.",
@@ -2951,6 +3305,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-collapsible-3",
       "name": "trace-collapsible",
       "title": "Collapsible",
       "prose": "Wrap the line in a `TraceCollapsible` to show more detail when it expands. Put the `TraceLine` inside `TraceCollapsibleTrigger` and the detail in `TraceCollapsibleContent`.",
@@ -2959,6 +3314,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-open-4",
       "name": "trace-open",
       "title": "Open State",
       "prose": "Rows start closed. Use `defaultOpen` on `TraceCollapsible` to start open, or `open` with `onOpenChange` to control a row.",
@@ -2967,6 +3323,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-link-5",
       "name": "trace-link",
       "title": "Link",
       "prose": "Wrap the `TraceLine` in an anchor. For a new tab, use an arrow-up-right icon and sr-only \"(opens in a new tab)\".",
@@ -2975,6 +3332,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-dialog-6",
       "name": "trace-dialog",
       "title": "Dialog",
       "prose": "Wrap the `TraceLine` in the dialog's trigger. The dialog owns its open state, Escape and focus return.",
@@ -2983,6 +3341,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-sheet-7",
       "name": "trace-sheet",
       "title": "Sheet",
       "prose": "The same shape as the dialog. Drawer and Popover work the same way.",
@@ -2991,6 +3350,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-group-8",
       "name": "trace-group",
       "title": "Group",
       "prose": "Put rows that sit next to each other in a `Trace`. It also styles any trigger or link that wraps a `TraceLine`.",
@@ -2999,6 +3359,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-sources-9",
       "name": "trace-sources",
       "title": "Sources",
       "prose": "A collapsible row whose detail is a `Trace` of link rows.",
@@ -3007,6 +3368,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-steps-10",
       "name": "trace-steps",
       "title": "Chain of Thought",
       "prose": "A chain of thought is a collapsible row with step rows inside. Set the parent's status and title from its children.",
@@ -3015,6 +3377,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-commit-11",
       "name": "trace-commit",
       "title": "Commit",
       "prose": "A commit is a collapsible row with a line for each changed file. Say what changed in the title, Added, Edited or Deleted, and put the line counts in the description. Each file opens its diff in a Sheet.",
@@ -3023,6 +3386,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-turn-12",
       "name": "trace-turn",
       "title": "Whole Turn",
       "prose": "Three levels: the turn, a summary, and the rows. Text between steps sits between two `Trace` lists.",
@@ -3031,6 +3395,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-thinking-13",
       "name": "trace-thinking",
       "title": "Reasoning",
       "prose": "Render a `reasoning` part from the AI SDK. The row is a `TraceLine` until the first text arrives. See Open State.",
@@ -3039,6 +3404,7 @@
       "hideCode": false
     },
     {
+      "id": "trace-tool-calls-14",
       "name": "trace-tool-calls",
       "title": "Tool",
       "prose": "Render tool parts from the AI SDK. Map the tool part as in Tool.",
@@ -3049,6 +3415,7 @@
   ],
   "typography": [
     {
+      "id": "typography-h1-0",
       "name": "typography-h1",
       "title": "h1",
       "prose": "",
@@ -3057,6 +3424,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-h2-1",
       "name": "typography-h2",
       "title": "h2",
       "prose": "",
@@ -3065,6 +3433,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-h3-2",
       "name": "typography-h3",
       "title": "h3",
       "prose": "",
@@ -3073,6 +3442,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-h4-3",
       "name": "typography-h4",
       "title": "h4",
       "prose": "",
@@ -3081,6 +3451,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-p-4",
       "name": "typography-p",
       "title": "p",
       "prose": "",
@@ -3089,6 +3460,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-blockquote-5",
       "name": "typography-blockquote",
       "title": "blockquote",
       "prose": "",
@@ -3097,6 +3469,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-table-6",
       "name": "typography-table",
       "title": "table",
       "prose": "",
@@ -3105,6 +3478,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-list-7",
       "name": "typography-list",
       "title": "list",
       "prose": "",
@@ -3113,6 +3487,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-inline-code-8",
       "name": "typography-inline-code",
       "title": "Inline code",
       "prose": "",
@@ -3121,6 +3496,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-lead-9",
       "name": "typography-lead",
       "title": "Lead",
       "prose": "",
@@ -3129,6 +3505,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-large-10",
       "name": "typography-large",
       "title": "Large",
       "prose": "",
@@ -3137,6 +3514,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-small-11",
       "name": "typography-small",
       "title": "Small",
       "prose": "",
@@ -3145,6 +3523,7 @@
       "hideCode": false
     },
     {
+      "id": "typography-muted-12",
       "name": "typography-muted",
       "title": "Muted",
       "prose": "",

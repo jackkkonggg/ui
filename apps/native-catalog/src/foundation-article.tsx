@@ -1,11 +1,12 @@
 import { useState } from "react"
 import { Table, Text, usePalette } from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
-import { View } from "react-native"
+import { Linking, View } from "react-native"
 
 import { CodeLine } from "./article-code"
+import { Anchor } from "./article-index"
 import { foundationCode } from "./article-source"
-import { foundationLink, type Page } from "./catalog-model"
+import { referenceLink, type Page } from "./catalog-model"
 import documents from "./foundation-docs.json"
 
 type FoundationSlug = keyof typeof documents
@@ -20,20 +21,31 @@ export function foundationMarkdown(slug: FoundationSlug) {
   return ["# " + title, description, ...blocks].join("\n\n")
 }
 
-function Prose({
+export function Prose({
   children,
   open,
   compact = false,
+  slug,
 }: {
   children: string
   open: Open
   compact?: boolean
+  slug?: string
 }) {
   const p = usePalette()
   const fontSize = compact ? 14 : 15
   const lineHeight = compact ? 22 : 25
   const tokens = children.split(/(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g)
-  const links = [...children.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)]
+  const available = (path: string) =>
+    path.startsWith("https://") || !!referenceLink(path, slug)
+  const links = [...children.matchAll(/\[([^\]]+)\]\(([^)]+)\)/g)].filter(
+    ([, , path]) => available(path)
+  )
+  function follow(path: string) {
+    const destination = referenceLink(path, slug)
+    if (destination) open(destination)
+    else if (path.startsWith("https://")) void Linking.openURL(path)
+  }
   const text = (
     <Text
       accessible={links.length ? false : undefined}
@@ -62,13 +74,12 @@ function Prose({
           )
         const link = token.match(/^\[([^\]]+)\]\(([^)]+)\)$/)
         if (link) {
-          const destination = foundationLink(link[2])
-          if (destination)
+          if (available(link[2]))
             return (
               <Text
                 key={i}
                 accessibilityRole="link"
-                onPress={() => open(destination)}
+                onPress={() => follow(link[2])}
                 style={{
                   fontSize,
                   lineHeight,
@@ -78,6 +89,7 @@ function Prose({
                 {link[1]}
               </Text>
             )
+          return link[1]
         }
         return token
       })}
@@ -96,8 +108,7 @@ function Prose({
         label: name,
       }))}
       onAccessibilityAction={(event) => {
-        const target = foundationLink(event.nativeEvent.actionName)
-        if (target) open(target)
+        follow(event.nativeEvent.actionName)
       }}
     >
       {text}
@@ -105,12 +116,21 @@ function Prose({
   )
 }
 
-function ArticleTable({ block, open }: { block: string; open: Open }) {
+export function ArticleTable({
+  block,
+  open,
+  slug,
+}: {
+  block: string
+  open: Open
+  slug?: string
+}) {
   const rows = block.split("\n").map((line) =>
     line
       .slice(1, -1)
+      .replaceAll("\\|", "\u0000")
       .split("|")
-      .map((cell) => cell.trim())
+      .map((cell) => cell.trim().replaceAll("\u0000", "|"))
   )
   const [headers, , ...body] = rows
   const widths: Record<string, number> = {
@@ -130,7 +150,7 @@ function ArticleTable({ block, open }: { block: string; open: Open }) {
         label: key,
         width: widths[key],
         render: (row) => (
-          <Prose compact open={open}>
+          <Prose compact open={open} slug={slug}>
             {String(row.cells[key])}
           </Prose>
         ),
@@ -217,19 +237,20 @@ export function FoundationArticle({
       {documents[slug].blocks.map((block, index) => {
         if (block.startsWith("## "))
           return (
-            <Text
-              key={index}
-              type="heading"
-              accessibilityRole="header"
-              style={{
-                marginTop: 12,
-                fontSize: 19,
-                lineHeight: 26,
-                fontWeight: "600",
-              }}
-            >
-              {block.slice(3)}
-            </Text>
+            <Anchor key={index} name={block.slice(3)}>
+              <Text
+                type="heading"
+                accessibilityRole="header"
+                style={{
+                  marginTop: 12,
+                  fontSize: 19,
+                  lineHeight: 26,
+                  fontWeight: "600",
+                }}
+              >
+                {block.slice(3)}
+              </Text>
+            </Anchor>
           )
         if (block.startsWith("|"))
           return <ArticleTable key={index} block={block} open={open} />

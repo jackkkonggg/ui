@@ -3,7 +3,7 @@ import { colors, radii } from "@jackkkonggg/vega-tokens"
 import { Animated, View } from "react-native"
 
 import { Action } from "./action"
-import { Icon, Text, usePalette } from "./foundations"
+import { Icon, Text, textHeightRounding, usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 
@@ -28,6 +28,8 @@ export function QuestionnaireChoice({
   onPress: () => void
 }) {
   const p = usePalette()
+  // Preserve the two CSS line boxes when Fabric rounds each label up.
+  const rounding = textHeightRounding(choiceLineHeight)
   const dark = p === colors.dark
   const selection = useMotionValue(Number(checked), motion.snap)
   return (
@@ -102,7 +104,7 @@ export function QuestionnaireChoice({
           )}
         </ChoiceMark>
       </Animated.View>
-      <View style={{ flex: 1, gap: 4 }}>
+      <View style={{ flex: 1, gap: 4 - rounding * 2 }}>
         <Text
           accessible={false}
           type="label"

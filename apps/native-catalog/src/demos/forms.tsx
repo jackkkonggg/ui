@@ -19,11 +19,13 @@ export function PaymentFields() {
   return (
     <DemoFrame width={448} gap={24}>
       <View key={version} style={{ gap: 28 }}>
-        <View style={{ gap: 6 }}>
+        <View style={{ gap: 6, marginBottom: -4 }}>
           <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
             Payment Method
           </V.Text>
-          <Hint>All transactions are secure and encrypted</Hint>
+          <V.FieldDescription>
+            All transactions are secure and encrypted
+          </V.FieldDescription>
         </View>
         <View style={{ gap: 28 }}>
           <V.Field>
@@ -89,15 +91,23 @@ export function PaymentFields() {
             </View>
           </View>
         </View>
-        <V.Separator />
-        <View style={{ gap: 6 }}>
+        <View style={{ height: 4, justifyContent: "center" }}>
+          <V.Separator />
+        </View>
+        <View style={{ gap: 6, marginBottom: -4 }}>
           <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
             Billing Address
           </V.Text>
-          <Hint>The billing address associated with your payment method</Hint>
+          <V.FieldDescription>
+            The billing address associated with your payment method
+          </V.FieldDescription>
         </View>
         <V.Field orientation="horizontal">
-          <V.Checkbox checked={same} onCheckedChange={toggle} />
+          <V.Checkbox
+            style={{ alignSelf: "center" }}
+            checked={same}
+            onCheckedChange={toggle}
+          />
           <V.FieldLabel>Same as shipping address</V.FieldLabel>
         </V.Field>
         <V.Field>
@@ -149,33 +159,28 @@ export function ProfileForm() {
           : ""
   return (
     <DemoFrame width={448}>
-      <V.Card style={{ padding: 24, gap: 24 }}>
+      <V.Card style={{ padding: 23, gap: 24 }}>
         <View style={{ gap: 4 }}>
-          <V.Text type="label" style={{ fontSize: 16, lineHeight: 24 }}>
+          <V.Text type="label-strong" style={{ fontSize: 16, lineHeight: 24 }}>
             Profile Settings
           </V.Text>
           <Hint>Update your profile information below.</Hint>
         </View>
-        <View style={{ gap: 12 }}>
-          <V.Field>
-            <V.FieldLabel>Username</V.FieldLabel>
-            <V.Field>
-              <V.Input
-                aria-label="Username"
-                placeholder="shadcn"
-                autoCapitalize="none"
-                value={username}
-                onValueChange={write}
-              />
-              <V.FieldError>{(submitted && error) || undefined}</V.FieldError>
-            </V.Field>
-            <V.FieldDescription>
-              This is your public display name. Must be between 3 and 10
-              characters. Must only contain letters, numbers, and underscores.
-            </V.FieldDescription>
-          </V.Field>
-        </View>
-        <DemoRow style={{ justifyContent: "flex-start" }}>
+        <V.Field>
+          <V.FieldLabel>Username</V.FieldLabel>
+          <V.Input
+            placeholder="shadcn"
+            autoCapitalize="none"
+            value={username}
+            onValueChange={write}
+          />
+          <V.FieldDescription>
+            This is your public display name. Must be between 3 and 10
+            characters. Must only contain letters, numbers, and underscores.
+          </V.FieldDescription>
+          {submitted && !!error && <V.FieldError>{error}</V.FieldError>}
+        </V.Field>
+        <DemoRow gap={12} style={{ justifyContent: "flex-start" }}>
           <V.Button
             variant="outline"
             onClick={() => {

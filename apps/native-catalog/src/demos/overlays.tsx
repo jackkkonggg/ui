@@ -2,7 +2,8 @@ import React, { useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { Platform, View } from "react-native"
 
-import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { DemoFrame, DemoRow, Hint } from "./layout"
+import { OverlayIcon } from "./overlay-menu"
 
 function Dimensions() {
   return (
@@ -122,7 +123,7 @@ function Delivery({
   )
 }
 const commandGroups = [
-  ["Calendar", "Calendar", "Suggestions", ""],
+  ["Calendar", "CalendarBlank", "Suggestions", ""],
   ["Search Emoji", "Smiley", "Suggestions", ""],
   ["Calculator", "Calculator", "Suggestions", ""],
   ["Profile", "User", "Settings", "⌘P"],
@@ -132,7 +133,7 @@ const commandGroups = [
 export function CommandPreview() {
   return (
     <DemoFrame width={384}>
-      <V.Command>
+      <V.Command style={{ minHeight: 312 }}>
         <V.CommandInput placeholder="Type a command or search..." />
         <V.CommandList>
           <V.CommandEmpty>No results found.</V.CommandEmpty>
@@ -147,7 +148,7 @@ export function CommandPreview() {
                       key={label}
                       disabled={label === "Calculator"}
                     >
-                      <DemoIcon name={icon} muted />
+                      <OverlayIcon name={icon} />
                       {label}
                       {shortcut && (
                         <V.CommandShortcut>{shortcut}</V.CommandShortcut>

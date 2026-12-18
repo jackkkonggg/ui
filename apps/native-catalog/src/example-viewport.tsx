@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react"
+import { useReducedMotion } from "@jackkkonggg/vega-native"
 import {
   ScrollView,
   View,
@@ -16,7 +17,11 @@ import {
 
 type Boundary = (top: number, bottom: number) => void
 
-export function useExampleViewport(scroll: React.RefObject<ScrollView | null>) {
+export function useExampleViewport(
+  scroll: React.RefObject<ScrollView | null>,
+  route: string
+) {
+  const reduced = useReducedMotion()
   const viewport = useMemo(() => {
     const pending = new Set<Boundary>()
     let offset = 0
@@ -41,7 +46,7 @@ export function useExampleViewport(scroll: React.RefObject<ScrollView | null>) {
           node.measureInWindow((_nx, y) =>
             scroll.current?.scrollTo({
               y: Math.max(0, offset + y - top - 24),
-              animated: true,
+              animated: !reduced,
             })
           )
         )
@@ -50,7 +55,7 @@ export function useExampleViewport(scroll: React.RefObject<ScrollView | null>) {
         offset = event.nativeEvent.contentOffset.y
         refresh()
       },
-      top: () => scroll.current?.scrollTo({ y: 0, animated: true }),
+      top: () => scroll.current?.scrollTo({ y: 0, animated: !reduced }),
       observe(check: Boundary) {
         pending.add(check)
         refresh()
@@ -64,7 +69,7 @@ export function useExampleViewport(scroll: React.RefObject<ScrollView | null>) {
         pending.clear()
       },
     }
-  }, [scroll])
+  }, [scroll, reduced, route])
   useEffect(() => () => viewport.dispose(), [viewport])
   return viewport
 }

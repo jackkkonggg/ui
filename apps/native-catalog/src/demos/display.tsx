@@ -4,6 +4,7 @@ import { colors, radii } from "@jackkkonggg/vega-tokens"
 import { Clipboard, Image, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
+import { OverlayIcon } from "./overlay-menu"
 
 export function AspectPreview() {
   const dark = V.usePalette() === colors.dark
@@ -193,8 +194,8 @@ export function CardPreview({
               {t[2]}
             </V.Button>
           </View>
-          <V.Field>
-            <V.FieldLabel>{t[3]}</V.FieldLabel>
+          <V.Field style={{ gap: 8 }}>
+            <V.Label>{t[3]}</V.Label>
             <V.Input
               keyboardType="email-address"
               autoCapitalize="none"
@@ -203,7 +204,7 @@ export function CardPreview({
               onValueChange={input}
             />
           </V.Field>
-          <View style={{ gap: 8 }}>
+          <V.Field style={{ gap: 8 }}>
             <View
               style={{
                 flexDirection: "row",
@@ -211,7 +212,7 @@ export function CardPreview({
                 justifyContent: "space-between",
               }}
             >
-              <V.Text type="label">{t[4]}</V.Text>
+              <V.Label>{t[4]}</V.Label>
               <V.Action
                 style={{
                   minHeight: 20,
@@ -221,7 +222,9 @@ export function CardPreview({
                 }}
                 onPress={() => tell("Password recovery selected.")}
               >
-                {t[5]}
+                <V.Text type="body-sm" style={{ lineHeight: 20 }}>
+                  {t[5]}
+                </V.Text>
               </V.Action>
             </View>
             <V.Input
@@ -230,7 +233,7 @@ export function CardPreview({
               value={password}
               onValueChange={secret}
             />
-          </View>
+          </V.Field>
           <View style={{ gap: 8 }}>
             <V.Button
               variant="default"
@@ -308,6 +311,7 @@ export function LanguagePicker({
   )
 }
 export function EmptyPreview() {
+  const p = V.usePalette()
   const [selected, set] = useState("")
   if (selected && selected !== "help")
     return (
@@ -334,8 +338,9 @@ export function EmptyPreview() {
         </V.EmptyMedia>
         <V.EmptyTitle>No Projects Yet</V.EmptyTitle>
         <V.EmptyDescription>
-          You haven't created any projects yet. Get started by creating your
-          first project.
+          {
+            "You haven't created any projects yet.\nGet started by creating your first project."
+          }
         </V.EmptyDescription>
       </V.EmptyHeader>
       <V.EmptyContent>
@@ -351,11 +356,12 @@ export function EmptyPreview() {
       <V.Button
         size="sm"
         variant="link"
+        labelStyle={{ color: p["muted-foreground"] }}
         style={{ alignSelf: "center" }}
         onClick={() => set(selected ? "" : "help")}
       >
         Learn More
-        <DemoIcon name="ArrowUpRight" size={14} />
+        <DemoIcon name="ArrowUpRight" size={14} muted />
       </V.Button>
       {selected === "help" && (
         <Hint>Create a project to organize your work.</Hint>
@@ -443,7 +449,7 @@ const invoices = [
 }))
 export function TablePreview() {
   const p = V.usePalette()
-  const [width, measure] = useState(0)
+  const [width, measure] = useState(364)
   return (
     <View onLayout={(event) => measure(event.nativeEvent.layout.width)}>
       <V.Table
@@ -470,7 +476,7 @@ export function TablePreview() {
               style={{
                 flexDirection: "row",
                 justifyContent: "space-between",
-                backgroundColor: p.muted,
+                backgroundColor: p.muted.slice(0, 7) + "80",
                 paddingHorizontal: 8,
                 paddingVertical: 8,
               }}
@@ -529,7 +535,17 @@ export function DataTablePreview() {
             </V.Text>
           ),
         },
-        { key: "amount", label: "Amount", align: "right", width: 73 },
+        {
+          key: "amount",
+          label: "Amount",
+          align: "right",
+          width: 73,
+          render: ({ cells }) => (
+            <V.Text type="label" style={{ lineHeight: 20 }}>
+              {cells.amount}
+            </V.Text>
+          ),
+        },
       ]}
       rows={payments}
       renderRowActions={({ id, cells }) => (
@@ -545,7 +561,7 @@ export function DataTablePreview() {
               paddingVertical: 0,
             }}
           >
-            <DemoIcon name="DotsThree" size={12} />
+            <OverlayIcon name="DotsThreeOutline" size={12} />
           </V.DropdownMenuTrigger>
           <V.DropdownMenuContent align="end">
             <V.DropdownMenuLabel>Actions</V.DropdownMenuLabel>

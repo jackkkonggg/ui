@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { View } from "react-native"
+import { Platform, View } from "react-native"
 
 import { Hint } from "./layout"
 
@@ -118,6 +118,8 @@ export function ChartPreview() {
                 style={{
                   fontSize: wide ? 30 : 18,
                   lineHeight: wide ? 30 : 18,
+                  letterSpacing: 0,
+                  top: wide && Platform.OS === "macos" ? 4 : 0,
                   fontWeight: "700",
                   color: p.foreground + "cc",
                 }}

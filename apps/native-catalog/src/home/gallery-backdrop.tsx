@@ -26,15 +26,22 @@ export function GalleryBackdrop({ width }: { width: number }) {
       style={StyleSheet.absoluteFill}
     >
       {!dark && (
-        <Svg width="100%" height={480}>
+        <Svg width={width} height={480} viewBox={`0 0 ${width} 480`}>
           <Defs>
-            <LinearGradient id="top" x1="0%" x2="0%" y1="0%" y2="100%">
+            <LinearGradient
+              id="top"
+              gradientUnits="userSpaceOnUse"
+              x1={0}
+              x2={0}
+              y1={0}
+              y2={480}
+            >
               <Stop offset="0" stopColor={p.background} />
-              <Stop offset=".5" stopColor={p.muted} />
+              <Stop offset={0.5} stopColor={p.muted} />
               <Stop offset="1" stopColor={p.muted} stopOpacity={0} />
             </LinearGradient>
           </Defs>
-          <Rect width="100%" height="100%" fill="url(#top)" />
+          <Rect width={width} height={480} fill="url(#top)" />
         </Svg>
       )}
       {width >= 2200 && (
@@ -88,7 +95,7 @@ export function GalleryBackdrop({ width }: { width: number }) {
                 stopOpacity={0}
               />
               <Stop
-                offset=".5"
+                offset={0.5}
                 stopColor={dark ? p.background : p.muted}
                 stopOpacity={0.8}
               />

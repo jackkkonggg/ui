@@ -5,7 +5,7 @@ import type {
   AlertProps,
   AlertTitleProps,
 } from "@jackkkonggg/vega-ui/alert"
-import { View, type ViewStyle } from "react-native"
+import { Platform, View, type ViewStyle } from "react-native"
 
 import { Foreground, Panel, Text, usePalette } from "./foundations"
 
@@ -92,7 +92,13 @@ export function AlertDescription({ children }: AlertDescriptionProps) {
   return (
     <Foreground color={tone.description}>
       {typeof children === "string" || typeof children === "number" ? (
-        <Text type="body-sm" style={{ lineHeight: 20 }}>
+        <Text
+          type="body-sm"
+          style={{
+            lineHeight: 20,
+            letterSpacing: Platform.OS === "macos" ? -0.025 : 0,
+          }}
+        >
           {children}
         </Text>
       ) : (

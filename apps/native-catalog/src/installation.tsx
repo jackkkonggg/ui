@@ -2,10 +2,12 @@ import { useState } from "react"
 import { Action, CodeBlock, Text, usePalette } from "@jackkkonggg/vega-native"
 import { Clipboard, View } from "react-native"
 
+import { Anchor } from "./article-index"
 import { installation } from "./article-source"
+import { installationSections } from "./catalog-model"
 import { Glyph } from "./galleries/glyph"
 
-const sample = `import { Button, OverlayHost } from "@jackkkonggg/vega-native"
+export const sample = `import { Button, OverlayHost } from "@jackkkonggg/vega-native"
 
 export function App() {
   return (
@@ -24,38 +26,32 @@ export function Installation({ openButton }: { openButton: () => void }) {
         Set up Vega in a React Native app for iOS or macOS.
       </Text>
       <View style={{ gap: 8 }}>
-        <Text type="heading">Install the packages</Text>
-        <Text>
-          In this workspace, add @jackkkonggg/vega-native to your app and
-          install the SVG renderer. For an app outside the workspace, pack
-          vega-native and vega-tokens and install both local tarballs. Set the
-          package manager’s @jackkkonggg/vega-tokens override to the local
-          tokens tarball so vega-native resolves that copy.
-        </Text>
+        <Anchor name={installationSections[0].title}>
+          <Text type="heading" accessibilityRole="header">
+            {installationSections[0].title}
+          </Text>
+        </Anchor>
+        <Text>{installationSections[0].body}</Text>
         <CodeBlock
           language="Terminal · workspace app"
           code={installation.code + "\ncd ios && pod install"}
         />
       </View>
       <View style={{ gap: 8 }}>
-        <Text type="heading">Configure the Apple host</Text>
-        <Text>
-          Add Onest.ttf, IBMPlexMono-500.ttf and IBMPlexMono-600.ttf from the
-          native package to Copy Bundle Resources. Register them before mounting
-          React.
-        </Text>
-        <Text>
-          On Mac, resolve react-native imports to react-native-macos. A manually
-          configured Podfile needs RNSVG and the VegaNative accessibility pod in
-          the macOS app target.
-        </Text>
+        <Anchor name={installationSections[1].title}>
+          <Text type="heading" accessibilityRole="header">
+            {installationSections[1].title}
+          </Text>
+        </Anchor>
+        <Text>{installationSections[1].body}</Text>
       </View>
       <View style={{ gap: 8 }}>
-        <Text type="heading">Use a component</Text>
-        <Text>
-          Mount one OverlayHost at the root of the window so menus and dialogs
-          can appear above the page.
-        </Text>
+        <Anchor name={installationSections[2].title}>
+          <Text type="heading" accessibilityRole="header">
+            {installationSections[2].title}
+          </Text>
+        </Anchor>
+        <Text>{installationSections[2].body}</Text>
         <CodeBlock
           language="App.tsx"
           code={sample}

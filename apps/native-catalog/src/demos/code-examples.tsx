@@ -1,7 +1,14 @@
 import React, { useEffect, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
 import { colors } from "@jackkkonggg/vega-tokens"
-import { Animated, Clipboard, Easing, Platform, View } from "react-native"
+import {
+  Animated,
+  Clipboard,
+  Easing,
+  Platform,
+  useWindowDimensions,
+  View,
+} from "react-native"
 
 import { CopyGlyph } from "../article-code"
 import { exportText } from "../galleries/export-text"
@@ -147,8 +154,9 @@ function CodePane({
   )
   const diff = kind === "diff" || sample.diff,
     destructive = kind === "destructive" || sample.destructive
+  const { fontScale } = useWindowDimensions()
   const fontSize = sample.small ? 12 : 14,
-    lineHeight = sample.small ? 19 : 23
+    lineHeight = fontSize * 1.625
   const surface = destructive || p === colors.light ? p.background : "#ffffff0b"
   const text = sample.code.slice(0, limit)
   const raw = text.split("\n")
@@ -203,6 +211,7 @@ function CodePane({
             key={i}
             style={{
               flexDirection: "row",
+              height: wrap || fontScale !== 1 ? undefined : lineHeight,
               paddingHorizontal: sample.small ? 12 : 16,
               gap: 12,
               backgroundColor:

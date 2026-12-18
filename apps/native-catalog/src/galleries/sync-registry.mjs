@@ -2,7 +2,12 @@ import assert from "node:assert/strict"
 import { readdirSync, readFileSync } from "node:fs"
 import ts from "typescript"
 
-import { syncArtifact } from "../../scripts/catalog-artifact.mjs"
+import { syncArtifact, syncJson } from "../../scripts/catalog-artifact.mjs"
+import {
+  highlight,
+  highlighter,
+  palette,
+} from "../../scripts/code-highlighter.mjs"
 
 const registry = new URL("../../../v4/registry/bases/ui-sdk/", import.meta.url)
 const read = (path) => readFileSync(new URL(path, registry), "utf8")
@@ -152,15 +157,18 @@ const charts = files("charts/")
     }
   })
 
+const publicItem = (slug) =>
+  JSON.parse(
+    readFileSync(
+      new URL("../../../v4/public/r/vega/" + slug + ".json", import.meta.url)
+    )
+  )
+
 const blocks = files("blocks/")
   .filter((f) => /^(dashboard|login|signup|settings|sidebar)-\d+$/.test(f))
   .sort()
   .map((slug) => {
-    const item = JSON.parse(
-      readFileSync(
-        new URL("../../../v4/public/r/vega/" + slug + ".json", import.meta.url)
-      )
-    )
+    const item = publicItem(slug)
     const family = slug.split("-")[0]
     return {
       slug,
@@ -169,6 +177,32 @@ const blocks = files("blocks/")
       group: family[0].toUpperCase() + family.slice(1),
     }
   })
+
+const registryNames = new Set(
+  Object.values(
+    JSON.parse(
+      readFileSync(new URL("../web-reference.json", import.meta.url), "utf8")
+    )
+  ).flatMap(({ items }) => items ?? [])
+)
+const galleryItems = [
+  ...charts,
+  ...blocks,
+  ...Array.from(registryNames, (slug) => ({ slug })),
+]
+const runs = {}
+for (const { slug } of galleryItems) {
+  const item = publicItem(slug)
+  assert.equal(item.name, slug)
+  assert(item.files.length, slug)
+  runs[slug] = item.files.map(({ path, content }) => {
+    assert(content, path)
+    const language = path.endsWith(".json") ? "json" : "tsx"
+    return highlight(content, language).runs
+  })
+}
+highlighter.dispose()
+syncJson(new URL("gallery-syntax.json", import.meta.url), { palette, runs })
 
 const sidebarData = {}
 for (const block of blocks.filter((b) => b.group === "Sidebar")) {
@@ -193,6 +227,14 @@ for (const block of blocks.filter((b) => b.group === "Sidebar")) {
 }
 
 const iconNames = new Set([
+  "Monitor",
+  "DeviceTablet",
+  "DeviceMobile",
+  "Cursor",
+  "Hexagon",
+  "Broadcast",
+  "ChartPie",
+  "Terminal",
   "Star",
   "Globe",
   "CornersIn",
@@ -354,7 +396,17 @@ const generated =
     )
     .join("\n")
 const target = new URL("registry.generated.ts", import.meta.url)
-syncArtifact(target, generated)
+const loaders = galleryItems.map(
+  ({ slug }) =>
+    `  "${slug}": () => require("../../../v4/public/r/vega/${slug}.json"),`
+)
+syncArtifact(
+  target,
+  generated +
+    "\nexport const gallerySources = {\n" +
+    loaders.join("\n") +
+    "\n}\n"
+)
 console.log(
   charts.length +
     " charts, " +

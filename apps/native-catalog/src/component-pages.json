@@ -129,6 +129,7 @@
   },
   {
     "slug": "code-block",
+    "isNew": true,
     "title": "Code Block",
     "description": "Displays code, terminal output and diffs with an optional header, line numbers and a copy button.",
     "previewClasses": "h-auto",
@@ -169,6 +170,7 @@
   },
   {
     "slug": "data-table",
+    "installable": false,
     "title": "Data Table",
     "description": "Powerful table and datagrids built using TanStack Table.",
     "previewClasses": "items-start h-auto px-4 md:px-8",
@@ -177,6 +179,7 @@
   },
   {
     "slug": "date-picker",
+    "installable": false,
     "title": "Date Picker",
     "description": "A date picker component with range and presets.",
     "previewClasses": "",
@@ -521,6 +524,7 @@
   },
   {
     "slug": "trace",
+    "isNew": true,
     "title": "Trace",
     "description": "The building block for reasoning, tool calls, sources and more.",
     "previewClasses": "h-auto",
@@ -529,6 +533,7 @@
   },
   {
     "slug": "typography",
+    "installable": false,
     "title": "Text styles",
     "description": "Styles for headings, paragraphs, lists, etc.",
     "previewClasses": "h-auto",

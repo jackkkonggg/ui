@@ -1,5 +1,5 @@
 import React, { createContext, use, useId, useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { colors, radii } from "@jackkkonggg/vega-tokens"
 import {
   commandKey,
   commandKeys,
@@ -16,14 +16,7 @@ import {
 } from "@jackkkonggg/vega-ui/command"
 import { firstEnabled } from "@jackkkonggg/vega-ui/listbox"
 import { fuzzyScore } from "@ui-sdk/core/text-match"
-import {
-  Platform,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-  type ViewStyle,
-} from "react-native"
+import { Platform, ScrollView, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
@@ -34,17 +27,17 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { vegaFocusProps } from "./focus"
+import { scaleAlpha } from "./focus"
 import {
   Foreground,
   Icon,
-  inputTextStyle,
   Text,
   textOf,
   textRuns,
   usePalette,
 } from "./foundations"
 import { useHoverIntent } from "./hover-intent"
+import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 import { keyboardProps } from "./keys"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
@@ -184,30 +177,28 @@ export function CommandInput({
     }
   )
   return (
-    <View
+    <InputGroup
+      restingBorderColor={scaleAlpha(p.input, 0.3)}
       style={{
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 8,
+        backgroundColor:
+          p === colors.light ? scaleAlpha(p.input, 0.3) : p.foreground + "12",
         minHeight: 32,
+        marginTop: 4,
+        marginHorizontal: 4,
         paddingHorizontal: 8,
-        marginBottom: 4,
-        borderBottomWidth: StyleSheet.hairlineWidth,
-        borderColor: p.border,
       }}
     >
-      <Icon name="magnifying-glass" size={16} color={p["muted-foreground"]} />
-      <TextInput
-        {...vegaFocusProps}
+      <InputGroupAddon align="inline-start" style={{ opacity: 0.5 }}>
+        <Icon name="magnifying-glass" size={16} color={p["muted-foreground"]} />
+      </InputGroupAddon>
+      <InputGroupInput
         {...keys}
         testID={command.testID && command.testID + "-input"}
-        accessibilityLabel={ariaLabel ?? placeholder}
+        aria-label={ariaLabel ?? placeholder}
         autoFocus={autoFocus}
         autoCorrect={false}
         autoCapitalize="none"
         placeholder={placeholder}
-        placeholderTextColor={p["muted-foreground"]}
-        selectionColor={p.ring}
         value={command.query}
         onChangeText={command.setQuery}
         submitBehavior="submit"
@@ -215,15 +206,9 @@ export function CommandInput({
         onSubmitEditing={() =>
           command.highlighted !== null && command.run(command.highlighted)
         }
-        style={{
-          flex: 1,
-          ...inputTextStyle("body-sm"),
-          height: Platform.OS === "macos" ? undefined : 36,
-          paddingVertical: 0,
-          color: p.foreground,
-        }}
+        style={{ height: Platform.OS === "macos" ? undefined : 30 }}
       />
-    </View>
+    </InputGroup>
   )
 }
 
@@ -235,6 +220,7 @@ export function CommandList({
   return (
     <ScrollView
       style={{ flexShrink: 1, flexGrow: 0, maxHeight }}
+      contentContainerStyle={{ paddingVertical: 4 }}
       {...command.viewport.scrollProps()}
       keyboardShouldPersistTaps="handled"
     >
@@ -275,7 +261,8 @@ export function CommandGroup({ heading, children }: CommandGroupProps) {
         <Text
           type="caption"
           style={{
-            paddingHorizontal: 8,
+            paddingHorizontal: 12,
+            fontWeight: "500",
             paddingVertical: 6,
             lineHeight: 16,
             color: p["muted-foreground"],
@@ -288,6 +275,8 @@ export function CommandGroup({ heading, children }: CommandGroupProps) {
     </GroupContext>
   )
 }
+
+const HighlightedItem = createContext(false)
 
 export function CommandItem({
   value,
@@ -327,6 +316,8 @@ export function CommandItem({
       active={command.highlighted === id}
       style={{
         minHeight: 32,
+        marginHorizontal: 4,
+        backgroundColor: command.highlighted === id ? p.muted : "transparent",
         paddingVertical: 3,
         paddingHorizontal: 7,
         gap: 8,
@@ -336,17 +327,19 @@ export function CommandItem({
       }}
       onPress={run}
     >
-      <Foreground color={p.foreground} iconSize={16}>
-        {textRuns(children, (run) => (
-          <Text
-            type="body-sm"
-            accessible={false}
-            style={{ flexGrow: 1, flexShrink: 1, lineHeight: 20 }}
-          >
-            {run}
-          </Text>
-        ))}
-      </Foreground>
+      <HighlightedItem value={command.highlighted === id}>
+        <Foreground color={p.foreground} iconSize={16}>
+          {textRuns(children, (run) => (
+            <Text
+              type="body-sm"
+              accessible={false}
+              style={{ flexGrow: 1, flexShrink: 1, lineHeight: 20 }}
+            >
+              {run}
+            </Text>
+          ))}
+        </Foreground>
+      </HighlightedItem>
     </Action>
   )
 }
@@ -357,7 +350,11 @@ export function CommandShortcut({ children }: CommandShortcutProps) {
     <Text
       accessible={false}
       type="caption"
-      style={{ marginStart: "auto", color: p["muted-foreground"] }}
+      style={{
+        marginStart: "auto",
+        letterSpacing: 1.2,
+        color: use(HighlightedItem) ? p.foreground : p["muted-foreground"],
+      }}
     >
       {children}
     </Text>
@@ -372,7 +369,7 @@ export function CommandSeparator() {
   return (
     <View
       style={{
-        height: StyleSheet.hairlineWidth,
+        height: 1,
         marginVertical: 4,
         marginHorizontal: -4,
         backgroundColor: p.border,

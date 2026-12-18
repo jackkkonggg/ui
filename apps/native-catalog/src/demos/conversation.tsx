@@ -7,6 +7,7 @@ import {
   NativeModules,
   Platform,
   Share,
+  useWindowDimensions,
   View,
 } from "react-native"
 
@@ -399,6 +400,7 @@ export function TraceSteps() {
                       style={{
                         fontSize: i === 0 ? 14 : 12,
                         lineHeight: i === 0 ? 22.75 : 19.5,
+                        top: Platform.OS === "macos" && i !== 0 ? -1 : 0,
                         color: i === 3 ? p.destructive : p.foreground,
                       }}
                     >
@@ -438,6 +440,7 @@ const code = lines
   .map((line) => line.map((token) => token[0]).join(""))
   .join("\n")
 export function CodeSample() {
+  const { fontScale } = useWindowDimensions()
   const p = V.usePalette(),
     dark = p === colors.dark,
     [wrap, set] = useState(false),
@@ -457,6 +460,8 @@ export function CodeSample() {
       report("Couldn’t save the code. Try again.")
     }
   }
+  // AppKit places the Plex Mono baseline lower in a relaxed line box.
+  const codeTop = Platform.OS === "macos" ? -fontScale : 0
   const body = (
     <View style={{ minWidth: "100%", paddingTop: 8, paddingBottom: 16 }}>
       {lines.map((line, i) => (
@@ -466,6 +471,7 @@ export function CodeSample() {
             flexDirection: "row",
             paddingHorizontal: 16,
             gap: 12,
+            height: wrap || fontScale !== 1 ? undefined : 22.75,
             backgroundColor: i >= 5 && i <= 9 ? p.muted : "transparent",
           }}
         >
@@ -474,6 +480,7 @@ export function CodeSample() {
             type="metadata"
             style={{
               width: 24,
+              top: codeTop,
               fontSize: 14,
               lineHeight: 22.75,
               textAlign: "right",
@@ -488,6 +495,7 @@ export function CodeSample() {
             style={{
               lineHeight: 22.75,
               fontSize: 14,
+              top: codeTop,
               flexShrink: wrap ? 1 : 0,
             }}
           >

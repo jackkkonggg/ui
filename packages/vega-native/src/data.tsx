@@ -49,6 +49,7 @@ type Selection = {
   change: (ids: string[], checked: boolean) => void
 }
 type TableProps = {
+  variant?: "default" | "prose"
   footer?: React.ReactNode
   columns: readonly TableColumn[]
   rows: readonly TableRow[]
@@ -157,6 +158,7 @@ function TableRowSurface({
   )
 }
 export function Table({
+  variant = "default",
   columns,
   footer,
   rows,
@@ -170,6 +172,7 @@ export function Table({
 }: TableProps) {
   const p = usePalette(),
     [width, measure] = useState(0)
+  const prose = variant === "prose"
   const checkWidth = onReorder ? 42 : 24
   const actionWidth = 40
   const total = columns.reduce(
@@ -216,7 +219,13 @@ export function Table({
     return {
       flexGrow: col.fixed ? 0 : (col.width ?? 110),
       flexBasis: col.width ?? 110,
-      paddingHorizontal: 8,
+      paddingHorizontal: prose ? 16 : 8,
+      ...(prose && {
+        borderLeftWidth: 1,
+        borderColor: p.border,
+        alignSelf: "stretch" as const,
+        justifyContent: "center" as const,
+      }),
       paddingVertical: header ? 0 : 8,
       alignItems:
         col.align === "right"
@@ -229,9 +238,22 @@ export function Table({
   return (
     <View onLayout={(e) => measure(e.nativeEvent.layout.width)}>
       <ScrollView horizontal keyboardShouldPersistTaps="handled">
-        <View style={{ width: Math.max(width, total) }}>
+        <View
+          style={{
+            width: Math.max(width, total),
+            ...(prose && {
+              borderRightWidth: 1,
+              borderTopWidth: 1,
+              borderColor: p.border,
+            }),
+          }}
+        >
           <TableRowSurface
-            style={{ ...rowStyle, minHeight: 40, ...headerStyle }}
+            style={{
+              ...rowStyle,
+              minHeight: prose ? 40 : 40.5,
+              ...headerStyle,
+            }}
           >
             {onReorder && <View style={{ width: 32 }} />}
             {selection && (
@@ -256,6 +278,11 @@ export function Table({
                 (!sortable || col.key === sortable) ? (
                   <Action
                     accessibilityLabel={"Sort by " + col.label}
+                    accessibilityValue={
+                      sort?.key === col.key
+                        ? { text: sort.descending ? "Descending" : "Ascending" }
+                        : undefined
+                    }
                     onPress={() => onSort(col.key)}
                     style={{
                       minHeight: 38,
@@ -270,23 +297,22 @@ export function Table({
                     >
                       {col.label}
                     </Text>
-                    {sort?.key === col.key ? (
+                    {!sortable && sort?.key === col.key ? (
                       <Text accessible={false} type="caption">
                         {sort.descending ? "↓" : "↑"}
                       </Text>
                     ) : (
-                      <View
-                        style={{ flexDirection: "row", alignItems: "center" }}
-                      >
-                        <View style={{ transform: [{ rotate: "180deg" }] }}>
-                          <Icon name="arrow-up" size={10} />
-                        </View>
-                        <Icon name="arrow-up" size={10} />
-                      </View>
+                      <Icon name="arrows-down-up" size={16} />
                     )}
                   </Action>
                 ) : (
-                  <Text type="label" style={{ lineHeight: 20 }}>
+                  <Text
+                    type="label"
+                    style={{
+                      lineHeight: 20,
+                      ...(prose && { fontWeight: "700" as const }),
+                    }}
+                  >
                     {col.label}
                   </Text>
                 )}
@@ -309,9 +335,15 @@ export function Table({
                       zIndex: 1,
                       transform: [{ translateY: drag.dy }],
                     }
-                  : rowStyle
+                  : !prose && !footer && index === rows.length - 1
+                    ? { ...rowStyle, borderBottomWidth: 0, minHeight: 36 }
+                    : rowStyle
               }
-              selected={selection?.ids.has(row.id) || drag?.id === row.id}
+              selected={
+                (prose && index % 2 === 1) ||
+                selection?.ids.has(row.id) ||
+                drag?.id === row.id
+              }
             >
               {onReorder && (
                 <DragHandle
@@ -476,6 +508,7 @@ export function DataTable({
         }
       >
         <Table
+          headerStyle={selectable ? { minHeight: 41 } : undefined}
           columns={visible}
           rows={filtered.slice((current - 1) * size, current * size)}
           sort={sort}

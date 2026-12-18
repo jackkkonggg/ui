@@ -32,7 +32,11 @@ final class CatalogUITests: XCTestCase {
         }
         #if os(macOS)
         if id.hasPrefix("nav-") && !element(id).exists {
-            element("section-components").click()
+            let slug = String(id.dropFirst(4))
+            searchCatalog(slug)
+            let section = slug == "settings" ? "examples" : slug == "typography" ? "foundations" : "components"
+            activate("entry-" + section + "-" + slug)
+            return
         }
         #endif
         let control = element(id)
@@ -85,7 +89,7 @@ final class CatalogUITests: XCTestCase {
 
     private func revealCode(_ id: String) -> XCUIElement {
         let code = element(id)
-        XCTAssertTrue(code.exists, id)
+        XCTAssertTrue(code.waitForExistence(timeout: 5), id)
         let article = app.scrollViews.containing(.any, identifier: id).firstMatch
         let viewport = article.frame
         let margin = article.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.8))
@@ -108,12 +112,47 @@ final class CatalogUITests: XCTestCase {
         openComponent("calendar")
         activate("view-native-source")
         try assertHighlighted(revealCode("code-source"), "Calendar source")
+        #if os(macOS)
+        XCTAssertFalse(element("view-native-source").exists)
+        #else
         activate("view-native-source")
+        #endif
         try assertHighlighted(revealCode("code-usage"), "Calendar usage")
         activate("catalog-theme")
         defer { activate("catalog-theme") }
         try assertHighlighted(revealCode("code-usage"), "Calendar usage after theme change")
     }
+
+    #if os(macOS)
+    func testProfileLabelFocusesUsername() {
+        openComponent("form")
+        let username = app.textFields["Username"].firstMatch
+        XCTAssertTrue(username.waitForExistence(timeout: 5))
+        username.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0))
+            .withOffset(CGVector(dx: 0, dy: -22)).click()
+        let focus = NSPredicate(format: "hasKeyboardFocus == true")
+        let ready = XCTNSPredicateExpectation(predicate: focus, object: username)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 3), .completed)
+        username.typeText("sample")
+        XCTAssertEqual(username.value as? String, "sample")
+    }
+
+    func testPasswordLabelFocusesSecureEditor() {
+        openComponent("card")
+        let password = app.secureTextFields.firstMatch
+        XCTAssertTrue(password.waitForExistence(timeout: 5))
+        // The label is grouped with its editor in the accessibility tree.
+        password.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0))
+            .withOffset(CGVector(dx: 0, dy: -18)).click()
+        let focus = NSPredicate(format: "hasKeyboardFocus == true")
+        let ready = XCTNSPredicateExpectation(predicate: focus, object: password)
+        XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 3), .completed)
+        password.typeText("sample")
+        let displayed = password.value as? String ?? ""
+        XCTAssertEqual(displayed.count, 6)
+        XCTAssertFalse(displayed.contains("sample"))
+    }
+    #endif
 
     func testCalendarKeepsPreviousDatesReadable() throws {
         openComponent("calendar")
@@ -249,6 +288,98 @@ final class CatalogUITests: XCTestCase {
         italic.click()
     }
 
+    func testSidebarSeparatesHoveredAndSelectedLinks() throws {
+        activate("section-foundations")
+        activate("sidebar-foundations-theming")
+        let selected = element("sidebar-foundations-theming")
+        let adjacent = element("sidebar-foundations-installation")
+        XCTAssertEqual(adjacent.frame.height, 30, accuracy: 0.5)
+        XCTAssertEqual(selected.frame.minY - adjacent.frame.maxY, 2, accuracy: 0.5)
+        let window = app.windows.firstMatch
+        let frame = window.frame
+        let upper = adjacent.frame
+        let lower = selected.frame
+        for _ in 0..<2 {
+            adjacent.hover()
+            XCTAssertTrue(selected.isSelected)
+            XCTAssertFalse(adjacent.isSelected)
+            func sample() throws -> (XCUIScreenshot, CGFloat, CGFloat, CGFloat, CGFloat) {
+                let screenshot = window.screenshot()
+                let bitmap = try XCTUnwrap(screenshot.image.tiffRepresentation.flatMap(NSBitmapImageRep.init(data:)))
+                let scale = CGFloat(bitmap.pixelsWide) / frame.width
+                func red(_ x: CGFloat, _ y: CGFloat) throws -> CGFloat {
+                    let color = bitmap.colorAt(x: Int((x - frame.minX) * scale), y: Int((y - frame.minY) * scale))
+                    return try XCTUnwrap(color?.usingColorSpace(.deviceRGB)).redComponent * 255
+                }
+                let x = upper.minX + 5
+                return try (screenshot, red(x, upper.midY), red(upper.minX - 5, upper.midY),
+                            red(x, lower.midY), red(x, upper.maxY + 1))
+            }
+            let deadline = Date().addingTimeInterval(0.5)
+            var result = try sample()
+            while abs(result.1 - result.2) <= 10 && Date() < deadline { result = try sample() }
+            let (screenshot, hovered, background, active, gutter) = result
+            let capture = XCTAttachment(screenshot: screenshot)
+            capture.lifetime = .keepAlways
+            add(capture)
+            XCTAssertGreaterThan(abs(hovered - background), 10)
+            XCTAssertEqual(hovered, active, accuracy: 3)
+            XCTAssertEqual(background, gutter, accuracy: 3)
+            activate("catalog-theme")
+        }
+        adjacent.click()
+        XCTAssertTrue(adjacent.wait(for: \.isSelected, toEqual: true, timeout: 3))
+        selected.coordinate(withNormalizedOffset: CGVector(dx: 0.25, dy: 0))
+            .withOffset(CGVector(dx: 0, dy: -1)).click()
+        XCTAssertTrue(selected.wait(for: \.isSelected, toEqual: true, timeout: 3), "The lower link owns the gap between rows")
+    }
+
+    func testWebReferenceAndPackageManagers() {
+        openComponent("button")
+        let command = revealCode("code-installation")
+        func expectCommand(_ text: String) {
+            let match = NSPredicate(format: "label == %@ OR value == %@", text, text)
+            let ready = XCTNSPredicateExpectation(predicate: match, object: command)
+            XCTAssertEqual(XCTWaiter.wait(for: [ready], timeout: 4), .completed, text)
+        }
+        expectCommand("pnpm dlx shadcn@latest add @vega/button")
+        activate("package-manager-npm")
+        expectCommand("npx shadcn@latest add @vega/button")
+        activate("install-Manual")
+        XCTAssertTrue(element("view-manual-install").waitForExistence(timeout: 5))
+        activate("install-Native")
+        XCTAssertTrue(element("code-installation").waitForExistence(timeout: 5))
+        activate("install-Command")
+        expectCommand("npx shadcn@latest add @vega/button")
+        searchCatalog("ButtonGroupText")
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(element("catalog-search-input").waitForNonExistence(timeout: 5))
+        let heading = app.descendants(matching: .any).matching(
+            NSPredicate(format: "identifier BEGINSWITH 'heading-' AND (label == %@ OR value == %@)", "ButtonGroupText", "ButtonGroupText")
+        ).firstMatch
+        XCTAssertTrue(heading.wait(for: \.isHittable, toEqual: true, timeout: 6))
+        XCTAssertTrue(element("sidebar-components-button-group").isSelected)
+    }
+
+    func testFormsGuideAndArticleSearch() {
+        activate("section-components")
+        activate("sidebar-foundations-forms")
+        let guide = app.staticTexts.matching(identifier: "page-title").matching(
+            NSPredicate(format: "label == 'Forms' OR value == 'Forms'")
+        ).firstMatch
+        XCTAssertTrue(guide.waitForExistence(timeout: 5))
+        XCTAssertTrue(element("sidebar-foundations-forms").isSelected)
+        XCTAssertTrue(element("copy-page").exists)
+        app.typeKey("/", modifierFlags: [])
+        let field = element("catalog-search-input")
+        XCTAssertTrue(field.waitForExistence(timeout: 5))
+        field.typeText("How validation works")
+        app.typeKey(.return, modifierFlags: [])
+        XCTAssertTrue(field.waitForNonExistence(timeout: 5))
+        let section = app.staticTexts.matching(NSPredicate(format: "label == 'How validation works' OR value == 'How validation works'")).firstMatch
+        XCTAssertTrue(section.wait(for: \.isHittable, toEqual: true, timeout: 5))
+    }
+
     func testSidebarSettingsAndGalleryBackHistory() {
         func title(_ title: String) -> XCUIElement {
             app.staticTexts.matching(identifier: "page-title").matching(
@@ -258,7 +389,8 @@ final class CatalogUITests: XCTestCase {
 
         activate("section-components")
         XCTAssertTrue(title("Components").waitForExistence(timeout: 5))
-        XCTAssertLessThan(element("catalog-search").frame.maxX, title("Components").frame.minX)
+        XCTAssertLessThan(element("catalog-search").frame.maxY, title("Components").frame.minY)
+        XCTAssertTrue(element("sidebar-foundations-forms").exists)
         snapshot("Desktop component directory")
         searchCatalog("sidebar-13")
         activate("entry-blocks-sidebar-13")
@@ -402,9 +534,14 @@ final class CatalogUITests: XCTestCase {
         }
         XCTAssertLessThan((brightness.max() ?? 1) - (brightness.min() ?? 0), 0.15)
         code.typeText("45")
-        XCTAssertEqual(code.value as? String, "45")
+        func expectCode(_ value: String) {
+            let match = XCTNSPredicateExpectation(predicate: NSPredicate(format: "value == %@", value), object: code)
+            XCTAssertEqual(XCTWaiter.wait(for: [match], timeout: 2), .completed)
+            XCTAssertEqual(code.value as? String, value)
+        }
+        expectCode("45")
         code.typeKey(.delete, modifierFlags: [])
-        XCTAssertEqual(code.value as? String, "4")
+        expectCode("4")
     }
 
     func testSearchCentersPlaceholderCaretAndTypedText() throws {

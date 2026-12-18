@@ -12,6 +12,8 @@ import {
 
 import {
   axisInsets,
+  dateAxisMax,
+  dateLabelWidth,
   isHorizontal,
   shortLabel,
   total,
@@ -38,6 +40,7 @@ export function Cartesian(p: PlotProps) {
   const bar = kind === "bar" || kind === "tooltip"
   const grouped = kind === "bar" && variant === "grouped"
   const interactiveBar = kind === "bar" && variant === "interactive"
+  const dateTicks = interactiveBar || p.dateAxis
   const horizontal = isHorizontal(p)
   const expanded = variant === "stacked-expand"
   const gradient =
@@ -50,21 +53,22 @@ export function Cartesian(p: PlotProps) {
       ? 5
       : horizontal
         ? 12
-        : grouped
+        : grouped || (p.dateAxis && kind === "area")
           ? 35
-          : interactiveBar
+          : dateTicks
             ? 30
             : 28)
   const { left, right } = horizontal
     ? { left: variant === "label-custom" ? 8 : 66, right: 16 }
-    : axisInsets(variant, kind)
-  const top = interactiveBar
-    ? 0
-    : variant.startsWith("label")
-      ? 21
-      : grouped
-        ? 5
-        : 7
+    : axisInsets(variant, kind, p.dateAxis)
+  const top =
+    dateTicks && kind !== "area"
+      ? 0
+      : variant.startsWith("label")
+        ? 21
+        : grouped || p.dateAxis
+          ? 5
+          : 7
   const span = Math.max(
     1,
     width - left - (horizontal && variant === "label-custom" ? 38 : right)
@@ -85,7 +89,9 @@ export function Cartesian(p: PlotProps) {
   const upper = expanded
     ? 1
     : p.valueMax == null
-      ? Math.ceil(max / axisStep) * axisStep
+      ? p.dateAxis
+        ? dateAxisMax(max)
+        : Math.ceil(max / axisStep) * axisStep
       : Math.max(max, p.valueMax)
   const min = Math.floor(Math.min(0, ...values) / axisStep) * axisStep
   const y = (v: number) => bottom - ((v - min) / (upper - min)) * (bottom - top)
@@ -98,11 +104,14 @@ export function Cartesian(p: PlotProps) {
     )
   )
   const tickPositions = new Map<number, number>()
-  if (interactiveBar && p.showXAxis !== false) {
+  if (dateTicks && p.showXAxis !== false) {
     // Preserve the last date and work backwards with the web axis's 32pt gap.
     let edge = width
     for (let i = n - 1; i >= 0; i--) {
-      const halfWidth = shortLabel(data[i].label).length * 3
+      const label = shortLabel(data[i].label)
+      const halfWidth = p.dateAxis
+        ? dateLabelWidth(label) / 2
+        : label.length * 3
       const center = i === n - 1 ? Math.min(x(i), width - halfWidth) : x(i)
       if (center + halfWidth <= edge && center >= halfWidth) {
         tickPositions.set(i, center)
@@ -213,7 +222,7 @@ export function Cartesian(p: PlotProps) {
                 y1={y(v)}
                 y2={y(v)}
                 stroke={grid}
-                strokeOpacity={interactiveBar ? 0.5 : 1}
+                strokeOpacity={dateTicks ? 0.5 : 1}
               />
               {variant === "axes" && (
                 <Text {...font} x={left - 6} y={y(v) + 4} textAnchor="end">
@@ -227,13 +236,13 @@ export function Cartesian(p: PlotProps) {
         (row, i) =>
           p.showXAxis !== false &&
           variant !== "negative" &&
-          (interactiveBar ? tickPositions.has(i) : i % labelEvery === 0) && (
+          (dateTicks ? tickPositions.has(i) : i % labelEvery === 0) && (
             <Text
               key={row.label}
               {...font}
               x={tickPositions.get(i) ?? x(i)}
-              y={height - (interactiveBar ? 7 : 5)}
-              fillOpacity={interactiveBar ? 0.56 : 1}
+              y={p.dateAxis ? bottom + 22 : height - (interactiveBar ? 7 : 5)}
+              fillOpacity={interactiveBar && !p.dateAxis ? 0.56 : 1}
               textAnchor="middle"
             >
               {kind === "tooltip"

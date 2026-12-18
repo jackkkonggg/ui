@@ -18,7 +18,7 @@ export function Empty({ children, style }: EmptyProps & { style?: ViewStyle }) {
       style={{
         alignItems: "center",
         paddingHorizontal: 24,
-        gap: 24,
+        gap: 16,
         paddingVertical: 28,
         ...style,
       }}
@@ -62,7 +62,7 @@ export function EmptyTitle({ children }: EmptyTitleProps) {
       type="label"
       style={{
         fontSize: 18,
-        lineHeight: 24,
+        lineHeight: 28,
         letterSpacing: -0.45,
         textAlign: "center",
       }}
@@ -78,7 +78,7 @@ export function EmptyDescription({ children }: EmptyDescriptionProps) {
       {typeof children === "string" || typeof children === "number" ? (
         <Text
           type="body-sm"
-          style={{ maxWidth: 320, lineHeight: 22, textAlign: "center" }}
+          style={{ maxWidth: 384, lineHeight: 22.75, textAlign: "center" }}
         >
           {children}
         </Text>
@@ -91,7 +91,7 @@ export function EmptyDescription({ children }: EmptyDescriptionProps) {
 export function EmptyContent({ children }: EmptyContentProps) {
   return (
     <View
-      style={{ alignItems: "center", gap: 16, width: "100%", maxWidth: 384 }}
+      style={{ alignItems: "center", gap: 8, width: "100%", maxWidth: 384 }}
     >
       {children}
     </View>

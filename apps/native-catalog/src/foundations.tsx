@@ -1,5 +1,6 @@
 import React, { useState } from "react"
 import {
+  Action,
   Accordion,
   AccordionContent,
   AccordionItem,
@@ -32,6 +33,7 @@ import {
 } from "@jackkkonggg/vega-tokens"
 import { StyleSheet, useColorScheme, View } from "react-native"
 
+import { Anchor } from "./article-index"
 import fixtures from "./foundation-fixtures.json"
 
 function Note({ children }: { children: React.ReactNode }) {
@@ -55,7 +57,10 @@ const sizeOptions = sizes.map((value) => ({
   label: value[0].toUpperCase() + value.slice(1),
 }))
 
-export function Typography() {
+export function Typography({
+  openRules,
+  openFeatures,
+}: { openRules?: () => void; openFeatures?: () => void } = {}) {
   const palette = usePalette(),
     [size, resize] = useState<keyof typeof widths>("compact"),
     [sample, edit] = useState(""),
@@ -79,6 +84,20 @@ export function Typography() {
         numeric readouts. Onest spans weights 100–900. IBM Plex Mono uses Medium
         (500) and Semibold (600).
       </Text>
+      {openRules && (
+        <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 16 }}>
+          <Action onPress={openRules} style={{ paddingHorizontal: 0 }}>
+            <Text type="label" style={{ textDecorationLine: "underline" }}>
+              Typography rules
+            </Text>
+          </Action>
+          <Action onPress={openFeatures} style={{ paddingHorizontal: 0 }}>
+            <Text type="label" style={{ textDecorationLine: "underline" }}>
+              Explore Onest’s OpenType features
+            </Text>
+          </Action>
+        </View>
+      )}
       <View style={styles.scaleHeader}>
         <View style={{ flexGrow: 1, gap: 4 }}>
           <Text type="section-title" accessibilityRole="header">
@@ -203,9 +222,11 @@ export function Typography() {
         })}
       </View>
       <Panel style={{ gap: 16 }}>
-        <Text type="heading" accessibilityRole="header">
-          Onest playground
-        </Text>
+        <Anchor name="features">
+          <Text type="heading" accessibilityRole="header">
+            Onest playground
+          </Text>
+        </Anchor>
         <View style={styles.playground}>
           <Text
             type="section-title"

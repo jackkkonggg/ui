@@ -10,11 +10,16 @@ import {
   readWeb as read,
   webSource,
 } from "./web-catalog.mjs"
+import { webReference } from "./web-reference.mjs"
 
 const exampleRoot = "app/(app)/examples/"
 const editorial = exampleRoot + "editorial/"
 const playground = exampleRoot + "playground/"
 const typography = "app/(app)/typography/typography-workbench.tsx"
+const installable = new Set(fixture("lib/components.ts", "UI_COMPONENTS"))
+const recent = new Set(
+  fixture("lib/docs.ts", "PAGES_NEW").map((url) => url.split("/").pop())
+)
 const componentPages = JSON.parse(
   read(new URL("meta.json", componentDocs))
 ).pages.map((slug) => {
@@ -28,6 +33,8 @@ const componentPages = JSON.parse(
   assert.ok(title && description, "Missing component metadata for " + slug)
   return {
     slug,
+    ...(installable.has(slug) ? {} : { installable: false }),
+    ...(recent.has(slug) ? { isNew: true } : {}),
     title,
     description,
     previewClasses: preview?.previewClasses ?? "",
@@ -82,6 +89,9 @@ const foundations = {
 }
 const targets = {
   "component-pages": componentPages,
+  "web-reference": Object.fromEntries(
+    componentPages.map(({ slug }) => [slug, webReference(article(slug).mdx)])
+  ),
   "block-navigation": {
     featured: fixture("app/(app)/blocks/page.tsx", "FEATURED_BLOCKS"),
     categories: fixture("lib/categories.ts", "registryCategories")

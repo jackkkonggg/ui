@@ -1,4 +1,4 @@
-import { useState } from "react"
+import { useState, useEffect, useRef } from "react"
 import {
   Action,
   Dialog,
@@ -12,28 +12,34 @@ import {
 } from "@jackkkonggg/vega-native"
 import { Clipboard, ScrollView, View } from "react-native"
 
-import { Glyph } from "./galleries/glyph"
+import { CopyGlyph } from "./article-code"
 
 export function ArticleActions({ getMarkdown }: { getMarkdown: () => string }) {
   const p = usePalette()
   const [copied, markCopied] = useState(false)
+  const timer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined)
+  useEffect(() => () => clearTimeout(timer.current), [])
   return (
     <View style={{ flexDirection: "row", alignItems: "center", gap: 4 }}>
       <Action
+        testID="copy-page"
+        restingBackgroundColor={p.secondary}
+        highlightDuration={150}
         framed
         accessibilityLabel="Copy page as Markdown"
         onPress={() => {
           Clipboard.setString(getMarkdown())
           markCopied(true)
+          clearTimeout(timer.current)
+          timer.current = setTimeout(() => markCopied(false), 2000)
         }}
         style={{
           minHeight: 32,
           paddingVertical: 2,
           gap: 6,
-          backgroundColor: p.secondary,
         }}
       >
-        <Glyph name={copied ? "Check" : "Copy"} size={14} />
+        <CopyGlyph copied={copied} size={14} />
         <Text accessible={false} type="label" style={{ fontSize: 13 }}>
           {copied ? "Copied" : "Copy page"}
         </Text>

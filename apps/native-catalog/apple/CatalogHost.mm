@@ -94,6 +94,16 @@ RCT_EXPORT_METHOD(saveFile:(NSURL *)url
 }
 @end
 
+static NSString *installCommand;
+@interface VegaCatalogCommands : NSObject <RCTBridgeModule>
+@end
+@implementation VegaCatalogCommands
+RCT_EXPORT_MODULE()
+RCT_EXPORT_METHOD(setInstallCommand:(NSString *)command) {
+  dispatch_async(dispatch_get_main_queue(), ^{ installCommand = [command copy]; });
+}
+@end
+
 @interface CatalogDelegate : NSObject <NSApplicationDelegate>
 @property(strong) NSWindow *window;
 @property(strong) CatalogBundle *bundle;
@@ -125,6 +135,29 @@ RCT_EXPORT_METHOD(saveFile:(NSURL *)url
     action:@selector(searchDocumentation:) keyEquivalent:@"k"];
   search.target = self;
   NSApp.mainMenu = menu;
+  [NSEvent addLocalMonitorForEventsMatchingMask:NSEventMaskKeyDown handler:^NSEvent *(NSEvent *event) {
+    if (event.window != self.window || !self.window.isKeyWindow) return event;
+    NSString *key = event.charactersIgnoringModifiers.lowercaseString;
+    NSEventModifierFlags mods = event.modifierFlags & (NSEventModifierFlagControl | NSEventModifierFlagCommand |
+                                                       NSEventModifierFlagOption | NSEventModifierFlagShift);
+    NSResponder *responder = self.window.firstResponder;
+    NSText *editor = [responder isKindOfClass:NSText.class] ? (NSText *)responder : nil;
+    if (!editor.isEditable && ((mods == 0 && [key isEqualToString:@"/"]) ||
+        (mods == NSEventModifierFlagControl && [key isEqualToString:@"k"]))) {
+      [self searchDocumentation:nil];
+      return nil;
+    }
+    if (installCommand.length && [key isEqualToString:@"c"] &&
+        (mods == NSEventModifierFlagCommand || mods == NSEventModifierFlagControl) &&
+        !editor.selectedRange.length) {
+      [NSPasteboard.generalPasteboard clearContents];
+      [NSPasteboard.generalPasteboard setString:installCommand forType:NSPasteboardTypeString];
+      [self.factory.rootViewFactory.reactHost callFunctionOnJSModule:@"RCTDeviceEventEmitter"
+        method:@"emit" args:@[@"vegaInstallCopied"]];
+      return nil;
+    }
+    return event;
+  }];
 
   self.bundle = [CatalogBundle new];
   self.factory = makeFactory(self.bundle);

@@ -16,6 +16,7 @@ import {
 import {
   Image,
   Text as NativeText,
+  PixelRatio,
   Platform,
   StyleSheet,
   useColorScheme,
@@ -44,6 +45,15 @@ export function nativeTextStyle(role: TypeRole, width = 0) {
       metrics.fontWeight === 600 ? "IBMPlexMono-SemiBold" : "IBMPlexMono-Medium"
   }
   return metrics
+}
+
+// Fabric rounds measured text up to a physical pixel. Return the excess
+// so adjacent CSS line boxes can retain their fractional spacing.
+export function textHeightRounding(height: number) {
+  if (Platform.OS !== "macos") return 0
+  const scale = PixelRatio.get()
+  const scaled = height * PixelRatio.getFontScale()
+  return Math.ceil(scaled * scale) / scale - scaled
 }
 
 export function inputTextStyle(role: TypeRole, multiline = false, width = 0) {
@@ -200,6 +210,8 @@ const paths = {
     "M181.66,133.66l-80,80a8,8,0,0,1-11.32-11.32L164.69,128,90.34,53.66a8,8,0,0,1,11.32-11.32l80,80A8,8,0,0,1,181.66,133.66Z",
   calendar:
     "M208,32H184V24a8,8,0,0,0-16,0v8H88V24a8,8,0,0,0-16,0v8H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V48A16,16,0,0,0,208,32ZM72,48v8a8,8,0,0,0,16,0V48h80v8a8,8,0,0,0,16,0V48h24V80H48V48ZM208,208H48V96H208V208Z",
+  "arrows-down-up":
+    "M117.66,170.34a8,8,0,0,1,0,11.32l-32,32a8,8,0,0,1-11.32,0l-32-32a8,8,0,0,1,11.32-11.32L72,188.69V48a8,8,0,0,1,16,0V188.69l18.34-18.35A8,8,0,0,1,117.66,170.34Zm96-96-32-32a8,8,0,0,0-11.32,0l-32,32a8,8,0,0,0,11.32,11.32L168,67.31V208a8,8,0,0,0,16,0V67.31l18.34,18.35a8,8,0,0,0,11.32-11.32Z",
   "arrow-up":
     "M205.66,117.66a8,8,0,0,1-11.32,0L136,59.31V216a8,8,0,0,1-16,0V59.31L61.66,117.66a8,8,0,0,1-11.32-11.32l72-72a8,8,0,0,1,11.32,0l72,72A8,8,0,0,1,205.66,117.66Z",
 }

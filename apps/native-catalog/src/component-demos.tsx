@@ -83,13 +83,9 @@ function LabelDemo() {
   const [checked, toggle] = useState(false)
   return (
     <DemoRow>
-      <V.Field orientation="horizontal">
-        <V.Checkbox
-          style={{ gap: 8 }}
-          checked={checked}
-          onCheckedChange={toggle}
-        />
-        <V.FieldLabel>Accept terms and conditions</V.FieldLabel>
+      <V.Field orientation="horizontal" style={{ gap: 8 }}>
+        <V.Checkbox checked={checked} onCheckedChange={toggle} />
+        <V.Label>Accept terms and conditions</V.Label>
       </V.Field>
     </DemoRow>
   )
@@ -156,6 +152,7 @@ function InputOtpDemo() {
 }
 
 function CheckboxDemo() {
+  const desktop = useWindowDimensions().width >= 768
   const [terms, setTerms] = useState(false),
     [confirmed, setConfirmed] = useState(true),
     [notifications, setNotifications] = useState(false)
@@ -163,7 +160,7 @@ function CheckboxDemo() {
     <View style={{ gap: 28 }}>
       <V.Field orientation="horizontal">
         <V.Checkbox checked={terms} onCheckedChange={setTerms} />
-        <V.FieldLabel>Accept terms and conditions</V.FieldLabel>
+        <V.Label>Accept terms and conditions</V.Label>
       </V.Field>
       <V.Field orientation="horizontal">
         <V.Checkbox checked={confirmed} onCheckedChange={setConfirmed} />
@@ -187,7 +184,9 @@ function CheckboxDemo() {
           <V.FieldContent>
             <V.FieldTitle>Enable notifications</V.FieldTitle>
             <V.FieldDescription>
-              You can enable or disable notifications at any time.
+              {desktop
+                ? "You can enable or disable\nnotifications at any time."
+                : "You can enable or disable notifications at any time."}
             </V.FieldDescription>
           </V.FieldContent>
         </V.Field>
@@ -272,9 +271,9 @@ function SwitchDemo() {
   const [checked, toggle] = useState(false)
   return (
     <DemoRow>
-      <V.Field orientation="horizontal">
+      <V.Field orientation="horizontal" style={{ gap: 8 }}>
         <V.Switch checked={checked} onCheckedChange={toggle} />
-        <V.FieldLabel>Airplane Mode</V.FieldLabel>
+        <V.Label>Airplane Mode</V.Label>
       </V.Field>
     </DemoRow>
   )
@@ -311,7 +310,7 @@ function RadioGroupDemo() {
         {["Default", "Comfortable", "Compact"].map((label) => (
           <V.Field key={label} orientation="horizontal">
             <V.RadioGroupItem value={label} />
-            <V.FieldLabel>{label}</V.FieldLabel>
+            <V.Label>{label}</V.Label>
           </V.Field>
         ))}
       </V.RadioGroup>
@@ -345,7 +344,7 @@ function ComboboxDemo() {
 function SliderDemo() {
   const [amount, adjust] = useState(75)
   return (
-    <DemoFrame width={336}>
+    <DemoFrame width={320}>
       <V.Slider aria-label="Value" value={amount} onValueChange={adjust} />
     </DemoFrame>
   )

@@ -13,7 +13,7 @@ pod 'RNSVG', :path => '../node_modules/react-native-svg'
 pod 'VegaNative', :path => '../node_modules/@jackkkonggg/vega-native'
 ```
 
-For the macOS 0.83.1 renderer, copy the [cursor patch](patches/react-native-macos@0.83.1.patch) into the consuming workspace and register it under `pnpm.patchedDependencies["react-native-macos@0.83.1"]` before installing pods. It makes clickable text runs follow the layout of their glyphs and refreshes cursor regions when controls are disabled or clipped. This workspace already applies it.
+For the macOS 0.83.1 renderer, copy the [renderer patch](patches/react-native-macos@0.83.1.patch) into the consuming workspace and register it under `pnpm.patchedDependencies["react-native-macos@0.83.1"]` before installing pods. It aligns clickable text with its glyphs, refreshes cursor regions when controls are disabled or clipped, and uses an AppKit secure text field so password inputs can receive focus safely. This workspace already applies it.
 
 Add `Onest.ttf`, `IBMPlexMono-500.ttf` and `IBMPlexMono-600.ttf` from the package’s `assets/fonts` directory to the host’s Copy Bundle Resources phase. Register the bundled fonts before mounting React. The [catalog host](../../apps/native-catalog/apple/CatalogHost.mm) uses Core Text on both platforms. For custom native text, use the package’s `nativeTextStyle(role, width)`. It maps the shared type role to the registered PostScript face for each IBM Plex Mono weight. The Phosphor glyphs travel with the Metro bundle.
 

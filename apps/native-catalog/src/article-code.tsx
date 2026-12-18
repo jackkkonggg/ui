@@ -39,22 +39,28 @@ export function CopyGlyph({
     </View>
   )
 }
-export function CopyButton({ text, name }: { text: string; name: string }) {
-  const p = usePalette()
+export function useCopy(text?: string) {
   const [copied, setCopied] = useState(false)
   useEffect(() => {
     if (!copied) return
-    const reset = setTimeout(() => setCopied(false), 1600)
+    const reset = setTimeout(() => setCopied(false), 2000)
     return () => clearTimeout(reset)
   }, [copied, text])
+  function copy(value: string) {
+    Clipboard.setString(value)
+    setCopied(true)
+  }
+  return { copied, copy }
+}
+
+export function CopyButton({ text, name }: { text: string; name: string }) {
+  const p = usePalette()
+  const { copied, copy } = useCopy(text)
   return (
     <Action
       testID={"copy-" + name}
       accessibilityLabel={copied ? "Copied " + name : "Copy " + name}
-      onPress={() => {
-        Clipboard.setString(text)
-        setCopied(true)
-      }}
+      onPress={() => copy(text)}
       style={{
         width: 28,
         minHeight: 28,

@@ -2920,7 +2920,7 @@ SPEC CHECKSUMS:
   React-utils: a91ada3adec88e8df3b87cacc31c67f39ae266b8
   React-webperformancenativemodule: 9ef02e11b9f8557753b9c01f80c09cc4507fd5e1
   ReactAppDependencyProvider: 7ed8c4560515e11af2d627a1c928596f4195ab38
-  ReactCodegen: b20d4118514f20a81927d711e4b056badab7a1d7
+  ReactCodegen: f5db2536a879dcb126ebf3a1a8e4e9c30272e7fb
   ReactCommon: 0be5836415bd715e3ed80038600c2afaafdc5db6
   RNCAsyncStorage: 29f0230e1a25f36c20b05f65e2eb8958d6526e82
   RNSVG: fe97058a8b80b065ec20e9560186506fdc3a5da6

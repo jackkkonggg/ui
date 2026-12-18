@@ -9,7 +9,7 @@ import React, {
   useState,
   type ReactNode,
 } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { colors, radii } from "@jackkkonggg/vega-tokens"
 import type {
   FieldDescriptionProps,
   FieldErrorProps,
@@ -17,10 +17,16 @@ import type {
   FieldProps,
 } from "@jackkkonggg/vega-ui/field"
 import type { LabelProps } from "@jackkkonggg/vega-ui/label"
-import { Pressable, View, type ViewStyle } from "react-native"
+import { Platform, Pressable, View, type ViewStyle } from "react-native"
 
-import { macCursor } from "./focus"
-import { Text, textOf, textRuns, usePalette } from "./foundations"
+import { macCursor, macFocusOutline, vegaFocusProps } from "./focus"
+import {
+  Text,
+  textHeightRounding,
+  textOf,
+  textRuns,
+  usePalette,
+} from "./foundations"
 
 /** The control a label names, keyed by its `id`; a control without one answers to the field's unnamed label. */
 type FieldControl = { disabled: boolean; checked?: boolean }
@@ -46,6 +52,9 @@ type FieldScope = FieldState & {
 const FieldContext = createContext<FieldScope | undefined>(undefined)
 /** Set inside a card-style `FieldLabel`, whose inner `Field` shares the card's scope so the card can press its control. */
 const InsideFieldCard = createContext(false)
+const FieldCardFocus = createContext<((focused: boolean) => void) | undefined>(
+  undefined
+)
 /** The control key of the enclosing card, which a `FieldTitle` inside it names, as the card's label does on web. */
 const CardKey = createContext<string | undefined>(undefined)
 
@@ -165,6 +174,24 @@ export function useFieldControl(
   }
 }
 
+export function useChoiceField(
+  id: string | undefined,
+  control: FieldControl & { activate(): void },
+  ariaInvalid = false
+) {
+  const field = useFieldControl(id, control)
+  const setCardFocus = use(FieldCardFocus)
+  const [focused, setFocused] = useState(false)
+  const invalid = ariaInvalid || field.invalid
+  return {
+    ...field,
+    invalid,
+    focused,
+    setFocus: setCardFocus ?? setFocused,
+    hideOutline: !!setCardFocus || invalid,
+  }
+}
+
 const orientations: Record<
   NonNullable<FieldProps["orientation"]>,
   ViewStyle
@@ -239,7 +266,7 @@ export function Label({
   style,
 }: LabelProps & { htmlFor?: string; style?: ViewStyle }) {
   return (
-    <FieldLabelBase htmlFor={htmlFor} type="label-strong" style={style}>
+    <FieldLabelBase htmlFor={htmlFor} compact style={style}>
       {children}
     </FieldLabelBase>
   )
@@ -261,7 +288,7 @@ export function FieldLabel({
       </FieldCard>
     )
   return (
-    <FieldLabelBase htmlFor={htmlFor} type="label" style={style}>
+    <FieldLabelBase htmlFor={htmlFor} style={style}>
       {children}
     </FieldLabelBase>
   )
@@ -269,12 +296,12 @@ export function FieldLabel({
 
 function FieldLabelBase({
   htmlFor,
-  type,
+  compact,
   children,
   style,
 }: {
   htmlFor?: string
-  type: "label" | "label-strong"
+  compact?: boolean
   children: ReactNode
   style?: ViewStyle
 }) {
@@ -290,8 +317,16 @@ function FieldLabelBase({
   const control = scope?.controls[key]
   const content = textRuns(children, (run) => (
     <Text
-      type={type}
-      style={[{ lineHeight: 20 }, scope?.invalid && { color: p.destructive }]}
+      type="label"
+      style={[
+        { lineHeight: compact ? 14 : 19.25 },
+        compact && Platform.OS === "macos" && { top: 2 },
+        !compact &&
+          control?.checked === undefined && {
+            marginBottom: -textHeightRounding(19.25),
+          },
+        scope?.invalid && { color: p.destructive },
+      ]}
     >
       {run}
     </Text>
@@ -341,31 +376,51 @@ function FieldCard({
   const key = htmlFor ?? ""
   const control = scope.controls[key]
   const checked = !!control?.checked
+  const [focused, setFocused] = useState(false)
+  const [hovered, setHovered] = useState(false)
+  const enabled = !!control && !control.disabled
   return (
     <FieldContext value={scope}>
-      <InsideFieldCard value>
-        <CardKey value={key}>
-          <Pressable
-            accessible={false}
-            disabled={!control || control.disabled}
-            onPress={() => scope.activate(key)}
-            style={[
-              {
-                alignSelf: "stretch",
-                borderWidth: 1,
-                borderRadius: radii.md,
-                borderColor: checked ? p.primary + "4d" : p.border,
-                backgroundColor: checked ? p.primary + "0d" : "transparent",
-                opacity: control?.disabled ? 0.5 : 1,
-              },
-              macCursor(control?.disabled ? "default" : "pointer"),
-              style,
-            ]}
-          >
-            {children}
-          </Pressable>
-        </CardKey>
-      </InsideFieldCard>
+      <FieldCardFocus value={setFocused}>
+        <InsideFieldCard value>
+          <CardKey value={key}>
+            <Pressable
+              accessible={false}
+              {...vegaFocusProps}
+              focusable={false}
+              onHoverIn={() => setHovered(true)}
+              onHoverOut={() => setHovered(false)}
+              disabled={!enabled}
+              onPress={() => scope.activate(key)}
+              style={[
+                {
+                  alignSelf: "stretch",
+                  borderWidth: 1,
+                  borderRadius: radii.md,
+                  borderColor: checked
+                    ? p.primary + (p === colors.dark ? "33" : "4d")
+                    : p.border,
+                  backgroundColor: checked
+                    ? p.primary + (p === colors.dark ? "1a" : "0d")
+                    : "transparent",
+                  opacity: control?.disabled ? 0.5 : 1,
+                },
+                enabled &&
+                  hovered && { backgroundColor: p.muted.slice(0, 7) + "80" },
+                enabled &&
+                  focused && {
+                    borderColor: p.ring,
+                    ...macFocusOutline(true, p.ring),
+                  },
+                macCursor(control?.disabled ? "default" : "pointer"),
+                style,
+              ]}
+            >
+              {children}
+            </Pressable>
+          </CardKey>
+        </InsideFieldCard>
+      </FieldCardFocus>
     </FieldContext>
   )
 }

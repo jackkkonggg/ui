@@ -179,8 +179,8 @@ export function Button({
     shrink ? motion.press : motion.release,
     motion.spring
   )
-  const focusColor =
-    variant === "destructive" ? palette.destructive : palette.ring
+  const destructive = variant === "destructive"
+  const focusColor = destructive ? palette.destructive + "66" : palette.ring
   const touchPadding =
     Platform.OS === "ios" ? Math.max(0, (44 - dimensions.height) / 2) : 0
   return (
@@ -230,7 +230,9 @@ export function Button({
         joined,
         fill && (fill === "row" ? styles.fillRow : styles.fillColumn),
         style,
-        macFocusOutline(focused && !disabled, focusColor),
+        destructive && focused && !disabled && Platform.OS === "macos"
+          ? invalidOutline(palette)
+          : macFocusOutline(focused && !disabled, palette.ring),
       ]}
     >
       <Foreground color={color.text} iconSize={dimensions.icon}>

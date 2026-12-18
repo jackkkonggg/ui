@@ -47,10 +47,12 @@ const GroupContext = createContext<GroupState | null>(null)
 export function InputGroup({
   children,
   disabled = false,
+  restingBorderColor,
   style,
 }: {
   children: ReactNode
   disabled?: boolean
+  restingBorderColor?: string
   style?: ViewStyle
 }) {
   const p = usePalette()
@@ -94,7 +96,7 @@ export function InputGroup({
             borderWidth: 1,
             borderColor: tint.interpolate({
               inputRange: [0, 1],
-              outputRange: [p.input, p.ring],
+              outputRange: [restingBorderColor ?? p.input, p.ring],
             }),
             borderRadius: radii.md,
             opacity: disabled ? 0.5 : 1,

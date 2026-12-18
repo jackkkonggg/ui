@@ -2,7 +2,9 @@
 
 The iOS and macOS apps share the catalog in `src/`. Both embed the JavaScript bundle, images and fonts at build time, so you can relaunch them offline. macOS uses the AppKit renderer from `react-native-macos`.
 
-The catalog includes 67 component pages, 70 chart examples across seven families, 28 public blocks, six application examples and six documentation pages covering Getting Started, Installation, Foundations, Colors, Typography and Typography rules. The Mac edition has a searchable documentation sidebar and live previews with their example source and supporting files. Both platforms use the shared light and dark palettes, Onest and IBM Plex Mono.
+The catalog includes 67 component pages, 70 chart examples across seven families, 28 public blocks, six application examples and guides for Getting Started, Installation, Foundations, Forms, Typography and Typography rules. On Mac, Colors opens Foundations. Press ⌘K or / to search pages and article sections. When an install command appears, ⌘C copies it for the web registry. Article previews show native source, while the Blocks and Charts galleries expose the web registry files. The docs sidebar appears at 1024 points and the section index at 1280 points. Both platforms use the shared light and dark palettes, Onest and IBM Plex Mono.
+
+On Mac, the **Command** tab uses the web article’s registry command. Choose pnpm, npm, yarn or bun to update commands across the current session. **Manual** shows the web dependencies and source files. **Native** shows workspace setup for React Native. Search includes locally bundled guide and API headings, so a query such as `ButtonGroupText` opens that section directly.
 
 ## Run locally
 

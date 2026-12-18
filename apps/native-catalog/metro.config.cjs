@@ -10,6 +10,7 @@ const entry = path.join(__dirname, "index.js")
 module.exports = mergeConfig(getDefaultConfig(__dirname), {
   maxWorkers: 2,
   watchFolders: [
+    path.resolve(__dirname, "../v4/public/r/vega"),
     path.resolve(__dirname, "../../node_modules"),
     realpathSync(path.join(appModules, "@jackkkonggg/vega-native")),
     realpathSync(path.join(appModules, "@jackkkonggg/vega-tokens")),

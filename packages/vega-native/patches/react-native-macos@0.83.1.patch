@@ -94,7 +94,21 @@ diff --git a/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/ren
 index 8c98d082928a7762cd771c909ebe85c20e6abb21..8f3d41a7287327b6bb27cd59b9d6824f8ff77856 100644
 --- a/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm
 +++ b/ReactCommon/react/renderer/textlayoutmanager/platform/ios/react/renderer/textlayoutmanager/RCTAttributedTextUtils.mm
-@@ -293,6 +293,12 @@ inline static CGFloat RCTEffectiveFontSizeMultiplierFromTextAttributes(const Tex
+@@ -186,6 +186,13 @@
+   UIFont *font = RCTEffectiveFontFromTextAttributes(textAttributes);
+   if (font) {
+     attributes[NSFontAttributeName] = font;
++#if TARGET_OS_OSX
++    // Match browser synthesis when the selected family has no italic face.
++    if (textAttributes.fontStyle == FontStyle::Italic &&
++        !(font.fontDescriptor.symbolicTraits & NSFontDescriptorTraitItalic)) {
++      attributes[NSObliquenessAttributeName] = @0.25;
++    }
++#endif
+   }
+ 
+   // Colors
+@@ -293,6 +300,12 @@ inline static CGFloat RCTEffectiveFontSizeMultiplierFromTextAttributes(const Tex
      attributes[NSShadowAttributeName] = shadow;
    }
  
@@ -107,3 +121,101 @@ index 8c98d082928a7762cd771c909ebe85c20e6abb21..8f3d41a7287327b6bb27cd59b9d6824f
    // Special
    if (textAttributes.isHighlighted.value_or(false)) {
      attributes[RCTAttributedStringIsHighlightedAttributeName] = @YES;
+diff --git a/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.h b/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.h
+--- a/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.h
++++ b/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.h
+@@ -11,7 +11,46 @@
+ 
+ #import <React/RCTUITextField.h>
+ 
+-@interface RCTUISecureTextField : RCTUITextField
++NS_ASSUME_NONNULL_BEGIN
++// AppKit requires the delegate of its secure field editor to be an NSSecureTextField.
++@interface RCTUISecureTextField : NSSecureTextField <RCTBackedTextInputViewProtocol>
++- (instancetype)initWithCoder:(NSCoder *)decoder NS_UNAVAILABLE;
++
++@property (nonatomic, weak) id<RCTBackedTextInputDelegate> textInputDelegate;
++
++@property (nonatomic, assign) BOOL caretHidden;
++@property (nonatomic, assign) BOOL contextMenuHidden;
++@property (nonatomic, assign) BOOL textWasPasted;
++@property (nonatomic, assign, readonly) BOOL dictationRecognizing;
++@property (nonatomic, strong, nullable) RCTPlatformColor *placeholderColor; // [macOS]
++@property (nonatomic, assign) UIEdgeInsets textContainerInset;
++@property (atomic, assign, getter=isEditable) BOOL editable;
++@property (nonatomic, getter=isScrollEnabled) BOOL scrollEnabled;
++@property (nonatomic, strong, nullable) NSString *inputAccessoryViewID;
++@property (nonatomic, strong, nullable) NSString *inputAccessoryViewButtonLabel;
++@property (nonatomic, assign, readonly) CGFloat zoomScale;
++@property (nonatomic, assign, readonly) CGPoint contentOffset;
++@property (nonatomic, assign, readonly) UIEdgeInsets contentInset;
++@property (nonatomic, assign) BOOL disableKeyboardShortcuts;
++
++@property (nonatomic, copy, nullable) NSString *text;
++@property (nonatomic, copy, nullable) NSAttributedString *attributedText;
++@property (nonatomic, strong, nullable) NSDictionary<NSAttributedStringKey, id> *defaultTextAttributes;
++@property (nullable, nonatomic, copy) NSDictionary<NSAttributedStringKey, id> *typingAttributes;
++@property (nonatomic, assign) NSTextAlignment textAlignment;
++@property (nonatomic, getter=isAutomaticTextReplacementEnabled) BOOL automaticTextReplacementEnabled;
++@property (nonatomic, getter=isAutomaticSpellingCorrectionEnabled) BOOL automaticSpellingCorrectionEnabled;
++@property (nonatomic, getter=isContinuousSpellCheckingEnabled) BOOL continuousSpellCheckingEnabled;
++@property (nonatomic, getter=isGrammarCheckingEnabled) BOOL grammarCheckingEnabled;
++@property (nonatomic, assign) BOOL enableFocusRing;
++@property (nonatomic, strong, nullable) RCTPlatformColor *selectionColor;
++@property (weak, nullable) id<RCTUITextFieldDelegate> delegate;
++@property (nonatomic, assign) CGFloat pointScaleFactor;
++
++- (void)setReadablePasteBoardTypes:(NSArray<NSPasteboardType> *)readablePasteboardTypes;
++
++@property (nonatomic, getter=isGhostTextChanging) BOOL ghostTextChanging; // [macOS]
+ @end
++NS_ASSUME_NONNULL_END
+ 
+ #endif
+diff --git a/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.mm b/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.mm
+--- a/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.mm
++++ b/Libraries/Text/TextInput/Singleline/macOS/RCTUISecureTextField.mm
+@@ -71,13 +71,11 @@
+ 
+ #pragma mark - RCTUISecureTextField
+ 
+-@implementation RCTUISecureTextField
+-
+-+ (Class)cellClass
+-{
+-  return RCTUISecureTextFieldCell.class;
+-}
+-
+-@end
++// Compile the same React Native editing behavior with AppKit's secure field and cell.
++#define RCTUITextField RCTUISecureTextField
++#define RCTUITextFieldCell RCTUISecureTextFieldCell
++#include "../RCTUITextField.mm"
++#undef RCTUITextFieldCell
++#undef RCTUITextField
+ 
+ #endif // TARGET_OS_OSX
+diff --git a/Libraries/Text/TextInput/Singleline/RCTUITextField.mm b/Libraries/Text/TextInput/Singleline/RCTUITextField.mm
+--- a/Libraries/Text/TextInput/Singleline/RCTUITextField.mm
++++ b/Libraries/Text/TextInput/Singleline/RCTUITextField.mm
+@@ -15,7 +15,7 @@
+ 
+ #import <React/RCTTouchHandler.h> // [macOS]
+ 
+-#if TARGET_OS_OSX // [macOS
++#if TARGET_OS_OSX && !defined(RCTUITextFieldCell)
+ 
+ @interface RCTUITextFieldCell : NSTextFieldCell
+ 
+diff --git a/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm b/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm
+--- a/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm
++++ b/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm
+@@ -1398,7 +1398,7 @@
+   RCTCopyBackedTextInput(_backedTextInputView, backedTextInputView);
+ 
+   // Copy the text field specific properties if we came from a single line input before the switch
+-  if ([_backedTextInputView isKindOfClass:[RCTUITextField class]]) {
++  if ([_backedTextInputView isKindOfClass:[NSTextField class]]) {
+     RCTUITextField *previousTextField = (RCTUITextField *)_backedTextInputView;
+     RCTUITextField *newTextField = (RCTUITextField *)backedTextInputView;
+     newTextField.textAlignment = previousTextField.textAlignment;

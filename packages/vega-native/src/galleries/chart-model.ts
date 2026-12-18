@@ -110,6 +110,7 @@ export interface PlotProps {
   data: readonly ChartDatum[]
   series: readonly ChartSeries[]
   variant: string
+  dateAxis?: boolean
   selected: number
   width: number
   height: number
@@ -165,7 +166,15 @@ export function polarLayout(
   }
 }
 
-export function axisInsets(variant: string, kind: PlotProps["kind"]) {
+export function axisInsets(
+  variant: string,
+  kind: PlotProps["kind"],
+  dateAxis = false
+) {
+  if (dateAxis) {
+    const margin = kind === "area" ? 5 : 12
+    return { left: margin, right: margin }
+  }
   if (variant === "negative" || variant === "grouped")
     return { left: 5, right: 5 }
   if (variant === "interactive") {
@@ -173,6 +182,40 @@ export function axisInsets(variant: string, kind: PlotProps["kind"]) {
     return { left: inset, right: inset }
   }
   return { left: variant === "axes" ? 42 : 16, right: 16 }
+}
+
+// Widths of abbreviated months (including the space) and proportional digits
+// in the catalog's 12pt Onest face. The axis lays out labels before painting SVG.
+const monthWidths: Record<string, number> = {
+  Jan: 23.7,
+  Feb: 24.5,
+  Mar: 24.7,
+  Apr: 22.9,
+  May: 27.4,
+  Jun: 23.9,
+  Jul: 19.4,
+  Aug: 25.3,
+  Sep: 25.1,
+  Oct: 23.3,
+  Nov: 25.6,
+  Dec: 25.3,
+}
+const digitWidths = [8, 4.4, 6.8, 7.2, 7.6, 7.4, 7.5, 6.1, 7.5, 7.4]
+
+export function dateLabelWidth(label: string) {
+  const [month, day] = label.split(" ")
+  if (!monthWidths[month] || !/^\d{1,2}$/.test(day)) return label.length * 6
+  return [...day].reduce(
+    (width, digit) => width + digitWidths[Number(digit)],
+    monthWidths[month]
+  )
+}
+
+export function dateAxisMax(max: number) {
+  // Four equal intervals, each rounded up to the next 5% of a power of ten.
+  const interval = max / 4
+  const unit = 10 ** Math.floor(Math.log10(interval)) / 2
+  return 4 * Math.ceil(interval / unit) * unit
 }
 
 export function hitIndex(p: PlotProps, x: number, y: number) {
@@ -208,7 +251,7 @@ export function hitIndex(p: PlotProps, x: number, y: number) {
       0,
       Math.min(n - 1, Math.floor(((y - 12) / (height - 24)) * n))
     )
-  const { left, right } = axisInsets(variant, kind)
+  const { left, right } = axisInsets(variant, kind, p.dateAxis)
   const xRatio = (x - left) / Math.max(1, width - left - right)
   return Math.min(
     n - 1,

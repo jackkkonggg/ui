@@ -22,8 +22,8 @@ import {
 import { Action } from "./action"
 import { useControllableState } from "./controllable"
 import { JoinedButtonGroup, joinedStyle } from "./controls"
-import { useFieldControl } from "./field"
-import { invalidBorder, invalidOutline } from "./focus"
+import { useChoiceField } from "./field"
+import { invalidBorder, invalidOutline, scaleAlpha } from "./focus"
 import { Icon, usePalette } from "./foundations"
 import { pressKeyFilter } from "./keys"
 import { motion, useMotionValue } from "./motion"
@@ -72,12 +72,16 @@ function Check({
   )
   const indeterminate = state === "indeterminate"
   const checked = state === true
-  const field = useFieldControl(id, {
-    disabled: !!disabled,
-    checked,
-    activate: () => setState(pressedState(state)),
-  })
-  const invalid = ariaInvalid || field.invalid
+  const field = useChoiceField(
+    id,
+    {
+      disabled: !!disabled,
+      checked,
+      activate: () => setState(pressedState(state)),
+    },
+    ariaInvalid
+  )
+  const { focused, invalid, setFocus } = field
   const toggle = kind === "switch"
   const fill = p.primary
   const small = toggle && size === "sm"
@@ -98,15 +102,19 @@ function Check({
       accessibilityLabel={ariaLabel ?? field.label}
       accessibilityHint={field.hint}
       {...activationKeyProps(kind)}
+      onFocusVisibleChange={setFocus}
       focusOnPress
       onPress={() => setState(pressedState(state))}
       style={{
         alignSelf: "flex-start",
-        minHeight: 16,
+        minHeight: toggle && small ? 14 : 16,
+        borderRadius: toggle ? 10 : radii.sm,
+        backgroundColor: "transparent",
         borderWidth: 0,
         paddingHorizontal: 0,
         paddingVertical: 0,
-        ...(invalid && { outlineWidth: 0, borderColor: "transparent" }),
+        ...(field.hideOutline && { outlineWidth: 0 }),
+        ...(invalid && { borderColor: "transparent" }),
         ...style,
       }}
     >
@@ -117,18 +125,26 @@ function Check({
           borderRadius: toggle ? 10 : radii.sm,
           borderWidth: 1,
           borderColor:
-            (checked || indeterminate) && !toggle
-              ? fill
-              : invalid
-                ? invalidBorder(p)
-                : toggle
-                  ? "transparent"
-                  : p.input,
+            focused && !invalid
+              ? p.ring
+              : (checked || indeterminate) && !toggle
+                ? fill
+                : invalid
+                  ? invalidBorder(p)
+                  : toggle
+                    ? "transparent"
+                    : p.input,
           ...(invalid && invalidOutline(p)),
           backgroundColor: tint.interpolate({
             inputRange: [0, 1],
             outputRange: [
-              toggle ? p.input : dark ? p.foreground + "12" : "transparent",
+              toggle
+                ? dark
+                  ? scaleAlpha(p.input, 0.8)
+                  : p.input
+                : dark
+                  ? p.foreground + "12"
+                  : "transparent",
               fill,
             ],
           }),

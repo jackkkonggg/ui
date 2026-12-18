@@ -135,6 +135,7 @@ for (const file of readdirSync(componentDocs).filter((f) =>
         ? raw.replace(/\[([^\]]+)\]\([^)]+\)/g, "$1").replace(/\n(?!\n)/g, " ")
         : ""
     entries.push({
+      id: name + "-" + entries.length,
       name,
       title: heading[1],
       prose,

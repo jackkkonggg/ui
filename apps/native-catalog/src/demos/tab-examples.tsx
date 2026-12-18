@@ -10,6 +10,7 @@ import {
 import { radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
+import { Anchor } from "../article-index"
 import { exampleFiles } from "../article-source"
 import { SourcePanel } from "../source-panel"
 import { examples, tabId, type TabExample } from "./tab-source"
@@ -43,14 +44,16 @@ function Example({ example }: { example: TabExample }) {
   const id = tabId(example)
   return (
     <View style={{ gap: 16 }}>
-      <Text
-        type="heading"
-        testID={"heading-" + id}
-        accessibilityRole="header"
-        style={{ fontSize: 19, lineHeight: 26, fontWeight: "600" }}
-      >
-        {example.title}
-      </Text>
+      <Anchor name={id}>
+        <Text
+          type="heading"
+          testID={"heading-" + id}
+          accessibilityRole="header"
+          style={{ fontSize: 19, lineHeight: 26, fontWeight: "600" }}
+        >
+          {example.title}
+        </Text>
+      </Anchor>
       {descriptions[example.title] && (
         <Text style={{ fontSize: 15, lineHeight: 25 }}>
           {descriptions[example.title]}

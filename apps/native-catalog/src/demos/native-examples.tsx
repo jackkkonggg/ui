@@ -3,11 +3,13 @@ import { Text, usePalette } from "@jackkkonggg/vega-native"
 import { radii } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View } from "react-native"
 
+import { Anchor } from "../article-index"
 import { previewLayout } from "../article-layout"
 import { exampleFiles } from "../article-source"
 import type { Page } from "../catalog-model"
 import { ExampleNavigation } from "../example-navigation"
 import { DeferredExample } from "../example-viewport"
+import type { ExampleSection } from "../reference-model"
 import { SourcePanel } from "../source-panel"
 import { accessoryExamples } from "./accessory-examples"
 import { actionExamples } from "./action-examples"
@@ -16,7 +18,6 @@ import { codeExamples } from "./code-examples"
 import { controlExamples } from "./control-examples"
 import { dateExamples } from "./date-examples"
 import { displayExamples } from "./display-examples"
-import articles from "./example-sections.json"
 import { fieldExamples } from "./field-examples"
 import { galleryExamples } from "./gallery-registry"
 import { groupExamples } from "./group-examples"
@@ -40,7 +41,6 @@ const registry: Record<string, React.ComponentType> = {
   ...fieldExamples,
   ...controlExamples,
 }
-type Article = keyof typeof articles
 function NativeExample({ name }: { name: string }) {
   const Example = registry[name]
   return Example ? <Example /> : null
@@ -90,19 +90,20 @@ function Description({ text }: { text: string }) {
   )
 }
 export function NativeExamples({
+  rows,
   slug,
   open,
 }: {
+  rows: ExampleSection[]
   slug: string
   open?: (page: Page) => void
 }) {
   const p = usePalette(),
     { width } = useWindowDimensions()
-  if (!Object.hasOwn(articles, slug)) return null
   return (
     <ExampleNavigation.Provider value={open}>
       <View style={{ gap: 48 }}>
-        {articles[slug as Article].map((row, index) => {
+        {rows.map((row) => {
           const prose =
             nativeProse[row.name] ??
             (row.prose.includes("data-") ||
@@ -139,15 +140,17 @@ export function NativeExamples({
             </View>
           )
           return (
-            <View key={row.name + "-" + index} style={{ gap: 16 }}>
-              <Text
-                testID={"heading-" + row.name + "-" + index}
-                accessibilityRole="header"
-                type="heading"
-                style={{ fontSize: 19, lineHeight: 26, fontWeight: "600" }}
-              >
-                {row.title}
-              </Text>
+            <View key={row.id} style={{ gap: 16 }}>
+              <Anchor name={row.id}>
+                <Text
+                  testID={"heading-" + row.id}
+                  accessibilityRole="header"
+                  type="heading"
+                  style={{ fontSize: 19, lineHeight: 26, fontWeight: "600" }}
+                >
+                  {row.title}
+                </Text>
+              </Anchor>
               {!!prose && <Description text={prose} />}
               {tutorial ? (
                 <ChartTutorial

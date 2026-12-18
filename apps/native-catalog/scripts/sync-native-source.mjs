@@ -5,6 +5,7 @@ import { fileURLToPath } from "node:url"
 import ts from "typescript"
 
 import documents from "../src/foundation-docs.json" with { type: "json" }
+import reference from "../src/web-reference.json" with { type: "json" }
 import { checkOnly, syncJson } from "./catalog-artifact.mjs"
 import { checkSourceExamples } from "./check-source-examples.mjs"
 import { highlight, highlighter, palette } from "./code-highlighter.mjs"
@@ -97,9 +98,15 @@ const installCommand =
   "pnpm add '@jackkkonggg/vega-native@workspace:*' react-native-svg@15.16.2"
 
 const fences = {}
-for (const { blocks } of Object.values(documents)) {
+for (const { blocks } of [
+  ...Object.values(documents),
+  ...Object.values(reference).flatMap((item) => [
+    ...item.guides,
+    ...item.sections,
+  ]),
+]) {
   for (const block of blocks) {
-    if (!block.startsWith("```")) continue
+    if (!block.startsWith("```") || block.startsWith("```text")) continue
     const lines = block.split("\n")
     fences[block] = highlight(lines.slice(1, -1).join("\n"), lines[0].slice(3))
   }

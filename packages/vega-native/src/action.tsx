@@ -29,10 +29,12 @@ type ActionProps = Omit<PressableProps, "children" | "style"> & {
   ref?: React.Ref<View>
   active?: boolean
   pressFeedback?: boolean
+  highlightDuration?: number
   /** A disabled action that can still take keyboard focus, like a disabled tab: it never fires `onPress`. */
   focusableWhenDisabled?: boolean
   /** On macOS, a press also focuses the action, as a click does on web, so the keyboard can carry on from it. */
   focusOnPress?: boolean
+  onFocusVisibleChange?: (visible: boolean) => void
   framed?: boolean
   restingBackgroundColor?: string
   style?: ViewStyle
@@ -40,9 +42,10 @@ type ActionProps = Omit<PressableProps, "children" | "style"> & {
 export function Action({
   children,
   ref,
-  active,
+  active = false,
   framed,
   pressFeedback = false,
+  highlightDuration = motion.snap,
   restingBackgroundColor = "transparent",
   style,
   onFocus,
@@ -52,6 +55,7 @@ export function Action({
   disabled,
   focusableWhenDisabled = false,
   focusOnPress = false,
+  onFocusVisibleChange,
   onPress,
   onPressIn,
   onPressOut,
@@ -59,11 +63,16 @@ export function Action({
 }: ActionProps) {
   const palette = usePalette()
   const [focus, setFocus] = useState(false)
+  const pointerFocus = useRef(false)
+  function showFocus(visible: boolean) {
+    setFocus(visible)
+    onFocusVisibleChange?.(visible)
+  }
   const [hover, setHover] = useState(false)
   const [pressed, setPressed] = useState(false)
   const tint = useMotionValue(
     Number(!disabled && (hover || pressed || active)),
-    motion.snap
+    highlightDuration
   )
   const reduced = useReducedMotion()
   const shrink = pressFeedback && !disabled && !reduced && pressed
@@ -72,7 +81,7 @@ export function Action({
     shrink ? motion.press : motion.release,
     motion.spring
   )
-  const focusTint = useMotionValue(Number(focus), motion.snap)
+  const focusTint = useMotionValue(Number(focus), highlightDuration)
   const own = useRef<View | null>(null)
   const focusRef = useFocusStop(ref, !!disabled && !focusableWhenDisabled)
   const setRef = useCallback(
@@ -93,17 +102,23 @@ export function Action({
         disabled
           ? undefined
           : (event) => {
-              if (focusOnPress && pressFocuses) focusControl(own.current)
+              if (focusOnPress && pressFocuses) {
+                // Pressability also sends AppKit key events through onPress.
+                pointerFocus.current = !("key" in event.nativeEvent)
+                showFocus(!pointerFocus.current)
+                focusControl(own.current)
+              }
               onPress?.(event)
             }
       }
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       onFocus={(e) => {
-        setFocus(true)
+        showFocus(!pointerFocus.current)
         onFocus?.(e)
       }}
       onBlur={(e) => {
-        setFocus(false)
+        pointerFocus.current = false
+        showFocus(false)
         onBlur?.(e)
       }}
       onHoverIn={(e) => {
@@ -135,7 +150,7 @@ export function Action({
             outputRange: [framed ? palette.input : "transparent", palette.ring],
           }),
           ...(pressFeedback ? { transform: [{ scale }] } : {}),
-          opacity: disabled ? 0.45 : 1,
+          opacity: disabled ? 0.5 : 1,
         },
         macFocusOutline(
           focus && (!disabled || focusableWhenDisabled),

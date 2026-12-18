@@ -138,7 +138,32 @@ struct Catalog {
     return bitmap
   }
 
-  func scroll() throws {
+  func scroll(points: Int32) throws {
+    // Prefer the article's own scrollbar when a system overlay covers the window.
+    if let title = find("page-title", in: window) {
+      var parent = attribute(title, kAXParentAttribute)
+      while let node = parent {
+        let element = node as! AXUIElement
+        if let bar = attribute(element, kAXVerticalScrollBarAttribute) {
+          let start = try bounds(title).minY
+          var fraction = 0.1
+          for _ in 0..<5 {
+            guard AXUIElementSetAttributeValue(
+              bar as! AXUIElement, kAXValueAttribute as CFString, NSNumber(value: fraction)
+            ) == .success else { break }
+            usleep(650_000)
+            let moved = start - (try bounds(title).minY)
+            if moved == CGFloat(points) { return }
+            guard moved > 0 else { break }
+            fraction = min(1, fraction * CGFloat(points) / moved)
+          }
+          guard try bounds(title).minY == start else { throw CaptureError("Unexpected article scroll distance") }
+          break
+        }
+        if CFEqual(element, window) { break }
+        parent = attribute(element, kAXParentAttribute)
+      }
+    }
     let point = CGPoint(x: 638, y: 730)
     app.activate(options: [])
     AXUIElementPerformAction(window, kAXRaiseAction as CFString)
@@ -154,7 +179,7 @@ struct Catalog {
     }
     guard app.isActive, target?[kCGWindowNumber as String] as? Int == windowID,
       let event = CGEvent(
-        scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 1, wheel1: -750, wheel2: 0,
+        scrollWheelEvent2Source: nil, units: .pixel, wheelCount: 1, wheel1: -points, wheel2: 0,
         wheel3: 0)
     else { throw CaptureError("Keep Vega Design in front to capture tall previews") }
     event.location = point
@@ -167,7 +192,7 @@ struct Catalog {
 func border(_ image: NSBitmapImageRep, from start: Int, red: Int) -> Int? {
   var pixel = [Int](repeating: 0, count: 4)
   func matches(_ y: Int) -> Bool {
-    for x in stride(from: 885, to: 2110, by: 23) {
+    for x in stride(from: 919, to: 2144, by: 23) {
       image.getPixel(&pixel, atX: x, y: y)
       if abs(pixel[0] - red) > 1 { return false }
     }
@@ -191,12 +216,14 @@ func preview(_ catalog: Catalog, page: Page) throws -> Data {
   let divider = page.hideCode ? 33 : 40
   let end = border(first, from: start + 120, red: divider) ?? first.pixelsHigh
   let width = 1276
-  guard var image = source.cropping(to: CGRect(x: 856, y: start, width: width, height: end - start))
+  guard var image = source.cropping(to: CGRect(x: 890, y: start, width: width, height: end - start))
   else { throw CaptureError("Invalid preview bounds") }
   if end == first.pixelsHigh {
-    try catalog.scroll()
+    let scrollPoints: Int32 = 850
+    let scrollPixels = Int(scrollPoints) * 2
+    try catalog.scroll(points: scrollPoints)
     let second = try catalog.screenshot()
-    let join = end - 1500
+    let join = end - scrollPixels
     guard let bottom = border(second, from: join, red: divider), let continuation = second.cgImage,
       let colorSpace = source.colorSpace,
       let canvas = CGContext(
@@ -206,8 +233,8 @@ func preview(_ catalog: Catalog, page: Page) throws -> Data {
     var upper = [Int](repeating: 0, count: 4)
     var lower = [Int](repeating: 0, count: 4)
     for y in (join - 300)..<join {
-      for x in stride(from: 856, to: 2132, by: 7) {
-        first.getPixel(&upper, atX: x, y: y + 1500)
+      for x in stride(from: 890, to: 2166, by: 7) {
+        first.getPixel(&upper, atX: x, y: y + scrollPixels)
         second.getPixel(&lower, atX: x, y: y)
         guard upper == lower else {
           throw CaptureError("Scroll overlap mismatch at \(x), \(y), bottom \(bottom)")
@@ -217,7 +244,7 @@ func preview(_ catalog: Catalog, page: Page) throws -> Data {
     canvas.draw(
       continuation,
       in: CGRect(
-        x: -856, y: bottom - second.pixelsHigh, width: second.pixelsWide, height: second.pixelsHigh)
+        x: -890, y: bottom - second.pixelsHigh, width: second.pixelsWide, height: second.pixelsHigh)
     )
     canvas.draw(image, in: CGRect(x: 0, y: bottom - join, width: width, height: image.height))
     guard let stitched = canvas.makeImage() else { throw CaptureError("Unable to join preview") }

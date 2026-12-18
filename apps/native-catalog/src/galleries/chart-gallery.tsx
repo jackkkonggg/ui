@@ -12,7 +12,7 @@ import {
   type ChartProps,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { View } from "react-native"
+import { Platform, View } from "react-native"
 
 import { Glyph } from "./glyph"
 import { charts, datasets } from "./registry.generated"
@@ -44,6 +44,9 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
   const [visible, setVisible] = useState<string>(entry.keys[0])
   const isTooltip = entry.kind === "tooltip"
   const isInteractive = entry.variant === "interactive"
+  const mac = Platform.OS === "macos"
+  const dateChart =
+    mac && isInteractive && ["area", "bar", "line"].includes(entry.kind)
   const firstSelected = isTooltip
     ? 1
     : entry.slug === "chart-bar-active"
@@ -101,6 +104,12 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
       style={{
         width: "100%",
         padding: 0,
+        ...(mac && {
+          marginHorizontal: -1,
+          marginTop: -1,
+          width: undefined,
+          alignSelf: "stretch",
+        }),
         gap: 24,
         overflow: "hidden",
         paddingBottom: 24,
@@ -119,7 +128,7 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
           style={{
             gap: 4,
             paddingHorizontal: 24,
-            paddingTop: 24,
+            paddingTop: dateChart ? 20 : 24,
             paddingBottom: hasControls ? 20 : entry.headerBottomPadding,
             flexGrow: rowHeader ? 1 : 0,
             flexShrink: 1,
@@ -131,7 +140,12 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
             accessibilityRole="header"
             testID={detail ? "page-title" : undefined}
             type="body-strong"
-            style={{ fontWeight: "500", fontSize: 16, lineHeight: 24 }}
+            style={{
+              fontWeight: mac ? "600" : "500",
+              fontSize: 16,
+              lineHeight: 24,
+              letterSpacing: mac ? -0.4 : 0,
+            }}
           >
             {entry.title}
           </Text>
@@ -143,7 +157,7 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
           <View
             style={{
               alignSelf: rowHeader ? "center" : "flex-start",
-              width: entry.kind === "area" ? 180 : 145,
+              width: entry.kind === "area" && !mac ? 180 : 145,
               marginHorizontal: 24,
               marginBottom: rowHeader ? 0 : 16,
             }}
@@ -157,7 +171,10 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
                 }}
                 testID="chart-range"
               >
-                <SelectTrigger aria-label="Date range">
+                <SelectTrigger
+                  aria-label="Date range"
+                  style={mac ? { borderRadius: 8, height: 38 } : undefined}
+                >
                   <SelectValue />
                 </SelectTrigger>
                 <SelectContent>
@@ -218,7 +235,11 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
                   borderRadius: 0,
                   borderColor: palette.border,
                   backgroundColor:
-                    visible === key ? palette.muted : "transparent",
+                    visible === key
+                      ? dateChart
+                        ? palette.muted + "80"
+                        : palette.muted
+                      : "transparent",
                 }}
               >
                 <Text accessible={false} type="caption" style={description}>
@@ -242,7 +263,7 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
           </View>
         )}
       </View>
-      <View style={{ paddingHorizontal: 24 }}>
+      <View style={{ paddingHorizontal: 24, paddingTop: dateChart ? 24 : 0 }}>
         <View
           onLayout={(event) => resize(event.nativeEvent.layout.width)}
           style={{ alignItems: "center" }}

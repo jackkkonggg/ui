@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { colors, radii } from "@jackkkonggg/vega-tokens"
-import { View } from "react-native"
+import { Platform, View } from "react-native"
 
 import { Action } from "./action"
 import { Button } from "./controls"
@@ -10,7 +10,7 @@ import {
   CollapsibleTrigger,
 } from "./disclosure"
 import { Badge, Card, Separator, Spinner } from "./display"
-import { Icon, Text, usePalette } from "./foundations"
+import { Icon, Text, textHeightRounding, usePalette } from "./foundations"
 import { Item, ItemContent, ItemDescription, ItemTitle } from "./item"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
 import { ShimmerText } from "./shimmer-text"
@@ -121,7 +121,7 @@ export function Attachment({
         {onRemove && (
           <Action
             accessibilityLabel={
-              uploading ? "Cancel upload" : "Remove attachment"
+              uploading ? "Cancel upload" : `Remove ${filename}`
             }
             onPress={onRemove}
             hitSlop={10}
@@ -182,6 +182,8 @@ export function Bubble({
   outgoing?: boolean
   variant?: BubbleVariant
 }) {
+  const [lines, setLines] = useState(1)
+  const lineHeight = 22.75
   const p = usePalette(),
     ghost = variant === "ghost"
   const background = {
@@ -209,8 +211,14 @@ export function Bubble({
       {typeof children === "string" ? (
         <Text
           type="body-sm"
+          onTextLayout={
+            Platform.OS === "macos"
+              ? (event) => setLines(event.nativeEvent.lines.length)
+              : undefined
+          }
           style={{
-            lineHeight: 22.75,
+            lineHeight,
+            marginBottom: -textHeightRounding(lines * lineHeight),
             color:
               variant === "default"
                 ? p["primary-foreground"]

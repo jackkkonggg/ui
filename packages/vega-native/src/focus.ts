@@ -29,18 +29,20 @@ export function invalidBorder(palette: Palette) {
   return palette.destructive + (palette === colors.dark ? "80" : "")
 }
 
+export function scaleAlpha(color: string, fraction: number) {
+  const alpha = parseInt(color.slice(7) || "ff", 16)
+  return (
+    color.slice(0, 7) +
+    Math.round(alpha * fraction)
+      .toString(16)
+      .padStart(2, "0")
+  )
+}
+
 export function macFocusOutline(focused: boolean, color: string) {
   if (Platform.OS !== "macos" || !focused) return
   // The web ring uses 50% of the token's opacity, including in dark mode.
-  const alpha = parseInt(color.slice(7) || "ff", 16)
-  return {
-    outlineWidth: 2,
-    outlineColor:
-      color.slice(0, 7) +
-      Math.round(alpha / 2)
-        .toString(16)
-        .padStart(2, "0"),
-  }
+  return { outlineWidth: 2, outlineColor: scaleAlpha(color, 0.5) }
 }
 
 // macOS Fabric dispatches its AppKit tracking events to the mouse handlers.
