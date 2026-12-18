@@ -101,7 +101,7 @@ function SearchContents({
   const entries = React.useMemo(() => pagesFor(query), [query])
   const [navigated, setNavigated] = useState(false)
   const [limit, setLimit] = useState(12)
-  const visible = desktop ? entries.slice(0, limit) : entries
+  const visible = entries.slice(0, limit)
   const item = entries[selected]
   const manager = useManager()
   const command =
@@ -214,7 +214,6 @@ function SearchContents({
         scrollEventThrottle={64}
         onScroll={({ nativeEvent: e }) => {
           if (
-            desktop &&
             limit < entries.length &&
             e.contentOffset.y + e.layoutMeasurement.height >
               e.contentSize.height - 90

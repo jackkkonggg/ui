@@ -718,12 +718,7 @@ final class CatalogUITests: XCTestCase {
         let screen = try XCTUnwrap(XCUIScreen.main.screenshot().image.cgImage)
         let scale = CGFloat(screen.width) / app.frame.width
         for slug in capture.slugs {
-            let route = element("route-components-" + slug)
-            element("mobile-search").tap()
-            let field = element("catalog-search-input")
-            field.typeText(slug)
-            element("entry-components-" + slug).tap()
-            XCTAssertTrue(route.waitForExistence(timeout: 5), "Missing component \(slug)")
+            let route = openMobileComponent(slug)
             let preview = element("component-preview")
             XCTAssertTrue(preview.waitForExistence(timeout: 3), "Missing preview \(slug)")
             let viewport = route.frame
@@ -790,6 +785,36 @@ final class CatalogUITests: XCTestCase {
         return image
     }
     #endif
+
+    @discardableResult
+    private func openMobileComponent(_ slug: String, query: String? = nil) -> XCUIElement {
+        element("mobile-search").tap()
+        element("catalog-search-input").typeText(query ?? slug)
+        element("entry-components-" + slug).tap()
+        let route = element("route-components-" + slug)
+        XCTAssertTrue(route.waitForExistence(timeout: 5), "Missing component \(slug)")
+        return route
+    }
+
+    func testMobileSearchOpensTappedResultImmediatelyAfterTyping() {
+        for slug in ["input", "table", "alert-dialog", "resizable"] {
+            openMobileComponent(slug)
+        }
+        openMobileComponent("input-group", query: "input")
+    }
+
+    func testMobileSearchReachesLaterResults() {
+        element("mobile-search").tap()
+        element("catalog-search-input").typeText("in")
+        let results = app.scrollViews.containing(.any, identifier: "entry-components-input").firstMatch
+        let target = element("entry-charts-chart-line-default")
+        XCTAssertTrue(results.waitForExistence(timeout: 5))
+        for _ in 0..<6 where !target.exists {
+            results.swipeUp()
+        }
+        target.tap()
+        XCTAssertTrue(element("route-charts-chart-line-default").waitForExistence(timeout: 5))
+    }
 
     func testMobileSearchOpensComponentAboveKeyboard() {
         activate("mobile-search")
