@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-web",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "description": "Vega registry components for React and Tailwind CSS.",
   "license": "MIT",
   "type": "module",
@@ -27,6 +27,7 @@
     "./copy-button": "./build/dist/copy-button.js",
     "./count-badge": "./build/dist/count-badge.js",
     "./facts": "./build/dist/facts.js",
+    "./hero-controls": "./build/dist/hero-controls.js",
     "./input": "./build/dist/input.js",
     "./kbd": "./build/dist/kbd.js",
     "./overflow-tooltip": "./build/dist/overflow-tooltip.js",

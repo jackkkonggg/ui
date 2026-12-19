@@ -149,9 +149,9 @@ Use the registry theme for shared components. Keep full-bleed media and playback
   - Background `.151`, card `.188`, popover `.224`, foreground `.967`.
   - Borders white/9%, inputs white/14%, focus ring white/50%, destructive `.72 .14 25`.
   - Menu surface `rgb(9 9 11 / .97)` with a white/14% border, max width 22rem.
-- **Shape.** Vega web uses square corners for controls, tabs, artwork, cards, panels, dialogs and sheets.
-  Skeletons and focus rings follow the same shape as the content. Keep count badges, status dots and
-  switches rounded. The standard control heights are 32, 38 and 44 px. Other apps can opt into the
+- **Shape.** Vega web uses square corners for controls, tabs, artwork, avatars, tags, cards, panels, dialogs and sheets.
+  Skeletons and focus rings follow the same shape as the content. Keep count badges, status dots,
+  switches and timed carousel indicators rounded. The standard control heights are 32, 38 and 44 px. Other apps can opt into the
   [Subtle or Rounded presets](../packages/vega-web/README.md#corner-styles) without changing layout.
 - **Loader mark.** Two slits skewed −14°, on a 1.1 s cycle with a 0.18 s phase.
 - **Density.**
@@ -221,7 +221,9 @@ first three close gaps Vega needs now.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
   - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
-  - Optional timed advance that pauses on hover and focus.
+  - For a timed hero, place [HeroControls](../packages/vega-web/README.md#timed-hero-carousels) at the trailing
+    edge of the action row. One dot expands into a progress track. The dots and play/pause glyph sit directly
+    on the backdrop. Playback settings open from the Play split button. Pause on content hover and focus.
   - The keyboard contract and model are in `packages/vega-ui/src/carousel` (see the pilot). Native Carousel follows the
     model on macOS and composes the contract's parts.
 - **Calendar, NavigationMenu and Resizable.**

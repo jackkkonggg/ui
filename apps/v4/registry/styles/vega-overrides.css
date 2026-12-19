@@ -22,6 +22,19 @@
     @apply text-lg font-semibold tracking-tight sm:group-data-[size=default]/alert-dialog-content:group-has-data-[slot=alert-dialog-media]/alert-dialog-content:col-start-2;
   }
 
+  /* MARK: Avatar */
+  .cn-avatar {
+    @apply size-8 rounded-md after:rounded-[inherit] data-[size=lg]:size-10 data-[size=sm]:size-6;
+  }
+
+  .cn-avatar-fallback {
+    @apply bg-muted text-muted-foreground rounded-[inherit];
+  }
+
+  .cn-avatar-image {
+    @apply rounded-[inherit];
+  }
+
   /* MARK: Badge */
   .cn-badge {
     @apply h-5 gap-1 rounded-sm border border-transparent px-2 py-0.5 text-xs font-medium motion-safe:transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
@@ -269,6 +282,11 @@
     @apply bg-popover text-popover-foreground ring-border flex flex-col gap-4 rounded-lg p-4 text-sm shadow-md ring-1;
   }
 
+  /* MARK: Progress */
+  .cn-progress-track {
+    @apply bg-muted h-1.5 rounded-sm;
+  }
+
   /* MARK: Radio Group */
   .cn-radio-group-item {
     @apply border-input dark:bg-foreground/[0.07] data-checked:bg-primary data-checked:text-primary-foreground dark:data-checked:bg-primary data-checked:border-primary aria-invalid:aria-checked:border-primary aria-invalid:border-destructive focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 dark:aria-invalid:border-destructive/50 flex size-4 rounded-full focus-visible:ring-2 aria-invalid:ring-2 group-has-[:focus-visible]/field-label:ring-0 group-has-[:focus-visible]/field-label:not-data-checked:border-input group-has-[:focus-visible]/field-label:data-checked:border-primary;
@@ -382,6 +400,10 @@
   }
 
   /* MARK: Tooltip */
+  .cn-tooltip-arrow {
+    @apply size-2.5 translate-y-[calc(-50%-2px)] rotate-45 rounded-xs;
+  }
+
   .cn-tooltip-content {
     @apply inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs has-data-[slot=kbd]:pr-1.5 **:data-[slot=kbd]:relative **:data-[slot=kbd]:isolate **:data-[slot=kbd]:z-50 **:data-[slot=kbd]:rounded-sm;
   }

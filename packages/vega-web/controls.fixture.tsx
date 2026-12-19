@@ -1,4 +1,9 @@
 import * as React from "react"
+import {
+  Avatar,
+  AvatarFallback,
+  AvatarImage,
+} from "@jackkkonggg/vega-web/avatar"
 import { Button } from "@jackkkonggg/vega-web/button"
 import {
   ChartContainer,
@@ -8,6 +13,7 @@ import { CopyButton } from "@jackkkonggg/vega-web/copy-button"
 import { CountBadge } from "@jackkkonggg/vega-web/count-badge"
 import { Facts } from "@jackkkonggg/vega-web/facts"
 import { OverflowTooltip } from "@jackkkonggg/vega-web/overflow-tooltip"
+import { Progress } from "@jackkkonggg/vega-web/progress"
 import { RadioCard, ToggleCard } from "@jackkkonggg/vega-web/radio-card"
 import { RadioGroup } from "@jackkkonggg/vega-web/radio-group"
 import { Rail } from "@jackkkonggg/vega-web/rail"
@@ -86,6 +92,19 @@ export function Controls() {
         <Button id="after">Next</Button>
         <Switch />
         <Skeleton id="artwork" className="size-8 rounded-artwork" />
+      </div>
+      <div className="flex items-center gap-2">
+        <Avatar id="profile">
+          <AvatarFallback id="monogram">M</AvatarFallback>
+        </Avatar>
+        <Avatar>
+          <AvatarImage
+            id="portrait"
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32'/%3E"
+            alt="Profile"
+          />
+        </Avatar>
+        <Progress aria-label="Downloaded" className="grow" value={60} />
       </div>
       <OverflowTooltip>
         {({ ref, overflowing }) => (

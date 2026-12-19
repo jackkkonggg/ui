@@ -93,3 +93,180 @@
     transparent
   );
 }
+
+/* Timed hero controls share the action row. Manual rails keep the pager above. */
+.vega-hero-actions {
+  container: vega-hero / inline-size;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  width: 100%;
+  min-width: 0;
+}
+.vega-hero-actions [data-hero-compact] {
+  display: none;
+}
+.vega-hero-controls {
+  --hero-dot: 6px;
+  --hero-slot: 18px;
+  --hero-extra: 30px;
+  --hero-size: 42px;
+  --hero-snap: var(--vega-motion-snap, 150ms);
+  --hero-ease: var(--vega-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
+  display: flex;
+  align-items: center;
+  flex: none;
+  max-width: 100%;
+  margin-inline-start: auto;
+  color: var(--foreground);
+}
+.vega-hero-steps {
+  display: flex;
+  justify-content: safe center;
+  /* Reserve exactly one expanded track, including during rapid reversals. */
+  width: calc(var(--hero-count) * var(--hero-slot) + var(--hero-extra));
+  margin-inline: 10px 2px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.vega-hero-step,
+.vega-hero-toggle {
+  display: grid;
+  place-items: center;
+  height: var(--hero-size);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.vega-hero-step:focus-visible,
+.vega-hero-toggle:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+.vega-hero-step {
+  flex: 0 0 var(--hero-slot);
+}
+.vega-hero-step[aria-current] {
+  flex-basis: calc(var(--hero-slot) + var(--hero-extra));
+}
+.vega-hero-mark {
+  width: calc(100% - var(--hero-slot) + var(--hero-dot));
+  height: var(--hero-dot);
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--muted-foreground);
+  pointer-events: none;
+}
+.vega-hero-mark:dir(rtl) {
+  scale: -1 1;
+}
+.vega-hero-fill {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: currentColor;
+  transform: translateX(calc(-100% + var(--hero-dot)));
+}
+.vega-hero-toggle {
+  width: var(--hero-size);
+  flex: none;
+  opacity: 0.9;
+}
+.vega-hero-toggle svg {
+  grid-area: 1 / 1;
+}
+.vega-hero-toggle svg:last-child {
+  translate: 1px 0;
+}
+.vega-hero-toggle[data-playing="true"] svg:last-child,
+.vega-hero-toggle[data-playing="false"] svg:first-child {
+  opacity: 0;
+  scale: 0.82;
+}
+@media (hover: hover) {
+  .vega-hero-step:not([aria-current]):hover .vega-hero-mark {
+    background: currentColor;
+  }
+  .vega-hero-toggle:hover {
+    opacity: 1;
+  }
+}
+.vega-hero-toggle:active {
+  opacity: 0.7;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .vega-hero-step {
+    transition: flex-basis var(--vega-motion-ui, 300ms) var(--hero-ease);
+  }
+  .vega-hero-mark {
+    transition: background-color var(--hero-snap) var(--hero-ease);
+  }
+  .vega-hero-toggle,
+  .vega-hero-toggle svg {
+    transition:
+      opacity var(--hero-snap) linear,
+      scale var(--hero-snap) var(--hero-ease);
+  }
+}
+@media (pointer: coarse) {
+  .vega-hero-controls {
+    --hero-slot: 24px;
+    --hero-size: 44px;
+  }
+}
+@container vega-hero (max-width: 560px) {
+  [data-hero-action="primary"],
+  [data-hero-action="secondary"] {
+    padding-inline: 0.75rem;
+  }
+  .vega-hero-controls {
+    --hero-slot: 17px;
+    --hero-extra: 24px;
+  }
+}
+@container vega-hero (width < 480px) {
+  [data-hero-action="secondary"] {
+    width: 40px;
+    padding-inline: 0;
+  }
+  [data-hero-action="secondary"] [data-hero-label] {
+    display: none;
+  }
+  [data-hero-action="secondary"] [data-hero-compact] {
+    display: block;
+  }
+}
+@container vega-hero (width < 404px) {
+  [data-hero-action="primary"] {
+    padding-inline: 0.5rem;
+  }
+  [data-hero-action="trigger"] {
+    width: 32px;
+  }
+  .vega-hero-controls {
+    --hero-slot: 16px;
+    --hero-extra: 18px;
+    --hero-size: 40px;
+  }
+  .vega-hero-steps {
+    margin-inline: 0;
+  }
+}
+@container vega-hero (width < 368px) {
+  [data-hero-action="primary"] {
+    width: 40px;
+    padding-inline: 0;
+  }
+  [data-hero-action="primary"] [data-hero-label] {
+    display: none;
+  }
+}
+@container vega-hero (max-width: 321px) {
+  .vega-hero-controls {
+    --hero-slot: 15px;
+    --hero-extra: 14px;
+  }
+}

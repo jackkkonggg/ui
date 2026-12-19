@@ -29,7 +29,56 @@ Vega Web uses `sharp` by default. To opt into softer corners, set `data-vega-rad
 | `subtle` | 1 / 2px | 3px | 4px | 0 |
 | `rounded` | 4 / 4px | 6px | 8px | 8px |
 
-Use `rounded-artwork` or `var(--vega-radius-artwork)` for a poster, its placeholder and its overlay. Keep switches, count badges and other circular shapes on `rounded-full`. The `/radius` entry exports `radiusPresets`, `RadiusPreset`, `defaultRadiusPreset` and `isRadiusPreset`. Apps can persist a preference locally and apply it before first paint.
+Use `rounded-artwork` or `var(--vega-radius-artwork)` for a poster, its placeholder and its overlay. Avatars, ordinary badges, buttons and menus follow the preset. The avatar image, fallback and border inherit the frame's corners. Reserve fully rounded shapes for counts, switches, status dots and timed carousel indicators. Manual rail indicators stay straight with the default preset.
+
+The `/radius` entry exports `radiusPresets`, `RadiusPreset`, `defaultRadiusPreset` and `isRadiusPreset`. Apps can persist a preference locally and apply it before first paint.
+
+## Timed hero carousels
+
+Import `rail.css` and place `HeroControls` last inside `HeroActions`. The dots and play/pause button sit at the trailing edge of the action row. Put playback settings in the split button's popover and share the same `playing` state with its autoplay switch.
+
+```tsx
+import { Button } from "@jackkkonggg/vega-web/button"
+import { SplitButton } from "@jackkkonggg/vega-web/button-group"
+import { HeroActions, HeroControls } from "@jackkkonggg/vega-web/hero-controls"
+
+;<HeroActions>
+  <SplitButton trigger={playbackOptions}>
+    <Button size="lg" data-hero-action="primary" aria-label="Play" onClick={play}>
+      {playIcon}
+      <span data-hero-label>Play</span>
+    </Button>
+  </SplitButton>
+  <Button
+    size="lg"
+    variant="secondary"
+    data-hero-action="secondary"
+    aria-label="Watchlist"
+    aria-pressed={saved}
+    onClick={toggleSaved}
+  >
+    {bookmarkIcon}
+    <span data-hero-label>Watchlist</span>
+  </Button>
+  <HeroControls
+    slides={slides}
+    skipped={skipped}
+    active={active}
+    playing={playing}
+    running={visible && !occupied && !loading}
+    onSelect={selectSlide}
+    onTogglePlaying={() => setPlaying(!playing)}
+    onElapsed={advance}
+  />
+</HeroActions>
+```
+
+- Give each slide a stable `key` and a `title` for its accessible name. `active` and `onSelect` use zero-based indices in the original array. `skipped` is a set of unavailable keys. Controls disappear when fewer than two slides are available. If the active slide becomes unavailable, navigation stays usable and the clock waits for the host to select a replacement.
+- The active fill is the clock. It calls `onElapsed` after `intervalMs` (8,000 by default). The host picks the next slide, loads its artwork and handles swipes. Keep the controls mounted outside the changing slide layers.
+- `playing` records user intent. Set `running` to false when the page or hero is hidden, the menu is open, or the slide content has hover or focus. Leave the controls themselves operable. The fill resumes where it stopped. Start with `playing` false for users who prefer reduced motion.
+- Mark the split button's dropdown button with `data-hero-action="trigger"`. The row hides secondary labels first, then primary labels as space shrinks. Keep an icon and an accessible name on each action. Use `data-hero-compact` on a secondary icon that should only appear when its label is hidden.
+
+See `packages/vega-web/hero.fixture.tsx` in the UI repository for the playback popover, switches, quality selection and compact bookmark.
 
 ## Choosing controls
 
