@@ -16,7 +16,7 @@
 
 [data-slot="code-block-copy-icons"] > svg {
   grid-area: 1 / 1;
-  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  transition: opacity var(--vega-motion-snap) linear;
 }
 
 [data-slot="code-block-copy-icons"] > [data-icon="copied"],
@@ -35,7 +35,7 @@
 
 [data-slot="questionnaire-choice-indicator"] > * {
   opacity: 0;
-  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  transition: opacity var(--vega-motion-snap) linear;
 }
 
 [data-slot="questionnaire-choice"][data-checked] [data-slot="questionnaire-choice-indicator"] > * {
@@ -57,7 +57,7 @@
 .vega-toast,
 .vega-toast-content,
 .vega-message-scroller-button {
-  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  transition: opacity var(--vega-motion-snap) linear;
 }
 
 .vega-toast:is([data-starting-style], [data-ending-style]) {
@@ -67,7 +67,7 @@
 @media (prefers-reduced-motion: no-preference) {
   [data-slot="avatar-image"],
   [data-slot="attachment-media"][data-variant="image"] {
-    transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+    transition: opacity var(--vega-motion-snap) linear;
   }
 
   a[href][data-slot="marker"],
@@ -88,37 +88,21 @@
     animation: vega-progress-sweep 1.4s ease-in-out infinite;
   }
 
-  [data-slot="code-block-copy-icons"] > svg,
-  [data-slot="questionnaire-choice-indicator"] > * {
-    transition: opacity var(--vega-motion-snap) var(--vega-motion-ease),
-      scale var(--vega-motion-release) var(--vega-motion-spring);
-  }
-
-  [data-slot="code-block-copy-icons"] > [data-icon="copied"],
-  [data-copied] > [data-slot="code-block-copy-icons"] > [data-icon="copy"],
-  [data-slot="questionnaire-choice"]:not([data-checked]) [data-slot="questionnaire-choice-indicator"] > * {
-    scale: 0.72;
-  }
-
-  [data-copied] > [data-slot="code-block-copy-icons"] > [data-icon="copied"] {
-    scale: 1;
-  }
-
   .vega-message-scroller-button {
     transition: translate var(--vega-motion-release) var(--vega-motion-spring),
       scale var(--vega-motion-release) var(--vega-motion-spring),
-      opacity var(--vega-motion-snap) var(--vega-motion-ease);
+      opacity var(--vega-motion-snap) linear;
   }
 
   .vega-toast {
     transition: transform var(--vega-motion-release) var(--vega-motion-spring),
-      opacity var(--vega-motion-snap) var(--vega-motion-ease),
+      opacity var(--vega-motion-snap) linear,
       height var(--vega-motion-snap) var(--vega-motion-ease);
   }
 
   .vega-toast[data-ending-style] {
     transition-duration: var(--vega-motion-snap);
-    transition-timing-function: var(--vega-motion-ease);
+    transition-timing-function: var(--vega-motion-ease), linear, var(--vega-motion-ease);
   }
 }
 

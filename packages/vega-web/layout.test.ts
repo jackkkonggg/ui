@@ -16,6 +16,7 @@ import { renderToString } from "react-dom/server"
 import { Controls } from "./controls.fixture.tsx"
 import { Hero } from "./hero.fixture.tsx"
 import { Demo, statuses } from "./layout.fixture.tsx"
+import { Motion } from "./motion.fixture.tsx"
 
 test("the layout entry point does not load the SDK event handlers", async () => {
   const result = await build({
@@ -41,8 +42,11 @@ async function withFixture(
      @import "tailwindcss" source(none);
      @import "./build/dist/theme.css";
      @import "./build/dist/rail.css";
+     @import "./build/dist/typography.css";
+     @import "./build/dist/motion.css";
      @source "./controls.fixture.tsx";
      @source "./hero.fixture.tsx";
+     @source "./motion.fixture.tsx";
      @custom-variant dark (&:is(.dark *));
      main { display: flex; flex-wrap: wrap; gap: 8px; }
      main.controls { display: grid; grid-template-columns: 1fr; padding: 8px; }`,
@@ -248,7 +252,7 @@ test("corner presets keep the same layout, circular counts and switch shape", as
           control,
           control,
           detail,
-          detail,
+          "0px",
         ])
         assert.deepEqual(boxes, before.boxes)
         for (const index of [4, 5, 6]) {
@@ -404,14 +408,20 @@ test("the timed pager stays at the end of the action row and the menu shares its
           property
         )
     const mark = ".vega-hero-step[aria-current] .vega-hero-mark"
+    for (const action of ["primary", "trigger", "secondary"]) {
+      assert.equal(
+        await style(`[data-hero-action=${action}]`, "background-clip"),
+        "border-box"
+      )
+    }
     assert.equal(await style(mark, "width"), "36px")
     assert.equal(await style(mark, "height"), "6px")
     assert.ok(parseFloat(await style(mark, "border-radius")) >= 3)
     assert.equal(await style(".vega-hero-mark", "width"), "6px")
     assert.equal(await style(".vega-hero-step", "transition-duration"), "0s")
-    assert.equal(
-      await style("header [data-slot=badge]", "border-radius"),
-      "0px"
+    assert.equal(await page.getByText("4K HDR").count(), 0)
+    assert.ok(
+      parseFloat(await style("header [data-slot=badge]", "border-radius")) >= 8
     )
     await button("Play carousel").hover()
     await page.mouse.down()
@@ -438,11 +448,10 @@ test("the timed pager stays at the end of the action row and the menu shares its
     await autoplay.click()
     await button("Play carousel").waitFor()
     await button("1080p").click()
-    await page.getByText("1080p", { exact: true }).first().waitFor()
-    assert.equal(
-      await page.locator("header [data-slot=badge]").first().textContent(),
-      "1080p"
-    )
+    await button("1080p").waitFor({ state: "hidden" })
+    assert.equal(await page.locator("header").getByText("1080p").count(), 0)
+    await button("Playback options").click()
+    assert.equal(await button("1080p").getAttribute("aria-pressed"), "true")
   })
 })
 
@@ -472,7 +481,18 @@ test("the hero clock pauses in place, advances once and cancels on slide change 
     await page.getByRole("button", { name: "Watchlist" }).click()
     assert.deepEqual(await state(), paused)
     await toggle.click()
-    assert.ok((await state()).time >= paused.time)
+    // The ready timestamp may round back a fraction of a millisecond when the
+    // document timeline resumes. Compare the next actual draw on that clock.
+    await fill.evaluate(async (node) => {
+      await node.getAnimations()[0].ready
+      await new Promise(requestAnimationFrame)
+    })
+    const resumed = await state()
+    assert.equal(resumed.state, "running")
+    assert.ok(
+      resumed.time >= paused.time,
+      `Paused at ${paused.time}ms, resumed at ${resumed.time}ms`
+    )
     await page.getByRole("button", { name: "Playback options" }).click()
     assert.equal((await state()).state, "paused")
     assert.equal(await toggle.getAttribute("aria-label"), "Pause carousel")
@@ -595,5 +615,319 @@ test("long hero pagers reveal the active track after resize and autoplay without
       await last.click()
       await visible("Title 20")
     }
+  })
+})
+
+test("standalone actions press and release, joined edges and posters stay still", async () => {
+  await withFixture(Hero, async (page, hydrate) => {
+    await hydrate()
+    for (const name of ["Play", "Playback options", "Watchlist"]) {
+      const action = page.getByRole("button", { name, exact: true })
+      const scale = () =>
+        action.evaluate((node) => {
+          const css = getComputedStyle(node)
+          return [
+            css.scale,
+            css.getPropertyValue("--vega-press-response").trim(),
+            getComputedStyle(node.querySelector("svg")!).scale,
+          ]
+        })
+      await action.hover()
+      assert.deepEqual(await scale(), ["none", "300ms", "none"])
+      await page.mouse.down()
+      await action.evaluate((node) =>
+        Promise.all(node.getAnimations().map((a) => a.finished))
+      )
+      assert.deepEqual(
+        await scale(),
+        name === "Watchlist"
+          ? ["0.98", "70ms", "none"]
+          : ["none", "300ms", "none"]
+      )
+      await page.mouse.move(1, 1)
+      await page.mouse.up()
+      await action.evaluate((node) =>
+        Promise.all(node.getAnimations().map((a) => a.finished))
+      )
+      assert.deepEqual(await scale(), ["none", "300ms", "none"])
+    }
+  })
+  await withFixture(Controls, async (page, hydrate) => {
+    await hydrate()
+    const poster = page.locator("[data-poster]").first()
+    const rect = await poster.boundingBox()
+    const edge = () =>
+      poster.evaluate((node) => getComputedStyle(node, "::after").boxShadow)
+    const before = await edge()
+    assert.match(before, /inset/)
+    await poster.hover()
+    await poster.evaluate((node) =>
+      Promise.all(node.getAnimations({ subtree: true }).map((a) => a.finished))
+    )
+    assert.notEqual(await edge(), before)
+    assert.deepEqual(await poster.boundingBox(), rect)
+    assert.equal(
+      await page
+        .locator("#artwork")
+        .evaluate((node) => getComputedStyle(node).animationName),
+      "none"
+    )
+    const rail = page.locator("[data-rail-scroll]")
+    await rail.focus()
+    await page.keyboard.press("Shift+ArrowRight")
+    assert.equal(await rail.evaluate((node) => node.scrollLeft), 0)
+    await page.keyboard.press("End")
+    assert.ok(
+      await rail.evaluate(
+        (node) => node.scrollLeft === node.scrollWidth - node.clientWidth
+      )
+    )
+  })
+})
+
+test("pausing on the last frame defers one advance until playback resumes", async () => {
+  await withFixture(Hero, async (page, hydrate) => {
+    await hydrate()
+    const toggle = page.locator(".vega-hero-toggle")
+    const fill = page.locator(".vega-hero-fill")
+    await toggle.click()
+    await fill.evaluate(async (node) => {
+      const [animation] = node.getAnimations()
+      await animation.ready
+      animation.finish()
+      document.querySelector<HTMLButtonElement>(".vega-hero-toggle")!.click()
+      await new Promise(requestAnimationFrame)
+      await new Promise(requestAnimationFrame)
+    })
+    const output = page.locator("output")
+    assert.equal(await output.textContent(), "0")
+    assert.equal(await toggle.getAttribute("aria-label"), "Play carousel")
+    await toggle.click()
+    await page.locator("h1").filter({ hasText: "Andor" }).waitFor()
+    await toggle.click()
+    assert.equal(await output.textContent(), "1")
+  })
+})
+
+test("the same icon morphs from its current shape and settles immediately for keyboard and Reduce Motion", async () => {
+  await withFixture(Hero, async (page, hydrate) => {
+    const action = page.getByRole("button", { name: "Watchlist", exact: true })
+    const icon = action.locator("svg path")
+    const path = () => icon.getAttribute("d")
+    const saved = await path()
+    await hydrate()
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await action.click()
+    const plus = await path()
+    assert.notEqual(plus, saved)
+    await page.emulateMedia({ reducedMotion: "no-preference" })
+    await page.addStyleTag({
+      content: "[data-morph] { --vega-motion-snap: 2000ms; }",
+    })
+    const first = await icon.elementHandle()
+    await action.click()
+    await page.waitForFunction(
+      ([start, end]) => {
+        const current = document
+          .querySelector('[data-morph="plus-check"] path')!
+          .getAttribute("d")
+        return current !== start && current !== end
+      },
+      [plus, saved]
+    )
+    assert.equal(await first!.evaluate((node) => node.isConnected), true)
+    const reverse = await icon.evaluate((node) => {
+      const before = node.getAttribute("d")
+      node.closest("button")!.click()
+      return Promise.resolve().then(() => [before, node.getAttribute("d")])
+    })
+    assert.equal(reverse[0], reverse[1])
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.waitForFunction(
+      (goal) =>
+        document
+          .querySelector('[data-morph="plus-check"] path')
+          ?.getAttribute("d") === goal,
+      plus
+    )
+    await page.emulateMedia({ reducedMotion: "no-preference" })
+    await action.focus()
+    await page.keyboard.press("Enter")
+    assert.equal(await path(), saved)
+    assert.equal(await action.getAttribute("aria-pressed"), "true")
+    assert.equal(
+      await action.locator("svg").getAttribute("aria-hidden"),
+      "true"
+    )
+    assert.equal(
+      await action
+        .locator(".vega-action-text:not([aria-hidden])")
+        .textContent(),
+      "In watchlist"
+    )
+  })
+})
+
+test("anchors, switches, frequent menus, dialogs and sheets use their own timings", async () => {
+  const timing = (page: Page, selector: string) =>
+    page
+      .locator(selector)
+      .first()
+      .evaluate((node) => {
+        const style = getComputedStyle(node)
+        return [
+          style.transitionProperty,
+          style.transitionDuration,
+          style.transitionTimingFunction.split(",")[0],
+        ]
+      })
+  await withFixture(Hero, async (page, hydrate) => {
+    await hydrate()
+    const options = page.getByRole("button", { name: "Playback options" })
+    await options.click()
+    assert.deepEqual(await timing(page, "[data-vega-motion=popup]"), [
+      "opacity, scale",
+      "0.15s, 0.15s",
+      "linear",
+    ])
+    const thumb = page.locator(".vega-switch-thumb").first()
+    assert.deepEqual((await timing(page, ".vega-switch-thumb")).slice(0, 2), [
+      "translate, background-color",
+      "0.3s, 0.15s",
+    ])
+    await page
+      .locator("[data-vega-motion=popup]:not([data-starting-style])")
+      .evaluate((node) =>
+        Promise.all(node.getAnimations().map((a) => a.finished))
+      )
+    const initial = await thumb.boundingBox()
+    await page.getByRole("switch", { name: "Autoplay" }).click()
+    await thumb.evaluate((node) =>
+      Promise.all(node.getAnimations().map((a) => a.finished))
+    )
+    assert.equal((await thumb.boundingBox())!.x - initial!.x, 14)
+    await page.keyboard.press("Space")
+    assert.equal(await thumb.evaluate((node) => node.getAnimations().length), 0)
+    await page.keyboard.press("Escape")
+    await options.focus()
+    await page.keyboard.press("Enter")
+    assert.equal((await timing(page, "[data-vega-motion=popup]"))[1], "0s")
+  })
+  await withFixture(Motion, async (page, hydrate) => {
+    await hydrate()
+    const search = page.getByRole("button", { name: "Search", exact: true })
+    const lens = await search.locator("path").getAttribute("d")
+    await search.click()
+    assert.equal((await timing(page, "[data-vega-motion=popup]"))[1], "0s")
+    const close = page.getByRole("button", { name: "Close search" })
+    await page.waitForFunction(() => {
+      const path = document.querySelector<SVGPathElement>(
+        '[data-morph="search-close"] path'
+      )
+      if (!path) return false
+      const { x, y, width, height } = path.getBBox()
+      return x === 5 && y === 5 && width === 14 && height === 14
+    })
+    assert.notEqual(await close.locator("path").getAttribute("d"), lens)
+    await page.keyboard.press("Escape")
+    await search.waitFor()
+    await page.getByRole("combobox").click()
+    assert.equal((await timing(page, ".vega-option-panel"))[1], "0s")
+    await page.keyboard.press("Escape")
+    for (const [name, selector, expected] of [
+      [
+        "Details",
+        "[data-vega-motion=dialog]",
+        ["opacity, scale", "0.15s, 0.3s", "linear"],
+      ],
+      [
+        "Settings",
+        "[data-vega-motion=sheet]",
+        ["opacity, translate", "0.15s, 0.5s", "linear"],
+      ],
+    ] as const) {
+      await page.getByRole("button", { name }).click()
+      await page.locator(selector).waitFor()
+      assert.equal(
+        await page
+          .locator(selector)
+          .evaluate((node) => getComputedStyle(node).position),
+        "fixed"
+      )
+      if (name === "Details")
+        await page.locator('[aria-label="Notes"]:focus').waitFor()
+      assert.deepEqual(await timing(page, selector), expected)
+      await page.keyboard.press("Escape")
+      await page.locator(selector).waitFor({ state: "detached" })
+      await page.getByRole("button", { name }).focus()
+      await page.keyboard.press("Enter")
+      await page.locator(selector).waitFor()
+      assert.equal((await timing(page, selector))[1], "0s")
+      await page.keyboard.press("Escape")
+      await page.locator(selector).waitFor({ state: "detached" })
+    }
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    const checkbox = page.getByRole("checkbox")
+    const previous = await checkbox.locator("path").getAttribute("d")
+    await checkbox.click()
+    assert.notEqual(await checkbox.locator("path").getAttribute("d"), previous)
+    const accordion = page.getByRole("button", { name: "Synopsis" })
+    const down = await accordion.locator("path").getAttribute("d")
+    await accordion.click()
+    assert.notEqual(await accordion.locator("path").getAttribute("d"), down)
+    await page.getByText("More about this title").waitFor()
+    assert.equal((await timing(page, "[data-vega-motion=accordion]"))[1], "0s")
+  })
+})
+
+test("the default carousel toggle keeps one named control and morphs in place", async () => {
+  await withFixture(Motion, async (page, hydrate) => {
+    const play = page.getByRole("button", { name: "Play slides" })
+    const pause = page.getByRole("button", { name: "Pause rotation" })
+    const slot = await play.boundingBox()
+    const path = await play.locator("path").elementHandle()
+    const triangle = await path!.getAttribute("d")
+    await hydrate()
+    await play.click()
+    assert.deepEqual(await pause.boundingBox(), slot)
+    await page.waitForFunction(
+      ([node, start]) => node.isConnected && node.getAttribute("d") !== start,
+      [path!, triangle] as const
+    )
+    await pause.focus()
+    await page.keyboard.press("Space")
+    assert.deepEqual(await play.boundingBox(), slot)
+    assert.equal(await path!.getAttribute("d"), triangle)
+    for (const name of ["Previous slide", "Next slide"]) {
+      const arrow = page.getByRole("button", { name })
+      await arrow.hover()
+      await page.mouse.down()
+      await arrow.evaluate((node) =>
+        Promise.all(node.getAnimations().map((a) => a.finished))
+      )
+      assert.equal(
+        await arrow.evaluate((node) => getComputedStyle(node).scale),
+        "none"
+      )
+      await page.mouse.move(1, 1)
+      await page.mouse.up()
+    }
+  })
+})
+
+test("dragging across a compact hero selects the released title and keyboard navigation is instant", async () => {
+  await withFixture(Hero, async (page, hydrate) => {
+    await page.setViewportSize({ width: 320, height: 600 })
+    await hydrate()
+    const steps = page.locator(".vega-hero-step")
+    await steps.first().dragTo(steps.last())
+    assert.equal(await steps.last().getAttribute("aria-current"), "true")
+    await steps.last().focus()
+    await page.keyboard.press("Home")
+    assert.equal(await steps.first().getAttribute("aria-current"), "true")
+    assert.equal(
+      await steps.first().evaluate((node) => node.getAnimations().length),
+      0
+    )
   })
 })

@@ -50,7 +50,7 @@
   --foreground: oklch(0.967 0.003 106.449);
   --card: oklch(0.188 0.006 285.806);
   --card-foreground: var(--foreground);
-  --popover: oklch(0.224 0.01 285.597);
+  --popover: #101012;
   --popover-foreground: var(--foreground);
   --primary: var(--foreground);
   --primary-foreground: var(--background);

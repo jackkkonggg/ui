@@ -2,7 +2,10 @@
  * Carousel keys, restated from web ui-sdk (`components/carousel/carousel-keyboard` and `carousel-layout`), which keeps
  * them internal. The contract cases check them against the real web component.
  */
-import type { CarouselOrientation } from "./carousel.types"
+import type {
+  CarouselOrientation,
+  HeroControlsProps,
+} from "./carousel.types.js"
 
 export type CarouselKeyOptions = {
   /** How many pages there are. */
@@ -60,4 +63,34 @@ export function carouselKey(
   if (key === forward) return stepPage(page, 1, count, loop)
   if (key === backward) return stepPage(page, -1, count, loop)
   return undefined
+}
+
+/** Keep a navigable page even while the host replaces a skipped current slide. */
+export function heroState(
+  {
+    slides,
+    active,
+    skipped,
+    intervalMs = 8000,
+    label = "Featured titles",
+    playing,
+    running,
+    playLabel = "Play carousel",
+    pauseLabel = "Pause carousel",
+  }: HeroControlsProps,
+  tracking: boolean
+) {
+  const visible = slides.flatMap(({ key }, index) =>
+    skipped?.has(key) ? [] : [index]
+  )
+  const selected = visible.indexOf(active)
+  return {
+    visible,
+    selected,
+    page: Math.max(0, selected) + 1,
+    label,
+    toggleLabel: playing ? pauseLabel : playLabel,
+    intervalMs,
+    advancing: playing && running && !tracking,
+  }
 }

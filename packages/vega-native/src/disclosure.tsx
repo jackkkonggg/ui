@@ -24,8 +24,9 @@ import {
 } from "./collection"
 import { useControllableState } from "./controllable"
 import { Separator } from "./display"
-import { Icon, Text, textOf, textRuns, usePalette } from "./foundations"
-import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
+import { Text, textOf, textRuns, usePalette } from "./foundations"
+import { MorphIcon } from "./morph-icon"
+import { DisclosurePanel } from "./motion-parts"
 
 /**
  * Collapsible and Accordion as web's compound parts. A disabled trigger keeps focus and ignores presses, and Enter and
@@ -211,9 +212,12 @@ export function AccordionTrigger({
           </Text>
         ))}
       </View>
-      <DisclosureCaret open={disclosure.open}>
-        <Icon name="caret-down" color={palette["muted-foreground"]} size={16} />
-      </DisclosureCaret>
+      <MorphIcon
+        name="chevron"
+        active={disclosure.open}
+        color={palette["muted-foreground"]}
+        size={16}
+      />
     </Action>
   )
 }

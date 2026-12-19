@@ -6,7 +6,6 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   menubarKey,
   menubarNeighbour,
@@ -38,6 +37,7 @@ import {
   MenubarTriggerBase,
   type BarLink,
 } from "./menu"
+import { useControlRadii } from "./radius"
 
 type BarMember = Parameters<BarLink["register"]>[0]
 type MenubarState = {
@@ -58,6 +58,7 @@ export function Menubar({
   children,
   style,
 }: MenubarProps & { style?: ViewStyle }) {
+  const radii = useControlRadii()
   const p = usePalette()
   const direction = useDirection()
   const triggers = useCollection<{

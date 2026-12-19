@@ -11,7 +11,7 @@
 
   /* MARK: Alert Dialog */
   .cn-alert-dialog-overlay {
-    @apply bg-black/55 supports-backdrop-filter:backdrop-blur-xs;
+    @apply bg-black/65;
   }
 
   .cn-alert-dialog-content {
@@ -40,6 +40,10 @@
     @apply h-5 gap-1 rounded-sm border border-transparent px-2 py-0.5 text-xs font-medium motion-safe:transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
   }
 
+  .cn-skeleton {
+    @apply rounded-md bg-foreground/15;
+  }
+
   /* MARK: Button */
   .cn-button {
     @apply focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 rounded-md border border-transparent bg-clip-padding text-sm font-medium focus-visible:ring-2 aria-invalid:ring-2 [&_svg:not([class*='size-'])]:size-4;
@@ -50,7 +54,7 @@
   }
 
   .cn-button-variant-secondary {
-    @apply border-input bg-foreground/[0.07] text-foreground/85 hover:border-ring hover:bg-foreground/10 hover:text-foreground aria-expanded:border-ring aria-expanded:bg-foreground/10 aria-expanded:text-foreground;
+    @apply bg-foreground/10 text-foreground hover:bg-foreground/15 active:bg-foreground/20 aria-expanded:bg-foreground/15;
   }
 
   .cn-button-variant-ghost {
@@ -97,6 +101,14 @@
   .cn-calendar-dropdown-root {}
 
   .cn-calendar-caption-label {}
+
+  .cn-carousel-previous {
+    @apply rounded-md;
+  }
+
+  .cn-carousel-next {
+    @apply rounded-md;
+  }
 
   /* MARK: Card */
   .cn-card {
@@ -173,7 +185,7 @@
 
   /* MARK: Dialog */
   .cn-dialog-overlay {
-    @apply bg-black/55 supports-backdrop-filter:backdrop-blur-xs;
+    @apply bg-black/65;
   }
 
   .cn-dialog-content {
@@ -185,6 +197,10 @@
   }
 
   /* MARK: Drawer */
+  .cn-drawer-overlay {
+    @apply bg-black/65;
+  }
+
   .cn-drawer-content {
     @apply bg-popover text-popover-foreground flex h-auto flex-col text-sm data-[vaul-drawer-direction=bottom]:rounded-t-lg data-[vaul-drawer-direction=bottom]:border-t data-[vaul-drawer-direction=left]:rounded-r-lg data-[vaul-drawer-direction=left]:border-r data-[vaul-drawer-direction=right]:rounded-l-lg data-[vaul-drawer-direction=right]:border-l data-[vaul-drawer-direction=top]:rounded-b-lg data-[vaul-drawer-direction=top]:border-b;
   }
@@ -323,6 +339,10 @@
   }
 
   /* MARK: Sheet */
+  .cn-sheet-overlay {
+    @apply bg-black/65;
+  }
+
   .cn-sheet-content {
     @apply bg-popover text-popover-foreground fixed z-50 flex flex-col gap-4 bg-clip-padding text-sm shadow-lg data-[side=bottom]:inset-x-0 data-[side=bottom]:bottom-0 data-[side=bottom]:h-auto data-[side=bottom]:border-t data-[side=left]:inset-y-0 data-[side=left]:left-0 data-[side=left]:h-full data-[side=left]:w-3/4 data-[side=left]:border-r data-[side=right]:inset-y-0 data-[side=right]:right-0 data-[side=right]:h-full data-[side=right]:w-3/4 data-[side=right]:border-l data-[side=top]:inset-x-0 data-[side=top]:top-0 data-[side=top]:h-auto data-[side=top]:border-b data-[side=left]:sm:max-w-sm data-[side=right]:sm:max-w-sm;
   }
@@ -427,7 +447,7 @@
 
   /* MARK: Menu Translucent */
   .cn-menu-translucent {
-    @apply relative bg-popover/70 before:pointer-events-none before:absolute before:inset-0 before:-z-1 before:rounded-[inherit] before:backdrop-blur-2xl before:backdrop-saturate-150 **:data-[slot$=-item]:focus:bg-foreground/10 **:data-[slot$=-item]:data-highlighted:bg-foreground/10 **:data-[slot$=-separator]:bg-foreground/5 **:data-[slot$=-trigger]:focus:bg-foreground/10 **:data-[slot$=-trigger]:aria-expanded:bg-foreground/10! **:data-[variant=destructive]:focus:bg-foreground/10! **:data-[variant=destructive]:text-accent-foreground! **:data-[variant=destructive]:**:text-accent-foreground!;
+    @apply relative bg-popover **:data-[slot$=-item]:focus:bg-foreground/10 **:data-[slot$=-item]:data-highlighted:bg-foreground/10 **:data-[slot$=-separator]:bg-foreground/5 **:data-[slot$=-trigger]:focus:bg-foreground/10 **:data-[slot$=-trigger]:aria-expanded:bg-foreground/10! **:data-[variant=destructive]:focus:bg-foreground/10! **:data-[variant=destructive]:text-accent-foreground! **:data-[variant=destructive]:**:text-accent-foreground!;
   }
 
   /* MARK: Bubble */

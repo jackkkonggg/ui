@@ -2582,7 +2582,7 @@ PODS:
     - SocketRocket
     - Yoga
   - SocketRocket (0.7.1)
-  - VegaNative (0.1.0):
+  - VegaNative (0.3.0):
     - React-Core
   - Yoga (0.0.0)
 
@@ -2925,7 +2925,7 @@ SPEC CHECKSUMS:
   RNCAsyncStorage: 29f0230e1a25f36c20b05f65e2eb8958d6526e82
   RNSVG: fe97058a8b80b065ec20e9560186506fdc3a5da6
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  VegaNative: 2d64462a1f69a0efa25da6bbdcb5476e3acd163b
+  VegaNative: e15cf6faf3677a9dc09d4ef7ff55eed221008db7
   Yoga: 0067d5574d2d8a112bc8266833bcd67c5086a703
 
 PODFILE CHECKSUM: cc997c304c0e459880b8dd19f87b1f14265b1838

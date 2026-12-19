@@ -1,0 +1,16 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "morph-paths",
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "lib/morph-paths.ts",
+      "content": "// Each path describes both endpoints on a 24-unit grid. Moving the joint of\n// the check keeps the two strokes connected, including during a reversal.\nfunction check(t: number, plus: boolean) {\n  const x = 12 - 2.75 * t\n  const y = 12 + 6.25 * t\n  const stem = Math.max(0, 1 - t / 0.6) * 8\n  return (\n    `M${4 - 0.5 * t} ${12 + 0.5 * t}L${x} ${y}` +\n    (plus\n      ? `L${12 + 8.5 * t} ${4 + 2.5 * t}` +\n        (stem ? `M${x} ${y}h${stem}M${x} ${y}v${stem}` : \"\")\n      : `L${20 + 0.5 * t} ${12 - 5.5 * t}`)\n  )\n}\n\nexport const morphPaths = {\n  \"plus-check\": (t: number) => check(t, true),\n  \"plus-minus\": (t: number) =>\n    \"M4 12H20\" + (t < 1 ? `M12 ${4 + 8 * t}V${20 - 8 * t}` : \"\"),\n  \"minus-check\": (t: number) => check(t, false),\n  \"play-pause\": (t: number) => {\n    const left = 12.1 - 2.1 * t\n    const right = 11.9 + 2.1 * t\n    const tip = 21 - 2 * t\n    const inset = 4 * (1 - t)\n    return (\n      `M5 3L${left} ${3 + inset}V${21 - inset}L5 21Z` +\n      `M${right} ${3 + inset}L${tip} ${12 - 9 * t}V${12 + 9 * t}L${right} ${21 - inset}Z`\n    )\n  },\n  chevron: (t: number) => {\n    const edge = 8 + 8 * t\n    return `M4.5 ${edge}L12 ${15.5 - 7 * t}L19.5 ${edge}`\n  },\n  \"search-close\": (t: number) => {\n    const radius = 7.5 + (7 * Math.SQRT2 - 7.5) * t\n    const width = radius * (1 - t)\n    const center = 10.5 + 1.5 * t\n    const handle = 15.8 - 10.8 * t\n    const r = radius / Math.SQRT2\n    // Flatten the lens along its diagonal while extending the handle.\n    return (\n      `M${center + r} ${center - r}` +\n      (width\n        ? `a${radius} ${width} -45 1 0 ${-2 * r} ${2 * r}a${radius} ${width} -45 1 0 ${2 * r} ${-2 * r}`\n        : `l${-2 * r} ${2 * r}`) +\n      `M${handle} ${handle}L${21 - 2 * t} ${21 - 2 * t}`\n    )\n  },\n}\n\nexport function morphPaint(name: keyof typeof morphPaths, color: string) {\n  return {\n    fill: name === \"play-pause\" ? color : \"none\",\n    stroke: color,\n    strokeWidth:\n      name === \"play-pause\" ? 1 : name === \"search-close\" ? 1.85 : 2.4,\n  }\n}\n\n/** Reversing partway through a morph consumes only the remaining distance. */\nexport function morphProgress(\n  from: number,\n  target: number,\n  elapsed: number,\n  snap: number\n) {\n  const duration = snap * Math.abs(target - from)\n  if (!(duration > 0) || elapsed >= duration) return target\n  const t = Math.max(0, elapsed / duration)\n  return from + (target - from) * (1 - (1 - t) ** 3)\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/morph-paths.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

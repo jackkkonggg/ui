@@ -34,6 +34,7 @@ function TooltipContent({
   return (
     <TooltipPrimitive.TooltipContent
       data-vega-motion="popup"
+      data-vega-frequency="hint"
       side={side}
       sideOffset={sideOffset}
       align={align}

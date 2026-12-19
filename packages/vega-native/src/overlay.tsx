@@ -8,7 +8,6 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import type { OverlayReason } from "@jackkkonggg/vega-ui/overlay"
 import {
   Animated,
@@ -26,6 +25,7 @@ import {
 import { focusControl, macCursor } from "./focus"
 import { usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
+import { recordPointer, recordKey } from "./motion-input"
 import { NoticeStack, type Notice, type NoticePosition } from "./notice-stack"
 import { OverlayBackground } from "./overlay-background"
 import {
@@ -41,6 +41,7 @@ import {
   type OverlaySide,
 } from "./overlay-placement"
 import { presentsAnchored } from "./overlay-presentation"
+import { useControlRadii } from "./radius"
 
 type Portal = { owner: string; closing?: boolean }
 type Layer = Portal & {
@@ -48,8 +49,6 @@ type Layer = Portal & {
   drawer: boolean
   content: React.ReactNode
   trapFocus: boolean
-  /** Whether the page behind is blurred: a modal layer presented away from its trigger. */
-  dims: boolean
   /** Whether it blocks the page behind; see `Overlay`'s `modal`. */
   modal: boolean
   /** Dismisses a non-modal layer when a press lands outside it, then lets the press reach the page. */
@@ -215,13 +214,13 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
           collapsable={false}
           style={styles.flex}
           onStartShouldSetResponderCapture={(e) => {
+            recordPointer()
             pressOutside(e.target)
             return false
           }}
         >
           <OverlayBackground
             covered={blocked}
-            blurred={layers.some((layer) => layer.dims)}
             pointerEvents={blocked ? "none" : "auto"}
             style={styles.flex}
           >
@@ -238,7 +237,6 @@ export function OverlayHost({ children }: { children: React.ReactNode }) {
                 trapFocus={layer.trapFocus && layer === top}
                 onRequestDismiss={layer === top ? layer.onDismiss : undefined}
                 covered={covered}
-                blurred={above.some((next) => next.dims)}
                 pointerEvents={covered ? "none" : "box-none"}
                 style={StyleSheet.absoluteFill}
               >
@@ -291,35 +289,13 @@ function holds(view: View | null, target: GestureResponderEvent["target"]) {
 
 const overlayKeys = new WeakMap<React.RefObject<View | null>, string>()
 
-export function Overlay({
-  anchor,
-  anchorHeight,
-  anchorEditor,
-  triggerRegion,
-  optionList = false,
-  alignedOption = false,
-  drawerStops,
-  placement,
-  preferredWidth,
-  side,
-  align,
-  anchorOffsetY,
-  sideOffset,
-  alignOffset,
-  modal = true,
-  staysAnchored = false,
-  panelStyle,
-  trapFocus = false,
-  closeOnOutsidePress = true,
-  returnFocus,
-  onDismiss,
-  children,
-}: {
-  anchor?: React.RefObject<View | null>
+type PanelProps = {
+  anchor?: ViewRef
   anchorHeight?: number
   anchorEditor?: React.ReactNode
   /** A wider area around the trigger that a press outside a non-modal panel doesn't count as outside. */
-  triggerRegion?: React.RefObject<View | null>
+  triggerRegion?: ViewRef
+  frequency?: "frequent" | "occasional" | "hint"
   optionList?: boolean
   alignedOption?: boolean
   drawerStops?: DrawerStops
@@ -331,6 +307,14 @@ export function Overlay({
   sideOffset?: number
   /** Shift along the side, in points. */
   alignOffset?: number
+  panelStyle?: StyleProp<ViewStyle>
+  placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
+  /** Escape, a press outside or a swipe away. */
+  onDismiss: (reason: DismissReason) => void
+  children: React.ReactNode
+}
+
+type OverlayProps = PanelProps & {
   /**
    * Whether it blocks the page behind, on every platform: a press outside lands on the dim or the panel's catcher, and
    * focus returns to `returnFocus` when it closes. A non-modal overlay lets a press outside reach the page.
@@ -338,16 +322,22 @@ export function Overlay({
   modal?: boolean
   /** Floats beside `anchor` even where anchored overlays otherwise present as sheets, as on a phone. */
   staysAnchored?: boolean
-  panelStyle?: StyleProp<ViewStyle>
   trapFocus?: boolean
   /** Whether a press on the dim, or outside the panel, dismisses it. An alert dialog's doesn't. */
   closeOnOutsidePress?: boolean
-  placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
-  returnFocus: React.RefObject<View | null>
-  /** Escape (from AppKit or VoiceOver), a press outside, or a swipe away; the reason says which. */
-  onDismiss: (reason: DismissReason) => void
-  children: React.ReactNode
-}) {
+  returnFocus: ViewRef
+}
+
+export function Overlay({
+  modal = true,
+  staysAnchored = false,
+  trapFocus = false,
+  closeOnOutsidePress = true,
+  returnFocus,
+  children,
+  ...panel
+}: OverlayProps) {
+  const { anchor, placement, onDismiss } = panel
   const registry = useContext(Registry)
   if (!registry) throw new Error("Wrap native Vega overlays in OverlayHost.")
   const parent = useContext(PortalOwner)
@@ -364,27 +354,12 @@ export function Overlay({
   )
   const content = (
     <LayerPanel
-      anchor={anchor}
-      anchorHeight={anchorHeight}
-      anchorEditor={anchorEditor}
-      triggerRegion={triggerRegion}
-      optionList={optionList}
-      alignedOption={alignedOption}
-      drawerStops={drawerStops}
+      {...panel}
       host={registry.host}
-      placement={placement}
-      preferredWidth={preferredWidth}
-      side={side}
-      align={align}
-      anchorOffsetY={anchorOffsetY}
-      sideOffset={sideOffset}
-      alignOffset={alignOffset}
       anchored={anchored}
       modal={modal}
-      panelStyle={panelStyle}
       closeOnOutsidePress={closeOnOutsidePress}
       onInside={modal ? undefined : onInside}
-      onDismiss={onDismiss}
     >
       <React.Fragment key={mountId}>{children}</React.Fragment>
     </LayerPanel>
@@ -396,9 +371,11 @@ export function Overlay({
       drawer: placement === "drawer",
       content,
       trapFocus,
-      onDismiss: () => onDismiss("escape-key"),
+      onDismiss: () => {
+        recordKey()
+        onDismiss("escape-key")
+      },
       modal,
-      dims: modal && !anchored,
       dismissOnOutsidePress: closeOnOutsidePress
         ? () => onDismiss("outside-press")
         : undefined,
@@ -425,11 +402,26 @@ export function Overlay({
   return null
 }
 
+function panelPresentation(
+  placement: PanelProps["placement"],
+  anchored: boolean,
+  options: boolean,
+  frequency: PanelProps["frequency"]
+) {
+  if (placement === "dialog" || placement === "sheet") return placement
+  if (placement === "drawer" || (!anchored && Platform.OS !== "macos"))
+    return "drawer"
+  if (placement === "navigation") return placement
+  if (options || frequency === "frequent") return "frequent"
+  return frequency === "hint" ? "hint" : "popup"
+}
+
 function LayerPanel({
   anchor,
   anchorHeight,
   anchorEditor,
   triggerRegion,
+  frequency,
   optionList = false,
   alignedOption = false,
   drawerStops,
@@ -448,31 +440,15 @@ function LayerPanel({
   onInside,
   onDismiss,
   children,
-}: {
-  anchor?: React.RefObject<View | null>
-  anchorHeight?: number
-  anchorEditor?: React.ReactNode
-  triggerRegion?: React.RefObject<View | null>
-  optionList?: boolean
-  alignedOption?: boolean
-  drawerStops?: DrawerStops
-  preferredWidth?: number
-  side?: OverlaySide
-  align?: OverlayAlign
-  anchorOffsetY?: number
-  sideOffset?: number
-  alignOffset?: number
+}: PanelProps & {
   anchored: boolean
   modal: boolean
-  panelStyle?: StyleProp<ViewStyle>
-  placement?: "dialog" | "popover" | "drawer" | "sheet" | "navigation"
-  host: React.RefObject<View | null>
+  host: ViewRef
   closeOnOutsidePress: boolean
   /** Reports the frames a non-modal panel counts as inside, so the host can tell a press outside it. */
   onInside?: (views: readonly ViewRef[]) => void
-  onDismiss: (reason: DismissReason) => void
-  children: React.ReactNode
 }) {
+  const radii = useControlRadii()
   const palette = usePalette()
   const panel = useRef<View>(null)
   const outsidePress = closeOnOutsidePress
@@ -560,12 +536,13 @@ function LayerPanel({
     !anchored && (placement === "drawer" || placement === "sheet") && side
   const horizontalEdge = edge === "left" || edge === "right"
   const { closing, drawerDepth, onExited } = useContext(Presentation)
-  const drawer =
-    placement === "drawer" ||
-    (!anchored &&
-      Platform.OS !== "macos" &&
-      placement !== "dialog" &&
-      placement !== "sheet")
+  const kind = panelPresentation(
+    placement,
+    anchored,
+    optionList || alignedOption,
+    frequency
+  )
+  const drawer = kind === "drawer"
   const movingSide =
     edge ||
     (placement === "sheet" && Platform.OS === "macos" ? "right" : "bottom")
@@ -575,11 +552,11 @@ function LayerPanel({
     drawerStops?.value ?? (horizontalSlide ? panelWidth : panelHeight)
   const distance = drawer ? extent + (movingSide === "bottom" ? 120 : 32) : 0
   const measured = (!anchored || !!place) && panelHeight > 0
-  const { opacity, offset, reduce } = usePresentation(
+  const { opacity, offset, reduce, scale } = usePresentation(
     !closing,
     measured,
     onExited,
-    drawer ? "drawer" : placement === "navigation" ? "navigation" : "popup",
+    kind,
     distance,
     !drawerStops
   )
@@ -644,12 +621,6 @@ function LayerPanel({
   const slide = drawer
     ? Animated.add(drag, Animated.multiply(offset, sign))
     : Animated.multiply(offset, 24 * sign)
-  const optionOffset =
-    optionList && !alignedOption
-      ? popupSide === "right" || popupSide === "bottom"
-        ? -4
-        : 4
-      : 0
   const transform =
     drawer || placement === "sheet"
       ? [
@@ -657,13 +628,10 @@ function LayerPanel({
           { scale: depthScale },
         ]
       : [
-          popupHorizontal
-            ? { translateX: Animated.multiply(offset, optionOffset) }
-            : { translateY: Animated.multiply(offset, optionOffset) },
           {
             scale: offset.interpolate({
               inputRange: [0, 1],
-              outputRange: [1, alignedOption ? 1 : 0.96],
+              outputRange: [1, scale],
             }),
           },
         ]
@@ -732,7 +700,11 @@ function LayerPanel({
         style={[
           styles.panel,
           macCursor("default"),
-          { backgroundColor: palette.popover, borderColor: palette.border },
+          {
+            backgroundColor: palette.popover,
+            borderColor: palette.border,
+            borderRadius: radii.lg,
+          },
           floating || styles.sheet,
           !anchored && preferredWidth != null && { maxWidth: preferredWidth },
           placement === "sheet" &&
@@ -793,6 +765,6 @@ const styles = StyleSheet.create({
   phone: { justifyContent: "flex-end" },
   side: { alignItems: "flex-end", padding: 0 },
   scrim: { backgroundColor: "rgba(0,0,0,0.55)" },
-  panel: { borderWidth: 1, borderRadius: radii.lg, overflow: "hidden" },
+  panel: { borderWidth: 1, overflow: "hidden" },
   sheet: { width: "100%", maxWidth: 480, maxHeight: "90%" },
 })

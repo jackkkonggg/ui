@@ -4,7 +4,7 @@
 [data-vega-motion="sheet"]:not([data-presentation="sheet"]),
 [data-vega-motion="navigation-viewport"],
 [data-vega-motion="navigation-panel"] {
-  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  transition: opacity var(--vega-motion-snap) linear;
 }
 
 :is(
@@ -36,10 +36,6 @@
   overflow: clip;
 }
 
-[aria-expanded="true"] > .vega-disclosure-caret {
-  rotate: 180deg;
-}
-
 .vega-option-check {
   display: flex;
 }
@@ -56,45 +52,23 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  :is([data-vega-motion="popup"], [data-vega-motion="dialog"], [data-vega-motion="navigation-viewport"]):not([data-presentation="sheet"]) {
-    transition:
-      opacity var(--vega-motion-snap) var(--vega-motion-ease),
-      scale var(--vega-motion-release) var(--vega-motion-spring);
-  }
-
   [data-vega-motion="popup"]:not([data-presentation="sheet"]) {
     transform-origin: var(--transform-origin, center);
+    transition: opacity var(--vega-motion-snap) linear,
+      scale var(--vega-motion-snap) var(--vega-motion-ease);
   }
 
-  .vega-option-panel:not([data-presentation="sheet"], [data-align-trigger="true"]) {
-    transition:
-      opacity var(--vega-motion-snap) var(--vega-motion-ease),
-      scale var(--vega-motion-release) var(--vega-motion-spring),
-      translate var(--vega-motion-release) var(--vega-motion-spring);
+  [data-vega-motion="popup"]:not([data-presentation="sheet"], [data-align-trigger="true"], [data-vega-frequency="hint"], [data-vega-frequency="frequent"], .vega-option-panel):is([data-starting-style], [data-closed]) {
+    scale: 0.96;
   }
 
-  .vega-option-panel[data-side="bottom"] {
-    --vega-option-entry: 0 -4px;
+  [data-vega-motion="dialog"]:not([data-presentation="sheet"]) {
+    transition: opacity var(--vega-motion-snap) linear,
+      scale var(--vega-motion-ui) var(--vega-motion-ease);
   }
 
-  .vega-option-panel[data-side="top"] {
-    --vega-option-entry: 0 4px;
-  }
-
-  .vega-option-panel[data-side="left"] {
-    --vega-option-entry: 4px 0;
-  }
-
-  .vega-option-panel[data-side="right"] {
-    --vega-option-entry: -4px 0;
-  }
-
-  .vega-option-panel[data-side]:not([data-presentation="sheet"], [data-align-trigger="true"]):is([data-starting-style], [data-closed]) {
-    translate: var(--vega-option-entry);
-  }
-
-  .vega-option-check:not([data-checked], [data-selected]) {
-    scale: 0.78;
+  [data-vega-motion="dialog"]:not([data-presentation="sheet"]):is([data-starting-style], [data-closed]) {
+    scale: 0.98;
   }
 
   /* ui-sdk interpolates stack depth throughout a nested drawer's swipe. */
@@ -102,14 +76,14 @@
     scale: max(0.9, calc(1 - var(--drawer-stack, 0) * 0.04));
   }
 
-  :is([data-vega-motion="popup"], [data-vega-motion="dialog"], [data-vega-motion="navigation-viewport"]):not([data-presentation="sheet"], [data-align-trigger="true"]):is([data-starting-style], [data-closed]) {
+  [data-vega-motion="navigation-viewport"]:not([data-presentation="sheet"]):is([data-starting-style], [data-closed]) {
     scale: 0.96;
   }
 
   [data-vega-motion="sheet"]:not([data-presentation="sheet"]) {
     transition:
-      opacity var(--vega-motion-snap) var(--vega-motion-ease),
-      translate var(--vega-motion-release) var(--vega-motion-spring);
+      opacity var(--vega-motion-snap) linear,
+      translate var(--vega-motion-gentle) var(--vega-motion-ease);
   }
 
   [data-vega-motion="sheet"]:not([data-presentation="sheet"])[data-side="top"]:is([data-starting-style], [data-closed]) {
@@ -131,12 +105,12 @@
   [data-vega-motion="navigation-viewport"]:not([data-presentation="sheet"]) {
     transition-property: opacity, scale, width, height;
     transition-duration: var(--vega-motion-snap), var(--vega-motion-release), var(--vega-motion-ui), var(--vega-motion-ui);
-    transition-timing-function: var(--vega-motion-ease);
+    transition-timing-function: linear, var(--vega-motion-ease), var(--vega-motion-ease), var(--vega-motion-ease);
   }
 
   [data-vega-motion="navigation-panel"][data-motion] {
     transition:
-      opacity var(--vega-motion-snap) var(--vega-motion-ease),
+      opacity var(--vega-motion-snap) linear,
       translate var(--vega-motion-snap) var(--vega-motion-ease);
   }
 
@@ -156,9 +130,8 @@
     translate: 0 8px;
   }
 
-  :is([data-vega-motion="popup"], [data-vega-motion="dialog"], [data-vega-motion="sheet"], [data-vega-motion="navigation-viewport"]):not([data-presentation="sheet"])[data-ending-style] {
+  :is([data-vega-motion="popup"], [data-vega-motion="dialog"], [data-vega-motion="navigation-viewport"]):not([data-presentation="sheet"])[data-ending-style] {
     transition-duration: var(--vega-motion-snap);
-    transition-timing-function: var(--vega-motion-ease);
   }
 
   :is([data-vega-motion="accordion"], [data-vega-motion="collapsible"]) {
@@ -170,8 +143,8 @@
     transition-duration: var(--vega-motion-snap);
   }
 
-  .vega-disclosure-caret {
-    transition: rotate var(--vega-motion-release) var(--vega-motion-spring);
+  [data-vega-motion="sheet"]:not([data-presentation="sheet"])[data-ending-style] {
+    transition-duration: var(--vega-motion-snap), var(--vega-motion-ui);
   }
 
   .vega-sidebar-gap {
@@ -183,10 +156,18 @@
   }
 
   .vega-sidebar-group-label {
-    transition: margin var(--vega-motion-ui) var(--vega-motion-ease), opacity var(--vega-motion-snap) var(--vega-motion-ease);
+    transition: margin var(--vega-motion-ui) var(--vega-motion-ease), opacity var(--vega-motion-snap) linear;
   }
 }
 
-[data-vega-motion="popup"][data-instant] {
+/* Text inputs can match :focus-visible even after a pointer opens the panel.
+   Dialogs, sheets and popovers read the SDK's input source as they change state. */
+[data-vega-motion="popup"]:is(.vega-option-panel, [data-vega-frequency="frequent"]):not([data-presentation="sheet"], [data-ending-style]),
+[data-vega-motion="popup"][data-vega-frequency="hint"][data-ending-style],
+[data-vega-motion="popup"][data-instant],
+[data-vega-motion][data-modality="keyboard"],
+:root [data-vega-motion].vega-instant:not([data-presentation="sheet"]),
+:root:has(:focus-visible:not(input, textarea, [contenteditable])) :is([data-vega-motion="popup"]:not([data-vega-frequency]), [data-vega-motion="accordion"], [data-vega-motion="collapsible"]):not([data-presentation="sheet"]),
+:root:has(:focus-visible:not(input, textarea, [contenteditable])) [data-vega-motion]:not([data-presentation="sheet"])[data-ending-style] {
   transition: none;
 }

@@ -1,5 +1,4 @@
 import React from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import type {
   EmptyContentProps,
   EmptyDescriptionProps,
@@ -11,6 +10,7 @@ import type {
 import { View, type ViewStyle } from "react-native"
 
 import { Foreground, Text, usePalette } from "./foundations"
+import { useControlRadii } from "./radius"
 
 export function Empty({ children, style }: EmptyProps & { style?: ViewStyle }) {
   return (
@@ -35,6 +35,7 @@ export function EmptyHeader({ children }: EmptyHeaderProps) {
   )
 }
 export function EmptyMedia({ variant = "default", children }: EmptyMediaProps) {
+  const radii = useControlRadii()
   const p = usePalette()
   return (
     <View

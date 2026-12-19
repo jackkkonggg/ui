@@ -1,7 +1,7 @@
 # Direction: one library for Vega web, iPhone, iPad and Mac
 
-Status: proposed 2026-12-16. Paths are relative to this repo unless they start with `vega/`, which means the Vega
-checkout.
+The design and motion rules apply to Vega Web and Vega Native on iOS, iPadOS and macOS.
+The architecture sections track the ongoing contract rollout. Paths starting with `vega/` refer to the product checkout.
 
 ## Why this document exists
 
@@ -14,9 +14,8 @@ This repo is meant to become the library Vega uses. Today it ships each componen
 - **Web:** shadcn on `@ui-sdk/react` with Tailwind (`apps/v4/registry/bases/ui-sdk/ui/*`).
 - **Native:** a separate React Native rewrite (`packages/vega-native/src/*`, about 10.7k lines).
 
-The two share only tokens, a few pure helpers from `@ui-sdk/core`, and one synced settings model. Their APIs differ:
-web dialogs and menus are compound components, while native takes data props. So the screens that call them can't be
-shared either. Adopting the library as it is would bring back the drift Vega is removing.
+The hosts share interaction models, tokens, icon paths and a settings model. The contract tests below track
+which interactions already agree across platforms.
 
 ## Role of this repo
 
@@ -81,106 +80,89 @@ comparison and XCUITests catch them there.
    - `packages/vega-web` builds the web theme from `apps/v4/registry/vega-theme.json`. Vega uses the dark
      theme and the default `sharp` preset. The registry's radius scale remains available as `rounded`.
      `packages/vega-tokens` derives colours and radii for JavaScript renderers from the registry CSS.
-     The type roles and fonts come from Vega's web typography. Vega keeps its motion recipes and media treatments.
-8. **Product decisions are made once.** Vega uses the dark theme and treats reduced motion and assistive
-   technology as out of scope for its product. The library keeps its host APIs (rule 3) and currently offers
-   a light theme for other consumers.
+     The type roles and fonts come from Vega's web typography. The registry also owns motion timings and icon paths.
+8. **Product decisions are made once.** Vega uses the dark theme. The library also supports a light theme.
+   All hosts must respect Reduce Motion and expose names, state, keyboard controls and visible focus.
 9. **Upstream shadcn is a source of coverage and ideas, not code Vega runs.** Keep the merge review
    (`docs/upstream.md`) and port useful upstream changes into the shared components.
 
-## Behaviour rules every component inherits
+## Design and motion requirements
 
-These live in a few base pieces (pressable, label, icon, presence, reveal), not in individual components. The base
-pieces follow the architecture rules: shared model and values, with a web and a native host. Every
-component gets them without opting in, and the same event moves the same way everywhere.
+These requirements apply to new components, variants and examples. Use the shared recipes in
+[Vega Web](../packages/vega-web/README.md) and [Vega Native](../packages/vega-native/README.md).
+Check a change in both directions, including a second activation before the first transition finishes.
 
-1. **Press.** Anything pressable scales to 1.02 on hover and 0.98 on press, on the snap spring. Hover effects apply only
-   with a fine pointer (`(hover: hover) and (pointer: fine)`).
-2. **Icons.** An icon inside any button scales to 1.05 on hover and 0.95 on press. Controls drawn over media add a
-   larger hit area and press to 0.96.
-3. **No unexpected layout shifts.**
-   - Every component must reserve its space on the first render. Loading, changing a label or icon, showing a
-     confirmation and retrying an action must leave the control and its neighbours in place. Check this in the
-     library with a browser test that measures both the control and the next item, including changes just after
-     input that the browser's cumulative layout shift (CLS) metric can miss.
-   - A button with several possible labels takes the whole set in `labelSet`. The button reserves its widest
-     label before hydration and centres the current label with its icon. Links and placeholders use the same
-     `buttonContent` and size. A screen should never need to measure text or render hidden copies itself.
-   - A change swaps with a 2 px blur at 98% scale on snap; opacity is linear and the departing label leaves the layout.
-   - Icon swaps such as play to pause use the same timing.
-4. **Changing numbers.** Counters, progress and prices roll digit by digit on a motion token: `ui` for polled values,
-   `snap` for values the user steps.
-5. **One-off confirmations** (copy, saved, sent). The action's icon swaps to a tick for a moment and back, using rule 3.
-   Copy actions always confirm this way.
-6. **Selection.** A measured indicator slides between options on the ui spring. The selected label's colour changes on
-   the same timing.
-7. **Overlay origins.**
-   - Popovers and menus grow from 0.96 and travel 6 px out from their anchor, on ui.
-   - Dialogs reveal from a 48% clip-path inset, close to 0.96, and rest at `clip-path: none`.
-   - Drawers and sheets move on gentle.
-8. **Presence.**
-   - A component that owns presence is never mounted conditionally, and a departing layer is inert.
-   - Tooltips skip animation on hand-off, on keyboard open and on dismissal.
-   - A removed list row fades on snap while its neighbours close the gap on ui. A reversible removal gets one Undo
-     toast.
-9. **Pending content.**
-   - No "Loading…" text: use the loader mark.
-   - Skeletons are one white/15% fill with no shimmer. They match the real layout exactly and stop at the first block
-     whose height is unknown.
-   - A wait shorter than 0.15 s shows no animation. Content dissolves in row by row.
-   - The loader animates in CSS, so it moves before JavaScript runs.
-10. **First appearance.**
-    - Content rises 8 px over 0.3 s with a 40 ms stagger, capped at 8 items, and plays once.
-    - Images fade in once per address, behind a placeholder at the image's own aspect ratio.
-11. **Interruption.**
-    - Every animation continues from its current state when reversed or repeated, and never snaps to a stale end
-      state.
-    - Motion survives rapid reversal, repeated activation, resize, route changes and hidden tabs.
+### Shape, colour and type
 
-## Design rules
+- Start with `sharp`. Buttons, joined controls, tabs, ordinary badges, avatars, artwork, cards, menus, dialogs
+  and sheets have zero corner radius. Placeholders, focus rings and overlays follow their surface.
+  Keep counts, switch tracks and thumbs, status dots and the timed carousel marks round. Preserve the
+  conventional circular radio indicator. Manual paging uses straight dashes. Hosts may explicitly select
+  `subtle` or `rounded` without changing layout.
+- Standard buttons are 32, 38 or 44 logical units high. Use a 24-unit minimum pointer target and a 44-unit
+  touch target. Put small choices in a tappable labelled row. Allocate real space for adjacent targets so
+  one can never intercept the other's edge. Treat compact carousel marks as one scrub area.
+- Use theme roles. The dark popover surface is `#101012`. Secondary actions use 10% foreground at rest,
+  15% on hover and 20% on press with a transparent border. Avoid decorative blur.
+- Use Onest for names, genre and body copy. Use IBM Plex Mono for metadata, durations, years, counts and tags.
+  Use semantic type roles and sentence case. Reserve all caps for the `reading` and `tag` roles.
+- Keep the hero title and synopsis legible over the artwork. Separate facts with hairline rules. Show quality
+  and HDR choices in playback settings. Keep the Play split button and Watchlist at the leading edge and
+  place the timed controller at the trailing edge of that same row.
 
-Use the registry theme for shared components. Keep full-bleed media and playback treatments in Vega.
+### Interactions
 
-- **Type**
-  - Onest for interface text. IBM Plex Mono 500/600 for metadata, tags and numerals.
-  - Sentence case everywhere. Capitals come only from the `reading` and `tag` roles.
-  - Facts on one line are separated by hairline rules.
-- **Colour.** Dark only.
-  - Background `.151`, card `.188`, popover `.224`, foreground `.967`.
-  - Borders white/9%, inputs white/14%, focus ring white/50%, destructive `.72 .14 25`.
-  - Menu surface `rgb(9 9 11 / .97)` with a white/14% border, max width 22rem.
-- **Shape.** Vega web uses square corners for controls, tabs, artwork, avatars, tags, cards, panels, dialogs and sheets.
-  Skeletons and focus rings follow the same shape as the content. Keep count badges, status dots,
-  switches and timed carousel indicators rounded. The standard control heights are 32, 38 and 44 px. Other apps can opt into the
-  [Subtle or Rounded presets](../packages/vega-web/README.md#corner-styles) without changing layout.
-- **Loader mark.** Two slits skewed −14°, on a 1.1 s cycle with a 0.18 s phase.
-- **Density.**
-  - Show less data. Layouts are airy and led by artwork, and sizes and counts are not always on.
-  - A pending title logo stays a grey bar, never a text title.
+1. **Reserve space before rendering.** The widest label, icon slot and pending state must fit from the first
+   layout pass. Use `labelSet` and one persistent icon. Crossfade finite labels with linear opacity. Counts and
+   numeric values update immediately. No rolling digits, label blur, text scaling or shifting neighbours.
+2. **Use motion to explain a change.** Only an independent action may press to 0.98 on contact. Release to 1
+   without overshoot. Joined edges, popup anchors, links, navigation and posters stay fixed. Hover changes
+   colour or edge contrast only on fine pointers. Never scale a glyph independently of its control.
+3. **Morph related icons wherever possible.** Use one mounted `MorphIcon` and change `active`. Its path must
+   pass through intermediate shapes and reverse from the current shape. Keep its position, weight and box fixed.
+   Use `plus-check` for saving, `play-pause` for playback, `chevron` for disclosure, `search-close` for a
+   search trigger that also dismisses the panel, `plus-minus` for expansion and `minus-check` for mixed
+   selection. Add new related pairs to [the shared path source](../apps/v4/registry/bases/ui-sdk/lib/morph-paths.ts).
+   When two glyphs have no intelligible intermediate shape, crossfade them in the same slot. The parent
+   exposes the accessible name and current state. Decorative paths are hidden from assistive technology.
+4. **Keep repeated actions fast.** Switch thumbs travel on the release curve. The track changes colour on
+   snap. Change selected content immediately and move only the measured tab indicator. Keyboard activation
+   and Reduce Motion show the final state immediately. A preference change during animation must settle it.
+5. **Match the overlay to its use.** Frequent anchored lists, search and profile menus open immediately and
+   fade out on snap. Playback settings fade and scale from 0.96 at the anchor on snap without translation.
+   Dialogs fade on snap and scale from 0.98 on ui. Both close on snap. Sheets enter on gentle and leave on ui.
+   Interactive drawers follow the gesture and use the platform's settling physics. A departing layer must
+   stop receiving input. Keep focus restoration and dismissal under the overlay primitive's control.
+6. **Keep content stationary.** No routine page transitions, staggered entrances, poster lift or artwork zoom.
+   Use a one-unit inset poster edge at 10% white, rising to 85% on hover or focus. Skeletons use a static
+   15% foreground fill and match the loaded content. Fade hero artwork on gentle. Keep the action row mounted.
+7. **Interrupt safely.** Rapid reversals start from the current visual position. Cancel work on replacement
+   or unmount. Pause timed playback when the host is inactive, hidden, occupied or loading. Start paused for
+   Reduce Motion and stop autoplay if that preference becomes enabled. An explicit play action still works
+   with a static active mark. One linear clock drives progress and calls the host once at the end of the interval.
 
-## Motion tokens
+### Timing
 
-Use named tokens only; components contain no numeric durations or curves. Springs move position and scale. Opacity is
-a linear tween over the same duration.
+Use the named web CSS variables or native `motion` values. Opacity and elapsed time are linear.
+Use the shared damped spring for presses, releases and switch travel, the ease-out curve
+`cubic-bezier(0.22, 1, 0.36, 1)` for layout motion, and cubic ease-out for path interpolation.
+The eight-second default autoplay interval is a clock, separate from transition timing.
 
-| Spring  | Duration | Stiffness / damping (mass 1)           | Use                                |
-| ------- | -------- | -------------------------------------- | ---------------------------------- |
-| snap    | 0.15 s   | 1218 / 69.8                            | press, toggles, label swaps        |
-| ui      | 0.30 s   | 305 / 33.2                             | popovers, dialogs, tabs, selection |
-| gentle  | 0.50 s   | 110 / 19.9                             | drawers, sheets, player chrome     |
-| lively  | 0.21 s   | 622 / 17.5                             | the only overshoot                 |
-| ambient | 0.80 s   | 42.8 / 13.1, ease `[0.65, 0, 0.35, 1]` | slow background changes            |
+| Token | Duration | Use |
+| --- | ---: | --- |
+| `press` | 70 ms | Contact on an independent action |
+| `snap` | 150 ms | Icon morphs, label fades, colour, popup transitions, dialog exit |
+| `release` | 300 ms | Release and switch thumb |
+| `ui` | 300 ms | Selection indicator, dialog entry, sheet exit |
+| `gentle` | 500 ms | Sheet entry and hero artwork |
+| `ambient` | 800 ms | Reserved for infrequent background changes |
 
-Other tokens:
+### Checks before shipping
 
-- Ease: `[0.22, 1, 0.36, 1]`.
-- Stagger: 0.04, 0.08 or 0.15 s.
-- Travel: 4, 8, 12, 24 or 48 px.
-
-Media:
-
-- Artwork zooms to 1.04 over 0.6 s, and posters lift 2 px.
-- There are no page-level view transitions. The only crossfade is a title's hero artwork, 0.5 s linear.
+Measure the control and its neighbours before hydration, while pending and after a change. Exercise pointer,
+touch, keyboard, right-to-left navigation and reduced motion. Check the start, a real intermediate frame,
+reversal and the final shape for new icon pairs. Run the web package browser tests, the shared contract suite
+and both native catalog UI suites after changing common controls.
 
 ## Components
 
@@ -220,12 +202,13 @@ first three close gaps Vega needs now.
     compose the contracts' parts.
 - **Carousel.**
   - A horizontal row with mandatory scroll-snap.
-  - Pager dashes 14×2 px at opacity .25 (rest), .85 (hover) and .95 (current); pressing a dash scrolls to that page.
+  - Manual pager dashes measure 14×2 logical units at .25 opacity at rest, .85 when current and .95 on hover.
   - For a timed hero, place [HeroControls](../packages/vega-web/README.md#timed-hero-carousels) at the trailing
     edge of the action row. One dot expands into a progress track. The dots and play/pause glyph sit directly
     on the backdrop. Playback settings open from the Play split button. Pause on content hover and focus.
-  - The keyboard contract and model are in `packages/vega-ui/src/carousel` (see the pilot). Native Carousel follows the
-    model on macOS and composes the contract's parts.
+  - `packages/vega-ui/src/carousel` owns paging keys and the timed hero contract. The web build includes the
+    model, and native imports it directly. Both use one-based pages for navigation and report the original
+    zero-based slide index to the hero host. Each host handles focus, gestures and its own progress animation.
 - **Calendar, NavigationMenu and Resizable.**
   - A calendar model with its own date maths (`packages/vega-ui/src/calendar`), a navigation menu model
     (`src/navigation-menu`) and a layout model (`src/resizable`); see the pilot.
@@ -250,7 +233,7 @@ first three close gaps Vega needs now.
   - One contract with a web host (TanStack today) and a native host.
   - Roving focus across rows that aren't mounted, and scroll restoration.
 - **Variants of existing components:**
-  - **media card**: artwork zoom, poster lift, press 0.98, and a pending state that matches the card;
+  - **Media cards** keep artwork fixed and highlight the inset edge. The pending state matches the card.
   - **Radio cards** present one choice from a set, such as playback speed or a sleep timer. Use toggle cards
     for independent on/off choices. A grid only arranges the cards. It needs no additional choice component.
 
@@ -546,7 +529,6 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
 
 ## Open decisions
 
-- Whether this repo keeps light mode and reduced motion as options for other consumers, or is Vega-only.
 - Package names and publishing (today `@jackkkonggg/vega-web`, `@jackkkonggg/vega-native`,
   `@jackkkonggg/vega-ui` and `@jackkkonggg/vega-tokens`, packed locally and unpublished).
 - Whether the shadcn registry and docs site stay the public face of the shared packages, or become a separate

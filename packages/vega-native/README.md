@@ -21,7 +21,7 @@ On macOS, use the react-native-macos renderer for both application and dependenc
 
 ## Controls and layout stability
 
-Place `VegaAppearanceProvider` and `VegaRadiusProvider` above each window and its overlays. The controls support `sharp`, `subtle` and `rounded`. Omitting the radius provider retains the token radii. The Mac app chooses `sharp`. Counts, switches and radio indicators keep their circular ends.
+Version 0.3 defaults to `sharp` on both iOS and macOS. To keep the previous token radii, pass `value="rounded"` to `VegaRadiusProvider`. The intermediate preset is `subtle`. Place the appearance and radius providers above each window’s `OverlayHost` so panels inherit the same choices. Count badges, switches, radio indicators and timed carousel marks retain circular ends. Ordinary badges, avatars and manual carousel controls follow the preset.
 
 A state change must preserve the control’s dimensions and its neighbours’ positions. Set `labelSet` on a changing button and give its pending state the same size, labels and icon slot. The first Yoga pass measures all alternatives. A status with unknown text uses a fixed slot for an indicator and up to two lines. Supply `detail: null` on states that temporarily have no second line when another state has one.
 
@@ -59,6 +59,51 @@ Use `Button variant="overlay"` for actions placed over artwork. Its tinted backg
 Use `RadioCard` inside `RadioGroup` for a single choice and `ToggleCard` for independent choices. The default group has one Tab stop. Use `tabStops="all"` when the window’s key loop visits every choice. For page navigation, `TabsList activation="manual"` moves focus without opening a page until the user activates the tab. Pass `previousValue` to a newly mounted list to carry the indicator across pages. When a new panel gives focus to an input, set `focusOnPress={false}` on its trigger so the tab leaves focus there. Use a fixed tab allocation around a changing `CountBadge`. Test changes at the minimum and normal window sizes, including the frame of the next action.
 
 For a live graph with an existing scale model, use `ChartPlot` from `@jackkkonggg/vega-native/chart-plot`. Its `project` callback receives the plot width and height after insets. Return axis ticks and the bars, paths and markers to paint. Each continuous run gets its own path so missing samples leave a gap.
+
+## Interaction and motion
+
+Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. A standalone button presses to 98% in 70 ms and releases over 300 ms. Joined controls, navigation and overlay anchors keep their geometry. A switch thumb travels for 300 ms while its colors change in 150 ms. Tabs swap their content immediately. Counts update in place and skeletons stay still. AppKit keyboard actions and the system’s Reduce Motion setting skip transitions.
+
+Use `MorphIcon` from the root package or `/controls` when one action changes state. Keep the same icon mounted, change `active`, and put the accessible name and state on the surrounding control. It uses the same SVG geometry as the web package. Each 150 ms morph reverses from its current shape. The supported pairs are `plus-check`, `minus-check`, `plus-minus`, `play-pause`, `chevron` and `search-close`. Use `active={true}` for the second shape, or the expanded chevron. Switch to a short opacity fade if the two glyphs have no meaningful common shape.
+
+```tsx
+import { Button, MorphIcon } from "@jackkkonggg/vega-native/controls"
+
+<Button
+  variant="secondary"
+  accessibilityState={{ selected: saved }}
+  onClick={toggleSaved}
+  labelSet={{
+    labels: ["Watchlist", "In watchlist"],
+    value: saved ? "In watchlist" : "Watchlist",
+    icon: <MorphIcon name="plus-check" active={saved} />,
+  }}
+/>
+```
+
+Use `PopoverContent frequency="frequent"` for search or profile menus. Anchored frequent menus and option lists open immediately and fade out over 150 ms. An occasional anchored menu such as playback settings scales from 96% at the trigger over 150 ms. Dialogs enter from 98% over 300 ms and exit in 150 ms. Sheets enter over 500 ms and leave over 300 ms. Touch menus retain their native swipeable drawer presentation on iPhone.
+
+### Artwork and carousels
+
+Wrap an image in `PosterFrame` inside its existing pressable. It clips to the selected corners and draws a 1 pt inset edge that brightens from 10% to 85% white on hover. Pass `highlighted` for an equivalent host-controlled emphasis. Keep the pressable stationary and place its accessible label and keyboard focus ring outside the cropped art.
+
+Use `CarouselPager` inside `Carousel` for manual browsing. It follows the same one-based pages as the previous and next controls. Put `HeroControls` at the trailing edge of a timed hero’s action row. It takes zero-based indices into the original slides, including when `skipped` hides a set of keys. Pass a visible active slide. Users can tap or drag across the marks, use the Mac arrow keys, Home and End, or adjust the selected title with VoiceOver.
+
+```tsx
+import { HeroControls } from "@jackkkonggg/vega-native/controls"
+
+<HeroControls
+  slides={slides}
+  active={index}
+  playing={playing}
+  running={visible && !occupied && !loading}
+  onSelect={selectSlide}
+  onTogglePlaying={togglePlaying}
+  onElapsed={advance}
+/>
+```
+
+Share `playing` with the playback menu’s switch. Start paused when Reduce Motion is enabled, and pause if it becomes enabled. The host can still honor an explicit request to play. `running` pauses the current interval without changing that preference. One linear clock drives the fill and calls `onElapsed` after 8 seconds by default. Set `intervalMs` to override that duration. The clock stops while the app is inactive and resumes when the app returns. The host chooses the next title and supplies its artwork.
 
 ## Use the provider settings form
 

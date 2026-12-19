@@ -2,9 +2,9 @@ import React, { createRef, useEffect, useRef, useState } from "react"
 import { Platform, ScrollView, useWindowDimensions, View } from "react-native"
 
 import { Action } from "./action"
-import { Icon, Text, usePalette } from "./foundations"
+import { Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
-import { DisclosureCaret } from "./motion-parts"
+import { MorphIcon } from "./morph-icon"
 import { Overlay } from "./overlay"
 import { PanelMenuViewport } from "./panel-menu-viewport"
 
@@ -254,13 +254,12 @@ export function PanelMenu({ label, groups, links }: PanelMenuProps) {
             <Text accessible={false} type="label">
               {group.label}
             </Text>
-            <DisclosureCaret open={active === i}>
-              <Icon
-                name="caret-down"
-                size={12}
-                color={palette["muted-foreground"]}
-              />
-            </DisclosureCaret>
+            <MorphIcon
+              name="chevron"
+              active={active === i}
+              size={12}
+              color={palette["muted-foreground"]}
+            />
           </Action>
         ))}
         {links?.map((entry) => (

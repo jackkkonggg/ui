@@ -17,7 +17,7 @@ In a Tailwind CSS 4.3 app, import the SDK layer before Tailwind and the Vega the
 @custom-variant dark (&:is(.dark *));
 ```
 
-Hosts with their own press and hover motion can omit the motion import. Hosts with their own buttons or links can import `buttonVariants`, `buttonContent` and `SplitButton` from `@jackkkonggg/vega-web/button-layout` to use the same styling and sizing without loading a second set of event handlers.
+Import `motion.css` once to enable the shared motion timings, presses, labels, switches, tab indicators, overlays and feedback. Hosts that omit this import must provide their own timings and switch styling. Without a snap duration, icons settle immediately. Hosts with their own buttons or links can import `buttonVariants`, `buttonContent` and `SplitButton` from `@jackkkonggg/vega-web/button-layout` to use the same styling and sizing without loading a second set of event handlers.
 
 ## Corner styles
 
@@ -29,9 +29,25 @@ Vega Web uses `sharp` by default. To opt into softer corners, set `data-vega-rad
 | `subtle` | 1 / 2px | 3px | 4px | 0 |
 | `rounded` | 4 / 4px | 6px | 8px | 8px |
 
-Use `rounded-artwork` or `var(--vega-radius-artwork)` for a poster, its placeholder and its overlay. Avatars, ordinary badges, buttons and menus follow the preset. The avatar image, fallback and border inherit the frame's corners. Reserve fully rounded shapes for counts, switches, status dots and timed carousel indicators. Manual rail indicators stay straight with the default preset.
+Use `rounded-artwork` or `var(--vega-radius-artwork)` for a poster, its placeholder and its overlay. Avatars, ordinary badges, buttons and menus follow the preset. The avatar image, fallback and border inherit the frame's corners. Reserve fully rounded shapes for counts, switches, status dots and timed carousel indicators. Manual rail indicators stay straight in every preset.
 
 The `/radius` entry exports `radiusPresets`, `RadiusPreset`, `defaultRadiusPreset` and `isRadiusPreset`. Apps can persist a preference locally and apply it before first paint.
+
+## Motion and changing icons
+
+Follow the [shared design and motion requirements](../../docs/vega-direction.md#design-and-motion-requirements).
+Use a single `MorphIcon` for two related states of the same control. Keep it mounted, give the parent an accessible name and expose the state on the parent. The icon is decorative. It draws the initial state on the server and interpolates its path over 150 ms. Reversing begins at the visible shape. Keyboard changes and Reduce Motion skip interpolation.
+
+| `name` | `active={false}` | `active={true}` |
+| --- | --- | --- |
+| `plus-check` | Add | Saved |
+| `play-pause` | Play | Pause |
+| `chevron` | Collapsed | Expanded |
+| `search-close` | Search | Close search |
+| `plus-minus` | Expand | Collapse |
+| `minus-check` | Mixed | Checked |
+
+Use `<PopoverContent frequency="frequent">` for a search or profile menu. Its content appears immediately. The default is an occasional menu such as playback options, which opens at the anchor from 96% scale. `Select` opens its anchored options immediately. Import `Dialog` from `/dialog`, `Sheet` from `/sheet` and `Accordion` from `/accordion`. Keep the trigger and content mounted together so the primitive can handle dismissal and focus.
 
 ## Timed hero carousels
 
@@ -41,6 +57,7 @@ Import `rail.css` and place `HeroControls` last inside `HeroActions`. The dots a
 import { Button } from "@jackkkonggg/vega-web/button"
 import { SplitButton } from "@jackkkonggg/vega-web/button-group"
 import { HeroActions, HeroControls } from "@jackkkonggg/vega-web/hero-controls"
+import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
 
 ;<HeroActions>
   <SplitButton trigger={playbackOptions}>
@@ -56,10 +73,12 @@ import { HeroActions, HeroControls } from "@jackkkonggg/vega-web/hero-controls"
     aria-label="Watchlist"
     aria-pressed={saved}
     onClick={toggleSaved}
-  >
-    {bookmarkIcon}
-    <span data-hero-label>Watchlist</span>
-  </Button>
+    labelSet={{
+      value: saved ? "In watchlist" : "Watchlist",
+      labels: ["Watchlist", "In watchlist"],
+      icon: <MorphIcon name="plus-check" active={saved} />,
+    }}
+  />
   <HeroControls
     slides={slides}
     skipped={skipped}
@@ -75,10 +94,14 @@ import { HeroActions, HeroControls } from "@jackkkonggg/vega-web/hero-controls"
 
 - Give each slide a stable `key` and a `title` for its accessible name. `active` and `onSelect` use zero-based indices in the original array. `skipped` is a set of unavailable keys. Controls disappear when fewer than two slides are available. If the active slide becomes unavailable, navigation stays usable and the clock waits for the host to select a replacement.
 - The active fill is the clock. It calls `onElapsed` after `intervalMs` (8,000 by default). The host picks the next slide, loads its artwork and handles swipes. Keep the controls mounted outside the changing slide layers.
-- `playing` records user intent. Set `running` to false when the page or hero is hidden, the menu is open, or the slide content has hover or focus. Leave the controls themselves operable. The fill resumes where it stopped. Start with `playing` false for users who prefer reduced motion.
+- `playing` records user intent. Set `running` to false when the page or hero is hidden, the menu is open, or the slide content has hover or focus. Leave the controls themselves operable. The fill resumes where it stopped. Start with `playing` false for users who prefer reduced motion and pause when they enable it. The active mark stays static if they choose to play. The clock pauses automatically while the document is hidden or the user scrubs the dots.
 - Mark the split button's dropdown button with `data-hero-action="trigger"`. The row hides secondary labels first, then primary labels as space shrinks. Keep an icon and an accessible name on each action. Use `data-hero-compact` on a secondary icon that should only appear when its label is hidden.
 
-See `packages/vega-web/hero.fixture.tsx` in the UI repository for the playback popover, switches, quality selection and compact bookmark.
+Use `<MorphIcon name="chevron" active={open} />` on the playback trigger. Keep playback quality choices in the menu. The package’s `hero.fixture.tsx` demonstrates a shared autoplay preference and a Watchlist action that keeps one morphing icon at every width.
+
+For hero artwork, put the slides inside `.vega-hero` and the decorative backdrop images inside `.vega-hero-art` with `aria-hidden="true"` on their container. Keep the outgoing and incoming images mounted and set `aria-current="true"` on the active image for a 500 ms linear fade. Use `.vega-hero-title` on the heading that contains the logo, `.vega-hero-facts` on `Facts`, and `.vega-hero-synopsis` on the description. Use `data-vega-type="metadata"` for years and durations, `label` for genres and `body-sm` for the synopsis.
+
+Use `data-poster` on the wrapper around a poster image inside a `Rail`. The inset edge gains contrast on focus, hover and press while the image stays fixed. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
 
 ## Choosing controls
 

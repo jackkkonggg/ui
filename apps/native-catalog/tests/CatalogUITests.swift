@@ -87,6 +87,53 @@ final class CatalogUITests: XCTestCase {
         activate("entry-components-" + slug)
     }
 
+    func testTimedCarouselKeepsPlaybackControlInPlace() {
+        openComponent("carousel")
+        let heading = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", "heading-carousel-plugin-")).firstMatch
+        XCTAssertTrue(heading.waitForExistence(timeout: 8))
+        let article = app.scrollViews.containing(.any, identifier: heading.identifier).firstMatch
+        let margin = article.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.8))
+        let play = app.buttons["Play slides"].firstMatch
+        let pause = app.buttons["Pause rotation"].firstMatch
+        for _ in 0..<22 {
+            if (pause.exists && pause.isHittable) || (play.exists && play.isHittable) { break }
+            #if os(macOS)
+            margin.scroll(byDeltaX: 0, deltaY: -320)
+            #else
+            margin.press(forDuration: 0.1, thenDragTo: margin.withOffset(CGVector(dx: 0, dy: -400)),
+                         withVelocity: .slow, thenHoldForDuration: 0.2)
+            #endif
+        }
+        let (first, second) = pause.exists ? (pause, play) : (play, pause)
+        XCTAssertTrue(first.waitForExistence(timeout: 5))
+        let slot = first.frame
+        XCTAssertGreaterThanOrEqual(slot.width, 44)
+        XCTAssertGreaterThanOrEqual(slot.height, 44)
+        let start = app.buttons["Play from start"].firstMatch
+        let watchlist = app.buttons["Watchlist"].firstMatch
+        XCTAssertTrue(start.isHittable && watchlist.isHittable)
+        XCTAssertEqual(watchlist.frame.midY, slot.midY, accuracy: 0.5)
+        XCTAssertEqual(start.frame.midY, slot.midY, accuracy: 0.5)
+        XCTAssertGreaterThanOrEqual(slot.minX - watchlist.frame.maxX, 44)
+        XCTAssertLessThanOrEqual(slot.maxX - start.frame.minX, 321)
+        XCTAssertLessThanOrEqual(slot.maxX, article.frame.maxX)
+        for (current, next) in [(first, second), (second, first)] {
+            #if os(macOS)
+            current.click()
+            #else
+            current.tap()
+            #endif
+            XCTAssertTrue(next.waitForExistence(timeout: 3))
+            XCTAssertEqual(next.frame.midX, slot.midX, accuracy: 0.5)
+            XCTAssertEqual(next.frame.midY, slot.midY, accuracy: 0.5)
+            let evidence = XCTAttachment(screenshot: article.screenshot())
+            evidence.name = next.label
+            evidence.lifetime = .keepAlways
+            add(evidence)
+        }
+    }
+
     private func revealCode(_ id: String) -> XCUIElement {
         let code = element(id)
         XCTAssertTrue(code.waitForExistence(timeout: 5), id)
@@ -452,7 +499,9 @@ final class CatalogUITests: XCTestCase {
         let article = app.scrollViews.containing(.any, identifier: heading.identifier).firstMatch
         let margin = article.coordinate(withNormalizedOffset: CGVector(dx: 0.03, dy: 0.5))
         let targetY = article.frame.minY + 60
-        for _ in 0..<12 {
+        // Allow enough wheel travel to reach the example as earlier previews finish laying out.
+        let steps = Int(ceil(abs(heading.frame.midY - targetY) / 600)) + 4
+        for _ in 0..<steps {
             let distance = heading.frame.midY - targetY
             if abs(distance) < 40 { break }
             margin.scroll(byDeltaX: 0, deltaY: max(-600, min(600, -distance)))

@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   AccessibilityInfo,
   Animated,
+  Easing,
   PanResponder,
   Platform,
   StyleSheet,
@@ -13,7 +13,8 @@ import { hoverEvents } from "./focus"
 import { usePalette } from "./foundations"
 import { motion, nativeMotionDriver, useMotionValue } from "./motion"
 import { OverlayBackground } from "./overlay-background"
-import { sonnerEase, usePresentation } from "./overlay-motion"
+import { sonnerMotion, usePresentation } from "./overlay-motion"
+import { useControlRadii } from "./radius"
 
 export type NoticePosition =
   `${"top" | "bottom"}-${"left" | "center" | "right"}`
@@ -195,6 +196,7 @@ function NoticeCard({
   onMeasure: (height: number) => void
   onExited: () => void
 }) {
+  const radii = useControlRadii()
   const palette = usePalette()
   const [size, setSize] = useState({ width: 0, height: 0 })
   const [swipe] = useState(() => new Animated.ValueXY())
@@ -262,25 +264,18 @@ function NoticeCard({
     closing && vector.current
       ? vector.current
       : { x: 0, y: (top ? -1 : 1) * size.height * (sonner ? 1 : 1.5) }
-  const duration = sonner ? 400 : motion.release,
-    easing = sonner ? sonnerEase : motion.spring
+  const duration = sonner ? sonnerMotion.duration : motion.release,
+    easing = sonner ? sonnerMotion.easing : motion.spring
+  const fade = sonner ? sonnerMotion.duration : motion.snap
   const shift = useMotionValue(offset, duration, easing),
     shrink = useMotionValue(scale, duration, easing)
-  const pileOpacity = useMotionValue(
-    Number(visible),
-    sonner ? 400 : motion.snap,
-    sonner ? sonnerEase : motion.ease
-  )
+  const pileOpacity = useMotionValue(Number(visible), fade, Easing.linear)
   const concealed = !expanded && depth > 0
-  const contentOpacity = useMotionValue(
-    Number(!concealed),
-    sonner ? 400 : motion.snap,
-    sonner ? sonnerEase : motion.ease
-  )
+  const contentOpacity = useMotionValue(Number(!concealed), fade, Easing.linear)
   const collapsed = useMotionValue(
     Number(concealed),
-    sonner ? 400 : motion.snap,
-    sonner ? sonnerEase : motion.ease,
+    fade,
+    sonner ? sonnerMotion.easing : motion.ease,
     false
   )
   const height =

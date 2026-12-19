@@ -7,10 +7,10 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "accordion",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@phosphor-icons/react@^2.1.10"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/morph-icon",
         "@vega/theme"
       ],
       "files": [
@@ -58,6 +58,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/button",
+        "@vega/overlay-classes",
         "@vega/theme"
       ],
       "files": [
@@ -274,6 +275,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/button",
+        "@vega/morph-icon",
         "@vega/theme"
       ],
       "files": [
@@ -318,10 +320,10 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "name": "checkbox",
       "dependencies": [
         "cn@^0.2.2",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@phosphor-icons/react@^2.1.10"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/morph-icon",
         "@vega/theme"
       ],
       "files": [
@@ -370,6 +372,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/button",
         "@vega/input-group",
+        "@vega/morph-icon",
         "@vega/theme",
         "@vega/touch-click"
       ],
@@ -447,6 +450,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/button",
+        "@vega/overlay-classes",
         "@vega/theme"
       ],
       "files": [
@@ -729,15 +733,33 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       },
       "type": "registry:ui"
     },
+    "morph-icon": {
+      "name": "morph-icon",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@vega/morph-paths",
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/ui/morph-icon.tsx",
+          "type": "registry:ui",
+          "target": "@ui/morph-icon.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
     "navigation-menu": {
       "name": "navigation-menu",
       "dependencies": [
         "cn@^0.2.2",
         "class-variance-authority@^0.7.1",
-        "@ui-sdk/react@0.1.0-beta.24",
-        "@phosphor-icons/react@^2.1.10"
+        "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/morph-icon",
         "@vega/theme"
       ],
       "files": [
@@ -785,6 +807,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/overlay-classes",
         "@vega/theme"
       ],
       "files": [
@@ -901,6 +924,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@phosphor-icons/react@^2.1.10"
       ],
       "registryDependencies": [
+        "@vega/morph-icon",
         "@vega/theme"
       ],
       "files": [
@@ -950,6 +974,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/button",
+        "@vega/overlay-classes",
         "@vega/theme"
       ],
       "files": [
@@ -7437,6 +7462,37 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         }
       ],
       "type": "registry:example"
+    },
+    "morph-paths": {
+      "name": "morph-paths",
+      "registryDependencies": [
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/lib/morph-paths.ts",
+          "type": "registry:lib",
+          "target": "@lib/morph-paths.ts"
+        }
+      ],
+      "type": "registry:lib"
+    },
+    "overlay-classes": {
+      "name": "overlay-classes",
+      "dependencies": [
+        "@ui-sdk/core@0.1.0-beta.24"
+      ],
+      "registryDependencies": [
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/lib/overlay-classes.ts",
+          "type": "registry:lib",
+          "target": "@lib/overlay-classes.ts"
+        }
+      ],
+      "type": "registry:lib"
     },
     "touch-click": {
       "name": "touch-click",

@@ -1,5 +1,4 @@
 import React, { createContext, useId, useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   initialLayout,
   panelConstraints,
@@ -33,6 +32,7 @@ import {
 import { usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { motion, useMotionValue } from "./motion"
+import { useControlRadii } from "./radius"
 
 /**
  * Resizable as web's compound parts: a `ResizablePanelGroup` of `ResizablePanel`s with a `ResizableHandle` between
@@ -72,6 +72,7 @@ export function ResizablePanelGroup({
   style,
   children,
 }: ResizablePanelGroupProps) {
+  const radii = useControlRadii()
   const panels = useCollection<PanelEntry>()
   const handles = useCollection<string>()
   const [own, setOwn] = useState<number[] | undefined>(defaultLayout)

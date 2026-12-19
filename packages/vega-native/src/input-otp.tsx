@@ -1,5 +1,5 @@
 import React, { createContext, use, useRef, useState } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import {
   acceptOtpText,
   otpCommits,
@@ -27,6 +27,7 @@ import { invalidOutline, macFocusOutline, vegaFocusProps } from "./focus"
 import { Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { useMotionLoop } from "./motion"
+import { useControlRadii } from "./radius"
 
 /**
  * InputOTP as web's compound parts: one text field holds the code, and `InputOTPSlot`s only draw it. The field's
@@ -190,6 +191,7 @@ function typed(
 }
 
 export function InputOTPGroup({ children }: InputOTPGroupProps) {
+  const radii = useControlRadii()
   const otp = useRequired(OtpContext, "InputOTPGroup", "InputOTP")
   const p = usePalette()
   const slots = useCollection<number>()
@@ -208,6 +210,7 @@ export function InputOTPGroup({ children }: InputOTPGroupProps) {
 }
 
 export function InputOTPSlot({ index }: InputOTPSlotProps) {
+  const radii = useControlRadii()
   const otp = useRequired(OtpContext, "InputOTPSlot", "InputOTP")
   const group = use(GroupContext)
   useCollectionItem(group?.registry, String(index), index)

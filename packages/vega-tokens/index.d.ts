@@ -23,7 +23,12 @@ export interface TextStyle {
   textTransform: TextTransform
   fontVariant: ("tabular-nums" | "proportional-nums")[]
 }
-export const motionDuration: Readonly<Record<"press" | "snap" | "release" | "ui", number>>
+export type MorphIconName = "plus-check" | "plus-minus" | "minus-check" | "play-pause" | "chevron" | "search-close"
+export const morphPaths: Readonly<Record<MorphIconName, (progress: number) => string>>
+export function morphPaint(name: MorphIconName, color: string): { fill: string; stroke: string; strokeWidth: number }
+export function morphProgress(from: number, target: number, elapsed: number, snap: number): number
+export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
+export const motionDuration: Readonly<Record<"press" | "snap" | "release" | "ui" | "gentle" | "ambient", number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
 export const radius: number
 export const radii: Readonly<Record<"xs" | "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "4xl", number>>

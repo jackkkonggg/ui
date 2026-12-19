@@ -28,11 +28,11 @@ export function CopyGlyph({
       pointerEvents="none"
       style={{ width: size, height: size }}
     >
-      <ChoiceMark selected={!copied} smallScale={0.72}>
+      <ChoiceMark selected={!copied}>
         <Glyph name="Copy" size={size} color={color} />
       </ChoiceMark>
       <View style={{ position: "absolute", inset: 0 }}>
-        <ChoiceMark selected={copied} smallScale={0.72}>
+        <ChoiceMark selected={copied}>
           <Glyph name="Check" size={size} color={color} />
         </ChoiceMark>
       </View>

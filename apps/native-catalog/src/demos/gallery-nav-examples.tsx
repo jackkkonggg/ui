@@ -1,13 +1,6 @@
 import React, { useEffect, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
-import {
-  AccessibilityInfo,
-  Image,
-  ScrollView,
-  useWindowDimensions,
-  View,
-} from "react-native"
+import { Image, ScrollView, useWindowDimensions, View } from "react-native"
 
 import { home, indexOf } from "../catalog-model"
 import { ExampleNavigation } from "../example-navigation"
@@ -201,6 +194,7 @@ function SplitPanels({ vertical = false }: { vertical?: boolean }) {
   )
 }
 function ProductDetails() {
+  const radii = V.useControlRadii()
   const p = V.usePalette(),
     [open, set] = useState(false)
   return (
@@ -219,9 +213,7 @@ function ProductDetails() {
             style={{ justifyContent: "space-between" }}
           >
             <V.Text type="label">Product details</V.Text>
-            <V.DisclosureCaret open={open}>
-              <Glyph name="CaretDown" />
-            </V.DisclosureCaret>
+            <V.MorphIcon name="chevron" active={open} />
           </V.Action>
           <V.DisclosurePanel open={open}>
             <View style={{ padding: 10, paddingTop: 0, gap: 8 }}>
@@ -279,7 +271,7 @@ function RadiusSettings() {
             accessibilityState={{ expanded: open }}
             onClick={() => set(!open)}
           >
-            <V.Icon name={open ? "minus" : "plus"} />
+            <V.MorphIcon name="plus-minus" active={open} />
           </V.Button>
         </View>
       </V.Card>
@@ -382,46 +374,104 @@ function FileTree() {
     </DemoFrame>
   )
 }
+const numberedSlides = Array.from({ length: 7 }, (_, i) => ({
+  key: String(i + 1),
+  title: `Slide ${i + 1}`,
+}))
+function TimedActions({
+  page,
+  setPage,
+}: {
+  page: number
+  setPage: (page: number) => void
+}) {
+  const [playing, play] = useState(false)
+  const [open, setOpen] = useState(false)
+  const [watchlist, setWatchlist] = useState(() => new Set<number>())
+  const saved = watchlist.has(page)
+  const reduced = V.useReducedMotion()
+  useEffect(() => play(!reduced), [reduced])
+  return (
+    <View style={{ flexDirection: "row", gap: 8, alignItems: "center" }}>
+      <V.Popover open={open} onOpenChange={setOpen}>
+        <V.SplitButton
+          trigger={
+            <V.PopoverTrigger
+              aria-label="Playback options"
+              variant="default"
+              size="icon-lg"
+            >
+              <V.MorphIcon name="chevron" active={open} />
+            </V.PopoverTrigger>
+          }
+        >
+          <V.Button
+            size="icon-lg"
+            aria-label="Play from start"
+            onClick={() => {
+              setPage(1)
+              play(true)
+            }}
+          >
+            <V.MorphIcon name="play-pause" active={false} />
+          </V.Button>
+        </V.SplitButton>
+        <V.PopoverContent side="top" align="start" preferredWidth={216}>
+          <V.PopoverTitle>Playback</V.PopoverTitle>
+          <V.Field orientation="horizontal">
+            <V.FieldLabel style={{ flex: 1, minHeight: 44 }}>
+              Autoplay
+            </V.FieldLabel>
+            <V.Switch
+              checked={playing}
+              onCheckedChange={play}
+              style={{ alignSelf: "center" }}
+            />
+          </V.Field>
+        </V.PopoverContent>
+      </V.Popover>
+      <V.Button
+        size="icon-lg"
+        variant="secondary"
+        aria-label="Watchlist"
+        accessibilityState={{ selected: saved }}
+        onClick={() => {
+          const next = new Set(watchlist)
+          if (saved) next.delete(page)
+          else next.add(page)
+          setWatchlist(next)
+        }}
+      >
+        <V.MorphIcon name="plus-check" active={saved} />
+      </V.Button>
+      <V.HeroControls
+        slides={numberedSlides}
+        active={page - 1}
+        playing={playing}
+        running={!open}
+        playLabel="Play slides"
+        pauseLabel="Pause rotation"
+        onTogglePlaying={() => play(!playing)}
+        onSelect={(index) => setPage(index + 1)}
+        onElapsed={() => setPage((page % numberedSlides.length) + 1)}
+      />
+    </View>
+  )
+}
 type CarouselKind = "size" | "spacing" | "orientation" | "api" | "plugin"
 function SlideCarousel({ kind }: { kind: CarouselKind }) {
   const { width } = useWindowDimensions(),
     p = V.usePalette(),
+    corners = V.useControlRadii(),
     [page, setPage] = useState(1)
-  const [playing, play] = useState(false),
-    [motionKnown, setMotionKnown] = useState(false)
   const vertical = kind === "orientation",
     multi = kind === "size" || kind === "spacing",
     auto = kind === "plugin"
-  useEffect(() => {
-    if (!auto) return
-    let live = true
-    AccessibilityInfo.isReduceMotionEnabled().then((reduced) => {
-      if (live) {
-        play(!reduced)
-        setMotionKnown(true)
-      }
-    })
-    const sub = AccessibilityInfo.addEventListener(
-      "reduceMotionChanged",
-      (reduced) => {
-        if (reduced) play(false)
-      }
-    )
-    return () => {
-      live = false
-      sub.remove()
-    }
-  }, [auto])
-  useEffect(() => {
-    if (!playing) return
-    const id = setInterval(() => setPage((current) => (current % 5) + 1), 2000)
-    return () => clearInterval(id)
-  }, [playing])
   const font = multi ? (kind === "size" ? 30 : 24) : vertical ? 30 : 36
   return (
     <DemoFrame
       width={
-        vertical
+        vertical || auto
           ? 320
           : (multi
               ? width >= 768
@@ -445,43 +495,45 @@ function SlideCarousel({ kind }: { kind: CarouselKind }) {
         slidesPerView={vertical ? 2 : multi ? (width >= 1024 ? 3 : 2) : 1}
       >
         <V.CarouselContent>
-          {[1, 2, 3, 4, 5].map((i) => (
-            <V.CarouselItem key={i}>
-              <View
-                style={{
-                  paddingVertical: vertical ? 0 : 24,
-                  flex: vertical ? 1 : undefined,
-                  width: "100%",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: radii.lg,
-                  borderColor: p.border,
-                  borderWidth: 1,
-                  backgroundColor: p.card,
-                }}
-              >
+          {numberedSlides
+            .slice(0, auto ? numberedSlides.length : 5)
+            .map(({ key: i }) => (
+              <V.CarouselItem key={i}>
                 <View
                   style={{
+                    paddingVertical: vertical ? 0 : 24,
+                    flex: vertical ? 1 : undefined,
                     width: "100%",
-                    aspectRatio: vertical ? undefined : 1,
                     alignItems: "center",
                     justifyContent: "center",
+                    borderRadius: corners.lg,
+                    borderColor: p.border,
+                    borderWidth: 1,
+                    backgroundColor: p.card,
                   }}
                 >
-                  <V.Text
-                    type="heading"
+                  <View
                     style={{
-                      fontSize: font,
-                      lineHeight: font + 6,
-                      fontWeight: "600",
+                      width: "100%",
+                      aspectRatio: vertical ? undefined : 1,
+                      alignItems: "center",
+                      justifyContent: "center",
                     }}
                   >
-                    {i}
-                  </V.Text>
+                    <V.Text
+                      type="heading"
+                      style={{
+                        fontSize: font,
+                        lineHeight: font + 6,
+                        fontWeight: "600",
+                      }}
+                    >
+                      {i}
+                    </V.Text>
+                  </View>
                 </View>
-              </View>
-            </V.CarouselItem>
-          ))}
+              </V.CarouselItem>
+            ))}
         </V.CarouselContent>
         <V.CarouselPrevious />
         <V.CarouselNext />
@@ -491,17 +543,7 @@ function SlideCarousel({ kind }: { kind: CarouselKind }) {
           <Hint>Slide {page} of 5</Hint>
         </View>
       )}
-      {auto && (
-        <V.Button
-          variant="outline"
-          size="sm"
-          style={{ alignSelf: "center" }}
-          disabled={!motionKnown}
-          onClick={() => play(!playing)}
-        >
-          {playing ? "Pause rotation" : "Play slides"}
-        </V.Button>
-      )}
+      {auto && <TimedActions page={page} setPage={setPage} />}
     </DemoFrame>
   )
 }
@@ -511,6 +553,7 @@ const artworks = [
   { artist: "Vladimir Malyavko", image: require("./assets/art-vladimir.jpg") },
 ]
 function HorizontalArt() {
+  const radii = V.useControlRadii()
   const p = V.usePalette()
   return (
     <DemoFrame width={384}>
@@ -525,12 +568,14 @@ function HorizontalArt() {
         <ScrollView horizontal contentContainerStyle={{ padding: 16, gap: 16 }}>
           {artworks.map((work) => (
             <View key={work.artist} style={{ gap: 8 }}>
-              <Image
-                source={work.image}
-                accessibilityLabel={"Photo by " + work.artist}
-                style={{ width: 150, height: 200, borderRadius: radii.md }}
-                resizeMode="cover"
-              />
+              <V.PosterFrame>
+                <Image
+                  source={work.image}
+                  accessibilityLabel={"Photo by " + work.artist}
+                  style={{ width: 150, height: 200 }}
+                  resizeMode="cover"
+                />
+              </V.PosterFrame>
               <V.Text type="caption" style={{ color: p["muted-foreground"] }}>
                 Photo by{" "}
                 <V.Text type="caption" style={{ fontWeight: "600" }}>

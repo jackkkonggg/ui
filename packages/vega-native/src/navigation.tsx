@@ -1,13 +1,14 @@
-import React, { useLayoutEffect, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
+import React, { useState } from "react"
 import { Animated, I18nManager, View } from "react-native"
 
 import { Action } from "./action"
 import type { Choice } from "./choices"
 import { Button } from "./controls"
 import { usePalette } from "./foundations"
-import { motion, useReducedMotion } from "./motion"
+import { motion } from "./motion"
+import { usePanelPresence } from "./motion-parts"
 import { OverlayBackground } from "./overlay-background"
+import { useControlRadii } from "./radius"
 
 type NavProps = {
   label: string
@@ -48,28 +49,11 @@ export function SidebarPanel({
 }) {
   const target = open ? width : collapsedWidth
   const covered = !open && !collapsedWidth
-  const reduced = useReducedMotion()
-  const [panelWidth] = useState(() => new Animated.Value(target))
-  const [hidden, setHidden] = useState(covered)
-  useLayoutEffect(() => {
-    if (!covered) setHidden(false)
-    if (reduced) {
-      panelWidth.setValue(target)
-      setHidden(covered)
-      return
-    }
-    const run = Animated.timing(panelWidth, {
-      toValue: target,
-      duration: motion.ui,
-      easing: motion.ease,
-      isInteraction: false,
-      useNativeDriver: false,
-    })
-    run.start(({ finished }) => {
-      if (finished) setHidden(covered)
-    })
-    return () => run.stop()
-  }, [panelWidth, target, covered, reduced])
+  const { value: panelWidth, present } = usePanelPresence(
+    !covered,
+    target,
+    motion.ui
+  )
   const fromLeft = (side === "start") !== I18nManager.isRTL
   return (
     <Animated.View
@@ -84,7 +68,7 @@ export function SidebarPanel({
         covered={covered}
         pointerEvents={covered ? "none" : "auto"}
         style={{
-          display: hidden && covered ? "none" : "flex",
+          display: present ? "flex" : "none",
           width: collapsedWidth ? "100%" : width,
           flexGrow: 1,
         }}
@@ -96,6 +80,7 @@ export function SidebarPanel({
 }
 
 export function Sidebar(props: NavProps & { children?: React.ReactNode }) {
+  const radii = useControlRadii()
   const [open, set] = useState(true),
     [available, resize] = useState(0),
     p = usePalette()
@@ -104,9 +89,11 @@ export function Sidebar(props: NavProps & { children?: React.ReactNode }) {
       <Button
         accessibilityState={{ expanded: open }}
         onClick={() => set(!open)}
-      >
-        {open ? "Hide sidebar" : "Show sidebar"}
-      </Button>
+        labelSet={{
+          value: open ? "Hide sidebar" : "Show sidebar",
+          labels: ["Hide sidebar", "Show sidebar"],
+        }}
+      />
       <View
         style={{ flexDirection: "row" }}
         onLayout={(e) => resize(e.nativeEvent.layout.width)}

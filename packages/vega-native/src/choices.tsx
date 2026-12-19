@@ -11,21 +11,17 @@ import type {
 } from "@jackkkonggg/vega-ui/checkbox"
 import type { SwitchProps } from "@jackkkonggg/vega-ui/switch"
 import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
-import {
-  Animated,
-  I18nManager,
-  Platform,
-  View,
-  type ViewStyle,
-} from "react-native"
+import { Animated, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import { useControllableState } from "./controllable"
 import { JoinedButtonGroup, joinedStyle } from "./controls"
+import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { invalidBorder, invalidOutline, scaleAlpha } from "./focus"
-import { Icon, usePalette } from "./foundations"
+import { usePalette } from "./foundations"
 import { pressKeyFilter } from "./keys"
+import { MorphIcon } from "./morph-icon"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 import { useControlRadii } from "./radius"
@@ -107,18 +103,19 @@ function Check({
   )
   const { focused, invalid, setFocus } = field
   const toggle = kind === "switch"
+  const direction = useDirection()
   const fill = p.primary
   const small = toggle && size === "sm"
   const dark = p === colors.dark
   const travel = useMotionValue(
-    checked ? (small ? 10 : 14) * (I18nManager.isRTL ? -1 : 1) : 0,
+    toggle && checked ? (small ? 10 : 14) * (direction === "rtl" ? -1 : 1) : 0,
     motion.release,
     motion.spring
   )
   const tint = useMotionValue(Number(checked || indeterminate), motion.snap)
   return (
     <Action
-      hitSlop={Platform.OS === "ios" ? 4 : undefined}
+      hitSlop={4}
       testID={testID}
       disabled={disabled}
       accessibilityRole={kind}
@@ -195,8 +192,9 @@ function Check({
           />
         ) : (
           <ChoiceMark selected={checked || indeterminate}>
-            <Icon
-              name={indeterminate ? "minus" : "check"}
+            <MorphIcon
+              name="minus-check"
+              active={!indeterminate}
               size={14}
               color={p["primary-foreground"]}
             />

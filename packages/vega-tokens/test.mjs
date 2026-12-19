@@ -9,6 +9,8 @@ import {
   breakpoints,
   colors,
   fontFamilies,
+  morphPaths,
+  motionCurve,
   motionDuration,
   radii,
   radius,
@@ -53,15 +55,42 @@ test("installed corner sizes use the same three fixed steps as the portable toke
   }
 })
 
-test("portable motion durations match the installed component theme", async () => {
+test("portable motion curves and durations match the installed component theme", async () => {
   const theme = JSON.parse(
     await readFile(
       new URL("../../apps/v4/public/r/vega/theme.json", import.meta.url)
     )
   )
   const vars = theme.css["@layer vega-motion.controls"][":root"]
+  assert.equal(
+    vars["--vega-motion-ease"],
+    `cubic-bezier(${motionCurve.ease.join(", ")})`
+  )
+  assert.equal(
+    vars["--vega-motion-spring"],
+    `linear(${motionCurve.spring.join(", ")})`
+  )
+  assert.deepEqual(motionDuration, {
+    press: 70,
+    snap: 150,
+    ui: 300,
+    release: 300,
+    gentle: 500,
+    ambient: 800,
+  })
   for (const [name, milliseconds] of Object.entries(motionDuration)) {
     assert.equal(vars[`--vega-motion-${name}`], `${milliseconds}ms`)
+  }
+})
+
+test("icon pairs have distinct, finite start, intermediate and end paths", () => {
+  for (const [name, draw] of Object.entries(morphPaths)) {
+    const frames = [0, 0.25, 0.5, 0.75, 1].map(draw)
+    assert.equal(new Set(frames).size, frames.length, name)
+    for (const path of frames) {
+      assert.match(path, /^M/)
+      assert.doesNotMatch(path, /NaN|Infinity|undefined/)
+    }
   }
 })
 

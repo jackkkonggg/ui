@@ -4,6 +4,7 @@ import * as React from "react"
 import * as AlertDialogPrimitive from "@ui-sdk/react/alert-dialog"
 import { cn } from "cn"
 
+import { overlayClasses } from "@/registry/bases/ui-sdk/lib/overlay-classes"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 
 function AlertDialog({
@@ -25,10 +26,12 @@ function AlertDialogOverlay({
   return (
     <AlertDialogPrimitive.AlertDialogBackdrop
       data-vega-motion="backdrop"
-      className={cn(
-        "cn-alert-dialog-overlay fixed inset-0 isolate z-50 data-closed:fill-mode-forwards",
-        className
-      )}
+      className={(state) =>
+        cn(
+          "cn-alert-dialog-overlay fixed inset-0 isolate z-50 data-closed:fill-mode-forwards",
+          overlayClasses(state, className)
+        )
+      }
       {...props}
     />
   )
@@ -47,10 +50,12 @@ function AlertDialogContent({
       <AlertDialogPrimitive.AlertDialogContent
         data-vega-motion="dialog"
         data-size={size}
-        className={cn(
-          "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
-          className
-        )}
+        className={(state) =>
+          cn(
+            "cn-alert-dialog-content group/alert-dialog-content fixed top-1/2 left-1/2 z-50 grid w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
+            overlayClasses(state, className)
+          )
+        }
         {...props}
       />
     </>

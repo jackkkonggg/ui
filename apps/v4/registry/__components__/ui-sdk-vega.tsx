@@ -30,6 +30,7 @@ export const loaders: Record<string, () => Promise<Record<string, unknown>>> = {
   item: () => import("@/styles/ui-sdk-vega/ui/item"),
   label: () => import("@/styles/ui-sdk-vega/ui/label"),
   menubar: () => import("@/styles/ui-sdk-vega/ui/menubar"),
+  "morph-icon": () => import("@/styles/ui-sdk-vega/ui/morph-icon"),
   "navigation-menu": () => import("@/styles/ui-sdk-vega/ui/navigation-menu"),
   pagination: () => import("@/styles/ui-sdk-vega/ui/pagination"),
   popover: () => import("@/styles/ui-sdk-vega/ui/popover"),

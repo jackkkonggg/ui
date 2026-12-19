@@ -6,6 +6,7 @@ import * as CarouselPrimitive from "@ui-sdk/react/carousel"
 import { cn } from "cn"
 
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 type CarouselLayout = {
   orientation: CarouselPrimitive.CarouselOrientation
@@ -123,7 +124,7 @@ function CarouselPrevious({
     <CarouselPrimitive.CarouselPrevious
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "cn-carousel-previous absolute touch-manipulation data-disabled:pointer-events-none data-disabled:opacity-50",
+        "cn-carousel-previous vega-navigation absolute touch-manipulation data-disabled:pointer-events-none data-disabled:opacity-50",
         orientation === "horizontal"
           ? "inset-y-0 -left-12 my-auto"
           : "-top-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -150,7 +151,7 @@ function CarouselNext({
     <CarouselPrimitive.CarouselNext
       render={<Button variant={variant} size={size} />}
       className={cn(
-        "cn-carousel-next absolute touch-manipulation data-disabled:pointer-events-none data-disabled:opacity-50",
+        "cn-carousel-next vega-navigation absolute touch-manipulation data-disabled:pointer-events-none data-disabled:opacity-50",
         orientation === "horizontal"
           ? "inset-y-0 -right-12 my-auto"
           : "-bottom-12 left-1/2 -translate-x-1/2 rotate-90",
@@ -164,14 +165,31 @@ function CarouselNext({
   )
 }
 
-function CarouselPlayToggle(
-  props: React.ComponentProps<typeof CarouselPrimitive.CarouselPlayToggle>
-) {
+function CarouselPlayToggle({
+  children,
+  ...props
+}: React.ComponentProps<typeof CarouselPrimitive.CarouselPlayToggle>) {
   return (
     <CarouselPrimitive.CarouselPlayToggle
-      render={<Button variant="outline" size="sm" />}
+      render={
+        children == null ? (
+          <Button variant="ghost" size="icon-lg" />
+        ) : (
+          <Button variant="outline" size="sm" />
+        )
+      }
       {...props}
-    />
+    >
+      {children ??
+        (({ playing }) => (
+          <>
+            <MorphIcon name="play-pause" active={playing} />
+            <span className="sr-only">
+              {playing ? "Pause rotation" : "Play slides"}
+            </span>
+          </>
+        ))}
+    </CarouselPrimitive.CarouselPlayToggle>
   )
 }
 

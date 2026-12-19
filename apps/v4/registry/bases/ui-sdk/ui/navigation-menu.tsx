@@ -1,10 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import * as NavigationMenuPrimitive from "@ui-sdk/react/navigation-menu"
 import { cva } from "class-variance-authority"
 import { cn } from "cn"
+
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 function NavigationMenu({
   align = "start",
@@ -80,12 +81,17 @@ function NavigationMenuTrigger({
       className={cn(navigationMenuTriggerStyle(), "group", className)}
       {...props}
     >
-      {children}{" "}
-      <CaretDownIcon
-        data-slot="navigation-menu-trigger-icon"
-        className="cn-navigation-menu-trigger-icon vega-disclosure-caret"
-        aria-hidden="true"
-      />
+      {({ open }) => (
+        <>
+          {children}{" "}
+          <MorphIcon
+            name="chevron"
+            active={open}
+            data-slot="navigation-menu-trigger-icon"
+            className="cn-navigation-menu-trigger-icon"
+          />
+        </>
+      )}
     </NavigationMenuPrimitive.NavigationMenuTrigger>
   )
 }

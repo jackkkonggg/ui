@@ -5,6 +5,7 @@ import { XIcon } from "@phosphor-icons/react/ssr"
 import * as SheetPrimitive from "@ui-sdk/react/dialog"
 import { cn } from "cn"
 
+import { overlayClasses } from "@/registry/bases/ui-sdk/lib/overlay-classes"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 
 function Sheet({
@@ -32,7 +33,12 @@ function SheetOverlay({
   return (
     <SheetPrimitive.DialogBackdrop
       data-vega-motion="backdrop"
-      className={cn("cn-sheet-overlay fixed inset-0 z-50", className)}
+      className={(state) =>
+        cn(
+          "cn-sheet-overlay fixed inset-0 z-50",
+          overlayClasses(state, className)
+        )
+      }
       {...props}
     />
   )
@@ -59,7 +65,9 @@ function SheetContent({
       <SheetPrimitive.DialogContent
         data-vega-motion="sheet"
         data-side={side}
-        className={cn("cn-sheet-content", className)}
+        className={(state) =>
+          cn("cn-sheet-content", overlayClasses(state, className))
+        }
         {...props}
       >
         {children}

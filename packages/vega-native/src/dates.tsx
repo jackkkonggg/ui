@@ -6,7 +6,6 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   blockedDate,
   calendarKey,
@@ -38,7 +37,9 @@ import { useFieldControl } from "./field"
 import { focusControl } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps, pressFocuses } from "./keys"
+import { MorphIcon } from "./morph-icon"
 import { Overlay } from "./overlay"
+import { useControlRadii } from "./radius"
 import {
   Select,
   SelectContent,
@@ -72,7 +73,6 @@ const styles = StyleSheet.create({
     paddingHorizontal: 0,
     paddingVertical: 0,
     justifyContent: "center",
-    borderRadius: radii.md,
   },
 })
 
@@ -153,6 +153,7 @@ function CalendarGrid({
   calendarSystem = "gregory",
   captionLayout = "label",
 }: CalendarProps) {
+  const radii = useControlRadii()
   const palette = usePalette()
   const direction = useDirection()
   const onPick = use(PickListener)
@@ -594,6 +595,7 @@ function CalendarGrid({
                           }
                           style={{
                             ...styles.day,
+                            borderRadius: radii.md,
                             ...(daySize && { minHeight: daySize }),
                             ...(dayDetail && {
                               flexDirection: "column",
@@ -746,7 +748,12 @@ function DatePickerButton({
         }}
       >
         {caption}
-        <Icon name="caret-down" size={16} color={palette["muted-foreground"]} />
+        <MorphIcon
+          name="chevron"
+          active={open}
+          size={16}
+          color={palette["muted-foreground"]}
+        />
       </Button>
       {open && (
         <Overlay

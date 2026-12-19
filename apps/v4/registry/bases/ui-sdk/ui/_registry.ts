@@ -3,6 +3,7 @@ import type { RegistryItem } from "shadcn/schema"
 export const ui: RegistryItem[] = [
   {
     name: "accordion",
+    registryDependencies: ["morph-icon"],
     files: [
       {
         path: "ui/accordion.tsx",
@@ -33,7 +34,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "alert-dialog",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "overlay-classes"],
     files: [
       {
         path: "ui/alert-dialog.tsx",
@@ -173,7 +174,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "carousel",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "morph-icon"],
     files: [
       {
         path: "ui/carousel.tsx",
@@ -206,6 +207,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "checkbox",
+    registryDependencies: ["morph-icon"],
     files: [
       {
         path: "ui/checkbox.tsx",
@@ -236,7 +238,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "combobox",
-    registryDependencies: ["button", "input-group"],
+    registryDependencies: ["button", "input-group", "morph-icon"],
     files: [
       {
         path: "ui/combobox.tsx",
@@ -283,7 +285,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "dialog",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "overlay-classes"],
     files: [
       {
         path: "ui/dialog.tsx",
@@ -472,7 +474,14 @@ export const ui: RegistryItem[] = [
     type: "registry:ui",
   },
   {
+    name: "morph-icon",
+    registryDependencies: ["morph-paths"],
+    files: [{ path: "ui/morph-icon.tsx", type: "registry:ui" }],
+    type: "registry:ui",
+  },
+  {
     name: "navigation-menu",
+    registryDependencies: ["morph-icon"],
     files: [
       {
         path: "ui/navigation-menu.tsx",
@@ -504,6 +513,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "popover",
+    registryDependencies: ["overlay-classes"],
     files: [
       {
         path: "ui/popover.tsx",
@@ -579,6 +589,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "select",
+    registryDependencies: ["morph-icon"],
     files: [
       {
         path: "ui/select.tsx",
@@ -611,7 +622,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "sheet",
-    registryDependencies: ["button"],
+    registryDependencies: ["button", "overlay-classes"],
     files: [
       {
         path: "ui/sheet.tsx",

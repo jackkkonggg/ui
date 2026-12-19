@@ -15,12 +15,10 @@ export default function CarouselAutoplay() {
     <Carousel
       aria-label="Numbered slides"
       defaultPlaying
-      interval={2000}
+      interval={8000}
       className="mx-auto w-[calc(100%-6rem)] max-w-xs"
     >
-      <CarouselPlayToggle className="absolute top-full left-1/2 mt-2 -translate-x-1/2">
-        {({ playing }) => (playing ? "Pause rotation" : "Play slides")}
-      </CarouselPlayToggle>
+      <CarouselPlayToggle className="absolute top-full left-1/2 mt-2 -translate-x-1/2" />
       <CarouselContent>
         {Array.from({ length: 5 }).map((_, index) => (
           <CarouselItem key={index}>

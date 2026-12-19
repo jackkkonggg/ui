@@ -1,5 +1,4 @@
 import React, { useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   Animated,
   PanResponder,
@@ -22,6 +21,7 @@ import {
 import { hoverEvents, macCursor } from "./focus"
 import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
+import { MorphIcon } from "./morph-icon"
 import { motion, useMotionValue } from "./motion"
 import {
   Pagination,
@@ -32,6 +32,7 @@ import {
   PaginationNext,
   PaginationPrevious,
 } from "./pagination"
+import { useControlRadii } from "./radius"
 
 export type TableColumn = {
   key: string
@@ -409,7 +410,9 @@ export function DataTable({
   selectable?: boolean
   renderRowActions?: TableProps["renderRowActions"]
 }) {
+  const radii = useControlRadii()
   const p = usePalette(),
+    [columnsOpen, setColumnsOpen] = useState(false),
     [query, change] = useState(""),
     [page, go] = useState(1),
     [sort, setSort] = useState<{ key: string; descending: boolean }>(),
@@ -469,10 +472,10 @@ export function DataTable({
           />
         </View>
         {selectable && (
-          <DropdownMenu>
+          <DropdownMenu open={columnsOpen} onOpenChange={setColumnsOpen}>
             <DropdownMenuTrigger style={{ minHeight: 38 }}>
               Columns
-              <Icon name="caret-down" />
+              <MorphIcon name="chevron" active={columnsOpen} />
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
               {columns.map((c) => (

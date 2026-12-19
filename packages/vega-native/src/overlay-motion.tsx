@@ -1,11 +1,64 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react"
+import {
+  useEffectEvent,
+  useLayoutEffect,
+  useMemo,
+  useRef,
+  useState,
+} from "react"
 import { sheetPhysics } from "@ui-sdk/core/drawer"
 import { projectDistance, rubberBand } from "@ui-sdk/core/gesture"
 import { Animated, Easing, PanResponder } from "react-native"
 
 import { motion, nativeMotionDriver, useReducedMotion } from "./motion"
+import { keyboardInput } from "./motion-input"
 
-export const sonnerEase = Easing.bezier(0.25, 0.1, 0.25, 1)
+type PresentationKind =
+  | "popup"
+  | "frequent"
+  | "hint"
+  | "dialog"
+  | "sheet"
+  | "drawer"
+  | "navigation"
+  | "toast"
+  | "sonner"
+
+export const sonnerMotion = {
+  duration: 400,
+  easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+}
+
+function presentation(kind: PresentationKind, opening: boolean) {
+  switch (kind) {
+    case "frequent":
+      return { fade: opening ? 0 : motion.snap }
+    case "hint":
+      return { fade: motion.snap }
+    case "popup":
+      return { scale: 0.96, travel: motion.snap }
+    case "dialog":
+    case "navigation":
+      return {
+        scale: kind === "dialog" ? 0.98 : 0.96,
+        travel: opening ? motion.ui : motion.snap,
+      }
+    case "sheet":
+      return { travel: opening ? motion.gentle : motion.ui }
+    case "drawer":
+      return { drawer: true }
+    case "toast":
+      return {
+        travel: opening ? motion.release : motion.snap,
+        easing: opening ? motion.spring : motion.ease,
+      }
+    case "sonner":
+      return {
+        fade: sonnerMotion.duration,
+        travel: sonnerMotion.duration,
+        easing: sonnerMotion.easing,
+      }
+  }
+}
 
 // ui-sdk's sheet driver uses response in seconds and velocity in points/ms.
 const physics = sheetPhysics.ios
@@ -37,69 +90,83 @@ export function usePresentation(
   visible: boolean,
   ready: boolean,
   onExited: () => void,
-  kind: "popup" | "drawer" | "toast" | "sonner" | "navigation" = "popup",
+  kind: PresentationKind = "popup",
   distance = 0,
   native = true
 ) {
   const reduce = useReducedMotion()
+  const {
+    scale = 1,
+    fade = motion.snap,
+    travel = 0,
+    easing = motion.ease,
+    drawer = false,
+  } = presentation(kind, visible)
   const [opacity] = useState(() => new Animated.Value(0))
   // Use physical points for the drawer's spring settling thresholds.
-  const [offset] = useState(
-    () => new Animated.Value(kind === "drawer" ? distance : 1)
-  )
+  const [offset] = useState(() => new Animated.Value(drawer ? distance : 1))
   const measured = useRef(false)
-  const finish = useRef(onExited)
-  finish.current = onExited
+  const finish = useEffectEvent(onExited)
   useLayoutEffect(() => {
     if (!ready) {
-      if (!visible) finish.current()
+      if (!visible) finish()
       return
     }
-    const drawer = kind === "drawer",
-      sonner = kind === "sonner"
+    if (reduce || keyboardInput() || fade === 0) {
+      opacity.setValue(Number(visible))
+      offset.setValue(0)
+      measured.current = true
+      if (!visible) finish()
+      return
+    }
     if (!measured.current && drawer) offset.setValue(distance)
     measured.current = true
-    const destination = visible ? 0 : drawer ? distance : 1
-    const fading = !drawer || reduce
-    const fadeDuration = sonner && !reduce ? 400 : motion.snap
-    const travelDuration = sonner ? 400 : visible ? motion.release : motion.snap
-    const easing = sonner
-      ? sonnerEase
-      : visible && kind !== "navigation"
-        ? motion.spring
-        : motion.ease
-    const run = []
-    if (fading) {
+    const useNativeDriver = native && nativeMotionDriver
+    const run: Animated.CompositeAnimation[] = []
+    if (drawer) {
+      opacity.setValue(1)
+      run.push(drawerSpring(offset, visible ? 0 : distance, 0, native))
+    } else {
       run.push(
         Animated.timing(opacity, {
-          toValue: visible ? 1 : 0,
-          duration: fadeDuration,
-          easing: sonner ? sonnerEase : motion.ease,
+          toValue: Number(visible),
+          duration: fade,
+          easing: Easing.linear,
           isInteraction: false,
-          useNativeDriver: native && nativeMotionDriver,
+          useNativeDriver,
         })
       )
-    } else opacity.setValue(1)
-    if (reduce) offset.setValue(0)
-    else
-      run.push(
-        drawer
-          ? drawerSpring(offset, destination, 0, native)
-          : Animated.timing(offset, {
-              toValue: destination,
-              duration: travelDuration,
-              easing,
-              isInteraction: false,
-              useNativeDriver: native && nativeMotionDriver,
-            })
-      )
+      if (travel)
+        run.push(
+          Animated.timing(offset, {
+            toValue: visible ? 0 : 1,
+            duration: travel,
+            easing,
+            isInteraction: false,
+            useNativeDriver,
+          })
+        )
+      else offset.setValue(0)
+    }
     const transition = Animated.parallel(run)
     transition.start(({ finished }) => {
-      if (finished && !visible) finish.current()
+      if (finished && !visible) finish()
     })
     return () => transition.stop()
-  }, [visible, ready, kind, distance, reduce, opacity, offset, native])
-  return { opacity, offset, reduce }
+  }, [
+    visible,
+    ready,
+    drawer,
+    easing,
+    distance,
+    reduce,
+    opacity,
+    offset,
+    native,
+    fade,
+    travel,
+  ])
+  return { opacity, offset, reduce, scale }
 }
 
 export type DrawerStops = {
@@ -123,6 +190,10 @@ export function useDrawerDrag(
   const initialDrag = useRef(0)
   const dragging = useRef(false)
   const releaseVelocity = useRef(0)
+  useLayoutEffect(() => {
+    if (reduce && !dragging.current) drag.setValue(0)
+    return () => drag.stopAnimation()
+  }, [drag, reduce])
   const value = stops?.value
   function settleHeight(next: number, velocity: number) {
     if (reduce) height.setValue(next)

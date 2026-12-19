@@ -7,6 +7,7 @@ import type {
 } from "@jackkkonggg/vega-ui/avatar"
 import {
   Animated,
+  Easing,
   View,
   type ImageSourcePropType,
   type ViewStyle,
@@ -15,6 +16,7 @@ import {
 import { useRequired } from "./collection"
 import { Foreground, Text, usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
+import { useControlRadii } from "./radius"
 
 const sides: Record<AvatarSize, number> = { sm: 24, default: 32, lg: 40 }
 
@@ -27,7 +29,7 @@ type AvatarState = {
 const AvatarContext = createContext<AvatarState | null>(null)
 
 /**
- * A round frame that shows its image once it loads and its fallback until then, or when the image fails, as web's
+ * A frame that shows its image once it loads and its fallback until then, or when the image fails, as web's
  * Radix avatar does. The image's `alt` names the avatar for assistive technology.
  */
 export function Avatar({
@@ -40,6 +42,7 @@ export function Avatar({
   style?: ViewStyle
 }) {
   const p = usePalette()
+  const radii = useControlRadii()
   const side = typeof size === "number" ? size : sides[size]
   const [loaded, setLoaded] = useState(false)
   const [label, setLabel] = useState<string>()
@@ -55,7 +58,7 @@ export function Avatar({
           alignItems: "center",
           justifyContent: "center",
           backgroundColor: p.secondary,
-          borderRadius: side / 2,
+          borderRadius: radii.md,
           overflow: "hidden",
           ...style,
         }}
@@ -81,7 +84,7 @@ export function AvatarImage({
     setLabel(alt)
     return () => setLabel(undefined)
   }, [alt, setLabel])
-  const opacity = useMotionValue(Number(loaded), motion.snap)
+  const opacity = useMotionValue(Number(loaded), motion.snap, Easing.linear)
   const source = typeof src === "string" ? { uri: src } : src
   const identity = typeof source === "number" ? source : JSON.stringify(source)
   // A new image shows the fallback until it loads.

@@ -1,8 +1,9 @@
 import React, { useLayoutEffect, useState } from "react"
-import { Animated, I18nManager } from "react-native"
+import { Animated, Easing, I18nManager } from "react-native"
 
 import { hoverEvents } from "./focus"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
+import { keyboardInput } from "./motion-input"
 import { OverlayBackground } from "./overlay-background"
 
 type NavigationPanel = { width: number; content: React.ReactNode }
@@ -24,7 +25,7 @@ export function PanelMenuViewport({
   useLayoutEffect(() => {
     if (transition.from === transition.to) return
     const settle = () => setTransition({ from: index, to: index })
-    if (reduce) {
+    if (reduce || keyboardInput()) {
       settle()
       return
     }
@@ -106,7 +107,7 @@ function NavigationContent({
   const progress = useMotionValue(
     Number(active),
     motion.snap,
-    motion.ease,
+    Easing.linear,
     true,
     animate ? 0 : 1
   )

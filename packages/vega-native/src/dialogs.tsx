@@ -1,5 +1,4 @@
 import React, { createContext, use, useCallback, useRef } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import type { AlertDialogContentProps as AlertDialogContentContract } from "@jackkkonggg/vega-ui/alert-dialog"
 import type { DrawerSwipeDirection } from "@jackkkonggg/vega-ui/drawer"
 import {
@@ -35,6 +34,7 @@ import { Icon, Text, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { Overlay } from "./overlay"
 import type { DrawerStops } from "./overlay-motion"
+import { useControlRadii } from "./radius"
 
 /**
  * Dialog, Sheet, Drawer, Popover and AlertDialog as web's compound parts. One set of parts serves all five, as one
@@ -175,7 +175,8 @@ function OverlayContent({
   preferredWidth,
   panelStyle,
   drawerStops,
-}: ContentProps & { part: string }) {
+  frequency,
+}: ContentProps & { part: string; frequency?: "frequent" | "occasional" }) {
   const parts = useParts(part)
   const { kind, options, trigger } = parts
   const behaviour = overlayBehaviour(kind, options)
@@ -221,6 +222,7 @@ function OverlayContent({
       alignOffset={alignOffset}
       preferredWidth={preferredWidth ?? preferredWidths[kind]}
       placement={kind === "alert-dialog" ? "dialog" : kind}
+      frequency={frequency}
       side={drawerSide}
       panelStyle={panelStyle}
       drawerStops={drawerStops}
@@ -570,7 +572,9 @@ export function PopoverTrigger(props: TriggerProps) {
   return <OverlayTrigger {...props} part="PopoverTrigger" />
 }
 export function PopoverContent(
-  props: Omit<ContentProps, "showCloseButton" | "drawerStops">
+  props: Omit<ContentProps, "showCloseButton" | "drawerStops"> & {
+    frequency?: "frequent" | "occasional"
+  }
 ) {
   return <OverlayContent {...props} part="PopoverContent" />
 }
@@ -633,6 +637,7 @@ export function AlertDialogFooter({ children }: SlotProps) {
   )
 }
 export function AlertDialogMedia({ children }: SlotProps) {
+  const radii = useControlRadii()
   const p = usePalette()
   return (
     <View

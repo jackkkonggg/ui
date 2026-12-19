@@ -18,3 +18,10 @@ export {
 } from "./radius"
 export { Facts } from "./facts"
 export type { ButtonLabelSet } from "./button-label"
+export {
+  MorphIcon,
+  type MorphIconName,
+  type MorphIconProps,
+} from "./morph-icon"
+export { HeroControls, type HeroControlsProps } from "./hero-controls"
+export { PosterFrame } from "./poster-frame"

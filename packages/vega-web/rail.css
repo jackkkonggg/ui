@@ -51,11 +51,13 @@
 .vega-carousel-pager {
   display: flex;
   align-items: center;
-  gap: 0.25rem;
+  gap: 0;
 }
 .vega-carousel-dash {
   display: flex;
-  height: 1.75rem;
+  width: 24px;
+  height: 44px;
+  justify-content: center;
   align-items: center;
   padding: 0;
   border: 0;
@@ -66,14 +68,11 @@
 .vega-carousel-dash > span {
   height: 0.125rem;
   width: 0.875rem;
-  border-radius: var(--vega-radius-sm);
   background-color: color-mix(
     in oklab,
     var(--color-foreground) 25%,
     transparent
   );
-  transition: background-color var(--duration-press, 150ms)
-    var(--ease-out, ease-out);
 }
 .vega-carousel-dash:focus-visible > span {
   outline: 2px solid color-mix(in oklab, var(--color-ring) 50%, transparent);
@@ -86,12 +85,129 @@
     transparent
   );
 }
-.vega-carousel-dash:hover > span {
-  background-color: color-mix(
-    in oklab,
-    var(--color-foreground) 95%,
-    transparent
-  );
+[data-poster] {
+  position: relative;
+  display: block;
+  overflow: clip;
+  border-radius: var(--vega-radius-artwork);
+}
+[data-poster]::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+}
+[data-poster]:is(:active, :focus-visible)::after {
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 85%);
+}
+
+/* The host owns the slides and their content. Only the art crossfades. */
+.vega-hero {
+  position: relative;
+  isolation: isolate;
+  container: vega-art / inline-size;
+}
+.vega-hero-art,
+.vega-hero-art::after {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.vega-hero-art {
+  overflow: clip;
+  z-index: -1;
+}
+.vega-hero-art > img {
+  position: absolute;
+  inset-block-start: 0;
+  inset-inline-end: -2%;
+  width: 83%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 55% 38%;
+  opacity: 0;
+}
+.vega-hero-art > img[aria-current="true"] {
+  opacity: 1;
+}
+.vega-hero-art::after {
+  content: "";
+  --hero-direction: 90deg;
+  background:
+    linear-gradient(
+      0deg,
+      var(--background),
+      color-mix(in srgb, var(--background) 76%, transparent) 16%,
+      transparent 53%
+    ),
+    linear-gradient(
+      var(--hero-direction),
+      var(--background),
+      color-mix(in srgb, var(--background) 99%, transparent) 21%,
+      color-mix(in srgb, var(--background) 81%, transparent) 34%,
+      color-mix(in srgb, var(--background) 56%, transparent) 48%,
+      transparent 71%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--background) 84%, transparent),
+      transparent 29%
+    );
+}
+.vega-hero-art:dir(rtl)::after {
+  --hero-direction: 270deg;
+}
+.vega-hero-title img {
+  width: clamp(214px, 39.5cqw, 404px);
+  max-height: 95px;
+  object-fit: contain;
+  object-position: left bottom;
+}
+.vega-hero-facts {
+  margin-block-start: clamp(15px, 3cqw, 26px);
+  color: color-mix(in srgb, var(--foreground) 88%, var(--background));
+}
+.vega-hero-synopsis {
+  max-width: min(48cqw, 425px);
+  min-height: 3lh;
+  margin-block: 11px 21px;
+  color: color-mix(in srgb, var(--foreground) 91%, var(--background));
+  text-wrap: pretty;
+}
+@container vega-art (width < 462px) {
+  .vega-hero-art > img {
+    width: 100%;
+    height: 72%;
+    inset-inline-end: 0;
+    object-position: 50% 34%;
+  }
+  .vega-hero-art::after {
+    background:
+      linear-gradient(
+        0deg,
+        var(--background) 28%,
+        color-mix(in srgb, var(--background) 75%, transparent) 44%,
+        transparent 69%
+      ),
+      linear-gradient(
+        var(--hero-direction),
+        color-mix(in srgb, var(--background) 35%, transparent),
+        transparent 60%
+      ),
+      linear-gradient(
+        180deg,
+        color-mix(in srgb, var(--background) 90%, transparent),
+        transparent 32%
+      );
+  }
+  .vega-hero-title img {
+    width: clamp(206px, 63cqw, 265px);
+  }
+  .vega-hero-synopsis {
+    max-width: 100%;
+  }
 }
 
 /* Timed hero controls share the action row. Manual rails keep the pager above. */
@@ -107,16 +223,26 @@
 .vega-hero-actions [data-hero-compact] {
   display: none;
 }
+.vega-hero-actions [data-hero-action] {
+  background-clip: border-box;
+}
+.vega-hero-actions [data-slot="split-button-trigger"] {
+  margin-inline-start: 0;
+}
+.vega-hero-actions [data-hero-action="trigger"] {
+  border-inline-start-color: color-mix(in srgb, currentColor 25%, transparent);
+}
 .vega-hero-controls {
   --hero-dot: 6px;
-  --hero-slot: 18px;
+  --hero-slot: 24px;
   --hero-extra: 30px;
-  --hero-size: 42px;
+  --hero-size: 44px;
   --hero-snap: var(--vega-motion-snap, 150ms);
   --hero-ease: var(--vega-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   display: flex;
   align-items: center;
-  flex: none;
+  flex: 0 1 auto;
+  min-width: 0;
   max-width: 100%;
   margin-inline-start: auto;
   color: var(--foreground);
@@ -127,8 +253,13 @@
   /* Reserve exactly one expanded track, including during rapid reversals. */
   width: calc(var(--hero-count) * var(--hero-slot) + var(--hero-extra));
   margin-inline: 10px 2px;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
   overflow-x: auto;
   scrollbar-width: none;
+}
+.vega-hero-steps[data-overflow] {
+  touch-action: auto;
 }
 .vega-hero-step,
 .vega-hero-toggle {
@@ -175,18 +306,17 @@
   flex: none;
   opacity: 0.9;
 }
-.vega-hero-toggle svg {
-  grid-area: 1 / 1;
-}
-.vega-hero-toggle svg:last-child {
-  translate: 1px 0;
-}
-.vega-hero-toggle[data-playing="true"] svg:last-child,
-.vega-hero-toggle[data-playing="false"] svg:first-child {
-  opacity: 0;
-  scale: 0.82;
-}
-@media (hover: hover) {
+@media (hover: hover) and (pointer: fine) {
+  [data-poster]:hover::after {
+    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 85%);
+  }
+  .vega-carousel-dash:hover > span {
+    background-color: color-mix(
+      in oklab,
+      var(--color-foreground) 95%,
+      transparent
+    );
+  }
   .vega-hero-step:not([aria-current]):hover .vega-hero-mark {
     background: currentColor;
   }
@@ -198,23 +328,43 @@
   opacity: 0.7;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vega-hero-step {
+  .vega-hero:not(:has(:focus-visible)) .vega-hero-art > img {
+    transition: opacity var(--vega-motion-gentle, 500ms) linear;
+  }
+  .vega-carousel-dash:not(:focus-visible) > span {
+    transition: background-color var(--vega-motion-snap, 150ms)
+      var(--vega-motion-ease, ease-out);
+  }
+  [data-poster]:not(:focus-visible)::after {
+    transition: box-shadow var(--vega-motion-snap, 150ms)
+      var(--vega-motion-ease, ease-out);
+  }
+  .vega-hero-steps:not(:has(:focus-visible)) .vega-hero-step {
     transition: flex-basis var(--vega-motion-ui, 300ms) var(--hero-ease);
   }
   .vega-hero-mark {
     transition: background-color var(--hero-snap) var(--hero-ease);
   }
-  .vega-hero-toggle,
-  .vega-hero-toggle svg {
-    transition:
-      opacity var(--hero-snap) linear,
-      scale var(--hero-snap) var(--hero-ease);
+  .vega-hero-toggle:not(:focus-visible) {
+    transition: opacity var(--hero-snap) linear;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .vega-hero-step[aria-current] .vega-hero-mark {
+    background: currentColor;
+  }
+  .vega-hero-fill {
+    visibility: hidden;
   }
 }
 @media (pointer: coarse) {
+  .vega-carousel-dash {
+    width: 44px;
+  }
+}
+@container vega-hero (max-width: 620px) {
   .vega-hero-controls {
-    --hero-slot: 24px;
-    --hero-size: 44px;
+    --hero-slot: 18px;
   }
 }
 @container vega-hero (max-width: 560px) {
@@ -229,10 +379,11 @@
 }
 @container vega-hero (width < 480px) {
   [data-hero-action="secondary"] {
-    width: 40px;
+    width: 44px;
     padding-inline: 0;
   }
-  [data-hero-action="secondary"] [data-hero-label] {
+  [data-hero-action="secondary"] [data-hero-label],
+  [data-hero-action="secondary"] [data-action-label=""] > :last-child {
     display: none;
   }
   [data-hero-action="secondary"] [data-hero-compact] {
@@ -244,12 +395,11 @@
     padding-inline: 0.5rem;
   }
   [data-hero-action="trigger"] {
-    width: 32px;
+    width: 44px;
   }
   .vega-hero-controls {
-    --hero-slot: 16px;
+    --hero-slot: 14px;
     --hero-extra: 18px;
-    --hero-size: 40px;
   }
   .vega-hero-steps {
     margin-inline: 0;
@@ -257,7 +407,7 @@
 }
 @container vega-hero (width < 368px) {
   [data-hero-action="primary"] {
-    width: 40px;
+    width: 44px;
     padding-inline: 0;
   }
   [data-hero-action="primary"] [data-hero-label] {
@@ -266,7 +416,7 @@
 }
 @container vega-hero (max-width: 321px) {
   .vega-hero-controls {
-    --hero-slot: 15px;
-    --hero-extra: 14px;
+    --hero-slot: 12px;
+    --hero-extra: 12px;
   }
 }

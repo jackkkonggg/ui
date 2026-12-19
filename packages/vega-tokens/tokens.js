@@ -1,8 +1,51 @@
+export const motionCurve = {
+  "ease": [
+    0.22,
+    1,
+    0.36,
+    1
+  ],
+  "spring": [
+    0,
+    0.0514,
+    0.1636,
+    0.2949,
+    0.4234,
+    0.5388,
+    0.6372,
+    0.7183,
+    0.7836,
+    0.8352,
+    0.8754,
+    0.9064,
+    0.93,
+    0.9479,
+    0.9614,
+    0.9715,
+    0.979,
+    0.9846,
+    0.9887,
+    0.9918,
+    0.994,
+    0.9956,
+    0.9968,
+    0.9977,
+    0.9983,
+    0.9988,
+    0.9991,
+    1,
+    1,
+    1
+  ]
+}
+
 export const motionDuration = {
   "press": 70,
   "snap": 150,
   "release": 300,
-  "ui": 300
+  "ui": 300,
+  "gentle": 500,
+  "ambient": 800
 }
 
 export const colors = {
@@ -45,7 +88,7 @@ export const colors = {
     "foreground": "#f4f4f2",
     "card": "#131316",
     "card-foreground": "#f4f4f2",
-    "popover": "#1b1b20",
+    "popover": "#101012",
     "popover-foreground": "#f4f4f2",
     "primary": "#f4f4f2",
     "primary-foreground": "#0b0b0d",
@@ -353,4 +396,48 @@ export const typography = {
     "textTransform": "none",
     "figures": "tabular"
   }
+}
+
+function check(t, plus) {
+    const x = 12 - 2.75 * t;
+    const y = 12 + 6.25 * t;
+    const stem = Math.max(0, 1 - t / 0.6) * 8;
+    return `M${4 - 0.5 * t} ${12 + 0.5 * t}L${x} ${y}` + (plus ? `L${12 + 8.5 * t} ${4 + 2.5 * t}` + (stem ? `M${x} ${y}h${stem}M${x} ${y}v${stem}` : "") : `L${20 + 0.5 * t} ${12 - 5.5 * t}`);
+}
+export const morphPaths = {
+    "plus-check": (t)=>check(t, true),
+    "plus-minus": (t)=>"M4 12H20" + (t < 1 ? `M12 ${4 + 8 * t}V${20 - 8 * t}` : ""),
+    "minus-check": (t)=>check(t, false),
+    "play-pause": (t)=>{
+        const left = 12.1 - 2.1 * t;
+        const right = 11.9 + 2.1 * t;
+        const tip = 21 - 2 * t;
+        const inset = 4 * (1 - t);
+        return `M5 3L${left} ${3 + inset}V${21 - inset}L5 21Z` + `M${right} ${3 + inset}L${tip} ${12 - 9 * t}V${12 + 9 * t}L${right} ${21 - inset}Z`;
+    },
+    chevron: (t)=>{
+        const edge = 8 + 8 * t;
+        return `M4.5 ${edge}L12 ${15.5 - 7 * t}L19.5 ${edge}`;
+    },
+    "search-close": (t)=>{
+        const radius = 7.5 + (7 * Math.SQRT2 - 7.5) * t;
+        const width = radius * (1 - t);
+        const center = 10.5 + 1.5 * t;
+        const handle = 15.8 - 10.8 * t;
+        const r = radius / Math.SQRT2;
+        return `M${center + r} ${center - r}` + (width ? `a${radius} ${width} -45 1 0 ${-2 * r} ${2 * r}a${radius} ${width} -45 1 0 ${2 * r} ${-2 * r}` : `l${-2 * r} ${2 * r}`) + `M${handle} ${handle}L${21 - 2 * t} ${21 - 2 * t}`;
+    }
+};
+export function morphPaint(name, color) {
+    return {
+        fill: name === "play-pause" ? color : "none",
+        stroke: color,
+        strokeWidth: name === "play-pause" ? 1 : name === "search-close" ? 1.85 : 2.4
+    };
+}
+export function morphProgress(from, target, elapsed, snap) {
+    const duration = snap * Math.abs(target - from);
+    if (!(duration > 0) || elapsed >= duration) return target;
+    const t = Math.max(0, elapsed / duration);
+    return from + (target - from) * (1 - (1 - t) ** 3);
 }

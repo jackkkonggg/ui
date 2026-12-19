@@ -5,6 +5,7 @@ import { XIcon } from "@phosphor-icons/react/ssr"
 import * as DialogPrimitive from "@ui-sdk/react/dialog"
 import { cn } from "cn"
 
+import { overlayClasses } from "@/registry/bases/ui-sdk/lib/overlay-classes"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 
 function Dialog({
@@ -32,10 +33,12 @@ function DialogOverlay({
   return (
     <DialogPrimitive.DialogBackdrop
       data-vega-motion="backdrop"
-      className={cn(
-        "cn-dialog-overlay fixed inset-0 data-closed:fill-mode-forwards",
-        className
-      )}
+      className={(state) =>
+        cn(
+          "cn-dialog-overlay fixed inset-0 data-closed:fill-mode-forwards",
+          overlayClasses(state, className)
+        )
+      }
       {...props}
     />
   )
@@ -58,10 +61,12 @@ function DialogContent({
       <DialogOverlay />
       <DialogPrimitive.DialogContent
         data-vega-motion="dialog"
-        className={cn(
-          "cn-dialog-content fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
-          className
-        )}
+        className={(state) =>
+          cn(
+            "cn-dialog-content fixed top-1/2 left-1/2 w-full -translate-x-1/2 -translate-y-1/2 outline-none data-closed:fill-mode-forwards",
+            overlayClasses(state, className)
+          )
+        }
         {...props}
       >
         {children}

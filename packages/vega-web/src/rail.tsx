@@ -9,6 +9,9 @@ import {
   type ReactNode,
 } from "react"
 
+import { isPagingKey } from "./carousel-keyboard.js"
+import { carouselKey } from "./carousel-model.js"
+
 export type RailProps<Item> = {
   items: readonly Item[]
   rows: 1 | 2 | "responsive"
@@ -71,8 +74,9 @@ export function Rail<Item>({
             aria-label={pageLabel(index + 1)}
             aria-current={index === page ? "true" : undefined}
             data-hide-from={dash.hideFrom}
-            onClick={() => {
-              if (track.current) goToPage(track.current, index)
+            onClick={(event) => {
+              if (track.current)
+                goToPage(track.current, index, event.detail === 0)
             }}
             className="vega-carousel-dash"
           >
@@ -183,42 +187,32 @@ function itemOffset(track: HTMLElement, index: number) {
 function goToPage(
   node: HTMLElement,
   next: number,
+  instant: boolean,
   geometry = measurePageGeometry(node)
 ) {
   if (!geometry?.pages) return
   const page = Math.max(0, Math.min(geometry.pages - 1, next))
   node.scrollBy({
     left: itemOffset(node, page * geometry.pageSize) - node.scrollLeft,
-    behavior: "smooth",
+    behavior:
+      instant || window.matchMedia("(prefers-reduced-motion: reduce)").matches
+        ? "instant"
+        : "smooth",
   })
 }
 
 function pageByKeyboard(event: KeyboardEvent<HTMLDivElement>) {
-  if (event.target !== event.currentTarget) return
+  if (event.target !== event.currentTarget || !isPagingKey(event)) return
   const node = event.currentTarget
   const geometry = measurePageGeometry(node)
   if (!geometry) return
   const page = pageAtOffset(node.scrollLeft, geometry)
-  const forward = geometry.rtl ? -1 : 1
-  let next: number
-  switch (event.key) {
-    case "ArrowRight":
-      next = page + forward
-      break
-    case "ArrowLeft":
-      next = page - forward
-      break
-    case "Home":
-      next = 0
-      break
-    case "End":
-      next = geometry.pages - 1
-      break
-    default:
-      return
-  }
+  const next = carouselKey(page + 1, event.key, {
+    count: geometry.pages,
+    direction: geometry.rtl ? "rtl" : "ltr",
+  })
   event.preventDefault()
-  goToPage(node, next, geometry)
+  if (next !== undefined) goToPage(node, next - 1, true, geometry)
 }
 
 /** Read layout on resize and item changes. Scrolling only reads the current offset. */

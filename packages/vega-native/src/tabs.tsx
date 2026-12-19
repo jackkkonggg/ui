@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react"
-import { colors, motionDuration } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import {
   rovingFocusForKey,
   rovingKeysFor,
@@ -41,6 +41,7 @@ import { focusControl } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
 import { keyboardProps, pressFocuses, rovingTabStop } from "./keys"
 import { motion, useReducedMotion } from "./motion"
+import { keyboardInput } from "./motion-input"
 import { useControlRadii } from "./radius"
 
 type TabsState = {
@@ -234,7 +235,10 @@ export function TabsList({
     const end = visible.x + visible.width + 6
     const x = Math.min(visible.x, Math.max(scrollX.current, end - visibleWidth))
     if (x !== scrollX.current)
-      strip.current.scrollTo({ x, animated: !reducedMotion })
+      strip.current.scrollTo({
+        x,
+        animated: !reducedMotion && !keyboardInput(),
+      })
   }, [visible, visibleWidth, reducedMotion])
 
   const tablist = (
@@ -377,7 +381,6 @@ export function TabsContent({ value, children }: TabsContentProps) {
   )
 }
 
-const tabEasing = motion.ease
 function TabIndicator({
   value,
   frame,
@@ -409,7 +412,7 @@ function TabIndicator({
   useLayoutEffect(() => {
     const selectionChanged = previous.current !== value
     previous.current = value
-    if (reduceMotion || !selectionChanged) {
+    if (reduceMotion || !selectionChanged || keyboardInput()) {
       offset.setValue(targetOffset)
       length.setValue(targetLength)
       return
@@ -417,14 +420,14 @@ function TabIndicator({
     const animation = Animated.parallel([
       Animated.timing(offset, {
         toValue: targetOffset,
-        duration: motionDuration.ui,
-        easing: tabEasing,
+        duration: motion.ui,
+        easing: motion.ease,
         useNativeDriver: false,
       }),
       Animated.timing(length, {
         toValue: targetLength,
-        duration: motionDuration.snap,
-        easing: tabEasing,
+        duration: motion.snap,
+        easing: motion.ease,
         useNativeDriver: false,
       }),
     ])

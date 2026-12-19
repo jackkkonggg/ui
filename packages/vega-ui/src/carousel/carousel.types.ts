@@ -28,3 +28,22 @@ export type CarouselContentProps = { children?: React.ReactNode }
 export type CarouselItemProps = { children?: React.ReactNode }
 export type CarouselPreviousProps = { "aria-label"?: string }
 export type CarouselNextProps = { "aria-label"?: string }
+
+export type HeroControlsProps = {
+  slides: readonly { key: string; title: string }[]
+  /** Omit unavailable slides without renumbering the host's indices. */
+  skipped?: ReadonlySet<string>
+  /** Original zero-based slide index, including skipped slides. */
+  active: number
+  /** The user's autoplay preference, shared with the playback menu. */
+  playing: boolean
+  /** Temporarily stop the clock while the hero is hidden, occupied or loading. */
+  running: boolean
+  intervalMs?: number
+  onSelect: (index: number) => void
+  onTogglePlaying: () => void
+  onElapsed: () => void
+  label?: string
+  playLabel?: string
+  pauseLabel?: string
+}

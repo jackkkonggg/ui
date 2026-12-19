@@ -1,6 +1,5 @@
 import React from "react"
-import { Text, usePalette } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { Text, useControlRadii, usePalette } from "@jackkkonggg/vega-native"
 import { useWindowDimensions, View } from "react-native"
 
 import { Anchor } from "../article-index"
@@ -46,6 +45,8 @@ function NativeExample({ name }: { name: string }) {
   return Example ? <Example /> : null
 }
 const nativeProse: Record<string, string> = {
+  "carousel-plugin":
+    "HeroControls shares the current slide and autoplay preference with the carousel. Set running to false while the artwork is hidden or busy. With Reduce Motion on, playback starts paused.",
   "carousel-spacing": "Set the `gap` prop to adjust the space between slides.",
   "button-with-icon": "Pass an icon at the start or end of a button label.",
   "button-rounded": "A large border radius rounds the ends of the button.",
@@ -98,6 +99,7 @@ export function NativeExamples({
   slug: string
   open?: (page: Page) => void
 }) {
+  const radii = useControlRadii()
   const p = usePalette(),
     { width } = useWindowDimensions()
   return (

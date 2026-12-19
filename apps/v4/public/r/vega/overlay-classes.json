@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "overlay-classes",
+  "dependencies": [
+    "@ui-sdk/core@0.1.0-beta.24"
+  ],
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "lib/overlay-classes.ts",
+      "content": "import { sourceOf } from \"@ui-sdk/core\"\n\n// Read the input source when the primitive renders, including on close.\nexport function overlayClasses<State>(\n  state: State,\n  className?: string | ((state: State) => string | undefined)\n) {\n  return [\n    sourceOf() === \"keyboard\" && \"vega-instant\",\n    typeof className === \"function\" ? className(state) : className,\n  ]\n}\n",
+      "type": "registry:lib",
+      "target": "@lib/overlay-classes.ts"
+    }
+  ],
+  "type": "registry:lib"
+}

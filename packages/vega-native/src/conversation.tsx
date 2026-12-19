@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import { Platform, View } from "react-native"
 
 import { Action } from "./action"
@@ -12,7 +12,9 @@ import {
 import { Badge, Card, Separator, Spinner } from "./display"
 import { Icon, Text, textHeightRounding, usePalette } from "./foundations"
 import { Item, ItemContent, ItemDescription, ItemTitle } from "./item"
+import { MorphIcon } from "./morph-icon"
 import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
+import { useControlRadii } from "./radius"
 import { ShimmerText } from "./shimmer-text"
 
 export function Attachment({
@@ -32,6 +34,7 @@ export function Attachment({
   onOpen?: () => void
   onRemove?: () => void
 }) {
+  const radii = useControlRadii()
   const palette = usePalette()
   if (preview || icon || uploading) {
     const content = (
@@ -182,6 +185,7 @@ export function Bubble({
   outgoing?: boolean
   variant?: BubbleVariant
 }) {
+  const radii = useControlRadii()
   const [lines, setLines] = useState(1)
   const lineHeight = 22.75
   const p = usePalette(),
@@ -441,9 +445,12 @@ export function Trace({
           <Text accessible={false} type="label" style={{ flex: 1 }}>
             {title}
           </Text>
-          <DisclosureCaret open={open}>
-            <Icon name="caret-down" color={p["muted-foreground"]} size={16} />
-          </DisclosureCaret>
+          <MorphIcon
+            name="chevron"
+            active={open}
+            color={p["muted-foreground"]}
+            size={16}
+          />
         </CollapsibleTrigger>
         <CollapsibleContent>
           <View style={{ paddingBottom: 16 }}>{children}</View>

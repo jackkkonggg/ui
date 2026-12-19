@@ -89,33 +89,35 @@ function buttonContent({ labelSet, children, size }: ButtonContentProps) {
     size === "xs" || size === "icon-xs"
       ? "size-3"
       : "size-[var(--button-label-icon-size,1rem)]"
-  const row = "col-start-1 row-start-1 inline-flex items-center gap-[inherit]"
+  const choices = new Set(labels)
+  if (typeof value === "string") choices.add(value)
   return (
     <>
       <span
         data-action-label=""
         data-icon={icon ? "inline-start" : undefined}
-        className="inline-grid justify-items-center gap-[inherit]"
+        className="inline-flex items-center justify-center gap-[inherit]"
       >
-        <span className={row}>
-          {icon && (
-            <span className={cn("inline-grid place-items-center", iconSize)}>
-              {icon}
-            </span>
+        {icon && (
+          <span className={cn("inline-grid place-items-center", iconSize)}>
+            {icon}
+          </span>
+        )}
+        <span className="inline-grid justify-items-center">
+          {typeof value !== "string" && (
+            <span className="col-start-1 row-start-1">{value}</span>
           )}
-          {value}
-        </span>
-        {Array.from(new Set(labels)).map((label) =>
-          label === value ? null : (
+          {Array.from(choices, (label) => (
             <span
               key={label}
-              data-label={label}
-              className={cn(row, "invisible after:content-[attr(data-label)]")}
+              data-label={label === value ? undefined : label}
+              aria-hidden={label !== value || undefined}
+              className="vega-action-text col-start-1 row-start-1 aria-hidden:opacity-0 aria-hidden:after:content-[attr(data-label)]"
             >
-              {icon && <span className={iconSize} />}
+              {label === value ? label : null}
             </span>
-          )
-        )}
+          ))}
+        </span>
       </span>
       {children}
     </>

@@ -1,5 +1,5 @@
 import React, { createContext, use, useId, useRef, useState } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import {
   commandKey,
   commandKeys,
@@ -41,6 +41,7 @@ import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 import { keyboardProps } from "./keys"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
+import { useControlRadii } from "./radius"
 
 /** Keywords join into one string, so an entry stays plain data the collection can compare. */
 type CommandEntry = {
@@ -85,6 +86,7 @@ export function Command({
   style,
   testID,
 }: CommandRootProps & { style?: ViewStyle; testID?: string }) {
+  const radii = useControlRadii()
   const p = usePalette()
   const [query, setQuery] = useState("")
   const [chosen, highlight] = useControllableState<string | null>(
@@ -399,6 +401,7 @@ export function CommandDialog({
   return (
     <Overlay
       returnFocus={returnFocus}
+      frequency="frequent"
       trapFocus
       preferredWidth={width}
       onDismiss={() => setOpen(false)}

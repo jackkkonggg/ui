@@ -148,7 +148,7 @@ export function Controls() {
         rows={2}
         items={Array.from({ length: 12 }, (_, i) => String(i))}
         itemKey={(item) => item}
-        renderItem={(item) => <div>{item}</div>}
+        renderItem={(item) => <button data-poster>{item}</button>}
         dashes={[{}, {}]}
         pageLabel={(page) => "Page " + page}
         renderHeader={(pager) => pager}

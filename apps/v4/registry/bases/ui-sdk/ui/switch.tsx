@@ -15,7 +15,7 @@ function Switch({
     <SwitchPrimitive
       data-size={size}
       className={cn(
-        "cn-switch vega-tint peer group/switch relative inline-flex items-center p-0 outline-none after:absolute after:-inset-x-3 after:-inset-y-2 data-disabled:cursor-not-allowed data-disabled:opacity-50",
+        "cn-switch vega-tint peer group/switch relative inline-flex items-center p-0 outline-none after:absolute after:-inset-1 data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
       {...props}

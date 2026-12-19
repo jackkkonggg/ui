@@ -10,6 +10,8 @@ import {
 } from "@ui-sdk/react/popover"
 import { cn } from "cn"
 
+import { overlayClasses } from "@/registry/bases/ui-sdk/lib/overlay-classes"
+
 function Popover({ ...props }: React.ComponentProps<typeof PopoverPrimitive>) {
   return <PopoverPrimitive {...props} />
 }
@@ -26,19 +28,25 @@ function PopoverContent({
   alignOffset = 0,
   side = "bottom",
   sideOffset = 4,
+  frequency = "occasional",
   ...props
-}: React.ComponentProps<typeof PopoverContentPrimitive>) {
+}: React.ComponentProps<typeof PopoverContentPrimitive> & {
+  frequency?: "frequent" | "occasional"
+}) {
   return (
     <PopoverContentPrimitive
       data-vega-motion="popup"
+      data-vega-frequency={frequency}
       align={align}
       alignOffset={alignOffset}
       side={side}
       sideOffset={sideOffset}
-      className={cn(
-        "cn-popover-content max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) overflow-auto outline-hidden data-starting-style:opacity-0 data-closed:fill-mode-forwards",
-        className
-      )}
+      className={(state) =>
+        cn(
+          "cn-popover-content max-h-(--available-height) w-72 max-w-(--available-width) origin-(--transform-origin) overflow-auto outline-hidden data-starting-style:opacity-0 data-closed:fill-mode-forwards",
+          overlayClasses(state, className)
+        )
+      }
       {...props}
     />
   )

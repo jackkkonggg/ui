@@ -309,10 +309,6 @@ export function Spinner({
     </Animated.View>
   )
 }
-const pulseEase = Easing.bezier(0.4, 0, 0.6, 1)
-function pulse(t: number) {
-  return t < 0.5 ? pulseEase(t * 2) / 2 : 0.5 + pulseEase(t * 2 - 1) / 2
-}
 export function Skeleton({
   width = "100%",
   height = 16,
@@ -324,19 +320,14 @@ export function Skeleton({
 }) {
   const p = usePalette()
   const radii = useControlRadii()
-  const phase = useMotionLoop(2000, pulse)
   return (
-    <Animated.View
+    <View
       accessible={false}
       style={{
-        opacity: phase.interpolate({
-          inputRange: [0, 0.5, 1],
-          outputRange: [1, 0.5, 1],
-        }),
         width,
         height,
-        borderRadius: round ? height / 2 : radii.sm,
-        backgroundColor: p.muted,
+        borderRadius: round ? height / 2 : radii.md,
+        backgroundColor: p.foreground + "26",
       }}
     />
   )

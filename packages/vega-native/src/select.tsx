@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import { typeaheadActive, type TypeaheadState } from "@jackkkonggg/vega-ui/menu"
 import {
   selectListKey,
@@ -51,9 +51,12 @@ import {
 import { Icon, Text, textOf, usePalette } from "./foundations"
 import { useHoverIntent } from "./hover-intent"
 import { keyboardProps, keysPress } from "./keys"
-import { ChoiceMark, DisclosureCaret } from "./motion-parts"
+import { MorphIcon } from "./morph-icon"
+import { recordPress } from "./motion-input"
+import { ChoiceMark } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
+import { useControlRadii } from "./radius"
 
 /** Printable keys the trigger and list claim for typeahead on macOS. */
 const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
@@ -179,6 +182,7 @@ export function SelectTrigger({
   "aria-invalid"?: boolean
   style?: ViewStyle
 }) {
+  const radii = useControlRadii()
   const select = useSelect("SelectTrigger")
   const palette = usePalette()
   const [focused, setFocused] = useState(false)
@@ -220,7 +224,8 @@ export function SelectTrigger({
       disabled={inactive}
       onHoverIn={() => setHovered(true)}
       onHoverOut={() => setHovered(false)}
-      onPress={() => {
+      onPress={(event) => {
+        recordPress(event)
         // Space reaches the trigger as a press. While a typeahead query is running it extends the query instead
         // of opening, as on web. A click in that half second does the same; there is no way to tell them apart.
         if (
@@ -254,6 +259,7 @@ export function SelectTrigger({
       )}
       style={({ pressed }) => [
         styles.trigger,
+        { borderRadius: radii.md },
         macCursor(inactive ? "default" : "pointer"),
         compact && {
           minHeight: Platform.OS === "macos" ? 26 : 38,
@@ -282,9 +288,12 @@ export function SelectTrigger({
       ]}
     >
       <TriggerSize value={size}>{children}</TriggerSize>
-      <DisclosureCaret open={select.open}>
-        <Icon name="caret-down" color={palette["muted-foreground"]} size={16} />
-      </DisclosureCaret>
+      <MorphIcon
+        name="chevron"
+        active={select.open}
+        color={palette["muted-foreground"]}
+        size={16}
+      />
     </Pressable>
   )
 }
@@ -469,6 +478,7 @@ export function SelectItem({
   label,
   children,
 }: SelectItemProps) {
+  const radii = useControlRadii()
   const select = useSelect("SelectItem")
   const presenting = use(Presenting)
   const text = label ?? textOf(children) ?? value
@@ -499,9 +509,13 @@ export function SelectItem({
         if (list.hovered === value) list.setHovered(undefined)
       }}
       onFocus={() => list.focus(value)}
-      onPress={() => select.choose(value)}
+      onPress={(event) => {
+        recordPress(event)
+        select.choose(value)
+      }}
       style={({ pressed }) => [
         styles.option,
+        { borderRadius: radii.sm },
         macCursor(disabled ? "default" : "pointer"),
         {
           opacity: disabled ? 0.5 : 1,
@@ -573,7 +587,6 @@ const styles = StyleSheet.create({
     paddingVertical: 7,
     minHeight: 38,
     borderWidth: 1,
-    borderRadius: radii.md,
   },
   options: { padding: 4, gap: 4, flexShrink: 1 },
   list: { flexGrow: 0, flexShrink: 1 },
@@ -583,7 +596,6 @@ const styles = StyleSheet.create({
     gap: 10,
     alignItems: "center",
     minHeight: Platform.OS === "macos" ? 32 : 44,
-    borderRadius: radii.sm,
     borderWidth: 1,
     borderColor: "transparent",
     paddingVertical: 6,

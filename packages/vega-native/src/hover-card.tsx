@@ -1,5 +1,4 @@
 import React, { createContext, use, useEffect, useRef } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   closeDelay as modelCloseDelay,
   openDelay as modelOpenDelay,
@@ -14,6 +13,7 @@ import { hoverEvents } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { Overlay } from "./overlay"
+import { useControlRadii } from "./radius"
 
 /**
  * Tooltip and HoverCard as web's compound parts. Both open on hover and on keyboard focus after the model's delays
@@ -170,6 +170,7 @@ function HoverContent({
   preferredWidth,
   children,
 }: HoverContentProps & { part: string }) {
+  const radii = useControlRadii()
   const state = useHover(part)
   const p = usePalette()
   const tooltip = state.kind === "tooltip"
@@ -180,6 +181,7 @@ function HoverContent({
       returnFocus={state.anchor}
       modal={false}
       staysAnchored
+      frequency={tooltip ? "hint" : "occasional"}
       preferredWidth={preferredWidth ?? (tooltip ? 112 : 256)}
       side={side ?? (tooltip ? "top" : "bottom")}
       align={align}

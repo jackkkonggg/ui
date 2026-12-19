@@ -1,29 +1,21 @@
 import React, { useState } from "react"
-import { Animated, View } from "react-native"
+import { Animated, Easing, View } from "react-native"
 
 import { motion, useMotionValue, useReducedMotion } from "./motion"
+import { keyboardInput } from "./motion-input"
 
 export function ChoiceMark({
   selected,
-  smallScale = 0.78,
   children,
 }: {
   selected: boolean
+  /** @deprecated Choice marks now fade in place. */
   smallScale?: number
   children: React.ReactNode
 }) {
-  const opacity = useMotionValue(Number(selected), motion.snap)
-  const scale = useMotionValue(
-    selected ? 1 : smallScale,
-    motion.release,
-    motion.spring
-  )
+  const opacity = useMotionValue(Number(selected), motion.snap, Easing.linear)
   return (
-    <Animated.View
-      accessible={false}
-      pointerEvents="none"
-      style={{ opacity, transform: [{ scale }] }}
-    >
+    <Animated.View accessible={false} pointerEvents="none" style={{ opacity }}>
       {children}
     </Animated.View>
   )
@@ -42,8 +34,8 @@ export function DisclosureCaret({
 }) {
   const angle = useMotionValue(
     open ? openAngle : closedAngle,
-    motion.release,
-    motion.spring
+    motion.snap,
+    motion.ease
   )
   return (
     <Animated.View
@@ -64,7 +56,37 @@ export function DisclosureCaret({
   )
 }
 
-// Measure unconstrained content once it opens. Remove its interactive subtree after collapse.
+/** Keep children available for measurement until the closing animation finishes. */
+export function usePanelPresence(
+  visible: boolean,
+  target: number,
+  duration: number
+) {
+  const reduced = useReducedMotion()
+  const [present, setPresent] = useState(visible)
+  const [value] = useState(() => new Animated.Value(target))
+  React.useLayoutEffect(() => {
+    if (reduced || keyboardInput()) {
+      value.setValue(target)
+      setPresent(visible)
+      return
+    }
+    if (visible) setPresent(true)
+    const run = Animated.timing(value, {
+      toValue: target,
+      duration,
+      easing: motion.ease,
+      useNativeDriver: false,
+      isInteraction: false,
+    })
+    run.start(({ finished }) => {
+      if (finished && !visible) setPresent(false)
+    })
+    return () => run.stop()
+  }, [visible, target, duration, reduced, value])
+  return { value, present: visible || present }
+}
+
 export function DisclosurePanel({
   open,
   children,
@@ -72,30 +94,13 @@ export function DisclosurePanel({
   open: boolean
   children: React.ReactNode
 }) {
-  const reduced = useReducedMotion()
   const [height, measure] = useState(0)
-  const [present, setPresent] = useState(open)
-  const [progress] = useState(() => new Animated.Value(Number(open)))
-  React.useLayoutEffect(() => {
-    if (open) setPresent(true)
-    if (reduced) {
-      progress.setValue(Number(open))
-      setPresent(open)
-      return
-    }
-    const run = Animated.timing(progress, {
-      toValue: Number(open),
-      duration: open ? motion.ui : motion.snap,
-      easing: motion.ease,
-      useNativeDriver: false,
-      isInteraction: false,
-    })
-    run.start(({ finished }) => {
-      if (finished && !open) setPresent(false)
-    })
-    return () => run.stop()
-  }, [open, reduced, progress])
-  if (!open && !present) return null
+  const { value: progress, present } = usePanelPresence(
+    open,
+    Number(open),
+    open ? motion.ui : motion.snap
+  )
+  if (!present) return null
   return (
     <Animated.View
       accessibilityElementsHidden={!open}

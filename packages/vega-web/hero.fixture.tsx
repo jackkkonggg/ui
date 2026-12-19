@@ -1,9 +1,10 @@
 import * as React from "react"
-import { Badge } from "@jackkkonggg/vega-web/badge"
 import { Button } from "@jackkkonggg/vega-web/button"
 import { SplitButton } from "@jackkkonggg/vega-web/button-group"
 import { CountBadge } from "@jackkkonggg/vega-web/count-badge"
+import { Facts } from "@jackkkonggg/vega-web/facts"
 import { HeroActions, HeroControls } from "@jackkkonggg/vega-web/hero-controls"
+import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
 import {
   Popover,
   PopoverContent,
@@ -15,11 +16,7 @@ import {
   ToggleGroup,
   ToggleGroupItem,
 } from "@jackkkonggg/vega-web/toggle-group"
-import { BookmarkSimpleIcon } from "@phosphor-icons/react/dist/ssr/BookmarkSimple"
-import { CaretDownIcon } from "@phosphor-icons/react/dist/ssr/CaretDown"
-import { CheckIcon } from "@phosphor-icons/react/dist/ssr/Check"
 import { PlayIcon } from "@phosphor-icons/react/dist/ssr/Play"
-import { PlusIcon } from "@phosphor-icons/react/dist/ssr/Plus"
 
 const featured = [
   "Oppenheimer",
@@ -52,12 +49,26 @@ export function Hero() {
   const [elapsed, setElapsed] = React.useState(0)
 
   return (
-    <section className="bg-background text-foreground px-4 py-8">
-      <header className="mb-4 flex items-center gap-2">
-        <h1 data-vega-type="page-title">{slides[active].title}</h1>
-        <Badge data-vega-type="tag">{quality[0]}</Badge>
-        <CountBadge>{saved ? 2 : 1}</CountBadge>
+    <section className="vega-hero bg-background text-foreground px-4 py-8">
+      <div className="vega-hero-art" aria-hidden="true" />
+      <header className="mb-8 flex items-center gap-2" data-vega-type="label">
+        Watchlist <CountBadge>{saved ? 2 : 1}</CountBadge>
       </header>
+      <h1 data-vega-type="page-title" className="vega-hero-title">
+        {slides[active].title}
+      </h1>
+      <Facts
+        className="vega-hero-facts"
+        items={[
+          <span data-vega-type="metadata">2022</span>,
+          <span data-vega-type="label">Thriller</span>,
+          <span data-vega-type="metadata">50 min</span>,
+        ]}
+      />
+      <p data-vega-type="body-sm" className="vega-hero-synopsis">
+        A team of office workers begins to question the divide between their
+        work and their personal lives.
+      </p>
       <HeroActions>
         <Popover open={open} onOpenChange={setOpen}>
           <SplitButton
@@ -65,18 +76,9 @@ export function Hero() {
             trigger={
               <PopoverTrigger
                 aria-label="Playback options"
-                render={
-                  <Button
-                    size="icon-lg"
-                    data-hero-action="trigger"
-                    className="bg-clip-border border-s-primary-foreground/25!"
-                  />
-                }
+                render={<Button size="icon-lg" data-hero-action="trigger" />}
               >
-                <CaretDownIcon
-                  aria-hidden="true"
-                  className={open ? "rotate-180" : undefined}
-                />
+                <MorphIcon name="chevron" active={open} />
               </PopoverTrigger>
             }
           >
@@ -141,16 +143,12 @@ export function Hero() {
           onClick={() => setSaved(!saved)}
           data-hero-action="secondary"
           className="px-4"
-        >
-          <BookmarkSimpleIcon
-            aria-hidden="true"
-            weight={saved ? "fill" : "regular"}
-            data-hero-compact=""
-          />
-          <span data-hero-label className="inline-flex items-center gap-2">
-            {saved ? <CheckIcon /> : <PlusIcon />} Watchlist
-          </span>
-        </Button>
+          labelSet={{
+            value: saved ? "In watchlist" : "Watchlist",
+            labels: ["Watchlist", "In watchlist"],
+            icon: <MorphIcon name="plus-check" active={saved} />,
+          }}
+        />
         <HeroControls
           slides={single ? [slides[active]] : slides}
           skipped={skip ? new Set(["Andor"]) : undefined}

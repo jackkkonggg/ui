@@ -1,11 +1,12 @@
 import React from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import { Animated, View } from "react-native"
 
 import { Action } from "./action"
 import { Icon, Text, textHeightRounding, usePalette } from "./foundations"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
+import { useControlRadii } from "./radius"
 
 const choiceLineHeight = 19.25
 const indicatorSize = 16
@@ -27,6 +28,7 @@ export function QuestionnaireChoice({
   invalid?: boolean
   onPress: () => void
 }) {
+  const radii = useControlRadii()
   const p = usePalette()
   // Preserve the two CSS line boxes when Fabric rounds each label up.
   const rounding = textHeightRounding(choiceLineHeight)
@@ -89,7 +91,7 @@ export function QuestionnaireChoice({
           justifyContent: "center",
         }}
       >
-        <ChoiceMark selected={checked} smallScale={0.72}>
+        <ChoiceMark selected={checked}>
           {multiple ? (
             <Icon name="check" color={p["primary-foreground"]} size={12} />
           ) : (

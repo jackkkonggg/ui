@@ -8,8 +8,7 @@ const controlRadii = {
 }
 export type RadiusPreset = keyof typeof controlRadii
 
-/** Existing native hosts use the token radii until they opt into another preset. */
-const Radius = createContext<RadiusPreset>("rounded")
+const Radius = createContext<RadiusPreset>("sharp")
 export const VegaRadiusProvider = Radius.Provider
 
 export function useControlRadii() {

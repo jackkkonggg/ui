@@ -39,6 +39,32 @@ copyFileSync(
   resolve(dist, "rail.css")
 )
 
+// Ship the shared carousel model as compiled JS so web consumers need no TS loader.
+const carousel = resolve(import.meta.dirname, "../vega-ui/src/carousel")
+for (const file of ["carousel.types.ts", "carousel-model.ts"]) {
+  copyFileSync(resolve(carousel, file), resolve(src, file))
+}
+copyFileSync(
+  resolve(import.meta.dirname, "src/carousel-keyboard.ts"),
+  resolve(src, "carousel-keyboard.ts")
+)
+
+function registrySource(name: string, kind: "ui" | "lib") {
+  const entry = resolve(catalog, "public/r/vega", name + ".json")
+  const { files } = JSON.parse(readFileSync(entry, "utf8"))
+  const expected = kind === "ui" ? `ui/${name}.tsx` : `lib/${name}.ts`
+  if (files.length !== 1 || files[0].path !== expected) {
+    throw new Error(`Expected only ${expected} in ${entry}`)
+  }
+  return String(files[0].content)
+    .replace('from "cn"', 'from "./layout-classes.js"')
+    .replaceAll(/"@\/lib\/([^"]+)"/g, '"./$1.js"')
+}
+
+for (const name of ["morph-paths", "overlay-classes"]) {
+  writeFileSync(resolve(src, name + ".ts"), registrySource(name, "lib"))
+}
+
 // Package the same resolved recipes the CLI installs. A component can import
 // another registry item only when the package also ships that item.
 for (const [key, target] of Object.entries(manifest.exports)) {
@@ -56,14 +82,7 @@ for (const [key, target] of Object.entries(manifest.exports)) {
     copyFileSync(composition, resolve(src, name + ".tsx"))
     continue
   }
-  const entry = resolve(catalog, "public/r/vega", name + ".json")
-  const { files } = JSON.parse(readFileSync(entry, "utf8"))
-  if (files.length !== 1 || files[0].path !== `ui/${name}.tsx`) {
-    throw new Error(`Expected a single UI component in ${entry}`)
-  }
-  // One Tailwind merger for the registry controls and the consuming application.
-  const content = String(files[0].content)
-    .replace('from "cn"', 'from "./layout-classes.js"')
+  const content = registrySource(name, "ui")
     .replace(
       /import \{ ([A-Za-z, ]+) \} from "@phosphor-icons\/react\/ssr"/,
       (_, names: string) =>
@@ -186,12 +205,18 @@ writeFileSync(
   ].join("\n\n")
 )
 
-for (const [filename, source] of [
-  ["motion", "motion-controls"],
-  ["typography", "typography"],
-]) {
-  copyFileSync(
-    resolve(catalog, `registry/styles/vega-${source}.css`),
-    resolve(dist, filename + ".css")
-  )
-}
+copyFileSync(
+  resolve(catalog, "registry/styles/vega-typography.css"),
+  resolve(dist, "typography.css")
+)
+writeFileSync(
+  resolve(dist, "motion.css"),
+  ["controls", "overlays", "feedback"]
+    .map((family) =>
+      readFileSync(
+        resolve(catalog, `registry/styles/vega-motion-${family}.css`),
+        "utf8"
+      )
+    )
+    .join("\n")
+)

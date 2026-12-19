@@ -6,7 +6,6 @@ import React, {
   useState,
   type ReactNode,
 } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   comboboxKey,
   comboboxKeys,
@@ -54,9 +53,11 @@ import {
 import { useHoverIntent } from "./hover-intent"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 import { keyboardProps } from "./keys"
-import { ChoiceMark, DisclosureCaret } from "./motion-parts"
+import { MorphIcon } from "./morph-icon"
+import { ChoiceMark } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
+import { useControlRadii } from "./radius"
 
 type Entry = { value: string; label: string; disabled: boolean }
 type ComboState = {
@@ -341,9 +342,7 @@ export function ComboboxInput({
                 justifyContent: "center",
               }}
             >
-              <DisclosureCaret open={combo.open}>
-                <Icon name="caret-down" size={14} />
-              </DisclosureCaret>
+              <MorphIcon name="chevron" active={combo.open} size={14} />
             </Action>
           </InputGroupAddon>
         )}
@@ -390,9 +389,12 @@ export function ComboboxTrigger({
     >
       {children}
       <View style={{ marginStart: "auto" }}>
-        <DisclosureCaret open={combo.open}>
-          <Icon name="caret-down" size={16} color={p["muted-foreground"]} />
-        </DisclosureCaret>
+        <MorphIcon
+          name="chevron"
+          active={combo.open}
+          size={16}
+          color={p["muted-foreground"]}
+        />
       </View>
     </Action>
   )
@@ -452,6 +454,7 @@ export function ComboboxChip({
   value: string
   children?: ReactNode
 }) {
+  const radii = useControlRadii()
   const combo = useCombo("ComboboxChip")
   const p = usePalette()
   const label = textOf(children) ?? combo.labelFor(value)

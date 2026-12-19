@@ -7,7 +7,7 @@ import React, {
   useState,
   type ReactNode,
 } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import {
   Animated,
   Platform,
@@ -30,6 +30,7 @@ import {
   usePalette,
 } from "./foundations"
 import { motion, useMotionValue } from "./motion"
+import { useControlRadii } from "./radius"
 
 type Align = "inline-start" | "inline-end" | "block-start" | "block-end"
 type GroupState = {
@@ -55,6 +56,7 @@ export function InputGroup({
   restingBorderColor?: string
   style?: ViewStyle
 }) {
+  const radii = useControlRadii()
   const p = usePalette()
   const [focused, setFocused] = useState(false)
   const tint = useMotionValue(Number(focused), motion.snap)

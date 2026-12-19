@@ -1,5 +1,4 @@
 import React, { createContext, use } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import type {
   ItemActionsProps,
   ItemContentProps,
@@ -14,6 +13,7 @@ import { View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import { Foreground, Text, usePalette } from "./foundations"
+import { useControlRadii } from "./radius"
 
 type ItemLook = { variant?: ItemVariant; size: ItemSize; pressable: boolean }
 const ItemContext = createContext<ItemLook>({
@@ -39,6 +39,7 @@ export function Item({
   style?: ViewStyle
   "aria-label"?: string
 }) {
+  const radii = useControlRadii()
   const p = usePalette()
   const padding = size === "default" ? 16 : size === "sm" ? 12 : 10
   const look: ViewStyle | undefined = variant && {
@@ -80,6 +81,7 @@ export function Item({
   )
 }
 export function ItemMedia({ variant = "default", children }: ItemMediaProps) {
+  const radii = useControlRadii()
   const p = usePalette()
   return (
     <View

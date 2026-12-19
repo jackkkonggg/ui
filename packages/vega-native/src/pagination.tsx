@@ -60,6 +60,7 @@ export function PaginationLink({
 }: PaginationLinkProps & Disabling) {
   return (
     <Button
+      pressFeedback={false}
       variant={isActive ? "outline" : "ghost"}
       disabled={disabled}
       style={{ minWidth: 38, paddingHorizontal: 4 }}
@@ -76,6 +77,7 @@ export function PaginationPrevious({
 }: PaginationPreviousProps & Disabling) {
   return use(Compact) ? (
     <Button
+      pressFeedback={false}
       variant="ghost"
       size="icon"
       aria-label="Previous"
@@ -85,7 +87,12 @@ export function PaginationPrevious({
       <Icon name="caret-left" />
     </Button>
   ) : (
-    <Button variant="ghost" disabled={disabled} onClick={onClick}>
+    <Button
+      pressFeedback={false}
+      variant="ghost"
+      disabled={disabled}
+      onClick={onClick}
+    >
       <Icon name="caret-left" />
       Previous
     </Button>
@@ -97,6 +104,7 @@ export function PaginationNext({
 }: PaginationNextProps & Disabling) {
   return use(Compact) ? (
     <Button
+      pressFeedback={false}
       variant="ghost"
       size="icon"
       aria-label="Next"
@@ -106,7 +114,12 @@ export function PaginationNext({
       <Icon name="caret-right" />
     </Button>
   ) : (
-    <Button variant="ghost" disabled={disabled} onClick={onClick}>
+    <Button
+      pressFeedback={false}
+      variant="ghost"
+      disabled={disabled}
+      onClick={onClick}
+    >
       Next
       <Icon name="caret-right" size={16} />
     </Button>

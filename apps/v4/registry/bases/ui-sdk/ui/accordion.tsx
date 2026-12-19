@@ -1,5 +1,6 @@
+"use client"
+
 import * as React from "react"
-import { CaretDownIcon } from "@phosphor-icons/react/ssr"
 import {
   AccordionHeader as AccordionHeaderPrimitive,
   AccordionItem as AccordionItemPrimitive,
@@ -8,6 +9,8 @@ import {
   AccordionTrigger as AccordionTriggerPrimitive,
 } from "@ui-sdk/react/accordion"
 import { cn } from "cn"
+
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 function Accordion({
   className,
@@ -51,12 +54,17 @@ function AccordionTrigger({
         )}
         {...props}
       >
-        {children}
-        <CaretDownIcon
-          data-slot="accordion-trigger-icon"
-          className="cn-accordion-trigger-icon vega-disclosure-caret pointer-events-none shrink-0"
-          aria-hidden="true"
-        />
+        {({ open }) => (
+          <>
+            {children}
+            <MorphIcon
+              name="chevron"
+              active={open}
+              data-slot="accordion-trigger-icon"
+              className="cn-accordion-trigger-icon pointer-events-none shrink-0"
+            />
+          </>
+        )}
       </AccordionTriggerPrimitive>
     </AccordionHeaderPrimitive>
   )
@@ -75,14 +83,16 @@ function AccordionContent({
       className="cn-accordion-content overflow-hidden"
       {...props}
     >
-      <div
-        className={cn(
-          "cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
-          className
-        )}
-      >
-        {children}
-      </div>
+      {(state) => (
+        <div
+          className={cn(
+            "cn-accordion-content-inner [&_a]:underline [&_a]:underline-offset-3 [&_a]:hover:text-foreground [&_p:not(:last-child)]:mb-4",
+            typeof className === "function" ? className(state) : className
+          )}
+        >
+          {children}
+        </div>
+      )}
     </AccordionPanelPrimitive>
   )
 }

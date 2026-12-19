@@ -3,6 +3,8 @@
   --vega-motion-snap: 150ms;
   --vega-motion-ui: 300ms;
   --vega-motion-release: 300ms;
+  --vega-motion-gentle: 500ms;
+  --vega-motion-ambient: 800ms;
   --vega-motion-ease: cubic-bezier(0.22, 1, 0.36, 1);
   /* Vega v1's productive snap spring, sampled over its 300ms release. */
   --vega-motion-spring: linear(0, 0.0514, 0.1636, 0.2949, 0.4234, 0.5388, 0.6372, 0.7183, 0.7836, 0.8352, 0.8754, 0.9064, 0.93, 0.9479, 0.9614, 0.9715, 0.979, 0.9846, 0.9887, 0.9918, 0.994, 0.9956, 0.9968, 0.9977, 0.9983, 0.9988, 0.9991, 1, 1, 1);
@@ -21,7 +23,7 @@
 .vega-press {
   transition-property: color, background-color, border-color, opacity;
   transition-duration: var(--vega-motion-snap);
-  transition-timing-function: var(--vega-motion-ease);
+  transition-timing-function: var(--vega-motion-ease), var(--vega-motion-ease), var(--vega-motion-ease), linear;
   transition-delay: 0s;
 }
 
@@ -32,17 +34,18 @@
     color var(--vega-motion-snap) var(--vega-motion-ease),
     background-color var(--vega-motion-snap) var(--vega-motion-ease),
     border-color var(--vega-motion-snap) var(--vega-motion-ease),
-    opacity var(--vega-motion-snap) var(--vega-motion-ease),
+    opacity var(--vega-motion-snap) linear,
     scale var(--vega-press-response) var(--vega-motion-spring),
-    filter 0s linear 300ms;
+    filter 0s linear var(--vega-motion-ui);
 }
 
 .vega-press[data-pending] {
-  transition-delay: 0s, 0s, 0s, 0s, 0s, 150ms;
+  transition-delay: 0s, 0s, 0s, 0s, 0s, var(--vega-motion-snap);
 }
 
+.vega-action-text,
 .vega-choice-mark {
-  transition: opacity var(--vega-motion-snap) var(--vega-motion-ease);
+  transition: opacity var(--vega-motion-snap) linear;
 }
 
 .vega-choice-mark:is([data-starting-style], [data-ending-style], [data-unchecked]) {
@@ -135,27 +138,11 @@
   width: 2px;
 }
 
-[aria-expanded="true"] > .vega-picker-caret {
-  rotate: 180deg;
-}
-
 @media (prefers-reduced-motion: no-preference) {
-  .vega-picker-caret {
-    transition: rotate var(--vega-motion-release) var(--vega-motion-spring);
-  }
-
   /* Joined edges and anchored popup triggers stay in place. */
-  .vega-press:is(button, a[href], [role="button"]):active:not(:disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [data-pending], [aria-haspopup], .vega-text-action, [data-slot="button-group"] *, [data-slot="toggle-group"] *) {
+  .vega-press:is(button, [role="button"]):active:not(:focus-visible, [role="link"], [role="tab"], [role="menuitem"], [data-poster], :disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [data-pending], [aria-haspopup], [aria-expanded], .vega-text-action, .vega-navigation, [data-slot="split-button"] *, [data-slot="button-group"] *, [data-slot="toggle-group"] *) {
     scale: 0.98;
     --vega-press-response: var(--vega-motion-press);
-  }
-
-  .vega-choice-mark {
-    transition: opacity var(--vega-motion-snap) var(--vega-motion-ease), scale var(--vega-motion-release) var(--vega-motion-spring);
-  }
-
-  .vega-choice-mark:is([data-starting-style], [data-ending-style], [data-unchecked]) {
-    scale: 0.78;
   }
 
   .vega-switch-thumb {
@@ -169,6 +156,17 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  :root {
+    --vega-motion-press: 0ms;
+    --vega-motion-snap: 0ms;
+    --vega-motion-ui: 0ms;
+    --vega-motion-release: 0ms;
+    --vega-motion-gentle: 0ms;
+    --vega-motion-ambient: 0ms;
+  }
+
+  .vega-action-text,
+  .vega-choice-mark,
   .vega-switch-thumb,
   .vega-tab-fill,
   .vega-tab-line {
@@ -178,4 +176,10 @@
   .vega-otp-caret {
     animation: none;
   }
+}
+
+:is(.vega-press, .vega-tint):focus-visible,
+:focus-visible :is(.vega-action-text, .vega-choice-mark, .vega-switch-thumb),
+[role="tablist"]:has(:focus-visible) :is(.vega-tab-fill, .vega-tab-line, [role="tab"]) {
+  transition: none;
 }

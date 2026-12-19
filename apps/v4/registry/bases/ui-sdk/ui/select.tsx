@@ -1,9 +1,11 @@
 "use client"
 
 import * as React from "react"
-import { CaretDownIcon, CheckIcon } from "@phosphor-icons/react/ssr"
+import { CheckIcon } from "@phosphor-icons/react/ssr"
 import * as SelectPrimitive from "@ui-sdk/react/select"
 import { cn } from "cn"
+
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 const Select = SelectPrimitive.Select
 
@@ -52,8 +54,16 @@ function SelectTrigger({
       )}
       {...props}
     >
-      {children}
-      <CaretDownIcon className="cn-select-trigger-icon vega-picker-caret pointer-events-none" />
+      {({ open }) => (
+        <>
+          {children}
+          <MorphIcon
+            name="chevron"
+            active={open}
+            className="cn-select-trigger-icon pointer-events-none"
+          />
+        </>
+      )}
     </SelectPrimitive.SelectTrigger>
   )
 }

@@ -4,7 +4,13 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { Animated, ScrollView, View, type ViewStyle } from "react-native"
+import {
+  Animated,
+  Easing,
+  ScrollView,
+  View,
+  type ViewStyle,
+} from "react-native"
 
 import { Button } from "./controls"
 import { Icon, usePalette } from "./foundations"
@@ -95,11 +101,10 @@ export function MessageScroller({
     following = useRef(true),
     manual = useRef(false)
   const reduced = useReducedMotion()
-  const opacity = useMotionValue(Number(canScrollDown), motion.snap)
-  const travel = useMotionValue(
+  const opacity = useMotionValue(
     Number(canScrollDown),
-    motion.release,
-    motion.spring
+    motion.snap,
+    Easing.linear
   )
   const previous = useRef({ last: "", anchor: "" }),
     lastState = useRef<MessageScrollerState | undefined>(undefined)
@@ -318,30 +323,17 @@ export function MessageScroller({
         <Animated.View
           style={{
             opacity,
-            transform: [
-              {
-                translateY: travel.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [8, 0],
-                }),
-              },
-              {
-                scale: travel.interpolate({
-                  inputRange: [0, 1],
-                  outputRange: [0.95, 1],
-                }),
-              },
-            ],
           }}
         >
           <Button
             disabled={!canScrollDown}
             size="icon-sm"
             variant="outline"
+            pressFeedback={false}
             aria-label="Jump to latest"
             style={{
               alignSelf: "center",
-              borderRadius: 16,
+
               backgroundColor: p.background,
             }}
             onClick={() => request("end")}

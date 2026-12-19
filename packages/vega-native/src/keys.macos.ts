@@ -3,6 +3,7 @@ import type {
   PressKeyFilterFor,
   SecondaryPressPropsFor,
 } from "./keys"
+import { recordKey, recordPointer } from "./motion-input"
 
 /**
  * Claims `keys` from AppKit. It delivers only the registered combinations, so Tab always registers Shift+Tab too, and
@@ -23,6 +24,7 @@ export const keyboardProps: KeyboardPropsFor = (
     onKeyDown: (event) => {
       const { key, shiftKey } = event.nativeEvent
       if (!keys.includes(key)) return
+      recordKey()
       event.preventDefault()
       event.stopPropagation()
       handle(key, Boolean(shiftKey))
@@ -32,6 +34,7 @@ export const keyboardProps: KeyboardPropsFor = (
       onKeyUp: (event) => {
         const { key } = event.nativeEvent
         if (!keys.includes(key)) return
+        recordKey()
         event.preventDefault()
         event.stopPropagation()
         onKeyUp(key)
@@ -44,6 +47,7 @@ export const keyboardProps: KeyboardPropsFor = (
 export const pressKeyFilter: PressKeyFilterFor = (allow) => ({
   keyDownEvents: [{ key: " " }, { key: "Enter" }],
   onKeyDown: (event) => {
+    recordKey()
     if (!allow(event.nativeEvent.key)) event.preventDefault()
   },
 })
@@ -65,7 +69,9 @@ export const secondaryPressProps: SecondaryPressPropsFor = (open) => ({
   }: {
     nativeEvent: { button: number; clientX: number; clientY: number }
   }) => {
-    if (nativeEvent.button === 2)
+    if (nativeEvent.button === 2) {
+      recordPointer()
       open({ x: nativeEvent.clientX, y: nativeEvent.clientY })
+    }
   },
 })

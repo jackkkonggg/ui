@@ -20,8 +20,10 @@ import {
   AnimatedPressable,
   motion,
   useMotionValue,
-  useReducedMotion,
+  usePressFeedback,
+  usePressScale,
 } from "./motion"
+import { recordPress } from "./motion-input"
 import { useControlRadii } from "./radius"
 
 type ActionProps = Omit<PressableProps, "children" | "style"> & {
@@ -50,15 +52,11 @@ export function Action({
   style,
   onFocus,
   onBlur,
-  onHoverIn,
-  onHoverOut,
   disabled,
   focusableWhenDisabled = false,
   focusOnPress = false,
   onFocusVisibleChange,
   onPress,
-  onPressIn,
-  onPressOut,
   ...props
 }: ActionProps) {
   const palette = usePalette()
@@ -69,19 +67,12 @@ export function Action({
     setFocus(visible)
     onFocusVisibleChange?.(visible)
   }
-  const [hover, setHover] = useState(false)
-  const [pressed, setPressed] = useState(false)
+  const { hovered, pressed, handlers } = usePressFeedback(props)
   const tint = useMotionValue(
-    Number(!disabled && (hover || pressed || active)),
+    Number(!disabled && (hovered || pressed || active)),
     highlightDuration
   )
-  const reduced = useReducedMotion()
-  const shrink = pressFeedback && !disabled && !reduced && pressed
-  const scale = useMotionValue(
-    shrink ? 0.98 : 1,
-    shrink ? motion.press : motion.release,
-    motion.spring
-  )
+  const scale = usePressScale(pressFeedback && !disabled && pressed, props)
   const focusTint = useMotionValue(Number(focus), highlightDuration)
   const own = useRef<View | null>(null)
   const focusRef = useFocusStop(ref, !!disabled && !focusableWhenDisabled)
@@ -103,9 +94,9 @@ export function Action({
         disabled
           ? undefined
           : (event) => {
+              const keyboard = recordPress(event)
               if (focusOnPress && pressFocuses) {
-                // Pressability also sends AppKit key events through onPress.
-                pointerFocus.current = !("key" in event.nativeEvent)
+                pointerFocus.current = !keyboard
                 showFocus(!pointerFocus.current)
                 focusControl(own.current)
               }
@@ -122,22 +113,7 @@ export function Action({
         showFocus(false)
         onBlur?.(e)
       }}
-      onHoverIn={(e) => {
-        setHover(true)
-        onHoverIn?.(e)
-      }}
-      onHoverOut={(e) => {
-        setHover(false)
-        onHoverOut?.(e)
-      }}
-      onPressIn={(e) => {
-        setPressed(true)
-        onPressIn?.(e)
-      }}
-      onPressOut={(e) => {
-        setPressed(false)
-        onPressOut?.(e)
-      }}
+      {...handlers}
       style={[
         styles.action,
         { borderRadius: radii.sm },

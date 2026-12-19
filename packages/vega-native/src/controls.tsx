@@ -50,8 +50,10 @@ import {
   AnimatedPressable,
   motion,
   useMotionValue,
-  useReducedMotion,
+  usePressFeedback,
+  usePressScale,
 } from "./motion"
+import { recordPress } from "./motion-input"
 import { useControlRadii } from "./radius"
 
 export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
@@ -110,9 +112,9 @@ function buttonColors(
       }
     case "secondary":
       return {
-        background: foreground + (active ? "1a" : "12"),
-        border: active ? palette.ring : palette.input,
-        text: active ? foreground : foreground + "d9",
+        background: foreground + (active ? "26" : "1a"),
+        border: transparent,
+        text: foreground,
       }
     case "overlay":
       return {
@@ -177,8 +179,7 @@ export function Button({
   const disabled = pending || disabledProp
   const focusRef = useFocusStop(ref, disabled, autoFocus)
   const [focused, setFocused] = useState(false)
-  const [hovered, setHovered] = useState(false)
-  const [pressed, setPressed] = useState(false)
+  const { hovered, pressed, handlers } = usePressFeedback({ onHoverIn })
   const joined = useContext(JoinedButtonGroup)
   const fill = useContext(FillButtons)
   const iconOnly = size.startsWith("icon")
@@ -194,23 +195,16 @@ export function Button({
   const base = buttonColors(variant, palette, false)
   const hot = buttonColors(variant, palette, true)
   const tint = useMotionValue(
-    Number(!disabled && (pressed || interactive)),
+    disabled
+      ? 0
+      : pressed && variant === "secondary"
+        ? 2
+        : Number(pressed || interactive),
     motion.snap
   )
-  const reducedMotion = useReducedMotion()
-  const shrink =
-    pressFeedback &&
-    !reducedMotion &&
-    pressed &&
-    !disabled &&
-    !joined &&
-    variant !== "link" &&
-    props.accessibilityState?.expanded === undefined &&
-    !props.accessibilityState?.busy
-  const scale = useMotionValue(
-    shrink ? 0.98 : 1,
-    shrink ? motion.press : motion.release,
-    motion.spring
+  const scale = usePressScale(
+    pressFeedback && pressed && !disabled && !joined && variant !== "link",
+    props
   )
   const destructive = variant === "destructive"
   const focusColor = destructive ? palette.destructive + "66" : palette.ring
@@ -249,7 +243,13 @@ export function Button({
       disabled={disabled}
       accessibilityRole={props.accessibilityRole ?? "button"}
       accessibilityLabel={ariaLabel ?? textOf(labelSet?.value ?? children)}
-      onPress={onClick && (() => onClick())}
+      onPress={
+        onClick &&
+        ((event) => {
+          recordPress(event)
+          onClick()
+        })
+      }
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       hitSlop={touchPadding}
       onFocus={(event) => {
@@ -260,13 +260,7 @@ export function Button({
         setFocused(false)
         onBlur?.(event)
       }}
-      onHoverIn={(event) => {
-        setHovered(true)
-        onHoverIn?.(event)
-      }}
-      onHoverOut={() => setHovered(false)}
-      onPressIn={() => setPressed(true)}
-      onPressOut={() => setPressed(false)}
+      {...handlers}
       style={[
         styles.button,
         macCursor(disabled ? "default" : "pointer"),
@@ -277,8 +271,14 @@ export function Button({
           paddingHorizontal: iconOnly ? 0 : dimensions.padding,
           gap: dimensions.gap,
           backgroundColor: tint.interpolate({
-            inputRange: [0, 1],
-            outputRange: [base.background, hot.background],
+            inputRange: [0, 1, 2],
+            outputRange: [
+              base.background,
+              hot.background,
+              variant === "secondary"
+                ? palette.foreground + "33"
+                : hot.background,
+            ],
           }),
           borderColor: focused
             ? focusColor

@@ -1,7 +1,8 @@
 import type { ReactNode } from "react"
-import { View, type TextStyle } from "react-native"
+import { Animated, Easing, View, type TextStyle } from "react-native"
 
 import { Text, textRuns } from "./foundations"
+import { motion, useMotionValue } from "./motion"
 
 export type ButtonLabelSet =
   | { value: ReactNode; labels: readonly string[]; icon?: ReactNode }
@@ -74,39 +75,77 @@ export function ButtonLabel({
       </View>
     )
   }
-  const row = { flexDirection: "row", alignItems: "center", gap } as const
-  const slot =
-    icon != null &&
-    ({
-      width: iconSize,
-      height: iconSize,
-      alignItems: "center",
-      justifyContent: "center",
-    } as const)
+  const labels = new Set(labelSet.labels)
+  if (typeof value === "string") labels.add(value)
   return (
-    <View style={{ alignItems: "center" }}>
-      <View style={row}>
-        {slot && <View style={slot}>{icon}</View>}
-        {textRuns(value, (text) => (
-          <Text
-            accessible={false}
-            type="label"
-            numberOfLines={1}
-            style={textStyle}
-          >
-            {text}
+    <View style={{ flexDirection: "row", alignItems: "center", gap }}>
+      {icon != null && (
+        <View
+          style={{
+            width: iconSize,
+            height: iconSize,
+            alignItems: "center",
+            justifyContent: "center",
+          }}
+        >
+          {icon}
+        </View>
+      )}
+      <View style={{ alignItems: "center" }}>
+        {typeof value === "string"
+          ? Array.from(labels, (text) => (
+              <LabelChoice
+                key={text}
+                text={text}
+                current={text === value}
+                textStyle={textStyle}
+              />
+            ))
+          : textRuns(value, (text) => (
+              <Text
+                accessible={false}
+                type="label"
+                numberOfLines={1}
+                style={textStyle}
+              >
+                {text}
+              </Text>
+            ))}
+        <View
+          pointerEvents="none"
+          accessibilityElementsHidden
+          importantForAccessibility="no-hide-descendants"
+          style={{ height: 0, overflow: "hidden", opacity: 0 }}
+        >
+          <Text accessible={false} type="label" style={textStyle}>
+            {labelSet.labels.join("\n")}
           </Text>
-        ))}
-      </View>
-      <View
-        pointerEvents="none"
-        style={[row, { height: 0, overflow: "hidden", opacity: 0 }]}
-      >
-        {slot && <View style={slot} />}
-        <Text accessible={false} type="label" style={textStyle}>
-          {labelSet.labels.join("\n")}
-        </Text>
+        </View>
       </View>
     </View>
+  )
+}
+
+function LabelChoice({
+  current,
+  text,
+  textStyle,
+}: {
+  current: boolean
+  text: string
+  textStyle: TextStyle
+}) {
+  const opacity = useMotionValue(Number(current), motion.snap, Easing.linear)
+  return (
+    <Animated.View
+      pointerEvents="none"
+      accessibilityElementsHidden={!current}
+      importantForAccessibility={current ? "auto" : "no-hide-descendants"}
+      style={{ opacity, position: current ? "relative" : "absolute" }}
+    >
+      <Text accessible={false} type="label" numberOfLines={1} style={textStyle}>
+        {text}
+      </Text>
+    </Animated.View>
   )
 }

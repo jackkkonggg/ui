@@ -1,9 +1,15 @@
 import { convert, utils } from "@asamuzakjp/css-color"
 import { readFile, writeFile } from "node:fs/promises"
+import { stripTypeScriptTypes } from "node:module"
 import postcss from "postcss"
 
 const app = new URL("../../apps/v4/", import.meta.url)
 const read = (path) => readFile(new URL(path, app), "utf8")
+const pathsSource = new URL("registry/bases/ui-sdk/lib/morph-paths.ts", app)
+const { morphPaths } = await import(pathsSource)
+const paths = stripTypeScriptTypes(await readFile(pathsSource, "utf8"), {
+  mode: "transform",
+})
 const [themeCss, motionCss, fontCss, metrics] = await Promise.all([
   read("registry/styles/vega-theme.css"),
   read("registry/styles/vega-motion-controls.css"),
@@ -14,6 +20,8 @@ const [themeCss, motionCss, fontCss, metrics] = await Promise.all([
 function customProperties(css, selector) {
   const values = {}
   postcss.parse(css).walkRules(selector, (rule) => {
+    // Media queries are runtime preferences, never the native defaults.
+    if (rule.parent.type !== "root") return
     rule.walkDecls(/^--/, ({ prop, value }) => {
       values[prop] = value
     })
@@ -84,9 +92,31 @@ const roles = Object.fromEntries(
   ])
 )
 const motion = customProperties(motionCss, ":root")
+function curve(name, fn) {
+  const value = motion[`--vega-motion-${name}`]
+  const match = /^(cubic-bezier|linear)\(([^)]+)\)$/.exec(value)
+  if (!match || match[1] !== fn) throw new Error(`Expected ${fn} for ${name}`)
+  const points = match[2]
+    .split(",")
+    .map((part) => (part.trim() ? Number(part) : NaN))
+  if (
+    !points.every(Number.isFinite) ||
+    (fn === "cubic-bezier"
+      ? points.length !== 4
+      : points[0] !== 0 || points.at(-1) !== 1)
+  ) {
+    throw new Error(`Unsupported Vega motion curve: ${value}`)
+  }
+  return points
+}
+
 const values = {
+  motionCurve: {
+    ease: curve("ease", "cubic-bezier"),
+    spring: curve("spring", "linear"),
+  },
   motionDuration: Object.fromEntries(
-    ["press", "snap", "release", "ui"].map((name) => [
+    ["press", "snap", "release", "ui", "gentle", "ambient"].map((name) => [
       name,
       dimension(motion[`--vega-motion-${name}`], ["ms"]),
     ])
@@ -139,6 +169,11 @@ export interface TextStyle {
   textTransform: TextTransform
   fontVariant: ("tabular-nums" | "proportional-nums")[]
 }
+export type MorphIconName = ${names(morphPaths)}
+export const morphPaths: Readonly<Record<MorphIconName, (progress: number) => string>>
+export function morphPaint(name: MorphIconName, color: string): { fill: string; stroke: string; strokeWidth: number }
+export function morphProgress(from: number, target: number, elapsed: number, snap: number): number
+export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
 export const motionDuration: Readonly<Record<${names(values.motionDuration)}, number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
 export const radius: number
@@ -149,7 +184,7 @@ export const typography: Readonly<Record<TypeRole, TypeMetrics>>
 export function textStyle(role: TypeRole, width?: number): TextStyle
 `
 for (const [file, output] of [
-  ["tokens.js", data + "\n"],
+  ["tokens.js", data + "\n\n" + paths],
   ["index.d.ts", types],
 ]) {
   const path = new URL(file, import.meta.url)

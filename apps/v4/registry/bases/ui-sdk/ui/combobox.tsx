@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { CaretDownIcon, CheckIcon, XIcon } from "@phosphor-icons/react/ssr"
+import { CheckIcon, XIcon } from "@phosphor-icons/react/ssr"
 import * as ComboboxPrimitive from "@ui-sdk/react/combobox"
 import { cn } from "cn"
 
@@ -12,6 +12,7 @@ import {
   InputGroupAddon,
   InputGroupButton,
 } from "@/registry/bases/ui-sdk/ui/input-group"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 const Combobox = ComboboxPrimitive.Combobox
 
@@ -54,8 +55,16 @@ function ComboboxTrigger({
       className={cn("vega-tint cn-combobox-trigger", className)}
       {...props}
     >
-      {children}
-      <CaretDownIcon className="cn-combobox-trigger-icon vega-picker-caret pointer-events-none" />
+      {({ open }) => (
+        <>
+          {children}
+          <MorphIcon
+            name="chevron"
+            active={open}
+            className="cn-combobox-trigger-icon pointer-events-none"
+          />
+        </>
+      )}
     </ComboboxPrimitive.ComboboxTrigger>
   )
 }

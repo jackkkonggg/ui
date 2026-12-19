@@ -1,5 +1,4 @@
 import React, { useEffect, useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import { AccessibilityInfo, Platform, View } from "react-native"
 
 import type { Choice } from "./choices"
@@ -9,6 +8,7 @@ import { Field, FieldLabel } from "./field"
 import { Icon, Text, usePalette } from "./foundations"
 import { NotificationViewport, type NoticePosition } from "./overlay"
 import { RadioGroup, RadioGroupItem } from "./radio-group"
+import { useControlRadii } from "./radius"
 
 export function Textarea(props: InputProps) {
   return (
@@ -122,6 +122,7 @@ export function Toast({
   variant?: "toast" | "sonner"
   position?: NoticePosition
 }) {
+  const radii = useControlRadii()
   const p = usePalette(),
     dismiss = useRef(onDismiss)
   dismiss.current = onDismiss

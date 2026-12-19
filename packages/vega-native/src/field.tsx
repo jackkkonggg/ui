@@ -9,7 +9,7 @@ import React, {
   useState,
   type ReactNode,
 } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import type {
   FieldDescriptionProps,
   FieldErrorProps,
@@ -27,6 +27,7 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
+import { useControlRadii } from "./radius"
 
 /** The control a label names, keyed by its `id`; a control without one answers to the field's unnamed label. */
 type FieldControl = { disabled: boolean; checked?: boolean }
@@ -369,6 +370,7 @@ function FieldCard({
   children: ReactNode
   style?: ViewStyle
 }) {
+  const radii = useControlRadii()
   const p = usePalette()
   const own = useFieldScope()
   const outer = use(FieldContext)

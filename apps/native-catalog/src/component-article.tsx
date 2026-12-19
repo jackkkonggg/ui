@@ -1,6 +1,10 @@
 import React, { useState } from "react"
-import { Action, Text, usePalette } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import {
+  Action,
+  Text,
+  useControlRadii,
+  usePalette,
+} from "@jackkkonggg/vega-native"
 import { Platform, useWindowDimensions, View } from "react-native"
 
 import { CodeLine } from "./article-code"
@@ -42,6 +46,7 @@ export function ComponentArticle({
   slug: string
   open: (page: Page) => void
 }) {
+  const radii = useControlRadii()
   const { width } = useWindowDimensions()
   const [language, choose] = useState<"ar" | "en" | "he">("ar")
   const [method, setMethod] = useState<"Command" | "Manual" | "Native">(
