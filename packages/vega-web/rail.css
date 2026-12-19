@@ -1,0 +1,95 @@
+.vega-carousel-scope {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
+.vega-carousel {
+  --rail-columns: var(--vega-card-grid-landscape-columns, 3);
+  --rail-rows: 1;
+  --rail-gap: var(--vega-card-rail-column-gap, 1rem);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: calc(
+    (100% - (var(--rail-columns) - 1) * var(--rail-gap)) / var(--rail-columns)
+  );
+  align-items: start;
+  gap: var(--vega-card-rail-row-gap, 1rem) var(--rail-gap);
+  min-width: 0;
+  margin-top: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.vega-carousel::-webkit-scrollbar {
+  display: none;
+}
+.vega-carousel:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--color-ring) 50%, transparent);
+  outline-offset: 0;
+  border-radius: var(--vega-radius-lg);
+}
+.vega-carousel-still {
+  overflow-x: clip;
+}
+.vega-carousel-two {
+  --rail-rows: 2;
+}
+.vega-carousel-cell {
+  --rail-page-size: calc(var(--rail-columns) * var(--rail-rows));
+  --rail-page: round(down, var(--rail-index) / var(--rail-page-size), 1);
+  --rail-slot: mod(var(--rail-index), var(--rail-page-size));
+  grid-column: calc(
+    var(--rail-page) * var(--rail-columns) +
+      mod(var(--rail-slot), var(--rail-columns)) + 1
+  );
+  grid-row: calc(round(down, var(--rail-slot) / var(--rail-columns), 1) + 1);
+  min-width: 0;
+  scroll-snap-align: start;
+}
+.vega-carousel-pager {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+}
+.vega-carousel-dash {
+  display: flex;
+  height: 1.75rem;
+  align-items: center;
+  padding: 0;
+  border: 0;
+  background: none;
+  outline: none;
+  cursor: pointer;
+}
+.vega-carousel-dash > span {
+  height: 0.125rem;
+  width: 0.875rem;
+  border-radius: var(--vega-radius-sm);
+  background-color: color-mix(
+    in oklab,
+    var(--color-foreground) 25%,
+    transparent
+  );
+  transition: background-color var(--duration-press, 150ms)
+    var(--ease-out, ease-out);
+}
+.vega-carousel-dash:focus-visible > span {
+  outline: 2px solid color-mix(in oklab, var(--color-ring) 50%, transparent);
+  outline-offset: 0;
+}
+.vega-carousel-dash[aria-current="true"] > span {
+  background-color: color-mix(
+    in oklab,
+    var(--color-foreground) 85%,
+    transparent
+  );
+}
+.vega-carousel-dash:hover > span {
+  background-color: color-mix(
+    in oklab,
+    var(--color-foreground) 95%,
+    transparent
+  );
+}

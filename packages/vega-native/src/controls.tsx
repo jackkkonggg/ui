@@ -1,5 +1,11 @@
-import React, { createContext, useContext, useRef, useState } from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import React, {
+  createContext,
+  useContext,
+  useImperativeHandle,
+  useRef,
+  useState,
+} from "react"
+import { colors } from "@jackkkonggg/vega-tokens"
 import type {
   ButtonProps as ButtonContract,
   ButtonVariant,
@@ -20,12 +26,14 @@ import type {
   ViewStyle,
 } from "react-native"
 
+import { ButtonLabel, type ButtonLabelSet } from "./button-label"
 import { useFieldControl } from "./field"
 import {
   invalidBorder,
   invalidOutline,
   macCursor,
   macFocusOutline,
+  scaleAlpha,
   vegaFocusProps,
 } from "./focus"
 import { useFocusStop } from "./focus-scope"
@@ -44,6 +52,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "./motion"
+import { useControlRadii } from "./radius"
 
 export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
 /** Buttons inside share a row, or span a column, as a dialog footer lays them out on a phone. */
@@ -61,23 +70,32 @@ const buttonSizes = {
  * The shared Button contract, plus native extras: accessibility props for buttons that act as other roles, `style` and
  * `labelStyle`. Children compose as on web: text, icons, or both, and both take the button's colour and icon size.
  */
-export type ButtonProps = ButtonContract &
+export type ButtonProps = Omit<ButtonContract, "variant"> &
   Pick<
     PressableProps,
     | "accessibilityRole"
     | "accessibilityValue"
     | "accessibilityState"
+    | "onHoverIn"
     | "onFocus"
     | "onBlur"
     | "testID"
   > & {
+    /** Overlay buttons darken the artwork beneath them in dark mode. */
+    variant?: ButtonVariant | "overlay"
     labelStyle?: TextStyle
+    labelSet?: ButtonLabelSet
+    /** Keep the same measured content in place while waiting. */
+    pending?: boolean
+    autoFocus?: boolean
+    active?: boolean
+    pressFeedback?: boolean
     ref?: React.Ref<View>
     style?: ViewStyle
   }
 
 function buttonColors(
-  variant: ButtonVariant,
+  variant: NonNullable<ButtonProps["variant"]>,
   palette: ReturnType<typeof usePalette>,
   active: boolean
 ) {
@@ -95,6 +113,12 @@ function buttonColors(
         background: foreground + (active ? "1a" : "12"),
         border: active ? palette.ring : palette.input,
         text: active ? foreground : foreground + "d9",
+      }
+    case "overlay":
+      return {
+        background: scaleAlpha(palette.background, active ? 0.78 : 0.58),
+        border: scaleAlpha(foreground, active ? 0.45 : 0.16),
+        text: foreground,
       }
     case "outline":
       return {
@@ -132,8 +156,14 @@ export function Button({
   variant = "default",
   size = "default",
   labelStyle,
+  labelSet,
+  pending = false,
+  autoFocus = false,
+  active = false,
+  pressFeedback = true,
+  onHoverIn,
   children,
-  disabled,
+  disabled: disabledProp,
   onClick,
   "aria-label": ariaLabel,
   onFocus,
@@ -143,7 +173,9 @@ export function Button({
   ...props
 }: ButtonProps) {
   const palette = usePalette()
-  const focusRef = useFocusStop(ref, disabled)
+  const radii = useControlRadii()
+  const disabled = pending || disabledProp
+  const focusRef = useFocusStop(ref, disabled, autoFocus)
   const [focused, setFocused] = useState(false)
   const [hovered, setHovered] = useState(false)
   const [pressed, setPressed] = useState(false)
@@ -157,7 +189,7 @@ export function Button({
         : (size.replace("icon-", "") as keyof typeof buttonSizes)
     ]
   const interactive =
-    !disabled && (hovered || !!props.accessibilityState?.expanded)
+    !disabled && (active || hovered || !!props.accessibilityState?.expanded)
   const color = buttonColors(variant, palette, interactive)
   const base = buttonColors(variant, palette, false)
   const hot = buttonColors(variant, palette, true)
@@ -167,6 +199,7 @@ export function Button({
   )
   const reducedMotion = useReducedMotion()
   const shrink =
+    pressFeedback &&
     !reducedMotion &&
     pressed &&
     !disabled &&
@@ -183,6 +216,31 @@ export function Button({
   const focusColor = destructive ? palette.destructive + "66" : palette.ring
   const touchPadding =
     Platform.OS === "ios" ? Math.max(0, (44 - dimensions.height) / 2) : 0
+  const textStyle: TextStyle = {
+    fontSize: dimensions.font,
+    lineHeight: Math.round(dimensions.font * 1.5),
+    textAlign: "center",
+    textDecorationLine:
+      variant === "link" && interactive ? "underline" : "none",
+    ...labelStyle,
+  }
+  const content = (
+    <Foreground color={color.text} iconSize={dimensions.icon}>
+      {labelSet && (
+        <ButtonLabel
+          labelSet={labelSet}
+          textStyle={textStyle}
+          gap={dimensions.gap}
+          iconSize={dimensions.icon}
+        />
+      )}
+      {textRuns(children, (text) => (
+        <Text accessible={false} type="label" style={textStyle}>
+          {text}
+        </Text>
+      ))}
+    </Foreground>
+  )
   return (
     <AnimatedPressable
       {...props}
@@ -190,7 +248,7 @@ export function Button({
       ref={focusRef}
       disabled={disabled}
       accessibilityRole={props.accessibilityRole ?? "button"}
-      accessibilityLabel={ariaLabel ?? textOf(children)}
+      accessibilityLabel={ariaLabel ?? textOf(labelSet?.value ?? children)}
       onPress={onClick && (() => onClick())}
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       hitSlop={touchPadding}
@@ -202,7 +260,10 @@ export function Button({
         setFocused(false)
         onBlur?.(event)
       }}
-      onHoverIn={() => setHovered(true)}
+      onHoverIn={(event) => {
+        setHovered(true)
+        onHoverIn?.(event)
+      }}
       onHoverOut={() => setHovered(false)}
       onPressIn={() => setPressed(true)}
       onPressOut={() => setPressed(false)}
@@ -210,6 +271,7 @@ export function Button({
         styles.button,
         macCursor(disabled ? "default" : "pointer"),
         {
+          borderRadius: radii.md,
           minHeight: dimensions.height,
           minWidth: iconOnly ? dimensions.height : undefined,
           paddingHorizontal: iconOnly ? 0 : dimensions.padding,
@@ -230,29 +292,31 @@ export function Button({
         joined,
         fill && (fill === "row" ? styles.fillRow : styles.fillColumn),
         style,
+        pending && {
+          backgroundColor: palette.muted,
+          borderColor: "transparent",
+          opacity: 1,
+        },
         destructive && focused && !disabled && Platform.OS === "macos"
           ? invalidOutline(palette)
           : macFocusOutline(focused && !disabled, palette.ring),
       ]}
     >
-      <Foreground color={color.text} iconSize={dimensions.icon}>
-        {textRuns(children, (text) => (
-          <Text
-            accessible={false}
-            type="label"
-            style={{
-              fontSize: dimensions.font,
-              lineHeight: Math.round(dimensions.font * 1.5),
-              textAlign: "center",
-              textDecorationLine:
-                variant === "link" && interactive ? "underline" : "none",
-              ...labelStyle,
-            }}
-          >
-            {text}
-          </Text>
-        ))}
-      </Foreground>
+      {pending ? (
+        <View
+          pointerEvents="none"
+          style={{
+            flexDirection: "row",
+            alignItems: "center",
+            opacity: 0,
+            gap: dimensions.gap,
+          }}
+        >
+          {content}
+        </View>
+      ) : (
+        content
+      )}
     </AnimatedPressable>
   )
 }
@@ -268,12 +332,15 @@ export type InputProps = InputContract &
     TextInputProps,
     "value" | "defaultValue" | "onChangeText" | "placeholder" | "editable"
   > & {
+    /** A search bar or input group supplies its own frame and focus treatment. */
+    variant?: "default" | "ghost"
     ref?: React.Ref<TextInput>
     "aria-invalid"?: boolean
   }
 
 export function Input({
   id,
+  variant = "default",
   value,
   defaultValue,
   onValueChange,
@@ -288,10 +355,13 @@ export function Input({
   ...props
 }: InputProps) {
   const palette = usePalette()
+  const radii = useControlRadii()
   const joined = useContext(JoinedButtonGroup)
   const direction = useContext(TextDirection)
   const editor = useRef<TextInput | null>(null)
   const focusRef = useFocusStop(ref, disabled)
+  // Animated can reattach its merged ref on a colour change. Keep the field registered across focus and blur.
+  useImperativeHandle(focusRef, () => editor.current!, [])
   const field = useFieldControl(id, {
     disabled,
     activate: () => editor.current?.focus(),
@@ -304,10 +374,7 @@ export function Input({
     <AnimatedTextInput
       {...props}
       {...vegaFocusProps}
-      ref={(node: TextInput | null) => {
-        editor.current = node
-        focusRef(node)
-      }}
+      ref={editor}
       value={value}
       defaultValue={defaultValue}
       onChangeText={onValueChange}
@@ -324,7 +391,9 @@ export function Input({
         setFocused(false)
         onBlur?.(event)
       }}
-      placeholderTextColor={palette["muted-foreground"]}
+      placeholderTextColor={
+        props.placeholderTextColor ?? palette["muted-foreground"]
+      }
       selectionColor={palette.ring}
       style={[
         inputTextStyle(
@@ -333,6 +402,7 @@ export function Input({
           width
         ),
         styles.input,
+        { borderRadius: radii.md },
         direction && { textAlign: direction === "rtl" ? "right" : "left" },
         Platform.OS === "macos" && !props.multiline && { paddingVertical: 9 },
         {
@@ -357,6 +427,7 @@ export function Input({
         invalid
           ? invalidOutline(palette)
           : macFocusOutline(focused, palette.ring),
+        variant === "ghost" && styles.embedded,
         disabled && { opacity: 0.5 },
         joined,
         style,
@@ -372,15 +443,21 @@ const styles = StyleSheet.create({
     alignSelf: "flex-start",
     flexDirection: "row",
     borderWidth: 1,
-    borderRadius: radii.md,
 
     justifyContent: "center",
     alignItems: "center",
   },
+  embedded: {
+    minHeight: 0,
+    paddingHorizontal: 0,
+    paddingVertical: 0,
+    borderWidth: 0,
+    outlineWidth: 0,
+    backgroundColor: "transparent",
+  },
   input: {
     minHeight: 38,
     borderWidth: 1,
-    borderRadius: radii.md,
     paddingHorizontal: 16,
     paddingVertical: 4,
   },

@@ -1,12 +1,14 @@
 {
   "name": "@jackkkonggg/vega-native",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Vega components for React Native on iOS and macOS.",
   "license": "MIT",
   "types": "./src/index.ts",
   "main": "./src/index.ts",
   "exports": {
     ".": "./src/index.ts",
+    "./chart-plot": "./src/galleries/chart-plot.tsx",
+    "./controls": "./src/native-controls.ts",
     "./fonts/*": "./assets/fonts/*",
     "./provider-settings": "./src/provider-settings.tsx"
   },
@@ -32,7 +34,7 @@
   "peerDependencies": {
     "react": "^19.2.0",
     "react-native": "0.83.x",
-    "react-native-svg": "15.16.2"
+    "react-native-svg": "15.15.5 || 15.16.2"
   },
   "devDependencies": {
     "@types/react": "19.2.2",

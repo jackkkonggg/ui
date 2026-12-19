@@ -1,4 +1,10 @@
-import { createContext, useLayoutEffect, useRef } from "react"
+import {
+  createContext,
+  useLayoutEffect,
+  useRef,
+  type ReactNode,
+  type Ref,
+} from "react"
 import { colors } from "@jackkkonggg/vega-tokens"
 import type {
   RadioGroupItemProps,
@@ -24,10 +30,11 @@ import { useControllableState } from "./controllable"
 import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { focusControl, invalidBorder, invalidOutline } from "./focus"
-import { usePalette } from "./foundations"
+import { Foreground, Text, textRuns, usePalette } from "./foundations"
 import { keyboardProps, rovingTabStop } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
+import { useControlRadii } from "./radius"
 
 type RadioEntry = { value: string; disabled: boolean }
 type RadioGroupState = {
@@ -35,6 +42,8 @@ type RadioGroupState = {
   select: (value: string) => void
   disabled: boolean
   stop: string | undefined
+  tabStops: "roving" | "all"
+  focus: (value: string) => void
   registry: Collection<RadioEntry>["registry"]
   views: Map<string, View>
 }
@@ -53,7 +62,13 @@ export function RadioGroup({
   children,
   style,
   testID,
-}: RadioGroupProps & { style?: ViewStyle; testID?: string }) {
+  tabStops = "roving",
+}: RadioGroupProps & {
+  style?: ViewStyle
+  testID?: string
+  /** Hosts with a desktop key loop can include each enabled choice in their Tab order. */
+  tabStops?: "roving" | "all"
+}) {
   const [selected, select] = useControllableState<string | null>(
     value,
     defaultValue ?? null,
@@ -61,6 +76,7 @@ export function RadioGroup({
   )
   const collection = useCollection<RadioEntry>()
   const views = useRef(new Map<string, View>()).current
+  const cursor = useRef<string | undefined>(undefined)
   const pendingFocus = useRef<string | null>(null)
   const roving = radioGroupBehaviour.options(undefined, useDirection())
   const stop = rovingStop(collection.items, selected ?? undefined)
@@ -76,11 +92,17 @@ export function RadioGroup({
   const keys = keyboardProps([...rovingKeysFor(roving)], (key) => {
     const next = rovingFocusForKey(
       collection.items,
-      selected ?? undefined,
+      (tabStops === "all" ? cursor.current : undefined) ??
+        selected ??
+        undefined,
       key,
       roving
     )
-    if (next === undefined || next === selected) return
+    if (next === undefined) return
+    if (next === selected) {
+      if (tabStops === "all") focusControl(views.get(next) ?? null)
+      return
+    }
     pendingFocus.current = next
     // If no render takes the request by the next frame (a controlled parent kept its value), drop it.
     requestAnimationFrame(() => {
@@ -95,6 +117,10 @@ export function RadioGroup({
         select,
         disabled,
         stop,
+        tabStops,
+        focus: (item) => {
+          cursor.current = item
+        },
         registry: collection.registry,
         views,
       }}
@@ -146,7 +172,10 @@ export function RadioGroupItem({
       accessibilityLabel={ariaLabel ?? field.label}
       accessibilityHint={field.hint}
       accessibilityState={{ checked }}
-      focusable={!rovingTabStop || value === group.stop}
+      onFocus={() => group.focus(value)}
+      focusable={
+        !rovingTabStop || group.tabStops === "all" || value === group.stop
+      }
       disabled={blocked}
       onFocusVisibleChange={setFocus}
       focusOnPress
@@ -217,5 +246,118 @@ export function RadioIndicator({
         />
       </ChoiceMark>
     </Animated.View>
+  )
+}
+
+type ChoiceCardProps = {
+  children: ReactNode
+  disabled?: boolean
+  "aria-label"?: string
+  testID?: string
+  style?: ViewStyle
+}
+
+function ChoiceCard({
+  children,
+  selected,
+  radio,
+  style,
+  ...props
+}: ChoiceCardProps & {
+  selected: boolean
+  radio?: boolean
+  focusable?: boolean
+  onFocus?: () => void
+  ref?: Ref<View>
+  onPress: () => void
+}) {
+  const palette = usePalette()
+  const radii = useControlRadii()
+  return (
+    <Action
+      {...props}
+      accessibilityRole={radio ? "radio" : "button"}
+      accessibilityState={radio ? { checked: selected } : { selected }}
+      framed
+      focusOnPress
+      pressFeedback
+      style={{
+        minHeight: 38,
+        paddingHorizontal: 6,
+        paddingVertical: 0,
+        justifyContent: "center",
+        borderRadius: radii.md,
+        ...(selected && {
+          backgroundColor: palette.primary,
+          borderColor: palette.primary,
+        }),
+        ...style,
+      }}
+    >
+      <Foreground
+        color={selected ? palette["primary-foreground"] : palette.foreground}
+      >
+        {textRuns(children, (text) => (
+          <Text
+            accessible={false}
+            type="label"
+            style={{
+              textAlign: "center",
+              flexShrink: 1,
+              fontSize: 14,
+              lineHeight: 18,
+            }}
+          >
+            {text}
+          </Text>
+        ))}
+      </Foreground>
+    </Action>
+  )
+}
+
+/** A whole-card radio using its RadioGroup's selection, arrow keys and disabled-item order. */
+export function RadioCard({
+  value,
+  disabled,
+  ...props
+}: ChoiceCardProps & { value: string }) {
+  const group = useRequired(RadioGroupContext, "RadioCard", "RadioGroup")
+  const blocked = group.disabled || !!disabled
+  useCollectionItem(group.registry, value, { value, disabled: blocked })
+  return (
+    <ChoiceCard
+      {...props}
+      radio
+      ref={(node) => {
+        if (node) group.views.set(value, node)
+        else group.views.delete(value)
+      }}
+      selected={group.value === value}
+      disabled={blocked}
+      onFocus={() => group.focus(value)}
+      focusable={
+        !rovingTabStop || group.tabStops === "all" || value === group.stop
+      }
+      onPress={() => group.select(value)}
+    />
+  )
+}
+
+/** An independent on/off choice, visually paired with RadioCard. */
+export function ToggleCard({
+  pressed,
+  onPressedChange,
+  ...props
+}: ChoiceCardProps & {
+  pressed: boolean
+  onPressedChange: (pressed: boolean) => void
+}) {
+  return (
+    <ChoiceCard
+      {...props}
+      selected={pressed}
+      onPress={() => onPressedChange(!pressed)}
+    />
   )
 }

@@ -1,5 +1,4 @@
-import React, { createContext, useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { createContext, useRef, useState } from "react"
 import {
   rovingFocusForKey,
   rovingKeysFor,
@@ -27,6 +26,7 @@ import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { Text, textRuns } from "./foundations"
 import { keyboardProps, rovingTabStop } from "./keys"
+import { useControlRadii } from "./radius"
 
 type ToggleEntry = { value: string; disabled: boolean }
 type ToggleGroupState = {
@@ -153,6 +153,7 @@ export function ToggleGroupItem({
   )
   const blocked = group.disabled || disabled
   useCollectionItem(group.registry, value, { value, disabled: blocked })
+  const radii = useControlRadii()
   const checked = group.value.includes(value)
   const index = group.items.findIndex((item) => item.value === value)
   const joined = group.spacing === 0

@@ -8,7 +8,6 @@ import React, {
 import {
   colors,
   fontFamilies,
-  radii,
   textStyle,
   type ColorMode,
   type TypeRole,
@@ -27,6 +26,7 @@ import type { TextProps, ViewProps } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
 import { macCursor } from "./focus"
+import { useControlRadii } from "./radius"
 
 const Mode = createContext<ColorMode | undefined>(undefined)
 export const VegaAppearanceProvider = Mode.Provider
@@ -247,12 +247,17 @@ export function Icon({
 
 export function Panel({ style, ...props }: ViewProps) {
   const palette = usePalette()
+  const radii = useControlRadii()
   return (
     <View
       {...props}
       style={[
         styles.panel,
-        { backgroundColor: palette.card, borderColor: palette.border },
+        {
+          backgroundColor: palette.card,
+          borderColor: palette.border,
+          borderRadius: radii.lg,
+        },
         style,
       ]}
     />
@@ -260,5 +265,5 @@ export function Panel({ style, ...props }: ViewProps) {
 }
 
 const styles = StyleSheet.create({
-  panel: { gap: 16, padding: 18, borderWidth: 1, borderRadius: radii.lg },
+  panel: { gap: 16, padding: 18, borderWidth: 1 },
 })

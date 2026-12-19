@@ -1,5 +1,4 @@
 import React, { useCallback, useRef, useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import {
   Platform,
   StyleSheet,
@@ -23,6 +22,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "./motion"
+import { useControlRadii } from "./radius"
 
 type ActionProps = Omit<PressableProps, "children" | "style"> & {
   children: React.ReactNode
@@ -62,6 +62,7 @@ export function Action({
   ...props
 }: ActionProps) {
   const palette = usePalette()
+  const radii = useControlRadii()
   const [focus, setFocus] = useState(false)
   const pointerFocus = useRef(false)
   function showFocus(visible: boolean) {
@@ -87,7 +88,7 @@ export function Action({
   const setRef = useCallback(
     (node: View | null) => {
       own.current = node
-      focusRef(node)
+      return focusRef(node)
     },
     [focusRef]
   )
@@ -139,6 +140,7 @@ export function Action({
       }}
       style={[
         styles.action,
+        { borderRadius: radii.sm },
         macCursor(disabled ? "default" : "pointer"),
         {
           backgroundColor: tint.interpolate({
@@ -173,7 +175,6 @@ const styles = StyleSheet.create({
   action: {
     minHeight: Platform.OS === "macos" ? 34 : 44,
     borderWidth: 1,
-    borderRadius: radii.sm,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 10,

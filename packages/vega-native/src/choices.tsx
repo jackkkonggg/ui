@@ -1,5 +1,5 @@
 import React from "react"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors } from "@jackkkonggg/vega-tokens"
 import {
   activates,
   pressedState,
@@ -28,6 +28,7 @@ import { Icon, usePalette } from "./foundations"
 import { pressKeyFilter } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
+import { useControlRadii } from "./radius"
 
 type Orientation = "horizontal" | "vertical"
 
@@ -45,6 +46,28 @@ type CheckPresentation = {
 /** The shared keyboard model, applied to a Pressable's own key presses. */
 const activationKeyProps = (kind: ActivationKind) =>
   pressKeyFilter((key) => activates(kind, key))
+
+const switchSize = {
+  sm: { width: 24, height: 14 },
+  default: { width: 32, height: 18.4 },
+}
+
+export function SwitchSkeleton({
+  size = "default",
+}: {
+  size?: keyof typeof switchSize
+}) {
+  const p = usePalette()
+  return (
+    <View
+      style={{
+        ...switchSize[size],
+        backgroundColor: p.muted,
+        borderRadius: 10,
+      }}
+    />
+  )
+}
 
 function Check({
   kind,
@@ -65,6 +88,7 @@ function Check({
     defaultChecked?: CheckboxCheckedState
   }) {
   const p = usePalette()
+  const radii = useControlRadii()
   const [state, setState] = useControllableState<CheckboxCheckedState>(
     checkedProp,
     defaultChecked,
@@ -120,8 +144,9 @@ function Check({
     >
       <Animated.View
         style={{
-          width: toggle ? (small ? 24 : 32) : 16,
-          height: toggle ? (small ? 14 : 18.4) : 16,
+          ...(toggle
+            ? switchSize[small ? "sm" : "default"]
+            : { width: 16, height: 16 }),
           borderRadius: toggle ? 10 : radii.sm,
           borderWidth: 1,
           borderColor:
@@ -198,6 +223,7 @@ export function Toggle({
   variant = "default",
   size = "default",
 }: ToggleProps & { testID?: string }) {
+  const radii = useControlRadii()
   const [pressed, setPressed] = useControllableState(
     pressedProp,
     defaultPressed,
@@ -260,5 +286,21 @@ export function ButtonGroup({
         </JoinedButtonGroup.Provider>
       ))}
     </View>
+  )
+}
+
+/** A joined action and its independently operable menu trigger. Both can be wrapped by a tooltip. */
+export function SplitButton({
+  children,
+  trigger,
+}: {
+  children: React.ReactNode
+  trigger?: React.ReactNode
+}) {
+  return (
+    <ButtonGroup style={{ alignItems: "center", flexShrink: 0 }}>
+      {children}
+      {trigger}
+    </ButtonGroup>
   )
 }

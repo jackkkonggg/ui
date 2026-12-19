@@ -117,6 +117,41 @@ Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attri
 
 <ComponentPreview styleName="ui-sdk-vega" name="button-with-icon" />
 
+## Changing labels
+
+A button must keep its width while its label changes or an action is pending.
+Give `labelSet` every possible label, including the pending and retry states.
+The button reserves the widest one before the browser hydrates. Put a leading
+icon in the set to keep it centred with the visible label. For a label that animates, pass the animated element as `value` and keep the plain text alternatives in `labels`.
+
+```tsx
+<Button
+  data-vega-type="label"
+  labelSet={{
+    value: following ? "Following" : "Follow",
+    labels: ["Follow", "Following"],
+    icon: following ? <CheckIcon /> : <PlusIcon />,
+  }}
+  onClick={() => setFollowing(!following)}
+/>
+```
+
+When progress or status text changes continuously, use the status layout on
+a large button. It reserves a 28px icon slot for a progress indicator and
+up to two lines for the label. Keep that layout from the initial action
+through completion. Put longer explanations in the tooltip.
+
+```tsx
+<Button
+  size="lg"
+  labelSet={{ layout: "status", icon: indicator, value: status }}
+/>
+```
+
+For a link or placeholder, pair `buttonVariants({ size })` with
+`buttonContent({ size, labelSet })` to get the same spacing. See the
+[split button example](/docs/components/ui-sdk/button-group#dropdown-menu).
+
 ## Rounded
 
 Use the `rounded-full` class to make the button rounded.
@@ -149,7 +184,8 @@ You can use the `buttonVariants` helper to make a link look like a button.
 
 The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.
 
-| Prop      | Type                                                                                 | Default     |
-| --------- | ------------------------------------------------------------------------------------ | ----------- |
-| `variant` | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`        | `"default"` |
-| `size`    | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"` | `"default"` |
+| Prop       | Type                                                                                                                                                     | Default     |
+| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `variant`  | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`                                                                            | `"default"` |
+| `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"`                                                                     | `"default"` |
+| `labelSet` | `{ value: React.ReactNode; labels: readonly string[]; icon?: React.ReactNode }` or `{ layout: "status"; value: React.ReactNode; icon: React.ReactNode }` | –           |

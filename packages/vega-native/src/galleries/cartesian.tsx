@@ -20,6 +20,7 @@ import {
   type PlotProps,
 } from "./chart-model"
 import { ChartClip, CurveSeries, GrowingBar } from "./chart-motion"
+import { ChartGrid } from "./chart-plot"
 
 export function Cartesian(p: PlotProps) {
   const {
@@ -210,28 +211,23 @@ export function Cartesian(p: PlotProps) {
           </LinearGradient>
         ))}
       </Defs>
-      {p.showGrid !== false &&
-        kind !== "tooltip" &&
-        ticks.map((t) => {
-          const v = min + ((upper - min) * t) / 4
-          return (
-            <G key={t}>
-              <Line
-                x1={left}
-                x2={width - right}
-                y1={y(v)}
-                y2={y(v)}
-                stroke={grid}
-                strokeOpacity={dateTicks ? 0.5 : 1}
-              />
-              {variant === "axes" && (
-                <Text {...font} x={left - 6} y={y(v) + 4} textAnchor="end">
-                  {Math.round(v)}
-                </Text>
-              )}
-            </G>
-          )
-        })}
+      {p.showGrid !== false && kind !== "tooltip" && (
+        <ChartGrid
+          left={left}
+          right={width - right}
+          font={font}
+          color={grid}
+          opacity={dateTicks ? 0.5 : 1}
+          ticks={ticks.map((t) => {
+            const value = min + ((upper - min) * t) / 4
+            return {
+              value,
+              y: y(value),
+              label: variant === "axes" ? String(Math.round(value)) : undefined,
+            }
+          })}
+        />
+      )}
       {data.map(
         (row, i) =>
           p.showXAxis !== false &&

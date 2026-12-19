@@ -18,6 +18,8 @@ Set `NEXT_PUBLIC_APP_URL` to the public site origin before building and starting
 
 ## Install components
 
+React apps can also install a versioned [Vega Web](packages/vega-web/README.md) package built from this registry. Its browser tests guard against layout shifts when a control changes state.
+
 Initialize a supported React app from the published Vega registry base, then add components by their registry names.
 
 ```sh

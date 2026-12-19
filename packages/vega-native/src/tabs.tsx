@@ -3,7 +3,7 @@
  * `onLayout` to place the travelling indicator, and handles macOS keys with `keyboardProps`. Which tab a key focuses and
  * selects comes from the shared model, so it matches the web host.
  */
-import React, {
+import {
   createContext,
   use,
   useCallback,
@@ -11,7 +11,7 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { colors, motionDuration, radii } from "@jackkkonggg/vega-tokens"
+import { colors, motionDuration } from "@jackkkonggg/vega-tokens"
 import {
   rovingFocusForKey,
   rovingKeysFor,
@@ -27,7 +27,13 @@ import {
   type TabsProps,
   type TabsTriggerProps,
 } from "@jackkkonggg/vega-ui/tabs"
-import { Animated, ScrollView, View, type LayoutRectangle } from "react-native"
+import {
+  Animated,
+  ScrollView,
+  View,
+  type LayoutRectangle,
+  type ViewStyle,
+} from "react-native"
 
 import { Action } from "./action"
 import { useDirection } from "./direction"
@@ -35,6 +41,7 @@ import { focusControl } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
 import { keyboardProps, pressFocuses, rovingTabStop } from "./keys"
 import { motion, useReducedMotion } from "./motion"
+import { useControlRadii } from "./radius"
 
 type TabsState = {
   value: string | undefined
@@ -51,7 +58,7 @@ type ListState = {
   register: (stop: TabStop, view: View | null) => void
   unregister: (value: string) => void
   measure: (value: string, frame: LayoutRectangle) => void
-  pressed: (value: string) => void
+  pressed: (value: string, focus: boolean) => void
   blurred: (value: string) => void
 }
 const ListContext = createContext<ListState | null>(null)
@@ -95,14 +102,25 @@ export function TabsList({
   variant = "default",
   "aria-label": label,
   stretch = false,
+  activation = "automatic",
+  previousValue,
+  gap,
+  style,
   testID,
   children,
 }: TabsListProps & {
   /** Share the row equally between tabs instead of scrolling a strip. */
   stretch?: boolean
+  /** Navigation can move focus with the arrows and wait for Enter to open a page. */
+  activation?: "automatic" | "manual"
+  /** A newly mounted navigation bar carries the indicator from the page it replaced. */
+  previousValue?: string
+  gap?: number
+  style?: ViewStyle
   testID?: string
 }) {
   const p = usePalette()
+  const radii = useControlRadii()
   const { value, select, orientation } = useTabs()
   const views = useRef(new Map<string, View>())
   const [stops, setStops] = useState<readonly TabStop[]>([])
@@ -118,7 +136,7 @@ export function TabsList({
     ? [...stops].sort((a, b) => position(a) - position(b))
     : stops
   function position(tab: TabStop) {
-    const frame = frames[tab.value]
+    const frame = frames[tab.value]!
     return vertical ? frame.y : rtl ? -frame.x : frame.x
   }
   const stop = cursor ?? rovingStop(ordered, value)
@@ -139,7 +157,10 @@ export function TabsList({
     const next = rovingFocusForKey(ordered, stop, key, roving)
     if (next === undefined || next === stop) return
     pendingFocus.current = next
-    const selected = selectionAfterFocus(ordered, next, value)
+    const selected =
+      activation === "manual"
+        ? value
+        : selectionAfterFocus(ordered, next, value)
     setCursor(selected === next ? undefined : next)
     if (selected !== undefined) select(selected)
   })
@@ -149,7 +170,7 @@ export function TabsList({
     setStops((prev) => {
       const index = prev.findIndex((item) => item.value === tab.value)
       if (index === -1) return [...prev, tab]
-      if (!!prev[index].disabled === !!tab.disabled) return prev
+      if (!!prev[index]!.disabled === !!tab.disabled) return prev
       return prev.map((item, i) => (i === index ? tab : item))
     })
   }, [])
@@ -177,9 +198,9 @@ export function TabsList({
           : { ...prev, [tab]: frame }
       }),
     // Pressing a tab focuses it, as on web, so the keys work after a click.
-    pressed: (tab) => {
+    pressed: (tab, focus) => {
       setCursor(undefined)
-      if (pressFocuses) {
+      if (focus && pressFocuses) {
         if (tab === stop) focusControl(views.current.get(tab) ?? null)
         else {
           pendingFocus.current = tab
@@ -197,18 +218,24 @@ export function TabsList({
   }
 
   const active = value === undefined ? undefined : frames[value]
+  const from = previousValue === undefined ? undefined : frames[previousValue]
+  const waitingForStart =
+    previousValue !== undefined &&
+    !from &&
+    stops.some((tab) => tab.value === previousValue)
+  const visible = cursor ? frames[cursor] : active
   const strip = useRef<ScrollView>(null)
   const scrollX = useRef(0)
   const [visibleWidth, setVisibleWidth] = useState(0)
   const reducedMotion = useReducedMotion()
   useLayoutEffect(() => {
-    if (!strip.current || !active || !visibleWidth) return
+    if (!strip.current || !visible || !visibleWidth) return
     // Include the tab list's three-point inset at both edges.
-    const end = active.x + active.width + 6
-    const x = Math.min(active.x, Math.max(scrollX.current, end - visibleWidth))
+    const end = visible.x + visible.width + 6
+    const x = Math.min(visible.x, Math.max(scrollX.current, end - visibleWidth))
     if (x !== scrollX.current)
       strip.current.scrollTo({ x, animated: !reducedMotion })
-  }, [active, visibleWidth, reducedMotion])
+  }, [visible, visibleWidth, reducedMotion])
 
   const tablist = (
     <View
@@ -216,25 +243,27 @@ export function TabsList({
       accessibilityLabel={label}
       testID={testID}
       style={{
-        alignSelf: stretch && !vertical ? "stretch" : "flex-start",
+        alignSelf: stretch ? "stretch" : "flex-start",
         maxWidth: stretch || vertical ? "100%" : undefined,
         padding: 3,
         borderRadius: line ? 0 : radii.lg,
         backgroundColor: line ? "transparent" : p.muted,
+        ...style,
       }}
     >
       <View
         {...keys}
         style={{
           flexDirection: vertical ? "column" : "row",
-          gap: line ? 4 : 0,
+          gap: gap ?? (line ? 4 : 0),
         }}
       >
-        {active && value !== undefined && (
+        {active && !waitingForStart && value !== undefined && (
           <TabIndicator
             key={orientation}
             value={value}
             frame={active}
+            from={from}
             vertical={vertical}
             line={line}
             testID={testID && testID + "-indicator"}
@@ -267,7 +296,17 @@ export function TabsTrigger({
   disabled = false,
   "aria-label": label,
   children,
-}: TabsTriggerProps) {
+  testID,
+  style,
+  onIntent,
+  focusOnPress = true,
+}: TabsTriggerProps & {
+  /** Disable when the newly mounted panel takes focus, such as a search field. */
+  focusOnPress?: boolean
+  testID?: string
+  style?: ViewStyle
+  onIntent?: () => void
+}) {
   const p = usePalette()
   const tabs = useTabs()
   const list = use(ListContext)
@@ -295,11 +334,15 @@ export function TabsTrigger({
       disabled={disabled}
       focusableWhenDisabled
       focusable={rovingTabStop ? value === list.stop : undefined}
-      testID={list.testID && list.testID + "-" + value}
-      onHoverIn={() => setHovered(true)}
+      testID={testID ?? (list.testID && list.testID + "-" + value)}
+      onFocus={onIntent}
+      onHoverIn={() => {
+        setHovered(true)
+        onIntent?.()
+      }}
       onHoverOut={() => setHovered(false)}
       onBlur={() => list.blurred(value)}
-      onPress={() => list.pressed(value)}
+      onPress={() => list.pressed(value, focusOnPress)}
       style={{
         minHeight: 30,
         flexShrink: list.stretch || vertical ? 1 : 0,
@@ -310,6 +353,7 @@ export function TabsTrigger({
         justifyContent: vertical ? "flex-start" : "center",
         paddingHorizontal: 8,
         paddingVertical: 0,
+        ...style,
       }}
     >
       <Foreground color={color} iconSize={16}>
@@ -337,22 +381,30 @@ const tabEasing = motion.ease
 function TabIndicator({
   value,
   frame,
+  from,
   vertical,
   line,
   testID,
 }: {
   value: string
   frame: LayoutRectangle
+  from?: LayoutRectangle
   vertical: boolean
   line: boolean
   testID?: string
 }) {
   const p = usePalette()
   const targetOffset = vertical ? frame.y : frame.x
+  const radii = useControlRadii()
   const targetLength = vertical ? frame.height : frame.width
-  const [offset] = useState(() => new Animated.Value(targetOffset))
-  const [length] = useState(() => new Animated.Value(targetLength))
-  const previous = useRef(value)
+  const start = from ?? frame
+  const [offset] = useState(
+    () => new Animated.Value(vertical ? start.y : start.x)
+  )
+  const [length] = useState(
+    () => new Animated.Value(vertical ? start.height : start.width)
+  )
+  const previous = useRef(from ? undefined : value)
   const reduceMotion = useReducedMotion()
   useLayoutEffect(() => {
     const selectionChanged = previous.current !== value
@@ -401,18 +453,16 @@ function TabIndicator({
             },
         vertical
           ? {
-              top: 0,
+              top: offset,
               left: line ? frame.x + frame.width + 1 : frame.x,
               width: line ? 2 : frame.width,
               height: length,
-              transform: [{ translateY: offset }],
             }
           : {
-              left: 0,
+              left: offset,
               top: line ? frame.y + frame.height + 2 : frame.y,
               width: length,
               height: line ? 2 : frame.height,
-              transform: [{ translateX: offset }],
             },
       ]}
     />

@@ -25,10 +25,8 @@ export const motion = {
   spring(t: number) {
     const x = Math.max(0, Math.min(1, t)) * (springSamples.length - 1)
     const i = Math.floor(x)
-    return (
-      springSamples[i] +
-      ((springSamples[i + 1] ?? 1) - springSamples[i]) * (x - i)
-    )
+    const start = springSamples[i]!
+    return start + ((springSamples[i + 1] ?? 1) - start) * (x - i)
   },
 }
 

@@ -33,19 +33,116 @@ const buttonVariants = cva(
   }
 )
 
+type ButtonContentProps = Pick<VariantProps<typeof buttonVariants>, "size"> & {
+  labelSet?:
+    | {
+        value: React.ReactNode
+        labels: readonly string[]
+        icon?: React.ReactNode
+      }
+    | {
+        layout: "status"
+        value: React.ReactNode
+        icon: React.ReactNode
+        /** Supply null when the second line is temporarily empty to retain the wider slot. */
+        detail?: React.ReactNode
+      }
+  children?: React.ReactNode
+}
+
+/** Buttons, styled links and placeholders reserve the same space before hydration. */
+function buttonContent({ labelSet, children, size }: ButtonContentProps) {
+  if (!labelSet) return children
+  // Progress text has no finite label set. The icon can grow into a meter
+  // and the text can wrap without moving a neighbouring action.
+  if ("layout" in labelSet) {
+    return (
+      <>
+        <span
+          data-action-label="status"
+          data-icon="inline-start"
+          className={cn(
+            "inline-flex shrink-0 items-center justify-center gap-[inherit]",
+            labelSet.detail === undefined ? "w-37" : "w-48"
+          )}
+        >
+          <span className="inline-grid size-7 shrink-0 place-items-center">
+            {labelSet.icon}
+          </span>
+          {labelSet.detail == null ? (
+            <span className="line-clamp-2 min-w-0 text-sm leading-4 text-balance whitespace-normal tabular-nums">
+              {labelSet.value}
+            </span>
+          ) : (
+            <span className="inline-grid min-w-0 justify-items-center text-xs leading-4 tabular-nums">
+              <span>{labelSet.value}</span>
+              <span className="font-medium opacity-75">{labelSet.detail}</span>
+            </span>
+          )}
+        </span>
+        {children}
+      </>
+    )
+  }
+  const { value, labels, icon } = labelSet
+  const iconSize =
+    size === "xs" || size === "icon-xs"
+      ? "size-3"
+      : "size-[var(--button-label-icon-size,1rem)]"
+  const row = "col-start-1 row-start-1 inline-flex items-center gap-[inherit]"
+  return (
+    <>
+      <span
+        data-action-label=""
+        data-icon={icon ? "inline-start" : undefined}
+        className="inline-grid justify-items-center gap-[inherit]"
+      >
+        <span className={row}>
+          {icon && (
+            <span className={cn("inline-grid place-items-center", iconSize)}>
+              {icon}
+            </span>
+          )}
+          {value}
+        </span>
+        {Array.from(new Set(labels)).map((label) =>
+          label === value ? null : (
+            <span
+              key={label}
+              data-label={label}
+              className={cn(row, "invisible after:content-[attr(data-label)]")}
+            >
+              {icon && <span className={iconSize} />}
+            </span>
+          )
+        )}
+      </span>
+      {children}
+    </>
+  )
+}
+
 function Button({
   className,
   variant = "default",
   size = "default",
+  labelSet,
+  children,
   ...props
 }: React.ComponentProps<typeof ButtonPrimitive> &
-  VariantProps<typeof buttonVariants>) {
+  VariantProps<typeof buttonVariants> &
+  Pick<ButtonContentProps, "labelSet">) {
   return (
     <ButtonPrimitive
       className={cn(buttonVariants({ variant, size, className }))}
       {...props}
-    />
+    >
+      {typeof children === "function"
+        ? (state) =>
+            buttonContent({ labelSet, children: children(state), size })
+        : buttonContent({ labelSet, children, size })}
+    </ButtonPrimitive>
   )
 }
 
-export { Button, buttonVariants }
+export { Button, buttonContent, buttonVariants }

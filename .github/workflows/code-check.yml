@@ -19,4 +19,6 @@ jobs:
       - run: git diff --exit-code -- apps/v4/public/r/vega
       - run: pnpm check
       - run: pnpm test
+      - run: pnpm --filter @jackkkonggg/vega-web exec playwright install --with-deps --only-shell chromium
+      - run: pnpm --filter @jackkkonggg/vega-web test
       - run: pnpm build

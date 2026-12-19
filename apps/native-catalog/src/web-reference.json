@@ -530,6 +530,17 @@
           "You can also enable this during project setup with `npx shadcn@latest init --pointer`.",
           "```css\n@layer base {\n  button:not(:disabled),\n  [role=\"button\"]:not(:disabled) {\n    cursor: pointer;\n  }\n}\n```"
         ]
+      },
+      {
+        "id": "guide-1",
+        "title": "Changing labels",
+        "blocks": [
+          "A button must keep its width while its label changes or an action is pending.\nGive `labelSet` every possible label, including the pending and retry states.\nThe button reserves the widest one before the browser hydrates. Put a leading\nicon in the set to keep it centred with the visible label. For a label that animates, pass the animated element as `value` and keep the plain text alternatives in `labels`.",
+          "```tsx\n<Button\n  data-vega-type=\"label\"\n  labelSet={{\n    value: following ? \"Following\" : \"Follow\",\n    labels: [\"Follow\", \"Following\"],\n    icon: following ? <CheckIcon /> : <PlusIcon />,\n  }}\n  onClick={() => setFollowing(!following)}\n/>\n```",
+          "When progress or status text changes continuously, use the status layout on\na large button. It reserves a 28px icon slot for a progress indicator and\nup to two lines for the label. Keep that layout from the initial action\nthrough completion. Put longer explanations in the tooltip.",
+          "```tsx\n<Button\n  size=\"lg\"\n  labelSet={{ layout: \"status\", icon: indicator, value: status }}\n/>\n```",
+          "For a link or placeholder, pair `buttonVariants({ size })` with\n`buttonContent({ size, labelSet })` to get the same spacing. See the\n[split button example](/docs/components/ui-sdk/button-group#dropdown-menu)."
+        ]
       }
     ],
     "sections": [
@@ -543,7 +554,7 @@
         "title": "Button",
         "blocks": [
           "The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.",
-          "| Prop      | Type                                                                                 | Default     |\n| --------- | ------------------------------------------------------------------------------------ | ----------- |\n| `variant` | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`        | `\"default\"` |\n| `size`    | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"` | `\"default\"` |"
+          "| Prop       | Type                                                                                                                                                     | Default     |\n| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |\n| `variant`  | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`                                                                            | `\"default\"` |\n| `size`     | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"`                                                                     | `\"default\"` |\n| `labelSet` | `{ value: React.ReactNode; labels: readonly string[]; icon?: React.ReactNode }` or `{ layout: \"status\"; value: React.ReactNode; icon: React.ReactNode }` | –           |"
         ],
         "apiIndex": 0
       }
@@ -592,16 +603,25 @@
       },
       {
         "id": "api-1",
+        "title": "SplitButton",
+        "blocks": [
+          "Pass the main button or link as `children` and its menu as `trigger`. Each\nhalf has its own focus and press target. Tooltips can wrap either half.\nOmit `trigger` when there are no options to show. The main action keeps\nall four corners and stays mounted.",
+          "```tsx\n<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{\n      value: following ? \"Following\" : \"Follow\",\n      labels: [\"Follow\", \"Following\"],\n    }}\n  />\n</SplitButton>\n```"
+        ],
+        "apiIndex": 1
+      },
+      {
+        "id": "api-2",
         "title": "ButtonGroupSeparator",
         "blocks": [
           "The `ButtonGroupSeparator` component visually divides buttons within a group.",
           "| Prop          | Type                         | Default      |\n| ------------- | ---------------------------- | ------------ |\n| `orientation` | `\"horizontal\" \\| \"vertical\"` | `\"vertical\"` |",
           "```tsx\n<ButtonGroup>\n  <Button>Button 1</Button>\n  <ButtonGroupSeparator />\n  <Button>Button 2</Button>\n</ButtonGroup>\n```"
         ],
-        "apiIndex": 1
+        "apiIndex": 2
       },
       {
-        "id": "api-2",
+        "id": "api-3",
         "title": "ButtonGroupText",
         "blocks": [
           "Use this component to display text within a button group.",
@@ -610,7 +630,7 @@
           "Use the `render` prop to render a custom component as the text, for example a label.",
           "```tsx\nimport { ButtonGroupText } from \"@/components/ui/button-group\"\nimport { Label } from \"@/components/ui/label\"\n\nexport function ButtonGroupTextDemo() {\n  return (\n    <ButtonGroup>\n      <ButtonGroupText render={<Label htmlFor=\"name\" />}>Text</ButtonGroupText>\n      <Input placeholder=\"Type something here...\" id=\"name\" />\n    </ButtonGroup>\n  )\n}\n```"
         ],
-        "apiIndex": 2
+        "apiIndex": 3
       }
     ]
   },

@@ -1,0 +1,14 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "jsx": "react-jsx",
+    "strict": true,
+    "skipLibCheck": true,
+    "declaration": true,
+    "outDir": "./build/dist",
+    "rootDir": "./build/src",
+    "types": []
+  },
+  "include": ["build/src"]
+}

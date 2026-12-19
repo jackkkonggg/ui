@@ -77,25 +77,14 @@ comparison and XCUITests catch them there.
    - A host passes or it does not ship. This replaces "one implementation" as the guarantee against drift.
 6. **Dependencies are a known risk.** react-strict-dom is pre-1.0 (`0.0.55` in `vega/packages/universal-ui`). Keep
    its use behind the host split, so a breaking release touches rendering files only, never contracts or models.
-7. **Tokens come from Vega's design system.**
-   - `packages/vega-tokens` is generated from `vega/packages/design-system`: colour, type roles, spacing and the full
-     motion recipe set. It is not read back out of web CSS.
-   - Drift today:
-
-     | Token       | Here           | Vega            |
-     | ----------- | -------------- | --------------- |
-     | Radius      | 4/6/8 px       | 0               |
-     | Destructive | `.72 .14 25`   | `.62 .13 25`    |
-     | Focus ring  | white/50%      | white/30%       |
-     | Accent      | white/10%      | `.224`          |
-     | Motion      | four durations | full recipe set |
-8. **Product decisions are made once.**
-   - Vega is dark-only, has square corners, and treats reduced motion and assistive technology as out of scope for its
-     product.
-   - These are theme and product settings, not library structure. Hosts keep their accessibility APIs (rule 3)
-     whatever the theme.
-   - Either the Vega theme sets dark mode and square corners here, or this repo keeps light mode and reduced motion as
-     options the Vega theme turns off (see Open decisions). It must not quietly differ.
+7. **The registry owns the shared theme.**
+   - `packages/vega-web` builds the web theme from `apps/v4/registry/vega-theme.json`. Vega uses the dark
+     theme and the default `sharp` preset. The registry's radius scale remains available as `rounded`.
+     `packages/vega-tokens` derives colours and radii for JavaScript renderers from the registry CSS.
+     The type roles and fonts come from Vega's web typography. Vega keeps its motion recipes and media treatments.
+8. **Product decisions are made once.** Vega uses the dark theme and treats reduced motion and assistive
+   technology as out of scope for its product. The library keeps its host APIs (rule 3) and currently offers
+   a light theme for other consumers.
 9. **Upstream shadcn is a source of coverage and ideas, not code Vega runs.** Keep the merge review
    (`docs/upstream.md`) and port useful upstream changes into the shared components.
 
@@ -109,8 +98,14 @@ component gets them without opting in, and the same event moves the same way eve
    with a fine pointer (`(hover: hover) and (pointer: fine)`).
 2. **Icons.** An icon inside any button scales to 1.05 on hover and 0.95 on press. Controls drawn over media add a
    larger hit area and press to 0.96.
-3. **Changing labels.**
-   - A label keeps the width of its widest version, so the control never changes size.
+3. **No unexpected layout shifts.**
+   - Every component must reserve its space on the first render. Loading, changing a label or icon, showing a
+     confirmation and retrying an action must leave the control and its neighbours in place. Check this in the
+     library with a browser test that measures both the control and the next item, including changes just after
+     input that the browser's cumulative layout shift (CLS) metric can miss.
+   - A button with several possible labels takes the whole set in `labelSet`. The button reserves its widest
+     label before hydration and centres the current label with its icon. Links and placeholders use the same
+     `buttonContent` and size. A screen should never need to measure text or render hidden copies itself.
    - A change swaps with a 2 px blur at 98% scale on snap; opacity is linear and the departing label leaves the layout.
    - Icon swaps such as play to pause use the same timing.
 4. **Changing numbers.** Counters, progress and prices roll digit by digit on a motion token: `ui` for polled values,
@@ -144,8 +139,7 @@ component gets them without opting in, and the same event moves the same way eve
 
 ## Design rules
 
-These preserve Vega web's current look. Values come from `vega/packages/design-system`, which wins on any
-disagreement.
+Use the registry theme for shared components. Keep full-bleed media and playback treatments in Vega.
 
 - **Type**
   - Onest for interface text. IBM Plex Mono 500/600 for metadata, tags and numerals.
@@ -153,10 +147,12 @@ disagreement.
   - Facts on one line are separated by hairline rules.
 - **Colour.** Dark only.
   - Background `.151`, card `.188`, popover `.224`, foreground `.967`.
-  - Borders white/9%, inputs white/14%, focus ring white/30%, destructive `.62 .13 25`.
+  - Borders white/9%, inputs white/14%, focus ring white/50%, destructive `.72 .14 25`.
   - Menu surface `rgb(9 9 11 / .97)` with a white/14% border, max width 22rem.
-- **Shape.** Square corners. Buttons come in fixed sizes (32/38/44 px, variants primary, secondary, overlay, ghost,
-  quiet, danger), and call sites never restyle them.
+- **Shape.** Vega web uses square corners for controls, tabs, artwork, cards, panels, dialogs and sheets.
+  Skeletons and focus rings follow the same shape as the content. Keep count badges, status dots and
+  switches rounded. The standard control heights are 32, 38 and 44 px. Other apps can opt into the
+  [Subtle or Rounded presets](../packages/vega-web/README.md#corner-styles) without changing layout.
 - **Loader mark.** Two slits skewed −14°, on a 1.1 s cycle with a 0.18 s phase.
 - **Density.**
   - Show less data. Layouts are airy and led by artwork, and sizes and counts are not always on.
@@ -238,9 +234,9 @@ first three close gaps Vega needs now.
 
 ### New components
 
-- **Split button.** A main action plus a caret that opens more options, drawn as one control. The caret overlaps the
-  main half by a pixel so they share one border, and each half grows from that shared edge on hover and press. Vega
-  uses it for Play and Download on the title page (`vega/packages/ui/src/components/split-button.tsx`).
+- **Split button.** `SplitButton` in `apps/v4/registry/bases/ui-sdk/ui/button-group.tsx` joins a main action
+  and an optional menu trigger. They share a straight edge. The outside corners follow the preset. Play and
+  Download on Vega's title page are examples. Vega decides which actions the menu offers.
 - **Rail.**
   - A titled horizontal section: header with a "See all" link and the carousel's pager dashes beside it, then the
     carousel.
@@ -253,8 +249,8 @@ first three close gaps Vega needs now.
   - Roving focus across rows that aren't mounted, and scroll restoration.
 - **Variants of existing components:**
   - **media card**: artwork zoom, poster lift, press 0.98, and a pending state that matches the card;
-  - **radio and toggle cards**: tiles that act as radios or pressed buttons, with a set number per row. Vega uses them
-    for playback speed and the sleep timer (`vega/packages/ui/src/components/choice-grid.tsx`).
+  - **Radio cards** present one choice from a set, such as playback speed or a sleep timer. Use toggle cards
+    for independent on/off choices. A grid only arranges the cards. It needs no additional choice component.
 
 ### Stay in Vega
 
@@ -275,15 +271,12 @@ first three close gaps Vega needs now.
 
 ## Order of work
 
-1. **Now.**
-   - Vega builds the drawer, the keyboard menu and the virtualized list to these rules in `vega/packages/universal-ui`,
-     against real screens (plan phases U3c, U3d and U4).
-   - Here: generate `packages/vega-tokens` from Vega's design system, write the behaviour rules into the base pieces,
-     and add no new native-only components to `packages/vega-native`.
-2. **After Vega's drawer lands (U3d).** Move `universal-ui`'s components and overlays, and the design-system tokens,
-   into this repo as packages. Vega imports them from here, and the catalog and pixel tests cover them.
-3. **Then, one component at a time.** Rebuild the remaining inventory to the same rules. Retire each component's
-   `packages/vega-native` version and its registry-only web version as it lands.
+1. **Web package.** Build the registry controls and theme in `packages/vega-web`. Check layout stability in
+   the library, including the surrounding controls before hydration and during interaction.
+2. **Web integration.** Keep product views in `vega/packages/universal-ui`. Use the web host for the registry
+   controls and test navigation, account and player flows at phone and desktop widths.
+3. **React Native for macOS.** Reuse each agreed contract and the shared tokens. Verify the native host
+   against the catalog and the web behaviour tests before retiring an existing implementation.
 
 ## Pilot: keyboard contracts
 
@@ -552,8 +545,8 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
 ## Open decisions
 
 - Whether this repo keeps light mode and reduced motion as options for other consumers, or is Vega-only.
-- Package names and publishing (today `@jackkkonggg/vega-native`, `@jackkkonggg/vega-ui` and
-  `@jackkkonggg/vega-tokens`, packed locally and unpublished).
+- Package names and publishing (today `@jackkkonggg/vega-web`, `@jackkkonggg/vega-native`,
+  `@jackkkonggg/vega-ui` and `@jackkkonggg/vega-tokens`, packed locally and unpublished).
 - Whether the shadcn registry and docs site stay the public face of the shared packages, or become a separate
   showcase.
 

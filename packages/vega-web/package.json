@@ -1,0 +1,92 @@
+{
+  "name": "@jackkkonggg/vega-web",
+  "version": "0.5.0",
+  "description": "Vega registry components for React and Tailwind CSS.",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jackkkonggg/ui.git",
+    "directory": "packages/vega-web"
+  },
+  "files": [
+    "build/dist"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "exports": {
+    "./avatar": "./build/dist/avatar.js",
+    "./badge": "./build/dist/badge.js",
+    "./button": "./build/dist/button.js",
+    "./button-group": "./build/dist/button-group.js",
+    "./button-layout": "./build/dist/button-layout.js",
+    "./card": "./build/dist/card.js",
+    "./chart": "./build/dist/chart.js",
+    "./checkbox": "./build/dist/checkbox.js",
+    "./copy-button": "./build/dist/copy-button.js",
+    "./count-badge": "./build/dist/count-badge.js",
+    "./facts": "./build/dist/facts.js",
+    "./input": "./build/dist/input.js",
+    "./kbd": "./build/dist/kbd.js",
+    "./overflow-tooltip": "./build/dist/overflow-tooltip.js",
+    "./popover": "./build/dist/popover.js",
+    "./progress": "./build/dist/progress.js",
+    "./radio-card": "./build/dist/radio-card.js",
+    "./radio-group": "./build/dist/radio-group.js",
+    "./radius": "./build/dist/radius.js",
+    "./rail": "./build/dist/rail.js",
+    "./select": "./build/dist/select.js",
+    "./separator": "./build/dist/separator.js",
+    "./skeleton": "./build/dist/skeleton.js",
+    "./switch": "./build/dist/switch.js",
+    "./table": "./build/dist/table.js",
+    "./tabs": "./build/dist/tabs.js",
+    "./textarea": "./build/dist/textarea.js",
+    "./toggle": "./build/dist/toggle.js",
+    "./toggle-group": "./build/dist/toggle-group.js",
+    "./tooltip": "./build/dist/tooltip.js",
+    "./motion.css": "./build/dist/motion.css",
+    "./theme.css": "./build/dist/theme.css",
+    "./typography.css": "./build/dist/typography.css",
+    "./layer.css": "./build/dist/layer.css",
+    "./rail.css": "./build/dist/rail.css"
+  },
+  "scripts": {
+    "build": "node generate.ts && tsc -p tsconfig.json",
+    "prepack": "pnpm build",
+    "typecheck": "pnpm build && tsc -p tsconfig.test.json",
+    "test": "pnpm typecheck && node --import tsx --test layout.test.ts"
+  },
+  "dependencies": {
+    "@phosphor-icons/react": "^2.1.10",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "class-variance-authority": "^0.7.1",
+    "tailwind-merge": "^3.6.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "recharts": "^3.8.0",
+    "tailwindcss": "^4.3.0"
+  },
+  "peerDependenciesMeta": {
+    "recharts": { "optional": true }
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "^4.3.0",
+    "@types/node": "^20",
+    "@types/react": "19.2.2",
+    "@types/react-dom": "19.2.2",
+    "esbuild": "^0.28.1",
+    "playwright": "^1.61.0",
+    "postcss": "^8.5.23",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "recharts": "3.8.0",
+    "tailwindcss": "^4.3.0",
+    "tsx": "^4.1.4",
+    "typescript": "^5.9.2"
+  }
+}

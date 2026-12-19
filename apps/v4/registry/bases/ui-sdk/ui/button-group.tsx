@@ -42,6 +42,45 @@ function ButtonGroup({
   )
 }
 
+/** The menu and tooltip may wrap a control, so the joined edges belong to the two slots. */
+function SplitButton({
+  children,
+  trigger,
+  className,
+  ...props
+}: React.ComponentProps<"span"> & {
+  children: React.ReactNode
+  trigger?: React.ReactNode
+}) {
+  const joined = trigger != null && typeof trigger !== "boolean"
+  return (
+    <span
+      data-slot="split-button"
+      className={cn("inline-flex shrink-0 items-center", className)}
+      {...props}
+    >
+      <span
+        data-slot="split-button-action"
+        className={cn(
+          "relative inline-flex hover:z-10 has-focus-visible:z-20",
+          joined &&
+            "[&_:is(button,a,[data-slot=skeleton])]:origin-right [&_:is(button,a,[data-slot=skeleton])]:rounded-e-none! rtl:[&_:is(button,a,[data-slot=skeleton])]:origin-left"
+        )}
+      >
+        {children}
+      </span>
+      {joined && (
+        <span
+          data-slot="split-button-trigger"
+          className="relative -ms-px inline-flex hover:z-10 has-focus-visible:z-20 [&_:is(button,a,[data-slot=skeleton])]:origin-left [&_:is(button,a,[data-slot=skeleton])]:rounded-s-none! [&_:is(button,a,[data-slot=skeleton])]:border-s-transparent rtl:[&_:is(button,a,[data-slot=skeleton])]:origin-right"
+        >
+          {trigger}
+        </span>
+      )}
+    </span>
+  )
+}
+
 function ButtonGroupText({
   className,
   render,
@@ -85,5 +124,6 @@ export {
   ButtonGroup,
   ButtonGroupSeparator,
   ButtonGroupText,
+  SplitButton,
   buttonGroupVariants,
 }

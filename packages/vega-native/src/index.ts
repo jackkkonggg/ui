@@ -82,3 +82,12 @@ export {
 } from "./motion"
 export { ScrollFadeView } from "./scroll-fade"
 export { ShimmerText } from "./shimmer-text"
+export {
+  VegaRadiusProvider,
+  useControlRadii,
+  type RadiusPreset,
+} from "./radius"
+export { CodeBlock } from "./code-block"
+export { ChartPlot, type ChartPlotProps } from "./galleries/chart-plot"
+export { Facts } from "./facts"
+export type { ButtonLabelSet } from "./button-label"

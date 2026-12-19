@@ -70,13 +70,13 @@ export function rovingFocusForKey(
     ? items
     : items.filter((item) => !item.disabled)
   if (!stops.length) return undefined
-  if (homeEnd && key === "Home") return stops[0].value
-  if (homeEnd && key === "End") return stops[stops.length - 1].value
+  if (homeEnd && key === "Home") return stops[0]?.value
+  if (homeEnd && key === "End") return stops[stops.length - 1]?.value
   const step = stepFor(key, axis, direction)
   if (step === 0) return undefined
   const index = stops.findIndex((item) => item.value === focused)
-  if (index === -1) return stops[step > 0 ? 0 : stops.length - 1].value
-  return stops[(index + step + stops.length) % stops.length].value
+  if (index === -1) return stops[step > 0 ? 0 : stops.length - 1]?.value
+  return stops[(index + step + stops.length) % stops.length]?.value
 }
 
 /** Where selection follows focus, it moves onto enabled items only; focusing a disabled item keeps the selection. */

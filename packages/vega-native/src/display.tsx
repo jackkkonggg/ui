@@ -1,5 +1,4 @@
 import React, { useState } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
 import type { BadgeProps } from "@jackkkonggg/vega-ui/badge"
 import type { KbdProps } from "@jackkkonggg/vega-ui/kbd"
 import type { ProgressProps } from "@jackkkonggg/vega-ui/progress"
@@ -16,7 +15,6 @@ import {
 } from "react-native"
 import Svg, { Defs, Path, Pattern, Rect } from "react-native-svg"
 
-import { Button } from "./controls"
 import {
   Foreground,
   Icon,
@@ -33,7 +31,7 @@ import {
   useMotionValue,
   useReducedMotion,
 } from "./motion"
-import { ScrollFadeView } from "./scroll-fade"
+import { useControlRadii } from "./radius"
 
 export { Panel as Card, Text as Typography }
 /** The shared Badge contract, plus native styling: `style`, and `textColor` for tinted badges. */
@@ -42,11 +40,14 @@ export function Badge({
   variant = "default",
   style,
   textColor,
+  testID,
 }: BadgeProps & {
+  testID?: string
   style?: ViewStyle
   textColor?: string
 }) {
   const p = usePalette()
+  const radii = useControlRadii()
   const background = {
     default: p.primary,
     secondary: p.secondary,
@@ -65,6 +66,7 @@ export function Badge({
   }
   return (
     <View
+      testID={testID}
       style={{
         alignSelf: "flex-start",
         minHeight: 20,
@@ -135,6 +137,7 @@ export function AspectRatio({
 }
 /** Muted, except on an inverted surface such as a tooltip, where it takes the surface's colour, as on web. */
 export function Kbd({ children }: KbdProps) {
+  const radii = useControlRadii()
   const p = usePalette()
   const foreground = useForeground()
   const surface = foreground?.inverse ? foreground.color.slice(0, 7) : undefined
@@ -227,6 +230,7 @@ export function Progress({
   max = 100,
   "aria-label": label = "Progress",
 }: ProgressProps) {
+  const radii = useControlRadii()
   const p = usePalette(),
     limit = Math.max(1, max),
     now = Math.max(0, Math.min(limit, value ?? 0))
@@ -319,6 +323,7 @@ export function Skeleton({
   round?: boolean
 }) {
   const p = usePalette()
+  const radii = useControlRadii()
   const phase = useMotionLoop(2000, pulse)
   return (
     <Animated.View
@@ -354,28 +359,6 @@ export function ScrollArea({
     </ScrollView>
   )
 }
-export function CodeBlock({
-  code,
-  language,
-  onCopy,
-}: {
-  code: string
-  language?: string
-  onCopy?: (code: string) => void
-}) {
-  const p = usePalette()
-  return (
-    <Panel style={{ gap: 8, backgroundColor: p.muted }}>
-      {language && <Text type="metadata">{language}</Text>}
-      <ScrollFadeView horizontal>
-        <Text selectable type="metadata">
-          {code}
-        </Text>
-      </ScrollFadeView>
-      {onCopy && <Button onClick={() => onCopy(code)}>Copy code</Button>}
-    </Panel>
-  )
-}
 /** Lays out, aligns text and handles arrow keys in the given reading direction for everything inside. */
 export function Direction({
   direction,
@@ -388,5 +371,37 @@ export function Direction({
     <TextDirection.Provider value={direction}>
       <View style={{ direction }}>{children}</View>
     </TextDirection.Provider>
+  )
+}
+
+/** Counts retain their circular ends at every corner preset. */
+export function CountBadge({
+  children,
+  testID,
+}: {
+  children: React.ReactNode
+  testID?: string
+}) {
+  return (
+    <Badge
+      testID={testID}
+      style={{
+        alignSelf: "center",
+        minHeight: 16,
+        minWidth: 16,
+        height: 16,
+        borderRadius: 8,
+        borderWidth: 0,
+        paddingHorizontal: 4,
+      }}
+    >
+      <Text
+        accessible={false}
+        type="label"
+        style={{ fontSize: 10, lineHeight: 14, fontVariant: ["tabular-nums"] }}
+      >
+        {children}
+      </Text>
+    </Badge>
   )
 }

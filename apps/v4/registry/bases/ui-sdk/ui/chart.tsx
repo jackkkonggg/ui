@@ -154,7 +154,7 @@ function ChartTooltipContent({
     const key = `${labelKey ?? item?.dataKey ?? item?.name ?? "value"}`
     const itemConfig = getPayloadConfigFromPayload(config, item, key)
     const value =
-      !labelKey && typeof label === "string"
+      !labelKey && (typeof label === "string" || typeof label === "number")
         ? (config[label]?.label ?? label)
         : itemConfig?.label
 
@@ -166,7 +166,7 @@ function ChartTooltipContent({
       )
     }
 
-    if (!value) {
+    if (value == null || value === "") {
       return null
     }
 
@@ -189,6 +189,7 @@ function ChartTooltipContent({
 
   return (
     <div
+      data-slot="chart-tooltip"
       className={cn("cn-chart-tooltip grid min-w-32 items-start", className)}
     >
       {!nestLabel ? tooltipLabel : null}
@@ -202,7 +203,11 @@ function ChartTooltipContent({
 
             return (
               <div
-                key={index}
+                key={JSON.stringify([
+                  item.graphicalItemId,
+                  String(item.dataKey ?? ""),
+                  item.name,
+                ])}
                 className={cn(
                   "flex w-full flex-wrap items-stretch gap-2 [&>svg]:h-2.5 [&>svg]:w-2.5 [&>svg]:text-muted-foreground",
                   indicator === "dot" && "items-center"
@@ -219,13 +224,11 @@ function ChartTooltipContent({
                         <div
                           className={cn(
                             "shrink-0 rounded-[2px] border-(--color-border) bg-(--color-bg)",
-                            {
-                              "h-2.5 w-2.5": indicator === "dot",
-                              "w-1": indicator === "line",
-                              "w-0 border-[1.5px] border-dashed bg-transparent":
-                                indicator === "dashed",
-                              "my-0.5": nestLabel && indicator === "dashed",
-                            }
+                            indicator === "dot" && "h-2.5 w-2.5",
+                            indicator === "line" && "w-1",
+                            indicator === "dashed" &&
+                              "w-0 border-[1.5px] border-dashed bg-transparent",
+                            nestLabel && indicator === "dashed" && "my-0.5"
                           )}
                           style={
                             {
@@ -300,7 +303,15 @@ function ChartLegendContent({
 
           return (
             <div
-              key={index}
+              key={
+                item.dataKey === undefined && item.value === undefined
+                  ? `anonymous-${index}`
+                  : JSON.stringify([
+                      String(item.dataKey ?? ""),
+                      item.value,
+                      item.type,
+                    ])
+              }
               className={cn(
                 "flex items-center gap-1.5 [&>svg]:h-3 [&>svg]:w-3 [&>svg]:text-muted-foreground"
               )}

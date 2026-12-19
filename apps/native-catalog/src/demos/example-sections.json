@@ -508,7 +508,7 @@
       "id": "button-group-dropdown-7",
       "name": "button-group-dropdown",
       "title": "Dropdown Menu",
-      "prose": "Create a split button group with a `DropdownMenu` component.",
+      "prose": "Use `SplitButton` for a primary action and its menu. Try switching between Follow and Following. The menu trigger stays in place as the label changes.",
       "previewClasses": "",
       "align": "center",
       "hideCode": false

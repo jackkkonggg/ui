@@ -10,7 +10,7 @@ export function macCursor(
   cursor: "pointer" | "default" | "text" | "col-resize" | "row-resize"
 ) {
   // The macOS renderer supports the desktop values beyond core's CursorValue type.
-  if (Platform.OS === "macos") return { cursor } as ViewStyle
+  return Platform.OS === "macos" ? ({ cursor } as ViewStyle) : undefined
 }
 
 export const vegaFocusProps =

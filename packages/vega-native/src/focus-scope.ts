@@ -49,11 +49,20 @@ export function useFocusScope(): FocusScopeRegistry {
 /** Registers a control with the nearest focus scope while it's mounted and enabled. Returns the ref to attach. */
 export function useFocusStop<T>(
   ref: React.Ref<T> | undefined,
-  disabled = false
+  disabled = false,
+  autoFocus = false
 ) {
   const scope = use(FocusScopeContext)
   const close = use(ClosePart)
   const own = useRef<T | null>(null)
+  const focusOnMount = useRef(autoFocus && !disabled)
+  useLayoutEffect(() => {
+    if (focusOnMount.current) {
+      focusOnMount.current = false
+      const target = own.current as View | null
+      target?.focus()
+    }
+  }, [])
   useLayoutEffect(() => {
     if (!scope || disabled) return
     // Every Vega control is a host view that `focusControl` can focus, TextInput included.
@@ -62,8 +71,15 @@ export function useFocusStop<T>(
   return useCallback(
     (node: T | null) => {
       own.current = node
-      if (typeof ref === "function") ref(node)
-      else if (ref) (ref as React.RefObject<T | null>).current = node
+      if (typeof ref === "function") {
+        const detach = ref(node)
+        if (typeof detach === "function")
+          return () => {
+            own.current = null
+            detach()
+          }
+      } else if (ref) (ref as React.RefObject<T | null>).current = node
+      return undefined
     },
     [ref]
   )

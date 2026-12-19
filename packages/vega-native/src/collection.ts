@@ -111,7 +111,7 @@ export function createRegistry<T>(
           const places = ids.map((x) => order.indexOf(x)).filter((x) => x >= 0)
           if (
             places.some(
-              (place, index) => index > 0 && place < places[index - 1]
+              (place, index) => index > 0 && place < places[index - 1]!
             )
           )
             refresh()
