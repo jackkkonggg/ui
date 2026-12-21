@@ -15,6 +15,7 @@ export type ButtonLabelSet =
       value: React.ReactNode
       icon: React.ReactNode
       detail?: React.ReactNode
+      maxWidth?: number
     }
 
 export function ButtonLabel({
@@ -48,7 +49,7 @@ function ActionFace({
     return (
       <View
         style={{
-          maxWidth: detail === undefined ? 148 : 192,
+          maxWidth: labelSet.maxWidth ?? (detail == null ? 148 : 192),
           height: 32,
           flexDirection: "row",
           alignItems: "center",
@@ -56,16 +57,7 @@ function ActionFace({
           gap,
         }}
       >
-        <View
-          style={{
-            width: 28,
-            height: 28,
-            alignItems: "center",
-            justifyContent: "center",
-          }}
-        >
-          {icon}
-        </View>
+        {icon}
         <View style={{ flexShrink: 1, alignItems: "center" }}>
           {textRuns(value, (text) => (
             <Text

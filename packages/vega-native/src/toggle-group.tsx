@@ -1,4 +1,5 @@
 import { createContext, useRef, useState } from "react"
+import { controlHeights, controlPadding } from "@jackkkonggg/vega-tokens"
 import {
   rovingFocusForKey,
   rovingKeysFor,
@@ -13,6 +14,7 @@ import {
 import { View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
+import { AnimatedContent } from "./animated-size"
 import {
   CollectionScope,
   useCollection,
@@ -134,8 +136,8 @@ export function ToggleGroup({
   )
 }
 
-const heights: Record<ToggleSize, number> = { sm: 32, default: 38, lg: 44 }
-const paddings: Record<ToggleSize, number> = { sm: 12, default: 14, lg: 20 }
+const heights: Record<ToggleSize, number> = controlHeights
+const paddings: Record<ToggleSize, number> = controlPadding
 const fontSizes: Record<ToggleSize, number> = { sm: 12, default: 14, lg: 16 }
 
 export function ToggleGroupItem({
@@ -181,22 +183,23 @@ export function ToggleGroupItem({
         paddingHorizontal: joined ? 8 : paddings[group.size],
         justifyContent: "center",
         borderRadius: radii.md,
-        gap: 4,
         ...(joined && index >= 0
           ? joinedStyle(index, group.items.length, group.vertical)
           : {}),
         ...style,
       }}
     >
-      {textRuns(children, (run) => (
-        <Text
-          accessible={false}
-          type="label"
-          style={{ fontSize: fontSizes[group.size] }}
-        >
-          {run}
-        </Text>
-      ))}
+      <AnimatedContent gap={joined ? 4 : group.size === "sm" ? 6 : 8}>
+        {textRuns(children, (run) => (
+          <Text
+            accessible={false}
+            type="label"
+            style={{ fontSize: fontSizes[group.size] }}
+          >
+            {run}
+          </Text>
+        ))}
+      </AnimatedContent>
     </Action>
   )
 }

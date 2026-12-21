@@ -63,7 +63,7 @@ function NavigationMenuItem({
 }
 
 const navigationMenuTriggerStyle = cva(
-  "cn-navigation-menu-trigger group/navigation-menu-trigger inline-flex h-9.5 w-max items-center justify-center outline-none disabled:pointer-events-none"
+  "cn-navigation-menu-trigger group/navigation-menu-trigger inline-flex h-10 w-max items-center justify-center outline-none disabled:pointer-events-none pointer-coarse:min-h-12"
 )
 
 function NavigationMenuTrigger({

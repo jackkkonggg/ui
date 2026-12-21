@@ -1,6 +1,12 @@
 # Vega Native
 
+Read [Vega taste](../../docs/vega-taste.md) for design decisions,
+[typography rules](../../apps/v4/content/docs/%28root%29/typography-rules.mdx) for text roles and
+[motion review](../../docs/vega-direction.md#motion-review) for interaction checks.
+
 Vega’s React Native package for iOS and macOS. It shares the web system’s colors, radii and 23 typography roles through `@jackkkonggg/vega-tokens`. The Apple catalog pairs React 19.2, React Native 0.83.10 and react-native-macos 0.83.1.
+
+Review [Vega design preferences](../../docs/vega-preferences.md) when composing native screens.
 
 ## Install in a native app
 
@@ -32,7 +38,7 @@ Keep the region mounted and reuse its layout. Text placeholders follow the role,
 ```
 
 Only `undefined` means pending. For explicit loading, error and empty states use
-`<Reveal ready={!loading} fallback={<Skeleton height={38} />}>…</Reveal>` around a 38-unit field.
+`<Reveal ready={!loading} fallback={<Skeleton height={40} />}>…</Reveal>` around a 40-unit field.
 Keep its label visible. Fade the outgoing placeholder for one linear snap after a sustained wait.
 Preserve data during refresh. Reduce Motion, keyboard input and fast reads settle immediately.
 
@@ -77,11 +83,27 @@ Use `RadioCard` inside `RadioGroup` for a single choice and `ToggleCard` for ind
 
 For a live graph with an existing scale model, use `ChartPlot` from `@jackkkonggg/vega-native/chart-plot`. Its `project` callback receives the plot width and height after insets. Return axis ticks and the bars, paths and markers to paint. Each continuous run gets its own path so missing samples leave a gap.
 
+### Intrinsic controls
+
+Use `layout="fit"` on `RadioCard` and `ToggleCard` for independent filters.
+The default `fill` keeps each card in its grid cell. A standalone `SelectTrigger`
+fits a single line up to 256 points including its caret. A trigger in a `Field`
+or with a specified width fills its column. Use `layout="fit"` or `layout="fill"`
+to choose explicitly. Status labels cap the face at 148 points without detail
+and 192 with detail. Set `maxWidth` in a status `labelSet` for a different cap.
+
+A compact action fits its visible children. Omit a missing mark and its gap.
+Keep both sides of an unmarked chip equal. Use the current icon width for
+Download and the ring width while progress is visible. Only reserve a common
+slot for a pair that always has a glyph. In a filter row, fit each independent
+choice. Keep equal columns for an intentional grid. Test wrapping inside a
+panel narrower than the window, including keyboard movement across rows.
+
 ## Interaction and motion
 
 Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 70 ms and release over 300 ms. Leave room at the edges for that movement. Keep navigation, overlay anchors and joined controls stationary. `ButtonGroup` owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. `SplitButton` uses that same group.
 
-Use `ActionGroup` for separate actions in a row. Its default gap is 8 points. Pair text and icon sizes by suffix, such as `size="lg"` and `size="icon-lg"`. The xs, sm, default and lg controls have minimum heights of 24, 32, 38 and 44 points. Their matching icon slots are 12, 16, 16 and 16 points. Use `ProgressButton progress={fraction}` to show a 0–1 progress value at the bottom edge without changing button geometry.
+Use `ActionGroup` for separate actions in a row. Its default gap is 8 points. Pair text and icon sizes by suffix, such as `size="lg"` and `size="icon-lg"`. The xs, sm, default and lg controls have minimum heights of 24, 32, 40 and 48 points. Their matching icon slots are 12, 16, 16 and 20 points. Use `ProgressButton progress={fraction}` to show a 0–1 progress value at the bottom edge without changing button geometry.
 
 Buttons fit the current label automatically. Use `AnimatedContent` for custom inline content, including a numeric `gap`, and `AnimatedSize` for an intrinsic view. The former defaults to `axis="width"` and the latter to `axis="both"`. Use `axis="height"` for wrapped text in a full-width column. Keep the measurement view independent of the dimension it animates. The first layout settles immediately. Later changes take 300 ms, move adjacent controls and can reverse in flight. Put focus rings and outward transforms outside the measured clip. Match asynchronous fallback geometry with `Pending` and `Reveal`.
 
@@ -109,9 +131,9 @@ Use `PopoverContent frequency="frequent"` for search or profile menus. Anchored 
 
 ### Artwork and carousels
 
-Wrap the image in `PosterArtwork` inside `PosterFrame` for landscape zoom. Keep the image crop inside the moving frame. Use `variant="portrait"` for a two-point lift and a one-point ring. Leave room inside the scroll viewport for the entire raised frame and its ring, including the first and last items of every row. Compensate with outer margins to preserve card positions and page width. Keep keyboard focus outside the clip. Pass `highlighted` for host-controlled emphasis. The frame enlarges to 102% on press. Spread `posterClearance(itemWidth, itemHeight, "portrait")` on a horizontal `ScrollView` or `FlatList` to pair negative viewport margins with equal content padding. Use the largest item dimensions in a mixed row. Merge both styles with existing list styles and calculate the page pitch from the original content width. Keep ancestor clips outside the expanded viewport.
+Wrap the image in `PosterArtwork` inside `PosterFrame` for landscape zoom. Keep the image crop inside the moving frame. Use `variant="portrait"` for a two-point lift and a one-point ring. Leave room inside the scroll viewport for the entire raised frame and its ring, including the first and last items of every row. Compensate with outer margins to preserve card positions and page width. Keep keyboard focus outside the clip. Pass `highlighted` for host-controlled emphasis. The frame compresses to 98% on press. Spread `posterClearance(itemWidth, itemHeight, "portrait")` on a horizontal `ScrollView` or `FlatList` to pair negative viewport margins with equal content padding. Use the largest item dimensions in a mixed row. Merge both styles with existing list styles and calculate the page pitch from the original content width. Keep ancestor clips outside the expanded viewport.
 
-Use `CarouselPager` inside `Carousel` for manual browsing. For a virtualized media rail use `RailPager` and `railPagingProps` from `/controls`. Supply a one-based `page`, `count`, `label(page)` and `onPageChange(page, animated)`. Spread `railPagingProps(pageWidth)` on the horizontal list, including one trailing column gap in its viewport and page width. One swipe advances all complete columns and rows. A dash can jump directly to any page. Marks measure 12×2 on a 16-point pitch. Their targets stay 28 points tall on Mac and 44 on touch.
+Use `CarouselPager` inside `Carousel` for manual browsing. For a virtualized media rail use `RailPager` and `railPagingProps` from `/controls`. Supply a one-based `page`, `count`, `label(page)` and `onPageChange(page, animated)`. Spread `railPagingProps(pageWidth)` on the horizontal list, including one trailing column gap in its viewport and page width. One swipe advances all complete columns and rows. Tap a dash to jump to its page or scrub horizontally across the strip. Vertical gestures stay with the enclosing scroll view. Marks measure 12×2 on a 16-point pitch. Their targets stay 28 points tall on Mac and 48 on touch.
 
 React Native macOS 0.83.1 needs [VegaRailSwipe.swift](macos/VegaRailSwipe.swift) in the host target. For a horizontal gesture over an opted-in list with room to scroll, send the negated horizontal scrolling delta to `move(by:)`, call `finish(cancelled:)` on release and consume that gesture’s momentum. Pass the shared snap duration in seconds and easing curve. Use `VegaRailWheel` for ticks without phases. Leave vertical gestures and their momentum to the page. The host retains its window history.
 
@@ -159,3 +181,8 @@ export default function Settings() {
 The form validates and trims provider names, confirms both values together and retains the draft when a write fails. `Select` accepts `label`, `value`, `options` and `onValueChange`. It opens a touch sheet on iOS and an anchored keyboard-operable list on macOS. The main entry exports the native controls, calendar, charts, navigation, layout, messaging, and feedback components. The catalog’s Usage and View code sections show their public names and exact bundled source.
 
 The web registry’s settings block owns the shared value model. After editing it, run `pnpm --filter @jackkkonggg/vega-native generate:model`. Packing the native package checks that its copy matches the registry. See the [catalog guide](../../apps/native-catalog/README.md) for launch and UI test commands.
+
+
+Use `<ActionGroup wrap>` to wrap independent controls with an 8-unit gap on both axes.
+Match the outer edges of fields, selectors, tabs and segmented controls to the default 40-unit
+button. Standard touch controls occupy at least 48 units. Keep joined groups together when wrapping.

@@ -28,18 +28,21 @@ export type PanelMenuProps = {
 type PendingFocus = { label: string; index: number }
 function MenuLinks({
   group,
+  panelWidth,
   pending,
   close,
   activate,
 }: {
   group: Group
+  panelWidth: number
   pending: React.RefObject<PendingFocus | null>
   close: () => void
   activate: (entry: Entry) => void
 }) {
-  const p = usePalette(),
-    { width, height } = useWindowDimensions()
-  const twoColumns = group.columns === 2 && width >= 768
+  const p = usePalette()
+  const { height } = useWindowDimensions()
+  const innerWidth = panelWidth - 16
+  const twoColumns = group.columns === 2 && innerWidth >= 400
   const entries = group.entries,
     links = useRef<(View | null)[]>([])
   function focus(index: number) {
@@ -59,7 +62,7 @@ function MenuLinks({
       {entries.map((entry, i) => (
         <View
           key={entry.label}
-          style={twoColumns ? { width: "49%" } : undefined}
+          style={twoColumns ? { width: (innerWidth - 8) / 2 } : undefined}
         >
           <Action
             ref={(el) => {
@@ -106,14 +109,14 @@ function MenuLinks({
               paddingHorizontal: 8,
               paddingVertical: 8,
               gap: entry.icon ? 8 : 4,
-              minHeight: entry.icon ? 32 : 48,
+              minHeight: entry.icon && Platform.OS === "macos" ? 32 : 48,
             }}
           >
             {entry.icon}
             <Text
               accessible={false}
               type="label"
-              style={{ fontSize: 14, lineHeight: 16 }}
+              style={{ fontSize: 14, lineHeight: 16, flexShrink: 1 }}
             >
               {entry.label}
             </Text>
@@ -186,11 +189,13 @@ export function PanelMenu({ label, groups, links }: PanelMenuProps) {
   }
   const panels = groups.map((group) => {
     // The overlay owns the one-point border on both edges.
+    const panelWidth = Math.min(width - 16, group.width) - 2
     return {
-      width: Math.min(width - 16, group.width) - 2,
+      width: panelWidth,
       content: (
         <MenuLinks
           group={group}
+          panelWidth={panelWidth}
           pending={pending}
           close={() => dismiss(true)}
           activate={activate}
@@ -249,7 +254,7 @@ export function PanelMenu({ label, groups, links }: PanelMenuProps) {
                 if (active === i) requestFocus((n) => n + 1)
               }
             )}
-            style={{ paddingHorizontal: 14, minHeight: 36, gap: 4 }}
+            style={{ paddingHorizontal: 16, minHeight: 40, gap: 4 }}
           >
             <Text accessible={false} type="label">
               {group.label}

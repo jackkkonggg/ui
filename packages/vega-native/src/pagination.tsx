@@ -1,4 +1,5 @@
 import React, { createContext, use, useState } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import type {
   PaginationContentProps,
   PaginationEllipsisProps,
@@ -10,7 +11,7 @@ import type {
 } from "@jackkkonggg/vega-ui/pagination"
 import { View } from "react-native"
 
-import { Button } from "./controls"
+import { Button, controlHeight } from "./controls"
 import { Icon, Text } from "./foundations"
 
 /** Below this width Previous and Next show only their arrows, as web hides their labels on small screens. */
@@ -63,7 +64,10 @@ export function PaginationLink({
       pressFeedback={false}
       variant={isActive ? "outline" : "ghost"}
       disabled={disabled}
-      style={{ minWidth: 38, paddingHorizontal: 4 }}
+      style={{
+        minWidth: controlHeight(controlHeights.default),
+        paddingHorizontal: 4,
+      }}
       accessibilityState={{ selected: isActive }}
       onClick={onClick}
     >

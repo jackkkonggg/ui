@@ -116,7 +116,7 @@ export function Directory({
                       borderWidth: 0,
                       backgroundColor: "transparent",
                     }),
-                    minHeight: spaced ? 24 : mac ? 34 : 44,
+                    minHeight: spaced ? 24 : mac ? 32 : 48,
                     paddingVertical: mac ? 0 : 5,
                   }}
                   testID={
@@ -209,7 +209,7 @@ function SidebarItem({
       style={{
         alignSelf: "flex-start",
         maxWidth: "100%",
-        minHeight: mac ? 30 : 44,
+        minHeight: mac ? 32 : 48,
         paddingHorizontal: mac ? 8 : 10,
         paddingVertical: 3,
         ...(mac && {

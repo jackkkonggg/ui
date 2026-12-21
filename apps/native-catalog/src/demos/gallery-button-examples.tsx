@@ -256,8 +256,8 @@ function CurrencyGroup() {
           framed
           accessibilityLabel="Send"
           style={{
-            width: 38,
-            minHeight: 38,
+            width: 40,
+            minHeight: 40,
             paddingHorizontal: 0,
             justifyContent: "center",
           }}

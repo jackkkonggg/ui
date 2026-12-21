@@ -5,6 +5,7 @@ import { CheckIcon } from "@phosphor-icons/react/ssr"
 import * as SelectPrimitive from "@ui-sdk/react/select"
 import { cn } from "cn"
 
+import { AnimatedContent } from "@/registry/bases/ui-sdk/ui/animated-size"
 import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 const Select = SelectPrimitive.Select
@@ -27,7 +28,7 @@ function SelectValue({
 }: React.ComponentProps<typeof SelectPrimitive.SelectValue>) {
   return (
     <SelectPrimitive.SelectValue
-      className={cn("cn-select-value", className)}
+      className={cn("cn-select-value block min-w-0 truncate", className)}
       {...props}
     />
   )
@@ -35,6 +36,10 @@ function SelectValue({
 
 function SelectTrigger({
   className,
+  layout = typeof className === "string" &&
+  className.split(/\s+/).includes("w-full")
+    ? "fill"
+    : "fit",
   size = "default",
   children,
   ...props
@@ -43,20 +48,31 @@ function SelectTrigger({
   "children"
 > & {
   children?: React.ReactNode
+  layout?: "fit" | "fill"
   size?: "sm" | "default"
 }) {
   return (
     <SelectPrimitive.SelectTrigger
       data-size={size}
       className={cn(
-        "vega-tint cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center pointer-coarse:min-h-11 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "vega-tint cn-select-trigger flex min-w-0 items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-12 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        layout === "fill" ? "w-full" : "w-fit max-w-[min(100%,16rem)]",
         className
       )}
       {...props}
     >
       {({ open }) => (
         <>
-          {children}
+          {layout === "fit" ? (
+            <AnimatedContent
+              className="justify-start"
+              contentClassName="max-w-[calc(16rem-3rem-2px)]"
+            >
+              {children}
+            </AnimatedContent>
+          ) : (
+            children
+          )}
           <MorphIcon
             name="chevron"
             active={open}

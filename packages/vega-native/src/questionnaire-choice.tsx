@@ -45,7 +45,7 @@ export function QuestionnaireChoice({
       onPress={onPress}
       style={{
         alignItems: "flex-start",
-        minHeight: 44,
+        minHeight: 48,
         paddingVertical: 14,
         paddingHorizontal: 16,
         gap: 12,

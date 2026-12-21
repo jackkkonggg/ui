@@ -237,7 +237,7 @@ export function MenubarTriggerBase({
       focusable={bar && rovingTabStop ? bar.isStop : undefined}
       onFocus={bar?.setStop}
       onPress={() => menu.openAt("first")}
-      style={{ minHeight: 28, paddingVertical: 1, paddingHorizontal: 7 }}
+      style={{ paddingVertical: 2, paddingHorizontal: 8 }}
     >
       {textRuns(children, (run) => (
         <Text type="label" accessible={false}>
@@ -634,7 +634,7 @@ function MenuRow({
       }
       style={
         anchored
-          ? { minHeight: 32, paddingVertical: 3, paddingHorizontal: 7, gap: 8 }
+          ? { minHeight: 32, paddingVertical: 4, paddingHorizontal: 8, gap: 8 }
           : { gap: 8 }
       }
       active={level.active === id}

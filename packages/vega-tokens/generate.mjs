@@ -120,6 +120,9 @@ function curve(name, fn) {
 }
 
 const values = {
+  controlHeights: { xs: 24, sm: 32, default: 40, lg: 48 },
+  controlPadding: { xs: 8, sm: 12, default: 16, lg: 24 },
+  spacing: { xxs: 2, xs: 4, sm: 8, md: 12, lg: 16, xl: 24, xxl: 32 },
   motionCurve: {
     ease: curve("ease", "cubic-bezier"),
     spring: curve("spring", "linear"),
@@ -184,6 +187,9 @@ export type MorphIconName = ${names(morphPaths)}
 export const morphPaths: Readonly<Record<MorphIconName, (progress: number) => string>>
 export function morphPaint(name: MorphIconName, color: string): { fill: string; stroke: string; strokeWidth: number }
 export function morphProgress(from: number, target: number, elapsed: number, snap: number): number
+export const controlHeights: Readonly<Record<${names(values.controlHeights)}, number>>
+export const controlPadding: typeof controlHeights
+export const spacing: Readonly<Record<${names(values.spacing)}, number>>
 export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
 export const motionDuration: Readonly<Record<${names(values.motionDuration)}, number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>

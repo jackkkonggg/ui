@@ -1,5 +1,5 @@
 import React, { useState } from "react"
-import { Button, Text, usePalette } from "@jackkkonggg/vega-native"
+import { ActionGroup, Button, Text, usePalette } from "@jackkkonggg/vega-native"
 import { colors } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View } from "react-native"
 
@@ -84,16 +84,7 @@ export function Home({
             and try the catalog on iPhone and Mac.
           </Text>
         </View>
-        <View
-          style={{
-            flexDirection: "row",
-            gap: 8,
-            alignItems: "center",
-            justifyContent: "center",
-            paddingTop: 8,
-            flexWrap: "wrap",
-          }}
-        >
+        <ActionGroup wrap style={{ justifyContent: "center", paddingTop: 8 }}>
           <Button testID="home-get-started" onClick={onGetStarted}>
             Get Started
           </Button>
@@ -104,7 +95,7 @@ export function Home({
           >
             View Components
           </Button>
-        </View>
+        </ActionGroup>
       </View>
       <View
         style={{

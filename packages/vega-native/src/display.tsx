@@ -246,7 +246,7 @@ export function Progress({
             }
       }
       style={{
-        height: 7,
+        height: 6,
         borderRadius: radii.sm,
         overflow: "hidden",
         backgroundColor: p.secondary,
@@ -330,7 +330,7 @@ export function ScrollArea({
       nestedScrollEnabled
       style={{ maxHeight: height }}
       keyboardShouldPersistTaps="handled"
-      contentContainerStyle={{ gap: 5 }}
+      contentContainerStyle={{ gap: 4 }}
     >
       {children}
     </ScrollView>
@@ -374,8 +374,8 @@ export function CountBadge({
     >
       <Text
         accessible={false}
-        type="metadata"
-        style={{ fontSize: 10, lineHeight: 14, fontVariant: ["tabular-nums"] }}
+        type="tag"
+        style={{ fontVariant: ["tabular-nums"] }}
       >
         {children}
       </Text>

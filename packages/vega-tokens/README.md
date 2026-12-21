@@ -1,5 +1,9 @@
 # Vega tokens
 
+Read [Vega taste](../../docs/vega-taste.md) for design decisions,
+[typography rules](../../apps/v4/content/docs/%28root%29/typography-rules.mdx) for text roles and
+[motion review](../../docs/vega-direction.md#motion-review) for interaction checks.
+
 Use the web registry’s light and dark palettes, corner radius scale, and Vega typography in JavaScript or TypeScript. The package ships precomputed values and has zero runtime dependencies.
 
 ```ts
@@ -21,10 +25,22 @@ Color roles use the same names as the public registry, including `colors.dark["m
 
 `morphPaths[name](progress)` returns an SVG path on a 24-unit grid. Pass a `MorphIconName` and progress from 0 to 1. The web registry and native package also share `morphPaint(name, color)` for fill and stroke and `morphProgress(from, target, elapsed, snap)` for interpolation. Both time arguments use milliseconds. Use the package’s `MorphIcon` inside controls to get interruption and accessibility handling.
 
+For layout and tone, select a semantic role before choosing a metric. Onest
+covers names, controls and sentences. IBM Plex Mono covers measurements,
+codes and technical states. A `stat` headline uses Onest. Only `reading` and
+`tag` apply capitals. Keep tabular figures for changing measurements.
+
+Use the spring for contact, release and switch travel. Use the ease curve for
+layout, linear interpolation for opacity and elapsed time, and `morphProgress`
+for path changes. Match the named intent even when two durations are equal.
+
 ## Use the package locally
 
-From the fork root, run `pnpm --filter @jackkkonggg/vega-tokens pack --pack-destination /tmp`. Install the resulting tarball in a consumer with `pnpm add /tmp/jackkkonggg-vega-tokens-0.2.0.tgz`. Existing shadcn registry installs carry the CSS values in their theme item and work independently of this package.
+From the fork root, run `pnpm --filter @jackkkonggg/vega-tokens pack --pack-destination /tmp`. Install the resulting tarball in a consumer with `pnpm add /tmp/jackkkonggg-vega-tokens-0.2.2.tgz`. Existing shadcn registry installs carry the CSS values in their theme item and work independently of this package.
 
 ## Change a token
 
 Edit the palette and radius formulas in `apps/v4/registry/styles/vega-theme.css` and the preset sizes in `apps/v4/registry/styles/vega-base.css`. The package reads the existing font registration in `apps/v4/app/vega-fonts.css` and the web type roles synced into `apps/v4/lib/vega-typography.json`. Refresh the role catalog, registry typography CSS, and font assets with `node apps/v4/scripts/sync-vega-typography.mjs /path/to/vega`. The registry build runs `pnpm --filter @jackkkonggg/vega-tokens generate` before building the web items. Commit regenerated exports with the source change. Run `pnpm --filter @jackkkonggg/vega-tokens test` to check for drift and exercise a packed consumer.
+
+Use `controlHeights` (24, 32, 40, 48) and `controlPadding` (8, 12, 16, 24) for xs, sm, default and lg.
+Use `spacing` for gaps and insets from 2 through 32. Prefer 8 or 16 unit steps above 16.

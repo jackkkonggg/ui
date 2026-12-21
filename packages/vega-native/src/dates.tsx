@@ -6,6 +6,7 @@ import React, {
   useRef,
   useState,
 } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   blockedDate,
   calendarKey,
@@ -31,7 +32,7 @@ import { Platform, StyleSheet, View } from "react-native"
 import { Action } from "./action"
 import { calendarWeekStart, persianMonth } from "./calendar-month"
 import { useControllableState } from "./controllable"
-import { Button } from "./controls"
+import { Button, controlHeight } from "./controls"
 import { useDirection } from "./direction"
 import { useFieldControl } from "./field"
 import { focusControl } from "./focus"
@@ -69,7 +70,7 @@ const styles = StyleSheet.create({
   weekday: { flex: 1, alignItems: "center" },
   day: {
     flex: 1,
-    minHeight: desktop ? 36 : 44,
+    minHeight: controlHeight(controlHeights.sm),
     paddingHorizontal: 0,
     paddingVertical: 0,
     justifyContent: "center",
@@ -390,7 +391,7 @@ function CalendarGrid({
                   />
                 </Button>
               ) : (
-                <View style={{ width: 32 }} />
+                <View style={{ width: controlHeight(controlHeights.sm) }} />
               )}
               {captionLayout === "dropdown" ? (
                 <View
@@ -476,7 +477,7 @@ function CalendarGrid({
                   />
                 </Button>
               ) : (
-                <View style={{ width: 32 }} />
+                <View style={{ width: controlHeight(controlHeights.sm) }} />
               )}
             </View>
             <View style={styles.week}>
@@ -665,7 +666,6 @@ function CalendarGrid({
   )
 }
 const dropdownTrigger = {
-  minHeight: 32,
   paddingLeft: 8,
   paddingRight: 8,
   gap: 6,

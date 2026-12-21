@@ -18,7 +18,7 @@ type NavProps = {
 }
 function SidebarLinks({ label, items, value, onValueChange }: NavProps) {
   return (
-    <View accessibilityLabel={label} style={{ gap: 3 }}>
+    <View accessibilityLabel={label} style={{ gap: 4 }}>
       {items.map((item) => (
         <Action
           key={item.value}

@@ -1026,6 +1026,7 @@
       ],
       "registryDependencies": [
         "@vega/morph-icon",
+        "@vega/animated-size",
         "@vega/theme"
       ],
       "files": [
@@ -1317,6 +1318,7 @@
         "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/animated-size",
         "@vega/theme"
       ],
       "files": [
@@ -12916,11 +12918,11 @@
               "transition-duration": "var(--vega-motion-snap)"
             },
             ":is([data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"])": {
-              "overflow": "clip",
-              "transition": "height var(--vega-motion-ui) var(--vega-motion-ease)"
+              "overflow": "visible",
+              "transition": "height var(--vega-motion-ui) var(--vega-motion-ease),\n      overflow 0s var(--vega-motion-ui) allow-discrete"
             },
             ":is([data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"])[data-ending-style]": {
-              "transition-duration": "var(--vega-motion-snap)"
+              "transition": "height var(--vega-motion-snap) var(--vega-motion-ease)"
             },
             "[data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"])[data-ending-style]": {
               "transition-duration": "var(--vega-motion-snap), var(--vega-motion-ui)"

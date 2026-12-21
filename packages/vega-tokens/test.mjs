@@ -8,6 +8,9 @@ import test from "node:test"
 import {
   breakpoints,
   colors,
+  controlHeights,
+  controlPadding,
+  spacing,
   fontFamilies,
   morphPaths,
   motionCurve,
@@ -197,5 +200,16 @@ test("a clean consumer imports the packed package using the react-native conditi
     )
   } finally {
     await rm(cwd, { recursive: true, force: true })
+  }
+})
+
+test("shared control sizes and spacing keep the desktop and touch grid", () => {
+  assert.deepEqual(controlHeights, { xs: 24, sm: 32, default: 40, lg: 48 })
+  for (const value of [
+    ...Object.values(controlPadding),
+    ...Object.values(spacing),
+  ]) {
+    const step = value >= 16 ? 8 : value >= 4 ? 4 : 2
+    assert.ok(value > 0 && value % step === 0, `Off-grid spacing: ${value}`)
   }
 })

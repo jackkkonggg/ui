@@ -306,7 +306,6 @@ function observePager(
     publishedPage = next
   }
   const measure = () => {
-    wheel.cancel()
     touchStart = undefined
     const previous = geometry
     geometry = measurePageGeometry(node)
@@ -327,19 +326,19 @@ function observePager(
       }
     }
     followScroll()
+    restore()
   }
   // A finger can travel farther than a page before momentum even starts.
   // Keep native scrolling, but only offer the two neighbouring landing points.
   let touchStart: number | undefined
-  const touch = () => {
+  const begin = () => {
     if (!geometry || geometry.maxOffset < 1) return
     touchStart = node.scrollLeft
-    markPages(node, geometry, pagePosition(touchStart, geometry))
   }
   const restore = () => {
-    if (touchStart === undefined) return
     touchStart = undefined
-    markPages(node, geometry)
+    if (geometry)
+      markPages(node, geometry, pagePosition(node.scrollLeft, geometry))
   }
   const release = () => {
     // A tap or a vertical swipe won't fire scrollend on the rail.
@@ -351,122 +350,69 @@ function observePager(
     const next = distance > 0 ? Math.floor(page) + 1 : Math.ceil(page) - 1
     if (next >= 0 && next < geometry.pages) markPages(node, geometry, next, 0)
   }
+  // Chromium can latch both axes to a horizontal scroller even for a
+  // nearly vertical diagonal. Forward only that case to its scroll parent.
+  const wheel = (event: WheelEvent) => {
+    if (
+      !event.cancelable ||
+      event.defaultPrevented ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      !event.deltaX ||
+      Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+      !geometry ||
+      geometry.maxOffset < 1
+    )
+      return
+    let parent = node.parentElement
+    while (parent && parent !== document.scrollingElement) {
+      if (
+        parent.scrollHeight > parent.clientHeight &&
+        /auto|scroll/.test(getComputedStyle(parent).overflowY)
+      )
+        break
+      parent = parent.parentElement
+    }
+    if (!parent) return
+    const unit =
+      event.deltaMode === 1
+        ? 16
+        : event.deltaMode === 2
+          ? parent.clientHeight
+          : 1
+    event.preventDefault()
+    parent.scrollBy({ top: event.deltaY * unit, behavior: "instant" })
+  }
+  node.addEventListener("wheel", wheel, { passive: false })
   const resize = new ResizeObserver(measure)
   resize.observe(node)
   const mutations = new MutationObserver(measure)
   mutations.observe(node, { childList: true, attributeFilter: ["class"] })
   window.addEventListener("resize", measure)
   node.addEventListener("scroll", followScroll, { passive: true })
-  node.addEventListener("touchstart", touch, { passive: true })
+  node.addEventListener("touchstart", begin, { passive: true })
   node.addEventListener("touchend", release)
   node.addEventListener("touchcancel", restore)
   node.addEventListener("scrollend", restore)
-  node.setAttribute("data-rail-wheel", "")
-  const wheel = wheelPaging(node, () => geometry)
-  node.addEventListener("wheel", wheel.move, { passive: false })
-  node.addEventListener("scrollend", wheel.end)
-  node.addEventListener("pointerdown", wheel.cancel)
-  node.addEventListener("keydown", wheel.cancel)
   measure()
   const dispose = () => {
     resize.disconnect()
     mutations.disconnect()
+    node.removeEventListener("wheel", wheel)
     window.removeEventListener("resize", measure)
     node.removeEventListener("scroll", followScroll)
-    node.removeEventListener("touchstart", touch)
+    node.removeEventListener("touchstart", begin)
     node.removeEventListener("touchend", release)
     node.removeEventListener("touchcancel", restore)
     node.removeEventListener("scrollend", restore)
-    node.removeEventListener("wheel", wheel.move)
-    node.removeEventListener("pointerdown", wheel.cancel)
-    node.removeEventListener("keydown", wheel.cancel)
-    node.removeEventListener("scrollend", wheel.end)
-    node.removeAttribute("data-rail-wheel")
-    wheel.cancel()
     opening?.removeAttribute("data-rail-opening")
     markPages(node, null)
   }
   return {
     dispose,
     select(index: number, instant: boolean) {
-      wheel.cancel()
-      restore()
+      touchStart = undefined
       goToPage(node, index, instant)
     },
   }
-}
-
-// Keep vertical gestures on the page. Chrome has already hit-tested the first
-// wheel sample before the rail becomes scrollable, so apply just that sample
-// here. Subsequent movement and momentum belong to the native scroll view.
-function wheelPaging(node: HTMLElement, read: () => PageGeometry | null) {
-  let origin: number | undefined
-  let lastVertical = -Infinity
-  let lastMove = -Infinity
-  let timer: ReturnType<typeof setTimeout> | undefined
-  const cancel = () => {
-    clearTimeout(timer)
-    origin = undefined
-    node.removeAttribute("data-rail-horizontal")
-  }
-  const settle = () => {
-    const geometry = read()
-    if (!geometry || origin === undefined) return
-    const start = pagePosition(origin, geometry)
-    const distance = (node.scrollLeft - origin) * (geometry.rtl ? -1 : 1)
-    const next = distance > 0 ? Math.floor(start) + 1 : Math.ceil(start) - 1
-    cancel()
-    goToPage(
-      node,
-      Math.abs(distance) >= 10 ? next : Math.round(start),
-      false,
-      geometry
-    )
-  }
-  const end = () => {
-    if (origin === undefined) return
-    // A programmatic first step and discrete mouse ticks emit their own scrollend.
-    clearTimeout(timer)
-    timer = setTimeout(settle, Math.max(0, 64 - (performance.now() - lastMove)))
-  }
-  const move = (event: WheelEvent) => {
-    const geometry = read()
-    if (
-      !geometry ||
-      geometry.maxOffset < 1 ||
-      event.ctrlKey ||
-      event.defaultPrevented
-    )
-      return
-    const shifted = event.shiftKey && !event.deltaX
-    if (!shifted && Math.abs(event.deltaY) >= Math.abs(event.deltaX)) {
-      lastVertical = event.timeStamp
-      if (origin !== undefined) settle()
-      return
-    }
-    if (!shifted && event.timeStamp - lastVertical < 100) return
-    const sign = geometry.rtl ? -1 : 1
-    const delta = (shifted ? event.deltaY : event.deltaX) * sign
-    const current = Math.abs(node.scrollLeft)
-    const start = pagePosition(origin ?? node.scrollLeft, geometry)
-    const page = delta > 0 ? Math.floor(start) + 1 : Math.ceil(start) - 1
-    const limit = Math.max(
-      0,
-      Math.min(geometry.maxOffset, page * geometry.pagePitch)
-    )
-    const capped = (current + delta - limit) * delta >= 0
-    clearTimeout(timer)
-    lastMove = performance.now()
-    if ((origin === undefined || capped) && event.cancelable) {
-      event.preventDefault()
-      origin ??= node.scrollLeft
-      node.setAttribute("data-rail-horizontal", "")
-      node.scrollLeft = sign * (capped ? limit : current + delta)
-      end()
-    } else if (origin !== undefined) {
-      // A fractional tail may produce no scroll event, including no scrollend.
-      timer = setTimeout(settle, 160)
-    }
-  }
-  return { move, cancel, end }
 }

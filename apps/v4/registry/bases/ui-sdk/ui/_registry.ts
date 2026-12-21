@@ -601,7 +601,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "select",
-    registryDependencies: ["morph-icon"],
+    registryDependencies: ["morph-icon", "animated-size"],
     files: [
       {
         path: "ui/select.tsx",
@@ -797,6 +797,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "toggle",
+    registryDependencies: ["animated-size"],
     files: [
       {
         path: "ui/toggle.tsx",

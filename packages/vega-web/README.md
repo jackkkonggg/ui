@@ -1,5 +1,9 @@
 # Vega Web
 
+Read [Vega taste](../../docs/vega-taste.md) for design decisions,
+[typography rules](../../apps/v4/content/docs/%28root%29/typography-rules.mdx) for text roles and
+[motion review](../../docs/vega-direction.md#motion-review) for interaction checks.
+
 This package builds React components from the same Vega registry files used by the shadcn CLI. The package exports each component separately. The catalog owns the source, recipes and theme. Never edit the generated build directory.
 
 ## Use the package
@@ -60,6 +64,13 @@ for one linear snap after a sustained wait. A missing motion token or reduced mo
 
 ## Content and action layout
 
+Use `layout="fit"` on `RadioCard` and `ToggleCard` for an independent filter row.
+Both default to `fill` for grids. Standalone `Toggle` and `SelectTrigger` fit their current
+content by default. Use `layout="fill"` for a form field or fixed column. A compact
+trigger caps at 16rem including the caret. Size the popup independently for long choices.
+A status label set accepts `maxWidth` in pixels. An omitted detail and a null detail
+use the same label layout.
+
 Use `AnimatedSize` from `/button` to fit both dimensions, or pass `axis="width"` or
 `axis="height"` to constrain the change. Height mode fills the available width for wrapped text.
 `AnimatedContent` defaults to a horizontal row and animates width. The ordinary button already
@@ -107,7 +118,7 @@ Use `<PopoverContent frequency="frequent">` for a search or profile menu. Anchor
 
 ## Manual rails
 
-Use `Rail` from `@jackkkonggg/vega-web/rail` with `rail.css`. One horizontal wheel gesture or touch swipe moves one page. Let the browser carry trackpad movement and momentum between page boundaries. Resolve the landing page at scroll end. Keep vertical scrolling on the surrounding page. Do not wrap a rail in a wheel or touch interceptor. All visible rows count, so three columns and two rows advance six items. A short last page ends flush. The 12×2 px dashes have 4 px gaps and jump directly to a page. Focus the track to use the arrow keys, Home or End. Pass `start` to open a collection at a specific item.
+Use `Rail` from `@jackkkonggg/vega-web/rail` with `rail.css`. A horizontal swipe advances at most one page. Keep horizontal overflow and native snapping enabled from the first trackpad sample. Chrome owns movement, momentum and reversal. Small movements can settle back in place. Offer adjacent page boundaries and refresh them on scroll end. Keep vertical scrolling on the surrounding page. Do not wrap a rail in a wheel or touch interceptor. All visible rows count, so three columns and two rows advance six items. A short last page ends flush. The 12×2 px dashes have 4 px gaps and jump directly to a page. Focus the track to use the arrow keys, Home or End. Pass `start` to open a collection at a specific item.
 
 A split button paints its shared edge once. The resting edge matches the outline, and either half can highlight it.
 
@@ -115,7 +126,7 @@ Rails containing artwork leave room for activation, lift and the outer ring. Kee
 
 For a fixed-width single-row preview, pass `ref={attachRailPaging}` from the same entry point to the scroll container. Set `scroll-snap-type: x mandatory` and match any inline padding with scroll padding. The package counts only fully visible cards. A static grid without horizontal overflow keeps its usual scrolling.
 
-Manual marks are 12 × 2 px with a 4 px visible gap on both pointer and touch screens. Each target is 16 px wide and 44 px tall. Long strips scroll horizontally to keep the selected page visible and leave space for the heading.
+Manual marks are 12 × 2 px with a 4 px visible gap on both pointer and touch screens. Each target is 16 px wide and 48 px tall. Long strips scroll horizontally to keep the selected page visible and leave space for the heading.
 
 ## Timed hero carousels
 
@@ -180,7 +191,7 @@ Use `<MorphIcon name="chevron" active={open} />` on the playback trigger. Keep p
 
 For hero artwork, put the slides inside `.vega-hero` and the decorative backdrop images inside `.vega-hero-art` with `aria-hidden="true"` on their container. Keep the outgoing and incoming images mounted and set `aria-current="true"` on the active image for a 500 ms linear fade. Use `.vega-hero-title` on the heading that contains the logo, `.vega-hero-facts` on `Facts`, and `.vega-hero-synopsis` on the description. Use `data-vega-type="metadata"` for years and durations, `label` for genres and `body-sm` for the synopsis.
 
-Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption children and a `variant` (default `portrait`). For custom markup set `data-poster="landscape"` or `data-poster="portrait"` on the artwork clip inside a `data-artwork-frame` wrapper. Landscape images zoom to 104% on hover and portraits lift two pixels with a brighter ring. The link or button enclosing the card enlarges to 102% on press. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
+Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption children and a `variant` (default `portrait`). For custom markup set `data-poster="landscape"` or `data-poster="portrait"` on the artwork clip inside a `data-artwork-frame` wrapper. Landscape images zoom to 104% on hover and portraits lift two pixels with a brighter ring. The link or button enclosing the card compresses to 98% on press. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
 
 ## Choosing controls
 
@@ -204,7 +215,43 @@ import { SplitButton } from "@jackkkonggg/vega-web/button-group"
 </SplitButton>
 ```
 
+For a chip, render the optional glyph conditionally inside `AnimatedContent`.
+Remove its wrapper and gap when absent. A status button fits the current
+glyph or meter. Reserve aligned check columns for menu lists. In an intrinsic
+select, cap the measured text and keep the caret outside it. A form field
+can fill its column. Use explicit grid columns only for comparable cells.
+
 Add a browser geometry case for new stateful controls. Check narrow and wide layouts and measure the positions of adjacent controls as well as the one that changes. Interaction-driven shifts can be excluded from the browser’s CLS score and still move a click target.
+
+## Layout checks
+
+Run `pnpm test:vega` from the UI root. For [screen review](../../docs/vega-preferences.md)
+import the audit in a browser test. The default check covers action groups
+and progress tracks. Pass selectors for page-specific relationships.
+
+```ts
+import { auditVegaLayout } from "@jackkkonggg/vega-web/audit"
+
+const issues = await page.evaluate(auditVegaLayout, {
+  rows: '[data-slot="action-group"]',
+  centeredLabels: 'button[data-rule-state="neutral"]',
+  gutters: ["#interests, #channels"],
+  frames: "#first [data-artwork-frame], #last [data-artwork-frame]",
+  tracks: '[data-testid="watch-progress"]',
+  flushTo: "[data-artwork-frame]",
+})
+expect(issues).toEqual([])
+```
+
+Use `centeredLabels` on text-only states. Check the selected control again
+after clearing it and compare its width to the initial width. The text range
+check detects a spare slot on one side. To catch symmetric excess, compare
+the glyph, text, gap and inline padding to the measured control width.
+
+Each gutter selector must match at least two visible sections. Choose frames
+intended to be fully visible, excluding partial rail previews. Check at rest,
+on hover and during press. Use `flushTo` for the ancestor whose sides and
+bottom should meet the track. Inspect optical alignment separately.
 
 ## Build and distribute
 
@@ -218,3 +265,8 @@ pnpm --filter @jackkkonggg/vega-web pack --pack-destination /tmp
 ```
 
 Until a registry release is available, put the resulting tarball in the consuming repository and install it with a relative `file:` dependency. Bump the version when updating the package in a consumer so its lockfile records a new artifact.
+
+
+Use `<ActionGroup wrap>` to wrap independent controls with an 8-unit gap on both axes.
+Match the outer edges of fields, selectors, tabs and segmented controls to the default 40-unit
+button. Standard touch controls occupy at least 48 units. Keep joined groups together when wrapping.

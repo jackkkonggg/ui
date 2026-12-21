@@ -3,6 +3,9 @@ import { breakpoints, typography } from "./tokens.js"
 export {
   breakpoints,
   colors,
+  controlHeights,
+  controlPadding,
+  spacing,
   fontFamilies,
   morphPaint,
   morphPaths,

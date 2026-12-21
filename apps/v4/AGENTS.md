@@ -1,3 +1,8 @@
+## Vega UI
+
+For Vega registry and catalog work, start with [Vega taste](../../docs/vega-taste.md)
+and the [design and motion requirements](../../docs/vega-direction.md#design-and-motion-requirements).
+
 ## Vega typography
 
 Follow the [web typography rules](content/docs/(root)/typography-rules.mdx) when adding docs, examples, or components. Apply `data-vega-type` to the semantic element. Write artwork stamps in sentence case and give them the `tag` role, which renders the capitals. When syncing Vega’s type tokens, review the guide against `TYPOGRAPHY.md` in the source Vega checkout.

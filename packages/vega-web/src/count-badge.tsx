@@ -14,8 +14,9 @@ export function CountBadge({
     /^\d$/.test(String(props.children))
   return (
     <Badge
+      data-vega-type="tag"
       className={cn(
-        "h-4 min-w-4 rounded-full border-0 px-1 py-0 font-mono text-[10px] leading-4 tabular-nums",
+        "h-4 min-w-4 rounded-full border-0 px-1 py-0 [font-variant-numeric:tabular-nums]",
         single && "w-4 px-0",
         className
       )}

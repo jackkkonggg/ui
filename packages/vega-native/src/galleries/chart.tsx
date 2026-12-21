@@ -105,6 +105,7 @@ export function Chart({
         ),
       ].join(", ")
     : `${data.length} data points`
+  const legendGap = dateAxis ? 16 : 8
   const legendItems =
     kind === "pie"
       ? data.map((d, i) => ({
@@ -120,8 +121,8 @@ export function Chart({
   return (
     <View
       style={{
-        gap: dateAxis ? 7 : 10,
-        paddingBottom: dateAxis && legend ? 5 : 0,
+        gap: 8,
+        paddingBottom: dateAxis && legend ? 4 : 0,
       }}
     >
       <ChartHover
@@ -196,7 +197,7 @@ export function Chart({
           style={{
             flexDirection: "row",
             justifyContent: "center",
-            gap: kind === "pie" ? 8 : dateAxis ? 16 : 12,
+            gap: legendGap,
             flexWrap: "wrap",
           }}
         >
@@ -209,9 +210,12 @@ export function Chart({
               style={{
                 flexDirection: "row",
                 alignItems: "center",
-                gap: dateAxis ? 6 : 5,
-                ...(kind === "pie"
-                  ? { flexBasis: "25%", justifyContent: "center" }
+                gap: 4,
+                ...(kind === "pie" && width > 0
+                  ? {
+                      width: Math.max(0, (width - 3 * legendGap) / 4),
+                      justifyContent: "center",
+                    }
                   : {}),
               }}
             >
@@ -227,7 +231,7 @@ export function Chart({
               )}
               <Text
                 type="caption"
-                style={dateAxis ? { lineHeight: 16 } : undefined}
+                style={{ flexShrink: 1, ...(dateAxis && { lineHeight: 16 }) }}
               >
                 {item.label}
               </Text>
@@ -257,7 +261,7 @@ export function Chart({
               borderWidth: 1,
               borderColor: palette.border,
               backgroundColor: palette.popover,
-              gap: 3,
+              gap: 4,
             }}
           >
             {!["label-none", "advanced", "formatter"].includes(variant) && (
@@ -282,7 +286,7 @@ export function Chart({
             {series.map((s, i) => (
               <View
                 key={s.key}
-                style={{ flexDirection: "row", alignItems: "center", gap: 6 }}
+                style={{ flexDirection: "row", alignItems: "center", gap: 8 }}
               >
                 {s.icon ??
                   (variant !== "indicator-none" && (

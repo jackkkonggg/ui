@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   moveThumb,
   normalizeSliderValues,
@@ -16,6 +17,7 @@ import {
   type GestureResponderEvent,
 } from "react-native"
 
+import { controlHeight } from "./controls"
 import { useDirection } from "./direction"
 import { useFieldControl } from "./field"
 import { focusControl, hoverEvents, macCursor, vegaFocusProps } from "./focus"
@@ -23,6 +25,10 @@ import { usePalette } from "./foundations"
 import { keyboardProps, pressFocuses } from "./keys"
 import { motion, useMotionValue } from "./motion"
 import { useControlRadii } from "./radius"
+
+const hitSize = controlHeight(controlHeights.default)
+const thumbInset = (hitSize - 16) / 2
+const trackInset = (hitSize - 6) / 2
 
 /**
  * The shared Slider contract, plus native extras: `height` sizes a vertical slider. A visible label composes around it
@@ -106,8 +112,8 @@ function SliderThumb({
       style={{
         position: "absolute",
         ...(vertical
-          ? { left: 10, top: position }
-          : { top: 10, left: position }),
+          ? { left: thumbInset, top: position }
+          : { top: thumbInset, left: position }),
         width: 16,
         height: 16,
         zIndex: focus || dragging ? 2 : 1,
@@ -285,7 +291,7 @@ export function Slider<Value extends SliderValue = number>(
     props.thumbLabels?.[i] ??
     (label && values.length > 1 ? label + " " + (i + 1) : label)
   return (
-    <View style={{ gap: 4, ...(vertical ? { width: 36 } : {}) }}>
+    <View style={{ gap: 4, ...(vertical ? { width: hitSize } : {}) }}>
       <View
         onLayout={(e) =>
           setLength(
@@ -294,8 +300,8 @@ export function Slider<Value extends SliderValue = number>(
         }
         style={{
           ...(vertical
-            ? { height: props.height ?? 160, width: 36 }
-            : { height: 36 }),
+            ? { height: props.height ?? 160, width: hitSize }
+            : { height: hitSize }),
           ...macCursor(disabled ? "default" : "pointer"),
           opacity: disabled ? 0.5 : 1,
         }}
@@ -310,8 +316,8 @@ export function Slider<Value extends SliderValue = number>(
             style={{
               position: "absolute",
               ...(vertical
-                ? { top: 0, bottom: 0, width: 6, left: 15 }
-                : { left: 0, right: 0, height: 6, top: 15 }),
+                ? { top: 0, bottom: 0, width: 6, left: trackInset }
+                : { left: 0, right: 0, height: 6, top: trackInset }),
               backgroundColor: p.muted,
               borderRadius: radii.sm,
             }}

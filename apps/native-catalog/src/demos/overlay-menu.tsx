@@ -273,7 +273,7 @@ export function MenuExample({ name }: { name: keyof typeof menus }) {
           aria-label={specs[0].label}
           style={{
             alignSelf: "center",
-            width: 38,
+            width: 40,
             paddingHorizontal: 0,
             paddingVertical: 0,
             justifyContent: "center",

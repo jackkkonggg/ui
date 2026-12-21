@@ -8,8 +8,17 @@ import {
 } from "@jackkkonggg/vega-web/button"
 import { ActionGroup, ButtonGroup } from "@jackkkonggg/vega-web/button-group"
 import { ExpandablePanel } from "@jackkkonggg/vega-web/expandable-panel"
+import { Input } from "@jackkkonggg/vega-web/input"
 import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
+import { RadioCard } from "@jackkkonggg/vega-web/radio-card"
+import { RadioGroup } from "@jackkkonggg/vega-web/radio-group"
+import {
+  Select,
+  SelectTrigger,
+  SelectValue,
+} from "@jackkkonggg/vega-web/select"
 import { SelectionIndicator } from "@jackkkonggg/vega-web/selection-indicator"
+import { Tabs, TabsList, TabsTrigger } from "@jackkkonggg/vega-web/tabs"
 import {
   ToggleGroup,
   ToggleGroupItem,
@@ -78,6 +87,30 @@ export function Refinements() {
             Original language
           </AdaptivePopover>
         ))}
+      </ActionGroup>
+      <ActionGroup wrap id="peers">
+        <Input style={{ width: 120 }} placeholder="Search" />
+        <Select>
+          <SelectTrigger>
+            <SelectValue placeholder="Choose" />
+          </SelectTrigger>
+        </Select>
+        <Button disabled={large}>{large ? "Pending…" : "Save"}</Button>
+        <Button size="icon">
+          <MorphIcon name="plus-close" active={large} />
+        </Button>
+        <RadioGroup defaultValue="any" style={{ width: 80 }}>
+          <RadioCard value="any">Any</RadioCard>
+        </RadioGroup>
+        <Tabs defaultValue="all">
+          <TabsList>
+            <TabsTrigger value="all">All</TabsTrigger>
+          </TabsList>
+        </Tabs>
+        <ToggleGroup spacing={0}>
+          <ToggleGroupItem value="day">Day</ToggleGroupItem>
+          <ToggleGroupItem value="week">Week</ToggleGroupItem>
+        </ToggleGroup>
       </ActionGroup>
     </section>
   )

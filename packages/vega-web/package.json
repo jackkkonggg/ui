@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-web",
-  "version": "0.7.3",
+  "version": "0.7.11",
   "description": "Vega registry components for React and Tailwind CSS.",
   "license": "MIT",
   "type": "module",
@@ -19,6 +19,7 @@
     "./accordion": "./build/dist/accordion.js",
     "./adaptive-popover": "./build/dist/adaptive-popover.js",
     "./animated-size": "./build/dist/animated-size.js",
+    "./audit": "./build/dist/audit.js",
     "./avatar": "./build/dist/avatar.js",
     "./badge": "./build/dist/badge.js",
     "./button": "./build/dist/button.js",
@@ -84,7 +85,9 @@
     "tailwindcss": "^4.3.0"
   },
   "peerDependenciesMeta": {
-    "recharts": { "optional": true }
+    "recharts": {
+      "optional": true
+    }
   },
   "devDependencies": {
     "@tailwindcss/postcss": "^4.3.0",

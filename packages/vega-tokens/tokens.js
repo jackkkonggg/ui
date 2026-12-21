@@ -1,3 +1,27 @@
+export const controlHeights = {
+  "xs": 24,
+  "sm": 32,
+  "default": 40,
+  "lg": 48
+}
+
+export const controlPadding = {
+  "xs": 8,
+  "sm": 12,
+  "default": 16,
+  "lg": 24
+}
+
+export const spacing = {
+  "xxs": 2,
+  "xs": 4,
+  "sm": 8,
+  "md": 12,
+  "lg": 16,
+  "xl": 24,
+  "xxl": 32
+}
+
 export const motionCurve = {
   "ease": [
     0.22,

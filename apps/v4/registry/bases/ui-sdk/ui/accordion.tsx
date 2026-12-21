@@ -80,7 +80,7 @@ function AccordionContent({
   return (
     <AccordionPanelPrimitive
       data-vega-motion="accordion"
-      className="cn-accordion-content overflow-hidden"
+      className="cn-accordion-content"
       {...props}
     >
       {(state) => (

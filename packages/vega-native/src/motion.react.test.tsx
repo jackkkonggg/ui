@@ -10,7 +10,7 @@ import { JoinedButtonGroup } from "./controls"
 import { HeroControls } from "./hero-controls"
 import { JoinedEdge, useJoinedEdges, useJoinedStroke } from "./joined-edge"
 import { MorphIcon } from "./morph-icon"
-import { usePressScale } from "./motion"
+import { motion, usePressScale } from "./motion"
 import { recordKey, recordPointer } from "./motion-input"
 import { DisclosurePanel } from "./motion-parts"
 import { usePresentation } from "./overlay-motion"
@@ -19,10 +19,16 @@ import { ProgressFill } from "./progress-fill"
 import { RailPager } from "./rail"
 import { Pending } from "./reveal"
 
+type Touch = {
+  nativeEvent: { pageX: number; pageY: number; locationX: number }
+}
 globalThis.IS_REACT_ACT_ENVIRONMENT = true
 const native = vi.hoisted(() => ({
   reduce: (_value: boolean) => {},
   direction: "ltr",
+  capture: (_event: Touch) => false,
+  scrub: (_event: Touch) => {},
+  touch: new Map<string, (event: Touch) => void>(),
   state: "active",
   notifyVisibility: () => {},
   measure: (_width: number, _height: number) => {},
@@ -31,6 +37,7 @@ const native = vi.hoisted(() => ({
     toValue: number
     finish: () => void
     stopped: boolean
+    easing: (t: number) => number
   }[],
 }))
 
@@ -70,12 +77,18 @@ vi.mock("react-native", () => ({
       children,
       onTouchStart,
       onTouchCancel,
+      style,
     }: {
+      style?: { overflow?: string }
       children: ReactNode
       onTouchStart?: () => void
       onTouchCancel?: () => void
     }) => (
-      <div onTouchStart={onTouchStart} onTouchCancel={onTouchCancel}>
+      <div
+        data-overflow={style?.overflow}
+        onTouchStart={onTouchStart}
+        onTouchCancel={onTouchCancel}
+      >
         {children}
       </div>
     ),
@@ -104,9 +117,19 @@ vi.mock("react-native", () => ({
     },
     timing(
       _value: unknown,
-      { duration, toValue }: { duration: number; toValue: number }
+      {
+        duration,
+        toValue,
+        easing,
+      }: { duration: number; toValue: number; easing: (t: number) => number }
     ) {
-      const run = { duration, toValue, finish: () => {}, stopped: false }
+      const run = {
+        duration,
+        toValue,
+        easing,
+        finish: () => {},
+        stopped: false,
+      }
       return {
         start(callback: (result: { finished: boolean }) => void) {
           run.finish = () => callback({ finished: true })
@@ -124,12 +147,19 @@ vi.mock("react-native", () => ({
   View: ({
     children,
     onLayout,
+    onMoveShouldSetResponderCapture,
+    onResponderMove,
   }: {
+    onMoveShouldSetResponderCapture?: typeof native.capture
+    onResponderMove?: typeof native.scrub
     children: ReactNode
     onLayout?: (e: {
       nativeEvent: { layout: { width: number; height: number } }
     }) => void
   }) => {
+    if (onMoveShouldSetResponderCapture)
+      native.capture = onMoveShouldSetResponderCapture
+    if (onResponderMove) native.scrub = onResponderMove
     if (onLayout)
       native.measure = (width, height) =>
         onLayout({ nativeEvent: { layout: { width, height } } })
@@ -149,15 +179,21 @@ vi.mock("./action", () => ({
     children,
     onPress,
     accessibilityLabel,
+    onTouchStart,
   }: {
+    onTouchStart?: (event: Touch) => void
     children: ReactNode
     onPress?: () => void
     accessibilityLabel?: string
-  }) => (
-    <button onClick={onPress} aria-label={accessibilityLabel}>
-      {children}
-    </button>
-  ),
+  }) => {
+    if (onTouchStart && accessibilityLabel)
+      native.touch.set(accessibilityLabel, onTouchStart)
+    return (
+      <button onClick={onPress} aria-label={accessibilityLabel}>
+        {children}
+      </button>
+    )
+  },
 }))
 vi.mock("./direction", () => ({ useDirection: () => native.direction }))
 vi.mock("./controls", () => ({
@@ -181,6 +217,7 @@ beforeEach(() => {
   recordPointer()
   native.direction = "ltr"
   native.state = "active"
+  native.touch.clear()
   native.runs = []
 })
 afterEach(() => {
@@ -342,12 +379,18 @@ it("keeps disclosure content through an interrupted collapse and removes it on c
     <DisclosurePanel open={open}>Details</DisclosurePanel>
   )
   await render(disclosure(true))
+  const frame = container.firstElementChild!
+  expect(frame.getAttribute("data-overflow")).toBe("visible")
   await render(disclosure(false))
+  expect(frame.getAttribute("data-overflow")).toBe("hidden")
   const interrupted = native.runs.at(-1)!
   expect(container.textContent).toBe("Details")
   await render(disclosure(true))
   expect(interrupted.stopped).toBe(true)
   expect(native.runs.at(-1)?.duration).toBe(300)
+  expect(frame.getAttribute("data-overflow")).toBe("hidden")
+  act(() => native.runs.at(-1)!.finish())
+  expect(frame.getAttribute("data-overflow")).toBe("visible")
   await render(disclosure(false))
   expect(native.runs.at(-1)?.duration).toBe(150)
   act(() => native.runs.at(-1)!.finish())
@@ -453,6 +496,39 @@ it("manual page selection uses one-based labels and skips animation for keyboard
   act(() => buttons[2].click())
   expect(change).toHaveBeenLastCalledWith(3, false)
 })
+
+it.each(["ltr", "rtl"])(
+  "scrubs across adjacent rail marks and leaves vertical gestures alone in %s",
+  async (direction) => {
+    native.direction = direction
+    const change = vi.fn()
+    await render(
+      <RailPager count={4} page={2} label={String} onPageChange={change} />
+    )
+    const touch = (x: number, y = 0) => ({
+      nativeEvent: {
+        pageX: direction === "rtl" ? 100 - x : 100 + x,
+        pageY: y,
+        locationX: 8,
+      },
+    })
+    const down = native.touch.get("2")!
+    down(touch(0))
+    expect(native.capture(touch(4, 8))).toBe(false)
+    expect(native.capture(touch(24, 8))).toBe(false)
+    down(touch(0))
+    expect(native.capture(touch(6, 2))).toBe(true)
+    native.scrub(touch(9))
+    native.scrub(touch(12))
+    native.scrub(touch(60))
+    native.scrub(touch(-30))
+    expect(change.mock.calls).toEqual([
+      [3, true],
+      [4, true],
+      [1, true],
+    ])
+  }
+)
 
 it("fades only a sustained fallback and cancels a stale exit on reload", async () => {
   const show = (value?: number | null) =>
@@ -582,7 +658,7 @@ it.each([false, true])(
   }
 )
 
-it("interrupts a poster enlargement on touch cancellation", async () => {
+it("interrupts a poster compression on touch cancellation", async () => {
   await render(
     <PosterFrame>
       <span />
@@ -592,12 +668,20 @@ it("interrupts a poster enlargement on touch cancellation", async () => {
   act(() => {
     frame.dispatchEvent(new Event("touchstart", { bubbles: true }))
   })
-  expect(native.runs[0]).toMatchObject({ duration: 70, toValue: 1.02 })
+  expect(native.runs[0]).toMatchObject({
+    duration: 70,
+    toValue: 0.98,
+    easing: motion.spring,
+  })
   act(() => {
     frame.dispatchEvent(new Event("touchcancel", { bubbles: true }))
   })
   expect(native.runs[0].stopped).toBe(true)
-  expect(native.runs[1]).toMatchObject({ duration: 300, toValue: 1 })
+  expect(native.runs[1]).toMatchObject({
+    duration: 300,
+    toValue: 1,
+    easing: motion.spring,
+  })
 })
 
 it("clamps the shared progress fill and reverses it on reset", async () => {

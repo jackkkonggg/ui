@@ -109,7 +109,7 @@ function QuestionnaireChoice({
     <QuestionnairePrimitive.Choice
       data-slot="questionnaire-choice"
       className={cn(
-        "cn-questionnaire-choice group/questionnaire-choice vega-tint relative flex min-h-11 cursor-pointer items-start text-start outline-none select-none",
+        "cn-questionnaire-choice group/questionnaire-choice vega-tint relative flex min-h-12 cursor-pointer items-start text-start outline-none select-none",
         "data-disabled:pointer-events-none data-disabled:cursor-not-allowed data-disabled:opacity-50",
         className
       )}
@@ -172,7 +172,7 @@ function QuestionnaireInput({
       <QuestionnairePrimitive.Input
         data-slot="questionnaire-input"
         className={cn(
-          "cn-questionnaire-input vega-tint min-h-11 w-full min-w-0 outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0",
+          "cn-questionnaire-input vega-tint min-h-12 w-full min-w-0 outline-none disabled:pointer-events-none disabled:cursor-not-allowed disabled:opacity-50 sm:min-h-0",
           "selection:bg-primary selection:text-primary-foreground placeholder:text-muted-foreground",
           className
         )}
@@ -203,7 +203,7 @@ function QuestionnaireActions({
     <div
       data-slot="questionnaire-actions"
       className={cn(
-        "cn-questionnaire-actions grid min-h-11 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center",
+        "cn-questionnaire-actions grid min-h-12 w-full grid-cols-[minmax(0,1fr)_auto_auto] items-center",
         className
       )}
       {...props}
@@ -226,7 +226,7 @@ function QuestionnairePrevious({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "cn-questionnaire-previous vega-navigation col-start-1 row-start-1 min-h-11 justify-self-start sm:min-h-0",
+        "cn-questionnaire-previous vega-navigation col-start-1 row-start-1 min-h-12 justify-self-start sm:min-h-0",
         className
       )}
       {...props}
@@ -251,7 +251,7 @@ function QuestionnaireSkip({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "cn-questionnaire-skip vega-navigation col-start-2 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        "cn-questionnaire-skip vega-navigation col-start-2 row-start-1 min-h-12 justify-self-end sm:min-h-0",
         className
       )}
       {...props}
@@ -276,7 +276,7 @@ function QuestionnaireNext({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "cn-questionnaire-next vega-navigation col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        "cn-questionnaire-next vega-navigation col-start-3 row-start-1 min-h-12 justify-self-end sm:min-h-0",
         className
       )}
       {...props}
@@ -301,7 +301,7 @@ function QuestionnaireSubmit({
       data-variant={variant}
       className={cn(
         buttonVariants({ size, variant }),
-        "cn-questionnaire-submit col-start-3 row-start-1 min-h-11 justify-self-end sm:min-h-0",
+        "cn-questionnaire-submit col-start-3 row-start-1 min-h-12 justify-self-end sm:min-h-0",
         className
       )}
       {...props}

@@ -5,7 +5,11 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import {
+  colors,
+  controlHeights,
+  controlPadding,
+} from "@jackkkonggg/vega-tokens"
 import type {
   ButtonProps as ButtonContract,
   ButtonVariant,
@@ -66,13 +70,37 @@ export const FillButtons = createContext<"row" | "column" | undefined>(
 )
 
 export const controlHeight = (size: number) =>
-  Platform.OS === "ios" ? Math.max(44, size) : size
+  Platform.OS === "ios" ? Math.max(controlHeights.lg, size) : size
 
 const buttonSizes = {
-  xs: { height: 24, padding: 8, font: 12, gap: 4, icon: 12 },
-  sm: { height: 32, padding: 12, font: 12, gap: 6, icon: 16 },
-  default: { height: 38, padding: 14, font: 14, gap: 8, icon: 16 },
-  lg: { height: 44, padding: 20, font: 16, gap: 8, icon: 16 },
+  xs: {
+    height: controlHeights.xs,
+    padding: controlPadding.xs,
+    font: 12,
+    gap: 4,
+    icon: 12,
+  },
+  sm: {
+    height: controlHeights.sm,
+    padding: controlPadding.sm,
+    font: 12,
+    gap: 6,
+    icon: 16,
+  },
+  default: {
+    height: controlHeights.default,
+    padding: controlPadding.default,
+    font: 14,
+    gap: 8,
+    icon: 16,
+  },
+  lg: {
+    height: controlHeights.lg,
+    padding: controlPadding.lg,
+    font: 16,
+    gap: 8,
+    icon: 20,
+  },
 }
 /**
  * The shared Button contract, plus native extras: accessibility props for buttons that act as other roles, `style` and
@@ -460,7 +488,7 @@ export function Input({
         styles.input,
         { borderRadius: radii.md },
         direction && { textAlign: direction === "rtl" ? "right" : "left" },
-        Platform.OS === "macos" && !props.multiline && { paddingVertical: 9 },
+        Platform.OS === "macos" && !props.multiline && { paddingVertical: 8 },
         {
           color: palette.foreground,
           backgroundColor:
@@ -513,7 +541,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
   },
   input: {
-    minHeight: controlHeight(38),
+    minHeight: controlHeight(controlHeights.default),
     borderWidth: 1,
     paddingHorizontal: 16,
     paddingVertical: 4,

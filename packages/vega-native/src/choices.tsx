@@ -1,5 +1,9 @@
 import React from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import {
+  colors,
+  controlHeights,
+  controlPadding,
+} from "@jackkkonggg/vega-tokens"
 import {
   activates,
   pressedState,
@@ -14,12 +18,13 @@ import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
 import { Animated, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
+import { AnimatedContent } from "./animated-size"
 import { useControllableState } from "./controllable"
 import { controlHeight, JoinedButtonGroup, joinedStyle } from "./controls"
 import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { invalidBorder, invalidOutline, scaleAlpha } from "./focus"
-import { usePalette } from "./foundations"
+import { Text, textRuns, usePalette } from "./foundations"
 import { JoinedEdge, useJoinedEdges } from "./joined-edge"
 import { pressKeyFilter } from "./keys"
 import { MorphIcon } from "./morph-icon"
@@ -234,12 +239,11 @@ export function Toggle({
       pressFeedback
       framed={variant === "outline"}
       style={{
-        minHeight: controlHeight(size === "sm" ? 32 : size === "lg" ? 44 : 38),
-        minWidth: controlHeight(24),
-        paddingHorizontal: size === "sm" ? 12 : size === "lg" ? 20 : 14,
+        minHeight: controlHeight(controlHeights[size]),
+        minWidth: controlHeight(controlHeights[size]),
+        paddingHorizontal: controlPadding[size],
         justifyContent: "center",
         borderRadius: radii.md,
-        gap: 4,
       }}
       active={pressed}
       accessibilityLabel={ariaLabel}
@@ -250,7 +254,18 @@ export function Toggle({
       focusOnPress
       onPress={() => setPressed(!pressed)}
     >
-      {children}
+      <AnimatedContent gap={size === "sm" ? 6 : 8}>
+        {textRuns(children, (run) => (
+          <Text
+            accessible={false}
+            type="label"
+            numberOfLines={1}
+            style={{ fontSize: size === "sm" ? 12 : size === "lg" ? 16 : 14 }}
+          >
+            {run}
+          </Text>
+        ))}
+      </AnimatedContent>
     </Action>
   )
 }

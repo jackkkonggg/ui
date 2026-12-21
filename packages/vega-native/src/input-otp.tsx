@@ -1,5 +1,5 @@
 import React, { createContext, use, useRef, useState } from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import { colors, controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   acceptOtpText,
   otpCommits,
@@ -223,15 +223,15 @@ export function InputOTPSlot({ index }: InputOTPSlotProps) {
     (selection.start === selection.end
       ? index === selection.start
       : index >= selection.start && index < selection.end)
-  const lg = otp.size === "lg"
+  const slot = controlHeights[otp.size]
   return (
     <View
       style={[
         {
           flexShrink: 1,
           zIndex: active ? 1 : 0,
-          width: lg ? 44 : 36,
-          minHeight: lg ? 48 : 36,
+          width: slot,
+          minHeight: slot,
           alignItems: "center",
           justifyContent: "center",
           borderWidth: 1,
@@ -254,7 +254,7 @@ export function InputOTPSlot({ index }: InputOTPSlotProps) {
         type="body-sm"
         style={{
           fontVariant: ["tabular-nums"],
-          ...(lg && { fontSize: 20, lineHeight: 28 }),
+          ...(otp.size === "lg" && { fontSize: 20, lineHeight: 28 }),
         }}
       >
         {value[index] ?? " "}

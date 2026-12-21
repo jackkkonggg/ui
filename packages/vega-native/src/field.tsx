@@ -169,6 +169,7 @@ export function useFieldControl(
   useLayoutEffect(() => () => register?.(key, undefined), [register, key])
   const hint = [scope?.description, scope?.error].filter(Boolean).join(". ")
   return {
+    inField: !!scope,
     label: scope?.labels[key],
     hint: hint || undefined,
     invalid: !!scope?.invalid,

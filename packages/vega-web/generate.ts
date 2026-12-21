@@ -70,10 +70,10 @@ for (const name of ["morph-paths", "overlay-classes"]) {
 for (const [key, target] of Object.entries(manifest.exports)) {
   if (!target.endsWith(".js") || key === "./button-layout") continue
   const name = key.slice(2)
-  if (name === "radius") {
+  if (name === "radius" || name === "audit") {
     copyFileSync(
-      resolve(import.meta.dirname, "radius.ts"),
-      resolve(src, "radius.ts")
+      resolve(import.meta.dirname, name + ".ts"),
+      resolve(src, name + ".ts")
     )
     continue
   }
@@ -196,6 +196,8 @@ writeFileSync(
   resolve(dist, "theme.css"),
   [
     '@source "./*.js";',
+    '@custom-variant data-horizontal (&[data-orientation="horizontal"]);',
+    '@custom-variant data-vertical (&[data-orientation="vertical"]);',
     block("@theme inline", Object.fromEntries([...palette, ...corners])),
     block('[data-vega-theme="light"]', light),
     block('[data-vega-theme="dark"]', dark),

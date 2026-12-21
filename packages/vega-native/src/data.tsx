@@ -1,4 +1,5 @@
 import React, { useRef, useState } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   Animated,
   PanResponder,
@@ -11,6 +12,7 @@ import {
 
 import { Action } from "./action"
 import { Checkbox } from "./choices"
+import { controlHeight } from "./controls"
 import { Button, Input } from "./controls"
 import {
   DropdownMenu,
@@ -202,7 +204,7 @@ export function Table({
     alignItems: "center" as const,
     borderBottomWidth: 1,
     borderColor: p.border,
-    minHeight: 37,
+    minHeight: controlHeight(controlHeights.default),
   }
   const checkStyle = {
       width: checkWidth,
@@ -252,7 +254,6 @@ export function Table({
           <TableRowSurface
             style={{
               ...rowStyle,
-              minHeight: prose ? 40 : 40.5,
               ...headerStyle,
             }}
           >
@@ -260,7 +261,10 @@ export function Table({
             {selection && (
               <View style={checkStyle}>
                 <Checkbox
-                  style={{ minHeight: 38, borderWidth: 0 }}
+                  style={{
+                    minHeight: controlHeight(controlHeights.default),
+                    borderWidth: 0,
+                  }}
                   aria-label="Select all rows"
                   checked={selectedCount > 0 && !all ? "indeterminate" : all}
                   onCheckedChange={(yes) =>
@@ -286,7 +290,7 @@ export function Table({
                     }
                     onPress={() => onSort(col.key)}
                     style={{
-                      minHeight: 38,
+                      minHeight: controlHeight(controlHeights.default),
                       paddingVertical: 0,
                       paddingHorizontal: 14,
                     }}
@@ -337,7 +341,7 @@ export function Table({
                       transform: [{ translateY: drag.dy }],
                     }
                   : !prose && !footer && index === rows.length - 1
-                    ? { ...rowStyle, borderBottomWidth: 0, minHeight: 36 }
+                    ? { ...rowStyle, borderBottomWidth: 0 }
                     : rowStyle
               }
               selected={
@@ -358,7 +362,10 @@ export function Table({
               {selection && (
                 <View style={checkStyle}>
                   <Checkbox
-                    style={{ minHeight: 38, borderWidth: 0 }}
+                    style={{
+                      minHeight: controlHeight(controlHeights.default),
+                      borderWidth: 0,
+                    }}
                     aria-label={"Select " + row.id}
                     checked={selection.ids.has(row.id)}
                     onCheckedChange={(yes) => selection.change([row.id], yes)}
@@ -473,7 +480,9 @@ export function DataTable({
         </View>
         {selectable && (
           <DropdownMenu open={columnsOpen} onOpenChange={setColumnsOpen}>
-            <DropdownMenuTrigger style={{ minHeight: 38 }}>
+            <DropdownMenuTrigger
+              style={{ minHeight: controlHeight(controlHeights.default) }}
+            >
               Columns
               <MorphIcon name="chevron" active={columnsOpen} />
             </DropdownMenuTrigger>
@@ -511,7 +520,6 @@ export function DataTable({
         }
       >
         <Table
-          headerStyle={selectable ? { minHeight: 41 } : undefined}
           columns={visible}
           rows={filtered.slice((current - 1) * size, current * size)}
           sort={sort}

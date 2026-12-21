@@ -320,8 +320,8 @@ export function CommandItem({
         minHeight: 32,
         marginHorizontal: 4,
         backgroundColor: command.highlighted === id ? p.muted : "transparent",
-        paddingVertical: 3,
-        paddingHorizontal: 7,
+        paddingVertical: 4,
+        paddingHorizontal: 8,
         gap: 8,
       }}
       onHoverIn={(e) => {

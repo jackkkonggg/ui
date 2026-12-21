@@ -139,7 +139,7 @@ export function Menubar({
             borderWidth: 1,
             borderColor: p.border,
             borderRadius: radii.md,
-            paddingVertical: 3,
+            paddingVertical: 4,
             paddingHorizontal: 4,
           },
           style,

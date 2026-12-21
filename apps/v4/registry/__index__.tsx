@@ -958,6 +958,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       ],
       "registryDependencies": [
         "@vega/morph-icon",
+        "@vega/animated-size",
         "@vega/theme"
       ],
       "files": [
@@ -1249,6 +1250,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/animated-size",
         "@vega/theme"
       ],
       "files": [

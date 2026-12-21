@@ -394,7 +394,7 @@ function FileField() {
             alignItems: "center",
             gap: 8,
             paddingHorizontal: 8,
-            minHeight: 38,
+            minHeight: 40,
           }}
         >
           <V.Button variant="ghost" size="sm" disabled={open} onClick={choose}>

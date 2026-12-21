@@ -34,15 +34,6 @@
   padding-inline: var(--rail-inline-room);
   scroll-padding-inline: var(--rail-inline-room);
 }
-@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-  [data-rail-wheel]:not([data-rail-horizontal]) {
-    overflow-x: hidden !important;
-  }
-  [data-rail-wheel] {
-    scroll-snap-type: none !important;
-    overscroll-behavior-x: auto;
-  }
-}
 .vega-carousel::-webkit-scrollbar {
   display: none;
 }
@@ -90,7 +81,7 @@
   flex: none;
   width: var(--rail-target);
   scroll-snap-align: start;
-  height: 44px;
+  height: 48px;
   justify-content: center;
   align-items: center;
   padding: 0;
@@ -155,7 +146,7 @@
       :disabled,
       [aria-disabled="true"]
     ) {
-    scale: 1.02;
+    scale: 0.98;
     transition-duration: var(--vega-motion-press), var(--vega-motion-snap);
     z-index: 1;
   }
@@ -244,18 +235,18 @@
 }
 .vega-hero-title img {
   width: clamp(214px, 39.5cqw, 404px);
-  max-height: 95px;
+  max-height: 96px;
   object-fit: contain;
   object-position: left bottom;
 }
 .vega-hero-facts {
-  margin-block-start: clamp(15px, 3cqw, 26px);
+  margin-block-start: clamp(16px, 3cqw, 24px);
   color: color-mix(in srgb, var(--foreground) 88%, var(--background));
 }
 .vega-hero-synopsis {
   max-width: min(48cqw, 425px);
   min-height: 3lh;
-  margin-block: 11px 21px;
+  margin-block: 12px 24px;
   color: color-mix(in srgb, var(--foreground) 91%, var(--background));
   text-wrap: pretty;
 }
@@ -320,7 +311,7 @@
   --hero-dot: 6px;
   --hero-slot: 24px;
   --hero-extra: 30px;
-  --hero-size: 44px;
+  --hero-size: 48px;
   --hero-snap: var(--vega-motion-snap, 150ms);
   --hero-ease: var(--vega-motion-ease, cubic-bezier(0.22, 1, 0.36, 1));
   display: flex;
@@ -458,14 +449,14 @@
     text-align: center;
     max-width: calc(100% - 188px);
   }
-  /* A two-line playback status must stay inside the same 44 px action row. */
+  /* A two-line playback status must stay inside the same 48 px action row. */
   .vega-hero-actions > [role="status"] > span {
     font-size: var(--text-xs, 0.75rem);
     line-height: 1.5;
   }
   [data-hero-action="extended"],
   [data-hero-action="secondary"] {
-    width: 44px;
+    width: 48px;
     padding-inline: 0;
   }
   [data-hero-action="extended"] [data-hero-label],
@@ -483,7 +474,7 @@
     padding-inline: 0.5rem;
   }
   [data-hero-action="trigger"] {
-    width: 44px;
+    width: 48px;
   }
   .vega-hero-controls {
     --hero-slot: 14px;
@@ -495,7 +486,7 @@
 }
 @container vega-hero (width < 368px) {
   [data-hero-action="primary"] {
-    width: 44px;
+    width: 48px;
     padding-inline: 0;
   }
   [data-hero-action="primary"] [data-hero-label],

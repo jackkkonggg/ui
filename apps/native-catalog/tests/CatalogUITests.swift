@@ -75,6 +75,11 @@ final class CatalogUITests: XCTestCase {
         XCTAssertTrue(start.waitForExistence(timeout: 5))
         XCTAssertTrue(components.waitForExistence(timeout: 5))
         XCTAssertEqual(start.frame.height, components.frame.height, accuracy: 0.5)
+        #if os(macOS)
+        XCTAssertEqual(start.frame.height, 40, accuracy: 0.5)
+        #else
+        XCTAssertEqual(start.frame.height, 48, accuracy: 0.5)
+        #endif
     }
 
     private func openComponent(_ slug: String) {
@@ -340,7 +345,7 @@ final class CatalogUITests: XCTestCase {
         activate("sidebar-foundations-theming")
         let selected = element("sidebar-foundations-theming")
         let adjacent = element("sidebar-foundations-installation")
-        XCTAssertEqual(adjacent.frame.height, 30, accuracy: 0.5)
+        XCTAssertEqual(adjacent.frame.height, 32, accuracy: 0.5)
         XCTAssertEqual(selected.frame.minY - adjacent.frame.maxY, 2, accuracy: 0.5)
         let window = app.windows.firstMatch
         let frame = window.frame
@@ -1032,8 +1037,16 @@ final class CatalogUITests: XCTestCase {
         XCTAssertTrue(metrics.waitForExistence(timeout: 5))
         snapshot("Typography")
         activate("nav-select")
+        let fruit = element("fruit-select")
+        XCTAssertTrue(fruit.waitForExistence(timeout: 5))
+        let placeholderWidth = fruit.frame.width
+        XCTAssertLessThan(placeholderWidth, 256)
         activate("fruit-select")
         activate("fruit-select-option-apple")
+        let resized = XCTNSPredicateExpectation(predicate: NSPredicate { _, _ in
+            fruit.exists && fruit.frame.width > 0 && fruit.frame.width < placeholderWidth
+        }, object: fruit)
+        wait(for: [resized], timeout: 5)
         XCTAssertTrue((element("fruit-select").value as? String)?.contains("Apple") == true)
         let disabled = element("select-disabled")
         XCTAssertTrue(disabled.exists)

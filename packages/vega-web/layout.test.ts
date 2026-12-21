@@ -1,4 +1,5 @@
 import { createElement, type ComponentType } from "react"
+import { auditVegaLayout } from "@jackkkonggg/vega-web/audit"
 import {
   defaultRadiusPreset,
   isRadiusPreset,
@@ -9,11 +10,12 @@ import { build } from "esbuild"
 import assert from "node:assert/strict"
 import { resolve } from "node:path"
 import test from "node:test"
-import { chromium, type Page } from "playwright"
+import { chromium, type Locator, type Page } from "playwright"
 import postcss from "postcss"
 import { renderToString } from "react-dom/server"
 
 import { Controls } from "./controls.fixture.tsx"
+import { Fitting } from "./fitting.fixture.tsx"
 import { Hero } from "./hero.fixture.tsx"
 import { Demo, statuses } from "./layout.fixture.tsx"
 import { Loading } from "./loading.fixture.tsx"
@@ -86,6 +88,11 @@ async function withFixture(
     page.setDefaultTimeout(4000)
     await verify(page, async () => {
       await page.addScriptTag({ content: fixture.outputFiles[0].text })
+      assert.deepEqual(
+        await page.evaluate(auditVegaLayout, {}),
+        [],
+        component.name
+      )
     })
     assert.deepEqual(errors, [])
   } finally {
@@ -109,15 +116,15 @@ test("button faces fit their current content and move the joined trigger continu
         })
       )
     assert.deepEqual(await splitShape(), [
-      ["44px", "0px", "0px"],
-      ["44px", "0px", "0px"],
+      ["48px", "0px", "0px"],
+      ["48px", "0px", "0px"],
     ])
     await page.evaluate(() => {
       document.documentElement.dataset.vegaRadius = "rounded"
     })
     assert.deepEqual(await splitShape(), [
-      ["44px", "6px", "0px"],
-      ["44px", "0px", "6px"],
+      ["48px", "6px", "0px"],
+      ["48px", "0px", "6px"],
     ])
     await page.evaluate(() => {
       delete document.documentElement.dataset.vegaRadius
@@ -213,6 +220,13 @@ test("button faces fit their current content and move the joined trigger continu
       for (const text of statuses) {
         assert.equal(await status.textContent(), text)
         await settle()
+        const icon = status.locator("[data-action-label] > :first-child")
+        assert.equal(
+          await icon.evaluate((slot) => slot.clientWidth),
+          await icon.evaluate(
+            (slot) => slot.firstElementChild!.getBoundingClientRect().width
+          )
+        )
         const fits = await status
           .locator("[data-action-label] > :last-child")
           .evaluate(
@@ -796,7 +810,7 @@ test("an outline split paints its adjoining edge exactly once at rest and on hov
   })
 })
 
-test("joined actions stay aligned, independent buttons compress and posters enlarge", async () => {
+test("joined actions stay aligned, independent buttons and posters compress", async () => {
   await withFixture(Hero, async (page, hydrate) => {
     await hydrate()
     for (const name of ["Play", "Playback options", "Watchlist"]) {
@@ -855,7 +869,7 @@ test("joined actions stay aligned, independent buttons compress and posters enla
     await poster.evaluate((node) =>
       Promise.all(node.getAnimations().map((a) => a.finished))
     )
-    assert.ok((await poster.boundingBox())!.width > rect!.width)
+    assert.ok((await poster.boundingBox())!.width < rect!.width)
     await page.mouse.up()
     const rail = page.locator("[data-rail-scroll]")
     await rail.focus()
@@ -1174,7 +1188,19 @@ async function checkNarrowHeader(page: Page, width: number) {
   }
 }
 
-test("a rail pages by all visible rows and ignores momentum from the same wheel gesture", async () => {
+async function trackLanding(rail: Locator) {
+  await rail.evaluate((node) => {
+    node.removeAttribute("data-settled")
+    node.addEventListener(
+      "scrollend",
+      () => node.setAttribute("data-settled", ""),
+      { once: true }
+    )
+  })
+  return () => rail.and(rail.page().locator("[data-settled]")).waitFor()
+}
+
+test("a rail pages by all visible rows and limits a long swipe to one page", async () => {
   await withFixture(Rails, async (page, hydrate) => {
     await page.setViewportSize({ width: 900, height: 640 })
     await hydrate()
@@ -1197,12 +1223,20 @@ test("a rail pages by all visible rows and ignores momentum from the same wheel 
     assert.equal((await dash.locator("span").boundingBox())?.width, 12)
     await expectPage(1, 0)
     await rail.hover()
-    await page.mouse.wheel(16, 0)
-    await page.mouse.wheel(40, 0)
-    await page.waitForFunction(
-      () => document.querySelector('[data-rail="shelf"]')?.scrollLeft === 56
+    assert.equal(
+      await rail.evaluate((node) => getComputedStyle(node).overflowX),
+      "auto"
     )
-    for (let i = 0; i < 9; i++) await page.mouse.wheel(180, 0)
+    assert.equal(
+      await rail.evaluate((node) => getComputedStyle(node).scrollSnapType),
+      "x mandatory"
+    )
+    await page.mouse.wheel(16, 0)
+    await page.waitForTimeout(400)
+    assert.equal(await rail.evaluate((node) => node.scrollLeft), 0)
+    const landed = await trackLanding(rail)
+    await page.mouse.wheel(1800, 0)
+    await landed()
     await expectPage(2, 912)
     assert.deepEqual(
       await rail.locator(":scope > div").evaluateAll((items) =>
@@ -1215,8 +1249,7 @@ test("a rail pages by all visible rows and ignores momentum from the same wheel 
       ),
       ["7", "8", "9", "10", "11", "12"]
     )
-    await page.waitForTimeout(160)
-    await page.mouse.wheel(16, 0)
+    await page.mouse.wheel(640, 0)
     await expectPage(3, 1824)
     await rail.press("Home")
     await expectPage(1, 0)
@@ -1255,14 +1288,7 @@ test("one wide touch swipe reaches only the next pair of fixed-width posters", a
           x: frame.width * (0.5 + direction * x),
           y: frame.y + 40,
         })
-        await row.evaluate((node) => {
-          node.removeAttribute("data-settled")
-          node.addEventListener(
-            "scrollend",
-            () => node.setAttribute("data-settled", ""),
-            { once: true }
-          )
-        })
+        const landed = await trackLanding(row)
         await cdp.send("Input.dispatchTouchEvent", {
           type: "touchStart",
           touchPoints: [point(0.42)],
@@ -1277,7 +1303,7 @@ test("one wide touch swipe reaches only the next pair of fixed-width posters", a
           type: "touchEnd",
           touchPoints: [],
         })
-        await page.locator("#preview[data-settled]").waitFor()
+        await landed()
         assert.equal(await row.evaluate((node) => node.scrollLeft), expected)
       }
       await swipe(1, 288, 0.17)
@@ -1340,7 +1366,7 @@ test("rail gestures leave zoom and vertical scroll alone and reverse before the 
     await rail.press("ArrowRight")
     const outcomes = await rail.evaluate((node) =>
       [
-        { deltaY: 80, deltaX: 16 },
+        { deltaY: 80, deltaX: 0 },
         { deltaY: 3, deltaX: 15 },
         { deltaX: 100, ctrlKey: true },
       ].map((input) =>
@@ -1350,7 +1376,6 @@ test("rail gestures leave zoom and vertical scroll alone and reverse before the 
       )
     )
     assert.deepEqual(outcomes, [true, true, true])
-    await page.waitForTimeout(120)
     await rail.hover()
     await page.mouse.wheel(80, 0)
     await page.mouse.wheel(-80, 0)
@@ -1359,26 +1384,14 @@ test("rail gestures leave zoom and vertical scroll alone and reverse before the 
     )
     await page.waitForTimeout(200)
     assert.equal(await rail.evaluate((node) => node.scrollLeft), 912)
-    await rail.evaluate((node) => {
-      for (const deltaX of [0.1, 0.1]) {
-        node.dispatchEvent(
-          new WheelEvent("wheel", { cancelable: true, deltaX })
-        )
-      }
-    })
+    await page.mouse.wheel(640, 0)
     await page.waitForFunction(
-      () => !document.querySelector("[data-rail-horizontal]")
+      () => document.querySelector('[data-rail="shelf"]')!.scrollLeft > 912
     )
-    await rail.evaluate((node) => {
-      node.dispatchEvent(
-        new WheelEvent("wheel", { cancelable: true, deltaX: 24 })
-      )
-      document
-        .querySelector<HTMLButtonElement>('button[aria-label="Page 1"]')!
-        .click()
-    })
-    await page.waitForTimeout(500)
-    assert.equal(await rail.evaluate((node) => node.scrollLeft), 0)
+    await page.getByRole("button", { name: "Page 1", exact: true }).click()
+    await page.waitForFunction(
+      () => document.querySelector('[data-rail="shelf"]')?.scrollLeft === 0
+    )
   })
 })
 
@@ -1469,15 +1482,25 @@ test("a portrait rail leaves the raised frame and its outline inside both page e
         },
         Math.floor(index / 6) * 6
       )
+      const checkEdges = async () => {
+        const frames =
+          '[data-rail="cast"] .vega-carousel-cell:nth-child(' +
+          (index + 1) +
+          ") [data-artwork-frame]"
+        assert.deepEqual(await page.evaluate(auditVegaLayout, { frames }), [])
+      }
+      await checkEdges()
       await card.hover()
       await page.waitForFunction(() => {
         const link = document.querySelector('[data-rail="cast"] a:hover')
         return link && getComputedStyle(link).translate === "0px -2px"
       })
+      await checkEdges()
       await page.mouse.down()
       await card.evaluate((node) =>
         Promise.all(node.getAnimations().map((a) => a.finished))
       )
+      await checkEdges()
       const edges = await card.evaluate((node) => {
         const box = node.getBoundingClientRect()
         const rail = node.closest("[data-rail]")!.getBoundingClientRect()
@@ -1490,7 +1513,7 @@ test("a portrait rail leaves the raised frame and its outline inside both page e
       })
       assert.equal(
         await card.evaluate((node) => getComputedStyle(node).scale),
-        "1.02"
+        "0.98"
       )
       await page.mouse.move(1, 1)
       await page.mouse.up()
@@ -1502,7 +1525,7 @@ test("a portrait rail leaves the raised frame and its outline inside both page e
   })
 })
 
-test("small joined actions have separate 44px touch targets", async () => {
+test("small joined actions have separate 48px touch targets", async () => {
   await withFixture(
     Refinements,
     async (page, hydrate) => {
@@ -1511,7 +1534,7 @@ test("small joined actions have separate 44px touch targets", async () => {
       for (const label of ["Grid", "List"]) {
         const action = page.getByText(label, { exact: true })
         const rect = (await action.boundingBox())!
-        assert.ok(rect.height >= 44 && rect.width >= 44)
+        assert.ok(rect.height >= 48 && rect.width >= 48)
         await page.touchscreen.tap(
           label === "Grid" ? rect.x + rect.width - 2 : rect.x + 2,
           rect.y + rect.height / 2
@@ -1566,7 +1589,7 @@ test("intrinsic sizing carries adjacent controls while progress and selection pr
         .evaluateAll((nodes) =>
           nodes.map((n) => n.getBoundingClientRect().height)
         ),
-      [44, 44, 44]
+      [48, 48, 48]
     )
     const progress = () =>
       download.evaluate((node) => [
@@ -1776,5 +1799,335 @@ test("pressing an absolutely positioned media card preserves its center and neig
     assert.equal(pressed[0], "absolute")
     for (const index of [1, 2, 3])
       assert.ok(Math.abs(Number(resting[index]) - Number(pressed[index])) < 0.1)
+  })
+})
+
+for (const touch of [false, true]) {
+  test(`mixed controls align before and after wrapping on ${touch ? "touch" : "desktop"}`, async () => {
+    await withFixture(
+      Refinements,
+      async (page, hydrate) => {
+        await hydrate()
+        for (const width of [1280, 640, 390, 360, 320]) {
+          await page.setViewportSize({ width, height: 900 })
+          await page.getByText("Resize", { exact: true }).click()
+          assert.deepEqual(
+            await page.evaluate(auditVegaLayout, { rows: "#peers" }),
+            []
+          )
+          const boxes = await page
+            .locator("#peers > [data-slot]:visible")
+            .evaluateAll((elements) =>
+              elements
+                .filter((el) => getComputedStyle(el).position !== "absolute")
+                .map((el) => el.getBoundingClientRect().toJSON())
+            )
+          assert.equal(boxes.length, 7, JSON.stringify(boxes))
+          const painted = await page
+            .locator("#peers > button[data-button-variant]")
+            .evaluateAll((buttons) =>
+              buttons.map((button) => getComputedStyle(button).backgroundClip)
+            )
+          assert.deepEqual(painted, ["border-box", "border-box"])
+          const top = boxes[0].top
+          const height = touch ? 48 : 40
+          for (const box of boxes) {
+            assert.equal(box.height, height, JSON.stringify(boxes))
+            assert.equal((box.top - top) % (height + 8), 0)
+            assert.ok(box.right <= width)
+          }
+          assert.equal(boxes.at(-1).top > top, width < 1280)
+          for (const [index, box] of boxes.entries()) {
+            const previous = boxes[index - 1]
+            const nextX = previous?.top === box.top ? previous.right + 8 : 24
+            assert.ok(Math.abs(box.left - nextX) < 1, JSON.stringify(boxes))
+          }
+        }
+      },
+      touch
+    )
+  })
+}
+
+// Check the paint itself. An invisible border or a clipped SVG can leave
+// getBoundingClientRect() unchanged even when a control looks wrong.
+test("hero actions paint full-height plates and centered, visible glyphs", async () => {
+  await withFixture(Hero, async (page, hydrate) => {
+    await hydrate()
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    await page.addStyleTag({
+      content: ".vega-hero-actions { background: black }",
+    })
+    const watchlist = page.getByRole("button", {
+      name: "Watchlist",
+      exact: true,
+    })
+    for (const width of [960, 390, 320]) {
+      await page.setViewportSize({ width, height: 600 })
+      for (let state = 0; state < 2; state++) {
+        await page.mouse.move(0, 0)
+        const row = page.locator(".vega-hero-actions")
+        const controls = await row
+          .locator("button:not(.vega-hero-controls *)")
+          .evaluateAll((nodes) =>
+            nodes.map((node) => {
+              const box = node.getBoundingClientRect()
+              const parent = node
+                .closest(".vega-hero-actions")!
+                .getBoundingClientRect()
+              const svg = node.querySelector("svg")!.getBoundingClientRect()
+              return {
+                left: box.left - parent.left,
+                height: box.height,
+                iconX: svg.left + svg.width / 2 - parent.left,
+                iconY: svg.top + svg.height / 2 - parent.top,
+                iconWidth: svg.width,
+              }
+            })
+          )
+        assert.equal(controls.length, 3)
+        const image = await row.screenshot({ animations: "disabled" })
+        const results = await page.evaluate(
+          async ({ png, controls }) => {
+            const img = new Image()
+            img.src = "data:image/png;base64," + png
+            await img.decode()
+            const canvas = document.createElement("canvas")
+            canvas.width = img.width
+            canvas.height = img.height
+            const ctx = canvas.getContext("2d")!
+            ctx.drawImage(img, 0, 0)
+            const pixels = ctx.getImageData(0, 0, img.width, img.height).data
+            return controls.map(({ left, iconX, iconWidth }) => {
+              const edge = Math.round(left + 5)
+              const fill = pixels[(24 * img.width + edge) * 4]
+              const ink: number[] = []
+              const plate: number[] = []
+              for (let y = 0; y < img.height; y++) {
+                if (pixels[(y * img.width + edge) * 4] !== fill) continue
+                plate.push(y)
+                for (
+                  let x = Math.floor(iconX - iconWidth / 2);
+                  x < iconX + iconWidth / 2;
+                  x++
+                ) {
+                  if (Math.abs(pixels[(y * img.width + x) * 4] - fill) > 60)
+                    ink.push(y)
+                }
+              }
+              return {
+                height: plate.length,
+                fill,
+                center:
+                  (Math.min(...ink) + Math.max(...ink) + 1) / 2 - plate[0],
+              }
+            })
+          },
+          { png: image.toString("base64"), controls }
+        )
+        for (const [index, result] of results.entries()) {
+          const detail = JSON.stringify({ width, state, index, result })
+          assert.equal(controls[index].height, 48, detail)
+          assert.ok(Math.abs(controls[index].iconY - 24) <= 1, detail)
+          assert.ok(result.fill > 0, detail)
+          assert.equal(result.height, 48, detail)
+          assert.ok(Math.abs(result.center - 24) <= 1, detail)
+        }
+        await watchlist.click()
+      }
+    }
+  })
+})
+
+test("layout audit catches mismatched rows, doubled gutters, clipped rings and angled progress", async () => {
+  await withFixture(Refinements, async (page, hydrate) => {
+    await hydrate()
+    await page.evaluate(() => {
+      document.body.insertAdjacentHTML(
+        "beforeend",
+        `
+        <section class="audit-peer" id="clip" style="overflow:hidden">
+          <div id="frame" style="height:32px"></div>
+        </section>
+        <section class="audit-peer" style="margin-inline:16px">
+          <div id="mixed" style="display:flex;gap:13px">
+            <button id="empty-icon" style="display:flex;gap:6px;height:40px"><span style="width:12px"></span>One</button>
+            <button style="height:44px">Two</button>
+          </div>
+          <div id="track" style="margin-inline:8px;height:4px;border-radius:4px;transform:skewX(-14deg)"></div>
+        </section>`
+      )
+    })
+    const problems = await page.evaluate(auditVegaLayout, {
+      rows: "#mixed",
+      centeredLabels: "#empty-icon",
+      gutters: [".audit-peer"],
+      frames: "#frame",
+      tracks: "#track",
+      flushTo: ".audit-peer",
+    })
+    for (const issue of [
+      "label insets",
+      "off-grid gap",
+      "heights",
+      "left edges",
+      "right edges",
+      "clips",
+      "rounded ends",
+      "angled",
+      "track edges",
+    ])
+      assert.ok(
+        problems.some((p) => p.includes(issue)),
+        JSON.stringify(problems)
+      )
+  })
+})
+
+test("a pointer dismissal paints an intermediate frame before a dialog or sheet detaches", async () => {
+  await withFixture(Motion, async (page, hydrate) => {
+    await hydrate()
+    for (const [name, kind] of [
+      ["Details", "dialog"],
+      ["Settings", "sheet"],
+    ]) {
+      await page.getByRole("button", { name, exact: true }).click()
+      const panel = page.locator('[data-vega-motion="' + kind + '"]')
+      await panel.waitFor()
+      await page.waitForFunction((kind) => {
+        const node = document.querySelector('[data-vega-motion="' + kind + '"]')
+        return (
+          node &&
+          getComputedStyle(node).opacity === "1" &&
+          !node.getAnimations().length
+        )
+      }, kind)
+      const sample = await panel.evaluateHandle((node) => {
+        const frame = { opacity: 1, connected: false }
+        node.addEventListener("transitionrun", (event) => {
+          if (
+            event.target !== node ||
+            !(event instanceof TransitionEvent) ||
+            event.propertyName !== "opacity"
+          )
+            return
+          const fade = node
+            .getAnimations()
+            .find(
+              (a) =>
+                a instanceof CSSTransition && a.transitionProperty === "opacity"
+            )
+          if (!fade?.effect) return
+          fade.currentTime = Number(fade.effect.getTiming().duration) / 2
+          frame.opacity = Number(getComputedStyle(node).opacity)
+          frame.connected = node.isConnected
+        })
+        return frame
+      })
+      await panel.getByRole("button", { name: "Close", exact: true }).click()
+      await panel.waitFor({ state: "detached" })
+      const frame = await sample.jsonValue()
+      assert.ok(
+        frame.connected && frame.opacity > 0 && frame.opacity < 1,
+        kind + JSON.stringify(frame)
+      )
+      await sample.dispose()
+    }
+  })
+})
+
+test("pointer tab changes move the same indicator both ways", async () => {
+  await withFixture(Controls, async (page, hydrate) => {
+    await hydrate()
+    const line = page.locator("[data-slot=tabs-indicator][data-visible]")
+    const original = await line.elementHandle()
+    assert.ok(original)
+    await original.evaluate((node) => {
+      node.addEventListener("transitionrun", (event) => {
+        if (
+          event instanceof TransitionEvent &&
+          event.propertyName === "translate"
+        )
+          node.dataset.moved = "true"
+      })
+    })
+    for (const index of [1, 2, 0]) {
+      await original.evaluate((node) => node.removeAttribute("data-moved"))
+      await page.getByRole("tab").nth(index).click()
+      await page.waitForFunction(
+        (node) => !node.isConnected || node.dataset.moved === "true",
+        original
+      )
+      assert.equal(await original.evaluate((node) => node.isConnected), true)
+      await line.evaluate((node) =>
+        Promise.all(node.getAnimations().map((a) => a.finished))
+      )
+    }
+  })
+})
+
+test("fitted filters resize with their neighbours and settled panels release clipping", async () => {
+  await withFixture(Fitting, async (page, hydrate) => {
+    await hydrate()
+    const filter = page.locator("#filter")
+    const season = page.locator("#season")
+    const width = () => filter.evaluate((el: HTMLElement) => el.offsetWidth)
+    const initial = await width()
+    assert.equal(
+      await page
+        .locator("#field")
+        .evaluate((el: HTMLElement) => el.offsetWidth),
+      368
+    )
+    const caps = await page
+      .locator("[data-action-label=status]")
+      .evaluateAll((nodes) => nodes.map((el) => getComputedStyle(el).maxWidth))
+    assert.deepEqual(caps, ["148px", "148px"])
+    await filter.click()
+    await page.waitForFunction(
+      () => document.getElementById("season")?.offsetWidth === 256
+    )
+    assert.ok((await width()) > initial)
+    assert.ok(
+      await season.evaluate(
+        (el) =>
+          el.querySelector("svg")!.getBoundingClientRect().right <
+          el.getBoundingClientRect().right
+      )
+    )
+    await filter.click()
+    await page.waitForFunction(
+      (w) => document.getElementById("filter")?.offsetWidth === w,
+      initial
+    )
+    const trigger = page.getByRole("button", { name: "Details" })
+    await trigger.click()
+    const panel = page.locator("[data-vega-motion=accordion]")
+    await panel.waitFor()
+    await page.waitForFunction(
+      () =>
+        getComputedStyle(
+          document.querySelector("[data-vega-motion=accordion]")!
+        ).overflow === "visible"
+    )
+    await trigger.click()
+    await page.waitForFunction(() =>
+      document
+        .querySelector("[data-vega-motion=accordion]")
+        ?.hasAttribute("data-ending-style")
+    )
+    assert.equal(
+      await panel.evaluate((el) => getComputedStyle(el).overflow),
+      "clip"
+    )
+    await trigger.click()
+    await page.waitForFunction(() => {
+      const el = document.querySelector("[data-vega-motion=accordion]")
+      return (
+        el &&
+        getComputedStyle(el).overflow === "visible" &&
+        el.clientHeight >= 96
+      )
+    })
   })
 })

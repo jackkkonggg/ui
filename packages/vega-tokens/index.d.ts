@@ -27,6 +27,9 @@ export type MorphIconName = "volume" | "bell-alert" | "eye-slash" | "fullscreen"
 export const morphPaths: Readonly<Record<MorphIconName, (progress: number) => string>>
 export function morphPaint(name: MorphIconName, color: string): { fill: string; stroke: string; strokeWidth: number }
 export function morphProgress(from: number, target: number, elapsed: number, snap: number): number
+export const controlHeights: Readonly<Record<"xs" | "sm" | "default" | "lg", number>>
+export const controlPadding: typeof controlHeights
+export const spacing: Readonly<Record<"xxs" | "xs" | "sm" | "md" | "lg" | "xl" | "xxl", number>>
 export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
 export const motionDuration: Readonly<Record<"press" | "snap" | "release" | "ui" | "gentle" | "ambient", number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>

@@ -1,6 +1,8 @@
 import React, { useEffect, useRef, useState } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import { AccessibilityInfo, View } from "react-native"
 
+import { controlHeight } from "./controls"
 import {
   AlertDialog,
   AlertDialogAction,
@@ -164,7 +166,10 @@ function SettingsForm({
       </View>
       <Field>
         <FieldLabel>Provider name</FieldLabel>
-        <Reveal ready={saved !== null} fallback={<Skeleton height={38} />}>
+        <Reveal
+          ready={saved !== null}
+          fallback={<Skeleton height={controlHeight(controlHeights.default)} />}
+        >
           <Input
             testID="settings-provider"
             value={draft.providerName}
@@ -179,7 +184,10 @@ function SettingsForm({
       </Field>
       <Field>
         <FieldLabel>Playback language</FieldLabel>
-        <Reveal ready={saved !== null} fallback={<Skeleton height={38} />}>
+        <Reveal
+          ready={saved !== null}
+          fallback={<Skeleton height={controlHeight(controlHeights.default)} />}
+        >
           <Select
             value={draft.language}
             onValueChange={(language) => edit("language", language)}

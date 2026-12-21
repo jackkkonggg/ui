@@ -1,10 +1,17 @@
 import React from "react"
-import { Animated, Easing, Platform, View } from "react-native"
+import {
+  Animated,
+  Easing,
+  Platform,
+  View,
+  type GestureResponderEvent,
+} from "react-native"
 
 import { Action } from "./action"
+import { useDirection } from "./direction"
 import { usePalette } from "./foundations"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
-import { keyboardInput } from "./motion-input"
+import { keyboardInput, recordPointer } from "./motion-input"
 
 /** Spread on a horizontal ScrollView or FlatList. Include the trailing gap in the page width. */
 export function railPagingProps(pageWidth: number) {
@@ -15,6 +22,8 @@ export function railPagingProps(pageWidth: number) {
     scrollEventThrottle: 16,
   } as const
 }
+
+const pitch = 16
 
 /** A controlled manual pager. Page numbers start at one, as in Carousel. */
 export function RailPager({
@@ -31,9 +40,46 @@ export function RailPager({
   align?: "center" | "end"
 }) {
   const reduce = useReducedMotion()
+  const rtl = useDirection() === "rtl"
+  const start = React.useRef<{
+    x: number
+    y: number
+    offset: number
+    last: number
+  } | null>(null)
   if (count < 2) return null
+
+  function scrub({ nativeEvent }: GestureResponderEvent) {
+    const drag = start.current
+    if (!drag) return
+    const dx = nativeEvent.pageX - drag.x
+    const index = Math.floor((drag.offset + (rtl ? -dx : dx)) / pitch)
+    const next = Math.max(1, Math.min(count, index + 1))
+    if (drag.last === next) return
+    drag.last = next
+    onPageChange(next, !reduce)
+  }
+
   return (
     <View
+      onMoveShouldSetResponderCapture={({ nativeEvent }) => {
+        const drag = start.current
+        if (!drag) return false
+        const dx = Math.abs(nativeEvent.pageX - drag.x)
+        const dy = Math.abs(nativeEvent.pageY - drag.y)
+        if (Math.max(dx, dy) < 4) return false
+        if (dy >= dx) start.current = null
+        return dx > dy
+      }}
+      onResponderGrant={scrub}
+      onResponderMove={scrub}
+      onResponderRelease={(event) => {
+        scrub(event)
+        start.current = null
+      }}
+      onResponderTerminate={() => {
+        start.current = null
+      }}
       style={{
         flexDirection: "row",
         alignItems: "center",
@@ -47,6 +93,15 @@ export function RailPager({
           key={i}
           active={i + 1 === page}
           label={label(i + 1)}
+          onTouchStart={({ nativeEvent: { pageX, pageY, locationX } }) => {
+            recordPointer()
+            start.current = {
+              x: pageX,
+              y: pageY,
+              last: page,
+              offset: i * pitch + (rtl ? pitch - locationX : locationX),
+            }
+          }}
           onPress={() => onPageChange(i + 1, !reduce && !keyboardInput())}
         />
       ))}
@@ -58,7 +113,9 @@ function CarouselDash({
   active,
   label,
   onPress,
+  onTouchStart,
 }: {
+  onTouchStart: (event: GestureResponderEvent) => void
   active: boolean
   label: string
   onPress: () => void
@@ -75,11 +132,12 @@ function CarouselDash({
       accessibilityLabel={label}
       accessibilityState={{ selected: active }}
       onPress={onPress}
+      onTouchStart={onTouchStart}
       onHoverIn={() => setHover(true)}
       onHoverOut={() => setHover(false)}
       style={{
-        minHeight: Platform.OS === "macos" ? 28 : 44,
-        width: 16,
+        minHeight: Platform.OS === "macos" ? 28 : 48,
+        width: pitch,
         paddingHorizontal: 0,
         borderWidth: 0,
         backgroundColor: "transparent",

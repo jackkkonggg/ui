@@ -6,6 +6,7 @@ import React, {
   useState,
   type ReactNode,
 } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   comboboxKey,
   comboboxKeys,
@@ -40,7 +41,7 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { Button } from "./controls"
+import { Button, controlHeight } from "./controls"
 import { invalidOutline } from "./focus"
 import {
   Foreground,
@@ -327,23 +328,19 @@ export function ComboboxInput({
         )}
         {!inPopup && showTrigger && !(showClear && combo.selected.length) && (
           <InputGroupAddon align="inline-end">
-            <Action
+            <Button
               disabled={blocked}
-              accessibilityLabel={combo.open ? "Close options" : "Open options"}
-              onPress={() => {
+              size="icon-xs"
+              variant="ghost"
+              pressFeedback={false}
+              aria-label={combo.open ? "Close options" : "Open options"}
+              onClick={() => {
                 combo.setOpen(!combo.open)
                 if (!combo.open) combo.input.current?.focus()
               }}
-              style={{
-                minHeight: 28,
-                width: 28,
-                paddingHorizontal: 0,
-                paddingVertical: 0,
-                justifyContent: "center",
-              }}
             >
-              <MorphIcon name="chevron" active={combo.open} size={14} />
-            </Action>
+              <MorphIcon name="chevron" active={combo.open} size={12} />
+            </Button>
           </InputGroupAddon>
         )}
       </InputGroup>
@@ -381,7 +378,7 @@ export function ComboboxTrigger({
       accessibilityState={{ expanded: combo.open }}
       onPress={() => combo.setOpen(true)}
       style={{
-        minHeight: 38,
+        minHeight: controlHeight(controlHeights.default),
         alignSelf: "stretch",
         paddingHorizontal: 14,
         ...style,
@@ -685,7 +682,7 @@ export function ComboboxItem({
       active={combo.highlighted === value}
       style={
         Platform.OS === "macos"
-          ? { minHeight: 32, paddingVertical: 3, paddingHorizontal: 7, gap: 8 }
+          ? { minHeight: 32, paddingVertical: 4, paddingHorizontal: 8, gap: 8 }
           : { gap: 8 }
       }
       onHoverIn={(e) => {

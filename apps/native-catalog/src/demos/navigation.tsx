@@ -302,7 +302,7 @@ export function ButtonGroupDemo() {
           <V.DropdownMenuTrigger
             aria-label="More Options"
             style={{
-              width: 38,
+              width: 40,
               paddingHorizontal: 0,
               justifyContent: "center",
             }}

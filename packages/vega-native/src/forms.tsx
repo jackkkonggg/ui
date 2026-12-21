@@ -156,7 +156,7 @@ export function Toast({
       onBlur={() => focus(false)}
       accessibilityLiveRegion={message.priority}
       style={{
-        padding: 14,
+        padding: 16,
         flexDirection: "row",
         alignItems: "center",
         gap: 8,
@@ -167,7 +167,7 @@ export function Toast({
       }}
     >
       {message.icon}
-      <View style={{ flex: 1, gap: 3 }}>
+      <View style={{ flex: 1, gap: 4 }}>
         <Text type="label">{message.title}</Text>
         {message.description && (
           <Text type="body-sm">{message.description}</Text>
@@ -187,7 +187,7 @@ export function Toast({
           </Button>
         )}
         <Button
-          size="icon-xs"
+          size="icon-sm"
           variant="ghost"
           aria-label="Dismiss notification"
           onClick={onDismiss}

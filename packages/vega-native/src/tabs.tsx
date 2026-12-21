@@ -11,7 +11,7 @@ import {
   useRef,
   useState,
 } from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import { colors, controlHeights, spacing } from "@jackkkonggg/vega-tokens"
 import {
   rovingFocusForKey,
   rovingKeysFor,
@@ -36,6 +36,7 @@ import {
 } from "react-native"
 
 import { Action } from "./action"
+import { controlHeight } from "./controls"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
@@ -231,8 +232,8 @@ export function TabsList({
   const reducedMotion = useReducedMotion()
   useLayoutEffect(() => {
     if (!strip.current || !visible || !visibleWidth) return
-    // Include the tab list's three-point inset at both edges.
-    const end = visible.x + visible.width + 6
+    // Include the tab list's inset at both edges.
+    const end = visible.x + visible.width + 2 * spacing.xs
     const x = Math.min(visible.x, Math.max(scrollX.current, end - visibleWidth))
     if (x !== scrollX.current)
       strip.current.scrollTo({
@@ -249,7 +250,7 @@ export function TabsList({
       style={{
         alignSelf: stretch ? "stretch" : "flex-start",
         maxWidth: stretch || vertical ? "100%" : undefined,
-        padding: 3,
+        padding: spacing.xs,
         borderRadius: line ? 0 : radii.lg,
         backgroundColor: line ? "transparent" : p.muted,
         ...style,
@@ -348,7 +349,7 @@ export function TabsTrigger({
       onBlur={() => list.blurred(value)}
       onPress={() => list.pressed(value, focusOnPress)}
       style={{
-        minHeight: 30,
+        minHeight: controlHeight(controlHeights.default) - 2 * spacing.xs,
         flexShrink: list.stretch || vertical ? 1 : 0,
         flexGrow: list.stretch && !vertical ? 1 : 0,
         flexBasis: list.stretch && !vertical ? 0 : undefined,

@@ -9,7 +9,7 @@ import {
 } from "@/registry/bases/ui-sdk/ui/animated-size"
 
 const buttonVariants = cva(
-  "cn-button vega-press group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+  "cn-button vega-press group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 pointer-coarse:min-h-12 pointer-coarse:min-w-12 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
     variants: {
       variant: {
@@ -50,6 +50,7 @@ type ButtonContentProps = Pick<VariantProps<typeof buttonVariants>, "size"> & {
         value: React.ReactNode
         icon: React.ReactNode
         detail?: React.ReactNode
+        maxWidth?: number
       }
   children?: React.ReactNode
 }
@@ -72,17 +73,21 @@ function buttonContent({ labelSet, children, size }: ButtonContentProps) {
   const status = "layout" in labelSet
   const detail = status ? labelSet.detail : undefined
   const iconSize = status
-    ? "size-7"
+    ? "size-auto"
     : size === "xs" || size === "icon-xs"
       ? "size-3"
-      : "size-[var(--button-label-icon-size,1rem)]"
+      : size === "lg"
+        ? "size-[var(--button-label-icon-size,1.25rem)]"
+        : "size-[var(--button-label-icon-size,1rem)]"
   return (
     <>
       <AnimatedContent
         data-icon={icon ? "inline-start" : undefined}
         data-action-label={status ? "status" : ""}
-        contentClassName={
-          status ? (detail === undefined ? "max-w-37" : "max-w-48") : undefined
+        contentMaxWidth={
+          status
+            ? (labelSet.maxWidth ?? (detail == null ? 148 : 192))
+            : undefined
         }
       >
         {icon && (
@@ -127,11 +132,7 @@ function Button({
   return (
     <ButtonPrimitive
       data-button-variant={variant}
-      className={cn(
-        buttonVariants({ variant, size }),
-        "pointer-coarse:min-h-11 pointer-coarse:min-w-11",
-        className
-      )}
+      className={cn(buttonVariants({ variant, size }), className)}
       {...props}
     >
       {typeof children === "function"

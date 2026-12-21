@@ -28,15 +28,16 @@ const buttonGroupVariants = cva(
 
 function ActionGroup({
   gap = 8,
+  wrap = false,
   className,
   style,
   ...props
-}: React.ComponentProps<"div"> & { gap?: number }) {
+}: React.ComponentProps<"div"> & { gap?: number; wrap?: boolean }) {
   return (
     <div
       role="group"
       data-slot="action-group"
-      className={cn("flex items-center", className)}
+      className={cn("flex items-center", wrap && "flex-wrap", className)}
       style={{ gap, ...style }}
       {...props}
     />

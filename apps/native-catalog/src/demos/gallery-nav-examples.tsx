@@ -419,7 +419,7 @@ function TimedActions({
         <V.PopoverContent side="top" align="start" preferredWidth={216}>
           <V.PopoverTitle>Playback</V.PopoverTitle>
           <V.Field orientation="horizontal">
-            <V.FieldLabel style={{ flex: 1, minHeight: 44 }}>
+            <V.FieldLabel style={{ flex: 1, minHeight: 48 }}>
               Autoplay
             </V.FieldLabel>
             <V.Switch

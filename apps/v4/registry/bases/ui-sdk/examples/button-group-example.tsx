@@ -439,10 +439,10 @@ function ButtonGroupPaginationSplit() {
           </Button>
         </ButtonGroup>
         <ButtonGroup>
-          <Button aria-label="Previous" variant="outline" size="icon-xs">
+          <Button aria-label="Previous" variant="outline" size="icon-sm">
             <ArrowLeftIcon />
           </Button>
-          <Button aria-label="Next" variant="outline" size="icon-xs">
+          <Button aria-label="Next" variant="outline" size="icon-sm">
             <ArrowRightIcon />
           </Button>
         </ButtonGroup>

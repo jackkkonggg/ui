@@ -1,5 +1,11 @@
 import React, { createContext, useContext, type ReactNode } from "react"
-import { Animated, StyleSheet, View, type ViewStyle } from "react-native"
+import {
+  Animated,
+  Easing,
+  StyleSheet,
+  View,
+  type ViewStyle,
+} from "react-native"
 
 import { hoverEvents } from "./focus"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
@@ -69,10 +75,15 @@ export function PosterFrame({
     motion.snap
   )
   const scale = useMotionValue(
-    pressed && !reduced ? 1 + growth : 1,
-    pressed ? motion.press : motion.release
+    pressed && !reduced ? 0.98 : 1,
+    pressed ? motion.press : motion.release,
+    motion.spring
   )
-  const opacity = useMotionValue(raised ? 0.85 : 0.1, motion.snap)
+  const opacity = useMotionValue(
+    raised ? 0.85 : 0.1,
+    motion.snap,
+    Easing.linear
+  )
   const borderRadius = style?.borderRadius ?? radii.lg
   return (
     <Animated.View

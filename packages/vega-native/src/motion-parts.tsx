@@ -63,15 +63,19 @@ export function usePanelPresence(
   duration: number
 ) {
   const reduced = useReducedMotion()
-  const [present, setPresent] = useState(visible)
+  const [phase, setPhase] = useState(visible ? "open" : "closed")
   const [value] = useState(() => new Animated.Value(target))
+  const settled = React.useRef<number | null>(target)
   React.useLayoutEffect(() => {
+    if (settled.current === target) return
     if (reduced || keyboardInput()) {
+      settled.current = target
       value.setValue(target)
-      setPresent(visible)
+      setPhase(visible ? "open" : "closed")
       return
     }
-    if (visible) setPresent(true)
+    settled.current = null
+    setPhase("moving")
     const run = Animated.timing(value, {
       toValue: target,
       duration,
@@ -80,11 +84,18 @@ export function usePanelPresence(
       isInteraction: false,
     })
     run.start(({ finished }) => {
-      if (finished && !visible) setPresent(false)
+      if (finished) {
+        settled.current = target
+        setPhase(visible ? "open" : "closed")
+      }
     })
     return () => run.stop()
   }, [visible, target, duration, reduced, value])
-  return { value, present: visible || present }
+  return {
+    value,
+    present: visible || phase !== "closed",
+    expanded: visible && phase === "open",
+  }
 }
 
 export function DisclosurePanel({
@@ -95,11 +106,11 @@ export function DisclosurePanel({
   children: React.ReactNode
 }) {
   const [height, measure] = useState(0)
-  const { value: progress, present } = usePanelPresence(
-    open,
-    Number(open),
-    open ? motion.ui : motion.snap
-  )
+  const {
+    value: progress,
+    present,
+    expanded,
+  } = usePanelPresence(open, Number(open), open ? motion.ui : motion.snap)
   if (!present) return null
   return (
     <Animated.View
@@ -108,7 +119,7 @@ export function DisclosurePanel({
       pointerEvents={open ? "auto" : "none"}
       style={{
         height: Animated.multiply(progress, height),
-        overflow: "hidden",
+        overflow: expanded ? "visible" : "hidden",
       }}
     >
       <View

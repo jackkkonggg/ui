@@ -5,7 +5,11 @@ import {
   type ReactNode,
   type Ref,
 } from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import {
+  colors,
+  controlHeights,
+  controlPadding,
+} from "@jackkkonggg/vega-tokens"
 import type {
   RadioGroupItemProps,
   RadioGroupProps,
@@ -19,6 +23,7 @@ import {
 import { Animated, Platform, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
+import { AnimatedContent } from "./animated-size"
 import {
   CollectionScope,
   useCollection,
@@ -27,6 +32,7 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
+import { controlHeight } from "./controls"
 import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { focusControl, invalidBorder, invalidOutline } from "./focus"
@@ -250,6 +256,7 @@ export function RadioIndicator({
 }
 
 type ChoiceCardProps = {
+  layout?: "fit" | "fill"
   children: ReactNode
   disabled?: boolean
   "aria-label"?: string
@@ -261,6 +268,7 @@ function ChoiceCard({
   children,
   selected,
   radio,
+  layout = "fill",
   style,
   ...props
 }: ChoiceCardProps & {
@@ -273,6 +281,21 @@ function ChoiceCard({
 }) {
   const palette = usePalette()
   const radii = useControlRadii()
+  const label = textRuns(children, (text) => (
+    <Text
+      accessible={false}
+      type="label"
+      numberOfLines={layout === "fit" ? 1 : undefined}
+      style={{
+        textAlign: "center",
+        flexShrink: 1,
+        fontSize: 14,
+        lineHeight: 18,
+      }}
+    >
+      {text}
+    </Text>
+  ))
   return (
     <Action
       {...props}
@@ -282,8 +305,13 @@ function ChoiceCard({
       focusOnPress
       pressFeedback
       style={{
-        minHeight: 38,
-        paddingHorizontal: 6,
+        minHeight: controlHeight(controlHeights.default),
+        ...(layout === "fit"
+          ? {
+              paddingHorizontal: controlPadding.default,
+              alignSelf: "flex-start",
+            }
+          : { paddingHorizontal: 8 }),
         paddingVertical: 0,
         justifyContent: "center",
         borderRadius: radii.md,
@@ -297,20 +325,11 @@ function ChoiceCard({
       <Foreground
         color={selected ? palette["primary-foreground"] : palette.foreground}
       >
-        {textRuns(children, (text) => (
-          <Text
-            accessible={false}
-            type="label"
-            style={{
-              textAlign: "center",
-              flexShrink: 1,
-              fontSize: 14,
-              lineHeight: 18,
-            }}
-          >
-            {text}
-          </Text>
-        ))}
+        {layout === "fit" ? (
+          <AnimatedContent gap={8}>{label}</AnimatedContent>
+        ) : (
+          label
+        )}
       </Foreground>
     </Action>
   )

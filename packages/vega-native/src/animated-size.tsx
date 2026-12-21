@@ -1,4 +1,5 @@
 import React, { type ReactNode } from "react"
+import { spacing } from "@jackkkonggg/vega-tokens"
 import { Animated, View, type ViewStyle } from "react-native"
 
 import { motion, useMotionValue } from "./motion"
@@ -87,8 +88,13 @@ function row(gap: number): ViewStyle {
 
 export function ActionGroup({
   children,
-  gap = 8,
+  gap = spacing.sm,
+  wrap = false,
   style,
-}: RowProps & { style?: ViewStyle }) {
-  return <View style={[row(gap), style]}>{children}</View>
+}: RowProps & { wrap?: boolean; style?: ViewStyle }) {
+  return (
+    <View style={[row(gap), wrap && { flexWrap: "wrap" }, style]}>
+      {children}
+    </View>
+  )
 }

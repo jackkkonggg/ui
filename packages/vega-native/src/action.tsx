@@ -153,12 +153,12 @@ export function Action({
 }
 const styles = StyleSheet.create({
   action: {
-    minHeight: Platform.OS === "macos" ? 34 : 44,
+    minHeight: Platform.OS === "macos" ? 32 : 48,
     borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 10,
-    paddingVertical: 5,
+    paddingVertical: 4,
     gap: 8,
   },
 })

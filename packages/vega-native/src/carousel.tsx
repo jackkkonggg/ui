@@ -7,6 +7,7 @@ import React, {
   useRef,
   useState,
 } from "react"
+import { controlHeights, spacing } from "@jackkkonggg/vega-tokens"
 import {
   carouselKey,
   carouselKeys,
@@ -27,7 +28,7 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { Button } from "./controls"
+import { Button, controlHeight } from "./controls"
 import { useDirection } from "./direction"
 import { Icon } from "./foundations"
 import { keyboardProps } from "./keys"
@@ -109,7 +110,10 @@ export function Carousel({
       ),
     []
   )
-  const room = controls.previous || controls.next ? 44 : 0
+  const room =
+    controls.previous || controls.next
+      ? controlHeight(controlHeights.sm) + spacing.sm
+      : 0
   return (
     <CarouselContext
       value={{

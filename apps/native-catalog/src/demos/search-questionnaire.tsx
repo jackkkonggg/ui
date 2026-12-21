@@ -116,7 +116,7 @@ function Questions({
   close?: () => void
 }) {
   const compact = useWindowDimensions().width < 640
-  const actionStyle = compact ? { minHeight: 44 } : undefined
+  const actionStyle = compact ? { minHeight: 48 } : undefined
   const def: Definition = fixtures.questions[kind]
   const [current, go] = useState(def.initial),
     [answers, answer] = useState<Answers>(() => defaults(def, kind)),
@@ -271,7 +271,7 @@ function Questions({
         {item.input && (
           <V.Input
             style={{
-              minHeight: compact ? 44 : 36,
+              minHeight: compact ? 48 : 40,
               paddingHorizontal: 10,
               paddingVertical: Platform.OS === "macos" ? 8 : 4,
             }}

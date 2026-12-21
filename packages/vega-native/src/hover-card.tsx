@@ -1,4 +1,5 @@
 import React, { createContext, use, useEffect, useRef } from "react"
+import { controlHeights, controlPadding } from "@jackkkonggg/vega-tokens"
 import {
   closeDelay as modelCloseDelay,
   openDelay as modelOpenDelay,
@@ -9,6 +10,7 @@ import { View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import { useControllableState } from "./controllable"
+import { controlHeight } from "./controls"
 import { hoverEvents } from "./focus"
 import { Foreground, Text, textOf, textRuns, usePalette } from "./foundations"
 import { keyboardProps } from "./keys"
@@ -126,7 +128,11 @@ function HoverTrigger({
     <Action
       ref={state.anchor}
       framed={framed ?? state.kind === "tooltip"}
-      style={{ minHeight: 38, paddingHorizontal: 14, ...style }}
+      style={{
+        minHeight: controlHeight(controlHeights.default),
+        paddingHorizontal: controlPadding.default,
+        ...style,
+      }}
       accessibilityLabel={ariaLabel ?? textOf(children)}
       accessibilityState={{ expanded: state.open }}
       onHoverIn={() => state.schedule(true, state.hoverDelay)}

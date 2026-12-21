@@ -165,8 +165,8 @@ function Reset({
       disabled={disabled}
       onPress={reset}
       style={{
-        width: 38,
-        minHeight: 38,
+        width: 40,
+        minHeight: 40,
         paddingHorizontal: 0,
         alignItems: "center",
         justifyContent: "center",

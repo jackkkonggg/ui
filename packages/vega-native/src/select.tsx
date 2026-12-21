@@ -5,7 +5,7 @@ import React, {
   useRef,
   useState,
 } from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import { colors, controlHeights } from "@jackkkonggg/vega-tokens"
 import { typeaheadActive, type TypeaheadState } from "@jackkkonggg/vega-ui/menu"
 import {
   selectListKey,
@@ -30,6 +30,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
+import { AnimatedContent } from "./animated-size"
 import {
   CollectionScope,
   useCollection,
@@ -167,7 +168,11 @@ export function Select<Value extends string = string>({
   )
 }
 
-const TriggerSize = createContext<"sm" | "default">("default")
+const triggerCap = 256
+const inset = 12
+const gap = 8
+const caret = 16
+const labelCap = triggerCap - 2 * (inset + 1) - gap - caret
 
 export function SelectTrigger({
   size = "default",
@@ -176,8 +181,10 @@ export function SelectTrigger({
   "aria-label": ariaLabel,
   "aria-invalid": ariaInvalid = false,
   children = <SelectValue />,
+  layout,
   style,
 }: SelectTriggerProps & {
+  layout?: "fit" | "fill"
   /** Links the trigger to a `FieldLabel` or `Label` whose `htmlFor` matches. */
   id?: string
   "aria-invalid"?: boolean
@@ -198,6 +205,7 @@ export function SelectTrigger({
   useLayoutEffect(() => setName(name), [setName, name])
   const invalid = ariaInvalid || field.invalid
   const chosen = select.items.find((option) => option.value === select.value)
+  const fit = layout ? layout === "fit" : !field.inField && style?.width == null
   const compact = size === "sm"
   function typeKey(key: string) {
     const result = selectTriggerKey(
@@ -262,11 +270,12 @@ export function SelectTrigger({
         { borderRadius: radii.md },
         macCursor(inactive ? "default" : "pointer"),
         compact && {
-          minHeight: controlHeight(26),
-          paddingVertical: 1,
-          paddingHorizontal: 6,
-          gap: 2,
+          minHeight: controlHeight(controlHeights.sm),
+          paddingVertical: 2,
         },
+        fit
+          ? { alignSelf: "flex-start", flexShrink: 1, maxWidth: triggerCap }
+          : { width: "100%" },
         {
           backgroundColor:
             (pressed || hovered) && !inactive
@@ -287,12 +296,22 @@ export function SelectTrigger({
           : macFocusOutline(focused && !inactive, palette.ring),
       ]}
     >
-      <TriggerSize value={size}>{children}</TriggerSize>
+      {fit ? (
+        <View style={{ flexShrink: 1, overflow: "hidden" }}>
+          <AnimatedContent>
+            <View style={{ maxWidth: labelCap, flexDirection: "row" }}>
+              {children}
+            </View>
+          </AnimatedContent>
+        </View>
+      ) : (
+        children
+      )}
       <MorphIcon
         name="chevron"
         active={select.open}
         color={palette["muted-foreground"]}
-        size={16}
+        size={caret}
       />
     </Pressable>
   )
@@ -301,14 +320,16 @@ export function SelectTrigger({
 export function SelectValue({ placeholder }: SelectValueProps) {
   const select = useSelect("SelectValue")
   const palette = usePalette()
-  const compact = use(TriggerSize) === "sm"
   const chosen = select.items.find((option) => option.value === select.value)
   return (
     <Text
       accessible={false}
-      numberOfLines={compact ? 1 : undefined}
+      numberOfLines={1}
       type="body-sm"
-      style={[styles.grow, !chosen && { color: palette["muted-foreground"] }]}
+      style={[
+        { flexShrink: 1 },
+        !chosen && { color: palette["muted-foreground"] },
+      ]}
     >
       {chosen?.label ?? placeholder}
     </Text>
@@ -583,11 +604,11 @@ const styles = StyleSheet.create({
   trigger: {
     flexDirection: "row",
     alignItems: "center",
-    gap: 6,
-    paddingLeft: 16,
-    paddingRight: 12,
-    paddingVertical: 7,
-    minHeight: controlHeight(38),
+    gap,
+    justifyContent: "space-between",
+    paddingHorizontal: inset,
+    paddingVertical: 8,
+    minHeight: controlHeight(controlHeights.default),
     borderWidth: 1,
   },
   options: { flexShrink: 1 },
@@ -597,7 +618,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     gap: 10,
     alignItems: "center",
-    minHeight: Platform.OS === "macos" ? 32 : 44,
+    minHeight: Platform.OS === "macos" ? 32 : 48,
     paddingStart: 10,
     paddingEnd: 8,
     paddingVertical: 6,

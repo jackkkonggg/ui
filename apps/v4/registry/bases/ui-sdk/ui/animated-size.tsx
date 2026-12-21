@@ -39,6 +39,7 @@ type AnimatedSizeProps = {
   axis?: SizeAxis
   className?: string
   contentClassName?: string
+  contentMaxWidth?: number
 }
 
 function AnimatedSize({
@@ -46,6 +47,7 @@ function AnimatedSize({
   axis = "both",
   className,
   contentClassName,
+  contentMaxWidth,
   gap,
   "data-action-label": label,
   ...props
@@ -64,6 +66,7 @@ function AnimatedSize({
       <span
         data-action-label={label}
         ref={observers[axis]}
+        style={{ maxWidth: contentMaxWidth }}
         className={cn(
           "block shrink-0",
           axis === "height" ? "w-full" : "w-max",

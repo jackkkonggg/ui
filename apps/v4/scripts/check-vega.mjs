@@ -160,3 +160,63 @@ assert.ok(demos.length >= 599, "Incomplete upstream documentation demos")
 console.log(
   `Verified ${items.size} registry items and ${demos.length} documentation demos.`
 )
+
+// Check the registry before publication as well as the rendered consumer tests.
+const { controlHeights, controlPadding, spacing } =
+  await import("../../../packages/vega-tokens/index.js")
+const recipes = await readFile(
+  new URL("registry/styles/vega-overrides.css", app),
+  "utf8"
+)
+for (const [size, height] of Object.entries(controlHeights)) {
+  for (const kind of ["button", "icon", "toggle"]) {
+    if (kind === "toggle" && size === "xs") continue
+    const icon = kind === "icon"
+    const selector = icon
+      ? ".cn-button-size-icon" + (size === "default" ? "" : "-" + size)
+      : ".cn-" + kind + "-size-" + size
+    const rule = recipes
+      .split(selector + " {")[1]
+      ?.split("}")[0]
+      ?.trim()
+      .split(/[;\s]+/)
+    assert.ok(
+      rule?.includes((icon ? "size-" : "h-") + height / 4),
+      selector + " height does not match the shared scale"
+    )
+    if (!icon)
+      assert.ok(
+        rule.includes("px-" + controlPadding[size] / 4),
+        selector + " padding does not match the shared scale"
+      )
+  }
+}
+for (const value of [
+  ...Object.values(spacing),
+  ...Object.values(controlHeights),
+  ...Object.values(controlPadding),
+]) {
+  assert.equal(
+    value % (value > 16 ? 8 : 2),
+    0,
+    `Off-grid geometry token ${value}`
+  )
+}
+
+const nativeControls = new URL("../../packages/vega-native/src/", app)
+for (const file of await readdir(nativeControls)) {
+  if (!file.endsWith(".tsx")) continue
+  const source = await readFile(new URL(file, nativeControls), "utf8")
+  // Only direct layout literals. Derived offsets, hairlines, glyphs and data graphics have their own geometry.
+  for (const [, property, raw] of source.matchAll(
+    /\b(gap|rowGap|columnGap|padding\w*|margin\w*|minHeight|minWidth): (\d+)(?=[, }\n])/g
+  )) {
+    const value = Number(raw)
+    if (value > 1)
+      assert.equal(
+        value % 2,
+        0,
+        `${file} ${property}=${raw} needs an even spacing step or a derived offset`
+      )
+  }
+}

@@ -5,6 +5,7 @@ import React, {
   useState,
   useSyncExternalStore,
 } from "react"
+import { controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   carouselKey,
   carouselKeys,
@@ -32,7 +33,7 @@ export type { HeroControlsProps }
 
 const dot = 6
 const extension = 30
-const control = 44
+const control = controlHeights.lg
 
 /** One adjustable touch target keeps even a compact row of marks operable. */
 export function HeroControls(props: HeroControlsProps) {

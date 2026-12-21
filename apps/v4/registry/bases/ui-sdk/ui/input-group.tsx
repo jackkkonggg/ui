@@ -14,7 +14,7 @@ function InputGroup({ className, ...props }: React.ComponentProps<"div">) {
       data-slot="input-group"
       role="group"
       className={cn(
-        "group/input-group cn-input-group vega-tint relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto pointer-coarse:min-h-11",
+        "group/input-group cn-input-group vega-tint relative flex w-full min-w-0 items-center outline-none has-[>textarea]:h-auto pointer-coarse:min-h-12",
         className
       )}
       {...props}

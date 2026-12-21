@@ -175,7 +175,7 @@ export function UIElements({
             <DropdownMenuTrigger
               aria-label="Open quick actions"
               style={{
-                width: 38,
+                width: 40,
                 paddingHorizontal: 0,
                 justifyContent: "center",
               }}

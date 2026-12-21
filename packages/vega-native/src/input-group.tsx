@@ -7,7 +7,7 @@ import React, {
   useState,
   type ReactNode,
 } from "react"
-import { colors } from "@jackkkonggg/vega-tokens"
+import { colors, controlHeights } from "@jackkkonggg/vega-tokens"
 import {
   Animated,
   Platform,
@@ -93,7 +93,7 @@ export function InputGroup({
             gap: block ? 4 : 0,
             paddingHorizontal: 12,
             paddingVertical: block ? 8 : 0,
-            minHeight: controlHeight(38),
+            minHeight: controlHeight(controlHeights.default),
             justifyContent: "center",
             borderWidth: 1,
             borderColor: tint.interpolate({

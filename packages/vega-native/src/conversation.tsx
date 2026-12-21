@@ -251,7 +251,7 @@ export function Message({
   outgoing?: boolean
 }) {
   return (
-    <View style={{ gap: 5, alignItems: outgoing ? "flex-end" : "flex-start" }}>
+    <View style={{ gap: 4, alignItems: outgoing ? "flex-end" : "flex-start" }}>
       {(author || time) && (
         <View
           style={{
@@ -414,7 +414,7 @@ export function TraceDisclosure({
         <View
           style={{
             marginTop: 8,
-            marginLeft: 7,
+            marginLeft: 8 - 1, // Centre the hairline under the 16-point glyph.
             paddingLeft: 16,
             paddingRight: 4,
             borderLeftWidth: 1,

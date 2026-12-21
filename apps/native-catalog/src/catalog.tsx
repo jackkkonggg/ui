@@ -155,7 +155,7 @@ function Brand({ onPress }: { onPress: () => void }) {
       style={{
         paddingHorizontal: 0,
         gap: 10,
-        minHeight: 44,
+        minHeight: 48,
         flexShrink: 1,
         borderWidth: 0,
         backgroundColor: "transparent",
@@ -398,7 +398,7 @@ function CatalogShell({
                   setBrowse(!browse)
                   search("")
                 }}
-                style={{ minHeight: 44, paddingHorizontal: 4, gap: 4 }}
+                style={{ minHeight: 48, paddingHorizontal: 4, gap: 4 }}
               >
                 <Glyph name={browse ? "X" : "List"} size={18} />
                 {width >= 360 && (
@@ -448,7 +448,7 @@ function CatalogShell({
                     }
                   : {
                       width: 32,
-                      minHeight: 44,
+                      minHeight: 48,
                       paddingHorizontal: 0,
                       justifyContent: "center",
                     }

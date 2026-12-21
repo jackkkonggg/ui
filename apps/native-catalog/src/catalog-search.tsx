@@ -165,7 +165,7 @@ function SearchContents({
     >
       <InputGroup
         style={{
-          minHeight: desktop ? 32 : 44,
+          minHeight: desktop ? 32 : 48,
           paddingHorizontal: 12,
           backgroundColor: desktop
             ? dark
