@@ -22,7 +22,10 @@ export function AlbumCard() {
         </div>
         <div className="flex flex-col gap-1">
           <CardTitle>Synthetic Horizons EP</CardTitle>
-          <CardDescription className="text-xs tracking-wider uppercase">
+          <CardDescription
+            data-vega-type="tag"
+            className="text-xs tracking-wider"
+          >
             Released Aug 14, 2023
           </CardDescription>
         </div>
@@ -31,13 +34,19 @@ export function AlbumCard() {
         <Separator />
         <div className="grid w-full grid-cols-2 gap-4">
           <div className="flex flex-col gap-0.5">
-            <span className="text-xs tracking-wider text-muted-foreground uppercase">
+            <span
+              data-vega-type="tag"
+              className="text-xs tracking-wider text-muted-foreground"
+            >
               Tracks
             </span>
             <span className="text-lg font-medium tabular-nums">6 Tracks</span>
           </div>
           <div className="flex flex-col gap-0.5">
-            <span className="line-clamp-1 text-xs tracking-wider text-muted-foreground uppercase">
+            <span
+              data-vega-type="tag"
+              className="line-clamp-1 text-xs tracking-wider text-muted-foreground"
+            >
               Cumulative Streams
             </span>
             <span className="text-lg font-medium tabular-nums">6,198,524</span>

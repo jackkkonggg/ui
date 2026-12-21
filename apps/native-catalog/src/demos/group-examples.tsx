@@ -89,7 +89,6 @@ function FontWeights() {
               width: 64,
               paddingHorizontal: 0,
               paddingVertical: 0,
-              borderRadius: 8,
               flexDirection: "column",
               gap: 1,
             }}

@@ -79,7 +79,7 @@ Marker
 - Inline marker, bordered row, and labeled separator variants
 - Decorative icon slot that is hidden from assistive tech
 - Polymorphic root via `render` for link and button markers
-- Pairs with the [`shimmer`](/docs/utils/shimmer) utility for streaming status text
+- Keeps streaming status text still while the message changes
 - Customizable styling through the `className` prop on every part
 
 ## Variants
@@ -108,9 +108,9 @@ Set `role="status"` and include a [`Spinner`](/docs/components/spinner) for stre
   previewClassName="h-auto theme-blue"
 />
 
-## Shimmer
+## Streaming status
 
-Add the [`shimmer`](/docs/utils/shimmer) utility class to `MarkerContent` for an animated streaming-text effect. The utility ships with the `shadcn` package — see the shimmer docs for installation.
+Use muted text for a streaming status. Keep the marker in place when the status changes.
 
 <ComponentPreview
   styleName="ui-sdk-vega"

@@ -77,25 +77,29 @@ export function BarChartCard() {
               tickFormatter={(value) => String(value).slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="dashed" />}
             />
             <ChartLegend content={<ChartLegendContent />} />
             <Bar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
-              radius={[6, 6, 0, 0]}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="mobile"
               fill="var(--color-mobile)"
-              radius={[6, 6, 0, 0]}
             />
           </BarChart>
         </ChartContainer>
         <div className="grid w-full grid-cols-3 divide-x divide-border/60">
           <div className="px-2 text-center">
-            <div className="text-[0.65rem] text-muted-foreground uppercase">
+            <div
+              data-vega-type="tag"
+              className="text-[0.65rem] text-muted-foreground"
+            >
               Desktop
             </div>
             <div className="text-sm font-medium tabular-nums">
@@ -103,7 +107,10 @@ export function BarChartCard() {
             </div>
           </div>
           <div className="px-2 text-center">
-            <div className="text-[0.65rem] text-muted-foreground uppercase">
+            <div
+              data-vega-type="tag"
+              className="text-[0.65rem] text-muted-foreground"
+            >
               Mobile
             </div>
             <div className="text-sm font-medium tabular-nums">
@@ -111,7 +118,10 @@ export function BarChartCard() {
             </div>
           </div>
           <div className="px-2 text-center">
-            <div className="text-[0.65rem] text-muted-foreground uppercase">
+            <div
+              data-vega-type="tag"
+              className="text-[0.65rem] text-muted-foreground"
+            >
               Mix Delta
             </div>
             <div className="text-sm font-medium tabular-nums">

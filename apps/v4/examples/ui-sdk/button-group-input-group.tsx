@@ -24,7 +24,7 @@ export default function ButtonGroupInputGroup() {
   const [voiceEnabled, setVoiceEnabled] = React.useState(false)
 
   return (
-    <ButtonGroup className="[--radius:9999rem]">
+    <ButtonGroup>
       <ButtonGroup>
         <Button aria-label="Add attachment" variant="outline" size="icon">
           <PlusIcon />

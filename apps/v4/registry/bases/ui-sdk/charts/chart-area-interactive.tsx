@@ -235,6 +235,7 @@ export function ChartAreaInteractive() {
               }}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={
                 <ChartTooltipContent
@@ -249,6 +250,7 @@ export function ChartAreaInteractive() {
               }
             />
             <Area
+              isAnimationActive={false}
               dataKey="mobile"
               type="natural"
               fill="url(#fillMobile)"
@@ -256,6 +258,7 @@ export function ChartAreaInteractive() {
               stackId="a"
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               fill="url(#fillDesktop)"

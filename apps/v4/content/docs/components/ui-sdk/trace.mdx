@@ -155,7 +155,7 @@ Trace
 
 - One row for reasoning, tool calls, sources, plans and tasks
 - Rows that expand, link out, or open a dialog, sheet, drawer or popover
-- `running`, `error` and `pending` states, with a shimmer while running
+- `running`, `error` and `pending` states, with a muted title while running
 - Nested rows, so a summary expands into steps and a step into its output
 - Works with reasoning, tool and source parts from the AI SDK
 - Keyboard and screen reader support from the trigger that wraps each row
@@ -379,7 +379,7 @@ See [Tool](/docs/ai-elements/ui-sdk/tool) for more examples.
 - `TraceIcon` is hidden from assistive tech, so `TraceTitle` is the accessible name. Write it as a sentence that says what happened, like "Edited trace.tsx", not just "trace.tsx".
 - When a link opens a new tab, add "(opens in a new tab)" to the title with `sr-only`.
 - Status is shown with color and motion, so put it in the title too. Write "Running pnpm build" while it runs and "Failed to run pnpm build" when it errors.
-- The shimmer on a running title stops when the reader prefers reduced motion. The title still says what is happening.
+- Keep the title readable and stationary while the task runs.
 - Inside a [Message Scroller](/docs/components/ui-sdk/message-scroller), each line is announced once when it is added.
 - `TraceCollapsibleContent` mutes its text. If you put a block with a muted background inside it, give the block `text-foreground` so it keeps its contrast. `CodeBlock` sets its own text color.
 
@@ -412,7 +412,7 @@ A decorative icon slot, hidden from assistive tech. Before the title it names th
 
 ### TraceTitle
 
-One sentence on one line. It truncates and shimmers while the line is running.
+One sentence on one line. It truncates and dims while the line is running.
 
 | Prop        | Type     | Default | Description                               |
 | ----------- | -------- | ------- | ----------------------------------------- |

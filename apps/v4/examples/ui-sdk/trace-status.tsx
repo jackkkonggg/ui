@@ -29,7 +29,7 @@ export function TraceStatus() {
       </TraceLine>
       <TraceLine status="running">
         <TraceIcon>
-          <LoaderCircleIcon className="animate-spin" />
+          <LoaderCircleIcon className="motion-safe:animate-spin" />
         </TraceIcon>
         <TraceTitle>Running pnpm build</TraceTitle>
       </TraceLine>

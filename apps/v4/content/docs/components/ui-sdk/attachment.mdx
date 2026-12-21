@@ -112,7 +112,7 @@ AttachmentGroup
 ## Features
 
 - Icon and image media through `AttachmentMedia`
-- Upload states: `idle`, `uploading`, `processing`, `error`, and `done` with built-in styling and a shimmer while in progress
+- Upload states: `idle`, `uploading`, `processing`, `error`, and `done` with a muted title during uploads
 - Three sizes and horizontal or vertical orientation
 - A full-card `AttachmentTrigger` that opens a link or dialog while the actions stay independently clickable
 - Scrollable, snapping `AttachmentGroup` with an edge fade
@@ -130,7 +130,7 @@ Set `variant="image"` on `AttachmentMedia` and render an `<img>` inside it. Use 
 
 ## States
 
-Set `state` to reflect the upload lifecycle. `uploading` and `processing` shimmer the title, and `error` switches to a destructive treatment.
+Set `state` to reflect the upload lifecycle. `uploading` and `processing` dim the title, and `error` switches to a destructive treatment.
 
 <ComponentPreview
   styleName="ui-sdk-vega"
@@ -229,7 +229,7 @@ The root attachment container.
 
 | Prop          | Type                                                         | Default        | Description                                       |
 | ------------- | ------------------------------------------------------------ | -------------- | ------------------------------------------------- |
-| `state`       | `"idle" \| "uploading" \| "processing" \| "error" \| "done"` | `"done"`       | The upload state. Drives styling and the shimmer. |
+| `state`       | `"idle" \| "uploading" \| "processing" \| "error" \| "done"` | `"done"`       | The upload state. Controls the title and error styling. |
 | `size`        | `"default" \| "sm" \| "xs"`                                  | `"default"`    | The attachment size.                              |
 | `orientation` | `"horizontal" \| "vertical"`                                 | `"horizontal"` | Lay the media beside or above the content.        |
 | `className`   | `string`                                                     | -              | Additional classes to apply to the root element.  |
@@ -253,7 +253,7 @@ Wraps the title and description.
 
 ### AttachmentTitle
 
-The attachment name. Shimmers while the attachment is `uploading` or `processing`.
+The attachment name. Dims while the attachment is `uploading` or `processing`.
 
 | Prop        | Type     | Default | Description                               |
 | ----------- | -------- | ------- | ----------------------------------------- |

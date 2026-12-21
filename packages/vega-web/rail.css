@@ -22,6 +22,27 @@
   scrollbar-width: none;
   outline: none;
 }
+/* An inset inside the scrollport and the opposite margin outside it keep
+   the page pitch unchanged while a card grows 1% on each edge. */
+.vega-carousel:has([data-poster]) {
+  --rail-inline-room: calc(1% / var(--rail-columns) + 2px);
+  --rail-block-room: var(--rail-measured-room, 8px);
+  margin-block: calc(1rem - var(--rail-block-room))
+    calc(-1 * var(--rail-block-room));
+  padding-block: var(--rail-block-room);
+  margin-inline: calc(-1 * var(--rail-inline-room));
+  padding-inline: var(--rail-inline-room);
+  scroll-padding-inline: var(--rail-inline-room);
+}
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  [data-rail-wheel]:not([data-rail-horizontal]) {
+    overflow-x: hidden !important;
+  }
+  [data-rail-wheel] {
+    scroll-snap-type: none !important;
+    overscroll-behavior-x: auto;
+  }
+}
 .vega-carousel::-webkit-scrollbar {
   display: none;
 }
@@ -46,16 +67,29 @@
   );
   grid-row: calc(round(down, var(--rail-slot) / var(--rail-columns), 1) + 1);
   min-width: 0;
+}
+[data-rail-page],
+[data-rail-opening] {
   scroll-snap-align: start;
+  scroll-snap-stop: always;
 }
 .vega-carousel-pager {
+  --rail-target: 16px;
   display: flex;
   align-items: center;
-  gap: 0;
+  width: fit-content;
+  max-width: round(down, 50cqi, var(--rail-target));
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
 }
 .vega-carousel-dash {
   display: flex;
-  width: 24px;
+  flex: none;
+  width: var(--rail-target);
+  scroll-snap-align: start;
   height: 44px;
   justify-content: center;
   align-items: center;
@@ -67,7 +101,7 @@
 }
 .vega-carousel-dash > span {
   height: 0.125rem;
-  width: 0.875rem;
+  width: 12px;
   background-color: color-mix(
     in oklab,
     var(--color-foreground) 25%,
@@ -91,16 +125,65 @@
   overflow: clip;
   border-radius: var(--vega-radius-artwork);
 }
-[data-poster]::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  pointer-events: none;
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 10%);
+[data-artwork-frame]:has(> [data-poster="portrait"]) {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
 }
-[data-poster]:is(:active, :focus-visible)::after {
-  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 85%);
+:is(a, button):focus-visible
+  [data-artwork-frame]:has(> [data-poster="portrait"]),
+[data-poster="portrait"]:focus-visible {
+  box-shadow: 0 0 0 1px rgb(255 255 255 / 85%);
+}
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+  :is(a, button):hover [data-artwork-frame]:has(> [data-poster="portrait"]) {
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 85%);
+  }
+  :is(a, button):hover [data-artwork-frame]:has(> [data-poster="landscape"]) {
+    box-shadow: var(
+      --vega-shadow-elevation-card-hover,
+      0 25px 50px -12px rgb(0 0 0 / 25%)
+    );
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  :is(a, button):is([data-poster], :has([data-poster])) {
+    transition:
+      scale var(--vega-motion-release) var(--vega-motion-spring),
+      translate var(--vega-motion-snap) var(--vega-motion-ease);
+  }
+  :is(a, button):is([data-poster], :has([data-poster])):active:not(
+      :focus-visible,
+      :disabled,
+      [aria-disabled="true"]
+    ) {
+    scale: 1.02;
+    transition-duration: var(--vega-motion-press), var(--vega-motion-snap);
+    z-index: 1;
+  }
+  [data-artwork-frame]:has(> [data-poster]) {
+    transition: box-shadow var(--vega-card-shadow-duration, var(--vega-motion-snap))
+      var(--vega-motion-ease);
+  }
+  [data-poster="landscape"] > :first-child img,
+  [data-poster="landscape"] > img:first-child,
+  [data-poster-logo] {
+    transition: scale var(--vega-card-zoom-duration, var(--vega-motion-gentle))
+      var(--vega-motion-ease);
+  }
+  :is(a, button):focus-visible [data-poster="landscape"] > :first-child img,
+  :is(a, button):focus-visible [data-poster="landscape"] > img:first-child {
+    scale: 1.04;
+    transition: none;
+  }
+  @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
+    :is(a, button):hover:has([data-poster="portrait"]) {
+      translate: 0 -2px;
+    }
+    :is(a, button):hover [data-poster="landscape"] > :first-child img,
+    :is(a, button):hover [data-poster="landscape"] > img:first-child,
+    :is(a, button):hover [data-poster-logo] {
+      scale: 1.04;
+    }
+  }
 }
 
 /* The host owns the slides and their content. Only the art crossfades. */
@@ -214,9 +297,10 @@
 .vega-hero-actions {
   container: vega-hero / inline-size;
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
-  gap: 0.5rem;
+  /* Keep two compact actions, the split and the scrub strip on one line. */
+  gap: clamp(4px, calc((100% - 292px) / 3), 8px);
   width: 100%;
   min-width: 0;
 }
@@ -306,10 +390,7 @@
   flex: none;
   opacity: 0.9;
 }
-@media (hover: hover) and (pointer: fine) {
-  [data-poster]:hover::after {
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 85%);
-  }
+@media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
   .vega-carousel-dash:hover > span {
     background-color: color-mix(
       in oklab,
@@ -335,10 +416,6 @@
     transition: background-color var(--vega-motion-snap, 150ms)
       var(--vega-motion-ease, ease-out);
   }
-  [data-poster]:not(:focus-visible)::after {
-    transition: box-shadow var(--vega-motion-snap, 150ms)
-      var(--vega-motion-ease, ease-out);
-  }
   .vega-hero-steps:not(:has(:focus-visible)) .vega-hero-step {
     transition: flex-basis var(--vega-motion-ui, 300ms) var(--hero-ease);
   }
@@ -357,12 +434,10 @@
     visibility: hidden;
   }
 }
-@media (pointer: coarse) {
-  .vega-carousel-dash {
-    width: 44px;
-  }
-}
 @container vega-hero (max-width: 620px) {
+  [data-hero-detail] {
+    display: none;
+  }
   .vega-hero-controls {
     --hero-slot: 18px;
   }
@@ -378,10 +453,23 @@
   }
 }
 @container vega-hero (width < 480px) {
+  .vega-hero-actions > [role="status"] {
+    padding-inline: 4px;
+    text-align: center;
+    max-width: calc(100% - 188px);
+  }
+  /* A two-line playback status must stay inside the same 44 px action row. */
+  .vega-hero-actions > [role="status"] > span {
+    font-size: var(--text-xs, 0.75rem);
+    line-height: 1.5;
+  }
+  [data-hero-action="extended"],
   [data-hero-action="secondary"] {
     width: 44px;
     padding-inline: 0;
   }
+  [data-hero-action="extended"] [data-hero-label],
+  [data-hero-action="extended"] .vega-action-text,
   [data-hero-action="secondary"] [data-hero-label],
   [data-hero-action="secondary"] [data-action-label=""] > :last-child {
     display: none;
@@ -410,7 +498,8 @@
     width: 44px;
     padding-inline: 0;
   }
-  [data-hero-action="primary"] [data-hero-label] {
+  [data-hero-action="primary"] [data-hero-label],
+  [data-hero-action="primary"] .vega-action-text {
     display: none;
   }
 }
@@ -418,5 +507,12 @@
   .vega-hero-controls {
     --hero-slot: 12px;
     --hero-extra: 12px;
+  }
+}
+
+@container vega-hero (width < 312px) {
+  .vega-hero-controls {
+    --hero-slot: 8px;
+    --hero-extra: 8px;
   }
 }

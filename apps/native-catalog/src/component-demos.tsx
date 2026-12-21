@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View } from "react-native"
 
 import type { Page } from "./catalog-model"

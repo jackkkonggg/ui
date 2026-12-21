@@ -146,7 +146,6 @@ export function Authentication({ slug }: { slug: string }) {
       <View
         style={{
           backgroundColor: p.primary,
-          borderRadius: 6,
           width: 24,
           height: 24,
           alignItems: "center",

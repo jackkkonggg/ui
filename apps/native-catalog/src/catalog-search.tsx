@@ -10,7 +10,7 @@ import {
   useHoverIntent,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import {
   Platform,
   NativeModules,

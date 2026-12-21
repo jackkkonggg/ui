@@ -126,10 +126,12 @@ export function StockPerformance() {
             </defs>
             <CartesianGrid vertical={false} strokeDasharray="3 3" />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Area
+              isAnimationActive={false}
               type="monotone"
               dataKey="price"
               stroke="var(--color-price)"

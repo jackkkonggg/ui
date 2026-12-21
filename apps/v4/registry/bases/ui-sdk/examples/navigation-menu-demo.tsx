@@ -68,7 +68,7 @@ export default function NavigationMenuDemo() {
                 <NavigationMenuLink
                   render={
                     <a
-                      className="flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-4 no-underline outline-hidden transition-all duration-200 select-none focus:shadow-md md:p-6"
+                      className="flex h-full w-full flex-col justify-end rounded-md bg-linear-to-b from-muted/50 to-muted p-4 no-underline outline-hidden select-none focus:shadow-md md:p-6"
                       href="/"
                     />
                   }

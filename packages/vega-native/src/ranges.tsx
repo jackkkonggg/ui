@@ -22,6 +22,7 @@ import { focusControl, hoverEvents, macCursor, vegaFocusProps } from "./focus"
 import { usePalette } from "./foundations"
 import { keyboardProps, pressFocuses } from "./keys"
 import { motion, useMotionValue } from "./motion"
+import { useControlRadii } from "./radius"
 
 /**
  * The shared Slider contract, plus native extras: `height` sizes a vertical slider. A visible label composes around it
@@ -30,8 +31,6 @@ import { motion, useMotionValue } from "./motion"
 type SliderProps<Value extends SliderValue> = SliderContract<Value> & {
   height?: number
 }
-
-const thumbEase = Easing.bezier(0.4, 0, 0.2, 1)
 
 function SliderThumb({
   ref,
@@ -64,13 +63,14 @@ function SliderThumb({
   /** Commits what the keys changed, on key-up or after an accessibility increment. */
   onKeyCommit: () => void
 }) {
+  const radii = useControlRadii()
   const p = usePalette(),
     [focus, setFocus] = useState(false),
     [hover, setHover] = useState(false)
   const halo = useMotionValue(
     disabled ? 0 : focus && !pointerFocused ? 1 : hover || dragging ? 0.5 : 0,
     motion.snap,
-    thumbEase
+    Easing.linear
   )
   return (
     <View
@@ -118,24 +118,16 @@ function SliderThumb({
         style={{
           position: "absolute",
           inset: -4,
-          borderRadius: 12,
+          borderRadius: radii.sm ? radii.sm + 4 : 0,
           backgroundColor: p.ring,
           opacity: halo,
-          transform: [
-            {
-              scale: halo.interpolate({
-                inputRange: [0, 0.5, 1],
-                outputRange: [2 / 3, 1, 1],
-              }),
-            },
-          ],
         }}
       />
       <View
         pointerEvents="none"
         style={{
           flex: 1,
-          borderRadius: 8,
+          borderRadius: radii.sm,
           borderWidth: 1,
           borderColor: p.primary,
           backgroundColor: "#ffffff",
@@ -167,6 +159,7 @@ function sliderGestures(
 export function Slider<Value extends SliderValue = number>(
   props: SliderProps<Value>
 ) {
+  const radii = useControlRadii()
   const p = usePalette(),
     direction = useDirection(),
     [length, setLength] = useState(0),
@@ -320,7 +313,7 @@ export function Slider<Value extends SliderValue = number>(
                 ? { top: 0, bottom: 0, width: 6, left: 15 }
                 : { left: 0, right: 0, height: 6, top: 15 }),
               backgroundColor: p.muted,
-              borderRadius: 3,
+              borderRadius: radii.sm,
             }}
           >
             <View
@@ -330,7 +323,7 @@ export function Slider<Value extends SliderValue = number>(
                   ? { top: from, height: span, width: 6 }
                   : { left: from, width: span, height: 6 }),
                 backgroundColor: p.primary,
-                borderRadius: 3,
+                borderRadius: radii.sm,
               }}
             />
           </View>

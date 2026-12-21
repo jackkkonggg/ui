@@ -8,7 +8,7 @@ import { Spinner } from "@/styles/ui-sdk-vega/ui/spinner"
 
 export function SpinnerDemo() {
   return (
-    <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
+    <div className="flex w-full max-w-xs flex-col gap-4">
       <Item variant="muted">
         <ItemMedia>
           <Spinner />

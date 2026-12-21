@@ -72,10 +72,15 @@ export function ChartBarLabelCustom() {
             />
             <XAxis dataKey="desktop" type="number" hide />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4}>
+            <Bar
+              isAnimationActive={false}
+              dataKey="desktop"
+              fill="var(--color-desktop)"
+            >
               <LabelList
                 dataKey="month"
                 position="insideLeft"

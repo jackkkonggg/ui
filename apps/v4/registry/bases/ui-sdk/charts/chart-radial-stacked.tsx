@@ -54,20 +54,21 @@ export function ChartRadialStacked() {
             outerRadius={110}
           >
             <RadialBar
+              isAnimationActive={false}
               dataKey="mobile"
               fill="var(--color-mobile)"
               stackId="a"
-              cornerRadius={5}
               className="stroke-transparent stroke-2"
             />
             <RadialBar
+              isAnimationActive={false}
               dataKey="desktop"
               stackId="a"
-              cornerRadius={5}
               fill="var(--color-desktop)"
               className="stroke-transparent stroke-2"
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />

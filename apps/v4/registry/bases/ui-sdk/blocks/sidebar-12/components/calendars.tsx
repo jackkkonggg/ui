@@ -1,13 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { CaretRightIcon, CheckIcon } from "@phosphor-icons/react/ssr"
+import { CheckIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -35,13 +36,22 @@ export function Calendars({
               defaultOpen={index === 0}
               className="group/collapsible"
             >
-              <SidebarGroupLabel
-                className="group/label w-full text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                render={<CollapsibleTrigger />}
+              <CollapsibleTrigger
+                render={
+                  <SidebarGroupLabel className="group/label w-full text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
+                }
               >
-                {calendar.name}{" "}
-                <CaretRightIcon className="ml-auto transition-transform group-data-open/collapsible:rotate-90" />
-              </SidebarGroupLabel>
+                {({ open }) => (
+                  <>
+                    {calendar.name}{" "}
+                    <MorphIcon
+                      name="chevron"
+                      active={open}
+                      className="ms-auto"
+                    />
+                  </>
+                )}
+              </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarGroupContent>
                   <SidebarMenu>

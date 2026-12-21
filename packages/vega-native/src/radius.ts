@@ -1,9 +1,9 @@
 import { createContext, useContext } from "react"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { radii, sharpRadii, subtleRadii } from "@jackkkonggg/vega-tokens"
 
 const controlRadii = {
-  sharp: { sm: 0, md: 0, lg: 0 },
-  subtle: { sm: 2, md: 3, lg: 4 },
+  sharp: sharpRadii,
+  subtle: subtleRadii,
   rounded: radii,
 }
 export type RadiusPreset = keyof typeof controlRadii

@@ -13,7 +13,7 @@ import { Badge, Card, Separator, Spinner } from "./display"
 import { Icon, Text, textHeightRounding, usePalette } from "./foundations"
 import { Item, ItemContent, ItemDescription, ItemTitle } from "./item"
 import { MorphIcon } from "./morph-icon"
-import { DisclosureCaret, DisclosurePanel } from "./motion-parts"
+import { DisclosurePanel } from "./motion-parts"
 import { useControlRadii } from "./radius"
 import { ShimmerText } from "./shimmer-text"
 
@@ -253,9 +253,17 @@ export function Message({
   return (
     <View style={{ gap: 5, alignItems: outgoing ? "flex-end" : "flex-start" }}>
       {(author || time) && (
-        <Text type="label-strong">
-          {[author, time].filter(Boolean).join(" · ")}
-        </Text>
+        <View
+          style={{
+            flexDirection: "row",
+            alignItems: "baseline",
+            gap: 6,
+            flexWrap: "wrap",
+          }}
+        >
+          {!!author && <Text type="label-strong">{author}</Text>}
+          {!!time && <Text type="metadata">{time}</Text>}
+        </View>
       )}
       {children}
     </View>
@@ -392,15 +400,14 @@ export function TraceDisclosure({
           onExpandedChange?.(!open)
         }}
         trailing={
-          <DisclosureCaret open={open} closedAngle={-90} openAngle={0}>
-            <Icon
-              name="caret-down"
-              color={
-                line.status === "error" ? p.destructive : p["muted-foreground"]
-              }
-              size={16}
-            />
-          </DisclosureCaret>
+          <MorphIcon
+            name="chevron"
+            active={open}
+            color={
+              line.status === "error" ? p.destructive : p["muted-foreground"]
+            }
+            size={16}
+          />
         }
       />
       <DisclosurePanel open={open}>

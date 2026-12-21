@@ -64,10 +64,12 @@ export function ChartAreaLinear() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="dot" hideLabel />}
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="linear"
               fill="var(--color-desktop)"

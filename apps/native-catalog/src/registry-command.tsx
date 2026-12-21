@@ -6,7 +6,7 @@ import {
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { ScrollView, View } from "react-native"
 
 import { CopyButton } from "./article-code"
@@ -61,7 +61,6 @@ export function RegistryCommand({ slug }: { slug: string }) {
             backgroundColor: p.foreground,
             opacity: 0.7,
             padding: 2,
-            borderRadius: 1,
           }}
         >
           <Glyph name="Terminal" size={12} color={p.card} />

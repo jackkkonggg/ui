@@ -62,10 +62,12 @@ export function ChartLineStep() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Line
+              isAnimationActive={false}
               dataKey="desktop"
               type="step"
               stroke="var(--color-desktop)"

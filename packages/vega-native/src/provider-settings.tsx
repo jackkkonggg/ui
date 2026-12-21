@@ -17,6 +17,8 @@ import {
   FieldLabel,
   Input,
   Panel,
+  Reveal,
+  Skeleton,
   Select,
   SelectContent,
   SelectItem,
@@ -100,22 +102,16 @@ function SettingsForm({
     }
   }, [attempt, storage, storageKey])
 
-  if (!saved)
+  if (!saved && readError)
     return (
       <Panel>
-        <Text>
-          {readError
-            ? "Couldn’t load provider settings."
-            : "Loading provider settings…"}
-        </Text>
-        {readError && (
-          <Button onClick={() => setAttempt((number) => number + 1)}>
-            Retry
-          </Button>
-        )}
+        <Text>Couldn’t load provider settings.</Text>
+        <Button onClick={() => setAttempt((number) => number + 1)}>
+          Retry
+        </Button>
       </Panel>
     )
-  const baseline = saved
+  const baseline = saved ?? initialSettings
   const draft = { ...baseline, ...edits }
   const next = readProviderSettings(draft)
   function edit<K extends keyof ProviderSettings>(
@@ -168,35 +164,39 @@ function SettingsForm({
       </View>
       <Field>
         <FieldLabel>Provider name</FieldLabel>
-        <Input
-          testID="settings-provider"
-          value={draft.providerName}
-          autoCorrect={false}
-          returnKeyType="done"
-          onValueChange={(value) => edit("providerName", value)}
-        />
+        <Reveal ready={saved !== null} fallback={<Skeleton height={38} />}>
+          <Input
+            testID="settings-provider"
+            value={draft.providerName}
+            autoCorrect={false}
+            returnKeyType="done"
+            onValueChange={(value) => edit("providerName", value)}
+          />
+        </Reveal>
         <FieldError>
           {!draft.providerName.trim() ? "Enter a provider name." : undefined}
         </FieldError>
       </Field>
       <Field>
         <FieldLabel>Playback language</FieldLabel>
-        <Select
-          value={draft.language}
-          onValueChange={(language) => edit("language", language)}
-          testID="settings-language"
-        >
-          <SelectTrigger>
-            <SelectValue />
-          </SelectTrigger>
-          <SelectContent>
-            {languages.map((option) => (
-              <SelectItem key={option.value} value={option.value}>
-                {option.label}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        <Reveal ready={saved !== null} fallback={<Skeleton height={38} />}>
+          <Select
+            value={draft.language}
+            onValueChange={(language) => edit("language", language)}
+            testID="settings-language"
+          >
+            <SelectTrigger>
+              <SelectValue />
+            </SelectTrigger>
+            <SelectContent>
+              {languages.map((option) => (
+                <SelectItem key={option.value} value={option.value}>
+                  {option.label}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        </Reveal>
       </Field>
       <AlertDialog
         open={confirmation !== null}
@@ -208,7 +208,7 @@ function SettingsForm({
         <AlertDialogTrigger
           variant="default"
           testID="settings-save"
-          disabled={!next || busy}
+          disabled={!saved || !next || busy}
         >
           Save changes
         </AlertDialogTrigger>

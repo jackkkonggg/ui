@@ -40,7 +40,6 @@ export function AccountExample() {
         minHeight: wide ? 1000 : 480,
         borderColor: p.border,
         borderWidth: 0,
-        borderRadius: 8,
         overflow: "hidden",
       }}
     >

@@ -26,6 +26,7 @@ import type {
   ViewStyle,
 } from "react-native"
 
+import { AnimatedContent } from "./animated-size"
 import { ButtonLabel, type ButtonLabelSet } from "./button-label"
 import { useFieldControl } from "./field"
 import {
@@ -46,6 +47,7 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
+import { useJoinedStroke } from "./joined-edge"
 import {
   AnimatedPressable,
   motion,
@@ -54,6 +56,7 @@ import {
   usePressScale,
 } from "./motion"
 import { recordPress } from "./motion-input"
+import { ProgressFill } from "./progress-fill"
 import { useControlRadii } from "./radius"
 
 export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
@@ -61,6 +64,9 @@ export const JoinedButtonGroup = createContext<ViewStyle | undefined>(undefined)
 export const FillButtons = createContext<"row" | "column" | undefined>(
   undefined
 )
+
+export const controlHeight = (size: number) =>
+  Platform.OS === "ios" ? Math.max(44, size) : size
 
 const buttonSizes = {
   xs: { height: 24, padding: 8, font: 12, gap: 4, icon: 12 },
@@ -91,7 +97,8 @@ export type ButtonProps = Omit<ButtonContract, "variant"> &
     pending?: boolean
     autoFocus?: boolean
     active?: boolean
-    pressFeedback?: boolean
+    /** False keeps navigation still. Use press for actions that should not grow on hover. */
+    pressFeedback?: boolean | "press"
     ref?: React.Ref<View>
     style?: ViewStyle
   }
@@ -154,7 +161,19 @@ function buttonColors(
   }
 }
 
-export function Button({
+export function Button(props: ButtonProps) {
+  return <ButtonFace {...props} />
+}
+
+export function ProgressButton({
+  progress,
+  ...props
+}: ButtonProps & { progress: number }) {
+  return <ButtonFace {...props} progress={progress} />
+}
+
+function ButtonFace({
+  progress,
   variant = "default",
   size = "default",
   labelStyle,
@@ -173,7 +192,7 @@ export function Button({
   ref,
   style,
   ...props
-}: ButtonProps) {
+}: ButtonProps & { progress?: number }) {
   const palette = usePalette()
   const radii = useControlRadii()
   const disabled = pending || disabledProp
@@ -191,9 +210,16 @@ export function Button({
     ]
   const interactive =
     !disabled && (active || hovered || !!props.accessibilityState?.expanded)
+  const trailing = joined?.marginStart !== undefined
+  const outlined = variant === "outline" || variant === "overlay"
   const color = buttonColors(variant, palette, interactive)
   const base = buttonColors(variant, palette, false)
   const hot = buttonColors(variant, palette, true)
+  const stroke = useJoinedStroke(
+    outlined,
+    interactive || pressed || focused,
+    hot.border
+  )
   const tint = useMotionValue(
     disabled
       ? 0
@@ -203,13 +229,17 @@ export function Button({
     motion.snap
   )
   const scale = usePressScale(
-    pressFeedback && pressed && !disabled && !joined && variant !== "link",
-    props
+    !joined && !!pressFeedback && pressed && !disabled,
+    props,
+    !joined &&
+      pressFeedback === true &&
+      hovered &&
+      !disabled &&
+      variant !== "link"
   )
   const destructive = variant === "destructive"
   const focusColor = destructive ? palette.destructive + "66" : palette.ring
-  const touchPadding =
-    Platform.OS === "ios" ? Math.max(0, (44 - dimensions.height) / 2) : 0
+  const target = controlHeight(dimensions.height)
   const textStyle: TextStyle = {
     fontSize: dimensions.font,
     lineHeight: Math.round(dimensions.font * 1.5),
@@ -218,6 +248,11 @@ export function Button({
       variant === "link" && interactive ? "underline" : "none",
     ...labelStyle,
   }
+  const face = textRuns(children, (text) => (
+    <Text accessible={false} type="label" style={textStyle}>
+      {text}
+    </Text>
+  ))
   const content = (
     <Foreground color={color.text} iconSize={dimensions.icon}>
       {labelSet && (
@@ -228,11 +263,11 @@ export function Button({
           iconSize={dimensions.icon}
         />
       )}
-      {textRuns(children, (text) => (
-        <Text accessible={false} type="label" style={textStyle}>
-          {text}
-        </Text>
-      ))}
+      {labelSet || iconOnly ? (
+        face
+      ) : (
+        <AnimatedContent gap={dimensions.gap}>{face}</AnimatedContent>
+      )}
     </Foreground>
   )
   return (
@@ -251,7 +286,6 @@ export function Button({
         })
       }
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
-      hitSlop={touchPadding}
       onFocus={(event) => {
         setFocused(true)
         onFocus?.(event)
@@ -266,8 +300,8 @@ export function Button({
         macCursor(disabled ? "default" : "pointer"),
         {
           borderRadius: radii.md,
-          minHeight: dimensions.height,
-          minWidth: iconOnly ? dimensions.height : undefined,
+          minHeight: target,
+          minWidth: iconOnly ? target : controlHeight(24),
           paddingHorizontal: iconOnly ? 0 : dimensions.padding,
           gap: dimensions.gap,
           backgroundColor: tint.interpolate({
@@ -290,6 +324,20 @@ export function Button({
           opacity: disabled ? 0.5 : 1,
         },
         joined,
+        trailing &&
+        !focused &&
+        (variant === "default" || variant === "secondary")
+          ? {
+              borderStartColor: scaleAlpha(
+                color.text,
+                interactive ? 0.45 : 0.25
+              ),
+            }
+          : undefined,
+        stroke,
+        joined &&
+          !outlined &&
+          (interactive || pressed || focused) && { zIndex: 1 },
         fill && (fill === "row" ? styles.fillRow : styles.fillColumn),
         style,
         pending && {
@@ -302,6 +350,13 @@ export function Button({
           : macFocusOutline(focused && !disabled, palette.ring),
       ]}
     >
+      {progress !== undefined && !pending && (
+        <ProgressFill
+          progress={progress}
+          color={color.text}
+          style={{ position: "absolute", bottom: 0, start: 0, height: 2 }}
+        />
+      )}
       {pending ? (
         <View
           pointerEvents="none"
@@ -369,6 +424,7 @@ export function Input({
   const invalid = ariaInvalid || field.invalid
   const { width } = useWindowDimensions()
   const [focused, setFocused] = useState(false)
+  const stroke = useJoinedStroke(variant !== "ghost", focused, palette.ring)
   const tint = useMotionValue(Number(focused), motion.snap)
   return (
     <AnimatedTextInput
@@ -427,6 +483,7 @@ export function Input({
         invalid
           ? invalidOutline(palette)
           : macFocusOutline(focused, palette.ring),
+        stroke,
         variant === "ghost" && styles.embedded,
         disabled && { opacity: 0.5 },
         joined,
@@ -456,7 +513,7 @@ const styles = StyleSheet.create({
     backgroundColor: "transparent",
   },
   input: {
-    minHeight: 38,
+    minHeight: controlHeight(38),
     borderWidth: 1,
     paddingHorizontal: 16,
     paddingVertical: 4,
@@ -481,6 +538,7 @@ export function joinedStyle(
       ...(after && { borderBottomLeftRadius: 0, borderBottomRightRadius: 0 }),
     }
   return {
+    alignSelf: "stretch",
     ...(before && {
       borderTopStartRadius: 0,
       borderBottomStartRadius: 0,

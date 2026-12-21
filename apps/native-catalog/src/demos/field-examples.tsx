@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { NativeModules, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"

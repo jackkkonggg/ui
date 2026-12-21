@@ -58,7 +58,6 @@ export default function ItemGroupExample() {
                   aria-label={`Add ${person.username}`}
                   variant="ghost"
                   size="icon"
-                  className="rounded-full"
                 >
                   <PlusIcon />
                 </Button>

@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   BagIcon,
-  CaretRightIcon,
   ChartLineIcon,
   FileIcon,
   GearIcon,
@@ -19,6 +18,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -158,13 +158,13 @@ export default function SidebarInsetExample() {
                   </SidebarMenuButton>
                   {item.items?.length ? (
                     <>
-                      <CollapsibleTrigger
-                        render={
-                          <SidebarMenuAction className="data-open:rotate-90" />
-                        }
-                      >
-                        <CaretRightIcon />
-                        <span className="sr-only">Toggle</span>
+                      <CollapsibleTrigger render={<SidebarMenuAction />}>
+                        {({ open }) => (
+                          <>
+                            <MorphIcon name="chevron" active={open} />
+                            <span className="sr-only">Toggle</span>
+                          </>
+                        )}
                       </CollapsibleTrigger>
                       <CollapsibleContent>
                         <SidebarMenuSub>

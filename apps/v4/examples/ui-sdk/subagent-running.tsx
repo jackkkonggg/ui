@@ -20,7 +20,7 @@ export function SubagentRunning() {
         <TraceCollapsibleTrigger>
           <TraceLine status="running">
             <TraceIcon>
-              <LoaderCircleIcon className="animate-spin" />
+              <LoaderCircleIcon className="motion-safe:animate-spin" />
             </TraceIcon>
             <TraceTitle>Running the research agent</TraceTitle>
           </TraceLine>
@@ -35,7 +35,7 @@ export function SubagentRunning() {
             </TraceLine>
             <TraceLine status="running">
               <TraceIcon>
-                <LoaderCircleIcon className="animate-spin" />
+                <LoaderCircleIcon className="motion-safe:animate-spin" />
               </TraceIcon>
               <TraceTitle>
                 Running sed -n 13,15p scripts/optimize-images.ts

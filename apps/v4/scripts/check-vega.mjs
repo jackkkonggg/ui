@@ -74,6 +74,13 @@ for (const item of items.values()) {
   for (const file of item.files ?? []) {
     if (!file.content) continue
     assert.doesNotMatch(file.content, nativeSelect, file.path)
+    if (file.type === "registry:ui") {
+      assert.doesNotMatch(
+        file.content.replace("duration-1000 vega-otp-caret", "vega-otp-caret"),
+        /\b(?:animate-pulse|animate-in|animate-out|shimmer|transition-all|duration-\d+)\b(?!-)/,
+        file.path
+      )
+    }
     assert.doesNotMatch(
       file.content,
       /from ["'](?:lucide-react|@tabler\/icons-react|@hugeicons\/|@remixicon\/react|@radix-ui\/react-icons)/,

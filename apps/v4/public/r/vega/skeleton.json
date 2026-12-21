@@ -10,7 +10,7 @@
   "files": [
     {
       "path": "ui/skeleton.tsx",
-      "content": "import { cn } from \"cn\"\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      data-slot=\"skeleton\"\n      className={cn(\"rounded-md bg-foreground/15\", className)}\n      {...props}\n    />\n  )\n}\n\nexport { Skeleton }\n",
+      "content": "import { cn } from \"cn\"\n\nfunction Skeleton({ className, ...props }: React.ComponentProps<\"div\">) {\n  return (\n    <div\n      aria-hidden\n      data-slot=\"skeleton\"\n      className={cn(\"rounded-md bg-foreground/15\", className)}\n      {...props}\n    />\n  )\n}\n\nfunction TextLineSkeleton({\n  type,\n  width = \"100%\",\n  className,\n}: {\n  type: string\n  width?: React.CSSProperties[\"width\"]\n  className?: string\n}) {\n  return (\n    <div\n      aria-hidden\n      data-vega-type={type}\n      className={className}\n      style={{ display: \"flex\", alignItems: \"center\", height: \"1lh\" }}\n    >\n      <Skeleton style={{ height: \"1em\", width }} />\n    </div>\n  )\n}\n\nexport { Skeleton, TextLineSkeleton }\n",
       "type": "registry:ui",
       "target": "@ui/skeleton.tsx"
     }

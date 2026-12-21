@@ -2,6 +2,7 @@ import React from "react"
 import {
   Circle,
   ClipPath,
+  Rect,
   Defs,
   G,
   Line,
@@ -19,7 +20,7 @@ import {
   total,
   type PlotProps,
 } from "./chart-model"
-import { ChartClip, CurveSeries, GrowingBar } from "./chart-motion"
+import { CurveSeries, BarMark } from "./chart-motion"
 import { ChartGrid } from "./chart-plot"
 
 export function Cartesian(p: PlotProps) {
@@ -153,14 +154,12 @@ export function Cartesian(p: PlotProps) {
                     : row.label.charAt(0).toUpperCase() + row.label.slice(1)}
                 </Text>
               )}
-              <GrowingBar
-                horizontal
-                baseline={left}
+              <BarMark
                 x={left}
                 y={cy - rowHeight * 0.32}
                 width={len}
                 height={rowHeight * 0.64}
-                rx={3}
+                rx={p.barRadius}
                 fill={fill}
                 label={
                   variant === "label-custom" && (
@@ -186,7 +185,7 @@ export function Cartesian(p: PlotProps) {
       <Defs>
         {kind === "area" && (
           <ClipPath id="vega-area-reveal">
-            <ChartClip x={left - 1} width={span + 2} height={height} />
+            <Rect x={left - 1} y={0} width={span + 2} height={height} />
           </ClipPath>
         )}
         {series.map((s, i) => (
@@ -284,8 +283,7 @@ export function Cartesian(p: PlotProps) {
                       : color
                 return (
                   <G key={i}>
-                    <GrowingBar
-                      baseline={y(0)}
+                    <BarMark
                       x={bx}
                       y={Math.min(pt.y, pt.base)}
                       width={barWidth}
@@ -293,13 +291,7 @@ export function Cartesian(p: PlotProps) {
                       rx={
                         variant === "negative" || variant === "interactive"
                           ? 0
-                          : Math.min(
-                              p.barRadius ??
-                                (variant === "default" || variant === "active"
-                                  ? 8
-                                  : 4),
-                              barWidth * 0.4
-                            )
+                          : Math.min(p.barRadius ?? 0, barWidth * 0.4)
                       }
                       fill={fill}
                       fillOpacity={

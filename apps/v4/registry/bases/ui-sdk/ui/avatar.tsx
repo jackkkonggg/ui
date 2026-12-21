@@ -94,7 +94,7 @@ function AvatarGroupCount({
     <div
       data-slot="avatar-group-count"
       className={cn(
-        "cn-avatar-group-count relative flex shrink-0 items-center justify-center ring-2 ring-background",
+        "cn-avatar-group-count relative flex shrink-0 items-center justify-center font-mono tabular-nums ring-2 ring-background",
         "",
         className
       )}

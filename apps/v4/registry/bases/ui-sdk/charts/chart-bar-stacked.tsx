@@ -60,19 +60,22 @@ export function ChartBarStacked() {
               axisLine={false}
               tickFormatter={(value) => value.slice(0, 3)}
             />
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <ChartTooltip
+              isAnimationActive={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
             <ChartLegend content={<ChartLegendContent />} />
             <Bar
+              isAnimationActive={false}
               dataKey="desktop"
               stackId="a"
               fill="var(--color-desktop)"
-              radius={[0, 0, 4, 4]}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="mobile"
               stackId="a"
               fill="var(--color-mobile)"
-              radius={[4, 4, 0, 0]}
             />
           </BarChart>
         </ChartContainer>

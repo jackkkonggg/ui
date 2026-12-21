@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { CaretDownIcon as ChevronDownIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { useHighlightedCode } from "@/styles/ui-sdk-vega/hooks/use-highlighted-code"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
@@ -15,6 +14,7 @@ import {
   CodeBlockLine,
   CodeBlockTitle,
 } from "@/styles/ui-sdk-vega/ui/code-block"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui/morph-icon"
 
 const code = `"use client"
 
@@ -86,7 +86,7 @@ export function CodeBlockShowMoreScroll() {
             aria-controls={id}
             onClick={() => setExpanded(!expanded)}
           >
-            <ChevronDownIcon className="transition-transform in-aria-expanded:rotate-180" />
+            <MorphIcon name="chevron" active={expanded} />
             {expanded ? "Show less" : "Show more"}
           </Button>
         </CodeBlockFooter>

@@ -5,7 +5,6 @@ import { BrainIcon } from "@phosphor-icons/react/ssr"
 import { motion, useReducedMotion } from "motion/react"
 
 import type { MessageAnimationPreset } from "@/lib/message-animations"
-import { MESSAGE_ANIMATIONS } from "@/lib/message-animations"
 import { Bubble, BubbleContent } from "@/styles/ui-sdk-vega/ui/bubble"
 import { Message, MessageContent } from "@/styles/ui-sdk-vega/ui/message"
 import { MessageScrollerItem } from "@/styles/ui-sdk-vega/ui/message-scroller"
@@ -27,7 +26,7 @@ const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
 
 function MessageAnimated({
   message,
-  animationPreset = MESSAGE_ANIMATIONS["slide-up"],
+  animationPreset,
   assistantVariant = "ghost",
   scrollAnchor,
   userVariant = "muted",
@@ -44,7 +43,7 @@ function MessageAnimated({
   const shouldReduceMotion = useReducedMotion()
   const isUserMessage = message.role === "user"
 
-  if (isUserMessage) {
+  if (isUserMessage && animationPreset) {
     return (
       <MotionMessageScrollerItem
         messageId={message.id}
@@ -67,7 +66,7 @@ function MessageAnimated({
   return (
     <MotionMessageScrollerItem
       messageId={message.id}
-      scrollAnchor={scrollAnchor}
+      scrollAnchor={scrollAnchor ?? isUserMessage}
       initial={false}
       {...props}
     >

@@ -55,10 +55,15 @@ export function ChartBarDefault() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={8} />
+            <Bar
+              isAnimationActive={false}
+              dataKey="desktop"
+              fill="var(--color-desktop)"
+            />
           </BarChart>
         </ChartContainer>
       </CardContent>

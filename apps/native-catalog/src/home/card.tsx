@@ -13,7 +13,7 @@ export const layout = StyleSheet.create({
     gap: 8,
   },
   flexible: { flex: 1, minWidth: 0 },
-  item: { paddingHorizontal: 17, paddingVertical: 15, borderRadius: 6, gap: 4 },
+  item: { paddingHorizontal: 17, paddingVertical: 15, gap: 4 },
   fillButton: { alignSelf: "stretch", justifyContent: "center" },
 })
 
@@ -184,7 +184,6 @@ export function Bars({
                 height - (labels ? 24 : 0),
                 (height * value) / largest
               ),
-              borderRadius: height > 150 ? 6 : 2,
             }}
           />
           {!!labels && (

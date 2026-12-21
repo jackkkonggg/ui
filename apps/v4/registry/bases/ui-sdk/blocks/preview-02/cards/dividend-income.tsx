@@ -116,13 +116,14 @@ export function DividendIncome() {
                   margin={{ top: 0, right: 0, bottom: 0, left: 0 }}
                 >
                   <ChartTooltip
+                    isAnimationActive={false}
                     cursor={false}
                     content={<ChartTooltipContent hideLabel />}
                   />
                   <Bar
+                    isAnimationActive={false}
                     dataKey="value"
                     fill="var(--color-value)"
-                    radius={[3, 3, 0, 0]}
                   />
                 </BarChart>
               </ChartContainer>

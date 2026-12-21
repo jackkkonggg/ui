@@ -1,5 +1,18 @@
-export { Button, Input, type ButtonProps, type InputProps } from "./controls"
-export { SplitButton, Switch, SwitchSkeleton } from "./choices"
+export {
+  ActionGroup,
+  AnimatedContent,
+  AnimatedSize,
+  type AnimatedSizeProps,
+} from "./animated-size"
+export { SelectionIndicator } from "./selection-indicator"
+export {
+  Button,
+  ProgressButton,
+  Input,
+  type ButtonProps,
+  type InputProps,
+} from "./controls"
+export { ButtonGroup, SplitButton, Switch, SwitchSkeleton } from "./choices"
 export {
   useForeground,
   usePalette,
@@ -24,4 +37,9 @@ export {
   type MorphIconProps,
 } from "./morph-icon"
 export { HeroControls, type HeroControlsProps } from "./hero-controls"
-export { PosterFrame } from "./poster-frame"
+export { PosterArtwork, PosterFrame, posterClearance } from "./poster-frame"
+export { RailPager, railPagingProps } from "./rail"
+export { Pending, Reveal, TextLineSkeleton } from "./reveal"
+
+export { DisclosurePanel } from "./motion-parts"
+export { motion, popupMotion, useMotionPreference, useMotionValue } from "./motion"

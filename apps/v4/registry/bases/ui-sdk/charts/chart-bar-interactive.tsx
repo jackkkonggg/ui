@@ -200,6 +200,7 @@ export function ChartBarInteractive() {
               }}
             />
             <ChartTooltip
+              isAnimationActive={false}
               content={
                 <ChartTooltipContent
                   className="w-[150px]"
@@ -214,7 +215,11 @@ export function ChartBarInteractive() {
                 />
               }
             />
-            <Bar dataKey={activeChart} fill={`var(--color-${activeChart})`} />
+            <Bar
+              isAnimationActive={false}
+              dataKey={activeChart}
+              fill={`var(--color-${activeChart})`}
+            />
           </BarChart>
         </ChartContainer>
       </CardContent>

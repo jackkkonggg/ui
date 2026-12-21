@@ -31,12 +31,15 @@ export function RollerShades() {
       <CardContent className="flex flex-col gap-4">
         <div className="flex h-32 flex-col overflow-hidden rounded-lg border bg-muted">
           <div
-            className="bg-muted-foreground transition-all duration-300"
+            className="bg-muted-foreground duration-(--vega-motion-ui) ease-(--vega-motion-ease) motion-safe:transition-[height]"
             style={{ height: `${position[0]}%` }}
           />
         </div>
         <div className="flex items-center gap-3">
-          <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+          <span
+            data-vega-type="tag"
+            className="text-xs font-medium tracking-wider text-muted-foreground"
+          >
             Open
           </span>
           <Slider
@@ -48,7 +51,10 @@ export function RollerShades() {
             max={100}
             className="flex-1"
           />
-          <span className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+          <span
+            data-vega-type="tag"
+            className="text-xs font-medium tracking-wider text-muted-foreground"
+          >
             Close
           </span>
         </div>

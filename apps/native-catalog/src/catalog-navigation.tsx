@@ -9,7 +9,7 @@ import {
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Platform, ScrollView, View, useWindowDimensions } from "react-native"
 
 import {
@@ -434,7 +434,6 @@ export function SectionArrows({
             key={dir}
             testID={(labels ? "bottom-" : "page-") + name.toLowerCase()}
             restingBackgroundColor={p.secondary}
-            highlightDuration={150}
             accessibilityLabel={name + ": " + target.title}
             onPress={() => open(target)}
             style={{

@@ -68,10 +68,12 @@ export function ChartPieDonut() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
+              isAnimationActive={false}
               data={chartData}
               dataKey="visitors"
               nameKey="browser"

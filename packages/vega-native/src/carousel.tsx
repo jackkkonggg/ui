@@ -17,9 +17,8 @@ import {
   type CarouselProps as CarouselContract,
 } from "@jackkkonggg/vega-ui/carousel"
 import { clamp, wrap } from "@ui-sdk/core/number"
-import { Animated, Easing, Platform, ScrollView, View } from "react-native"
+import { Platform, ScrollView, View } from "react-native"
 
-import { Action } from "./action"
 import {
   CollectionScope,
   useCollection,
@@ -30,10 +29,11 @@ import {
 import { useControllableState } from "./controllable"
 import { Button } from "./controls"
 import { useDirection } from "./direction"
-import { Icon, usePalette } from "./foundations"
+import { Icon } from "./foundations"
 import { keyboardProps } from "./keys"
-import { motion, useMotionValue, useReducedMotion } from "./motion"
+import { useReducedMotion } from "./motion"
 import { keyboardInput } from "./motion-input"
+import { RailPager } from "./rail"
 
 /**
  * Carousel as web's compound parts. Pages count from 1 and follow the shared model (`@jackkkonggg/vega-ui/carousel`):
@@ -315,69 +315,13 @@ export function CarouselPager({
     "CarouselPager",
     "Carousel"
   )
-  if (end < 2) return null
   return (
-    <View
-      style={{
-        flexDirection: "row",
-        alignItems: "center",
-        justifyContent: "center",
-        flexWrap: "wrap",
-      }}
-    >
-      {Array.from({ length: end }, (_, i) => (
-        <CarouselDash
-          key={i}
-          active={i + 1 === page}
-          label={label(i + 1)}
-          onPress={() => move(i + 1)}
-        />
-      ))}
-    </View>
-  )
-}
-
-function CarouselDash({
-  active,
-  label,
-  onPress,
-}: {
-  active: boolean
-  label: string
-  onPress: () => void
-}) {
-  const palette = usePalette()
-  const [hover, setHover] = useState(false)
-  const opacity = useMotionValue(
-    hover ? 0.95 : active ? 0.85 : 0.25,
-    motion.snap,
-    Easing.linear
-  )
-  return (
-    <Action
-      accessibilityLabel={label}
-      accessibilityState={{ selected: active }}
-      onPress={onPress}
-      onHoverIn={() => setHover(true)}
-      onHoverOut={() => setHover(false)}
-      style={{
-        minHeight: 44,
-        width: Platform.OS === "macos" ? 24 : 44,
-        paddingHorizontal: 0,
-        borderWidth: 0,
-        backgroundColor: "transparent",
-        justifyContent: "center",
-      }}
-    >
-      <Animated.View
-        pointerEvents="none"
-        style={{
-          opacity,
-          width: 14,
-          height: 2,
-          backgroundColor: palette.foreground,
-        }}
-      />
-    </Action>
+    <RailPager
+      count={end}
+      page={page}
+      label={label}
+      onPageChange={move}
+      align="center"
+    />
   )
 }

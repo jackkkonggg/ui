@@ -18,7 +18,7 @@ component: true
 <TabsContent value="cli">
 
 ```bash
-npx shadcn@latest add @vega/skeleton
+npx shadcn@latest add @vega/skeleton @vega/reveal
 ```
 
 </TabsContent>
@@ -35,6 +35,12 @@ npx shadcn@latest add @vega/skeleton
   styleName="ui-sdk-vega"
 />
 
+<ComponentSource
+  name="reveal"
+  title="components/ui/reveal.tsx"
+  styleName="ui-sdk-vega"
+/>
+
 <Step>Update the import paths to match your project setup.</Step>
 
 </Steps>
@@ -45,13 +51,32 @@ npx shadcn@latest add @vega/skeleton
 
 ## Usage
 
-```tsx
-import { Skeleton } from "@/components/ui/skeleton"
-```
+Every region waiting for data needs a skeleton that matches its loaded layout. Keep known content
+visible. Reserve the final dimensions of controls and artwork with `Skeleton`. For text, use one
+`TextLineSkeleton` per expected line with the same type role as the result.
 
 ```tsx
-<Skeleton className="h-[20px] w-[100px] rounded-full" />
+"use client"
+
+import { Pending } from "@/components/ui/reveal"
+import { TextLineSkeleton } from "@/components/ui/skeleton"
+
+function ResultCount({ count }: { count: number | undefined }) {
+  return (
+    <Pending
+      value={count}
+      fallback={<TextLineSkeleton type="metadata" width="8ch" />}
+    >
+      {(value) => <div data-vega-type="metadata">{value} results</div>}
+    </Pending>
+  )
+}
 ```
+
+Only `undefined` means pending. For explicit request states, use `Reveal` with a boolean `ready`
+and a matching `fallback`. Show empty and error results as soon as the request settles. Keep
+existing results during refresh. The outgoing skeleton fades for 150 ms while the result is
+already interactive. Fast reads and reduced motion skip the fade.
 
 ## Avatar
 

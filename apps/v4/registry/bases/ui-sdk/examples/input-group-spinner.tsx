@@ -33,7 +33,7 @@ export default function InputGroupSpinner() {
       <InputGroup data-disabled>
         <InputGroupInput placeholder="Refreshing data..." disabled />
         <InputGroupAddon>
-          <LoaderIcon className="animate-spin" />
+          <LoaderIcon className="motion-safe:animate-spin" />
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <InputGroupText className="text-muted-foreground">

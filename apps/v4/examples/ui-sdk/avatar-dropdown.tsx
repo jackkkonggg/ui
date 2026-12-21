@@ -20,7 +20,7 @@ export function AvatarDropdown() {
     <DropdownMenu>
       <DropdownMenuTrigger
         aria-label="Open account menu"
-        render={<Button variant="ghost" size="icon" className="rounded-full" />}
+        render={<Button variant="ghost" size="icon" />}
       >
         <Avatar>
           <AvatarImage src="https://github.com/shadcn.png" alt="shadcn" />

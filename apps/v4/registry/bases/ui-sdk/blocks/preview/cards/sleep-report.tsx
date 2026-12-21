@@ -60,22 +60,22 @@ export function SleepReport() {
             barSize={16}
           >
             <Bar
+              isAnimationActive={false}
               dataKey="deep"
               stackId="a"
               fill="var(--color-deep)"
-              radius={0}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="light"
               stackId="a"
               fill="var(--color-light)"
-              radius={0}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="rem"
               stackId="a"
               fill="var(--color-rem)"
-              radius={[2, 2, 0, 0]}
             />
           </BarChart>
         </ChartContainer>

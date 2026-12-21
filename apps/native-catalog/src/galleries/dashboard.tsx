@@ -150,7 +150,6 @@ export function Dashboard({ example = false }: { example?: boolean }) {
         minHeight: 320,
         borderWidth: 1,
         borderColor: p.border,
-        borderRadius: 8,
         overflow: "hidden",
         flexDirection: wide ? "row" : "column",
       }}
@@ -248,7 +247,6 @@ export function Dashboard({ example = false }: { example?: boolean }) {
                                     gap: 3,
                                     paddingHorizontal: 6,
                                     paddingVertical: 2,
-                                    borderRadius: 4,
                                     borderWidth: 1,
                                     borderColor: p.border,
                                     alignItems: "center",

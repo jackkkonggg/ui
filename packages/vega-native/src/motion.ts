@@ -29,6 +29,13 @@ export const motion = {
   },
 }
 
+export const popupMotion = {
+  enter: motion.ui,
+  exit: motion.snap,
+  scale: 0.96,
+  travel: 6,
+} as const
+
 export const nativeMotionDriver = Platform.OS !== "macos"
 
 export const AnimatedPressable = Animated.createAnimatedComponent(Pressable)
@@ -151,17 +158,18 @@ export function usePressScale(
   {
     accessibilityRole = "button",
     accessibilityState,
-  }: Pick<PressableProps, "accessibilityRole" | "accessibilityState">
+  }: Pick<PressableProps, "accessibilityRole" | "accessibilityState">,
+  hovered = false
 ) {
   const reduced = useReducedMotion()
-  const shrink =
-    pressed &&
+  const independent =
     !reduced &&
-    accessibilityRole === "button" &&
-    accessibilityState?.expanded === undefined &&
-    !accessibilityState?.busy
+    (accessibilityRole === "button" || accessibilityRole === "link") &&
+    !accessibilityState?.busy &&
+    accessibilityState?.expanded === undefined
+  const shrink = independent && pressed
   return useMotionValue(
-    shrink ? 0.98 : 1,
+    shrink ? 0.98 : independent && hovered ? 1.02 : 1,
     shrink ? motion.press : motion.release,
     motion.spring
   )

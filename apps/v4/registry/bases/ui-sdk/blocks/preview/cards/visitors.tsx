@@ -72,10 +72,12 @@ export function Visitors() {
               tickFormatter={(value) => String(value).slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               fill="var(--color-desktop)"

@@ -276,14 +276,13 @@ export function MenuExample({ name }: { name: keyof typeof menus }) {
             width: 38,
             paddingHorizontal: 0,
             paddingVertical: 0,
-            borderRadius: 19,
             justifyContent: "center",
           }}
         >
           <Image
             accessible={false}
             source={require("./assets/shadcn-color.jpg")}
-            style={{ width: 32, height: 32, borderRadius: 16 }}
+            style={{ width: 32, height: 32 }}
           />
         </V.DropdownMenuTrigger>
         {content(specs[0])}

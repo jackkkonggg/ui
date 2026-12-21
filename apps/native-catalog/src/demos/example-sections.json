@@ -165,7 +165,7 @@
       "id": "attachment-states-1",
       "name": "attachment-states",
       "title": "States",
-      "prose": "Set `state` to reflect the upload lifecycle. `uploading` and `processing` shimmer the title, and `error` switches to a destructive treatment.",
+      "prose": "Set `state` to reflect the upload lifecycle. `uploading` and `processing` dim the title, and `error` switches to a destructive treatment.",
       "previewClasses": "h-auto theme-blue bg-surface dark:bg-background",
       "align": "center",
       "hideCode": false
@@ -2267,8 +2267,8 @@
     {
       "id": "marker-shimmer-2",
       "name": "marker-shimmer",
-      "title": "Shimmer",
-      "prose": "Add the `shimmer` utility class to `MarkerContent` for an animated streaming-text effect. The utility ships with the `shadcn` package — see the shimmer docs for installation.",
+      "title": "Streaming status",
+      "prose": "Use muted text for a streaming status. Keep the marker in place when the status changes.",
       "previewClasses": "h-auto theme-blue",
       "align": "center",
       "hideCode": false
@@ -2406,8 +2406,8 @@
     {
       "id": "message-scroller-animation-6",
       "name": "message-scroller-animation",
-      "title": "Animating New Messages",
-      "prose": "",
+      "title": "Comparing message motion",
+      "prose": "Vega inserts new messages in place and keeps the scroll anchor stable. This example lets you compare optional entrance effects by sending a message after selecting a preset. Keep those effects off in ordinary conversations.",
       "previewClasses": "h-auto theme-blue bg-surface dark:bg-background p-4 min-[480px]:p-8 min-[560px]:p-10 sm:px-10 sm:py-16",
       "align": "center",
       "hideCode": false
@@ -2650,8 +2650,8 @@
     {
       "id": "questionnaire-animated-10",
       "name": "questionnaire-animated",
-      "title": "Animated Items",
-      "prose": "Animate the active item while keeping progress and navigation stationary.",
+      "title": "Changing steps",
+      "prose": "Show the next question immediately. Keep progress and navigation in place.",
       "previewClasses": "min-h-[520px] p-4 sm:p-8",
       "align": "end",
       "hideCode": false

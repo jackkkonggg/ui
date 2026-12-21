@@ -74,10 +74,12 @@ export function ChartAreaStackedExpand() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
             <Area
+              isAnimationActive={false}
               dataKey="other"
               type="natural"
               fill="var(--color-other)"
@@ -86,6 +88,7 @@ export function ChartAreaStackedExpand() {
               stackId="a"
             />
             <Area
+              isAnimationActive={false}
               dataKey="mobile"
               type="natural"
               fill="var(--color-mobile)"
@@ -94,6 +97,7 @@ export function ChartAreaStackedExpand() {
               stackId="a"
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               fill="var(--color-desktop)"

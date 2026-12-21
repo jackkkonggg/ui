@@ -5,7 +5,7 @@ import {
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Platform, ScrollView, StyleSheet, View } from "react-native"
 
 import { CopyButton } from "./article-code"
@@ -204,7 +204,6 @@ export function SourcePanel({
         >
           <Action
             restingBackgroundColor={p.background}
-            highlightDuration={150}
             framed
             testID={name === "source" ? "view-native-source" : "view-" + name}
             accessibilityState={{ expanded }}

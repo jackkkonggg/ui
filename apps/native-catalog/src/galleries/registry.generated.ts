@@ -496,6 +496,7 @@ export const gallerySources = {
   "sheet": () => require("../../../v4/public/r/vega/sheet.json"),
   "sidebar": () => require("../../../v4/public/r/vega/sidebar.json"),
   "skeleton": () => require("../../../v4/public/r/vega/skeleton.json"),
+  "reveal": () => require("../../../v4/public/r/vega/reveal.json"),
   "sonner": () => require("../../../v4/public/r/vega/sonner.json"),
   "slider": () => require("../../../v4/public/r/vega/slider.json"),
   "spinner": () => require("../../../v4/public/r/vega/spinner.json"),

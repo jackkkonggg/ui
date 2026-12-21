@@ -84,7 +84,7 @@ export function MessageDemo() {
         </MessageContent>
       </Message>
       <Marker role="status">
-        <MarkerContent className="shimmer">
+        <MarkerContent className="text-muted-foreground">
           <span className="font-medium">Oliver</span> is typing...
         </MarkerContent>
       </Marker>

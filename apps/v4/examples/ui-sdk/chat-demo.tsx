@@ -15,10 +15,8 @@ import {
   TerminalIcon,
 } from "@phosphor-icons/react/dist/ssr"
 import type { UIDataTypes, UIMessage } from "ai"
-import { motion, useReducedMotion } from "motion/react"
 
 import { createChat, getMessageText } from "@/lib/ai"
-import { MESSAGE_ANIMATIONS } from "@/lib/message-animations"
 import { Markdown } from "@/components/markdown"
 import { Bubble, BubbleContent } from "@/styles/ui-sdk-vega/ui/bubble"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
@@ -158,8 +156,6 @@ const transport = chat.transport({
     "This demo only knows the scripted turns. Press reset to start over.",
 })
 
-const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
-
 export function ChatDemo() {
   const { messages, sendMessage, setMessages, status } = useChat({
     messages: initialMessages,
@@ -167,7 +163,6 @@ export function ChatDemo() {
   })
   const [draft, setDraft] = React.useState<string | null>(null)
   const formRef = React.useRef<HTMLFormElement>(null)
-  const shouldReduceMotion = useReducedMotion()
   const nextMessage = chat.next(messages)
   const busy = status === "submitted" || status === "streaming"
   const text = draft ?? (nextMessage ? getMessageText(nextMessage) : "")
@@ -244,13 +239,10 @@ export function ChatDemo() {
                     {messages.map((message) => {
                       if (message.role === "user") {
                         return (
-                          <MotionMessageScrollerItem
+                          <MessageScrollerItem
                             key={message.id}
                             messageId={message.id}
                             scrollAnchor
-                            variants={MESSAGE_ANIMATIONS["slide-up"].variants}
-                            initial={shouldReduceMotion ? false : "initial"}
-                            animate="animate"
                           >
                             <Message align="end">
                               <MessageContent>
@@ -261,7 +253,7 @@ export function ChatDemo() {
                                 </Bubble>
                               </MessageContent>
                             </Message>
-                          </MotionMessageScrollerItem>
+                          </MessageScrollerItem>
                         )
                       }
 
@@ -396,7 +388,7 @@ function ReasoningRow({ text, running }: { text: string; running: boolean }) {
         <TraceLine status={running ? "running" : undefined}>
           <TraceIcon>
             {running ? (
-              <LoaderCircleIcon className="animate-spin" />
+              <LoaderCircleIcon className="motion-safe:animate-spin" />
             ) : (
               <CircleCheckIcon />
             )}

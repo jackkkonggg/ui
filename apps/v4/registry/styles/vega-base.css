@@ -1,3 +1,15 @@
+[data-vega-radius="sharp"] {
+  --radius: 0px;
+}
+
+[data-vega-radius="subtle"] {
+  --radius: 3px;
+}
+
+[data-vega-radius="rounded"] {
+  --radius: 6px;
+}
+
 * {
   @apply border-border outline-ring/50;
 }

@@ -64,7 +64,11 @@ export function ChartRadialText() {
               className="first:fill-muted last:fill-background"
               polarRadius={[90, 80]}
             />
-            <RadialBar dataKey="visitors" background cornerRadius={10} />
+            <RadialBar
+              isAnimationActive={false}
+              dataKey="visitors"
+              background
+            />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
               <Label
                 content={({ viewBox }) => {

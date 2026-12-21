@@ -99,7 +99,6 @@ export function ArticleNote({
               padding: 12,
               borderWidth: 1,
               borderColor: p.border,
-              borderRadius: 8,
               backgroundColor: p.card,
             }
           : undefined

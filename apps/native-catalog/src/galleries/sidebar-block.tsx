@@ -341,7 +341,6 @@ export function SidebarBlock({ slug }: { slug: string }) {
         gap: 10,
         borderWidth: 1,
         borderColor: p.border,
-        borderRadius: 8,
         overflow: "hidden",
       }}
     >
@@ -537,7 +536,6 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
                   backgroundColor: p.primary,
                   width: 32,
                   height: 32,
-                  borderRadius: 6,
                   alignItems: "center",
                   justifyContent: "center",
                 }}
@@ -798,7 +796,6 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
         backgroundColor: p.sidebar,
         borderColor: p.border,
         borderRightWidth: wide && !inset ? 1 : 0,
-        borderRadius: number === 4 ? 8 : 0,
         overflow: "hidden",
       }}
     >
@@ -958,7 +955,6 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
         minWidth: 0,
         gap: 10,
         backgroundColor: p.background,
-        borderRadius: number === 8 ? 8 : 0,
         overflow: "hidden",
       }}
     >
@@ -990,7 +986,6 @@ function SidebarLayout({ slug, width }: { slug: string; width: number }) {
         backgroundColor: p.sidebar,
         borderColor: p.border,
         borderWidth: 1,
-        borderRadius: 4,
       }}
       contentContainerStyle={{ padding: 8 }}
     >
@@ -1074,7 +1069,7 @@ function PreviewSkeleton({
 }) {
   const p = usePalette()
   const gap = 16
-  const block = { backgroundColor: p.muted, opacity: 0.5, borderRadius: 8 }
+  const block = { backgroundColor: p.muted, opacity: 0.5 }
   if (number === 12) {
     const columns = wide ? 5 : 2
     return (

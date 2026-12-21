@@ -107,7 +107,6 @@ export function ChatPreview() {
                 height: 40,
                 width: 40,
                 marginBottom: 8,
-                borderRadius: 8,
                 backgroundColor: p.muted,
                 alignItems: "center",
                 justifyContent: "center",
@@ -149,7 +148,6 @@ export function ChatPreview() {
           marginHorizontal: 23,
           borderWidth: 1,
           borderColor: p.input,
-          borderRadius: 6,
           backgroundColor:
             p === colors.dark ? p.foreground + "12" : "transparent",
           overflow: "hidden",

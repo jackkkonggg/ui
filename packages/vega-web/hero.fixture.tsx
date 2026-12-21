@@ -96,14 +96,6 @@ export function Hero() {
           >
             <PopoverTitle>Playback</PopoverTitle>
             <label className="flex items-center justify-between">
-              Autoplay
-              <Switch
-                aria-label="Autoplay"
-                checked={playing}
-                onCheckedChange={setPlaying}
-              />
-            </label>
-            <label className="flex items-center justify-between">
               Subtitles
               <Switch
                 aria-label="Subtitles"

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import {
   Clipboard,
   Linking,
@@ -107,7 +107,6 @@ function ChatBubble({
             backgroundColor: p.muted,
             borderWidth: 3,
             borderColor: p.card,
-            borderRadius: 16,
             paddingHorizontal: 6,
             paddingVertical: 2,
           }}

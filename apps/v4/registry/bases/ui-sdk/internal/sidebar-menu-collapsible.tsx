@@ -1,12 +1,11 @@
 "use client"
 
-import { CaretRightIcon as ChevronRightIcon } from "@phosphor-icons/react/ssr"
-
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -166,8 +165,16 @@ export default function AppSidebar() {
                   >
                     <SidebarMenuItem>
                       <CollapsibleTrigger render={<SidebarMenuButton />}>
-                        <span>{item.title}</span>
-                        <ChevronRightIcon className="ml-auto transition-transform group-data-open/collapsible:rotate-90" />
+                        {({ open }) => (
+                          <>
+                            <span>{item.title}</span>
+                            <MorphIcon
+                              name="chevron"
+                              active={open}
+                              className="ms-auto"
+                            />
+                          </>
+                        )}
                       </CollapsibleTrigger>
                       <CollapsibleContent>
                         <SidebarMenuSub>

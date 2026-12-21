@@ -67,7 +67,11 @@ export function ChartAreaGradient() {
               tickMargin={8}
               tickFormatter={(value) => value.slice(0, 3)}
             />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            <ChartTooltip
+              isAnimationActive={false}
+              cursor={false}
+              content={<ChartTooltipContent />}
+            />
             <defs>
               <linearGradient id="fillDesktop" x1="0" y1="0" x2="0" y2="1">
                 <stop
@@ -95,6 +99,7 @@ export function ChartAreaGradient() {
               </linearGradient>
             </defs>
             <Area
+              isAnimationActive={false}
               dataKey="mobile"
               type="natural"
               fill="url(#fillMobile)"
@@ -103,6 +108,7 @@ export function ChartAreaGradient() {
               stackId="a"
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               fill="url(#fillDesktop)"

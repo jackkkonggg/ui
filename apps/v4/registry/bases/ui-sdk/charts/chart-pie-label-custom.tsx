@@ -68,9 +68,11 @@ export function ChartPieLabelCustom() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               content={<ChartTooltipContent nameKey="visitors" hideLabel />}
             />
             <Pie
+              isAnimationActive={false}
               outerRadius="68%"
               data={chartData}
               dataKey="visitors"

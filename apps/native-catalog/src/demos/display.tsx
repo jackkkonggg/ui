@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Clipboard, Image, View } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
@@ -404,10 +404,10 @@ export function SkeletonPreview() {
   return (
     <DemoFrame width={314}>
       <View style={{ flexDirection: "row", alignItems: "center", gap: 16 }}>
-        <V.Skeleton width={48} height={48} round />
-        <View style={{ flex: 1, gap: 8 }}>
-          <V.Skeleton />
-          <V.Skeleton width="80%" />
+        <V.Skeleton width={48} height={48} />
+        <View style={{ flex: 1 }}>
+          <V.TextLineSkeleton type="body" width="80%" />
+          <V.TextLineSkeleton type="metadata" width="55%" />
         </View>
       </View>
     </DemoFrame>

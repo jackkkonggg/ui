@@ -146,7 +146,7 @@ function TranscriptOutline() {
           <span
             key={message.id}
             data-current={message.id === currentAnchorId}
-            className="h-0.5 w-4 rounded-full bg-muted-foreground/40 data-[current=true]:bg-foreground"
+            className="h-0.5 w-4 rounded-sm bg-muted-foreground/40 data-[current=true]:bg-foreground"
           />
         ))}
       </HoverCardTrigger>

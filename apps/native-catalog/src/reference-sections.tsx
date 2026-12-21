@@ -49,7 +49,6 @@ export function ReferenceSections({
                   horizontal
                   style={{
                     backgroundColor: p.card,
-                    borderRadius: 8,
                     borderWidth: 1,
                     borderColor: p.border,
                   }}

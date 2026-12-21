@@ -81,7 +81,7 @@ export default function DrawerDemo() {
               <Button
                 variant="outline"
                 size="icon-sm"
-                className="rounded-full"
+
                 onClick={() => onClick(-10)}
                 disabled={goal <= 200}
               >
@@ -92,14 +92,17 @@ export default function DrawerDemo() {
                 <div className="text-7xl font-bold tracking-tighter">
                   {goal}
                 </div>
-                <div className="text-[0.70rem] text-muted-foreground uppercase">
+                <div
+                  data-vega-type="tag"
+                  className="text-[0.70rem] text-muted-foreground"
+                >
                   Calories/day
                 </div>
               </div>
               <Button
                 variant="outline"
                 size="icon-sm"
-                className="rounded-full"
+
                 onClick={() => onClick(10)}
                 disabled={goal >= 400}
               >
@@ -111,6 +114,7 @@ export default function DrawerDemo() {
               <ResponsiveContainer width="100%" height="100%">
                 <BarChart data={data}>
                   <Bar
+                    isAnimationActive={false}
                     dataKey="goal"
                     style={
                       {

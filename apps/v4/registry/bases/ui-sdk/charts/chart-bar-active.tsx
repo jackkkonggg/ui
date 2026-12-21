@@ -78,13 +78,14 @@ export function ChartBarActive() {
               }
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="visitors"
               strokeWidth={2}
-              radius={8}
               shape={({ index, ...props }: BarShapeProps) =>
                 index === ACTIVE_INDEX ? (
                   <Rectangle

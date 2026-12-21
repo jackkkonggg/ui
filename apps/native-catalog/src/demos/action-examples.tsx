@@ -85,7 +85,7 @@ function SpinnerBadges() {
   return (
     <DemoRow gap={16}>
       {(["default", "secondary", "outline"] as const).map((variant, i) => (
-        <V.Badge key={variant} variant={variant} style={{ borderRadius: 12 }}>
+        <V.Badge key={variant} variant={variant}>
           <V.Spinner
             size={12}
             color={i === 0 ? p["primary-foreground"] : p.foreground}

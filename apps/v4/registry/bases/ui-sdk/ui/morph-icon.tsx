@@ -14,7 +14,7 @@ export type MorphIconName = keyof typeof morphPaths
 export type MorphIconProps = {
   name: MorphIconName
   /** The second state of the pair. For chevrons, true means expanded. */
-  active: boolean
+  active: boolean | 0.5
   className?: string
   size?: number | string
   "data-slot"?: string

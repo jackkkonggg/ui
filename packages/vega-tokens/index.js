@@ -10,6 +10,8 @@ export {
   motionCurve,
   motionDuration,
   radii,
+  sharpRadii,
+  subtleRadii,
   radius,
   typography,
 } from "./tokens.js"

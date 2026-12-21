@@ -42,7 +42,7 @@ export default function InputGroupButtonExample() {
           </InputGroupButton>
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup className="[--radius:9999px]">
+      <InputGroup>
         <Popover>
           <PopoverTrigger render={<InputGroupAddon />}>
             <InputGroupButton

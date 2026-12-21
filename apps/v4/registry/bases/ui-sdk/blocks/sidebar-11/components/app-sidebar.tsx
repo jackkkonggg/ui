@@ -1,13 +1,14 @@
 "use client"
 
 import * as React from "react"
-import { CaretRightIcon, FileIcon, FolderIcon } from "@phosphor-icons/react/ssr"
+import { FileIcon, FolderIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -116,15 +117,16 @@ function Tree({ item }: { item: TreeItem }) {
   }
   return (
     <SidebarMenuItem>
-      <Collapsible
-        className="data-open:[&>button>svg:first-child]:rotate-90"
-        defaultOpen={name === "components" || name === "ui"}
-      >
-        <SidebarMenuButton render={<CollapsibleTrigger />}>
-          <CaretRightIcon className="transition-transform" />
-          <FolderIcon />
-          {name}
-        </SidebarMenuButton>
+      <Collapsible defaultOpen={name === "components" || name === "ui"}>
+        <CollapsibleTrigger render={<SidebarMenuButton />}>
+          {({ open }) => (
+            <>
+              <MorphIcon name="chevron" active={open} />
+              <FolderIcon />
+              {name}
+            </>
+          )}
+        </CollapsibleTrigger>
         <CollapsibleContent>
           <SidebarMenuSub>
             {items.map((subItem, index) => (

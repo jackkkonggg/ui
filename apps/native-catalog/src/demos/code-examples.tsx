@@ -53,7 +53,7 @@ function Paragraph({ children }: { children: string }) {
     </V.Text>
   )
 }
-const actionFade = Easing.bezier(0.4, 0, 0.2, 1)
+const actionFade = Easing.linear
 
 function Tool({
   icon,
@@ -109,7 +109,6 @@ function Tool({
             backgroundColor: p.background,
             borderColor: p.border,
             borderWidth: 1,
-            borderRadius: 4,
             width: 26,
             height: 26,
             alignItems: "center",

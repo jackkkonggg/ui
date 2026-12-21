@@ -18,7 +18,7 @@
   opacity: 0;
 }
 
-:is([data-vega-motion="popup"], [data-vega-motion="navigation-panel"]):not([data-presentation="sheet"])[data-ending-style] {
+[data-vega-motion][data-ending-style]:not([data-presentation="sheet"], [data-vega-motion="backdrop"]) {
   pointer-events: none;
 }
 
@@ -52,14 +52,24 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  [data-vega-motion="popup"]:not([data-presentation="sheet"]) {
+  [data-vega-motion="popup"]:not([data-presentation="sheet"], [data-align-trigger="true"], [data-vega-frequency="hint"]) {
     transform-origin: var(--transform-origin, center);
-    transition: opacity var(--vega-motion-snap) linear,
-      scale var(--vega-motion-snap) var(--vega-motion-ease);
+    transition: opacity var(--vega-motion-ui) linear,
+      scale var(--vega-motion-ui) var(--vega-motion-ease),
+      translate var(--vega-motion-ui) var(--vega-motion-ease);
   }
 
-  [data-vega-motion="popup"]:not([data-presentation="sheet"], [data-align-trigger="true"], [data-vega-frequency="hint"], [data-vega-frequency="frequent"], .vega-option-panel):is([data-starting-style], [data-closed]) {
+  [data-vega-motion="popup"]:not([data-presentation="sheet"], [data-align-trigger="true"], [data-vega-frequency="hint"]):is([data-starting-style], [data-closed]) {
     scale: 0.96;
+    translate: var(--vega-popup-from, 0 -6px);
+  }
+
+  [data-vega-motion="popup"][data-side="top"] { --vega-popup-from: 0 6px; }
+  [data-vega-motion="popup"][data-side="left"] { --vega-popup-from: 6px 0; }
+  [data-vega-motion="popup"][data-side="right"] { --vega-popup-from: -6px 0; }
+
+  [data-vega-motion="popup"][data-ending-style]:not([data-presentation="sheet"]) {
+    transition-duration: var(--vega-motion-snap);
   }
 
   [data-vega-motion="dialog"]:not([data-presentation="sheet"]) {
@@ -162,7 +172,6 @@
 
 /* Text inputs can match :focus-visible even after a pointer opens the panel.
    Dialogs, sheets and popovers read the SDK's input source as they change state. */
-[data-vega-motion="popup"]:is(.vega-option-panel, [data-vega-frequency="frequent"]):not([data-presentation="sheet"], [data-ending-style]),
 [data-vega-motion="popup"][data-vega-frequency="hint"][data-ending-style],
 [data-vega-motion="popup"][data-instant],
 [data-vega-motion][data-modality="keyboard"],

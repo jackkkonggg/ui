@@ -43,10 +43,21 @@ export default function Component() {
           axisLine={false}
           tickFormatter={(value) => value.slice(0, 3)}
         />
-        <ChartTooltip content={<ChartTooltipContent />} />
+        <ChartTooltip
+          isAnimationActive={false}
+          content={<ChartTooltipContent />}
+        />
         <ChartLegend content={<ChartLegendContent />} />
-        <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-        <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+        <Bar
+          isAnimationActive={false}
+          dataKey="desktop"
+          fill="var(--color-desktop)"
+        />
+        <Bar
+          isAnimationActive={false}
+          dataKey="mobile"
+          fill="var(--color-mobile)"
+        />
       </BarChart>
     </ChartContainer>
   )

@@ -30,7 +30,10 @@ export function TypographySpecimen() {
   return (
     <Card>
       <CardContent className="flex flex-col gap-2">
-        <div className="text-xs font-medium text-muted-foreground uppercase">
+        <div
+          data-vega-type="tag"
+          className="text-xs font-medium text-muted-foreground"
+        >
           Onest
         </div>
         <p className="cn-font-heading text-2xl font-medium">

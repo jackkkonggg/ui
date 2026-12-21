@@ -68,9 +68,10 @@ export function ChartPieLabelList() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               content={<ChartTooltipContent nameKey="visitors" hideLabel />}
             />
-            <Pie data={chartData} dataKey="visitors">
+            <Pie isAnimationActive={false} data={chartData} dataKey="visitors">
               <LabelList
                 dataKey="browser"
                 className="fill-background"

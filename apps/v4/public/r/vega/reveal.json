@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "reveal",
+  "registryDependencies": [
+    "@vega/skeleton",
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "ui/reveal.tsx",
+      "content": "\"use client\"\n\nimport { useLayoutEffect, useRef, useState, type ReactNode } from \"react\"\n\ntype Slot = { fallback: ReactNode; className?: string }\n\nexport function Reveal({\n  ready,\n  fallback,\n  children,\n  className,\n}: Slot & { ready: boolean; children: ReactNode }) {\n  const layer = useRef<HTMLDivElement>(null)\n  const since = useRef(0)\n  const [retained, setRetained] = useState(!ready)\n\n  useLayoutEffect(() => {\n    const node = layer.current\n    if (!node) return\n    const win = node.ownerDocument.defaultView!\n    if (!ready) {\n      since.current = win.performance.now()\n      setRetained(true)\n      return\n    }\n    const reduce = win.matchMedia(\"(prefers-reduced-motion: reduce)\")\n    const snap = win\n      .getComputedStyle(node)\n      .getPropertyValue(\"--vega-motion-snap\")\n      .trim()\n    const duration = parseFloat(snap) * (snap.endsWith(\"ms\") ? 1 : 1000)\n    if (\n      reduce.matches ||\n      !(duration > 0) ||\n      win.performance.now() - since.current < duration ||\n      !node.animate\n    ) {\n      setRetained(false)\n      return\n    }\n    const fade = node.animate([{ opacity: 1 }, { opacity: 0 }], {\n      duration,\n      easing: \"linear\",\n      fill: \"forwards\",\n    })\n    const finish = () => setRetained(false)\n    fade.onfinish = finish\n    reduce.addEventListener(\"change\", finish)\n    return () => {\n      reduce.removeEventListener(\"change\", finish)\n      fade.onfinish = null\n      fade.cancel()\n    }\n  }, [ready, retained])\n\n  return (\n    <div\n      className={className}\n      aria-busy={!ready}\n      style={{ position: \"relative\", minWidth: 0 }}\n    >\n      {ready && children}\n      {(!ready || retained) && (\n        <div\n          ref={layer}\n          inert\n          aria-hidden\n          data-reveal-pane={ready ? undefined : \"fallback\"}\n          data-reveal-leaving={ready ? \"\" : undefined}\n          style={\n            ready\n              ? {\n                  position: \"absolute\",\n                  insetInline: 0,\n                  top: 0,\n                  pointerEvents: \"none\",\n                }\n              : undefined\n          }\n        >\n          {fallback}\n        </div>\n      )}\n    </div>\n  )\n}\n\nexport function Pending<T>({\n  value,\n  children,\n  ...slot\n}: Slot & { value: T | undefined; children: (value: T) => ReactNode }) {\n  return (\n    <Reveal {...slot} ready={value !== undefined}>\n      {value !== undefined && children(value)}\n    </Reveal>\n  )\n}\n",
+      "type": "registry:ui",
+      "target": "@ui/reveal.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

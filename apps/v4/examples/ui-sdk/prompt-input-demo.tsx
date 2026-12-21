@@ -148,7 +148,7 @@ export function PromptInputDemo() {
             <InputGroupButton
               size="icon-sm"
               variant="outline"
-              className="rounded-full"
+
               aria-label="Attach files"
               onClick={() => inputRef.current?.click()}
             >
@@ -228,7 +228,7 @@ export function PromptInputDemo() {
               type="submit"
               size="icon-sm"
               variant="default"
-              className="rounded-full"
+
               disabled={!canSend}
               aria-label="Send"
             >

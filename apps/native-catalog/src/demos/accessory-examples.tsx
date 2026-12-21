@@ -457,7 +457,6 @@ function GroupButtons() {
                   paddingHorizontal: 0,
                   justifyContent: "center",
                   backgroundColor: p.secondary,
-                  borderRadius: 4,
                 }}
                 onPress={() => setInfo(true)}
               >

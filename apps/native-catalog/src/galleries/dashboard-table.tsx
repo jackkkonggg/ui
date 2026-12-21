@@ -4,6 +4,7 @@ import {
   Badge,
   Button,
   Chart,
+  CountBadge,
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
@@ -319,16 +320,7 @@ export function DashboardTable({
                 <TabsTrigger key={option.value} value={option.value}>
                   {option.label}
                   {(index === 1 || index === 2) && (
-                    <Badge
-                      variant="secondary"
-                      style={{
-                        borderRadius: 10,
-                        paddingHorizontal: 5,
-                        alignSelf: "center",
-                      }}
-                    >
-                      {index === 1 ? "3" : "2"}
-                    </Badge>
+                    <CountBadge>{index === 1 ? "3" : "2"}</CountBadge>
                   )}
                 </TabsTrigger>
               ))}
@@ -457,7 +449,6 @@ export function DashboardTable({
           <View
             style={{
               overflow: "hidden",
-              borderRadius: 8,
               borderColor: p.border,
               borderWidth: 1,
             }}
@@ -622,7 +613,6 @@ export function DashboardTable({
           style={{
             width: "100%",
             aspectRatio: 16 / 9,
-            borderRadius: 8,
             borderWidth: 1,
             borderStyle: "dashed",
             borderColor: p.border,

@@ -43,7 +43,6 @@ export function QrConnect() {
             padding: 16,
             borderWidth: 1,
             borderColor: p.border,
-            borderRadius: 8,
             backgroundColor: "white",
           }}
         >

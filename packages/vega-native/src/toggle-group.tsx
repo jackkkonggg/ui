@@ -21,7 +21,7 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { joinedStyle } from "./controls"
+import { controlHeight, joinedStyle } from "./controls"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
 import { Text, textRuns } from "./foundations"
@@ -176,8 +176,8 @@ export function ToggleGroupItem({
       focusOnPress
       onPress={() => group.press(value)}
       style={{
-        minHeight: heights[group.size],
-        minWidth: heights[group.size],
+        minHeight: controlHeight(heights[group.size]),
+        minWidth: controlHeight(heights[group.size]),
         paddingHorizontal: joined ? 8 : paddings[group.size],
         justifyContent: "center",
         borderRadius: radii.md,

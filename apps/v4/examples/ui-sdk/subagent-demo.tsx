@@ -159,7 +159,7 @@ function StepRow({
     <TraceLine status={running ? "running" : "error"}>
       <TraceIcon>
         {running ? (
-          <LoaderCircleIcon className="animate-spin" />
+          <LoaderCircleIcon className="motion-safe:animate-spin" />
         ) : (
           <CircleAlertIcon />
         )}
@@ -191,7 +191,7 @@ function SubagentRow({
         {done ? (
           <CircleCheckIcon />
         ) : running ? (
-          <LoaderCircleIcon className="animate-spin" />
+          <LoaderCircleIcon className="motion-safe:animate-spin" />
         ) : (
           <CircleAlertIcon />
         )}

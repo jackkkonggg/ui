@@ -6,7 +6,7 @@ import {
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Clipboard, View } from "react-native"
 
 import type { HighlightedCode } from "./code-runs"

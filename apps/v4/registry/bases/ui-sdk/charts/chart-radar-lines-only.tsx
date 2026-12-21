@@ -56,6 +56,7 @@ export function ChartRadarLinesOnly() {
         >
           <RadarChart data={chartData}>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
@@ -65,6 +66,7 @@ export function ChartRadarLinesOnly() {
             />
             <PolarGrid radialLines={false} />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0}
@@ -72,6 +74,7 @@ export function ChartRadarLinesOnly() {
               strokeWidth={2}
             />
             <Radar
+              isAnimationActive={false}
               dataKey="mobile"
               fill="var(--color-mobile)"
               fillOpacity={0}

@@ -199,7 +199,6 @@ export function ClaimableBalance() {
               gap: 6,
               paddingHorizontal: 8,
               paddingVertical: 2,
-              borderRadius: 4,
               borderWidth: 1,
               borderColor: p.border,
             },

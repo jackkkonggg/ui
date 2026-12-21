@@ -68,10 +68,16 @@ export function ChartPieSimple() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
-            <Pie data={chartData} dataKey="visitors" nameKey="browser" />
+            <Pie
+              isAnimationActive={false}
+              data={chartData}
+              dataKey="visitors"
+              nameKey="browser"
+            />
           </PieChart>
         </ChartContainer>
       </CardContent>

@@ -59,11 +59,20 @@ export function ChartBarMultiple() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="dashed" />}
             />
-            <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-            <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+            <Bar
+              isAnimationActive={false}
+              dataKey="desktop"
+              fill="var(--color-desktop)"
+            />
+            <Bar
+              isAnimationActive={false}
+              dataKey="mobile"
+              fill="var(--color-mobile)"
+            />
           </BarChart>
         </ChartContainer>
       </CardContent>

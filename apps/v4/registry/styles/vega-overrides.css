@@ -37,7 +37,7 @@
 
   /* MARK: Badge */
   .cn-badge {
-    @apply h-5 gap-1 rounded-sm border border-transparent px-2 py-0.5 text-xs font-medium motion-safe:transition-colors has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
+    @apply h-5 gap-1 rounded-sm border border-transparent px-2 py-0.5 text-xs font-medium motion-safe:transition-colors duration-(--vega-motion-snap) ease-(--vega-motion-ease) has-data-[icon=inline-end]:pr-1.5 has-data-[icon=inline-start]:pl-1.5 [&>svg]:size-3!;
   }
 
   .cn-skeleton {
@@ -150,7 +150,7 @@
   }
 
   .cn-combobox-chips {
-    @apply dark:bg-foreground/[0.07] border-input focus-within:border-ring focus-within:ring-ring/50 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive dark:has-aria-invalid:border-destructive/50 flex min-h-9 flex-wrap items-center gap-1.5 rounded-md border bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:ring-3 has-aria-invalid:ring-2 has-data-[slot=combobox-chip]:px-1.5;
+    @apply dark:bg-foreground/[0.07] border-input focus-within:border-ring focus-within:ring-ring/50 has-aria-invalid:ring-destructive/20 dark:has-aria-invalid:ring-destructive/40 has-aria-invalid:border-destructive dark:has-aria-invalid:border-destructive/50 flex min-h-9.5 flex-wrap items-center gap-1.5 rounded-md border bg-transparent bg-clip-padding px-2.5 py-1.5 text-sm shadow-xs transition-[color,box-shadow] focus-within:ring-3 has-aria-invalid:ring-2 has-data-[slot=combobox-chip]:px-1.5;
   }
 
   /* MARK: Command */
@@ -239,7 +239,7 @@
   }
 
   .cn-input-otp-slot {
-    @apply dark:bg-foreground/[0.07] border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9 border-y border-r text-sm shadow-xs transition-all outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:ring-2;
+    @apply dark:bg-foreground/[0.07] border-input data-[active=true]:border-ring data-[active=true]:ring-ring/50 data-[active=true]:aria-invalid:ring-destructive/20 dark:data-[active=true]:aria-invalid:ring-destructive/40 aria-invalid:border-destructive data-[active=true]:aria-invalid:border-destructive size-9.5 border-y border-r text-sm shadow-xs transition-colors duration-(--vega-motion-snap) ease-(--vega-motion-ease) outline-none first:rounded-l-md first:border-l last:rounded-r-md data-[active=true]:ring-2;
   }
 
   /* MARK: Menubar */
@@ -261,11 +261,11 @@
 
   /* MARK: Navigation Menu */
   .cn-navigation-menu-trigger {
-    @apply hover:bg-muted focus:bg-muted data-open:hover:bg-muted data-open:focus:bg-muted data-open:bg-muted/50 focus-visible:ring-ring/50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted rounded-md px-4 py-2 text-sm font-medium transition-all focus-visible:ring-2 focus-visible:outline-1 disabled:opacity-50;
+    @apply hover:bg-muted focus:bg-muted data-open:hover:bg-muted data-open:focus:bg-muted data-open:bg-muted/50 focus-visible:ring-ring/50 data-popup-open:bg-muted/50 data-popup-open:hover:bg-muted rounded-md px-4 py-2 text-sm font-medium transition-colors duration-(--vega-motion-snap) ease-(--vega-motion-ease) focus-visible:ring-2 focus-visible:outline-1 disabled:opacity-50;
   }
 
   .cn-navigation-menu-link {
-    @apply data-current:focus:bg-muted data-current:hover:bg-muted data-current:bg-muted/50 focus-visible:ring-ring/50 hover:bg-muted focus:bg-muted flex items-center gap-1.5 rounded-md p-2 text-sm transition-all outline-none focus-visible:ring-2 focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4 in-data-[slot=navigation-menu-content]:rounded-sm;
+    @apply data-current:focus:bg-muted data-current:hover:bg-muted data-current:bg-muted/50 focus-visible:ring-ring/50 hover:bg-muted focus:bg-muted flex items-center gap-1.5 rounded-md p-2 text-sm transition-colors duration-(--vega-motion-snap) ease-(--vega-motion-ease) outline-none focus-visible:ring-2 focus-visible:outline-1 [&_svg:not([class*='size-'])]:size-4 in-data-[slot=navigation-menu-content]:rounded-sm;
   }
 
   .cn-navigation-menu-trigger-icon {
@@ -277,11 +277,11 @@
   }
 
   .cn-navigation-menu-viewport {
-    @apply bg-popover text-popover-foreground data-open:animate-in data-closed:animate-out data-closed:zoom-out-90 data-open:zoom-in-90 ring-border rounded-lg shadow ring-1 duration-100;
+    @apply bg-popover text-popover-foreground ring-border rounded-lg shadow ring-1;
   }
 
   .cn-navigation-menu-indicator {
-    @apply absolute left-(--active-item-left) w-(--active-item-width) opacity-0 transition-opacity data-visible:opacity-100;
+    @apply absolute left-(--active-item-left) w-(--active-item-width) opacity-0 transition-opacity duration-(--vega-motion-snap) ease-linear data-visible:opacity-100;
   }
 
   .cn-navigation-menu-popup {
@@ -314,7 +314,7 @@
 
   /* MARK: Scroll Area */
   .cn-scroll-area-scrollbar {
-    @apply opacity-0 transition-opacity data-visible:opacity-100 data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent;
+    @apply opacity-0 transition-opacity duration-(--vega-motion-snap) ease-linear data-visible:opacity-100 data-horizontal:h-2.5 data-horizontal:flex-col data-horizontal:border-t data-horizontal:border-t-transparent data-vertical:h-full data-vertical:w-2.5 data-vertical:border-l data-vertical:border-l-transparent;
   }
 
   /* MARK: Select */
@@ -323,7 +323,7 @@
   }
 
   .cn-select-content {
-    @apply bg-popover text-popover-foreground ring-border min-w-36 rounded-lg p-1 shadow-md ring-1;
+    @apply bg-popover text-popover-foreground ring-border min-w-36 rounded-lg shadow-md ring-1;
   }
 
   .cn-select-group {
@@ -364,7 +364,7 @@
 
   /* MARK: Slider */
   .cn-slider-thumb {
-    @apply border-primary ring-ring/50 size-4 rounded-full border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 data-dragging:ring-4 has-focus-visible:ring-4 has-focus-visible:ring-ring has-focus-visible:outline-hidden;
+    @apply border-primary ring-ring/50 size-4 rounded-sm border bg-white shadow-sm transition-[color,box-shadow] hover:ring-4 data-dragging:ring-4 has-focus-visible:ring-4 has-focus-visible:ring-ring has-focus-visible:outline-hidden;
   }
 
   /* MARK: Toast */
@@ -382,7 +382,7 @@
   }
 
   .cn-switch-thumb {
-    @apply bg-background dark:data-unchecked:bg-foreground dark:data-checked:bg-primary-foreground rounded-full group-data-[size=default]/switch:size-4 group-data-[size=sm]/switch:size-3;
+    @apply bg-background dark:data-unchecked:bg-foreground dark:data-checked:bg-primary-foreground rounded-full group-data-[size=default]/switch:size-[14px] group-data-[size=sm]/switch:size-[10px];
   }
 
   /* MARK: Tabs */
@@ -469,7 +469,7 @@
   }
 
   .cn-questionnaire-input {
-    @apply dark:bg-foreground/[0.07] border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:ring-2 aria-invalid:ring-2 md:text-sm;
+    @apply dark:bg-foreground/[0.07] border-input focus-visible:border-ring focus-visible:ring-ring/50 aria-invalid:ring-destructive/20 dark:aria-invalid:ring-destructive/40 aria-invalid:border-destructive dark:aria-invalid:border-destructive/50 h-9.5 rounded-md border bg-transparent px-2.5 py-1 text-base shadow-xs focus-visible:ring-2 aria-invalid:ring-2 md:text-sm;
   }
 
   /* MARK: Trace */
@@ -488,6 +488,40 @@
 
   .cn-code-block-actions {
     @apply -my-1 -me-1.5 gap-1 [[data-slot=code-block]>&]:m-0 [[data-slot=code-block]>&]:top-3 [[data-slot=code-block]>&]:end-3 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:top-2 group-data-[size=sm]/code-block:[[data-slot=code-block]>&]:end-2 [[data-slot=code-block]>&]:*:[button]:bg-background [[data-slot=code-block]>&]:*:[button]:ring-1 [[data-slot=code-block]>&]:*:[button]:ring-border;
+  }
+
+  .cn-slider-track {
+    @apply bg-muted rounded-sm data-horizontal:h-1.5 data-horizontal:w-full data-vertical:h-full data-vertical:w-1.5;
+  }
+
+  .cn-scroll-area-thumb {
+    @apply rounded-sm;
+  }
+
+  .cn-bubble-reactions {
+    @apply rounded-sm ring-3 ring-card bg-muted shrink-0 gap-1 px-1.5 py-0.5 has-[button]:p-0 text-sm;
+  }
+
+  .cn-drawer-swipe-handle {
+    @apply after:bg-muted after:block after:shrink-0 after:rounded-sm group-data-[swipe-axis=y]/drawer-popup:h-3 group-data-[swipe-axis=y]/drawer-popup:w-full group-data-[swipe-axis=y]/drawer-popup:justify-center group-data-[swipe-axis=y]/drawer-popup:after:h-1.5 group-data-[swipe-axis=y]/drawer-popup:after:w-[100px] group-data-[swipe-direction=down]/drawer-popup:items-end group-data-[swipe-direction=up]/drawer-popup:items-start group-data-[swipe-axis=x]/drawer-popup:h-full group-data-[swipe-axis=x]/drawer-popup:w-3 group-data-[swipe-axis=x]/drawer-popup:items-center group-data-[swipe-axis=x]/drawer-popup:after:h-[100px] group-data-[swipe-axis=x]/drawer-popup:after:w-1.5 group-data-[swipe-direction=left]/drawer-popup:justify-start group-data-[swipe-direction=right]/drawer-popup:justify-end;
+  }
+
+  .cn-questionnaire-actions {
+    @apply gap-2 sm:min-h-9.5;
+  }
+
+  .cn-pagination-ellipsis {
+    @apply size-9.5 items-center justify-center [&_svg:not([class*='size-'])]:size-4;
+  }
+
+  .cn-trace-collapsible-content {  }
+
+  .cn-table-row {
+    @apply hover:bg-muted/50 data-[state=selected]:bg-muted border-b transition-colors duration-(--vega-motion-snap) ease-(--vega-motion-ease);
+  }
+
+  .cn-breadcrumb-link {
+    @apply hover:text-foreground transition-colors duration-(--vega-motion-snap) ease-(--vega-motion-ease);
   }
 
   /* MARK: React Aria */

@@ -1,11 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  CaretRightIcon as ChevronRightIcon,
-  FileIcon,
-  FolderIcon,
-} from "@phosphor-icons/react/dist/ssr"
+import { FileIcon, FolderIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import {
@@ -13,6 +9,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/styles/ui-sdk-vega/ui/collapsible"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui/morph-icon"
 
 type FileNode =
   | { type: "file"; name: string; path: string }
@@ -76,9 +73,13 @@ function FileTreeNode({
               />
             }
           >
-            <ChevronRightIcon className="transition-transform group-data-panel-open/button:rotate-90" />
-            <FolderIcon />
-            {node.name}
+            {({ open }) => (
+              <>
+                <MorphIcon name="chevron" active={open} />
+                <FolderIcon />
+                {node.name}
+              </>
+            )}
           </CollapsibleTrigger>
           <CollapsibleContent>
             <div className="ml-4 flex flex-col">

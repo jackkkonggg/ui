@@ -49,7 +49,7 @@ export default function ItemDropdown() {
         >
           Select <ChevronDownIcon />
         </DropdownMenuTrigger>
-        <DropdownMenuContent className="w-72 [--radius:0.65rem]" align="end">
+        <DropdownMenuContent className="w-72" align="end">
           {people.map((person) => (
             <DropdownMenuItem key={person.username} className="p-0">
               <Item size="sm" className="w-full p-2">

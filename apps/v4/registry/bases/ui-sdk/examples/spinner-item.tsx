@@ -13,7 +13,7 @@ import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
 
 export default function SpinnerItem() {
   return (
-    <div className="flex w-full max-w-md flex-col gap-4 [--radius:1rem]">
+    <div className="flex w-full max-w-md flex-col gap-4">
       <Item variant="outline">
         <ItemMedia variant="icon">
           <Spinner />

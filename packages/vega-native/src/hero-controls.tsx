@@ -12,7 +12,7 @@ import {
   type HeroControlsProps,
   stepPage,
 } from "@jackkkonggg/vega-ui/carousel"
-import { Animated, AppState, Easing, View } from "react-native"
+import { Animated, AppState, Easing, Pressable, View } from "react-native"
 
 import { Action } from "./action"
 import { useDirection } from "./direction"
@@ -48,7 +48,8 @@ export function HeroControls(props: HeroControlsProps) {
   const extra = width ? Math.min(extension, width / 3) : extension
   const diameter = width ? Math.min(dot, (width - extra) / count / 2) : dot
   function choose(next: number) {
-    if (visible[next - 1] !== active) onSelect(visible[next - 1])
+    const index = visible[next - 1]
+    if (index !== undefined && index !== active) onSelect(index)
   }
   return (
     <View
@@ -61,7 +62,7 @@ export function HeroControls(props: HeroControlsProps) {
         marginStart: "auto",
       }}
     >
-      <View
+      <Pressable
         accessible
         focusable
         accessibilityRole="adjustable"
@@ -70,7 +71,7 @@ export function HeroControls(props: HeroControlsProps) {
           min: 1,
           max: count,
           now: page,
-          text: slides[visible[page - 1]].title,
+          text: slides[visible[page - 1]!]!.title,
         }}
         accessibilityActions={[{ name: "increment" }, { name: "decrement" }]}
         onAccessibilityAction={({ nativeEvent }) => {
@@ -96,13 +97,12 @@ export function HeroControls(props: HeroControlsProps) {
           flexShrink: 1,
         }}
         onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
-        onStartShouldSetResponder={() => true}
-        onResponderGrant={() => {
+        onPressIn={() => {
           recordPointer()
           setTracking(true)
         }}
-        onResponderTerminate={() => setTracking(false)}
-        onResponderRelease={({ nativeEvent: { locationX, locationY } }) => {
+        onPressOut={() => setTracking(false)}
+        onPress={({ nativeEvent: { locationX, locationY } }) => {
           setTracking(false)
           if (
             !width ||
@@ -121,7 +121,7 @@ export function HeroControls(props: HeroControlsProps) {
       >
         {visible.map((index) => (
           <HeroMark
-            key={slides[index].key}
+            key={slides[index]!.key}
             active={index === active}
             rtl={direction === "rtl"}
             diameter={diameter}
@@ -139,7 +139,7 @@ export function HeroControls(props: HeroControlsProps) {
             )}
           </HeroMark>
         ))}
-      </View>
+      </Pressable>
       <HeroToggle
         playing={playing}
         label={toggleLabel}

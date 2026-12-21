@@ -1,6 +1,6 @@
 import { useState } from "react"
 import { Table, Text, usePalette } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Linking, View } from "react-native"
 
 import { CodeLine } from "./article-code"

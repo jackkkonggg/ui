@@ -82,13 +82,14 @@ export function CardOverview() {
                 className="text-[10px]"
               />
               <ChartTooltip
+                isAnimationActive={false}
                 cursor={false}
                 content={<ChartTooltipContent hideLabel />}
               />
               <Bar
+                isAnimationActive={false}
                 dataKey="amount"
                 fill="var(--color-amount)"
-                radius={[3, 3, 0, 0]}
               />
             </BarChart>
           </ChartContainer>

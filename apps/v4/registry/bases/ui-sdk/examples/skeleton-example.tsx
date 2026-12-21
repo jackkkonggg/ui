@@ -3,7 +3,7 @@ import {
   ExampleWrapper,
 } from "@/registry/bases/ui-sdk/components/example"
 import { Card, CardContent, CardHeader } from "@/registry/bases/ui-sdk/ui/card"
-import { Skeleton } from "@/registry/bases/ui-sdk/ui/skeleton"
+import { Skeleton, TextLineSkeleton } from "@/registry/bases/ui-sdk/ui/skeleton"
 
 export default function SkeletonExample() {
   return (
@@ -21,10 +21,10 @@ function SkeletonAvatar() {
   return (
     <Example title="Avatar">
       <div className="flex w-full items-center gap-4">
-        <Skeleton className="size-10 shrink-0 rounded-full" />
+        <Skeleton className="size-10 shrink-0" />
         <div className="grid gap-2">
-          <Skeleton className="h-4 w-[150px]" />
-          <Skeleton className="h-4 w-[100px]" />
+          <TextLineSkeleton type="body" width="150px" />
+          <TextLineSkeleton type="metadata" width="100px" />
         </div>
       </div>
     </Example>
@@ -36,8 +36,8 @@ function SkeletonCard() {
     <Example title="Card">
       <Card className="w-full">
         <CardHeader>
-          <Skeleton className="h-4 w-2/3" />
-          <Skeleton className="h-4 w-1/2" />
+          <TextLineSkeleton type="card-title" width="66.67%" />
+          <TextLineSkeleton type="card-meta" width="50%" />
         </CardHeader>
         <CardContent>
           <Skeleton className="aspect-square w-full" />
@@ -51,9 +51,9 @@ function SkeletonText() {
   return (
     <Example title="Text">
       <div className="flex w-full flex-col gap-2">
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-full" />
-        <Skeleton className="h-4 w-3/4" />
+        <TextLineSkeleton type="body" width="100%" />
+        <TextLineSkeleton type="body" width="100%" />
+        <TextLineSkeleton type="body" width="75%" />
       </div>
     </Example>
   )

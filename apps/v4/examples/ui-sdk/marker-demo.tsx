@@ -23,7 +23,9 @@ export function MarkerDemo() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent className="text-muted-foreground">
+          Thinking...
+        </MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerContent>Conversation compacted</MarkerContent>

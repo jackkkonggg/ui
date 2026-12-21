@@ -1,6 +1,7 @@
 import React from "react"
 import { Circle, G, Line, Path, Polygon, Text } from "react-native-svg"
 
+import { nativeTextStyle } from "../foundations"
 import {
   arc,
   pointOnCircle,
@@ -8,7 +9,7 @@ import {
   shortLabel,
   type PlotProps,
 } from "./chart-model"
-import { GrowingArc, RadarSeries } from "./chart-motion"
+import { ArcMark, RadarSeries } from "./chart-motion"
 
 const turn = 2 * Math.PI
 const start = -Math.PI / 2
@@ -39,8 +40,7 @@ export function Polar(p: PlotProps) {
         textAnchor="middle"
         fill={ink}
         fontSize={kind === "radial" && variant !== "stacked" ? 36 : 30}
-        fontFamily="Onest"
-        fontWeight="700"
+        fontFamily={nativeTextStyle("metadata").fontFamily}
       >
         {String(value)}
       </Text>
@@ -142,8 +142,6 @@ export function Polar(p: PlotProps) {
           return (
             <RadarSeries
               key={s.key}
-              cx={cx}
-              cy={cy}
               points={points}
               color={color}
               fill={variant === "lines-only" ? "none" : color}
@@ -194,7 +192,7 @@ export function Polar(p: PlotProps) {
             const previous = a
             a = b
             return (
-              <GrowingArc
+              <ArcMark
                 key={k}
                 cx={cx}
                 cy={mid}
@@ -202,7 +200,6 @@ export function Polar(p: PlotProps) {
                 inner={Math.min(80, r * 0.8)}
                 from={b}
                 to={previous}
-                origin={previous}
                 fill={series[k].color ?? colors[k % colors.length]}
               />
             )
@@ -241,14 +238,13 @@ export function Polar(p: PlotProps) {
                 fill={grid}
                 fillOpacity={variant === "grid" ? 0.9 : 0.45}
               />
-              <GrowingArc
+              <ArcMark
                 cx={cx}
                 cy={mid}
                 outer={outer}
                 inner={inner}
                 from={from - turn * fillSweep}
                 to={from}
-                origin={from}
                 fill={single ? colors[1] : datumColor(i)}
                 opacity={selected < 0 || selected === i ? 1 : 0.72}
               />
@@ -322,15 +318,13 @@ export function Polar(p: PlotProps) {
               )
               return (
                 <G key={row.label}>
-                  <GrowingArc
+                  <ArcMark
                     cx={cx}
                     cy={cy}
                     outer={outer}
                     inner={inner}
                     from={b}
                     to={previous}
-                    origin={0}
-                    delay={400}
                     fill={datumColor(i)}
                     stroke={variant === "separator-none" ? "none" : surface}
                     strokeWidth={

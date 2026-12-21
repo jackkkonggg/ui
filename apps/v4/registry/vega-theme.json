@@ -1,6 +1,6 @@
 {
   "light": {
-    "radius": "6px",
+    "radius": "0px",
     "background": "oklch(0.985 0.002 285)",
     "foreground": "oklch(0.19 0.006 286)",
     "card": "white",
@@ -69,13 +69,13 @@
     "sidebar-ring": "var(--ring)"
   },
   "radii": {
-    "radius-xs": "4px",
-    "radius-sm": "4px",
-    "radius-md": "6px",
-    "radius-lg": "8px",
-    "radius-xl": "8px",
-    "radius-2xl": "8px",
-    "radius-3xl": "8px",
-    "radius-4xl": "8px"
+    "radius-xs": "max(0px, calc(var(--radius) - 2px))",
+    "radius-sm": "calc(var(--radius) * 2 / 3)",
+    "radius-md": "var(--radius)",
+    "radius-lg": "calc(var(--radius) * 4 / 3)",
+    "radius-xl": "calc(var(--radius) * 4 / 3)",
+    "radius-2xl": "calc(var(--radius) * 4 / 3)",
+    "radius-3xl": "calc(var(--radius) * 4 / 3)",
+    "radius-4xl": "calc(var(--radius) * 4 / 3)"
   }
 }

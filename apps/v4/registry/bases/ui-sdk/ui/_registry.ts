@@ -49,6 +49,11 @@ export const ui: RegistryItem[] = [
     type: "registry:ui",
   },
   {
+    name: "animated-size",
+    files: [{ path: "ui/animated-size.tsx", type: "registry:ui" }],
+    type: "registry:ui",
+  },
+  {
     name: "aspect-ratio",
     files: [
       {
@@ -110,6 +115,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "button",
+    registryDependencies: ["animated-size"],
     files: [
       {
         path: "ui/button.tsx",
@@ -573,6 +579,12 @@ export const ui: RegistryItem[] = [
     type: "registry:ui",
   },
   {
+    name: "reveal",
+    registryDependencies: ["skeleton"],
+    files: [{ path: "ui/reveal.tsx", type: "registry:ui" }],
+    type: "registry:ui",
+  },
+  {
     name: "scroll-area",
     files: [
       {
@@ -908,7 +920,7 @@ export const ui: RegistryItem[] = [
   },
   {
     name: "trace",
-    registryDependencies: ["collapsible"],
+    registryDependencies: ["collapsible", "morph-icon"],
     files: [
       {
         path: "ui/trace.tsx",

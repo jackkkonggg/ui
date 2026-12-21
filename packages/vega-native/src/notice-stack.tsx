@@ -266,7 +266,7 @@ function NoticeCard({
       : { x: 0, y: (top ? -1 : 1) * size.height * (sonner ? 1 : 1.5) }
   const duration = sonner ? sonnerMotion.duration : motion.release,
     easing = sonner ? sonnerMotion.easing : motion.spring
-  const fade = sonner ? sonnerMotion.duration : motion.snap
+  const fade = motion.snap
   const shift = useMotionValue(offset, duration, easing),
     shrink = useMotionValue(scale, duration, easing)
   const pileOpacity = useMotionValue(Number(visible), fade, Easing.linear)

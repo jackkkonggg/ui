@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   ArrowUDownLeftIcon,
-  CaretDownIcon,
   DownloadSimpleIcon,
   FileCodeIcon,
   TerminalIcon,
@@ -47,6 +46,7 @@ import {
   DialogTrigger,
 } from "@/registry/bases/ui-sdk/ui/dialog"
 import { Message, MessageContent } from "@/registry/bases/ui-sdk/ui/message"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Tabs,
   TabsContent,
@@ -560,7 +560,7 @@ function CodeBlockShowMore() {
             aria-controls={id}
             onClick={() => setExpanded(!expanded)}
           >
-            <CaretDownIcon className="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180" />
+            <MorphIcon name="chevron" active={expanded} />
             {expanded ? "Show less" : "Show more"}
           </Button>
         </CodeBlockFooter>
@@ -604,7 +604,7 @@ function CodeBlockShowMoreScroll() {
             aria-controls={id}
             onClick={() => setExpanded(!expanded)}
           >
-            <CaretDownIcon className="transition-transform in-aria-expanded:rotate-180 aria-expanded:rotate-180" />
+            <MorphIcon name="chevron" active={expanded} />
             {expanded ? "Show less" : "Show more"}
           </Button>
         </CodeBlockFooter>

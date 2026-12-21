@@ -91,7 +91,7 @@ function StatusBar() {
         <span
           key={state.label}
           data-on={state.on}
-          className="rounded-full border bg-background px-2 py-0.5 text-xs text-muted-foreground data-[on=true]:border-transparent data-[on=true]:bg-primary data-[on=true]:text-primary-foreground"
+          className="rounded-sm border bg-background px-2 py-0.5 text-xs text-muted-foreground data-[on=true]:border-transparent data-[on=true]:bg-primary data-[on=true]:text-primary-foreground"
         >
           {state.label}
         </span>

@@ -88,12 +88,6 @@
     animation: vega-progress-sweep 1.4s ease-in-out infinite;
   }
 
-  .vega-message-scroller-button {
-    transition: translate var(--vega-motion-release) var(--vega-motion-spring),
-      scale var(--vega-motion-release) var(--vega-motion-spring),
-      opacity var(--vega-motion-snap) linear;
-  }
-
   .vega-toast {
     transition: transform var(--vega-motion-release) var(--vega-motion-spring),
       opacity var(--vega-motion-snap) linear,

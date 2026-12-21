@@ -42,7 +42,7 @@ export default function InputGroupDropdown() {
           </DropdownMenu>
         </InputGroupAddon>
       </InputGroup>
-      <InputGroup className="[--radius:1rem]">
+      <InputGroup>
         <InputGroupInput placeholder="Enter search query" />
         <InputGroupAddon align="inline-end">
           <DropdownMenu>
@@ -53,7 +53,7 @@ export default function InputGroupDropdown() {
             >
               Search In... <ChevronDownIcon className="size-3" />
             </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" className="[--radius:0.95rem]">
+            <DropdownMenuContent align="end">
               <DropdownMenuItem>Documentation</DropdownMenuItem>
               <DropdownMenuItem>Blog Posts</DropdownMenuItem>
               <DropdownMenuItem>Changelog</DropdownMenuItem>

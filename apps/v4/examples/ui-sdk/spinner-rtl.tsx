@@ -42,10 +42,7 @@ export function SpinnerRtl() {
   const { dir, t } = useTranslation(translations, "ar")
 
   return (
-    <div
-      className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]"
-      dir={dir}
-    >
+    <div className="flex w-full max-w-xs flex-col gap-4" dir={dir}>
       <Item variant="muted" dir={dir}>
         <ItemMedia>
           <Spinner />

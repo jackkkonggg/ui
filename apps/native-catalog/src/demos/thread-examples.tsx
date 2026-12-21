@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import {
   Clipboard,
   Image,
@@ -224,7 +224,7 @@ function BubbleRow({
             borderColor: p.card,
             borderWidth: 2,
             backgroundColor: p.muted,
-            borderRadius: 18,
+            borderRadius: radii.sm,
             paddingHorizontal: special ? 0 : 6,
           }}
         >

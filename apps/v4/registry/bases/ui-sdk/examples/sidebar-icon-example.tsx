@@ -3,7 +3,6 @@
 import * as React from "react"
 import {
   BookOpenIcon,
-  CaretRightIcon,
   CaretUpDownIcon,
   ChartPieIcon,
   CropIcon,
@@ -41,6 +40,7 @@ import {
   ItemMedia,
   ItemTitle,
 } from "@/registry/bases/ui-sdk/ui/item"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -248,9 +248,17 @@ export default function SidebarIconExample() {
                     <CollapsibleTrigger
                       render={<SidebarMenuButton tooltip={item.title} />}
                     >
-                      {item.icon}
-                      <span>{item.title}</span>
-                      <CaretRightIcon className="ml-auto transition-transform duration-100 group-data-open/collapsible:rotate-90" />
+                      {({ open }) => (
+                        <>
+                          {item.icon}
+                          <span>{item.title}</span>
+                          <MorphIcon
+                            name="chevron"
+                            active={open}
+                            className="ms-auto"
+                          />
+                        </>
+                      )}
                     </CollapsibleTrigger>
                     <CollapsibleContent>
                       <SidebarMenuSub>
@@ -346,7 +354,7 @@ export default function SidebarIconExample() {
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 border-b transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+        <header className="flex h-16 shrink-0 items-center gap-2 border-b duration-(--vega-motion-ui) ease-(--vega-motion-ease) group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 motion-safe:transition-[width,height]">
           <div className="flex items-center gap-2 px-4">
             <SidebarTrigger className="-ml-1" />
           </div>

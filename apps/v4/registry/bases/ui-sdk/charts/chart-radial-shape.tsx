@@ -63,7 +63,11 @@ export function ChartRadialShape() {
               className="first:fill-muted last:fill-background"
               polarRadius={[86, 74]}
             />
-            <RadialBar dataKey="visitors" background />
+            <RadialBar
+              isAnimationActive={false}
+              dataKey="visitors"
+              background
+            />
             <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
               <Label
                 content={({ viewBox }) => {

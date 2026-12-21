@@ -117,6 +117,16 @@
     "type": "registry:ui"
   },
   {
+    "name": "animated-size",
+    "dependencies": [
+      "cn@^0.2.2"
+    ],
+    "registryDependencies": [
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "aspect-ratio",
     "dependencies": [
       "cn@^0.2.2"
@@ -189,6 +199,7 @@
       "@ui-sdk/react@0.1.0-beta.24"
     ],
     "registryDependencies": [
+      "@vega/animated-size",
       "@vega/theme"
     ],
     "meta": {
@@ -697,6 +708,14 @@
     "type": "registry:ui"
   },
   {
+    "name": "reveal",
+    "registryDependencies": [
+      "@vega/skeleton",
+      "@vega/theme"
+    ],
+    "type": "registry:ui"
+  },
+  {
     "name": "scroll-area",
     "dependencies": [
       "cn@^0.2.2",
@@ -1059,11 +1078,11 @@
   {
     "name": "trace",
     "dependencies": [
-      "cn@^0.2.2",
-      "@phosphor-icons/react@^2.1.10"
+      "cn@^0.2.2"
     ],
     "registryDependencies": [
       "@vega/collapsible",
+      "@vega/morph-icon",
       "@vega/theme"
     ],
     "meta": {
@@ -1455,7 +1474,8 @@
       "@vega/input",
       "@vega/tabs",
       "@vega/example",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "type": "registry:example"
   },
@@ -1830,7 +1850,8 @@
       "@vega/item",
       "@vega/sidebar",
       "@vega/example",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "type": "registry:example"
   },
@@ -1844,7 +1865,8 @@
       "@vega/collapsible",
       "@vega/sidebar",
       "@vega/example",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "type": "registry:example"
   },
@@ -2078,7 +2100,8 @@
       "@vega/example",
       "@vega/marker",
       "@vega/toast",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "type": "registry:example"
   },
@@ -2179,7 +2202,8 @@
       "@vega/tabs",
       "@vega/trace",
       "@vega/example",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "type": "registry:example"
   },
@@ -6144,7 +6168,9 @@
       "@vega/field",
       "@vega/input",
       "@vega/select",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/skeleton",
+      "@vega/reveal"
     ],
     "categories": [
       "settings"
@@ -6541,6 +6567,7 @@
       "@vega/label",
       "@vega/dropdown-menu",
       "@vega/theme",
+      "@vega/morph-icon",
       "@vega/collapsible"
     ],
     "categories": [
@@ -6644,7 +6671,8 @@
       "@vega/collapsible",
       "@vega/dropdown-menu",
       "@vega/avatar",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6666,7 +6694,8 @@
       "@vega/collapsible",
       "@vega/dropdown-menu",
       "@vega/avatar",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6713,7 +6742,8 @@
       "@vega/collapsible",
       "@vega/dropdown-menu",
       "@vega/theme",
-      "@vega/button"
+      "@vega/button",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6733,7 +6763,8 @@
       "@vega/breadcrumb",
       "@vega/separator",
       "@vega/collapsible",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6757,7 +6788,8 @@
       "@vega/calendar",
       "@vega/dropdown-menu",
       "@vega/avatar",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6817,7 +6849,8 @@
       "@vega/dropdown-menu",
       "@vega/calendar",
       "@vega/avatar",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6841,7 +6874,8 @@
       "@vega/avatar",
       "@vega/button",
       "@vega/label",
-      "@vega/theme"
+      "@vega/theme",
+      "@vega/morph-icon"
     ],
     "categories": [
       "sidebar",
@@ -6935,6 +6969,7 @@
     "registryDependencies": [
       "@vega/theme",
       "@vega/sidebar",
+      "@vega/morph-icon",
       "@vega/collapsible"
     ],
     "type": "registry:internal"
@@ -6984,12 +7019,10 @@
   },
   {
     "name": "sidebar-menu-collapsible",
-    "dependencies": [
-      "@phosphor-icons/react@^2.1.10"
-    ],
     "registryDependencies": [
       "@vega/theme",
       "@vega/sidebar",
+      "@vega/morph-icon",
       "@vega/collapsible"
     ],
     "type": "registry:internal"
@@ -7936,14 +7969,14 @@
     ],
     "cssVars": {
       "theme": {
-        "radius-xs": "4px",
-        "radius-sm": "4px",
-        "radius-md": "6px",
-        "radius-lg": "8px",
-        "radius-xl": "8px",
-        "radius-2xl": "8px",
-        "radius-3xl": "8px",
-        "radius-4xl": "8px",
+        "radius-xs": "max(0px, calc(var(--radius) - 2px))",
+        "radius-sm": "calc(var(--radius) * 2 / 3)",
+        "radius-md": "var(--radius)",
+        "radius-lg": "calc(var(--radius) * 4 / 3)",
+        "radius-xl": "calc(var(--radius) * 4 / 3)",
+        "radius-2xl": "calc(var(--radius) * 4 / 3)",
+        "radius-3xl": "calc(var(--radius) * 4 / 3)",
+        "radius-4xl": "calc(var(--radius) * 4 / 3)",
         "color-background": "var(--background)",
         "color-foreground": "var(--foreground)",
         "color-card": "var(--card)",
@@ -7980,7 +8013,7 @@
         "font-mono": "\"IBM Plex Mono\", ui-monospace, monospace"
       },
       "light": {
-        "radius": "6px",
+        "radius": "0px",
         "background": "oklch(0.985 0.002 285)",
         "foreground": "oklch(0.19 0.006 286)",
         "card": "white",
@@ -8057,6 +8090,15 @@
       "@import \"tw-animate-css\"": {},
       "@import \"shadcn/tailwind.css\"": {},
       "@layer base": {
+        "[data-vega-radius=\"sharp\"]": {
+          "--radius": "0px"
+        },
+        "[data-vega-radius=\"subtle\"]": {
+          "--radius": "3px"
+        },
+        "[data-vega-radius=\"rounded\"]": {
+          "--radius": "6px"
+        },
         "*": {
           "@apply border-border outline-ring/50": {}
         },
@@ -8326,10 +8368,10 @@
         },
         ".vega-press": {
           "--vega-press-response": "var(--vega-motion-release)",
-          "transition": "color var(--vega-motion-snap) var(--vega-motion-ease),\n    background-color var(--vega-motion-snap) var(--vega-motion-ease),\n    border-color var(--vega-motion-snap) var(--vega-motion-ease),\n    opacity var(--vega-motion-snap) linear,\n    scale var(--vega-press-response) var(--vega-motion-spring),\n    filter 0s linear var(--vega-motion-ui)"
+          "transition": "color var(--vega-motion-snap) var(--vega-motion-ease),\n    background-color var(--vega-motion-snap) var(--vega-motion-ease),\n    border-color var(--vega-motion-snap) var(--vega-motion-ease),\n    opacity var(--vega-motion-snap) linear,\n    scale var(--vega-press-response) var(--vega-motion-spring),\n    filter 0s linear var(--vega-motion-ui),\n    padding-inline var(--vega-motion-ui) var(--vega-motion-ease)"
         },
         ".vega-press[data-pending]": {
-          "transition-delay": "0s, 0s, 0s, 0s, 0s, var(--vega-motion-snap)"
+          "transition-delay": "0s, 0s, 0s, 0s, 0s, var(--vega-motion-snap), 0s"
         },
         ".vega-action-text,\n.vega-choice-mark": {
           "transition": "opacity var(--vega-motion-snap) linear"
@@ -8338,10 +8380,10 @@
           "opacity": "0"
         },
         ".vega-switch-thumb": {
-          "margin-inline": "0"
+          "margin-inline": "1px"
         },
         ".vega-switch-thumb[data-checked]": {
-          "translate": "calc((100% - 2px) * var(--vega-motion-inline-sign, 1)) 0"
+          "translate": "calc(100% * var(--vega-motion-inline-sign, 1)) 0"
         },
         ".vega-tab-fill,\n.vega-tab-line": {
           "position": "absolute",
@@ -8404,7 +8446,18 @@
           "width": "2px"
         },
         "@media (prefers-reduced-motion: no-preference)": {
-          ".vega-press:is(button, [role=\"button\"]):active:not(:focus-visible, [role=\"link\"], [role=\"tab\"], [role=\"menuitem\"], [data-poster], :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], [aria-haspopup], [aria-expanded], .vega-text-action, .vega-navigation, [data-slot=\"split-button\"] *, [data-slot=\"button-group\"] *, [data-slot=\"toggle-group\"] *)": {
+          "[data-animated-size]": {
+            "transition": "width var(--vega-motion-ui) var(--vega-motion-ease),\n      height var(--vega-motion-ui) var(--vega-motion-ease)"
+          },
+          ".vega-progress-button::after": {
+            "transition": "width var(--vega-motion-snap) linear"
+          },
+          "@media (hover: hover) and (pointer: fine)": {
+            ".vega-press:hover:not(:active, :focus-visible, :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], .vega-text-action, .vega-navigation, .vega-joined, [aria-haspopup], [data-slot=\"button-group\"] *, [data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]) *)": {
+              "scale": "1.02"
+            }
+          },
+          ".vega-press:active:not(:focus-visible, :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], .vega-navigation, .vega-joined, [aria-haspopup], [data-slot=\"button-group\"] *, [data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]) *)": {
             "scale": "0.98",
             "--vega-press-response": "var(--vega-motion-press)"
           },
@@ -8424,14 +8477,14 @@
             "--vega-motion-gentle": "0ms",
             "--vega-motion-ambient": "0ms"
           },
-          ".vega-action-text,\n  .vega-choice-mark,\n  .vega-switch-thumb,\n  .vega-tab-fill,\n  .vega-tab-line": {
+          "[data-animated-size],\n  .vega-progress-button::after,\n  [data-slot=\"selection-indicator\"],\n  .vega-action-text,\n  .vega-choice-mark,\n  .vega-switch-thumb,\n  .vega-tab-fill,\n  .vega-tab-line": {
             "transition": "none"
           },
           ".vega-otp-caret": {
             "animation": "none"
           }
         },
-        ":is(.vega-press, .vega-tint):focus-visible,\n:focus-visible :is(.vega-action-text, .vega-choice-mark, .vega-switch-thumb),\n[role=\"tablist\"]:has(:focus-visible) :is(.vega-tab-fill, .vega-tab-line, [role=\"tab\"])": {
+        ":is(.vega-press, .vega-tint):focus-visible,\n:focus-visible :is([data-animated-size], .vega-action-text, .vega-choice-mark, .vega-switch-thumb),\n[role=\"tablist\"]:has(:focus-visible) :is(.vega-tab-fill, .vega-tab-line, [role=\"tab\"])": {
           "transition": "none"
         }
       },
@@ -8442,7 +8495,7 @@
         ":is(\n  [data-vega-motion=\"backdrop\"],\n  [data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"]),\n  [data-vega-motion=\"dialog\"]:not([data-presentation=\"sheet\"]),\n  [data-vega-motion=\"sheet\"]:not([data-presentation=\"sheet\"]),\n  [data-vega-motion=\"navigation-viewport\"]\n):is([data-starting-style], [data-closed]),\n[data-vega-motion=\"navigation-panel\"][data-motion]:is([data-starting-style], [data-ending-style])": {
           "opacity": "0"
         },
-        ":is([data-vega-motion=\"popup\"], [data-vega-motion=\"navigation-panel\"]):not([data-presentation=\"sheet\"])[data-ending-style]": {
+        "[data-vega-motion][data-ending-style]:not([data-presentation=\"sheet\"], [data-vega-motion=\"backdrop\"])": {
           "pointer-events": "none"
         },
         "[data-vega-motion=\"accordion\"]": {
@@ -8469,12 +8522,25 @@
           }
         },
         "@media (prefers-reduced-motion: no-preference)": {
-          "[data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"])": {
+          "[data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"], [data-align-trigger=\"true\"], [data-vega-frequency=\"hint\"])": {
             "transform-origin": "var(--transform-origin, center)",
-            "transition": "opacity var(--vega-motion-snap) linear,\n      scale var(--vega-motion-snap) var(--vega-motion-ease)"
+            "transition": "opacity var(--vega-motion-ui) linear,\n      scale var(--vega-motion-ui) var(--vega-motion-ease),\n      translate var(--vega-motion-ui) var(--vega-motion-ease)"
           },
-          "[data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"], [data-align-trigger=\"true\"], [data-vega-frequency=\"hint\"], [data-vega-frequency=\"frequent\"], .vega-option-panel):is([data-starting-style], [data-closed])": {
-            "scale": "0.96"
+          "[data-vega-motion=\"popup\"]:not([data-presentation=\"sheet\"], [data-align-trigger=\"true\"], [data-vega-frequency=\"hint\"]):is([data-starting-style], [data-closed])": {
+            "scale": "0.96",
+            "translate": "var(--vega-popup-from, 0 -6px)"
+          },
+          "[data-vega-motion=\"popup\"][data-side=\"top\"]": {
+            "--vega-popup-from": "0 6px"
+          },
+          "[data-vega-motion=\"popup\"][data-side=\"left\"]": {
+            "--vega-popup-from": "6px 0"
+          },
+          "[data-vega-motion=\"popup\"][data-side=\"right\"]": {
+            "--vega-popup-from": "-6px 0"
+          },
+          "[data-vega-motion=\"popup\"][data-ending-style]:not([data-presentation=\"sheet\"])": {
+            "transition-duration": "var(--vega-motion-snap)"
           },
           "[data-vega-motion=\"dialog\"]:not([data-presentation=\"sheet\"])": {
             "transition": "opacity var(--vega-motion-snap) linear,\n      scale var(--vega-motion-ui) var(--vega-motion-ease)"
@@ -8546,7 +8612,7 @@
             "transition": "margin var(--vega-motion-ui) var(--vega-motion-ease), opacity var(--vega-motion-snap) linear"
           }
         },
-        "[data-vega-motion=\"popup\"]:is(.vega-option-panel, [data-vega-frequency=\"frequent\"]):not([data-presentation=\"sheet\"], [data-ending-style]),\n[data-vega-motion=\"popup\"][data-vega-frequency=\"hint\"][data-ending-style],\n[data-vega-motion=\"popup\"][data-instant],\n[data-vega-motion][data-modality=\"keyboard\"],\n:root [data-vega-motion].vega-instant:not([data-presentation=\"sheet\"]),\n:root:has(:focus-visible:not(input, textarea, [contenteditable])) :is([data-vega-motion=\"popup\"]:not([data-vega-frequency]), [data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"]):not([data-presentation=\"sheet\"]),\n:root:has(:focus-visible:not(input, textarea, [contenteditable])) [data-vega-motion]:not([data-presentation=\"sheet\"])[data-ending-style]": {
+        "[data-vega-motion=\"popup\"][data-vega-frequency=\"hint\"][data-ending-style],\n[data-vega-motion=\"popup\"][data-instant],\n[data-vega-motion][data-modality=\"keyboard\"],\n:root [data-vega-motion].vega-instant:not([data-presentation=\"sheet\"]),\n:root:has(:focus-visible:not(input, textarea, [contenteditable])) :is([data-vega-motion=\"popup\"]:not([data-vega-frequency]), [data-vega-motion=\"accordion\"], [data-vega-motion=\"collapsible\"]):not([data-presentation=\"sheet\"]),\n:root:has(:focus-visible:not(input, textarea, [contenteditable])) [data-vega-motion]:not([data-presentation=\"sheet\"])[data-ending-style]": {
           "transition": "none"
         }
       },
@@ -8608,9 +8674,6 @@
             "margin-inline-end": "auto",
             "background": "var(--primary)",
             "animation": "vega-progress-sweep 1.4s ease-in-out infinite"
-          },
-          ".vega-message-scroller-button": {
-            "transition": "translate var(--vega-motion-release) var(--vega-motion-spring),\n      scale var(--vega-motion-release) var(--vega-motion-spring),\n      opacity var(--vega-motion-snap) linear"
           },
           ".vega-toast": {
             "transition": "transform var(--vega-motion-release) var(--vega-motion-spring),\n      opacity var(--vega-motion-snap) linear,\n      height var(--vega-motion-snap) var(--vega-motion-ease)"

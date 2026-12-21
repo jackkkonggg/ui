@@ -319,7 +319,7 @@ describe("buildPartialRegistryBase", () => {
 
     expect(result.config?.tailwind?.baseColor).toBe("neutral")
     expect(result.registryDependencies).toEqual(["@vega/font-figtree"])
-    expect(result.cssVars?.light?.radius).toBe("6px")
+    expect(result.cssVars?.light?.radius).toBe("0px")
     expect(result.cssVars?.light).toBeDefined()
     expect(result.cssVars?.theme?.["--font-heading"]).toBe("var(--font-sans)")
   })

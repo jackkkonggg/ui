@@ -15,11 +15,12 @@ import { Animated, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import { useControllableState } from "./controllable"
-import { JoinedButtonGroup, joinedStyle } from "./controls"
+import { controlHeight, JoinedButtonGroup, joinedStyle } from "./controls"
 import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { invalidBorder, invalidOutline, scaleAlpha } from "./focus"
 import { usePalette } from "./foundations"
+import { JoinedEdge, useJoinedEdges } from "./joined-edge"
 import { pressKeyFilter } from "./keys"
 import { MorphIcon } from "./morph-icon"
 import { motion, useMotionValue } from "./motion"
@@ -178,8 +179,9 @@ function Check({
           <Animated.View
             style={{
               transform: [{ translateX: travel }],
-              width: small ? 12 : 16,
-              height: small ? 12 : 16,
+              marginStart: 1,
+              width: small ? 10 : 14,
+              height: small ? 10 : 14,
               borderRadius: 8,
               backgroundColor: tint.interpolate({
                 inputRange: [0, 1],
@@ -232,7 +234,8 @@ export function Toggle({
       pressFeedback
       framed={variant === "outline"}
       style={{
-        minHeight: size === "sm" ? 32 : size === "lg" ? 44 : 38,
+        minHeight: controlHeight(size === "sm" ? 32 : size === "lg" ? 44 : 38),
+        minWidth: controlHeight(24),
         paddingHorizontal: size === "sm" ? 12 : size === "lg" ? 20 : 14,
         justifyContent: "center",
         borderRadius: radii.md,
@@ -260,6 +263,7 @@ export function ButtonGroup({
   style?: ViewStyle
   orientation?: Orientation
 }) {
+  const edge = useJoinedEdges()
   const items = React.Children.toArray(children)
   const vertical = style?.flexDirection
     ? style.flexDirection === "column"
@@ -278,9 +282,15 @@ export function ButtonGroup({
       {items.map((item, index) => (
         <JoinedButtonGroup.Provider
           key={React.isValidElement(item) ? item.key : index}
-          value={joinedStyle(index, items.length, vertical)}
+          value={
+            items.length > 1
+              ? joinedStyle(index, items.length, vertical)
+              : undefined
+          }
         >
-          {item}
+          <JoinedEdge.Provider value={edge(index, vertical)}>
+            {item}
+          </JoinedEdge.Provider>
         </JoinedButtonGroup.Provider>
       ))}
     </View>
@@ -296,7 +306,7 @@ export function SplitButton({
   trigger?: React.ReactNode
 }) {
   return (
-    <ButtonGroup style={{ alignItems: "center", flexShrink: 0 }}>
+    <ButtonGroup style={{ flexShrink: 0 }}>
       {children}
       {trigger}
     </ButtonGroup>

@@ -273,15 +273,13 @@ const Bar = React.memo<{
   <div
     data-highlighted={isHighlighted}
     className={cn(
-      "max-w-[12px] min-w-[8px] flex-1 transition-all duration-150",
-      "rounded-full",
+      "max-w-[12px] min-w-[8px] flex-1 duration-(--vega-motion-snap) ease-linear motion-safe:transition-[height,background-color]",
+      "rounded-sm",
       "bg-border data-[highlighted=true]:bg-chart-3",
-      state === "speaking" && "bg-chart-3",
-      state === "thinking" && isHighlighted && "animate-pulse"
+      state === "speaking" && "bg-chart-3"
     )}
     style={{
       height: `${heightPct}%`,
-      animationDuration: state === "thinking" ? "300ms" : undefined,
     }}
   />
 ))

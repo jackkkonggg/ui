@@ -5,6 +5,7 @@ import Svg from "react-native-svg"
 import { macCursor, macFocusOutline, vegaFocusProps } from "../focus"
 import { Text, usePalette } from "../foundations"
 import { keyboardProps } from "../keys"
+import { useControlRadii } from "../radius"
 import { Cartesian } from "./cartesian"
 import { ChartHover } from "./chart-hover"
 import {
@@ -42,6 +43,7 @@ export function Chart({
   testID,
 }: ChartProps) {
   const palette = usePalette()
+  const radii = useControlRadii()
   const [width, setWidth] = useState(0)
   const [internal, setInternal] = useState(-1)
   const [focused, setFocused] = useState(false)
@@ -90,7 +92,7 @@ export function Chart({
     grid: palette.border,
     showGrid,
     showXAxis,
-    barRadius,
+    barRadius: barRadius ?? radii.sm,
     valueMax,
   }
   const polar = kind === "pie" || kind === "radial" || kind === "radar"
@@ -171,7 +173,7 @@ export function Chart({
           }}
           style={[
             macCursor("pointer"),
-            { height, borderRadius: 4 },
+            { height, borderRadius: radii.sm },
             macFocusOutline(focused, palette.ring),
           ]}
         >
@@ -219,7 +221,7 @@ export function Chart({
                     width: 8,
                     height: 8,
                     backgroundColor: item.color,
-                    borderRadius: 2,
+                    borderRadius: radii.sm,
                   }}
                 />
               )}
@@ -251,10 +253,10 @@ export function Chart({
               maxWidth: Math.min(168, Math.max(72, width - 8)),
               paddingHorizontal: 10,
               paddingVertical: 6,
-              borderRadius: 6,
+              borderRadius: radii.md,
               borderWidth: 1,
               borderColor: palette.border,
-              backgroundColor: palette.background,
+              backgroundColor: palette.popover,
               gap: 3,
             }}
           >
@@ -289,19 +291,26 @@ export function Chart({
                         width: variant === "indicator-line" ? 2 : 8,
                         height: variant === "indicator-line" ? 12 : 8,
                         backgroundColor: s.color ?? colors[i % colors.length],
-                        borderRadius: 1,
+                        borderRadius: radii.sm,
                       }}
                     />
                   ))}
                 <Text type="caption">
-                  {s.label} {(row.values[s.key] ?? 0).toLocaleString()}
+                  {s.label}{" "}
+                  <Text type="metadata">
+                    {(row.values[s.key] ?? 0).toLocaleString()}
+                  </Text>
                   {["advanced", "formatter"].includes(variant) ? " kcal" : ""}
                 </Text>
               </View>
             ))}
             {variant === "advanced" && (
               <Text type="label-strong">
-                Total {total(row, series).toLocaleString()} kcal
+                Total{" "}
+                <Text type="metadata">
+                  {total(row, series).toLocaleString()}
+                </Text>{" "}
+                kcal
               </Text>
             )}
           </MovingTooltip>

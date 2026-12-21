@@ -1,16 +1,13 @@
 "use client"
 
-import {
-  CaretRightIcon,
-  DotsThreeOutlineIcon,
-  PlusIcon,
-} from "@phosphor-icons/react/ssr"
+import { DotsThreeOutlineIcon, PlusIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   SidebarGroup,
   SidebarGroupContent,
@@ -48,14 +45,22 @@ export function NavWorkspaces({
                   <span>{workspace.emoji}</span>
                   <span>{workspace.name}</span>
                 </SidebarMenuButton>
-                <SidebarMenuAction
-                  aria-label={`Toggle pages in ${workspace.name}`}
-                  render={<CollapsibleTrigger />}
-                  className="left-2 bg-sidebar-accent text-sidebar-accent-foreground data-open:rotate-90"
-                  showOnHover
+                <CollapsibleTrigger
+                  render={
+                    <SidebarMenuAction
+                      aria-label={`Toggle pages in ${workspace.name}`}
+
+                      className="left-2 bg-sidebar-accent text-sidebar-accent-foreground"
+                      showOnHover
+                    />
+                  }
                 >
-                  <CaretRightIcon />
-                </SidebarMenuAction>
+                  {({ open }) => (
+                    <>
+                      <MorphIcon name="chevron" active={open} />
+                    </>
+                  )}
+                </CollapsibleTrigger>
                 <SidebarMenuAction
                   aria-label={`Add page to ${workspace.name}`}
                   showOnHover

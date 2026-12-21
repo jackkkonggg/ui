@@ -1,6 +1,6 @@
 import React from "react"
 import { colors } from "@jackkkonggg/vega-tokens"
-import { Animated, View } from "react-native"
+import { Animated, Easing, View } from "react-native"
 
 import { Action } from "./action"
 import { Icon, Text, textHeightRounding, usePalette } from "./foundations"
@@ -33,7 +33,7 @@ export function QuestionnaireChoice({
   // Preserve the two CSS line boxes when Fabric rounds each label up.
   const rounding = textHeightRounding(choiceLineHeight)
   const dark = p === colors.dark
-  const selection = useMotionValue(Number(checked), motion.snap)
+  const selection = useMotionValue(Number(checked), motion.snap, Easing.linear)
   return (
     <Action
       framed

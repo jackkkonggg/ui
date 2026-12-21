@@ -239,7 +239,8 @@ function QuestionnaireDialog() {
                 Answer three questions to shape the next prototype.
               </DialogDescription>
               <QuestionnaireProgress
-                className="font-semibold tracking-widest text-foreground uppercase"
+                data-vega-type="tag"
+                className="font-semibold tracking-widest text-foreground"
                 render={(props, state) => (
                   <span {...props}>
                     Question {state.current} of {state.total}

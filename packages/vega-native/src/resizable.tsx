@@ -196,6 +196,7 @@ export function ResizableHandle({
   const id = useId()
   useCollectionItem(group.handles.registry, id, id)
   const handle = group.handles.items.indexOf(id)
+  const radii = useControlRadii()
   const p = usePalette()
   const direction = useDirection()
   const [focused, setFocused] = useState(false)
@@ -305,7 +306,7 @@ export function ResizableHandle({
           style={{
             width: vertical ? 24 : 4,
             height: vertical ? 4 : 24,
-            borderRadius: 2,
+            borderRadius: radii.sm,
             backgroundColor: color,
           }}
         />

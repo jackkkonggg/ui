@@ -51,13 +51,18 @@ export function ChartRadarDots() {
           className="mx-auto aspect-square max-w-[250px]"
         >
           <RadarChart data={chartData}>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            <ChartTooltip
+              isAnimationActive={false}
+              cursor={false}
+              content={<ChartTooltipContent />}
+            />
             <PolarAngleAxis
               dataKey="month"
               tickFormatter={(month: string) => month.slice(0, 3)}
             />
             <PolarGrid />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.6}

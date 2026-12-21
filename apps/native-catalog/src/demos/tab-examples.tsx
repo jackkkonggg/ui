@@ -7,7 +7,7 @@ import {
   Text,
   usePalette,
 } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
 import { Anchor } from "../article-index"

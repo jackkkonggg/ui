@@ -3,7 +3,7 @@ import { Spinner } from "@/styles/ui-sdk-vega/ui/spinner"
 
 export function SpinnerBadge() {
   return (
-    <div className="flex items-center gap-4 [--radius:1.2rem]">
+    <div className="flex items-center gap-4">
       <Badge>
         <Spinner data-icon="inline-start" />
         Syncing

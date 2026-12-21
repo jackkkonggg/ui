@@ -33,7 +33,7 @@ export default function ItemAvatar() {
           <Button
             size="icon-sm"
             variant="outline"
-            className="rounded-full"
+
             aria-label="Invite"
           >
             <Plus />

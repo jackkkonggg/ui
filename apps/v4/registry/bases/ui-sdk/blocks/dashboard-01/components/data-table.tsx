@@ -735,10 +735,12 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                     hide
                   />
                   <ChartTooltip
+                    isAnimationActive={false}
                     cursor={false}
                     content={<ChartTooltipContent indicator="dot" />}
                   />
                   <Area
+                    isAnimationActive={false}
                     dataKey="mobile"
                     type="natural"
                     fill="var(--color-mobile)"
@@ -747,6 +749,7 @@ function TableCellViewer({ item }: { item: z.infer<typeof schema> }) {
                     stackId="a"
                   />
                   <Area
+                    isAnimationActive={false}
                     dataKey="desktop"
                     type="natural"
                     fill="var(--color-desktop)"

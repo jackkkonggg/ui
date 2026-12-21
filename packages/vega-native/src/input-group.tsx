@@ -19,7 +19,7 @@ import {
   type ViewStyle,
 } from "react-native"
 
-import { Button, type ButtonProps } from "./controls"
+import { controlHeight, Button, type ButtonProps } from "./controls"
 import { useFieldControl } from "./field"
 import { macCursor, macFocusOutline, vegaFocusProps } from "./focus"
 import {
@@ -93,7 +93,7 @@ export function InputGroup({
             gap: block ? 4 : 0,
             paddingHorizontal: 12,
             paddingVertical: block ? 8 : 0,
-            minHeight: 38,
+            minHeight: controlHeight(38),
             justifyContent: "center",
             borderWidth: 1,
             borderColor: tint.interpolate({
@@ -272,5 +272,7 @@ export function InputGroupButton({
   size = "xs",
   ...props
 }: ButtonProps) {
-  return <Button variant={variant} size={size} {...props} />
+  return (
+    <Button variant={variant} size={size} pressFeedback={false} {...props} />
+  )
 }

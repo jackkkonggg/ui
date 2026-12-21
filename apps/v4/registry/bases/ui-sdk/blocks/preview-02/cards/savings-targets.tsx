@@ -59,7 +59,10 @@ export function SavingsTargets() {
           <ItemGroup className="gap-3">
             <Item variant="muted">
               <ItemContent className="gap-3">
-                <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                <ItemDescription
+                  data-vega-type="tag"
+                  className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground"
+                >
                   Retirement
                 </ItemDescription>
                 <span className="text-3xl font-semibold tabular-nums">
@@ -78,7 +81,10 @@ export function SavingsTargets() {
             </Item>
             <Item variant="muted">
               <ItemContent className="gap-3">
-                <ItemDescription className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground uppercase">
+                <ItemDescription
+                  data-vega-type="tag"
+                  className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground"
+                >
                   Real Estate
                 </ItemDescription>
                 <span className="text-3xl font-semibold tabular-nums">

@@ -49,7 +49,7 @@ function SelectTrigger({
     <SelectPrimitive.SelectTrigger
       data-size={size}
       className={cn(
-        "vega-tint cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "vega-tint cn-select-trigger flex w-fit items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 *:data-[slot=select-value]:line-clamp-1 *:data-[slot=select-value]:flex *:data-[slot=select-value]:items-center pointer-coarse:min-h-11 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}
@@ -87,7 +87,7 @@ function SelectContent({
       alignItemWithTrigger={alignItemWithTrigger}
       data-align-trigger={alignItemWithTrigger}
       className={cn(
-        "vega-option-panel cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto transition-none data-[align-trigger=true]:animate-none",
+        "vega-option-panel cn-select-content cn-menu-target cn-menu-translucent relative max-h-(--available-height) w-(--anchor-width) origin-(--transform-origin) overflow-x-hidden overflow-y-auto data-[align-trigger=true]:animate-none",
         className
       )}
       {...props}
@@ -117,7 +117,7 @@ function SelectItem({
   return (
     <SelectPrimitive.SelectItem
       className={cn(
-        "cn-select-item relative flex w-full items-center outline-hidden select-none data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-select-item relative flex w-full items-center border-s-2 border-transparent outline-hidden select-none aria-selected:border-foreground aria-selected:bg-foreground/6 data-highlighted:not-aria-selected:bg-foreground/4 data-disabled:pointer-events-none data-disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         className
       )}
       {...props}

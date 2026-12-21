@@ -269,7 +269,6 @@ export function Distribution() {
           width: 40,
           height: 40,
           backgroundColor: p.muted,
-          borderRadius: 6,
           justifyContent: "center",
           alignItems: "center",
         }}

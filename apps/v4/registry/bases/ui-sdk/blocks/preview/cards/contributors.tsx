@@ -39,7 +39,13 @@ export function Contributors() {
     <Card className="max-w-sm">
       <CardHeader>
         <CardTitle>
-          Contributors <Badge variant="secondary">312</Badge>
+          Contributors{" "}
+          <Badge
+            className="rounded-full font-mono tabular-nums"
+            variant="secondary"
+          >
+            312
+          </Badge>
         </CardTitle>
       </CardHeader>
       <CardContent>

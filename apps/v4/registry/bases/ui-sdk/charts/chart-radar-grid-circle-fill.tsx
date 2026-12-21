@@ -51,7 +51,11 @@ export function ChartRadarGridCircleFill() {
           className="mx-auto aspect-square max-w-[250px]"
         >
           <RadarChart data={chartData}>
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            <ChartTooltip
+              isAnimationActive={false}
+              cursor={false}
+              content={<ChartTooltipContent />}
+            />
             <PolarGrid
               className="fill-(--color-desktop) opacity-20"
               gridType="circle"
@@ -61,6 +65,7 @@ export function ChartRadarGridCircleFill() {
               tickFormatter={(month: string) => month.slice(0, 3)}
             />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.5}

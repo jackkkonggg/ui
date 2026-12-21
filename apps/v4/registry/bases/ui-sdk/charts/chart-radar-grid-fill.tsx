@@ -52,6 +52,7 @@ export function ChartRadarGridFill() {
         >
           <RadarChart data={chartData}>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
@@ -61,6 +62,7 @@ export function ChartRadarGridFill() {
               tickFormatter={(month: string) => month.slice(0, 3)}
             />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.5}

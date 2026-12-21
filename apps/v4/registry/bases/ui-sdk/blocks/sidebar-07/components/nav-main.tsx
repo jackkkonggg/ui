@@ -1,12 +1,11 @@
 "use client"
 
-import { CaretRightIcon } from "@phosphor-icons/react/ssr"
-
 import {
   Collapsible,
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   SidebarGroup,
   SidebarGroupLabel,
@@ -46,9 +45,13 @@ export function NavMain({
             <CollapsibleTrigger
               render={<SidebarMenuButton tooltip={item.title} />}
             >
-              {item.icon}
-              <span>{item.title}</span>
-              <CaretRightIcon className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
+              {({ open }) => (
+                <>
+                  {item.icon}
+                  <span>{item.title}</span>
+                  <MorphIcon name="chevron" active={open} className="ms-auto" />
+                </>
+              )}
             </CollapsibleTrigger>
             <CollapsibleContent>
               <SidebarMenuSub>

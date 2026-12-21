@@ -227,7 +227,7 @@ function ReasoningLine({ text, running }: { text: string; running: boolean }) {
         <TraceLine status={running ? "running" : undefined}>
           <TraceIcon>
             {running ? (
-              <LoaderCircleIcon className="animate-spin" />
+              <LoaderCircleIcon className="motion-safe:animate-spin" />
             ) : (
               <CircleCheckIcon />
             )}

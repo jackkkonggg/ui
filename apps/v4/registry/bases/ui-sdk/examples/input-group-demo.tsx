@@ -44,11 +44,7 @@ export default function InputGroupDemo() {
         </InputGroupAddon>
         <InputGroupAddon align="inline-end">
           <Tooltip>
-            <TooltipTrigger
-              render={
-                <InputGroupButton className="rounded-full" size="icon-xs" />
-              }
-            >
+            <TooltipTrigger render={<InputGroupButton size="icon-xs" />}>
               <IconInfoCircle />
             </TooltipTrigger>
             <TooltipContent>This is content in a tooltip.</TooltipContent>
@@ -60,7 +56,7 @@ export default function InputGroupDemo() {
         <InputGroupAddon align="block-end">
           <InputGroupButton
             variant="outline"
-            className="rounded-full"
+
             size="icon-xs"
           >
             <IconPlus />
@@ -69,11 +65,7 @@ export default function InputGroupDemo() {
             <DropdownMenuTrigger render={<InputGroupButton variant="ghost" />}>
               Auto
             </DropdownMenuTrigger>
-            <DropdownMenuContent
-              side="top"
-              align="start"
-              className="[--radius:0.95rem]"
-            >
+            <DropdownMenuContent side="top" align="start">
               <DropdownMenuItem>Auto</DropdownMenuItem>
               <DropdownMenuItem>Agent</DropdownMenuItem>
               <DropdownMenuItem>Manual</DropdownMenuItem>
@@ -83,7 +75,7 @@ export default function InputGroupDemo() {
           <Separator orientation="vertical" className="h-4!" />
           <InputGroupButton
             variant="default"
-            className="rounded-full"
+
             size="icon-xs"
             disabled
           >

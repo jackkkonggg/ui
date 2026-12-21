@@ -1,4 +1,4 @@
-import { CaretDownIcon as ChevronDownIcon } from "@phosphor-icons/react/dist/ssr"
+"use client"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Card, CardContent } from "@/styles/ui-sdk-vega/ui/card"
@@ -7,6 +7,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/styles/ui-sdk-vega/ui/collapsible"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui/morph-icon"
 
 export function CollapsibleBasic() {
   return (
@@ -16,8 +17,12 @@ export function CollapsibleBasic() {
           <CollapsibleTrigger
             render={<Button variant="ghost" className="w-full" />}
           >
-            Product details
-            <ChevronDownIcon className="ml-auto group-data-panel-open/button:rotate-180" />
+            {({ open }) => (
+              <>
+                Product details
+                <MorphIcon name="chevron" active={open} className="ms-auto" />
+              </>
+            )}
           </CollapsibleTrigger>
           <CollapsibleContent className="flex flex-col items-start gap-2 p-2.5 pt-0 text-sm">
             <div>

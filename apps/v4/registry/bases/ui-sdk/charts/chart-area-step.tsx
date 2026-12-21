@@ -68,10 +68,12 @@ export function ChartAreaStep() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="step"
               fill="var(--color-desktop)"

@@ -375,6 +375,7 @@ function CalendarGrid({
               {firstPanel ? (
                 <Button
                   size="icon-sm"
+                  pressFeedback={false}
                   variant="ghost"
                   aria-label="Previous month"
                   disabled={!!min && monthIndex(first) <= monthIndex(min)}
@@ -458,6 +459,7 @@ function CalendarGrid({
               {lastPanel ? (
                 <Button
                   size="icon-sm"
+                  pressFeedback={false}
                   variant="ghost"
                   aria-label="Next month"
                   disabled={

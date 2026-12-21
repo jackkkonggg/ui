@@ -36,11 +36,12 @@
     border-color var(--vega-motion-snap) var(--vega-motion-ease),
     opacity var(--vega-motion-snap) linear,
     scale var(--vega-press-response) var(--vega-motion-spring),
-    filter 0s linear var(--vega-motion-ui);
+    filter 0s linear var(--vega-motion-ui),
+    padding-inline var(--vega-motion-ui) var(--vega-motion-ease);
 }
 
 .vega-press[data-pending] {
-  transition-delay: 0s, 0s, 0s, 0s, 0s, var(--vega-motion-snap);
+  transition-delay: 0s, 0s, 0s, 0s, 0s, var(--vega-motion-snap), 0s;
 }
 
 .vega-action-text,
@@ -54,11 +55,11 @@
 
 /* ui-sdk's default auto margin and an animated translate would move the thumb twice. */
 .vega-switch-thumb {
-  margin-inline: 0;
+  margin-inline: 1px;
 }
 
 .vega-switch-thumb[data-checked] {
-  translate: calc((100% - 2px) * var(--vega-motion-inline-sign, 1)) 0;
+  translate: calc(100% * var(--vega-motion-inline-sign, 1)) 0;
 }
 
 .vega-tab-fill,
@@ -139,8 +140,22 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  /* Joined edges and anchored popup triggers stay in place. */
-  .vega-press:is(button, [role="button"]):active:not(:focus-visible, [role="link"], [role="tab"], [role="menuitem"], [data-poster], :disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [data-pending], [aria-haspopup], [aria-expanded], .vega-text-action, .vega-navigation, [data-slot="split-button"] *, [data-slot="button-group"] *, [data-slot="toggle-group"] *) {
+  [data-animated-size] {
+    transition: width var(--vega-motion-ui) var(--vega-motion-ease),
+      height var(--vega-motion-ui) var(--vega-motion-ease);
+  }
+
+  .vega-progress-button::after {
+    transition: width var(--vega-motion-snap) linear;
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .vega-press:hover:not(:active, :focus-visible, :disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [data-pending], .vega-text-action, .vega-navigation, .vega-joined, [aria-haspopup], [data-slot="button-group"] *, [data-slot="split-button"]:has(> [data-slot="split-button-trigger"]) *) {
+      scale: 1.02;
+    }
+  }
+
+  .vega-press:active:not(:focus-visible, :disabled, [aria-disabled="true"], [data-disabled], [data-readonly], [data-pending], .vega-navigation, .vega-joined, [aria-haspopup], [data-slot="button-group"] *, [data-slot="split-button"]:has(> [data-slot="split-button-trigger"]) *) {
     scale: 0.98;
     --vega-press-response: var(--vega-motion-press);
   }
@@ -165,6 +180,9 @@
     --vega-motion-ambient: 0ms;
   }
 
+  [data-animated-size],
+  .vega-progress-button::after,
+  [data-slot="selection-indicator"],
   .vega-action-text,
   .vega-choice-mark,
   .vega-switch-thumb,
@@ -179,7 +197,7 @@
 }
 
 :is(.vega-press, .vega-tint):focus-visible,
-:focus-visible :is(.vega-action-text, .vega-choice-mark, .vega-switch-thumb),
+:focus-visible :is([data-animated-size], .vega-action-text, .vega-choice-mark, .vega-switch-thumb),
 [role="tablist"]:has(:focus-visible) :is(.vega-tab-fill, .vega-tab-line, [role="tab"]) {
   transition: none;
 }

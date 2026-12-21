@@ -1,4 +1,17 @@
-export { Button, Input, type ButtonProps, type InputProps } from "./controls"
+export {
+  ActionGroup,
+  AnimatedContent,
+  AnimatedSize,
+  type AnimatedSizeProps,
+} from "./animated-size"
+export { SelectionIndicator } from "./selection-indicator"
+export {
+  Button,
+  ProgressButton,
+  Input,
+  type ButtonProps,
+  type InputProps,
+} from "./controls"
 export {
   Field,
   FieldContent,
@@ -97,4 +110,8 @@ export {
   type MorphIconProps,
 } from "./morph-icon"
 export { HeroControls, type HeroControlsProps } from "./hero-controls"
-export { PosterFrame } from "./poster-frame"
+export { PosterArtwork, PosterFrame, posterClearance } from "./poster-frame"
+export { RailPager, railPagingProps } from "./rail"
+export { Pending, Reveal, TextLineSkeleton } from "./reveal"
+
+export { popupMotion } from "./motion"

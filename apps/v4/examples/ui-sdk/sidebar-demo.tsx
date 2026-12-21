@@ -7,7 +7,6 @@ import {
   BellIcon as Bell,
   BookOpenIcon as BookOpen,
   RobotIcon as Bot,
-  CaretRightIcon as ChevronRight,
   CaretUpDownIcon as ChevronsUpDown,
   CommandIcon as Command,
   CreditCardIcon as CreditCard,
@@ -46,6 +45,7 @@ import {
   DropdownMenuShortcut,
   DropdownMenuTrigger,
 } from "@/styles/ui-sdk-vega/ui/dropdown-menu"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -304,9 +304,17 @@ function NavMain({
               <CollapsibleTrigger
                 render={<SidebarMenuButton tooltip={item.title} />}
               >
-                {item.icon && <item.icon />}
-                <span>{item.title}</span>
-                <ChevronRight className="ml-auto transition-transform duration-200 group-data-open/collapsible:rotate-90" />
+                {({ open }) => (
+                  <>
+                    {item.icon && <item.icon />}
+                    <span>{item.title}</span>
+                    <MorphIcon
+                      name="chevron"
+                      active={open}
+                      className="ms-auto"
+                    />
+                  </>
+                )}
               </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarMenuSub>
@@ -494,7 +502,7 @@ export default function AppSidebar({
         <SidebarRail />
       </Sidebar>
       <SidebarInset>
-        <header className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12">
+        <header className="flex h-16 shrink-0 items-center gap-2 duration-(--vega-motion-ui) ease-(--vega-motion-ease) group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 motion-safe:transition-[width,height]">
           <div className="flex items-center gap-2 px-4">
             <SidebarTrigger className="-ml-1" />
           </div>

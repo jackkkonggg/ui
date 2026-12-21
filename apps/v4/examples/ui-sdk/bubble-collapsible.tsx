@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { CaretDownIcon as ChevronDownIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { Bubble, BubbleContent } from "@/styles/ui-sdk-vega/ui/bubble"
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
@@ -9,6 +8,7 @@ import {
   Collapsible,
   CollapsibleTrigger,
 } from "@/styles/ui-sdk-vega/ui/collapsible"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui/morph-icon"
 
 const text = `The accessibility review found two focus states that were visually too subtle in dark mode.
 
@@ -45,10 +45,7 @@ export function BubbleCollapsible() {
                 }
               >
                 {open ? "Show less" : "Show more"}
-                <ChevronDownIcon
-                  data-icon="inline-end"
-                  className="group-data-panel-open/button:rotate-180"
-                />
+                <MorphIcon name="chevron" active={open} />
               </CollapsibleTrigger>
             ) : null}
           </Collapsible>

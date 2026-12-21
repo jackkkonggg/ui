@@ -1,6 +1,6 @@
 import React, { useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Image, ScrollView, useWindowDimensions, View } from "react-native"
 
 import { useArticleTop } from "../example-viewport"
@@ -166,12 +166,7 @@ function AvatarItems() {
           <V.ItemDescription>Last seen 5 months ago</V.ItemDescription>
         </V.ItemContent>
         <V.ItemActions>
-          <V.Button
-            aria-label="Invite"
-            size="icon-sm"
-            variant="outline"
-            style={{ borderRadius: 20 }}
-          >
+          <V.Button aria-label="Invite" size="icon-sm" variant="outline">
             <V.Icon name="plus" />
           </V.Button>
         </V.ItemActions>
@@ -245,7 +240,6 @@ function PeopleItems() {
               aria-label={"Add " + person.name}
               variant="ghost"
               size="icon"
-              style={{ borderRadius: 20 }}
             >
               <V.Icon name="plus" />
             </V.Button>

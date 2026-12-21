@@ -65,18 +65,19 @@ export function ChartTooltipLabelCustom() {
               }}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="running"
               stackId="a"
               fill="var(--color-running)"
-              radius={[0, 0, 4, 4]}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="swimming"
               stackId="a"
               fill="var(--color-swimming)"
-              radius={[4, 4, 0, 0]}
             />
             <ChartTooltip
+              isAnimationActive={false}
               content={
                 <ChartTooltipContent labelKey="activities" indicator="line" />
               }

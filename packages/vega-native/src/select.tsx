@@ -38,7 +38,7 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { Button } from "./controls"
+import { controlHeight, Button } from "./controls"
 import { useFieldControl } from "./field"
 import {
   focusControl,
@@ -57,6 +57,7 @@ import { ChoiceMark } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
 import { Overlay } from "./overlay"
 import { useControlRadii } from "./radius"
+import { SelectionIndicator } from "./selection-indicator"
 
 /** Printable keys the trigger and list claim for typeahead on macOS. */
 const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
@@ -211,7 +212,6 @@ export function SelectTrigger({
   }
   return (
     <Pressable
-      hitSlop={Platform.OS === "ios" ? 3 : undefined}
       {...vegaFocusProps}
       ref={select.trigger}
       onLayout={(e) => select.setTriggerHeight(e.nativeEvent.layout.height)}
@@ -262,7 +262,7 @@ export function SelectTrigger({
         { borderRadius: radii.md },
         macCursor(inactive ? "default" : "pointer"),
         compact && {
-          minHeight: Platform.OS === "macos" ? 26 : 38,
+          minHeight: controlHeight(26),
           paddingVertical: 1,
           paddingHorizontal: 6,
           gap: 2,
@@ -519,16 +519,18 @@ export function SelectItem({
         macCursor(disabled ? "default" : "pointer"),
         {
           opacity: disabled ? 0.5 : 1,
-          backgroundColor:
-            !disabled &&
-            (pressed ||
-              list.hovered === value ||
-              (Platform.OS === "macos" && list.active === value))
+          backgroundColor: checked
+            ? palette.foreground + "0f"
+            : !disabled &&
+                (pressed ||
+                  list.hovered === value ||
+                  (Platform.OS === "macos" && list.active === value))
               ? palette.accent
               : palette.popover,
         },
       ]}
     >
+      <SelectionIndicator selected={checked} />
       <Text type="body-sm" accessible={false} style={styles.grow}>
         {children ?? text}
       </Text>
@@ -585,10 +587,10 @@ const styles = StyleSheet.create({
     paddingLeft: 16,
     paddingRight: 12,
     paddingVertical: 7,
-    minHeight: 38,
+    minHeight: controlHeight(38),
     borderWidth: 1,
   },
-  options: { padding: 4, gap: 4, flexShrink: 1 },
+  options: { flexShrink: 1 },
   list: { flexGrow: 0, flexShrink: 1 },
   title: { padding: 12 },
   option: {
@@ -596,9 +598,8 @@ const styles = StyleSheet.create({
     gap: 10,
     alignItems: "center",
     minHeight: Platform.OS === "macos" ? 32 : 44,
-    borderWidth: 1,
-    borderColor: "transparent",
+    paddingStart: 10,
+    paddingEnd: 8,
     paddingVertical: 6,
-    paddingHorizontal: 8,
   },
 })

@@ -200,6 +200,7 @@ export function ChartLineInteractive() {
               }}
             />
             <ChartTooltip
+              isAnimationActive={false}
               content={
                 <ChartTooltipContent
                   className="w-[150px]"
@@ -215,6 +216,7 @@ export function ChartLineInteractive() {
               }
             />
             <Line
+              isAnimationActive={false}
               dataKey={activeChart}
               type="monotone"
               stroke={`var(--color-${activeChart})`}

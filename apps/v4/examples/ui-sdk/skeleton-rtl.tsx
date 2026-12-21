@@ -6,7 +6,10 @@ import {
   useTranslation,
   type Translations,
 } from "@/components/language-selector"
-import { Skeleton } from "@/styles/ui-sdk-vega/ui-rtl/skeleton"
+import {
+  Skeleton,
+  TextLineSkeleton,
+} from "@/styles/ui-sdk-vega/ui-rtl/skeleton"
 
 const translations: Translations = {
   en: {
@@ -28,10 +31,10 @@ export function SkeletonRtl() {
 
   return (
     <div className="flex items-center gap-4" dir={dir}>
-      <Skeleton className="h-12 w-12 rounded-full" />
+      <Skeleton className="h-12 w-12" />
       <div className="space-y-2">
-        <Skeleton className="h-4 w-[250px]" />
-        <Skeleton className="h-4 w-[200px]" />
+        <TextLineSkeleton type="body" width="250px" />
+        <TextLineSkeleton type="metadata" width="200px" />
       </div>
     </div>
   )

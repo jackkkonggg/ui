@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { useWindowDimensions, View, type ViewStyle } from "react-native"
 import Svg, { Path } from "react-native-svg"
 
@@ -124,7 +124,6 @@ function TooltipSampleCard({ sample }: { sample: TooltipSample }) {
                   : {
                       width: nest ? 4 : 10,
                       height: nest ? undefined : 10,
-                      borderRadius: 2,
                       backgroundColor: color,
                     }
               }

@@ -69,10 +69,12 @@ export function ChartLineDotsCustom() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Line
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               stroke="var(--color-desktop)"

@@ -56,6 +56,7 @@ export function ChartRadarRadius() {
         >
           <RadarChart data={chartData}>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={
                 <ChartTooltipContent indicator="line" labelKey="month" />
@@ -63,11 +64,16 @@ export function ChartRadarRadius() {
             />
             <PolarGrid />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.6}
             />
-            <Radar dataKey="mobile" fill="var(--color-mobile)" />
+            <Radar
+              isAnimationActive={false}
+              dataKey="mobile"
+              fill="var(--color-mobile)"
+            />
             <PolarRadiusAxis
               angle={60}
               stroke="var(--foreground)"

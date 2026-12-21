@@ -72,6 +72,7 @@ export function ChartRadarIcons() {
             }}
           >
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
@@ -81,11 +82,16 @@ export function ChartRadarIcons() {
             />
             <PolarGrid />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.6}
             />
-            <Radar dataKey="mobile" fill="var(--color-mobile)" />
+            <Radar
+              isAnimationActive={false}
+              dataKey="mobile"
+              fill="var(--color-mobile)"
+            />
             <ChartLegend className="mt-8" content={<ChartLegendContent />} />
           </RadarChart>
         </ChartContainer>

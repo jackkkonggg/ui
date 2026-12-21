@@ -9,7 +9,7 @@ import { Button, buttonContent } from "./bases/ui-sdk/ui/button"
 import { SplitButton } from "./bases/ui-sdk/ui/button-group"
 
 it.each(["Play", "Resume"])(
-  "reserves every label on the server while showing just %s and one icon",
+  "renders only the current label %s and one icon on the server",
   (value) => {
     const host = document.createElement("div")
     const labelSet = {
@@ -25,13 +25,10 @@ it.each(["Play", "Resume"])(
     expect(host.textContent).toBe(value)
     expect(host.querySelectorAll("#play-icon")).toHaveLength(1)
     expect(host.querySelector("progress")?.value).toBe(0.5)
-    const alternatives = host.querySelectorAll("[data-label]")
-    expect(alternatives).toHaveLength(1)
-    expect(alternatives[0].getAttribute("data-label")).toBe(
-      value === "Play" ? "Resume" : "Play"
-    )
+    expect(host.querySelector("[data-label]")).toBeNull()
+    expect(host.querySelector("[data-action-label]")?.textContent).toBe(value)
     const placeholder = renderToStaticMarkup(buttonContent({ labelSet }))
-    expect(host.querySelector("[data-action-label]")?.outerHTML).toBe(
+    expect(host.querySelector("[data-action-fit]")?.outerHTML).toBe(
       placeholder
     )
   }

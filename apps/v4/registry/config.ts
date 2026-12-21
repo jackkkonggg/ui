@@ -1,4 +1,3 @@
-import { radius as defaultRadius } from "@jackkkonggg/vega-tokens"
 import {
   iconLibraries as upstreamIconLibraries,
   type IconLibrary,
@@ -22,7 +21,7 @@ export const VEGA_REGISTRIES = {
 }
 export const VEGA_BASE_ITEMS = ["@vega/theme", "@vega/utils", "@vega/button"]
 const SHADCN_VERSION = "latest"
-const DEFAULT_RADIUS_VALUE = `${defaultRadius}px`
+const DEFAULT_RADIUS_VALUE = vegaTheme.light.radius
 
 export { BASES, type Base }
 export { STYLES, type Style }

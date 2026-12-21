@@ -37,10 +37,12 @@ export function SavingsProgress() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
+              isAnimationActive={false}
               data={chartData}
               dataKey="value"
               nameKey="name"

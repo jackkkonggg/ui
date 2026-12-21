@@ -82,10 +82,12 @@ export function PieChartCard() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
+              isAnimationActive={false}
               data={pieChartData}
               dataKey="visitors"
               nameKey="browser"

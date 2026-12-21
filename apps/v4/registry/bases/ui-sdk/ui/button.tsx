@@ -3,6 +3,11 @@ import { Button as ButtonPrimitive } from "@ui-sdk/react/button"
 import { cva, type VariantProps } from "class-variance-authority"
 import { cn } from "cn"
 
+import {
+  AnimatedContent,
+  AnimatedSize,
+} from "@/registry/bases/ui-sdk/ui/animated-size"
+
 const buttonVariants = cva(
   "cn-button vega-press group/button inline-flex shrink-0 items-center justify-center whitespace-nowrap outline-none select-none disabled:pointer-events-none disabled:opacity-50 [&_svg]:pointer-events-none [&_svg]:shrink-0",
   {
@@ -37,88 +42,73 @@ type ButtonContentProps = Pick<VariantProps<typeof buttonVariants>, "size"> & {
   labelSet?:
     | {
         value: React.ReactNode
-        labels: readonly string[]
+        labels?: readonly string[]
         icon?: React.ReactNode
       }
     | {
         layout: "status"
         value: React.ReactNode
         icon: React.ReactNode
-        /** Supply null when the second line is temporarily empty to retain the wider slot. */
         detail?: React.ReactNode
       }
   children?: React.ReactNode
 }
 
-/** Buttons, styled links and placeholders reserve the same space before hydration. */
 function buttonContent({ labelSet, children, size }: ButtonContentProps) {
-  if (!labelSet) return children
-  // Progress text has no finite label set. The icon can grow into a meter
-  // and the text can wrap without moving a neighbouring action.
-  if ("layout" in labelSet) {
-    return (
-      <>
-        <span
-          data-action-label="status"
-          data-icon="inline-start"
-          className={cn(
-            "inline-flex shrink-0 items-center justify-center gap-[inherit]",
-            labelSet.detail === undefined ? "w-37" : "w-48"
-          )}
-        >
-          <span className="inline-grid size-7 shrink-0 place-items-center">
-            {labelSet.icon}
-          </span>
-          {labelSet.detail == null ? (
-            <span className="line-clamp-2 min-w-0 text-sm leading-4 text-balance whitespace-normal tabular-nums">
-              {labelSet.value}
-            </span>
-          ) : (
-            <span className="inline-grid min-w-0 justify-items-center text-xs leading-4 tabular-nums">
-              <span>{labelSet.value}</span>
-              <span className="font-medium opacity-75">{labelSet.detail}</span>
-            </span>
-          )}
-        </span>
-        {children}
-      </>
+  if (!labelSet) {
+    // Leave custom layouts and fixed icon buttons intact. Ordinary text and
+    // text with an optional glyph share the same interruptible fit as labelSet.
+    if (size?.startsWith("icon")) return children
+    const text = (child: React.ReactNode) =>
+      typeof child === "string" || typeof child === "number"
+    return text(children) ||
+      (Array.isArray(children) && children.some(text)) ? (
+      <AnimatedContent>{children}</AnimatedContent>
+    ) : (
+      children
     )
   }
-  const { value, labels, icon } = labelSet
-  const iconSize =
-    size === "xs" || size === "icon-xs"
+  const { value, icon } = labelSet
+  const status = "layout" in labelSet
+  const detail = status ? labelSet.detail : undefined
+  const iconSize = status
+    ? "size-7"
+    : size === "xs" || size === "icon-xs"
       ? "size-3"
       : "size-[var(--button-label-icon-size,1rem)]"
-  const choices = new Set(labels)
-  if (typeof value === "string") choices.add(value)
   return (
     <>
-      <span
-        data-action-label=""
+      <AnimatedContent
         data-icon={icon ? "inline-start" : undefined}
-        className="inline-flex items-center justify-center gap-[inherit]"
+        data-action-label={status ? "status" : ""}
+        contentClassName={
+          status ? (detail === undefined ? "max-w-37" : "max-w-48") : undefined
+        }
       >
         {icon && (
-          <span className={cn("inline-grid place-items-center", iconSize)}>
+          <span
+            className={cn("inline-grid shrink-0 place-items-center", iconSize)}
+          >
             {icon}
           </span>
         )}
-        <span className="inline-grid justify-items-center">
-          {typeof value !== "string" && (
-            <span className="col-start-1 row-start-1">{value}</span>
-          )}
-          {Array.from(choices, (label) => (
-            <span
-              key={label}
-              data-label={label === value ? undefined : label}
-              aria-hidden={label !== value || undefined}
-              className="vega-action-text col-start-1 row-start-1 aria-hidden:opacity-0 aria-hidden:after:content-[attr(data-label)]"
-            >
-              {label === value ? label : null}
-            </span>
-          ))}
-        </span>
-      </span>
+        {detail != null ? (
+          <span className="inline-grid min-w-0 justify-items-center text-xs leading-4 tabular-nums">
+            <span>{value}</span>
+            <span className="font-medium opacity-75">{detail}</span>
+          </span>
+        ) : (
+          <span
+            className={cn(
+              "vega-action-text",
+              status &&
+                "line-clamp-2 min-w-0 text-sm leading-4 text-balance whitespace-normal tabular-nums"
+            )}
+          >
+            {value}
+          </span>
+        )}
+      </AnimatedContent>
       {children}
     </>
   )
@@ -136,7 +126,12 @@ function Button({
   Pick<ButtonContentProps, "labelSet">) {
   return (
     <ButtonPrimitive
-      className={cn(buttonVariants({ variant, size, className }))}
+      data-button-variant={variant}
+      className={cn(
+        buttonVariants({ variant, size }),
+        "pointer-coarse:min-h-11 pointer-coarse:min-w-11",
+        className
+      )}
       {...props}
     >
       {typeof children === "function"
@@ -147,4 +142,37 @@ function Button({
   )
 }
 
-export { Button, buttonContent, buttonVariants }
+function ProgressButton({
+  progress,
+  className,
+  style,
+  ...props
+}: React.ComponentProps<typeof Button> & { progress: number }) {
+  const fraction = Number.isFinite(progress)
+    ? Math.min(1, Math.max(0, progress))
+    : 0
+  return (
+    <Button
+      {...props}
+      className={cn(
+        "vega-progress-button relative after:pointer-events-none after:absolute after:inset-s-0 after:bottom-0 after:h-0.5 after:w-(--vega-progress) after:bg-current",
+        className
+      )}
+      style={
+        {
+          ...style,
+          "--vega-progress": fraction * 100 + "%",
+        } as React.CSSProperties
+      }
+    />
+  )
+}
+
+export {
+  AnimatedContent,
+  AnimatedSize,
+  Button,
+  ProgressButton,
+  buttonContent,
+  buttonVariants,
+}

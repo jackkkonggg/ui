@@ -10,7 +10,7 @@ import { cn } from "cn"
 import { Button } from "@/registry/bases/ui-sdk/ui/button"
 
 const attachmentVariants = cva(
-  "cn-attachment group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap border bg-card text-card-foreground transition-colors has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
+  "cn-attachment group/attachment relative flex max-w-full min-w-0 shrink-0 flex-wrap border bg-card text-card-foreground vega-tint has-[>a,>button]:hover:bg-muted/50 data-[state=error]:border-destructive/30 data-[state=idle]:border-dashed",
   {
     variants: {
       size: {
@@ -103,7 +103,7 @@ function AttachmentTitle({
     <span
       data-slot="attachment-title"
       className={cn(
-        "cn-attachment-title block max-w-full min-w-0 truncate group-data-[state=processing]/attachment:shimmer group-data-[state=uploading]/attachment:shimmer",
+        "cn-attachment-title block max-w-full min-w-0 truncate group-data-[state=processing]/attachment:opacity-60 group-data-[state=uploading]/attachment:opacity-60",
         className
       )}
       {...props}

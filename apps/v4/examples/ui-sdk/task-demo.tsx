@@ -99,7 +99,7 @@ function getStepStatus(
 
 function StatusIcon({ status }: { status: Status }) {
   if (status === "running") {
-    return <LoaderCircleIcon className="animate-spin" />
+    return <LoaderCircleIcon className="motion-safe:animate-spin" />
   }
 
   return status === "error" ? <CircleAlertIcon /> : <CircleCheckIcon />

@@ -111,7 +111,6 @@ export function SidebarSettingsDialog({
                   key={i}
                   style={{
                     height: 120,
-                    borderRadius: 8,
                     backgroundColor: p.muted,
                   }}
                 />

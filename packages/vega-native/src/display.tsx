@@ -25,12 +25,8 @@ import {
   useForeground,
   usePalette,
 } from "./foundations"
-import {
-  motion,
-  useMotionLoop,
-  useMotionValue,
-  useReducedMotion,
-} from "./motion"
+import { useMotionLoop, useReducedMotion } from "./motion"
+import { ProgressFill } from "./progress-fill"
 import { useControlRadii } from "./radius"
 
 export { Panel as Card, Text as Typography }
@@ -234,7 +230,6 @@ export function Progress({
   const p = usePalette(),
     limit = Math.max(1, max),
     now = Math.max(0, Math.min(limit, value ?? 0))
-  const fill = useMotionValue(now / limit, motion.ui, motion.ease, false)
   return (
     <View
       accessible
@@ -260,16 +255,7 @@ export function Progress({
       {value == null ? (
         <IndeterminateFill color={p.primary} />
       ) : (
-        <Animated.View
-          style={{
-            width: fill.interpolate({
-              inputRange: [0, 1],
-              outputRange: ["0%", "100%"],
-            }),
-            height: "100%",
-            backgroundColor: p.primary,
-          }}
-        />
+        <ProgressFill progress={now / limit} color={p.primary} />
       )}
     </View>
   )
@@ -388,7 +374,7 @@ export function CountBadge({
     >
       <Text
         accessible={false}
-        type="label"
+        type="metadata"
         style={{ fontSize: 10, lineHeight: 14, fontVariant: ["tabular-nums"] }}
       >
         {children}

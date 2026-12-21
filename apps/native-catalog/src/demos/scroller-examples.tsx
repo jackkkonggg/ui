@@ -1,6 +1,6 @@
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Animated, Easing, useWindowDimensions, View } from "react-native"
 
 import { Glyph } from "../galleries/glyph"
@@ -204,7 +204,6 @@ function Outline({
               style={{
                 width: 16,
                 height: 2,
-                borderRadius: 1,
                 backgroundColor:
                   item.id === active
                     ? p.foreground
@@ -563,13 +562,8 @@ function TranscriptExample({ kind }: { kind: Kind }) {
     content: (
       <TranscriptRow
         item={item}
-        preset={animated ? preset : "slide-up"}
-        animate={
-          !!item.role &&
-          item.role === "user" &&
-          i >= t.initial &&
-          (anchors || streamingKinds.has(kind))
-        }
+        preset={preset}
+        animate={animated && item.role === "user" && i >= t.initial}
       />
     ),
   }))

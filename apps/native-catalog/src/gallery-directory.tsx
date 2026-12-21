@@ -270,7 +270,6 @@ export function GalleryDirectory({
                     style={{
                       borderColor: palette.border,
                       borderWidth: 1,
-                      borderRadius: 8,
                       padding: width >= 670 ? 28 : 12,
                     }}
                   >

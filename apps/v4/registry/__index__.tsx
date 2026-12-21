@@ -75,6 +75,23 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       },
       "type": "registry:ui"
     },
+    "animated-size": {
+      "name": "animated-size",
+      "dependencies": [
+        "cn@^0.2.2"
+      ],
+      "registryDependencies": [
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/ui/animated-size.tsx",
+          "type": "registry:ui",
+          "target": "@ui/animated-size.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
     "aspect-ratio": {
       "name": "aspect-ratio",
       "dependencies": [
@@ -176,6 +193,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@ui-sdk/react@0.1.0-beta.24"
       ],
       "registryDependencies": [
+        "@vega/animated-size",
         "@vega/theme"
       ],
       "files": [
@@ -893,6 +911,21 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       },
       "type": "registry:ui"
     },
+    "reveal": {
+      "name": "reveal",
+      "registryDependencies": [
+        "@vega/skeleton",
+        "@vega/theme"
+      ],
+      "files": [
+        {
+          "path": "styles/ui-sdk-vega/ui/reveal.tsx",
+          "type": "registry:ui",
+          "target": "@ui/reveal.tsx"
+        }
+      ],
+      "type": "registry:ui"
+    },
     "scroll-area": {
       "name": "scroll-area",
       "dependencies": [
@@ -1410,11 +1443,11 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     "trace": {
       "name": "trace",
       "dependencies": [
-        "cn@^0.2.2",
-        "@phosphor-icons/react@^2.1.10"
+        "cn@^0.2.2"
       ],
       "registryDependencies": [
         "@vega/collapsible",
+        "@vega/morph-icon",
         "@vega/theme"
       ],
       "files": [
@@ -1981,7 +2014,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/input",
         "@vega/tabs",
         "@vega/example",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -2531,7 +2565,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/item",
         "@vega/sidebar",
         "@vega/example",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -2552,7 +2587,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/collapsible",
         "@vega/sidebar",
         "@vega/example",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -2891,7 +2927,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/example",
         "@vega/marker",
         "@vega/toast",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -3027,7 +3064,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/tabs",
         "@vega/trace",
         "@vega/example",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -9236,7 +9274,9 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/field",
         "@vega/input",
         "@vega/select",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/skeleton",
+        "@vega/reveal"
       ],
       "files": [
         {
@@ -10230,6 +10270,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/label",
         "@vega/dropdown-menu",
         "@vega/theme",
+        "@vega/morph-icon",
         "@vega/collapsible"
       ],
       "files": [
@@ -10418,7 +10459,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/collapsible",
         "@vega/dropdown-menu",
         "@vega/avatar",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -10472,7 +10514,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/collapsible",
         "@vega/dropdown-menu",
         "@vega/avatar",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -10568,7 +10611,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/collapsible",
         "@vega/dropdown-menu",
         "@vega/theme",
-        "@vega/button"
+        "@vega/button",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -10630,7 +10674,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/breadcrumb",
         "@vega/separator",
         "@vega/collapsible",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -10666,7 +10711,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/calendar",
         "@vega/dropdown-menu",
         "@vega/avatar",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -10777,7 +10823,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/dropdown-menu",
         "@vega/calendar",
         "@vega/avatar",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -10858,7 +10905,8 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
         "@vega/avatar",
         "@vega/button",
         "@vega/label",
-        "@vega/theme"
+        "@vega/theme",
+        "@vega/morph-icon"
       ],
       "files": [
         {
@@ -11055,6 +11103,7 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
       "registryDependencies": [
         "@vega/theme",
         "@vega/sidebar",
+        "@vega/morph-icon",
         "@vega/collapsible"
       ],
       "files": [
@@ -11139,12 +11188,10 @@ export const Index: Record<string, Record<string, RegistryItem>> = {
     },
     "sidebar-menu-collapsible": {
       "name": "sidebar-menu-collapsible",
-      "dependencies": [
-        "@phosphor-icons/react@^2.1.10"
-      ],
       "registryDependencies": [
         "@vega/theme",
         "@vega/sidebar",
+        "@vega/morph-icon",
         "@vega/collapsible"
       ],
       "files": [

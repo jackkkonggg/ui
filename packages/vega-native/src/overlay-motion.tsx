@@ -9,7 +9,12 @@ import { sheetPhysics } from "@ui-sdk/core/drawer"
 import { projectDistance, rubberBand } from "@ui-sdk/core/gesture"
 import { Animated, Easing, PanResponder } from "react-native"
 
-import { motion, nativeMotionDriver, useReducedMotion } from "./motion"
+import {
+  motion,
+  nativeMotionDriver,
+  popupMotion,
+  useReducedMotion,
+} from "./motion"
 import { keyboardInput } from "./motion-input"
 
 type PresentationKind =
@@ -24,18 +29,19 @@ type PresentationKind =
   | "sonner"
 
 export const sonnerMotion = {
-  duration: 400,
-  easing: Easing.bezier(0.25, 0.1, 0.25, 1),
+  duration: motion.ui,
+  easing: motion.ease,
 }
 
 function presentation(kind: PresentationKind, opening: boolean) {
   switch (kind) {
-    case "frequent":
-      return { fade: opening ? 0 : motion.snap }
     case "hint":
       return { fade: motion.snap }
-    case "popup":
-      return { scale: 0.96, travel: motion.snap }
+    case "frequent":
+    case "popup": {
+      const duration = opening ? popupMotion.enter : popupMotion.exit
+      return { scale: popupMotion.scale, fade: duration, travel: duration }
+    }
     case "dialog":
     case "navigation":
       return {
@@ -53,8 +59,8 @@ function presentation(kind: PresentationKind, opening: boolean) {
       }
     case "sonner":
       return {
-        fade: sonnerMotion.duration,
-        travel: sonnerMotion.duration,
+        fade: motion.snap,
+        travel: opening ? sonnerMotion.duration : motion.snap,
         easing: sonnerMotion.easing,
       }
   }
@@ -112,7 +118,7 @@ export function usePresentation(
       if (!visible) finish()
       return
     }
-    if (reduce || keyboardInput() || fade === 0) {
+    if (reduce || keyboardInput()) {
       opacity.setValue(Number(visible))
       offset.setValue(0)
       measured.current = true

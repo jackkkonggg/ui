@@ -1,8 +1,6 @@
-import {
-  CaretRightIcon as ChevronRightIcon,
-  FileIcon,
-  FolderIcon,
-} from "@phosphor-icons/react/dist/ssr"
+"use client"
+
+import { FileIcon, FolderIcon } from "@phosphor-icons/react/dist/ssr"
 
 import { Button } from "@/styles/ui-sdk-vega/ui/button"
 import { Card, CardContent, CardHeader } from "@/styles/ui-sdk-vega/ui/card"
@@ -11,6 +9,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/styles/ui-sdk-vega/ui/collapsible"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui/morph-icon"
 import { Tabs, TabsList, TabsTrigger } from "@/styles/ui-sdk-vega/ui/tabs"
 
 type FileTreeItem = { name: string } | { name: string; items: FileTreeItem[] }
@@ -81,9 +80,13 @@ export function CollapsibleFileTree() {
               />
             }
           >
-            <ChevronRightIcon className="transition-transform group-aria-expanded/disclosure:rotate-90" />
-            <FolderIcon />
-            {fileItem.name}
+            {({ open }) => (
+              <>
+                <MorphIcon name="chevron" active={open} />
+                <FolderIcon />
+                {fileItem.name}
+              </>
+            )}
           </CollapsibleTrigger>
           <CollapsibleContent className="style-lyra:ml-4 mt-1 ml-5">
             <div className="flex flex-col gap-1">

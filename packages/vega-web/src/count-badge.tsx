@@ -15,7 +15,7 @@ export function CountBadge({
   return (
     <Badge
       className={cn(
-        "h-4 min-w-4 rounded-full border-0 px-1 py-0 leading-4 tabular-nums",
+        "h-4 min-w-4 rounded-full border-0 px-1 py-0 font-mono text-[10px] leading-4 tabular-nums",
         single && "w-4 px-0",
         className
       )}

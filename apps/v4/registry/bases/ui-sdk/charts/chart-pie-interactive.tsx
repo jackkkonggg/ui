@@ -156,10 +156,12 @@ export function ChartPieInteractive() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Pie
+              isAnimationActive={false}
               data={desktopData}
               dataKey="desktop"
               nameKey="month"

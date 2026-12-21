@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import {
-  CaretRightIcon,
   FileIcon,
   FolderIcon,
   MinusIcon,
@@ -28,6 +27,7 @@ import {
 } from "@/registry/bases/ui-sdk/ui/collapsible"
 import { Field, FieldGroup, FieldLabel } from "@/registry/bases/ui-sdk/ui/field"
 import { Input } from "@/registry/bases/ui-sdk/ui/input"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import { Tabs, TabsList, TabsTrigger } from "@/registry/bases/ui-sdk/ui/tabs"
 
 export default function CollapsibleExample() {
@@ -107,9 +107,13 @@ function CollapsibleFileTree() {
               />
             }
           >
-            <CaretRightIcon className="transition-transform group-aria-expanded/disclosure:rotate-90" />
-            <FolderIcon />
-            {fileItem.name}
+            {({ open }) => (
+              <>
+                <MorphIcon name="chevron" active={open} />
+                <FolderIcon />
+                {fileItem.name}
+              </>
+            )}
           </CollapsibleTrigger>
           <CollapsibleContent className="mt-1 ml-5">
             <div className="flex flex-col gap-1">

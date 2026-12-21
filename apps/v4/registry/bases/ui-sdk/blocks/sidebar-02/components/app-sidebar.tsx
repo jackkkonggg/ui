@@ -1,7 +1,6 @@
 "use client"
 
 import * as React from "react"
-import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 
 import { SearchForm } from "@/registry/bases/ui-sdk/blocks/sidebar-02/components/search-form"
 import { VersionSwitcher } from "@/registry/bases/ui-sdk/blocks/sidebar-02/components/version-switcher"
@@ -10,6 +9,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -184,13 +184,22 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
             className="group/collapsible"
           >
             <SidebarGroup>
-              <SidebarGroupLabel
-                className="group/label text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
-                render={<CollapsibleTrigger />}
+              <CollapsibleTrigger
+                render={
+                  <SidebarGroupLabel className="group/label text-sm text-sidebar-foreground hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
+                }
               >
-                {item.title}{" "}
-                <CaretRightIcon className="ml-auto transition-transform group-data-open/collapsible:rotate-90" />
-              </SidebarGroupLabel>
+                {({ open }) => (
+                  <>
+                    {item.title}{" "}
+                    <MorphIcon
+                      name="chevron"
+                      active={open}
+                      className="ms-auto"
+                    />
+                  </>
+                )}
+              </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarGroupContent>
                   <SidebarMenu>

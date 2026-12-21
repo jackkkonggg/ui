@@ -65,11 +65,7 @@ export function InputGroupWithTooltip({
             <InputGroupInput id="input-tooltip-20" />
             <InputGroupAddon align="inline-end">
               <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <InputGroupButton className="rounded-full" size="icon-xs" />
-                  }
-                >
+                <TooltipTrigger render={<InputGroupButton size="icon-xs" />}>
                   <InfoIcon />
                 </TooltipTrigger>
                 <TooltipContent>This is content in a tooltip.</TooltipContent>

@@ -6,7 +6,6 @@ import {
   BellIcon as Bell,
   BookOpenIcon as BookOpen,
   RobotIcon as Bot,
-  CaretRightIcon as ChevronRight,
   CaretUpDownIcon as ChevronsUpDown,
   CreditCardIcon as CreditCard,
   FolderIcon as Folder,
@@ -49,6 +48,7 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/styles/ui-sdk-vega/ui-rtl/dropdown-menu"
+import { MorphIcon } from "@/styles/ui-sdk-vega/ui-rtl/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -349,9 +349,17 @@ function SidebarContentInner({
                     <CollapsibleTrigger
                       render={<SidebarMenuButton tooltip={item.title} />}
                     >
-                      {item.icon && <item.icon />}
-                      <span>{item.title}</span>
-                      <ChevronRight className="ms-auto transition-transform duration-200 group-data-open/collapsible:rotate-90 rtl:rotate-180 rtl:group-data-open/collapsible:rotate-90" />
+                      {({ open }) => (
+                        <>
+                          {item.icon && <item.icon />}
+                          <span>{item.title}</span>
+                          <MorphIcon
+                            name="chevron"
+                            active={open}
+                            className="ms-auto"
+                          />
+                        </>
+                      )}
                     </CollapsibleTrigger>
                     <CollapsibleContent>
                       <SidebarMenuSub>
@@ -510,7 +518,7 @@ function SidebarContentInner({
       </Sidebar>
       <SidebarInset>
         <header
-          className="flex h-16 shrink-0 items-center gap-2 transition-[width,height] ease-linear group-has-data-[collapsible=icon]/sidebar-wrapper:h-12"
+          className="flex h-16 shrink-0 items-center gap-2 duration-(--vega-motion-ui) ease-(--vega-motion-ease) group-has-data-[collapsible=icon]/sidebar-wrapper:h-12 motion-safe:transition-[width,height]"
           dir={dir}
         >
           <div className="flex items-center gap-2 px-4">

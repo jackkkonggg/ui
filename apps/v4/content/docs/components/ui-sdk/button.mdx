@@ -119,18 +119,21 @@ Remember to add the `data-icon="inline-start"` or `data-icon="inline-end"` attri
 
 ## Changing labels
 
-A button must keep its width while its label changes or an action is pending.
-Give `labelSet` every possible label, including the pending and retry states.
-The button reserves the widest one before the browser hydrates. Put a leading
-icon in the set to keep it centred with the visible label. For a label that animates, pass the animated element as `value` and keep the plain text alternatives in `labels`.
+The button fits the current label and icon from the first render. Pass them
+together in `labelSet`. A change animates the width over 300 ms so nearby
+actions move with the button. Another change reverses from the displayed
+width. Keyboard activation and reduced motion settle immediately.
+
+Keep the control mounted during a pending action. A placeholder uses the
+current content’s dimensions. The optional legacy `labels` list has no effect
+on width. Use one mounted `MorphIcon` for related states.
 
 ```tsx
 <Button
   data-vega-type="label"
   labelSet={{
     value: following ? "Following" : "Follow",
-    labels: ["Follow", "Following"],
-    icon: following ? <CheckIcon /> : <PlusIcon />,
+    icon: <MorphIcon name="plus-check" active={following} />,
   }}
   onClick={() => setFollowing(!following)}
 />
@@ -188,4 +191,4 @@ The `Button` component is a wrapper around the `button` element that adds a vari
 | ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
 | `variant`  | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`                                                                            | `"default"` |
 | `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"`                                                                     | `"default"` |
-| `labelSet` | `{ value: React.ReactNode; labels: readonly string[]; icon?: React.ReactNode }` or `{ layout: "status"; value: React.ReactNode; icon: React.ReactNode }` | –           |
+| `labelSet` | `{ value: React.ReactNode; labels?: readonly string[]; icon?: React.ReactNode }` or `{ layout: "status"; value: React.ReactNode; icon: React.ReactNode }` | –           |

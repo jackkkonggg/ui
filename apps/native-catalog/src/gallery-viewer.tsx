@@ -264,7 +264,6 @@ export function BlockViewer({ page, open }: ViewerProps) {
   const frame = {
     borderColor: p.border,
     borderWidth: 1,
-    borderRadius: 12,
     overflow: "hidden",
     backgroundColor: p.background,
   } as const
@@ -340,7 +339,6 @@ export function BlockViewer({ page, open }: ViewerProps) {
                 gap: 4,
                 borderColor: p.border,
                 borderWidth: 1,
-                borderRadius: 6,
                 padding: 3,
               }}
             >

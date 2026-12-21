@@ -1,11 +1,7 @@
 "use client"
 
 import * as React from "react"
-import {
-  CaretDownIcon,
-  ThumbsDownIcon,
-  ThumbsUpIcon,
-} from "@phosphor-icons/react/ssr"
+import { ThumbsDownIcon, ThumbsUpIcon } from "@phosphor-icons/react/ssr"
 
 import {
   Example,
@@ -23,6 +19,7 @@ import {
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
 import { Marker, MarkerContent } from "@/registry/bases/ui-sdk/ui/marker"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import { toast } from "@/registry/bases/ui-sdk/ui/toast"
 
 export default function BubbleExample() {
@@ -186,10 +183,7 @@ function BubbleCollapsible() {
                   }
                 >
                   {open ? "Show less" : "Show more"}
-                  <CaretDownIcon
-                    data-icon="inline-end"
-                    className="group-data-panel-open/button:rotate-180"
-                  />
+                  <MorphIcon name="chevron" active={open} />
                 </CollapsibleTrigger>
               ) : null}
             </BubbleContent>

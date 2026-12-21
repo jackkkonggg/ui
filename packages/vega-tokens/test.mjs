@@ -14,6 +14,8 @@ import {
   motionDuration,
   radii,
   radius,
+  sharpRadii,
+  subtleRadii,
   textStyle,
   typography,
 } from "./index.js"
@@ -38,7 +40,7 @@ test("theme aliases and alpha resolve in each mode", async () => {
   assert.equal(colors.dark.border, "#ffffff17")
   assert.equal(colors.dark.input, "#ffffff24")
   assert.notEqual(colors.light.background, colors.dark.background)
-  assert.equal(`${radius}px`, item.cssVars.light.radius)
+  assert.equal(item.cssVars.light.radius, "0px")
 })
 
 test("installed corner sizes use the same three fixed steps as the portable tokens", async () => {
@@ -50,9 +52,21 @@ test("installed corner sizes use the same three fixed steps as the portable toke
   assert.deepEqual([radii.sm, radii.md, radii.lg], [4, 6, 8])
   assert.equal(radii.md, radius)
   assert.deepEqual([...new Set(Object.values(radii))], [4, 6, 8])
-  for (const [size, value] of Object.entries(radii)) {
-    assert.equal(item.cssVars.theme[`radius-${size}`], `${value}px`)
+  for (const [preset, scale] of Object.entries({
+    sharp: sharpRadii,
+    subtle: subtleRadii,
+    rounded: radii,
+  })) {
+    const vars = item.css["@layer base"][`[data-vega-radius="${preset}"]`]
+    assert.equal(vars["--radius"], `${scale.md}px`)
+    for (const size of Object.keys(scale))
+      assert.match(item.cssVars.theme[`radius-${size}`], /var\(--radius\)/)
   }
+  assert.deepEqual([...new Set(Object.values(sharpRadii))], [0])
+  assert.deepEqual(
+    [subtleRadii.xs, subtleRadii.sm, subtleRadii.md, subtleRadii.lg],
+    [1, 2, 3, 4]
+  )
 })
 
 test("portable motion curves and durations match the installed component theme", async () => {

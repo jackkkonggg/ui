@@ -35,7 +35,7 @@ export type HeroControlsProps = {
   skipped?: ReadonlySet<string>
   /** Original zero-based slide index, including skipped slides. */
   active: number
-  /** The user's autoplay preference, shared with the playback menu. */
+  /** The user's autoplay preference, independent of temporary holds such as an open menu. */
   playing: boolean
   /** Temporarily stop the clock while the hero is hidden, occupied or loading. */
   running: boolean

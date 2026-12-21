@@ -24,7 +24,7 @@ import {
 
 import { focusControl, macCursor } from "./focus"
 import { usePalette } from "./foundations"
-import { motion, useMotionValue } from "./motion"
+import { motion, popupMotion, useMotionValue } from "./motion"
 import { recordPointer, recordKey } from "./motion-input"
 import { NoticeStack, type Notice, type NoticePosition } from "./notice-stack"
 import { OverlayBackground } from "./overlay-background"
@@ -621,6 +621,12 @@ function LayerPanel({
   const slide = drawer
     ? Animated.add(drag, Animated.multiply(offset, sign))
     : Animated.multiply(offset, 24 * sign)
+  const fromAnchor = Animated.multiply(
+    offset,
+    popupSide === "top" || popupSide === "left"
+      ? popupMotion.travel
+      : -popupMotion.travel
+  )
   const transform =
     drawer || placement === "sheet"
       ? [
@@ -628,6 +634,13 @@ function LayerPanel({
           { scale: depthScale },
         ]
       : [
+          ...((kind === "popup" || kind === "frequent") && popupSide
+            ? [
+                popupHorizontal
+                  ? { translateX: fromAnchor }
+                  : { translateY: fromAnchor },
+              ]
+            : []),
           {
             scale: offset.interpolate({
               inputRange: [0, 1],

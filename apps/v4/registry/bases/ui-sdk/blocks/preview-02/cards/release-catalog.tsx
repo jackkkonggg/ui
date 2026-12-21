@@ -86,14 +86,20 @@ export function ReleaseCatalog() {
               </ItemMedia>
               <ItemContent>
                 <ItemTitle>{holding.name}</ItemTitle>
-                <ItemDescription className="text-xs tracking-wider uppercase">
+                <ItemDescription
+                  data-vega-type="tag"
+                  className="text-xs tracking-wider"
+                >
                   {holding.shares} Shares · {holding.added}
                 </ItemDescription>
               </ItemContent>
               <div className="flex shrink-0 items-center gap-6">
                 <Badge variant="outline">{holding.type}</Badge>
                 <div className="flex flex-col items-end gap-0.5">
-                  <span className="text-xs tracking-wider text-muted-foreground uppercase">
+                  <span
+                    data-vega-type="tag"
+                    className="text-xs tracking-wider text-muted-foreground"
+                  >
                     Value
                   </span>
                   <span className="font-medium tabular-nums">

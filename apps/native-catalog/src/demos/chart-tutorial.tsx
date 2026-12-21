@@ -1,6 +1,6 @@
 import type { ReactNode } from "react"
 import { Text, usePalette } from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { View } from "react-native"
 
 import snippets from "./chart-tutorial-snippets.json"

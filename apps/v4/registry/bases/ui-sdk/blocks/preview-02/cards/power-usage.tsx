@@ -58,13 +58,14 @@ export function PowerUsage() {
               className="text-xs"
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="usage"
               fill="var(--color-usage)"
-              radius={[4, 4, 0, 0]}
             />
           </BarChart>
         </ChartContainer>

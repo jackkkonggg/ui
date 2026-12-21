@@ -67,8 +67,12 @@ export function ChartPieLabel() {
           className="mx-auto aspect-square max-w-[250px] pb-0 [&_.recharts-pie-label-text]:fill-foreground"
         >
           <PieChart>
-            <ChartTooltip content={<ChartTooltipContent hideLabel />} />
+            <ChartTooltip
+              isAnimationActive={false}
+              content={<ChartTooltipContent hideLabel />}
+            />
             <Pie
+              isAnimationActive={false}
               outerRadius="68%"
               data={chartData}
               dataKey="visitors"

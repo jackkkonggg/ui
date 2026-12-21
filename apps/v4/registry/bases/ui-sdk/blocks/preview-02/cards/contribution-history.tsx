@@ -60,13 +60,14 @@ export function ContributionHistory() {
               axisLine={false}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel className="min-w-40" />}
             />
             <Bar
+              isAnimationActive={false}
               dataKey="amount"
               fill="var(--color-amount)"
-              radius={[6, 6, 0, 0]}
               maxBarSize={40}
             />
           </BarChart>
@@ -76,7 +77,10 @@ export function ContributionHistory() {
         <div className="grid w-full grid-cols-1 gap-3 md:grid-cols-2">
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
-              <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              <ItemDescription
+                data-vega-type="tag"
+                className="text-xs font-medium tracking-wider text-muted-foreground"
+              >
                 Upcoming
               </ItemDescription>
               <span className="cn-font-heading text-lg font-semibold">
@@ -89,7 +93,10 @@ export function ContributionHistory() {
           </Item>
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
-              <ItemDescription className="text-xs font-medium tracking-wider text-muted-foreground uppercase">
+              <ItemDescription
+                data-vega-type="tag"
+                className="text-xs font-medium tracking-wider text-muted-foreground"
+              >
                 Auto-Save Plan
               </ItemDescription>
               <span className="cn-font-heading text-lg font-semibold">

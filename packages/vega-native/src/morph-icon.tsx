@@ -1,4 +1,4 @@
-import React, { useLayoutEffect, useRef, useState } from "react"
+import React, { useLayoutEffect, useRef } from "react"
 import {
   morphPaint,
   morphPaths,
@@ -14,7 +14,7 @@ import { keyboardInput } from "./motion-input"
 export type { MorphIconName }
 export type MorphIconProps = {
   name: MorphIconName
-  active: boolean
+  active: boolean | 0.5
   color?: string
   size?: number
 }
@@ -45,7 +45,7 @@ function MorphPath({ name, active }: Pick<MorphIconProps, "name" | "active">) {
   const reduced = useReducedMotion()
   const target = Number(active)
   const progress = useRef(target)
-  const [position, setPosition] = useState(target)
+  const [position, setPosition] = React.useState(target)
   useLayoutEffect(() => {
     const from = progress.current
     if (from === target) return

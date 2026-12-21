@@ -1,6 +1,6 @@
 import React, { useState } from "react"
 import { motion, useMotionValue } from "@jackkkonggg/vega-native"
-import { radii } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Animated, View, type ImageProps } from "react-native"
 
 type AttachmentImageProps = {

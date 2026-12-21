@@ -23,35 +23,105 @@ Import `motion.css` once to enable the shared motion timings, presses, labels, s
 
 Vega Web uses `sharp` by default. To opt into softer corners, set `data-vega-radius="subtle"` or `data-vega-radius="rounded"` on the same element as `data-vega-theme`. Put it on the document to include portals. A nested element can override the preset for a preview. Changing this attribute only changes corner radii and keeps the layout fixed.
 
-| Preset | Details (xs / sm) | Controls | Panels | Artwork |
-| --- | --- | --- | --- | --- |
-| `sharp` | 0 / 0 | 0 | 0 | 0 |
-| `subtle` | 1 / 2px | 3px | 4px | 0 |
-| `rounded` | 4 / 4px | 6px | 8px | 8px |
+| Preset    | Details (xs / sm) | Controls | Panels | Artwork |
+| --------- | ----------------- | -------- | ------ | ------- |
+| `sharp`   | 0 / 0             | 0        | 0      | 0       |
+| `subtle`  | 1 / 2px           | 3px      | 4px    | 0       |
+| `rounded` | 4 / 4px           | 6px      | 8px    | 8px     |
 
 Use `rounded-artwork` or `var(--vega-radius-artwork)` for a poster, its placeholder and its overlay. Avatars, ordinary badges, buttons and menus follow the preset. The avatar image, fallback and border inherit the frame's corners. Reserve fully rounded shapes for counts, switches, status dots and timed carousel indicators. Manual rail indicators stay straight in every preset.
 
 The `/radius` entry exports `radiusPresets`, `RadiusPreset`, `defaultRadiusPreset` and `isRadiusPreset`. Apps can persist a preference locally and apply it before first paint.
+
+## Loading asynchronous content
+
+Follow the [loading requirements](../../docs/vega-direction.md#loading-and-reveal) for each missing region.
+Import `typography.css` and `motion.css` as shown above. Registry consumers can install `@vega/reveal`
+to get both the reveal and skeleton modules.
+
+```tsx
+import { Pending } from "@jackkkonggg/vega-web/reveal"
+import { TextLineSkeleton } from "@jackkkonggg/vega-web/skeleton"
+
+;<Pending
+  value={count}
+  fallback={<TextLineSkeleton type="metadata" width="8ch" />}
+>
+  {(value) => <div data-vega-type="metadata">{value} results</div>}
+</Pending>
+```
+
+Only `undefined` means pending. Zero, false, null and empty arrays are results. For explicit request
+states use `<Reveal ready={status !== "pending"} fallback={<RowSkeleton />}>…</Reveal>` from the same
+module and render errors and empty states inside it. Keep the boundary mounted in one layout slot.
+Use the same grid or flex component for both branches. Keep geometry on the inner layout and give
+the fallback the final line heights, widths and aspect ratios. The outgoing layer is inert and fades
+for one linear snap after a sustained wait. A missing motion token or reduced motion skips the fade.
+
+## Content and action layout
+
+Use `AnimatedSize` from `/button` to fit both dimensions, or pass `axis="width"` or
+`axis="height"` to constrain the change. Height mode fills the available width for wrapped text.
+`AnimatedContent` defaults to a horizontal row and animates width. The ordinary button already
+uses it for text and label sets. Keep growing controls outside the clipped content slot.
+Use `ActionGroup` from `/button-group` for independent actions with an 8 px default gap.
+Use `ButtonGroup` for joined segments, or `SplitButton` for an action with a wrapped menu trigger.
+Joined controls stay stationary. Use matching sizes for text and icon buttons.
+
+```tsx
+import { Button, ProgressButton } from "@jackkkonggg/vega-web/button"
+import { ActionGroup } from "@jackkkonggg/vega-web/button-group"
+
+;<ActionGroup>
+  <ProgressButton progress={fraction}>{status}</ProgressButton>
+  <Button variant="secondary">Cancel</Button>
+</ActionGroup>
+```
+
+Progress is a fraction from 0 to 1. The fill stays inside the button without taking space.
+For a custom option row, place `SelectionIndicator` from `/selection-indicator` inside a
+relatively positioned container and pass `selected`. Select already paints its own leading stripe.
+
+`ExpandablePanel` from `/expandable-panel` wraps a single accordion item with a `label` and
+children. `AdaptivePopover` from `/adaptive-popover` accepts a `trigger` element, `title` and
+children. Pass `compact` from the host layout to use a bottom sheet on small screens. Both
+support controlled `open` and `onOpenChange`. Keep form state above the responsive boundary
+when it must survive a change of presentation.
 
 ## Motion and changing icons
 
 Follow the [shared design and motion requirements](../../docs/vega-direction.md#design-and-motion-requirements).
 Use a single `MorphIcon` for two related states of the same control. Keep it mounted, give the parent an accessible name and expose the state on the parent. The icon is decorative. It draws the initial state on the server and interpolates its path over 150 ms. Reversing begins at the visible shape. Keyboard changes and Reduce Motion skip interpolation.
 
-| `name` | `active={false}` | `active={true}` |
-| --- | --- | --- |
-| `plus-check` | Add | Saved |
-| `play-pause` | Play | Pause |
-| `chevron` | Collapsed | Expanded |
-| `search-close` | Search | Close search |
-| `plus-minus` | Expand | Collapse |
-| `minus-check` | Mixed | Checked |
+| `name`         | `active={false}` | `active={true}` |
+| -------------- | ---------------- | --------------- |
+| `plus-close`   | Add              | Close           |
+| `plus-check`   | Add              | Saved           |
+| `play-pause`   | Play             | Pause           |
+| `chevron`      | Collapsed        | Expanded        |
+| `search-close` | Search           | Close search    |
+| `plus-minus`   | Expand           | Collapse        |
+| `minus-check`  | Mixed            | Checked         |
 
-Use `<PopoverContent frequency="frequent">` for a search or profile menu. Its content appears immediately. The default is an occasional menu such as playback options, which opens at the anchor from 96% scale. `Select` opens its anchored options immediately. Import `Dialog` from `/dialog`, `Sheet` from `/sheet` and `Accordion` from `/accordion`. Keep the trigger and content mounted together so the primitive can handle dismissal and focus.
+Use `<PopoverContent frequency="frequent">` for a search or profile menu. Anchored menus, popovers and selects fade in over `ui`, moving 6 px from the trigger edge and scaling from 96%. They close over `snap`. Keyboard activation settles immediately. Select options meet the panel edges, with a 2 px foreground stripe and a check on the selected row. Import `Dialog` from `/dialog`, `Sheet` from `/sheet` and `Accordion` from `/accordion`. Keep the trigger and content mounted together so the primitive can handle dismissal and focus.
+
+## Manual rails
+
+Use `Rail` from `@jackkkonggg/vega-web/rail` with `rail.css`. One horizontal wheel gesture or touch swipe moves one page. Let the browser carry trackpad movement and momentum between page boundaries. Resolve the landing page at scroll end. Keep vertical scrolling on the surrounding page. Do not wrap a rail in a wheel or touch interceptor. All visible rows count, so three columns and two rows advance six items. A short last page ends flush. The 12×2 px dashes have 4 px gaps and jump directly to a page. Focus the track to use the arrow keys, Home or End. Pass `start` to open a collection at a specific item.
+
+A split button paints its shared edge once. The resting edge matches the outline, and either half can highlight it.
+
+Rails containing artwork leave room for activation, lift and the outer ring. Keep the frame outside the image crop. When building a custom scrolling surface, leave enough room for a control at the edge to finish its hover and release. Keep clipping on the image or the progress fill itself.
+
+For a fixed-width single-row preview, pass `ref={attachRailPaging}` from the same entry point to the scroll container. Set `scroll-snap-type: x mandatory` and match any inline padding with scroll padding. The package counts only fully visible cards. A static grid without horizontal overflow keeps its usual scrolling.
+
+Manual marks are 12 × 2 px with a 4 px visible gap on both pointer and touch screens. Each target is 16 px wide and 44 px tall. Long strips scroll horizontally to keep the selected page visible and leave space for the heading.
 
 ## Timed hero carousels
 
-Import `rail.css` and place `HeroControls` last inside `HeroActions`. The dots and play/pause button sit at the trailing edge of the action row. Put playback settings in the split button's popover and share the same `playing` state with its autoplay switch.
+Import `rail.css` and place `HeroControls` last inside `HeroActions`. The dots and play/pause button sit at the trailing edge of the action row. Use the carousel button alone to change `playing`. The split button's popover contains playback settings and temporarily holds the clock.
+
+For longer replacements such as release alerts, set `data-hero-action="extended"` on the button and keep its icon mounted. Label optional metadata with `data-hero-detail`. The row hides that detail at 620 px and below, then shows only the icon below 480 px. Keep the complete action name on the button.
 
 ```tsx
 import { Button } from "@jackkkonggg/vega-web/button"
@@ -61,7 +131,12 @@ import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
 
 ;<HeroActions>
   <SplitButton trigger={playbackOptions}>
-    <Button size="lg" data-hero-action="primary" aria-label="Play" onClick={play}>
+    <Button
+      size="lg"
+      data-hero-action="primary"
+      aria-label="Play"
+      onClick={play}
+    >
       {playIcon}
       <span data-hero-label>Play</span>
     </Button>
@@ -70,15 +145,19 @@ import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
     size="lg"
     variant="secondary"
     data-hero-action="secondary"
+    aria-label="More info"
+    onClick={openDetails}
+    labelSet={{ value: "More info", icon: infoIcon }}
+  />
+  <Button
+    size="icon-lg"
+    variant="secondary"
     aria-label="Watchlist"
     aria-pressed={saved}
     onClick={toggleSaved}
-    labelSet={{
-      value: saved ? "In watchlist" : "Watchlist",
-      labels: ["Watchlist", "In watchlist"],
-      icon: <MorphIcon name="plus-check" active={saved} />,
-    }}
-  />
+  >
+    <MorphIcon name="plus-check" active={saved} />
+  </Button>
   <HeroControls
     slides={slides}
     skipped={skipped}
@@ -97,11 +176,11 @@ import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
 - `playing` records user intent. Set `running` to false when the page or hero is hidden, the menu is open, or the slide content has hover or focus. Leave the controls themselves operable. The fill resumes where it stopped. Start with `playing` false for users who prefer reduced motion and pause when they enable it. The active mark stays static if they choose to play. The clock pauses automatically while the document is hidden or the user scrubs the dots.
 - Mark the split button's dropdown button with `data-hero-action="trigger"`. The row hides secondary labels first, then primary labels as space shrinks. Keep an icon and an accessible name on each action. Use `data-hero-compact` on a secondary icon that should only appear when its label is hidden.
 
-Use `<MorphIcon name="chevron" active={open} />` on the playback trigger. Keep playback quality choices in the menu. The package’s `hero.fixture.tsx` demonstrates a shared autoplay preference and a Watchlist action that keeps one morphing icon at every width.
+Use `<MorphIcon name="chevron" active={open} />` on the playback trigger. Keep playback quality choices in the menu. The package’s `hero.fixture.tsx` demonstrates a single autoplay control and a Watchlist action that keeps one morphing icon at every width.
 
 For hero artwork, put the slides inside `.vega-hero` and the decorative backdrop images inside `.vega-hero-art` with `aria-hidden="true"` on their container. Keep the outgoing and incoming images mounted and set `aria-current="true"` on the active image for a 500 ms linear fade. Use `.vega-hero-title` on the heading that contains the logo, `.vega-hero-facts` on `Facts`, and `.vega-hero-synopsis` on the description. Use `data-vega-type="metadata"` for years and durations, `label` for genres and `body-sm` for the synopsis.
 
-Use `data-poster` on the wrapper around a poster image inside a `Rail`. The inset edge gains contrast on focus, hover and press while the image stays fixed. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
+Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption children and a `variant` (default `portrait`). For custom markup set `data-poster="landscape"` or `data-poster="portrait"` on the artwork clip inside a `data-artwork-frame` wrapper. Landscape images zoom to 104% on hover and portraits lift two pixels with a brighter ring. The link or button enclosing the card enlarges to 102% on press. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
 
 ## Choosing controls
 
@@ -114,17 +193,14 @@ Use `data-poster` on the wrapper around a poster image inside a `Rail`. The inse
 
 ## Layout stability is required
 
-A control must reserve its settled size before it first paints. Pending, disabled, busy, success, retry and selection states must keep the control and its neighbours in place. Text and icons may change inside the box. Supply the complete set of possible labels to the button. It handles sizing in CSS, including before hydration. Keep the same size, label set and icon slot in a placeholder. For progress and other open-ended labels, use `labelSet={{ layout: "status", value, icon }}` on a large button for every state. It reserves a fixed slot for the indicator and up to two lines of text. For a status with a separate command, include `detail` and pass `null` while no command is available. This keeps the wider slot in every state.
+Buttons fit the visible label and icon on the first render. Use `labelSet={{ value, icon }}` for changing faces. The optional legacy `labels` array no longer determines the width. On change, the measured width animates over `ui` and brings neighbouring controls with it. A second change reverses from the current width. Keyboard activation and Reduce Motion settle immediately. Keep pending placeholders matched to the current face and keep the button height stable. Use `layout: "status"` with optional `detail` for a meter and up to two lines.
 
 ```tsx
 import { Button } from "@jackkkonggg/vega-web/button"
 import { SplitButton } from "@jackkkonggg/vega-web/button-group"
 
 ;<SplitButton trigger={optionsTrigger}>
-  <Button
-    labelSet={{ value: saved ? "Saved" : "Save", labels: ["Save", "Saved"] }}
-    onClick={save}
-  />
+  <Button labelSet={{ value: saved ? "Saved" : "Save" }} onClick={save} />
 </SplitButton>
 ```
 

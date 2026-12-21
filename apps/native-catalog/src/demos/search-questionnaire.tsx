@@ -1,12 +1,6 @@
-import React, { useRef, useState } from "react"
+import React, { useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import {
-  Animated,
-  Easing,
-  Platform,
-  useWindowDimensions,
-  View,
-} from "react-native"
+import { Platform, useWindowDimensions, View } from "react-native"
 
 import { DemoFrame, DemoRow, Hint } from "./layout"
 import { PanelTrigger } from "./overlay-panel"
@@ -48,49 +42,7 @@ function defaults(def: Definition, kind: Kind): Answers {
     ])
   )
 }
-function StepTransition({
-  step,
-  children,
-}: {
-  step: string
-  children: React.ReactNode
-}) {
-  const t = useRef(new Animated.Value(1)).current
-  const reduced = V.useReducedMotion()
-  React.useLayoutEffect(() => {
-    if (reduced) {
-      t.setValue(1)
-      return
-    }
-    t.setValue(0)
-    const animation = Animated.timing(t, {
-      toValue: 1,
-      duration: 300,
-      easing: Easing.bezier(0.25, 0.1, 0.25, 1),
-      useNativeDriver: V.nativeMotionDriver,
-      isInteraction: false,
-    })
-    animation.start()
-    return () => animation.stop()
-  }, [step, reduced, t])
-  return (
-    <Animated.View
-      style={{
-        opacity: t,
-        transform: [
-          {
-            translateY: t.interpolate({
-              inputRange: [0, 1],
-              outputRange: [8, 0],
-            }),
-          },
-        ],
-      }}
-    >
-      {children}
-    </Animated.View>
-  )
-}
+
 const keys: Record<string, string> = {
   direction: "Direction",
   signals: "Progress signals",
@@ -264,7 +216,6 @@ function Questions({
               style={{
                 height: 6,
                 flex: 1,
-                borderRadius: 3,
                 backgroundColor: i <= index ? p.primary : p.muted,
               }}
             />
@@ -347,11 +298,7 @@ function Questions({
   const content = (
     <View {...hotkeys} style={{ gap: 24 }}>
       {!card && progress}
-      {kind === "animated" ? (
-        <StepTransition step={current}>{question}</StepTransition>
-      ) : (
-        question
-      )}
+      {question}
       <View
         style={{
           flexDirection: "row",

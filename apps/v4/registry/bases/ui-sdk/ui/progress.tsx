@@ -83,7 +83,7 @@ function ProgressValue({
 }: React.ComponentProps<typeof ProgressValuePrimitive>) {
   return (
     <ProgressValuePrimitive
-      className={cn("cn-progress-value", className)}
+      className={cn("cn-progress-value font-mono", className)}
       data-slot="progress-value"
       {...props}
     />

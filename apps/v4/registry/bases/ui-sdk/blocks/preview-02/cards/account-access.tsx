@@ -51,7 +51,8 @@ export function AccountAccess() {
               </FieldLabel>
               <a
                 href="#"
-                className="text-xs font-medium tracking-wider text-muted-foreground uppercase hover:text-foreground"
+                data-vega-type="tag"
+                className="text-xs font-medium tracking-wider text-muted-foreground hover:text-foreground"
               >
                 Forgot?
               </a>

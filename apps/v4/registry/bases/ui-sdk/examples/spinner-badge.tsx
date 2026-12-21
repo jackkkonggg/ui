@@ -3,7 +3,7 @@ import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
 
 export default function SpinnerBadge() {
   return (
-    <div className="flex items-center gap-4 [--radius:1.2rem]">
+    <div className="flex items-center gap-4">
       <Badge>
         <Spinner />
         Syncing

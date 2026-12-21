@@ -32,6 +32,7 @@ import {
   FieldLabel,
 } from "@/registry/bases/ui-sdk/ui/field"
 import { Input } from "@/registry/bases/ui-sdk/ui/input"
+import { Reveal } from "@/registry/bases/ui-sdk/ui/reveal"
 import {
   Select,
   SelectContent,
@@ -39,12 +40,15 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/registry/bases/ui-sdk/ui/select"
+import { Skeleton } from "@/registry/bases/ui-sdk/ui/skeleton"
 
 export function ProviderSettingsForm({
   value,
+  ready = true,
   onSave,
 }: {
   value: ProviderSettings
+  ready?: boolean
   onSave: (settings: ProviderSettings) => boolean
 }) {
   const id = React.useId()
@@ -73,7 +77,7 @@ export function ProviderSettingsForm({
             aria-label="Provider settings"
             onSubmit={(event) => {
               event.preventDefault()
-              if (next) setConfirming(true)
+              if (ready && next) setConfirming(true)
             }}
           >
             <FieldGroup>
@@ -81,21 +85,31 @@ export function ProviderSettingsForm({
                 <FieldLabel htmlFor={id + "-provider"}>
                   Provider name
                 </FieldLabel>
-                <Input
-                  id={id + "-provider"}
-                  name="providerName"
-                  required
-                  value={draft.providerName}
-                  aria-invalid={!next || undefined}
-                  aria-describedby={!next ? id + "-error" : undefined}
-                  onChange={(event) => {
-                    const name = event.currentTarget.value
-                    setEdits((previous) =>
-                      editProviderSetting(value, previous, "providerName", name)
-                    )
-                    setNotice("")
-                  }}
-                />
+                <Reveal
+                  ready={ready}
+                  fallback={<Skeleton className="h-9.5 w-full" />}
+                >
+                  <Input
+                    id={id + "-provider"}
+                    name="providerName"
+                    required
+                    value={draft.providerName}
+                    aria-invalid={!next || undefined}
+                    aria-describedby={!next ? id + "-error" : undefined}
+                    onChange={(event) => {
+                      const name = event.currentTarget.value
+                      setEdits((previous) =>
+                        editProviderSetting(
+                          value,
+                          previous,
+                          "providerName",
+                          name
+                        )
+                      )
+                      setNotice("")
+                    }}
+                  />
+                </Reveal>
                 {!next && (
                   <FieldError id={id + "-error"}>
                     Enter a provider name.
@@ -109,36 +123,46 @@ export function ProviderSettingsForm({
                 >
                   Playback language
                 </FieldLabel>
-                <Select
-                  name="language"
-                  items={languages}
-                  value={draft.language}
-                  onValueChange={(language) => {
-                    if (!language) return
-                    setEdits((previous) =>
-                      editProviderSetting(value, previous, "language", language)
-                    )
-                    setNotice("")
-                  }}
+                <Reveal
+                  ready={ready}
+                  fallback={<Skeleton className="h-9.5 w-full" />}
                 >
-                  <SelectTrigger
-                    id={id + "-language"}
-                    aria-labelledby={id + "-language-label"}
-                    className="w-full"
+                  <Select
+                    name="language"
+                    items={languages}
+                    value={draft.language}
+                    onValueChange={(language) => {
+                      if (!language) return
+                      setEdits((previous) =>
+                        editProviderSetting(
+                          value,
+                          previous,
+                          "language",
+                          language
+                        )
+                      )
+                      setNotice("")
+                    }}
                   >
-                    <SelectValue />
-                  </SelectTrigger>
-                  <SelectContent align="start">
-                    {languages.map((option) => (
-                      <SelectItem key={option.value} value={option.value}>
-                        {option.label}
-                      </SelectItem>
-                    ))}
-                  </SelectContent>
-                </Select>
+                    <SelectTrigger
+                      id={id + "-language"}
+                      aria-labelledby={id + "-language-label"}
+                      className="w-full"
+                    >
+                      <SelectValue />
+                    </SelectTrigger>
+                    <SelectContent align="start">
+                      {languages.map((option) => (
+                        <SelectItem key={option.value} value={option.value}>
+                          {option.label}
+                        </SelectItem>
+                      ))}
+                    </SelectContent>
+                  </Select>
+                </Reveal>
               </Field>
               <div className="flex flex-wrap items-center gap-3">
-                <Button ref={save} type="submit" disabled={!next}>
+                <Button ref={save} type="submit" disabled={!ready || !next}>
                   Save changes
                 </Button>
                 <p role="status" className="text-sm text-muted-foreground">

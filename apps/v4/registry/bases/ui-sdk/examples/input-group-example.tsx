@@ -169,7 +169,7 @@ function InputGroupWithAddons() {
               <MicrophoneIcon className="text-muted-foreground" />
             </InputGroupAddon>
             <InputGroupAddon align="inline-end">
-              <RecordIcon className="animate-pulse text-red-500" />
+              <RecordIcon className="text-red-500" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -208,7 +208,7 @@ function InputGroupWithAddons() {
               </InputGroupButton>
             </InputGroupAddon>
             <InputGroupAddon>
-              <RecordIcon className="animate-pulse text-red-500" />
+              <RecordIcon className="text-red-500" />
             </InputGroupAddon>
           </InputGroup>
         </Field>
@@ -325,11 +325,7 @@ function InputGroupWithTooltip({
             <InputGroupInput id="input-tooltip-20" />
             <InputGroupAddon align="inline-end">
               <Tooltip>
-                <TooltipTrigger
-                  render={
-                    <InputGroupButton className="rounded-full" size="icon-xs" />
-                  }
-                >
+                <TooltipTrigger render={<InputGroupButton size="icon-xs" />}>
                   <InfoIcon />
                 </TooltipTrigger>
                 <TooltipContent>This is content in a tooltip.</TooltipContent>
@@ -706,7 +702,7 @@ function InputGroupTextareaExamples() {
               <InputGroupButton
                 variant="default"
                 size="icon-xs"
-                className="ml-auto rounded-full"
+                className="ml-auto"
               >
                 <ArrowUpIcon />
                 <span className="sr-only">Send</span>

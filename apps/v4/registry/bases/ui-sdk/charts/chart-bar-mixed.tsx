@@ -83,10 +83,11 @@ export function ChartBarMixed() {
             />
             <XAxis dataKey="visitors" type="number" hide />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
-            <Bar dataKey="visitors" radius={5} />
+            <Bar isAnimationActive={false} dataKey="visitors" />
           </BarChart>
         </ChartContainer>
       </CardContent>

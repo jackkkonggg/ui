@@ -8,7 +8,7 @@ import { Spinner } from "@/registry/bases/ui-sdk/ui/spinner"
 
 export default function SpinnerDemo() {
   return (
-    <div className="flex w-full max-w-xs flex-col gap-4 [--radius:1rem]">
+    <div className="flex w-full max-w-xs flex-col gap-4">
       <Item variant="muted">
         <ItemMedia>
           <Spinner />

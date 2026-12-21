@@ -72,7 +72,11 @@ export function Action({
     Number(!disabled && (hovered || pressed || active)),
     highlightDuration
   )
-  const scale = usePressScale(pressFeedback && !disabled && pressed, props)
+  const scale = usePressScale(
+    pressFeedback && !disabled && pressed,
+    props,
+    pressFeedback && !disabled && hovered
+  )
   const focusTint = useMotionValue(Number(focus), highlightDuration)
   const own = useRef<View | null>(null)
   const focusRef = useFocusStop(ref, !!disabled && !focusableWhenDisabled)

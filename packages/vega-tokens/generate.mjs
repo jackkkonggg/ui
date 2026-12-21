@@ -58,16 +58,25 @@ const dark = { ...light, ...customProperties(themeCss, ".dark") }
 if (light["--radius"] !== dark["--radius"]) {
   throw new Error("The public radius token must be shared by both color modes")
 }
+const presetCss = await read("registry/styles/vega-base.css")
 const radiusRules = postcss.parse(themeCss)
-const radii = {}
-radiusRules.walkAtRules("theme", (rule) => {
-  rule.walkDecls(/^--radius-/, ({ prop, value }) => {
-    const resolved = utils.cssVar(value, { customProperty: light })
-    radii[prop.slice("--radius-".length)] = dimension(utils.cssCalc(resolved), [
-      "px",
-    ])
+function scale(preset) {
+  const vars = customProperties(presetCss, `[data-vega-radius="${preset}"]`)
+  const sizes = {}
+  radiusRules.walkAtRules("theme", (rule) => {
+    rule.walkDecls(/^--radius-/, ({ prop, value }) => {
+      const resolved = utils.cssVar(value, { customProperty: vars })
+      sizes[prop.slice("--radius-".length)] = dimension(
+        utils.cssCalc(resolved),
+        ["px"]
+      )
+    })
   })
-})
+  return sizes
+}
+const radii = scale("rounded")
+const sharpRadii = scale("sharp")
+const subtleRadii = scale("subtle")
 const faces = customProperties(fontCss, ":root")
 const mono = JSON.parse(faces["--font-ibm-plex-mono"])
 const sans = metrics.roles.find((role) => role.name === "body").family
@@ -122,7 +131,9 @@ const values = {
     ])
   ),
   colors: { light: colorValues(light), dark: colorValues(dark) },
-  radius: dimension(light["--radius"], ["px"]),
+  radius: radii.md,
+  sharpRadii,
+  subtleRadii,
   radii,
   fontFamilies: { sans, mono },
   breakpoints: Object.fromEntries(
@@ -176,6 +187,8 @@ export function morphProgress(from: number, target: number, elapsed: number, sna
 export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
 export const motionDuration: Readonly<Record<${names(values.motionDuration)}, number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
+export const sharpRadii: typeof radii
+export const subtleRadii: typeof radii
 export const radius: number
 export const radii: Readonly<Record<${names(values.radii)}, number>>
 export const fontFamilies: Readonly<{ sans: string; mono: string }>

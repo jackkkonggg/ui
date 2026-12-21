@@ -88,7 +88,7 @@ export function ModelSelectorDemo() {
               type="submit"
               size="icon-sm"
               variant="outline"
-              className="rounded-full"
+
               disabled={canSend}
               aria-label="Attach"
             >
@@ -168,7 +168,7 @@ export function ModelSelectorDemo() {
               type="submit"
               size="icon-sm"
               variant="default"
-              className="rounded-full"
+
               disabled={!canSend}
               aria-label="Send"
             >

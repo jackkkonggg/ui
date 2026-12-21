@@ -75,6 +75,7 @@ export function ChartLineDotsColors() {
           >
             <CartesianGrid vertical={false} />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={
                 <ChartTooltipContent
@@ -85,6 +86,7 @@ export function ChartLineDotsColors() {
               }
             />
             <Line
+              isAnimationActive={false}
               dataKey="visitors"
               type="natural"
               stroke="var(--color-visitors)"

@@ -1,7 +1,6 @@
 "use client"
 
 import {
-  CaretDownIcon as ChevronDownIcon,
   LifebuoyIcon as LifeBuoyIcon,
   PaperPlaneTiltIcon as SendIcon,
 } from "@phosphor-icons/react/ssr"
@@ -11,6 +10,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 import {
   Sidebar,
   SidebarContent,
@@ -31,13 +31,22 @@ export default function AppSidebar() {
         <SidebarContent>
           <Collapsible defaultOpen className="group/collapsible">
             <SidebarGroup>
-              <SidebarGroupLabel
-                render={<CollapsibleTrigger />}
-                className="text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+              <CollapsibleTrigger
+                render={
+                  <SidebarGroupLabel className="text-sm hover:bg-sidebar-accent hover:text-sidebar-accent-foreground" />
+                }
               >
-                Help
-                <ChevronDownIcon className="ml-auto transition-transform group-data-open/collapsible:rotate-180" />
-              </SidebarGroupLabel>
+                {({ open }) => (
+                  <>
+                    Help
+                    <MorphIcon
+                      name="chevron"
+                      active={open}
+                      className="ms-auto"
+                    />
+                  </>
+                )}
+              </CollapsibleTrigger>
               <CollapsibleContent>
                 <SidebarGroupContent>
                   <SidebarMenu>

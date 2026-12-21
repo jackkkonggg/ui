@@ -17,7 +17,8 @@ export function CoverArt() {
       <CardContent className="flex flex-col gap-3">
         <Label
           htmlFor="cover-art"
-          className="text-center text-xs font-normal tracking-wider text-muted-foreground uppercase"
+          data-vega-type="tag"
+          className="text-center text-xs font-normal tracking-wider text-muted-foreground"
         >
           Cover Art
         </Label>

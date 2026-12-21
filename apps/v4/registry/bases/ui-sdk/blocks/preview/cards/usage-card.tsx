@@ -88,7 +88,7 @@ function CircularGauge({ percentage }: { percentage: number }) {
         strokeLinecap="round"
         strokeLinejoin="round"
         stroke="currentColor"
-        className="transition-all duration-300"
+        className="duration-(--vega-motion-ui) ease-(--vega-motion-ease) motion-safe:transition-[stroke-dasharray]"
         style={{
           strokeDasharray: `${strokePercent} ${circumference}`,
         }}

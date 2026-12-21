@@ -73,8 +73,13 @@ export function ChartAreaAxes() {
               tickMargin={8}
               tickCount={3}
             />
-            <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+            <ChartTooltip
+              isAnimationActive={false}
+              cursor={false}
+              content={<ChartTooltipContent />}
+            />
             <Area
+              isAnimationActive={false}
               dataKey="mobile"
               type="natural"
               fill="var(--color-mobile)"
@@ -83,6 +88,7 @@ export function ChartAreaAxes() {
               stackId="a"
             />
             <Area
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               fill="var(--color-desktop)"

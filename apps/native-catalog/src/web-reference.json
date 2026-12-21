@@ -163,7 +163,7 @@
         "id": "guide-1",
         "title": "Features",
         "blocks": [
-          "- Icon and image media through `AttachmentMedia`\n- Upload states: `idle`, `uploading`, `processing`, `error`, and `done` with built-in styling and a shimmer while in progress\n- Three sizes and horizontal or vertical orientation\n- A full-card `AttachmentTrigger` that opens a link or dialog while the actions stay independently clickable\n- Scrollable, snapping `AttachmentGroup` with an edge fade\n- Customizable styling through the `className` prop on every part"
+          "- Icon and image media through `AttachmentMedia`\n- Upload states: `idle`, `uploading`, `processing`, `error`, and `done` with a muted title during uploads\n- Three sizes and horizontal or vertical orientation\n- A full-card `AttachmentTrigger` that opens a link or dialog while the actions stay independently clickable\n- Scrollable, snapping `AttachmentGroup` with an edge fade\n- Customizable styling through the `className` prop on every part"
         ]
       }
     ],
@@ -178,7 +178,7 @@
         "title": "Attachment",
         "blocks": [
           "The root attachment container.",
-          "| Prop          | Type                                                         | Default        | Description                                       |\n| ------------- | ------------------------------------------------------------ | -------------- | ------------------------------------------------- |\n| `state`       | `\"idle\" \\| \"uploading\" \\| \"processing\" \\| \"error\" \\| \"done\"` | `\"done\"`       | The upload state. Drives styling and the shimmer. |\n| `size`        | `\"default\" \\| \"sm\" \\| \"xs\"`                                  | `\"default\"`    | The attachment size.                              |\n| `orientation` | `\"horizontal\" \\| \"vertical\"`                                 | `\"horizontal\"` | Lay the media beside or above the content.        |\n| `className`   | `string`                                                     | -              | Additional classes to apply to the root element.  |"
+          "| Prop          | Type                                                         | Default        | Description                                       |\n| ------------- | ------------------------------------------------------------ | -------------- | ------------------------------------------------- |\n| `state`       | `\"idle\" \\| \"uploading\" \\| \"processing\" \\| \"error\" \\| \"done\"` | `\"done\"`       | The upload state. Controls the title and error styling. |\n| `size`        | `\"default\" \\| \"sm\" \\| \"xs\"`                                  | `\"default\"`    | The attachment size.                              |\n| `orientation` | `\"horizontal\" \\| \"vertical\"`                                 | `\"horizontal\"` | Lay the media beside or above the content.        |\n| `className`   | `string`                                                     | -              | Additional classes to apply to the root element.  |"
         ],
         "apiIndex": 0
       },
@@ -204,7 +204,7 @@
         "id": "api-3",
         "title": "AttachmentTitle",
         "blocks": [
-          "The attachment name. Shimmers while the attachment is `uploading` or `processing`.",
+          "The attachment name. Dims while the attachment is `uploading` or `processing`.",
           "| Prop        | Type     | Default | Description                               |\n| ----------- | -------- | ------- | ----------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the title. |"
         ],
         "apiIndex": 3
@@ -535,8 +535,9 @@
         "id": "guide-1",
         "title": "Changing labels",
         "blocks": [
-          "A button must keep its width while its label changes or an action is pending.\nGive `labelSet` every possible label, including the pending and retry states.\nThe button reserves the widest one before the browser hydrates. Put a leading\nicon in the set to keep it centred with the visible label. For a label that animates, pass the animated element as `value` and keep the plain text alternatives in `labels`.",
-          "```tsx\n<Button\n  data-vega-type=\"label\"\n  labelSet={{\n    value: following ? \"Following\" : \"Follow\",\n    labels: [\"Follow\", \"Following\"],\n    icon: following ? <CheckIcon /> : <PlusIcon />,\n  }}\n  onClick={() => setFollowing(!following)}\n/>\n```",
+          "The button fits the current label and icon from the first render. Pass them\ntogether in `labelSet`. A change animates the width over 300 ms so nearby\nactions move with the button. Another change reverses from the displayed\nwidth. Keyboard activation and reduced motion settle immediately.",
+          "Keep the control mounted during a pending action. A placeholder uses the\ncurrent content’s dimensions. The optional legacy `labels` list has no effect\non width. Use one mounted `MorphIcon` for related states.",
+          "```tsx\n<Button\n  data-vega-type=\"label\"\n  labelSet={{\n    value: following ? \"Following\" : \"Follow\",\n    icon: <MorphIcon name=\"plus-check\" active={following} />,\n  }}\n  onClick={() => setFollowing(!following)}\n/>\n```",
           "When progress or status text changes continuously, use the status layout on\na large button. It reserves a 28px icon slot for a progress indicator and\nup to two lines for the label. Keep that layout from the initial action\nthrough completion. Put longer explanations in the tooltip.",
           "```tsx\n<Button\n  size=\"lg\"\n  labelSet={{ layout: \"status\", icon: indicator, value: status }}\n/>\n```",
           "For a link or placeholder, pair `buttonVariants({ size })` with\n`buttonContent({ size, labelSet })` to get the same spacing. See the\n[split button example](/docs/components/ui-sdk/button-group#dropdown-menu)."
@@ -554,7 +555,7 @@
         "title": "Button",
         "blocks": [
           "The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.",
-          "| Prop       | Type                                                                                                                                                     | Default     |\n| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |\n| `variant`  | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`                                                                            | `\"default\"` |\n| `size`     | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"`                                                                     | `\"default\"` |\n| `labelSet` | `{ value: React.ReactNode; labels: readonly string[]; icon?: React.ReactNode }` or `{ layout: \"status\"; value: React.ReactNode; icon: React.ReactNode }` | –           |"
+          "| Prop       | Type                                                                                                                                                     | Default     |\n| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |\n| `variant`  | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`                                                                            | `\"default\"` |\n| `size`     | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"`                                                                     | `\"default\"` |\n| `labelSet` | `{ value: React.ReactNode; labels?: readonly string[]; icon?: React.ReactNode }` or `{ layout: \"status\"; value: React.ReactNode; icon: React.ReactNode }` | –           |"
         ],
         "apiIndex": 0
       }
@@ -1906,7 +1907,7 @@
         "id": "guide-1",
         "title": "Features",
         "blocks": [
-          "- Inline marker, bordered row, and labeled separator variants\n- Decorative icon slot that is hidden from assistive tech\n- Polymorphic root via `render` for link and button markers\n- Pairs with the [`shimmer`](/docs/utils/shimmer) utility for streaming status text\n- Customizable styling through the `className` prop on every part"
+          "- Inline marker, bordered row, and labeled separator variants\n- Decorative icon slot that is hidden from assistive tech\n- Polymorphic root via `render` for link and button markers\n- Keeps streaming status text still while the message changes\n- Customizable styling through the `className` prop on every part"
         ]
       }
     ],
@@ -2611,7 +2612,8 @@
   },
   "skeleton": {
     "items": [
-      "skeleton"
+      "skeleton",
+      "reveal"
     ],
     "examplesHeading": false,
     "guides": [],
@@ -2869,7 +2871,7 @@
         "id": "guide-2",
         "title": "Features",
         "blocks": [
-          "- One row for reasoning, tool calls, sources, plans and tasks\n- Rows that expand, link out, or open a dialog, sheet, drawer or popover\n- `running`, `error` and `pending` states, with a shimmer while running\n- Nested rows, so a summary expands into steps and a step into its output\n- Works with reasoning, tool and source parts from the AI SDK\n- Keyboard and screen reader support from the trigger that wraps each row\n- Customizable styling through the `className` prop on every part"
+          "- One row for reasoning, tool calls, sources, plans and tasks\n- Rows that expand, link out, or open a dialog, sheet, drawer or popover\n- `running`, `error` and `pending` states, with a muted title while running\n- Nested rows, so a summary expands into steps and a step into its output\n- Works with reasoning, tool and source parts from the AI SDK\n- Keyboard and screen reader support from the trigger that wraps each row\n- Customizable styling through the `className` prop on every part"
         ]
       },
       {
@@ -2877,7 +2879,7 @@
         "title": "Accessibility",
         "blocks": [
           "`Trace` adds no roles of its own. Each line gets its semantics from the element that wraps it.",
-          "- A `TraceLine` on its own is a `span`. It is read as text and is not a tab stop.\n- Wrap it in a `TraceCollapsibleTrigger` and it becomes a button with `aria-expanded`. Wrap it in a link, or in the trigger for a dialog or sheet, and it takes the keyboard and focus behavior of that element.\n- `TraceIcon` is hidden from assistive tech, so `TraceTitle` is the accessible name. Write it as a sentence that says what happened, like \"Edited trace.tsx\", not just \"trace.tsx\".\n- When a link opens a new tab, add \"(opens in a new tab)\" to the title with `sr-only`.\n- Status is shown with color and motion, so put it in the title too. Write \"Running pnpm build\" while it runs and \"Failed to run pnpm build\" when it errors.\n- The shimmer on a running title stops when the reader prefers reduced motion. The title still says what is happening.\n- Inside a [Message Scroller](/docs/components/ui-sdk/message-scroller), each line is announced once when it is added.\n- `TraceCollapsibleContent` mutes its text. If you put a block with a muted background inside it, give the block `text-foreground` so it keeps its contrast. `CodeBlock` sets its own text color."
+          "- A `TraceLine` on its own is a `span`. It is read as text and is not a tab stop.\n- Wrap it in a `TraceCollapsibleTrigger` and it becomes a button with `aria-expanded`. Wrap it in a link, or in the trigger for a dialog or sheet, and it takes the keyboard and focus behavior of that element.\n- `TraceIcon` is hidden from assistive tech, so `TraceTitle` is the accessible name. Write it as a sentence that says what happened, like \"Edited trace.tsx\", not just \"trace.tsx\".\n- When a link opens a new tab, add \"(opens in a new tab)\" to the title with `sr-only`.\n- Status is shown with color and motion, so put it in the title too. Write \"Running pnpm build\" while it runs and \"Failed to run pnpm build\" when it errors.\n- Keep the title readable and stationary while the task runs.\n- Inside a [Message Scroller](/docs/components/ui-sdk/message-scroller), each line is announced once when it is added.\n- `TraceCollapsibleContent` mutes its text. If you put a block with a muted background inside it, give the block `text-foreground` so it keeps its contrast. `CodeBlock` sets its own text color."
         ]
       }
     ],
@@ -2918,7 +2920,7 @@
         "id": "api-3",
         "title": "TraceTitle",
         "blocks": [
-          "One sentence on one line. It truncates and shimmers while the line is running.",
+          "One sentence on one line. It truncates and dims while the line is running.",
           "| Prop        | Type     | Default | Description                               |\n| ----------- | -------- | ------- | ----------------------------------------- |\n| `className` | `string` | -       | Additional classes to apply to the title. |"
         ],
         "apiIndex": 3

@@ -34,7 +34,7 @@ export default function InputGroupLabel() {
                 <InputGroupButton
                   variant="ghost"
                   aria-label="Help"
-                  className="ml-auto rounded-full"
+                  className="ml-auto"
                   size="icon-xs"
                 />
               }

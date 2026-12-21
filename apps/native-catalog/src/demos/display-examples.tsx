@@ -1,6 +1,6 @@
 import React, { Fragment, useState } from "react"
 import * as V from "@jackkkonggg/vega-native"
-import { colors, radii } from "@jackkkonggg/vega-tokens"
+import { colors, sharpRadii as radii } from "@jackkkonggg/vega-tokens"
 import { Image, useWindowDimensions, View, type TextStyle } from "react-native"
 
 import { DemoFrame, DemoIcon, DemoRow, Hint } from "./layout"
@@ -107,7 +107,6 @@ function AvatarMenu() {
         aria-label="Open account menu"
         style={{
           alignSelf: "center",
-          borderRadius: 20,
           paddingHorizontal: 0,
           paddingVertical: 0,
         }}
@@ -176,8 +175,8 @@ function SkeletonCard() {
     <DemoFrame width={320}>
       <V.Card style={{ padding: 24, gap: 24 }}>
         <View style={{ gap: 6 }}>
-          <V.Skeleton width="66.67%" />
-          <V.Skeleton width="50%" />
+          <V.TextLineSkeleton type="card-title" width="66.67%" />
+          <V.TextLineSkeleton type="card-meta" width="50%" />
         </View>
         <V.AspectRatio
           style={{ borderRadius: radii.sm, backgroundColor: p.muted }}
@@ -401,18 +400,18 @@ export const displayExamples = {
   "avatar-dropdown": AvatarMenu,
   "skeleton-avatar": () => (
     <DemoRow gap={16}>
-      <V.Skeleton width={40} height={40} round />
+      <V.Skeleton width={40} height={40} />
       <View style={{ gap: 8 }}>
-        <V.Skeleton width={150} />
-        <V.Skeleton width={100} />
+        <V.TextLineSkeleton type="body" width={150} />
+        <V.TextLineSkeleton type="metadata" width={100} />
       </View>
     </DemoRow>
   ),
   "skeleton-text": () => (
     <DemoFrame width={320} gap={8}>
-      <V.Skeleton />
-      <V.Skeleton />
-      <V.Skeleton width="75%" />
+      <V.TextLineSkeleton type="body" />
+      <V.TextLineSkeleton type="body" />
+      <V.TextLineSkeleton type="body" width="75%" />
     </DemoFrame>
   ),
   "skeleton-card": SkeletonCard,

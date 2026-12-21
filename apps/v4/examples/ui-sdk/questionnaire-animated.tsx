@@ -24,9 +24,6 @@ const items = [
   { name: "delivery", required: true },
 ] as const
 
-const itemClassName =
-  "data-active:animate-in data-active:fade-in-0 data-active:slide-in-from-bottom-2 data-active:duration-300 motion-reduce:animate-none"
-
 export function QuestionnaireAnimated() {
   function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -47,7 +44,7 @@ export function QuestionnaireAnimated() {
     >
       <QuestionnaireProgress />
 
-      <QuestionnaireItem className={itemClassName} name="task" required>
+      <QuestionnaireItem name="task" required>
         <QuestionnaireTitle>What should the agent do?</QuestionnaireTitle>
         <QuestionnaireDescription>
           Choose the task for this run.
@@ -66,7 +63,7 @@ export function QuestionnaireAnimated() {
         <QuestionnaireError />
       </QuestionnaireItem>
 
-      <QuestionnaireItem className={itemClassName} name="review" required>
+      <QuestionnaireItem name="review" required>
         <QuestionnaireTitle>
           How should the work be reviewed?
         </QuestionnaireTitle>
@@ -87,7 +84,7 @@ export function QuestionnaireAnimated() {
         <QuestionnaireError />
       </QuestionnaireItem>
 
-      <QuestionnaireItem className={itemClassName} name="delivery" required>
+      <QuestionnaireItem name="delivery" required>
         <QuestionnaireTitle>
           How should the result be delivered?
         </QuestionnaireTitle>

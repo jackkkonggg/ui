@@ -390,19 +390,11 @@ Use stable `messageId` values for message rows. That gives the scroller a
 specific row to preserve instead of guessing from whichever pixel happens to sit
 at the viewport edge.
 
-### Animating New Messages
+### Comparing message motion
 
-`MessageScrollerItem` can be animated directly. Create a motion version of the
-item, keep `messageId` and `scrollAnchor` on it, and use transform and opacity
-for the entrance.
-
-A common chat pattern is to animate the user's message when it is sent, then let
-the assistant reply stream into a regular row below it. Start the user row below
-its final position so it feels like it rises from the live edge of the viewport.
-
-```tsx
-const MotionMessageScrollerItem = motion.create(MessageScrollerItem)
-```
+Vega inserts new messages in place and keeps the scroll anchor stable. This example
+lets you compare optional entrance effects by sending a message after selecting a preset.
+Keep those effects off in ordinary conversations.
 
 <ComponentPreview
   styleName="ui-sdk-vega"

@@ -1,12 +1,12 @@
-import { Skeleton } from "@/styles/ui-sdk-vega/ui/skeleton"
+import { Skeleton, TextLineSkeleton } from "@/styles/ui-sdk-vega/ui/skeleton"
 
 export function SkeletonDemo() {
   return (
-    <div className="flex items-center gap-4">
-      <Skeleton className="h-12 w-12 rounded-full" />
-      <div className="space-y-2">
-        <Skeleton className="h-4 w-[250px]" />
-        <Skeleton className="h-4 w-[200px]" />
+    <div className="flex w-full max-w-sm items-center gap-4">
+      <Skeleton className="size-12 shrink-0" />
+      <div className="min-w-0 flex-1">
+        <TextLineSkeleton type="body" width="80%" />
+        <TextLineSkeleton type="metadata" width="55%" />
       </div>
     </div>
   )

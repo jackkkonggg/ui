@@ -56,6 +56,7 @@ export function ChartRadarMultiple() {
         >
           <RadarChart data={chartData}>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
@@ -65,11 +66,16 @@ export function ChartRadarMultiple() {
             />
             <PolarGrid />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.6}
             />
-            <Radar dataKey="mobile" fill="var(--color-mobile)" />
+            <Radar
+              isAnimationActive={false}
+              dataKey="mobile"
+              fill="var(--color-mobile)"
+            />
           </RadarChart>
         </ChartContainer>
       </CardContent>

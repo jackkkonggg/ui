@@ -55,7 +55,7 @@ function PaginationLink({
     <Button
       variant={isActive ? "outline" : "ghost"}
       size={size}
-      className={cn("cn-pagination-link", className)}
+      className={cn("cn-pagination-link vega-navigation", className)}
       render={
         <a
           aria-current={isActive ? "page" : undefined}

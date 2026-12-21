@@ -173,7 +173,7 @@ function ExampleChart({ entry, detail }: { entry: Example; detail: boolean }) {
               >
                 <SelectTrigger
                   aria-label="Date range"
-                  style={mac ? { borderRadius: 8, height: 38 } : undefined}
+                  style={mac ? { height: 38 } : undefined}
                 >
                   <SelectValue />
                 </SelectTrigger>

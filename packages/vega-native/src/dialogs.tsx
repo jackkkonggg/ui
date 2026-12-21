@@ -299,6 +299,7 @@ function DrawerHandle({
   stops: DrawerStops | undefined
   close: () => void
 }) {
+  const radii = useControlRadii()
   const p = usePalette()
   const points = stops?.points ?? []
   const index = stops ? points.indexOf(stops.value) : -1
@@ -337,7 +338,7 @@ function DrawerHandle({
           style={{
             width: 48,
             height: 4,
-            borderRadius: 2,
+            borderRadius: radii.sm,
             backgroundColor: p["muted-foreground"],
           }}
         />

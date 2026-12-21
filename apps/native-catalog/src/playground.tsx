@@ -163,7 +163,6 @@ export function Playground() {
       style={{
         borderWidth: 1,
         borderColor: p.border,
-        borderRadius: 8,
         overflow: "hidden",
       }}
     >
@@ -348,7 +347,6 @@ export function Playground() {
                   backgroundColor: p.muted,
                   borderWidth: 1,
                   borderColor: p.border,
-                  borderRadius: 6,
                   flex: wide ? 1 : undefined,
                   minHeight: wide ? 700 : 128,
                 }}

@@ -17,7 +17,13 @@ export const statuses = [
 function RecoveryAction() {
   const [failed, setFailed] = React.useState(false)
   return (
-    <SplitButton trigger={<Button size="icon-lg">+</Button>}>
+    <SplitButton
+      trigger={
+        <Button variant="outline" size="icon-lg">
+          +
+        </Button>
+      }
+    >
       <Button
         id="recovery"
         size="lg"

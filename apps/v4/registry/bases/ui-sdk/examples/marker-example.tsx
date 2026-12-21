@@ -73,12 +73,14 @@ function MarkerExample() {
         <MarkerIcon>
           <Spinner />
         </MarkerIcon>
-        <MarkerContent className="shimmer">
-          Marker with shimmer effect
+        <MarkerContent className="text-muted-foreground">
+          Processing request
         </MarkerContent>
       </Marker>
       <Marker role="status">
-        <MarkerContent className="shimmer">Thinking...</MarkerContent>
+        <MarkerContent className="text-muted-foreground">
+          Thinking...
+        </MarkerContent>
       </Marker>
       <Marker render={<a href="#" />}>
         <MarkerIcon>
@@ -163,7 +165,9 @@ function MarkerSeparator() {
         <MarkerContent>Compacting conversation</MarkerContent>
       </Marker>
       <Marker variant="separator" role="status">
-        <MarkerContent className="shimmer">Reading 4 files</MarkerContent>
+        <MarkerContent className="text-muted-foreground">
+          Reading 4 files
+        </MarkerContent>
       </Marker>
       <Marker variant="separator">
         <MarkerIcon>

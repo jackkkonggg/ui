@@ -115,7 +115,12 @@ await bundle({
   bundle: true,
   format: "esm",
   jsx: "automatic",
-  external: ["react", "class-variance-authority", "tailwind-merge"],
+  external: [
+    "./animated-size.js",
+    "react",
+    "class-variance-authority",
+    "tailwind-merge",
+  ],
 })
 
 const { light, dark, radii } = JSON.parse(
@@ -138,20 +143,23 @@ const corners = [...Object.keys(radii), "radius-artwork"].map((key) => [
   `var(--vega-${key})`,
 ])
 
+const {
+  radii: rounded,
+  sharpRadii: sharp,
+  subtleRadii: subtle,
+} = await import("../vega-tokens/index.js")
+const scales: Record<RadiusPreset, Record<string, number>> = {
+  sharp,
+  subtle,
+  rounded,
+}
+
 function radiusBlock(preset: RadiusPreset) {
   const selector = `[data-vega-radius="${preset}"]`
-  const subtle: Record<string, string> = {
-    "radius-xs": "1px",
-    "radius-sm": "2px",
-    "radius-md": "3px",
-  }
   const sizes: Record<string, string> = {}
-  for (const [key, value] of Object.entries(radii)) {
-    sizes[`vega-${key}`] = {
-      sharp: "0px",
-      subtle: subtle[key] ?? "4px",
-      rounded: value,
-    }[preset]
+  for (const key of Object.keys(radii)) {
+    const name = key.slice("radius-".length)
+    sizes[`vega-${key}`] = `${scales[preset][name]}px`
   }
   sizes["vega-radius-artwork"] =
     preset === "rounded" ? "var(--vega-radius-lg)" : "0px"

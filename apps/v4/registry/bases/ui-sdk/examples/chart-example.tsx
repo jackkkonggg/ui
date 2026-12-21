@@ -100,10 +100,12 @@ function ChartAreaExample() {
                 tickFormatter={(value) => value.slice(0, 3)}
               />
               <ChartTooltip
+                isAnimationActive={false}
                 cursor={false}
                 content={<ChartTooltipContent indicator="line" />}
               />
               <Area
+                isAnimationActive={false}
                 dataKey="desktop"
                 type="natural"
                 fill="var(--color-desktop)"
@@ -171,11 +173,20 @@ function ChartBarExample() {
                 tickFormatter={(value) => value.slice(0, 3)}
               />
               <ChartTooltip
+                isAnimationActive={false}
                 cursor={false}
                 content={<ChartTooltipContent indicator="dashed" />}
               />
-              <Bar dataKey="desktop" fill="var(--color-desktop)" radius={4} />
-              <Bar dataKey="mobile" fill="var(--color-mobile)" radius={4} />
+              <Bar
+                isAnimationActive={false}
+                dataKey="desktop"
+                fill="var(--color-desktop)"
+              />
+              <Bar
+                isAnimationActive={false}
+                dataKey="mobile"
+                fill="var(--color-mobile)"
+              />
             </BarChart>
           </ChartContainer>
         </CardContent>
@@ -238,8 +249,13 @@ function ChartLineExample() {
                 tickMargin={8}
                 tickFormatter={(value) => value.slice(0, 3)}
               />
-              <ChartTooltip cursor={false} content={<ChartTooltipContent />} />
+              <ChartTooltip
+                isAnimationActive={false}
+                cursor={false}
+                content={<ChartTooltipContent />}
+              />
               <Line
+                isAnimationActive={false}
                 dataKey="desktop"
                 type="monotone"
                 stroke="var(--color-desktop)"
@@ -247,6 +263,7 @@ function ChartLineExample() {
                 dot={false}
               />
               <Line
+                isAnimationActive={false}
                 dataKey="mobile"
                 type="monotone"
                 stroke="var(--color-mobile)"
@@ -327,10 +344,12 @@ function ChartPieExample() {
           >
             <PieChart>
               <ChartTooltip
+                isAnimationActive={false}
                 cursor={false}
                 content={<ChartTooltipContent hideLabel />}
               />
               <Pie
+                isAnimationActive={false}
                 data={pieChartData}
                 dataKey="visitors"
                 nameKey="browser"
@@ -420,6 +439,7 @@ function ChartRadarExample() {
           >
             <RadarChart data={radarChartData}>
               <ChartTooltip
+                isAnimationActive={false}
                 cursor={false}
                 content={<ChartTooltipContent indicator="line" />}
               />
@@ -429,11 +449,16 @@ function ChartRadarExample() {
               />
               <PolarGrid />
               <Radar
+                isAnimationActive={false}
                 dataKey="desktop"
                 fill="var(--color-desktop)"
                 fillOpacity={0.6}
               />
-              <Radar dataKey="mobile" fill="var(--color-mobile)" />
+              <Radar
+                isAnimationActive={false}
+                dataKey="mobile"
+                fill="var(--color-mobile)"
+              />
             </RadarChart>
           </ChartContainer>
         </CardContent>
@@ -490,7 +515,11 @@ function ChartRadialExample() {
                 className="first:fill-muted last:fill-background"
                 polarRadius={[86, 74]}
               />
-              <RadialBar dataKey="visitors" background />
+              <RadialBar
+                isAnimationActive={false}
+                dataKey="visitors"
+                background
+              />
               <PolarRadiusAxis tick={false} tickLine={false} axisLine={false}>
                 <Label
                   content={({ viewBox }) => {

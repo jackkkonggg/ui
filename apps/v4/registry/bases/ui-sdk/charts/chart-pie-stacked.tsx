@@ -83,6 +83,7 @@ export function ChartPieStacked() {
         >
           <PieChart>
             <ChartTooltip
+              isAnimationActive={false}
               content={
                 <ChartTooltipContent
                   labelKey="visitors"
@@ -96,8 +97,14 @@ export function ChartPieStacked() {
                 />
               }
             />
-            <Pie data={desktopData} dataKey="desktop" outerRadius={60} />
             <Pie
+              isAnimationActive={false}
+              data={desktopData}
+              dataKey="desktop"
+              outerRadius={60}
+            />
+            <Pie
+              isAnimationActive={false}
               data={mobileData}
               dataKey="mobile"
               innerRadius={70}

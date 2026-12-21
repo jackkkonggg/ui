@@ -1,0 +1,19 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "animated-size",
+  "dependencies": [
+    "cn@^0.2.2"
+  ],
+  "registryDependencies": [
+    "@vega/theme"
+  ],
+  "files": [
+    {
+      "path": "ui/animated-size.tsx",
+      "content": "\"use client\"\n\nimport type * as React from \"react\"\nimport { cn } from \"cn\"\n\ntype SizeAxis = \"width\" | \"height\" | \"both\"\n\nfunction observeSize(axis: SizeAxis) {\n  return (face: HTMLSpanElement | null) => {\n    const slot = face?.parentElement\n    if (!face || !slot || typeof ResizeObserver === \"undefined\") return\n    const observer = new ResizeObserver(([entry]) => {\n      if (!entry || !face.getClientRects().length) return\n      const box = entry.borderBoxSize[0]\n      if (axis !== \"height\")\n        slot.style.width = (box?.inlineSize ?? entry.contentRect.width) + \"px\"\n      if (axis !== \"width\")\n        slot.style.height = (box?.blockSize ?? entry.contentRect.height) + \"px\"\n    })\n    observer.observe(face)\n    return () => {\n      observer.disconnect()\n      slot.style.removeProperty(\"width\")\n      slot.style.removeProperty(\"height\")\n    }\n  }\n}\n\nconst observers = {\n  width: observeSize(\"width\"),\n  height: observeSize(\"height\"),\n  both: observeSize(\"both\"),\n}\n\ntype AnimatedSizeProps = {\n  children: React.ReactNode\n  \"data-action-label\"?: string\n  gap?: number\n  axis?: SizeAxis\n  className?: string\n  contentClassName?: string\n}\n\nfunction AnimatedSize({\n  children,\n  axis = \"both\",\n  className,\n  contentClassName,\n  gap,\n  \"data-action-label\": label,\n  ...props\n}: AnimatedSizeProps) {\n  return (\n    <span\n      {...props}\n      style={{ gap }}\n      data-animated-size={axis}\n      className={cn(\n        \"inline-flex min-w-0 items-start overflow-clip\",\n        axis === \"height\" && \"w-full\",\n        className\n      )}\n    >\n      <span\n        data-action-label={label}\n        ref={observers[axis]}\n        className={cn(\n          \"block shrink-0\",\n          axis === \"height\" ? \"w-full\" : \"w-max\",\n          contentClassName\n        )}\n      >\n        {children}\n      </span>\n    </span>\n  )\n}\n\nfunction AnimatedContent({\n  axis = \"width\",\n  contentClassName,\n  className,\n  gap,\n  ...props\n}: AnimatedSizeProps) {\n  return (\n    <AnimatedSize\n      {...props}\n      axis={axis}\n      data-action-fit=\"\"\n      className={cn(\"items-center justify-center gap-[inherit]\", className)}\n      contentClassName={cn(\n        \"inline-flex items-center justify-center gap-[inherit]\",\n        contentClassName\n      )}\n      gap={gap}\n    />\n  )\n}\n\nexport { AnimatedContent, AnimatedSize }\n",
+      "type": "registry:ui",
+      "target": "@ui/animated-size.tsx"
+    }
+  ],
+  "type": "registry:ui"
+}

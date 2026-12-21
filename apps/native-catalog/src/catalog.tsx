@@ -13,17 +13,19 @@ import {
   Input,
   OverlayHost,
   Text,
+  motion,
   useMotionValue,
   useReducedMotion,
   usePalette,
   VegaAppearanceProvider,
 } from "@jackkkonggg/vega-native"
-import { radii, type ColorMode } from "@jackkkonggg/vega-tokens"
+import { sharpRadii as radii, type ColorMode } from "@jackkkonggg/vega-tokens"
 import AsyncStorage from "@react-native-async-storage/async-storage"
 import {
   Animated,
   Appearance,
   DeviceEventEmitter,
+  Easing,
   Keyboard,
   Linking,
   Platform,
@@ -105,15 +107,13 @@ function HeaderLink({
   const active = target.section === page.section && target.slug === page.slug
   const label = section === "Foundations" ? "Getting Started" : section
   const [hover, setHover] = useState(false)
-  const opacity = useMotionValue(hover ? 1 : 0.8, 150)
-  const selection = useMotionValue(Number(active), 150)
+  const opacity = useMotionValue(hover ? 1 : 0.8, motion.snap, Easing.linear)
+  const selection = useMotionValue(Number(active), motion.snap, Easing.linear)
   return (
     <Action
       testID={"section-" + section.toLowerCase()}
       focusOnPress
-      highlightDuration={150}
       restingBackgroundColor={p.accent.slice(0, 7) + "00"}
-      pressFeedback
       accessibilityLabel={label}
       accessibilityState={{ selected: active }}
       onHoverIn={() => setHover(true)}
@@ -131,7 +131,7 @@ function HeaderLink({
         style={{
           ...StyleSheet.absoluteFill,
           backgroundColor: p.muted,
-          borderRadius: radii.md - 1,
+          borderRadius: radii.sm,
           opacity: selection,
         }}
       />
@@ -433,7 +433,6 @@ function CatalogShell({
                     : p.muted
                   : "transparent"
               }
-              highlightDuration={150}
               style={
                 desktopSearch
                   ? {
@@ -468,7 +467,6 @@ function CatalogShell({
                 onPress={() =>
                   void Linking.openURL("https://github.com/jackkkonggg/ui")
                 }
-                highlightDuration={150}
                 style={{ width: 42, minHeight: 32, justifyContent: "center" }}
               >
                 <Svg
@@ -491,7 +489,6 @@ function CatalogShell({
                 "Switch to " + (mode === "dark" ? "light" : "dark") + " theme"
               }
               onPress={toggleTheme}
-              highlightDuration={150}
               style={{
                 minHeight: 32,
                 width: 32,

@@ -74,10 +74,11 @@ export function ChartRadialLabel() {
             outerRadius={110}
           >
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel nameKey="browser" />}
             />
-            <RadialBar dataKey="visitors" background>
+            <RadialBar isAnimationActive={false} dataKey="visitors" background>
               <LabelList
                 position="insideStart"
                 dataKey="browser"

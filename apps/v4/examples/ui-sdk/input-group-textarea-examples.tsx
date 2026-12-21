@@ -98,7 +98,7 @@ export function InputGroupTextareaExamples() {
             <InputGroupButton
               variant="default"
               size="icon-xs"
-              className="ml-auto rounded-full"
+              className="ml-auto rounded-sm"
             >
               <ArrowUpIcon />
               <span className="sr-only">Send</span>

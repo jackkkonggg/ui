@@ -67,10 +67,12 @@ export function ChartLineLabel() {
               tickFormatter={(value) => value.slice(0, 3)}
             />
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent indicator="line" />}
             />
             <Line
+              isAnimationActive={false}
               dataKey="desktop"
               type="natural"
               stroke="var(--color-desktop)"

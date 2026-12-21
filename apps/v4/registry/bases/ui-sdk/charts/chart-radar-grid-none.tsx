@@ -52,6 +52,7 @@ export function ChartRadarGridNone() {
         >
           <RadarChart data={chartData}>
             <ChartTooltip
+              isAnimationActive={false}
               cursor={false}
               content={<ChartTooltipContent hideLabel />}
             />
@@ -60,6 +61,7 @@ export function ChartRadarGridNone() {
               tickFormatter={(month: string) => month.slice(0, 3)}
             />
             <Radar
+              isAnimationActive={false}
               dataKey="desktop"
               fill="var(--color-desktop)"
               fillOpacity={0.6}

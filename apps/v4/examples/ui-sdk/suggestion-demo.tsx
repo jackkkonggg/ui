@@ -114,7 +114,7 @@ export function SuggestionDemo() {
               <InputGroupButton
                 size="icon-sm"
                 variant="outline"
-                className="rounded-full"
+
                 aria-label="Attach files"
               >
                 <PlusIcon />
@@ -123,7 +123,7 @@ export function SuggestionDemo() {
                 type="submit"
                 size="icon-sm"
                 variant="default"
-                className="ml-auto rounded-full"
+                className="ml-auto rounded-sm"
                 disabled={!canSend}
                 aria-label="Send"
               >

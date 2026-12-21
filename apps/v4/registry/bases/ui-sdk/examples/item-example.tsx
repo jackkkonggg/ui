@@ -1409,10 +1409,9 @@ function ItemHeaderAndFooterExamples() {
             authentication and error handling.
           </ItemDescription>
         </ItemContent>
-        <ItemFooter>
-          <span className="text-sm text-muted-foreground">
-            Category: Technical • 3 attachments
-          </span>
+        <ItemFooter className="flex-wrap justify-start gap-x-3 gap-y-1 text-sm text-muted-foreground">
+          <span>Category: Technical</span>
+          <span>3 attachments</span>
         </ItemFooter>
       </Item>
     </Example>

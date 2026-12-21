@@ -60,10 +60,12 @@ export function AnalyticsCard() {
           }}
         >
           <ChartTooltip
+            isAnimationActive={false}
             cursor={false}
             content={<ChartTooltipContent indicator="line" hideLabel />}
           />
           <Area
+            isAnimationActive={false}
             dataKey="visitors"
             type="linear"
             fill="var(--color-visitors)"

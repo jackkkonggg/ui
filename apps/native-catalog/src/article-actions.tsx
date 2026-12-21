@@ -24,7 +24,6 @@ export function ArticleActions({ getMarkdown }: { getMarkdown: () => string }) {
       <Action
         testID="copy-page"
         restingBackgroundColor={p.secondary}
-        highlightDuration={150}
         framed
         accessibilityLabel="Copy page as Markdown"
         onPress={() => {

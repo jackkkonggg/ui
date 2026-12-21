@@ -1,5 +1,6 @@
+"use client"
+
 import * as React from "react"
-import { CaretRightIcon } from "@phosphor-icons/react/ssr"
 import { cn } from "cn"
 
 import {
@@ -7,6 +8,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from "@/registry/bases/ui-sdk/ui/collapsible"
+import { MorphIcon } from "@/registry/bases/ui-sdk/ui/morph-icon"
 
 function Trace({ className, ...props }: React.ComponentProps<"div">) {
   return (
@@ -33,7 +35,7 @@ function TraceLine({
       data-slot="trace-line"
       data-status={status}
       className={cn(
-        "cn-trace-line flex w-fit max-w-full min-w-0 items-center text-muted-foreground transition-colors in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:*:data-[slot=trace-title]:shimmer",
+        "cn-trace-line vega-tint flex w-fit max-w-full min-w-0 items-center text-muted-foreground in-[a,button]:cursor-pointer in-[a:hover,button:hover]:text-foreground data-[status=error]:text-destructive data-[status=error]:in-[a:hover,button:hover]:text-destructive data-[status=pending]:opacity-60 data-[status=running]:opacity-60",
         className
       )}
       {...props}
@@ -59,10 +61,7 @@ function TraceTitle({ className, ...props }: React.ComponentProps<"span">) {
   return (
     <span
       data-slot="trace-title"
-      className={cn(
-        "cn-trace-title min-w-0 truncate motion-reduce:shimmer-none",
-        className
-      )}
+      className={cn("cn-trace-title min-w-0 truncate", className)}
       {...props}
     />
   )
@@ -76,7 +75,7 @@ function TraceDescription({
     <span
       data-slot="trace-description"
       className={cn(
-        "cn-trace-description shrink-0 text-muted-foreground tabular-nums",
+        "cn-trace-description shrink-0 font-mono text-muted-foreground tabular-nums",
         className
       )}
       {...props}
@@ -120,15 +119,19 @@ function TraceCollapsibleTrigger({
     <CollapsibleTrigger
       data-slot="trace-collapsible-trigger"
       className={cn(
-        "cn-trace-collapsible-trigger group/trace-collapsible-trigger flex w-fit max-w-full min-w-0 cursor-pointer items-center text-left text-muted-foreground transition-colors outline-none hover:text-foreground has-[[data-status=error]]:text-destructive",
+        "cn-trace-collapsible-trigger group/trace-collapsible-trigger vega-tint flex w-fit max-w-full min-w-0 cursor-pointer items-center text-left text-muted-foreground outline-none hover:text-foreground has-[[data-status=error]]:text-destructive",
         className
       )}
       {...props}
     >
-      {children}
-      <TraceIcon className="group-aria-expanded/trace-collapsible-trigger:rotate-90 motion-safe:transition-transform">
-        <CaretRightIcon />
-      </TraceIcon>
+      {({ open }) => (
+        <>
+          {children}
+          <TraceIcon>
+            <MorphIcon name="chevron" active={open} />
+          </TraceIcon>
+        </>
+      )}
     </CollapsibleTrigger>
   )
 }
