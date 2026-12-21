@@ -1,8 +1,8 @@
 # Vega packages
 
-GitHub Packages hosts four private npm packages under `@jackkkonggg`. The source repository, tags and GitHub release notes are public. Keep credentials and private details out of commit messages and release notes.
+The four Vega npm packages use the `@jackkkonggg` scope. Private distribution is pending. The source repository, tags and GitHub release notes are public. Keep credentials and private details out of commit messages and release notes.
 
-## Install
+## Install after private publication
 
 Add this line to the consuming project's `.npmrc`. Other scopes keep using their existing registry.
 
@@ -40,6 +40,8 @@ pnpm pack:vega
 
 Choose `patch` for a compatible fix, `minor` for compatible features and `major` for breaking changes. Supply one or more of `web`, `native`, `tokens`, `ui`. A shared bump includes patch bumps for the renderers unless you explicitly selected them too. Include web for registry or stylesheet changes that affect its generated output. When native changes, run `pod install --no-repo-update` in both native catalog platform directories and commit both lockfiles. Review the archives in `.codex-artifacts/vega-release`.
 
-Commit the changes with a descriptive subject and push to main. Use **Actions → Release Vega packages → Run workflow** on main, or run `gh workflow run vega-release.yml --ref main`. Ordinary pushes never publish packages. The upstream shadcn release commands are separate.
+Commit the changes with a descriptive subject and push to main. Run **Actions → Verify Vega release archives** to test and package the selected versions. This public workflow has read-only permissions.
 
-The workflow tests, packs and publishes only bumped versions, starting with shared dependencies. It checks private visibility and creates a GitHub release and tag such as `vega-web@0.7.12` at the tested commit. Commit subjects since the previous package tag form the changelog. Each package has its own version. Existing tags are skipped. For a partial failure, retry the same commit. An already published archive must match byte for byte before tagging can resume. Never move a tag or replace published contents. Pin the prior version in consumers to roll back and issue a new patch for corrections.
+## Publication boundary
+
+Do not publish from this public repository. GitHub assigned public visibility to a linked package even with npm's `--access restricted`. Use a private publisher and verify visibility before creating a package tag such as `vega-web@0.7.12` on the tested source commit. Never move a release tag or replace an existing version. The upstream shadcn release commands are separate.
