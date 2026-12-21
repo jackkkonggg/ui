@@ -10,7 +10,7 @@ Review [Vega design preferences](../../docs/vega-preferences.md) when composing 
 
 ## Install in a native app
 
-In this workspace, add `@jackkkonggg/vega-native` with the `workspace:*` range. To use the unpublished package elsewhere, run `pnpm pack --pack-destination <directory>` in each of `packages/vega-tokens`, `packages/vega-ui` and `packages/vega-native`. Install the three tarballs and point your package manager’s `@jackkkonggg/vega-tokens` and `@jackkkonggg/vega-ui` overrides at the local tarballs. The [consumer check](../../apps/native-catalog/scripts/check-consumer.mjs) demonstrates the install and bundles both Apple renderers.
+In this workspace, add `@jackkkonggg/vega-native` with the `workspace:*` range. In other apps, [configure GitHub Packages](https://github.com/jackkkonggg/ui/blob/main/docs/vega-packages.md) and run `pnpm add --save-exact @jackkkonggg/vega-native`. The package pins its shared models and tokens. The [consumer check](../../apps/native-catalog/scripts/check-consumer.mjs) demonstrates the install and bundles both Apple renderers.
 
 Install `react-native-svg` as a direct application dependency. The catalog uses 15.16.2 and the Mac app uses 15.15.5. Keep a single copy of the renderer. The `/controls` and `/chart-plot` entry points use React Native and SVG without the VegaNative pod. For the complete package, run `pod install` in each Apple target. Hosts that declare pods manually should include both entries and adjust the paths to their node_modules directory.
 

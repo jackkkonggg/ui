@@ -8,7 +8,7 @@ Pod::Spec.new do |s|
   s.homepage = 'https://github.com/jackkkonggg/ui'
   s.license = { :type => 'MIT', :file => 'LICENSE.md' }
   s.author = 'Vega Design'
-  s.source = { :git => 'https://github.com/jackkkonggg/ui.git', :tag => s.version.to_s }
+  s.source = { :git => 'https://github.com/jackkkonggg/ui.git', :tag => "vega-native@#{s.version}" }
   s.osx.deployment_target = '15.0'
   s.ios.deployment_target = '16.0'
   s.source_files = 'apple/*.m'

@@ -34,9 +34,9 @@ Use the spring for contact, release and switch travel. Use the ease curve for
 layout, linear interpolation for opacity and elapsed time, and `morphProgress`
 for path changes. Match the named intent even when two durations are equal.
 
-## Use the package locally
+## Install
 
-From the fork root, run `pnpm --filter @jackkkonggg/vega-tokens pack --pack-destination /tmp`. Install the resulting tarball in a consumer with `pnpm add /tmp/jackkkonggg-vega-tokens-0.2.2.tgz`. Existing shadcn registry installs carry the CSS values in their theme item and work independently of this package.
+[Configure GitHub Packages](https://github.com/jackkkonggg/ui/blob/main/docs/vega-packages.md) and run `pnpm add --save-exact @jackkkonggg/vega-tokens`. For a local preview, run `pnpm --filter @jackkkonggg/vega-tokens pack --pack-destination /tmp` and install the resulting archive. Existing shadcn registry installs carry the CSS values in their theme item and work independently of this package.
 
 ## Change a token
 

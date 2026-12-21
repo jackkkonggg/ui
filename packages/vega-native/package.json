@@ -1,8 +1,17 @@
 {
   "name": "@jackkkonggg/vega-native",
-  "version": "0.3.7",
+  "version": "0.3.8",
   "description": "Vega components for React Native on iOS and macOS.",
   "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jackkkonggg/ui.git",
+    "directory": "packages/vega-native"
+  },
   "types": "./src/index.ts",
   "main": "./src/index.ts",
   "exports": {

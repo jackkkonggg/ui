@@ -39,6 +39,8 @@
     "sync:templates": "./scripts/sync-templates.sh \"templates/*\"",
     "check": "pnpm lint && turbo run typecheck format:check",
     "release": "changeset version",
+    "version:vega": "node scripts/vega-release.mjs version",
+    "pack:vega": "node scripts/vega-release.mjs pack",
     "pub:beta": "cd packages/shadcn && pnpm pub:beta",
     "pub:rc": "cd packages/shadcn && pnpm pub:rc",
     "pub:release": "cd packages/shadcn && pnpm pub:release",

@@ -1,8 +1,12 @@
 {
   "name": "@jackkkonggg/vega-web",
-  "version": "0.7.11",
+  "version": "0.7.12",
   "description": "Vega registry components for React and Tailwind CSS.",
   "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
   "type": "module",
   "repository": {
     "type": "git",

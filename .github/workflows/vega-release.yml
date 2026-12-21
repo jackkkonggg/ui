@@ -1,0 +1,47 @@
+name: Release Vega packages
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vega-packages
+  cancel-in-progress: false
+
+jobs:
+  release:
+    if: github.repository == 'jackkkonggg/ui' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    permissions:
+      contents: write
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+      - run: npm install --global pnpm@10.33.4
+      - run: pnpm install --frozen-lockfile
+      - run: node --test scripts/vega-release.test.mjs
+      - run: pnpm --filter @jackkkonggg/vega-tokens test
+      - run: pnpm --filter @jackkkonggg/vega-ui typecheck
+      - run: pnpm --filter @jackkkonggg/vega-web exec playwright install --with-deps --only-shell chromium
+      - run: pnpm test:vega
+      - run: pnpm pack:vega
+      - run: git diff --exit-code
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          registry-url: https://npm.pkg.github.com
+          scope: '@jackkkonggg'
+      - name: Publish verified archives and create GitHub releases
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/vega-release.mjs publish

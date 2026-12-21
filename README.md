@@ -1,6 +1,8 @@
 # Vega Design
 
-Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships our Vega theme, a restyle of shadcn’s Vega style with Vega v1’s dark palette and 32, 38, and 44px controls. Vega uses original Onest for interface text and IBM Plex Mono for code. Phosphor supplies the icons. The separate ui-sdk library supplies interactive behavior for components such as Combobox, Carousel, and Calendar.
+Vega is a fork of shadcn/ui with the upstream component APIs, charts, blocks, examples, and documentation. The registry ships our Vega theme, a restyle of shadcn’s Vega style with Vega v1’s dark palette and 32, 40, and 48px controls. Vega uses original Onest for interface text and IBM Plex Mono for code. Phosphor supplies the icons. The separate ui-sdk library supplies interactive behavior for components such as Combobox, Carousel, and Calendar.
+
+[Install or release the four private Vega packages](docs/vega-packages.md).
 
 ## Run the docs
 

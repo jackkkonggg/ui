@@ -8,6 +8,8 @@ This package builds React components from the same Vega registry files used by t
 
 ## Use the package
 
+[Configure GitHub Packages](https://github.com/jackkkonggg/ui/blob/main/docs/vega-packages.md) and run `pnpm add --save-exact @jackkkonggg/vega-web`.
+
 In a Tailwind CSS 4.3 app, import the SDK layer before Tailwind and the Vega theme after it. The theme registers the package with Tailwind’s scanner. Put `data-vega-theme="dark"` and the `dark` class on the container or document. For light mode, use `data-vega-theme="light"` without the class. Define the sans and mono font variables for Onest and IBM Plex Mono in the app.
 
 ```css
@@ -264,7 +266,7 @@ pnpm --filter @jackkkonggg/vega-web test
 pnpm --filter @jackkkonggg/vega-web pack --pack-destination /tmp
 ```
 
-Until a registry release is available, put the resulting tarball in the consuming repository and install it with a relative `file:` dependency. Bump the version when updating the package in a consumer so its lockfile records a new artifact.
+For a local preview, install the resulting tarball with a relative `file:` dependency. Switch back to the registry version before committing the consumer lockfile.
 
 
 Use `<ActionGroup wrap>` to wrap independent controls with an 8-unit gap on both axes.

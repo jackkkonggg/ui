@@ -1,8 +1,12 @@
 {
   "name": "@jackkkonggg/vega-tokens",
-  "version": "0.2.2",
+  "version": "0.2.3",
   "description": "Vega colors, radii, typography and motion for JavaScript renderers.",
   "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
   "repository": {
     "type": "git",
     "url": "https://github.com/jackkkonggg/ui.git",
