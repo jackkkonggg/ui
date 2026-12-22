@@ -21,6 +21,10 @@ for exact recipes. These examples explain how to apply them in a screen.
   triggers. Match heights, baselines, icon centers and stroke weights. Inspect
   the ink inside the box, especially the Play triangle beside its label and
   the Dolby Vision logo beside metadata. Equal bounding boxes can still look wrong.
+  On a line of logos, centre each one and compare their visible heights. 5.1 must not
+  tower over Dolby Atmos.
+- Keep tags in one row the same size, with tight vertical padding. Keep an icon close
+  to its label. Look for gaps nobody can explain, such as an empty header above a page.
 - Fit controls to their content. Cap a season selector so a long label can
   truncate. Animate a changing action's width and move its neighbors with it.
   Reserve space for asynchronous content and keep morphing icons in one slot.
@@ -31,17 +35,38 @@ for exact recipes. These examples explain how to apply them in a screen.
   a progress ring is visible. Size independent source filters to their
   labels. Keep equal columns for actual grids and aligned menu rows.
 - Keep surfaces sharp. Round counts, switches, conventional status and radio
-  indicators, and timed carousel marks. Use 12-unit straight dashes with 4-unit
+  indicators, and timed carousel marks. Keep a status mark over artwork square, grey and
+  translucent. Use 12-unit straight dashes with 4-unit
   gaps for manual pages. Let horizontal swipes follow the fingers and settle
   by page. Vertical scrolling belongs to the page.
 - Use Onest for reading and IBM Plex Mono for compact data. Show diagnostics
   when something needs attention. Make selection clear beyond an icon fill.
   A recommended source's rocket should share its green emphasis.
+- Put badges, buttons, rank numbers and scrims over a white frame, a grey one and a dark one.
+  Each must stay readable, and no scrim may show a band. The player's top and bottom
+  scrims mirror each other.
+- Use the underlined tabs to move between pages and sections, as in Library, Profile
+  and a title page. Do not mix in a segmented control for the same job.
+- Run menu, select and popover rows to the panel's edges. The padded version is banned.
+  A new list should look like the season selector's.
+- Show hierarchy with size, tone and space before adding a line. Fade secondary facts
+  such as a date behind the title.
+- Write in sentence case with short labels: “Season paused”, not how to resume it.
+  Write episodes as S01E04. Never write “Loading…”. Separate facts with space or a
+  hairline, never with “•” or “·”.
+- Show at most three significant figures for a size, speed or bitrate, and update a
+  live one at most twice a second.
 
 ## Review the interaction
 
+- Hover and press every rectangle that can be clicked: buttons, filters, chips, player controls,
+  source rows and the trigger of a closed menu. Each grows and draws in. An open menu's
+  trigger, tabs and flush list rows keep still. An episode row draws in from both ends
+  at the same height, with its controls.
+- Focus each control with the keyboard. It shows one square ring, with no browser
+  outline under it. On a Mac, everything clickable shows the pointing hand.
 - Inspect both sides of a joined control on hover, press and open. Paint the
-  seam once. Keep Play and its options aligned as one unit. A press compresses
+  seam once. A split button grows as one unit, and its halves never part. A press compresses
   the card or independent action. Check the first and last item's entire ring
   through hover, press and release at every clipping boundary.
 - Keep watch progress square and flush to the bottom and both sides of its
@@ -50,12 +75,43 @@ for exact recipes. These examples explain how to apply them in a screen.
 - Use the same tab geometry on Library and title pages. Keep one moving
   underline when switching between a short list and a paged rail. Reverse
   before it settles. Check disclosure height and icon motion together.
-- Match static skeletons to the final content. Crossfade page content over
-  300 ms. Check a warm response and a slow one for flashes or jumps.
+- Match static skeletons to the final content, and check them again after any change
+  of layout. Crossfade page content over 300 ms, the same way for every kind of
+  content on the page. Check a warm response, a slow one, Back, and a return from
+  the player for flashes, jumps or a hard cut.
+- Never show a title as text and then swap it for its artwork. Hold the
+  placeholder until the artwork arrives or is known to be missing.
+- Open a title page at its top. Going back returns to the same place, with filters and
+  search as they were. Scroll the page itself and keep its controls sticky; avoid a
+  second scroll area inside it.
+- Swipe a rail sideways on a trackpad, then scroll down across it. It pages by a
+  full page and never catches the vertical scroll. Compare its feel with the
+  version it replaces.
+- Rest the pointer on an icon-only action and on a name that is cut short. The first
+  names itself. The second shows the whole name, and a file its whole path.
+- Hover a countdown such as Up next, or tiles that rotate together. Their timing
+  does not change.
 - Exercise entry, dismissal and immediate reopening in the actual host.
   A source picker must cancel pending work when closed and finish its visual
-  exit. Check pointer, touch, keyboard and the package's reduced-motion path.
+  exit. A click anywhere outside a dialog closes it, above and below it too. On a
+  confirmation it means Cancel. Check that it stays open while its action runs.
+  Check pointer, touch, keyboard and the package's reduced-motion path.
   Record motion when a still image cannot show the failure.
+
+## Present the work
+
+- Before building a new screen or replacing a disliked one, offer several real options in
+  one HTML file and open it in the owner's browser. Do not publish it. Build the options from Vega's own
+  components and tokens, with realistic data, and draw every menu and state.
+- Match the chosen option exactly. Compare the build with it before showing it.
+- Find alignment, height, clipping and state problems before the owner does. Look at
+  every affected screen with real data.
+- Show a change to the interface as annotated before and after pictures in the reply. Show
+  motion as a recording.
+- A fault in one place is a fault in its family. Check the sibling screens and both
+  web and Mac, fix the shared component, and say what was checked.
+- Assistive technology is outside the scope of the Vega apps. Leave what these packages
+  already do in place. Keyboard use, focus and pointer targets stay in scope.
 
 ## How to carry feedback forward
 

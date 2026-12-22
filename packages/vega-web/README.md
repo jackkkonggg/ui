@@ -79,7 +79,8 @@ Use `AnimatedSize` from `/button` to fit both dimensions, or pass `axis="width"`
 uses it for text and label sets. Keep growing controls outside the clipped content slot.
 Use `ActionGroup` from `/button-group` for independent actions with an 8 px default gap.
 Use `ButtonGroup` for joined segments, or `SplitButton` for an action with a wrapped menu trigger.
-Joined controls stay stationary. Use matching sizes for text and icon buttons.
+The halves of a joined control stay together. The package also holds popup triggers still; the
+[shared rules](../../docs/vega-direction.md#interactions) now ask a closed trigger to answer like any button. Use matching sizes for text and icon buttons.
 
 ```tsx
 import { Button, ProgressButton } from "@jackkkonggg/vega-web/button"

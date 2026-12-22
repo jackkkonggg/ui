@@ -101,7 +101,7 @@ panel narrower than the window, including keyboard movement across rows.
 
 ## Interaction and motion
 
-Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 70 ms and release over 300 ms. Leave room at the edges for that movement. Keep navigation, overlay anchors and joined controls stationary. `ButtonGroup` owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. `SplitButton` uses that same group.
+Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 70 ms and release over 300 ms. Leave room at the edges for that movement. Keep navigation and the halves of joined controls stationary. The package also holds popup triggers and radio cards still; the shared rules now ask them to answer like any button. `ButtonGroup` owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. `SplitButton` uses that same group.
 
 Use `ActionGroup` for separate actions in a row. Its default gap is 8 points. Pair text and icon sizes by suffix, such as `size="lg"` and `size="icon-lg"`. The xs, sm, default and lg controls have minimum heights of 24, 32, 40 and 48 points. Their matching icon slots are 12, 16, 16 and 20 points. Use `ProgressButton progress={fraction}` to show a 0–1 progress value at the bottom edge without changing button geometry.
 

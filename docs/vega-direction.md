@@ -124,21 +124,27 @@ alone does not establish parity.
   visual weight within the current glyph box, keeping corrections in the shared icon path. Check optical alignment
   against both light and dark surfaces after measuring the top and bottom edges.
 - Use theme roles. The dark popover surface is `#101012`. Secondary actions use 10% foreground at rest,
-  15% on hover and 20% on press with a transparent border. Avoid decorative blur.
+  15% on hover and 20% on press with a transparent border. An action beside a select, such as Download season,
+  takes the select's dark outlined face. Use blur only behind a translucent control or mark over artwork
+  or video. Never add a glow or halo to a button.
+- Marks over artwork use a square, grey, translucent plate that stays legible on a white frame.
+  Scrims ease smoothly to nothing. The player's top and bottom scrims are symmetric.
+- In the iPhone design, the floating top and bottom bars and the player use Liquid Glass. Buttons, artwork and sheets stay `sharp`.
 - Apply the [type guide](../apps/v4/content/docs/%28root%29/typography-rules.mdx). Use Onest for names,
   choices and sentences, including diagnostic explanations. Use IBM Plex Mono for standalone
   measurements, codes, durations, years, counts and tags. A headline statistic uses `stat`.
   Use sentence case. Only `reading` and `tag` transform words to capitals. Preserve authored identifiers.
 - Align adjacent text on a common baseline. Centre a single icon against its accompanying line.
+  Centre format and service logos on the line and equalise their visible heights. Service logos may be slightly larger.
   In a stack, align a row icon to the first line and a trailing action to the full group.
   Keep intentional brand offsets when migrating components. Compare visible ink after fonts load.
 - Use a surface or border change for selected controls, backed by a label or mark. Keep the meaning
   consistent across text, icon and background. Show diagnostic detail when it helps resolve a problem.
-- Never use a bullet (U+2022) as an inline separator in UI copy or metadata. Lay out adjacent labels
+- Never use a bullet (U+2022) or a middle dot (U+00B7) as an inline separator in UI copy or metadata. Lay out adjacent labels
   with spacing. Use a hairline divider when the grouping needs a visible boundary. Keep list markers,
   password masks and user-provided text intact.
 - Keep the hero title and synopsis legible over the artwork. Separate facts with hairline rules. Show quality
-  and HDR choices in playback settings. Keep the Play split button, More info and Watchlist at the leading edge and
+  and HDR choices in playback settings, and HDR only for a video that has it. Keep the Play split button, More info and Watchlist at the leading edge and
   place the timed controller at the trailing edge of that same row.
 
 ### Interactions
@@ -157,8 +163,12 @@ alone does not establish parity.
    Limit the text inside the measured face, keep the caret visible, and size the popup separately.
    Vega's season selector caps the trigger at the smaller of 256 units and the available width.
    Full-width form fields retain the width of their column.
-2. **Give the whole action feedback.** Independent buttons grow to 1.02 on fine pointer hover and
-   compress to 0.98 on press. Keep joined segments, navigation and popup anchors stationary.
+2. **Give the whole action feedback.** Every rectangular control that stands alone grows to 1.02 on fine pointer
+   hover and compresses to 0.98 on press: buttons, filters, chips, transport controls and the trigger of a closed
+   popup. A wide row that is itself a button, such as a source, uses 1.01 and 0.99. A split button moves as one unit.
+   Keep its halves together, and keep tabs, navigation, flush list rows and the trigger of an open popup stationary.
+   An episode row only draws in, to 0.99 of its width at a constant height, controls included.
+   Keyboard focus draws one ring that follows the control's corners. Suppress the browser's outline beneath it.
    Paint the shared edge once at the same strength as the outline. Keep the full edge visible on hover and when open. Keep glyphs at the control's scale.
    Text links can nudge their arrow by two units. Keep disabled controls and structural navigation still.
    Leave room for the largest visual bounds at every scroll, clip and layout boundary. Allow for the
@@ -176,9 +186,12 @@ alone does not establish parity.
    and Reduce Motion show the final state immediately. A preference change during animation must settle it.
 5. **Match the overlay to its use.** Anchored menus, selects and popovers enter on ui with a linear
    fade, scale from 0.96 and 6 units of travel from the resolved anchor. Close on snap. Keyboard activation
-   settles immediately. Select rows meet the panel edges. Mark the selection with a 2-unit foreground stripe
+   settles immediately. Menu, select and popover rows meet the panel edges. Mark the selection with a 2-unit foreground stripe
    and a check. Keep platform sheet gestures for compact menus. Repeated use still gets a visible
-   pointer entry and exit. Tooltips use a short fade. Keep anchor placement stable on dismissal.
+   pointer entry and exit. Tooltips use a short fade. In the Vega apps the first opens after 300 ms and the next one at once. Keep anchor placement stable on dismissal.
+   A press anywhere outside a dialog closes it. For a confirmation that press means Cancel, so it never performs
+   the action. Hold a dialog open only while its action is running or when closing would lose something typed.
+   Use `AlertDialog`, which ignores a press outside, only for a question that must be answered. Vega's confirmations are ordinary dialogs.
    Dialogs fade on snap and scale from 0.98 on ui. Both close on snap. Sheets enter on gentle and leave on ui.
    Interactive drawers follow the gesture and use the platform's settling physics. A departing layer must
    stop receiving input. Cancel pending work on dismissal and keep the visual layer mounted until
@@ -189,13 +202,14 @@ alone does not establish parity.
    to 1.04 inside its clip and add a shadow. Lift portrait covers two units and brighten their outer ring.
    Captions and overlay actions retain their size during hover. Keep placeholders still. Fade hero artwork
    on gentle and keep the action row mounted. Avoid routine page transitions and staggered entrances.
-   Update counts in place. Use tabular figures for changing values. Linear progress uses a continuous
+   Update counts in place. Roll only a value the viewer is adjusting or watching, such as a subtitle delay.
+   Use tabular figures for changing values. Linear progress uses a continuous
    fill with square ends. On artwork and actions, align the track flush with both sides and the
    bottom edge. Timed carousel marks retain their round ends.
 7. **Interrupt safely.** Rapid reversals start from the current visual position. Cancel work on replacement
    or unmount. Pause timed playback when the host is inactive, hidden, occupied or loading. Start paused for
    Reduce Motion and stop autoplay if that preference becomes enabled. An explicit play action still works
-   with a static active mark. Only the carousel button toggles autoplay. Opening Play options holds the clock without changing the preference. One linear clock drives progress and calls the host once at the end of the interval.
+   with a static active mark. Hovering an Up next countdown or a set of rotating tiles does not pause it. Only the carousel button toggles autoplay. Opening Play options holds the clock without changing the preference. One linear clock drives progress and calls the host once at the end of the interval.
 
 ### Loading and reveal
 
@@ -206,15 +220,20 @@ cached content mounted. During a refresh keep the last valid result for the same
 A write with no missing content keeps its control and uses the existing pending state.
 
 - Share the final layout, including responsive columns, insets, gaps, media ratios, control sizes,
-  text roles and expected line count. Use `Skeleton` for boxes and `TextLineSkeleton` for each line.
+  text roles and expected line count. Recheck the skeleton whenever the layout changes. Use `Skeleton` for boxes and `TextLineSkeleton` for each line.
   Use static 15% foreground. Reject blank gaps, generic loading messages, spinner-only fallbacks,
-  pulses, shimmer and placeholder text masquerading as data.
+  pulses, shimmer and placeholder text masquerading as data. Where there is no layout to draw, such as
+  a dialog that is preparing, centre the Vega mark without the word “Loading”.
+- Hold a title's artwork placeholder until the artwork arrives or is known to be missing. Never show the title
+  as text first and swap it.
 - Use `Reveal` or `Pending` for each independently resolving region. Mount the result immediately.
   For Vega pages, crossfade the skeleton and newly arrived content over `ui` (300 ms). Web rows
   follow viewport order in 40 ms steps, capped at eight. Keep unchanged text and controls still.
   Pending controls use `snap` (150 ms). The outgoing copy must take no space,
   intercept no input and expose no accessible descendants. Never hold a response for the animation.
-  Skip the fade for waits shorter than `snap`, cached first renders and Reduce Motion. Cancel on reload or unmount.
+  A skeleton that stood for less than `snap`, as with a cached answer, crosses into its content on `snap` all at once.
+  Skip the fade for content present in the first render and for Reduce Motion. Cancel on reload or unmount.
+  Reveal sibling regions the same way, images included. An image shown once does not disappear and return.
 - End loading on success, empty results and failures. Give errors a recovery path. Keep the busy state
   on the region, preserve focus and scroll, and never replay the reveal for live updates.
 - Before merging, test delayed and instant reads, empty and failed responses, retry, refresh and Reduce
@@ -251,7 +270,7 @@ and both native catalog UI suites after changing common controls.
 
 | Interaction | Look for during the change | Finish and interruption |
 | --- | --- | --- |
-| Button and split action | Pointer contact compresses an independent target. Joined segments retain one edge. | Release to the current hover or idle state. Never scale a glyph twice. |
+| Button and split action | Hover grows and contact compresses an independent target. A split button moves whole, and its segments retain one edge. | Release to the current hover or idle state. Never scale a glyph twice. |
 | Select, filter and chip | The label and any visible mark determine the width. Adjacent controls follow the moving edge. | Restore original width when cleared. Reverse again before the first resize finishes. |
 | Tabs and switch | Keep one indicator. Move on `ui`, resize the tab mark on `snap`. A switch uses `release` for travel. | A second choice takes effect immediately. Preserve the measured position through a panel replacement. |
 | Menu, dialog, sheet and disclosure | Inspect a frame between closed and open. Test the actual placement and the hosting container. | Dismiss by each supported path. Stop input and pending work promptly. Keep the departing visual until settled. |
@@ -561,6 +580,8 @@ when a host lacks a contract prop, retypes one, or requires a prop the contract 
 
 ### Gaps to resolve
 
+- **Hover and press.** Vega Web and Vega Native still hold a closed popup's trigger still, and Vega Native also holds
+  radio cards. The Vega apps add the missing feedback themselves. Move it into the packages and drop the overrides.
 - **Prop contracts (rule 2).** RadioGroup and ToggleGroup have no `.types.ts` yet. They still take data props
   (`options`) on native and compound parts on web.
 - **One import path (rule 1).** Registry users copy the web host's source, so it can't import an unpublished package.
