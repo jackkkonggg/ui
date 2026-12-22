@@ -37,8 +37,11 @@ away in a menu, a tab or a tooltip.
 - Comparing is the exception. In a list made for comparison, such as the sources of
   a title, show every known fact on the row and let it wrap. Do not fold facts behind “+1”.
 
-An error says what actually went wrong. Debug details appear only when something failed;
-a search that worked does not report how it went.
+An error says what did not happen, in the viewer's words, then the one thing to do about it:
+“Your watchlist wasn’t updated. Try again.” Say what is still safe when they might worry. Name who
+is at fault only when it tells them what to do. Leave out “please”, “currently unavailable” and the
+names of services, catalogs and sessions. The server's own words go in the copied report, never on
+screen. Debug details appear only when something failed; a search that worked does not report how it went.
 
 ## What earns space?
 
