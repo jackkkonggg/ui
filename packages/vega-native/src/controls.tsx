@@ -120,8 +120,6 @@ export type ButtonProps = Omit<ButtonContract, "variant"> &
   > & {
     /** Overlay buttons darken the artwork beneath them in dark mode. */
     variant?: ButtonVariant | "overlay"
-    /** An action inside a coloured notice: the notice's own colour, in place of the variant's. */
-    signal?: { text: string; fill: string; activeFill: string }
     labelStyle?: TextStyle
     labelSet?: ButtonLabelSet
     /** Keep the same measured content in place while waiting. */
@@ -137,16 +135,9 @@ export type ButtonProps = Omit<ButtonContract, "variant"> &
 function buttonColors(
   variant: NonNullable<ButtonProps["variant"]>,
   palette: ReturnType<typeof usePalette>,
-  active: boolean,
-  signal: ButtonProps["signal"]
+  active: boolean
 ) {
   const transparent = "transparent"
-  if (signal)
-    return {
-      background: active ? signal.activeFill : signal.fill,
-      border: transparent,
-      text: signal.text,
-    }
   const foreground = palette.foreground
   switch (variant) {
     case "default":
@@ -212,7 +203,6 @@ export function ProgressButton({
 
 function ButtonFace({
   progress,
-  signal,
   variant = "default",
   size = "default",
   labelStyle,
@@ -251,9 +241,9 @@ function ButtonFace({
     !disabled && (active || hovered || !!props.accessibilityState?.expanded)
   const trailing = joined?.marginStart !== undefined
   const outlined = variant === "outline" || variant === "overlay"
-  const color = buttonColors(variant, palette, interactive, signal)
-  const base = buttonColors(variant, palette, false, signal)
-  const hot = buttonColors(variant, palette, true, signal)
+  const color = buttonColors(variant, palette, interactive)
+  const base = buttonColors(variant, palette, false)
+  const hot = buttonColors(variant, palette, true)
   const stroke = useJoinedStroke(
     outlined,
     interactive || pressed || focused,

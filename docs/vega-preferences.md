@@ -69,9 +69,10 @@ for exact recipes. These examples explain how to apply them in a screen.
   seam once. A split button grows as one unit, and its halves never part. A press compresses
   the card or independent action. Check the first and last item's entire ring
   through hover, press and release at every clipping boundary.
-- Dismiss each notice with content under it. The notice fades, then the content slides
-  up. A warning's words, close mark and action take shades of the warning's own
-  colour, as its icon and edge do. The action is a soft fill, not a solid one.
+- Dismiss each notice with content under it. The notice fades, then the content slides up.
+- Look at every alert, toast and player notice in its three tones. Colour stays in the tile at the
+  leading edge: a sign on a tint of grey, yellow or red. A notice about a title shows its poster
+  there instead, whole at 2:3, and names the title. The words, action and close button stay neutral.
 - Keep watch progress square and flush to the bottom and both sides of its
   artwork or action. Check empty, partial and full values. Keep timed hero
   marks separate from watch progress.

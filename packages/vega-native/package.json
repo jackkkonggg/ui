@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-native",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Vega components for React Native on iOS and macOS.",
   "license": "MIT",
   "publishConfig": {

@@ -77,7 +77,7 @@ import {
 
 Use `Input variant="ghost"` inside a search bar or field group that draws its own focus ring and border.
 
-Use `Button variant="overlay"` for actions placed over artwork. Its tinted background keeps the label legible as the image changes. An action inside a coloured notice takes the notice’s colour: pass it as `signal={{ text, fill, activeFill }}`.
+Use `Button variant="overlay"` for actions placed over artwork. Its tinted background keeps the label legible as the image changes.
 
 Use `RadioCard` inside `RadioGroup` for a single choice and `ToggleCard` for independent choices. The default group has one Tab stop. Use `tabStops="all"` when the window’s key loop visits every choice. For page navigation, `TabsList activation="manual"` moves focus without opening a page until the user activates the tab. Pass `previousValue` to a newly mounted list to carry the indicator across pages. When a new panel gives focus to an input, set `focusOnPress={false}` on its trigger so the tab leaves focus there. Use a fixed tab allocation around a changing `CountBadge`. Test changes at the minimum and normal window sizes, including the frame of the next action.
 
