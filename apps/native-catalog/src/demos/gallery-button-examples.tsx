@@ -6,12 +6,6 @@ import { View } from "react-native"
 import { Glyph } from "../galleries/glyph"
 import { DemoFrame, DemoIcon, Hint } from "./layout"
 
-const left = { borderTopRightRadius: 0, borderBottomRightRadius: 0 }
-const right = {
-  borderTopLeftRadius: 0,
-  borderBottomLeftRadius: 0,
-  marginLeft: -1,
-}
 const row = { flexDirection: "row" as const, alignItems: "center" as const }
 function VerticalGroup() {
   return (
@@ -74,19 +68,19 @@ function GroupSplit({ clipboard = false }: { clipboard?: boolean }) {
 function GroupSearch() {
   return (
     <DemoFrame width={230}>
-      <View style={row}>
+      <V.ButtonGroup>
         <View style={{ flex: 1, minWidth: 0 }}>
-          <V.Input aria-label="Search" placeholder="Search..." style={left} />
+          <V.Input aria-label="Search" placeholder="Search..." />
         </View>
         <V.Button
           aria-label="Search"
           variant="outline"
           size="icon"
-          style={{ ...right, paddingHorizontal: 14 }}
+          style={{ paddingHorizontal: 14 }}
         >
           <V.Icon name="magnifying-glass" />
         </V.Button>
-      </View>
+      </V.ButtonGroup>
     </DemoFrame>
   )
 }
@@ -181,34 +175,37 @@ const conversationActions = [
 function GroupDropdown() {
   const p = V.usePalette()
   return (
-    <View style={row}>
-      <V.Button variant="outline" style={left}>
-        Follow
-      </V.Button>
-      <V.DropdownMenu>
-        <V.DropdownMenuTrigger
-          aria-label="Conversation options"
-          style={{ ...right, paddingHorizontal: 9 }}
-        >
-          <Glyph name="CaretDown" size={16} />
-        </V.DropdownMenuTrigger>
-        <V.DropdownMenuContent align="end" width={192}>
-          {conversationActions.map(([label, name], i) => (
-            <React.Fragment key={label}>
-              {i === 6 && <V.DropdownMenuSeparator />}
-              <V.DropdownMenuItem variant={i === 6 ? "destructive" : "default"}>
-                <Glyph
-                  name={name}
-                  size={16}
-                  color={i === 6 ? p.destructive : undefined}
-                />
-                {label}
-              </V.DropdownMenuItem>
-            </React.Fragment>
-          ))}
-        </V.DropdownMenuContent>
-      </V.DropdownMenu>
-    </View>
+    <V.SplitButton
+      trigger={
+        <V.DropdownMenu>
+          <V.DropdownMenuTrigger
+            aria-label="Conversation options"
+            style={{ paddingHorizontal: 9 }}
+          >
+            <Glyph name="CaretDown" size={16} />
+          </V.DropdownMenuTrigger>
+          <V.DropdownMenuContent align="end" width={192}>
+            {conversationActions.map(([label, name], i) => (
+              <React.Fragment key={label}>
+                {i === 6 && <V.DropdownMenuSeparator />}
+                <V.DropdownMenuItem
+                  variant={i === 6 ? "destructive" : "default"}
+                >
+                  <Glyph
+                    name={name}
+                    size={16}
+                    color={i === 6 ? p.destructive : undefined}
+                  />
+                  {label}
+                </V.DropdownMenuItem>
+              </React.Fragment>
+            ))}
+          </V.DropdownMenuContent>
+        </V.DropdownMenu>
+      }
+    >
+      <V.Button variant="outline">Follow</V.Button>
+    </V.SplitButton>
   )
 }
 const currencies = [
@@ -221,12 +218,16 @@ function CurrencyGroup() {
   return (
     <DemoFrame width={280}>
       <View style={{ ...row, gap: 8 }}>
-        <View style={{ ...row, flex: 1 }}>
+        <V.ButtonGroup style={{ flex: 1 }}>
           <View style={{ width: 60 }}>
             <V.Select value={currency} onValueChange={setCurrency}>
               <V.SelectTrigger
                 aria-label="Currency"
-                style={{ ...left, paddingHorizontal: 10 }}
+                style={{
+                  borderTopEndRadius: 0,
+                  borderBottomEndRadius: 0,
+                  paddingHorizontal: 10,
+                }}
               >
                 <V.SelectValue />
               </V.SelectTrigger>
@@ -248,10 +249,9 @@ function CurrencyGroup() {
               aria-label="Amount"
               placeholder="10.00"
               keyboardType="decimal-pad"
-              style={right}
             />
           </View>
-        </View>
+        </V.ButtonGroup>
         <V.Action
           framed
           accessibilityLabel="Send"
@@ -272,22 +272,26 @@ function CopilotGroup() {
   const [open, setOpen] = useState(false),
     anchor = useRef<View>(null)
   return (
-    <View style={row}>
-      <V.Button variant="outline" style={left}>
-        <Glyph name="Robot" />
-        Copilot
-      </V.Button>
-      <V.Button
-        ref={anchor}
-        accessibilityState={{ expanded: open }}
-        aria-label="Open Popover"
-        variant="outline"
-        size="icon"
-        style={right}
-        onClick={() => setOpen(!open)}
+    <>
+      <V.SplitButton
+        trigger={
+          <V.Button
+            ref={anchor}
+            accessibilityState={{ expanded: open }}
+            aria-label="Open Popover"
+            variant="outline"
+            size="icon"
+            onClick={() => setOpen(!open)}
+          >
+            <V.Icon name="caret-down" />
+          </V.Button>
+        }
       >
-        <V.Icon name="caret-down" />
-      </V.Button>
+        <V.Button variant="outline">
+          <Glyph name="Robot" />
+          Copilot
+        </V.Button>
+      </V.SplitButton>
       {open && (
         <V.Overlay
           anchor={anchor}
@@ -312,7 +316,7 @@ function CopilotGroup() {
           </View>
         </V.Overlay>
       )}
-    </View>
+    </>
   )
 }
 export const galleryButtonExamples = {

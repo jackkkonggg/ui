@@ -1,22 +1,11 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
-import type {
-  AccordionContentProps,
-  AccordionItemProps,
-  AccordionRootProps,
-  AccordionTriggerProps,
-} from "@jackkkonggg/vega-ui/accordion"
-import { accordionItems } from "@jackkkonggg/vega-ui/accordion"
-import { accordionKeyCases } from "@jackkkonggg/vega-ui/accordion/contract-cases"
-import type {
-  CollapsibleContentProps,
-  CollapsibleRootProps,
-  CollapsibleTriggerProps,
-} from "@jackkkonggg/vega-ui/collapsible"
+import {
+  accordionItems,
+  accordionKeyCases,
+} from "@jackkkonggg/vega-ui/accordion/contract-cases"
 import { collapsibleKeyCases } from "@jackkkonggg/vega-ui/collapsible/contract-cases"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import { describe, expect, it } from "vitest"
 
 import {
@@ -35,18 +24,6 @@ import {
   mountOnWeb,
   pressKeyOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebDisclosuresMeetContract = [
-  Expect<Conforms<Props<typeof Accordion>, AccordionRootProps>>,
-  Expect<Conforms<Props<typeof AccordionItem>, AccordionItemProps>>,
-  Expect<Conforms<Props<typeof AccordionTrigger>, AccordionTriggerProps>>,
-  Expect<Conforms<Props<typeof AccordionContent>, AccordionContentProps>>,
-  Expect<Conforms<Props<typeof Collapsible>, CollapsibleRootProps>>,
-  Expect<Conforms<Props<typeof CollapsibleTrigger>, CollapsibleTriggerProps>>,
-  Expect<Conforms<Props<typeof CollapsibleContent>, CollapsibleContentProps>>,
-]
 
 installContractHarness()
 

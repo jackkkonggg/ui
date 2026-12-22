@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-tokens",
-  "version": "0.2.3",
+  "version": "0.3.0",
   "description": "Vega colors, radii, typography and motion for JavaScript renderers.",
   "license": "MIT",
   "publishConfig": {

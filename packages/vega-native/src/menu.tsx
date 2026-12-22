@@ -30,7 +30,7 @@ import {
   type MenuNode,
   type TypeaheadState,
 } from "@jackkkonggg/vega-ui/menu"
-import { ScrollView, StyleSheet, View, type ViewStyle } from "react-native"
+import { ScrollView, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
@@ -44,14 +44,7 @@ import { useControllableState } from "./controllable"
 import { Button, JoinedButtonGroup, type ButtonProps } from "./controls"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
-import {
-  Foreground,
-  Icon,
-  Text,
-  textOf,
-  textRuns,
-  usePalette,
-} from "./foundations"
+import { Icon, Text, textOf, textRuns, usePalette } from "./foundations"
 import { useHoverIntent } from "./hover-intent"
 import {
   contextMenuHint,
@@ -61,12 +54,10 @@ import {
   secondaryPressProps,
 } from "./keys"
 import { ChoiceMark } from "./motion-parts"
-import { useOptionListViewport } from "./option-list-viewport"
+import { typeaheadKeys, useOptionListViewport } from "./option-list-viewport"
+import { OptionRow, OptionSeparator } from "./option-row"
 import { Overlay } from "./overlay"
 import { presentsAnchored } from "./overlay-presentation"
-
-/** Printable keys a macOS menu or menubar claims for typeahead. */
-export const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
 
 type OpenFocus = "first" | "last"
 
@@ -611,9 +602,8 @@ function MenuRow({
     choose
   )
   const row = level.viewport.rowProps(id, () => level.rowLaidOut(id))
-  const color = destructive ? p.destructive : p.foreground
   return (
-    <Action
+    <OptionRow
       ref={(node) => {
         row.ref(node)
         rowRef?.(node)
@@ -632,11 +622,7 @@ function MenuRow({
             ? { checked }
             : undefined
       }
-      style={
-        anchored
-          ? { minHeight: 32, paddingVertical: 4, paddingHorizontal: 8, gap: 8 }
-          : { gap: 8 }
-      }
+      color={destructive ? p.destructive : p.foreground}
       active={level.active === id}
       onHoverIn={anchored ? (e) => level.hoverRow(id, submenu, e) : undefined}
       onHoverOut={anchored ? level.leaveRow : undefined}
@@ -645,9 +631,8 @@ function MenuRow({
         level.viewport.reveal(id)
       }}
       onPress={() => (submenu ? level.openBranch(id) : choose())}
-    >
-      <Foreground color={color} iconSize={16}>
-        {checked !== undefined && (
+      leading={
+        checked !== undefined && (
           <View style={{ width: 12 }}>
             <ChoiceMark selected={checked}>
               {role === "radio" ? (
@@ -664,19 +649,12 @@ function MenuRow({
               )}
             </ChoiceMark>
           </View>
-        )}
-        {textRuns(children, (run) => (
-          <Text
-            type="body-sm"
-            accessible={false}
-            style={{ flexGrow: 1, flexShrink: 1, color }}
-          >
-            {run}
-          </Text>
-        ))}
-        {submenu && <Icon name="caret-right" size={14} />}
-      </Foreground>
-    </Action>
+        )
+      }
+      trailing={submenu && <Icon name="caret-right" size={14} />}
+    >
+      {children}
+    </OptionRow>
   )
 }
 
@@ -796,17 +774,7 @@ export function MenuLabel({ children }: MenuLabelProps) {
 }
 
 export function MenuSeparator() {
-  const p = usePalette()
-  return (
-    <View
-      style={{
-        height: StyleSheet.hairlineWidth,
-        marginVertical: 4,
-        marginHorizontal: -4,
-        backgroundColor: p.border,
-      }}
-    />
-  )
+  return <OptionSeparator />
 }
 
 export function MenuShortcut({ children }: MenuShortcutProps) {

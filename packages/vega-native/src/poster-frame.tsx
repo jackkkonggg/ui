@@ -1,4 +1,5 @@
 import React, { createContext, useContext, type ReactNode } from "react"
+import { pressScale } from "@jackkkonggg/vega-tokens"
 import {
   Animated,
   Easing,
@@ -75,7 +76,7 @@ export function PosterFrame({
     motion.snap
   )
   const scale = useMotionValue(
-    pressed && !reduced ? 0.98 : 1,
+    pressed && !reduced ? pressScale.press : 1,
     pressed ? motion.press : motion.release,
     motion.spring
   )

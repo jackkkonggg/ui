@@ -3,8 +3,24 @@ import { describe, expect, it } from "vitest"
 import { checkboxKeyCases } from "../checkbox/checkbox-contract-cases"
 import { switchKeyCases } from "../switch/switch-contract-cases"
 import { toggleKeyCases } from "../toggle/toggle-contract-cases"
-import { replayActivation } from "./activation-cases"
-import { activates, pressedState } from "./activation-model"
+import type { ActivationCase } from "./activation-cases"
+import {
+  activates,
+  pressedState,
+  type ActivationKind,
+  type ActivationState,
+} from "./activation-model"
+
+function replayActivation(
+  kind: ActivationKind,
+  c: ActivationCase
+): ActivationState {
+  if (c.disabled) return c.start
+  let state = c.start
+  for (const key of c.keys)
+    if (activates(kind, key)) state = pressedState(state)
+  return state
+}
 
 describe.each([
   ["checkbox", checkboxKeyCases],

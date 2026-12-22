@@ -30,7 +30,7 @@ import { DisclosurePanel } from "./motion-parts"
 
 /**
  * Collapsible and Accordion as web's compound parts. A disabled trigger keeps focus and ignores presses, and Enter and
- * Space press the focused trigger; no other key does anything, as on web (`@jackkkonggg/vega-ui/disclosure`).
+ * Space press the focused trigger; no other key does anything, as on web.
  */
 type Disclosure = {
   open: boolean

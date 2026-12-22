@@ -589,25 +589,12 @@ export const fieldExamples = {
   "input-button-group": () => (
     <DemoFrame width={320}>
       <FieldBox label="Search">
-        <View style={{ flexDirection: "row" }}>
+        <V.ButtonGroup>
           <View style={{ flex: 1 }}>
-            <V.Input
-              aria-label="Search"
-              placeholder="Type to search..."
-              style={{ borderTopRightRadius: 0, borderBottomRightRadius: 0 }}
-            />
+            <V.Input aria-label="Search" placeholder="Type to search..." />
           </View>
-          <V.Button
-            variant="outline"
-            style={{
-              marginLeft: -1,
-              borderTopLeftRadius: 0,
-              borderBottomLeftRadius: 0,
-            }}
-          >
-            Search
-          </V.Button>
-        </View>
+          <V.Button variant="outline">Search</V.Button>
+        </V.ButtonGroup>
       </FieldBox>
     </DemoFrame>
   ),

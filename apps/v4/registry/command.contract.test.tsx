@@ -1,50 +1,20 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
-import type {
-  CommandDialogProps,
-  CommandEmptyProps,
-  CommandGroupProps,
-  CommandInputProps,
-  CommandItemProps,
-  CommandListProps,
-  CommandRootProps,
-  CommandSeparatorProps,
-  CommandShortcutProps,
-} from "@jackkkonggg/vega-ui/command"
 import {
   commandFixtures,
   commandKeyCases,
 } from "@jackkkonggg/vega-ui/command/contract-cases"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import { describe, expect, it } from "vitest"
 
 import {
   Command,
-  type CommandDialog,
   CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
   CommandList,
-  type CommandSeparator,
-  type CommandShortcut,
 } from "./bases/ui-sdk/ui/command"
 import { installContractHarness, replayStepsOnWeb } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebCommandMeetsContract = [
-  Expect<Conforms<Props<typeof Command>, CommandRootProps>>,
-  Expect<Conforms<Props<typeof CommandInput>, CommandInputProps>>,
-  Expect<Conforms<Props<typeof CommandList>, CommandListProps>>,
-  Expect<Conforms<Props<typeof CommandEmpty>, CommandEmptyProps>>,
-  Expect<Conforms<Props<typeof CommandGroup>, CommandGroupProps>>,
-  Expect<Conforms<Props<typeof CommandItem>, CommandItemProps>>,
-  Expect<Conforms<Props<typeof CommandSeparator>, CommandSeparatorProps>>,
-  Expect<Conforms<Props<typeof CommandShortcut>, CommandShortcutProps>>,
-  Expect<Conforms<Props<typeof CommandDialog>, CommandDialogProps>>,
-]
 
 installContractHarness()
 

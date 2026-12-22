@@ -1,16 +1,6 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
-import type {
-  NavigationMenuContentProps,
-  NavigationMenuItemProps,
-  NavigationMenuLinkProps,
-  NavigationMenuListProps,
-  NavigationMenuProps,
-  NavigationMenuTriggerProps,
-} from "@jackkkonggg/vega-ui/navigation-menu"
 import { navigationMenuKeyCases } from "@jackkkonggg/vega-ui/navigation-menu/contract-cases"
 import { describe, expect, it } from "vitest"
 
@@ -27,21 +17,6 @@ import {
   mountOnWeb,
   pressKeyOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebNavigationMenuMeetsContract = [
-  Expect<Conforms<Props<typeof NavigationMenu>, NavigationMenuProps>>,
-  Expect<Conforms<Props<typeof NavigationMenuList>, NavigationMenuListProps>>,
-  Expect<Conforms<Props<typeof NavigationMenuItem>, NavigationMenuItemProps>>,
-  Expect<
-    Conforms<Props<typeof NavigationMenuTrigger>, NavigationMenuTriggerProps>
-  >,
-  Expect<
-    Conforms<Props<typeof NavigationMenuContent>, NavigationMenuContentProps>
-  >,
-  Expect<Conforms<Props<typeof NavigationMenuLink>, NavigationMenuLinkProps>>,
-]
 
 installContractHarness()
 

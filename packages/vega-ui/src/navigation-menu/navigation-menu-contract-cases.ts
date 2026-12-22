@@ -1,6 +1,21 @@
-import type { NavigationMenuKeyCase } from "./navigation-menu-cases"
-/** Keyboard cases for NavigationMenu, measured on the web registry component. */
-import type { NavigationMenuEntry } from "./navigation-menu-model"
+import type { NavigationMenuEntry } from "./navigation-menu.types"
+
+export type NavigationMenuKeyCase = Readonly<{
+  name: string
+  orientation?: "horizontal" | "vertical"
+  direction?: "ltr" | "rtl"
+  entries: readonly NavigationMenuEntry[]
+  /** The top-level entry that has focus first. */
+  start: string
+  keys: readonly string[]
+  /**
+   * The top-level entry with focus at the end. Left out when the last key moves focus into a panel, which jsdom can't
+   * show: ui-sdk focuses the panel's first link once the panel lays out.
+   */
+  focused?: string
+  /** Every `onValueChange` call, in order. */
+  changes: readonly (string | null)[]
+}>
 
 /** Three triggers, the middle one disabled, then a plain link. */
 export const navigationMenuEntries: readonly NavigationMenuEntry[] = [
@@ -12,6 +27,7 @@ export const navigationMenuEntries: readonly NavigationMenuEntry[] = [
 
 const entries = navigationMenuEntries
 
+/** Keyboard cases for NavigationMenu, measured on the web registry component. */
 export const navigationMenuKeyCases: readonly NavigationMenuKeyCase[] = [
   {
     name: "Arrows skip a disabled trigger and stop at the ends",

@@ -4,8 +4,6 @@ import { requireNativeComponent, type ViewProps } from "react-native"
 export const OverlayBackground = requireNativeComponent<
   ViewProps & {
     covered: boolean
-    blurred?: boolean
-    blurRadius?: number
     trapFocus?: boolean
     onRequestDismiss?: () => void
   }

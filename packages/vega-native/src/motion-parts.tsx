@@ -9,8 +9,6 @@ export function ChoiceMark({
   children,
 }: {
   selected: boolean
-  /** @deprecated Choice marks now fade in place. */
-  smallScale?: number
   children: React.ReactNode
 }) {
   const opacity = useMotionValue(Number(selected), motion.snap, Easing.linear)

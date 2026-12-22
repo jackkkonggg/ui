@@ -2,8 +2,21 @@
  * Select's keyboard contract, measured on the web registry Select (`apps/v4/registry/bases/ui-sdk/ui/select.tsx`).
  * Values are lower case and labels capitalised, so a case names options by value.
  */
-import type { ListOption } from "../listbox/listbox-model"
-import type { SelectKeyCase } from "./select-cases"
+import type { ListOption, ListStepInput } from "../listbox/listbox-model"
+
+export type SelectKeyCase = Readonly<{
+  name: string
+  fixture: string
+  /** The value selected before the keys; none when absent. */
+  value?: string
+  /** Keys on the focused trigger, then on whatever holds focus, with pauses for typeahead timing. */
+  steps: readonly ListStepInput[]
+  open: boolean
+  /** The highlighted option's value while open. */
+  highlighted?: string
+  /** The selected value after the keys. */
+  selected: string | null
+}>
 
 const option = (label: string, disabled?: boolean): ListOption => ({
   value: label.toLowerCase(),

@@ -536,7 +536,7 @@
         "title": "Changing labels",
         "blocks": [
           "The button fits the current label and icon from the first render. Pass them\ntogether in `labelSet`. A change animates the width over 300 ms so nearby\nactions move with the button. Another change reverses from the displayed\nwidth. Keyboard activation and reduced motion settle immediately.",
-          "Keep the control mounted during a pending action. A placeholder uses the\ncurrent content’s dimensions. The optional legacy `labels` list has no effect\non width. Use one mounted `MorphIcon` for related states.",
+          "Keep the control mounted during a pending action. A placeholder uses the\ncurrent content’s dimensions. Use one mounted `MorphIcon` for related states.",
           "```tsx\n<Button\n  data-vega-type=\"label\"\n  labelSet={{\n    value: following ? \"Following\" : \"Follow\",\n    icon: <MorphIcon name=\"plus-check\" active={following} />,\n  }}\n  onClick={() => setFollowing(!following)}\n/>\n```",
           "When progress or status text changes continuously, use the status layout on\na large button. It reserves a 28px icon slot for a progress indicator and\nup to two lines for the label. Keep that layout from the initial action\nthrough completion. Put longer explanations in the tooltip.",
           "```tsx\n<Button\n  size=\"lg\"\n  labelSet={{ layout: \"status\", icon: indicator, value: status }}\n/>\n```",
@@ -555,7 +555,7 @@
         "title": "Button",
         "blocks": [
           "The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.",
-          "| Prop       | Type                                                                                                                                                     | Default     |\n| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |\n| `variant`  | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`                                                                            | `\"default\"` |\n| `size`     | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"`                                                                     | `\"default\"` |\n| `labelSet` | `{ value: React.ReactNode; labels?: readonly string[]; icon?: React.ReactNode }` or `{ layout: \"status\"; value: React.ReactNode; icon: React.ReactNode }` | –           |"
+          "| Prop       | Type                                                                                                                          | Default     |\n| ---------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------- |\n| `variant`  | `\"default\" \\| \"outline\" \\| \"ghost\" \\| \"destructive\" \\| \"secondary\" \\| \"link\"`                                                 | `\"default\"` |\n| `size`     | `\"default\" \\| \"xs\" \\| \"sm\" \\| \"lg\" \\| \"icon\" \\| \"icon-xs\" \\| \"icon-sm\" \\| \"icon-lg\"`                                          | `\"default\"` |\n| `labelSet` | `{ value: React.ReactNode; icon?: React.ReactNode }` or `{ layout: \"status\"; value: React.ReactNode; icon: React.ReactNode }` | –           |"
         ],
         "apiIndex": 0
       }
@@ -607,7 +607,7 @@
         "title": "SplitButton",
         "blocks": [
           "Pass the main button or link as `children` and its menu as `trigger`. Each\nhalf has its own focus and press target. Tooltips can wrap either half.\nOmit `trigger` when there are no options to show. The main action keeps\nall four corners and stays mounted.",
-          "```tsx\n<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{\n      value: following ? \"Following\" : \"Follow\",\n      labels: [\"Follow\", \"Following\"],\n    }}\n  />\n</SplitButton>\n```"
+          "```tsx\n<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{ value: following ? \"Following\" : \"Follow\" }}\n  />\n</SplitButton>\n```"
         ],
         "apiIndex": 1
       },

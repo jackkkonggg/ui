@@ -1,13 +1,10 @@
 export type * from "./overlay.types"
 export {
   closeDelay,
-  closingWith,
-  escapeTarget,
   focusAfterClose,
   initialFocusTarget,
   isWarm,
   openDelay,
-  outsidePressTarget,
   overlayBehaviour,
   overlayBehaviours,
   overlayCloses,
@@ -17,18 +14,9 @@ export {
   type InitialFocus,
   type OverlayBehaviour,
   type OverlayKind,
-  type OverlayLayer,
   type OverlayModal,
   type OverlayOptions,
   type OverlayReason,
   type TabBehaviour,
   type TabOutcome,
 } from "./overlay-model"
-export {
-  overlayFixtureClose,
-  overlayFixtureStops,
-  replayOverlayCase,
-  type OverlayCase,
-  type OverlayOutcome,
-  type OverlayStep,
-} from "./overlay-cases"

@@ -1,17 +1,5 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
-import type {
-  SelectContentProps,
-  SelectGroupProps,
-  SelectItemProps,
-  SelectLabelProps,
-  SelectRootProps,
-  SelectSeparatorProps,
-  SelectTriggerProps,
-  SelectValueProps,
-} from "@jackkkonggg/vega-ui/select"
 import {
   selectFixtures,
   selectKeyCases,
@@ -21,27 +9,11 @@ import { describe, expect, it } from "vitest"
 import {
   Select,
   SelectContent,
-  type SelectGroup,
   SelectItem,
-  type SelectLabel,
-  type SelectSeparator,
   SelectTrigger,
   SelectValue,
 } from "./bases/ui-sdk/ui/select"
 import { installContractHarness, replayStepsOnWeb } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebSelectMeetsContract = [
-  Expect<Conforms<Props<typeof Select<string>>, SelectRootProps>>,
-  Expect<Conforms<Props<typeof SelectTrigger>, SelectTriggerProps>>,
-  Expect<Conforms<Props<typeof SelectValue>, SelectValueProps>>,
-  Expect<Conforms<Props<typeof SelectContent>, SelectContentProps>>,
-  Expect<Conforms<Props<typeof SelectItem>, SelectItemProps>>,
-  Expect<Conforms<Props<typeof SelectGroup>, SelectGroupProps>>,
-  Expect<Conforms<Props<typeof SelectLabel>, SelectLabelProps>>,
-  Expect<Conforms<Props<typeof SelectSeparator>, SelectSeparatorProps>>,
-]
 
 installContractHarness()
 

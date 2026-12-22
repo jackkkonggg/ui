@@ -177,113 +177,6 @@
   }
 }
 
-/* The host owns the slides and their content. Only the art crossfades. */
-.vega-hero {
-  position: relative;
-  isolation: isolate;
-  container: vega-art / inline-size;
-}
-.vega-hero-art,
-.vega-hero-art::after {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-}
-.vega-hero-art {
-  overflow: clip;
-  z-index: -1;
-}
-.vega-hero-art > img {
-  position: absolute;
-  inset-block-start: 0;
-  inset-inline-end: -2%;
-  width: 83%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 55% 38%;
-  opacity: 0;
-}
-.vega-hero-art > img[aria-current="true"] {
-  opacity: 1;
-}
-.vega-hero-art::after {
-  content: "";
-  --hero-direction: 90deg;
-  background:
-    linear-gradient(
-      0deg,
-      var(--background),
-      color-mix(in srgb, var(--background) 76%, transparent) 16%,
-      transparent 53%
-    ),
-    linear-gradient(
-      var(--hero-direction),
-      var(--background),
-      color-mix(in srgb, var(--background) 99%, transparent) 21%,
-      color-mix(in srgb, var(--background) 81%, transparent) 34%,
-      color-mix(in srgb, var(--background) 56%, transparent) 48%,
-      transparent 71%
-    ),
-    linear-gradient(
-      180deg,
-      color-mix(in srgb, var(--background) 84%, transparent),
-      transparent 29%
-    );
-}
-.vega-hero-art:dir(rtl)::after {
-  --hero-direction: 270deg;
-}
-.vega-hero-title img {
-  width: clamp(214px, 39.5cqw, 404px);
-  max-height: 96px;
-  object-fit: contain;
-  object-position: left bottom;
-}
-.vega-hero-facts {
-  margin-block-start: clamp(16px, 3cqw, 24px);
-  color: color-mix(in srgb, var(--foreground) 88%, var(--background));
-}
-.vega-hero-synopsis {
-  max-width: min(48cqw, 425px);
-  min-height: 3lh;
-  margin-block: 12px 24px;
-  color: color-mix(in srgb, var(--foreground) 91%, var(--background));
-  text-wrap: pretty;
-}
-@container vega-art (width < 462px) {
-  .vega-hero-art > img {
-    width: 100%;
-    height: 72%;
-    inset-inline-end: 0;
-    object-position: 50% 34%;
-  }
-  .vega-hero-art::after {
-    background:
-      linear-gradient(
-        0deg,
-        var(--background) 28%,
-        color-mix(in srgb, var(--background) 75%, transparent) 44%,
-        transparent 69%
-      ),
-      linear-gradient(
-        var(--hero-direction),
-        color-mix(in srgb, var(--background) 35%, transparent),
-        transparent 60%
-      ),
-      linear-gradient(
-        180deg,
-        color-mix(in srgb, var(--background) 90%, transparent),
-        transparent 32%
-      );
-  }
-  .vega-hero-title img {
-    width: clamp(206px, 63cqw, 265px);
-  }
-  .vega-hero-synopsis {
-    max-width: 100%;
-  }
-}
-
 /* Timed hero controls share the action row. Manual rails keep the pager above. */
 .vega-hero-actions {
   container: vega-hero / inline-size;
@@ -295,17 +188,8 @@
   width: 100%;
   min-width: 0;
 }
-.vega-hero-actions [data-hero-compact] {
-  display: none;
-}
 .vega-hero-actions [data-hero-action] {
   background-clip: border-box;
-}
-.vega-hero-actions [data-slot="split-button-trigger"] {
-  margin-inline-start: 0;
-}
-.vega-hero-actions [data-hero-action="trigger"] {
-  border-inline-start-color: color-mix(in srgb, currentColor 25%, transparent);
 }
 .vega-hero-controls {
   --hero-dot: 6px;
@@ -400,9 +284,6 @@
   opacity: 0.7;
 }
 @media (prefers-reduced-motion: no-preference) {
-  .vega-hero:not(:has(:focus-visible)) .vega-hero-art > img {
-    transition: opacity var(--vega-motion-gentle, 500ms) linear;
-  }
   .vega-carousel-dash:not(:focus-visible) > span {
     transition: background-color var(--vega-motion-snap, 150ms)
       var(--vega-motion-ease, ease-out);
@@ -464,9 +345,6 @@
   [data-hero-action="secondary"] [data-hero-label],
   [data-hero-action="secondary"] [data-action-label=""] > :last-child {
     display: none;
-  }
-  [data-hero-action="secondary"] [data-hero-compact] {
-    display: block;
   }
 }
 @container vega-hero (width < 404px) {

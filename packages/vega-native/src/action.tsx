@@ -74,8 +74,8 @@ export function Action({
   )
   const scale = usePressScale(
     pressFeedback && !disabled && pressed,
-    props,
-    pressFeedback && !disabled && hovered
+    pressFeedback && !disabled && hovered,
+    props.accessibilityState
   )
   const focusTint = useMotionValue(Number(focus), highlightDuration)
   const own = useRef<View | null>(null)

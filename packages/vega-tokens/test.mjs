@@ -4,6 +4,7 @@ import { mkdtemp, readFile, rm, writeFile } from "node:fs/promises"
 import { tmpdir } from "node:os"
 import { join } from "node:path"
 import test from "node:test"
+import postcss from "postcss"
 
 import {
   breakpoints,
@@ -15,6 +16,7 @@ import {
   morphPaths,
   motionCurve,
   motionDuration,
+  pressScale,
   radii,
   radius,
   sharpRadii,
@@ -97,6 +99,24 @@ test("portable motion curves and durations match the installed component theme",
   })
   for (const [name, milliseconds] of Object.entries(motionDuration)) {
     assert.equal(vars[`--vega-motion-${name}`], `${milliseconds}ms`)
+  }
+})
+
+test("web controls and posters use the portable hover and press scales", async () => {
+  const states = { ":hover": pressScale.hover, ":active": pressScale.press }
+  for (const [file, names] of [
+    ["../../apps/v4/registry/styles/vega-motion-controls.css", Object.keys(states)],
+    ["../vega-web/rail.css", [":active"]],
+  ]) {
+    const css = postcss.parse(await readFile(new URL(file, import.meta.url)))
+    for (const state of names) {
+      const scales = new Set()
+      css.walkDecls("scale", ({ parent, value }) => {
+        const [subject] = parent.selector.split(":not(")
+        if (subject.includes(state)) scales.add(Number(value))
+      })
+      assert.deepEqual([...scales], [states[state]], `${file} ${state}`)
+    }
   }
 })
 

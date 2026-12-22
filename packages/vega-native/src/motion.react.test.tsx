@@ -256,22 +256,19 @@ it("reverses the same path mid-morph and settles immediately on a motion prefere
   expect(vi.getTimerCount()).toBe(0)
 })
 
-it("keeps anchors still, presses standalone actions and cancels a pending release under Reduce Motion", async () => {
+it("holds an open trigger, presses standalone actions and cancels a pending release under Reduce Motion", async () => {
   function Press({
     down,
-    anchor = false,
+    expanded = false,
   }: {
     down: boolean
-    anchor?: boolean
+    expanded?: boolean
   }) {
-    usePressScale(
-      down,
-      anchor ? { accessibilityState: { expanded: false } } : {}
-    )
+    usePressScale(down, false, { expanded })
     return null
   }
   await render(<Press down={false} />)
-  await render(<Press down anchor />)
+  await render(<Press down expanded />)
   expect(native.runs).toHaveLength(0)
   await render(<Press down />)
   expect(native.runs[0].toValue).toBe(0.98)

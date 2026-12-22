@@ -1,5 +1,28 @@
 /** Keyboard cases for Slider, measured on the web registry component. */
-import type { SliderKeyCase } from "./slider-cases"
+import type { SliderValue } from "./slider.types"
+
+export type SliderKeyCase = Readonly<{
+  name: string
+  props: Readonly<{
+    defaultValue: SliderValue
+    min?: number
+    max?: number
+    step?: number
+    largeStep?: number
+    minStepsBetweenThumbs?: number
+    orientation?: "horizontal" | "vertical"
+    disabled?: boolean
+  }>
+  direction?: "ltr" | "rtl"
+  /** The thumb that has focus. */
+  thumb?: number
+  /** Each key goes down and comes up on the focused thumb. */
+  keys: readonly Readonly<{ key: string; shift?: boolean }>[]
+  /** Every `onValueChange` call, in order. */
+  changes: readonly SliderValue[]
+  /** Every `onValueCommit` call, in order: one per key that changed the value. */
+  commits: readonly SliderValue[]
+}>
 
 const k = (...keys: string[]) => keys.map((key) => ({ key }))
 

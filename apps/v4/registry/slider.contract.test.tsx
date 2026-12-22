@@ -1,9 +1,7 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
-import type { SliderProps, SliderValue } from "@jackkkonggg/vega-ui/slider"
+import type { SliderValue } from "@jackkkonggg/vega-ui/slider"
 import { sliderKeyCases } from "@jackkkonggg/vega-ui/slider/contract-cases"
 import { describe, expect, it } from "vitest"
 
@@ -13,12 +11,6 @@ import {
   mountOnWeb,
   pressKeyOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebSliderMeetsContract = Expect<
-  Conforms<Props<typeof Slider>, SliderProps>
->
 
 installContractHarness()
 

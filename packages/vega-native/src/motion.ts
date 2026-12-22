@@ -5,7 +5,11 @@ import {
   useState,
   useSyncExternalStore,
 } from "react"
-import { motionCurve, motionDuration } from "@jackkkonggg/vega-tokens"
+import {
+  motionCurve,
+  motionDuration,
+  pressScale,
+} from "@jackkkonggg/vega-tokens"
 import {
   AccessibilityInfo,
   Animated,
@@ -153,23 +157,16 @@ export function usePressFeedback(callbacks: PressHandlers) {
   return { hovered, pressed, handlers }
 }
 
+/** An open popup holds its trigger still, and so does work in progress. The caller decides which controls move at all. */
 export function usePressScale(
   pressed: boolean,
-  {
-    accessibilityRole = "button",
-    accessibilityState,
-  }: Pick<PressableProps, "accessibilityRole" | "accessibilityState">,
-  hovered = false
+  hovered: boolean,
+  state?: PressableProps["accessibilityState"]
 ) {
-  const reduced = useReducedMotion()
-  const independent =
-    !reduced &&
-    (accessibilityRole === "button" || accessibilityRole === "link") &&
-    !accessibilityState?.busy &&
-    accessibilityState?.expanded === undefined
-  const shrink = independent && pressed
+  const still = useReducedMotion() || !!state?.expanded || !!state?.busy
+  const shrink = !still && pressed
   return useMotionValue(
-    shrink ? 0.98 : independent && hovered ? 1.02 : 1,
+    shrink ? pressScale.press : !still && hovered ? pressScale.hover : 1,
     shrink ? motion.press : motion.release,
     motion.spring
   )

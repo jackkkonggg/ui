@@ -1,5 +1,16 @@
 /** Keyboard cases for Carousel, measured on the web registry component with one slide per page. */
-import type { CarouselKeyCase } from "./carousel-cases"
+import type { CarouselOrientation } from "./carousel.types"
+
+export type CarouselKeyCase = Readonly<{
+  name: string
+  props: Readonly<{ loop?: boolean; orientation?: CarouselOrientation }>
+  direction?: "ltr" | "rtl"
+  /** How many slides, one per page. Focus starts in the first. */
+  count: number
+  keys: readonly string[]
+  /** Every `onPageChange` call, in order. */
+  pages: readonly number[]
+}>
 
 export const carouselKeyCases: readonly CarouselKeyCase[] = [
   {

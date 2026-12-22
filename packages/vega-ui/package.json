@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-ui",
-  "version": "0.2.1",
+  "version": "0.3.0",
   "description": "Vega component contracts and keyboard models shared by the web and React Native hosts.",
   "license": "MIT",
   "publishConfig": {
@@ -39,7 +39,6 @@
     "./command/contract-cases": "./src/command/command-contract-cases.ts",
     "./conformance": "./src/conformance.ts",
     "./dialog": "./src/dialog/index.ts",
-    "./disclosure": "./src/disclosure/index.ts",
     "./drawer": "./src/drawer/index.ts",
     "./empty": "./src/empty/index.ts",
     "./field": "./src/field/index.ts",

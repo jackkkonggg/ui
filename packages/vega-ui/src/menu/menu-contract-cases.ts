@@ -1,4 +1,40 @@
-import type { MenuFixture, MenuKeyCase } from "./menu-cases"
+import type { RovingDirection } from "../roving/roving-model"
+import type { MenuNode } from "./menu-model"
+
+/** One menu of a fixture: the trigger that opens it and its items. */
+export type MenuFixtureMenu = Readonly<{
+  trigger: string
+  disabled?: boolean
+  items: readonly MenuNode[]
+}>
+
+/** What a case renders. A dropdown has one menu; a menubar has several side by side. */
+export type MenuFixture = Readonly<{
+  bar: boolean
+  menus: readonly MenuFixtureMenu[]
+}>
+
+/** A key name as `KeyboardEvent.key` spells it, or a pause in milliseconds, for typeahead timing. */
+export type MenuStep = string | Readonly<{ wait: number }>
+
+export type MenuKeyCase = Readonly<{
+  name: string
+  fixture: "dropdown" | "menubar"
+  direction?: RovingDirection
+  keys: readonly MenuStep[]
+  /** The label of the focused trigger or item after the keys. */
+  focused: string
+  /** How many menu levels are open: 0 closed, 1 a menu, 2 a menu and a submenu. */
+  open: number
+  /** Labels of the checked checkbox items, when the case toggles any. */
+  checked?: readonly string[]
+}>
+
+export type MenuOutcome = Readonly<{
+  focused: string
+  open: number
+  checked: readonly string[]
+}>
 
 /**
  * The fixtures every host renders for the cases. Each item's accessible name is its label. Banana is disabled,

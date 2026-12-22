@@ -1,5 +1,4 @@
 import { createContext, useRef, useState } from "react"
-import { controlHeights, controlPadding } from "@jackkkonggg/vega-tokens"
 import {
   rovingFocusForKey,
   rovingKeysFor,
@@ -13,8 +12,6 @@ import {
 } from "@jackkkonggg/vega-ui/toggle-group"
 import { View, type ViewStyle } from "react-native"
 
-import { Action } from "./action"
-import { AnimatedContent } from "./animated-size"
 import {
   CollectionScope,
   useCollection,
@@ -23,12 +20,11 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { controlHeight, joinedStyle } from "./controls"
+import { joinedStyle } from "./controls"
 import { useDirection } from "./direction"
 import { focusControl } from "./focus"
-import { Text, textRuns } from "./foundations"
 import { keyboardProps, rovingTabStop } from "./keys"
-import { useControlRadii } from "./radius"
+import { ToggleFace } from "./toggle-face"
 
 type ToggleEntry = { value: string; disabled: boolean }
 type ToggleGroupState = {
@@ -136,10 +132,6 @@ export function ToggleGroup({
   )
 }
 
-const heights: Record<ToggleSize, number> = controlHeights
-const paddings: Record<ToggleSize, number> = controlPadding
-const fontSizes: Record<ToggleSize, number> = { sm: 12, default: 14, lg: 16 }
-
 export function ToggleGroupItem({
   value,
   disabled = false,
@@ -155,51 +147,35 @@ export function ToggleGroupItem({
   )
   const blocked = group.disabled || disabled
   useCollectionItem(group.registry, value, { value, disabled: blocked })
-  const radii = useControlRadii()
   const checked = group.value.includes(value)
   const index = group.items.findIndex((item) => item.value === value)
   const joined = group.spacing === 0
   return (
-    <Action
+    <ToggleFace
+      size={group.size}
+      variant={group.variant}
+      pressed={checked}
+      joined={joined}
       ref={(node) => {
         if (node) group.views.set(value, node)
         else group.views.delete(value)
       }}
       testID={testID}
       accessibilityLabel={ariaLabel}
-      accessibilityState={{ selected: checked }}
       disabled={blocked}
       focusableWhenDisabled
       focusable={!rovingTabStop || value === group.stop}
-      active={checked}
-      framed={group.variant === "outline"}
       onFocus={() => group.setStop(value)}
       {...keyboardProps([...group.keys], (key) => group.focusFrom(key, value))}
-      focusOnPress
       onPress={() => group.press(value)}
       style={{
-        minHeight: controlHeight(heights[group.size]),
-        minWidth: controlHeight(heights[group.size]),
-        paddingHorizontal: joined ? 8 : paddings[group.size],
-        justifyContent: "center",
-        borderRadius: radii.md,
-        ...(joined && index >= 0
-          ? joinedStyle(index, group.items.length, group.vertical)
-          : {}),
+        ...(joined &&
+          index >= 0 &&
+          joinedStyle(index, group.items.length, group.vertical)),
         ...style,
       }}
     >
-      <AnimatedContent gap={joined ? 4 : group.size === "sm" ? 6 : 8}>
-        {textRuns(children, (run) => (
-          <Text
-            accessible={false}
-            type="label"
-            style={{ fontSize: fontSizes[group.size] }}
-          >
-            {run}
-          </Text>
-        ))}
-      </AnimatedContent>
-    </Action>
+      {children}
+    </ToggleFace>
   )
 }

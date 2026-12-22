@@ -40,7 +40,6 @@ function CopyAction() {
           onClick={copy}
           disabled={pending}
           labelSet={{
-            labels: ["Copy", "Retry copy", "Copying", "Copied"],
             value: pending
               ? "Copying"
               : copied

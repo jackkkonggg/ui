@@ -42,7 +42,6 @@ type ButtonContentProps = Pick<VariantProps<typeof buttonVariants>, "size"> & {
   labelSet?:
     | {
         value: React.ReactNode
-        labels?: readonly string[]
         icon?: React.ReactNode
       }
     | {

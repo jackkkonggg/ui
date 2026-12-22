@@ -5,12 +5,15 @@ import type {
   ActivationState,
 } from "@jackkkonggg/vega-ui/activation"
 import type { ListStepInput } from "@jackkkonggg/vega-ui/listbox"
-import type { MenuKeyCase, MenuOutcome } from "@jackkkonggg/vega-ui/menu"
+import type {
+  MenuKeyCase,
+  MenuOutcome,
+} from "@jackkkonggg/vega-ui/menu/contract-cases"
 import {
   overlayFixtureClose,
   type OverlayCase,
   type OverlayOutcome,
-} from "@jackkkonggg/vega-ui/overlay"
+} from "@jackkkonggg/vega-ui/overlay/contract-cases"
 import type { RovingKeyCase } from "@jackkkonggg/vega-ui/roving"
 import { createRoot } from "react-dom/client"
 import { afterAll, afterEach, beforeAll, vi } from "vitest"

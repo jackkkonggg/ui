@@ -9,6 +9,9 @@ import type {
 
 type RowFrame = { y: number; height: number }
 
+/** Printable keys a macOS menu, menubar or select claims for typeahead. */
+export const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
+
 export function useOptionListViewport<Key extends string | number>() {
   const list = useRef<ScrollView>(null)
   const nodes = useRef(new Map<Key, View>())

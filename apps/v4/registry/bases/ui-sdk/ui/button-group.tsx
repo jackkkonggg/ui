@@ -60,7 +60,10 @@ function ButtonGroup({
   )
 }
 
-/** The menu and tooltip may wrap a control, so the joined edges belong to the two slots. */
+/**
+ * The menu and tooltip may wrap a control, so the joined edges belong to the two slots.
+ * The pair moves as one: `vega-motion-controls.css` scales the group and holds its halves still.
+ */
 function SplitButton({
   children,
   trigger,
@@ -90,7 +93,12 @@ function SplitButton({
       {joined && (
         <span
           data-slot="split-button-trigger"
-          className="relative -ms-px inline-flex hover:z-10 has-focus-visible:z-20 has-aria-expanded:z-10 [&_:is(button,a,[data-slot=skeleton])]:origin-left [&_:is(button,a,[data-slot=skeleton])]:rounded-s-none! rtl:[&_:is(button,a,[data-slot=skeleton])]:origin-right [&_[data-button-variant=default]]:border-s-current/25 [&_[data-button-variant=secondary]]:border-s-current/25"
+          className={cn(
+            "relative inline-flex hover:z-10 has-focus-visible:z-20 has-aria-expanded:z-10 [&_:is(button,a,[data-slot=skeleton])]:origin-left [&_:is(button,a,[data-slot=skeleton])]:rounded-s-none! rtl:[&_:is(button,a,[data-slot=skeleton])]:origin-right",
+            // An open popup renders in this slot, and its own buttons say nothing about the seam.
+            "has-[[data-button-variant=outline]:not([data-slot=split-button-trigger]_[popover]_*)]:-ms-px",
+            "after:pointer-events-none after:absolute after:inset-y-0 after:start-0 after:w-px has-[[data-button-variant=default]:not([data-slot=split-button-trigger]_[popover]_*)]:after:bg-primary-foreground/25 has-[[data-button-variant=destructive]:not([data-slot=split-button-trigger]_[popover]_*)]:after:bg-destructive/25 has-[[data-button-variant=secondary]:not([data-slot=split-button-trigger]_[popover]_*)]:after:bg-foreground/25"
+          )}
         >
           {trigger}
         </span>

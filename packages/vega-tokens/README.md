@@ -21,7 +21,7 @@ Color roles use the same names as the public registry, including `colors.dark["m
 
 `textStyle(role, width?)` returns a font family, weight, logical size, absolute line height and letter spacing, text case, and figure variant. Supply the container width to select the same size as the web catalog at its exported `breakpoints`. Omitting width selects the compact size. Font families identify the original Onest and IBM Plex Mono. Applications load and register their font assets and choose how to apply user text scaling.
 
-`motionDuration` provides `press` (70 ms), `snap` (150 ms), `release` and `ui` (300 ms), `gentle` (500 ms) and `ambient` (800 ms). `motionCurve.ease` holds the four cubic Bézier coordinates and `motionCurve.spring` holds evenly spaced samples. Both come from the same CSS as the durations. Each renderer applies the live Reduce Motion preference.
+`motionDuration` provides `press` (70 ms), `snap` (150 ms), `release` and `ui` (300 ms), `gentle` (500 ms) and `ambient` (800 ms). `motionCurve.ease` holds the four cubic Bézier coordinates and `motionCurve.spring` holds evenly spaced samples. Both come from the same CSS as the durations. `pressScale` holds the `hover` (1.02) and `press` (0.98) sizes of a control; the package test checks them against the web CSS. Each renderer applies the live Reduce Motion preference.
 
 `morphPaths[name](progress)` returns an SVG path on a 24-unit grid. Pass a `MorphIconName` and progress from 0 to 1. The web registry and native package also share `morphPaint(name, color)` for fill and stroke and `morphProgress(from, target, elapsed, snap)` for interpolation. Both time arguments use milliseconds. Use the package’s `MorphIcon` inside controls to get interruption and accessibility handling.
 

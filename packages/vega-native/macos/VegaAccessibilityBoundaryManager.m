@@ -1,12 +1,9 @@
 #import <AppKit/AppKit.h>
-#import <CoreImage/CoreImage.h>
 #import <React/RCTView.h>
 #import <React/RCTViewManager.h>
 
 @interface VegaAccessibilityBoundary : RCTView
 @property(nonatomic) BOOL covered;
-@property(nonatomic) BOOL blurred;
-@property(nonatomic) CGFloat blurRadius;
 @property(nonatomic) BOOL trapFocus;
 @property(nonatomic, copy) RCTDirectEventBlock onRequestDismiss;
 @property(nonatomic, strong) id keyMonitor;
@@ -104,30 +101,6 @@
   return self.covered ? @[] : [super accessibilityChildrenInNavigationOrder];
 }
 
-- (void)setBlurred:(BOOL)blurred {
-  if (_blurred == blurred) return;
-  _blurred = blurred;
-  [self updateContentBlur];
-}
-
-- (void)setBlurRadius:(CGFloat)blurRadius {
-  if (_blurRadius == blurRadius) return;
-  _blurRadius = blurRadius;
-  [self updateContentBlur];
-}
-
-- (void)updateContentBlur {
-  CGFloat radius = MAX(self.blurred ? 4.0 : 0.0, self.blurRadius);
-  if (radius > 0 && !NSWorkspace.sharedWorkspace.accessibilityDisplayShouldReduceTransparency) {
-    self.wantsLayer = YES;
-    CIFilter *filter = [CIFilter filterWithName:@"CIGaussianBlur"
-                                withInputParameters:@{kCIInputRadiusKey: @(radius)}];
-    self.contentFilters = filter ? @[filter] : @[];
-  } else {
-    self.contentFilters = @[];
-  }
-}
-
 - (void)setCovered:(BOOL)covered {
   if (_covered == covered) return;
   _covered = covered;
@@ -141,8 +114,6 @@
 @implementation VegaAccessibilityBoundaryManager
 RCT_EXPORT_MODULE()
 RCT_EXPORT_VIEW_PROPERTY(covered, BOOL)
-RCT_EXPORT_VIEW_PROPERTY(blurred, BOOL)
-RCT_EXPORT_VIEW_PROPERTY(blurRadius, CGFloat)
 RCT_EXPORT_VIEW_PROPERTY(trapFocus, BOOL)
 RCT_EXPORT_VIEW_PROPERTY(onRequestDismiss, RCTDirectEventBlock)
 

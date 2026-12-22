@@ -29,20 +29,6 @@ export const menuMoveKeys = [
   "PageDown",
 ] as const
 
-/** Every key an open menu handles, besides printable characters for typeahead. */
-export const menuKeys = [
-  ...menuMoveKeys,
-  "ArrowLeft",
-  "ArrowRight",
-  "Escape",
-  "Tab",
-  "Enter",
-  " ",
-] as const
-
-/** Keys on a closed trigger that open its menu. */
-export const menuTriggerKeys = ["ArrowDown", "ArrowUp", "Enter", " "] as const
-
 /**
  * The item a move key highlights. Disabled items take focus, as the menu pattern asks, and movement wraps. With
  * nothing highlighted, ArrowDown starts at the first item and ArrowUp at the last.

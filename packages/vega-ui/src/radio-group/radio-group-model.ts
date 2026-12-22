@@ -1,4 +1,4 @@
-import type { RovingBehaviour } from "../roving/roving-cases"
+import type { RovingBehaviour } from "../roving/roving-model"
 
 /**
  * Radio group keyboard behaviour, measured on the web host: all four arrows move through the enabled radios whatever

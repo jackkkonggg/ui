@@ -81,7 +81,7 @@ export function Demo() {
         <Button
           size="lg"
           variant="secondary"
-          labelSet={{ value, labels, icon: <svg viewBox="0 0 16 16" /> }}
+          labelSet={{ value, icon: <svg viewBox="0 0 16 16" /> }}
           onClick={() => {
             if (step !== 0) {
               setStep((step + 1) % labels.length)
@@ -101,7 +101,7 @@ export function Demo() {
           }}
         />
       </SplitButton>
-      <Button labelSet={{ value, labels }} />
+      <Button labelSet={{ value }} />
       <StatusAction />
       <RecoveryAction />
       <Button id="next">Cancel</Button>

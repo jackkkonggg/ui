@@ -1,7 +1,7 @@
 /**
  * What every overlay decides, shared by the web and native hosts: which ways of dismissing close it, where focus goes
- * when it opens and closes, what Tab does inside it, how long hover and focus wait before it opens or closes, and
- * which layer of a stack Escape or an outside press reaches. Plain data and functions, with time passed in, so the
+ * when it opens and closes, what Tab does inside it, and how long hover and focus wait before it opens or
+ * closes. Plain data and functions, with time passed in, so the
  * same cases run against this model, the web components in jsdom and the native hosts.
  *
  * Measured on the web registry components (`apps/v4/registry/bases/ui-sdk/ui`) over ui-sdk 0.1.0-beta.24.
@@ -272,43 +272,4 @@ export function isWarm(
   if (!warmFor) return false
   if (state.anyOpen) return true
   return state.lastClosedAt !== undefined && now - state.lastClosedAt < warmFor
-}
-
-/** One open overlay in a stack, oldest first. `parent` is the overlay it opened from. */
-export type OverlayLayer = {
-  id: string
-  kind: OverlayKind
-  parent?: string
-  options?: OverlayOptions
-}
-
-/** The layer Escape closes: the topmost, when Escape may close it. Escape never reaches past a layer that refuses it. */
-export function escapeTarget(
-  stack: readonly OverlayLayer[]
-): string | undefined {
-  const top = stack.at(-1)
-  return top && overlayCloses(top.kind, "escape-key", top.options)
-    ? top.id
-    : undefined
-}
-
-/** The layer an outside press closes: only the topmost, so a nested dialog closes back to its parent. */
-export function outsidePressTarget(
-  stack: readonly OverlayLayer[]
-): string | undefined {
-  const top = stack.at(-1)
-  return top && overlayCloses(top.kind, "outside-press", top.options)
-    ? top.id
-    : undefined
-}
-
-/** Every layer that closes with `id`: the layer and all the layers opened from it. */
-export function closingWith(
-  stack: readonly OverlayLayer[],
-  id: string
-): string[] {
-  const closing = new Set([id])
-  for (const layer of stack)
-    if (layer.parent && closing.has(layer.parent)) closing.add(layer.id)
-  return stack.filter((layer) => closing.has(layer.id)).map((l) => l.id)
 }

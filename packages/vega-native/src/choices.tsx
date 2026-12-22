@@ -1,9 +1,5 @@
-import React from "react"
-import {
-  colors,
-  controlHeights,
-  controlPadding,
-} from "@jackkkonggg/vega-tokens"
+import React, { useContext } from "react"
+import { colors } from "@jackkkonggg/vega-tokens"
 import {
   activates,
   pressedState,
@@ -18,19 +14,19 @@ import type { ToggleProps } from "@jackkkonggg/vega-ui/toggle"
 import { Animated, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
-import { AnimatedContent } from "./animated-size"
 import { useControllableState } from "./controllable"
-import { controlHeight, JoinedButtonGroup, joinedStyle } from "./controls"
+import { JoinedButtonGroup, joinedStyle } from "./controls"
 import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { invalidBorder, invalidOutline, scaleAlpha } from "./focus"
-import { Text, textRuns, usePalette } from "./foundations"
-import { JoinedEdge, useJoinedEdges } from "./joined-edge"
+import { usePalette } from "./foundations"
+import { JoinedEdge, useJoinedEdges, useSplitHalves } from "./joined-edge"
 import { pressKeyFilter } from "./keys"
 import { MorphIcon } from "./morph-icon"
-import { motion, useMotionValue } from "./motion"
+import { motion, useMotionValue, usePressScale } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 import { useControlRadii } from "./radius"
+import { ToggleFace } from "./toggle-face"
 
 type Orientation = "horizontal" | "vertical"
 
@@ -228,69 +224,54 @@ export function Toggle({
   variant = "default",
   size = "default",
 }: ToggleProps & { testID?: string }) {
-  const radii = useControlRadii()
   const [pressed, setPressed] = useControllableState(
     pressedProp,
     defaultPressed,
     onPressedChange
   )
   return (
-    <Action
+    <ToggleFace
+      size={size}
+      variant={variant}
+      pressed={pressed}
+      numberOfLines={1}
       pressFeedback
-      framed={variant === "outline"}
-      style={{
-        minHeight: controlHeight(controlHeights[size]),
-        minWidth: controlHeight(controlHeights[size]),
-        paddingHorizontal: controlPadding[size],
-        justifyContent: "center",
-        borderRadius: radii.md,
-      }}
-      active={pressed}
       accessibilityLabel={ariaLabel}
-      accessibilityState={{ selected: pressed }}
       disabled={disabled}
       testID={testID}
       {...activationKeyProps("toggle")}
-      focusOnPress
       onPress={() => setPressed(!pressed)}
     >
-      <AnimatedContent gap={size === "sm" ? 6 : 8}>
-        {textRuns(children, (run) => (
-          <Text
-            accessible={false}
-            type="label"
-            numberOfLines={1}
-            style={{ fontSize: size === "sm" ? 12 : size === "lg" ? 16 : 14 }}
-          >
-            {run}
-          </Text>
-        ))}
-      </AnimatedContent>
-    </Action>
+      {children}
+    </ToggleFace>
   )
 }
-export function ButtonGroup({
-  children,
-  style,
-  orientation = "horizontal",
-}: {
+type ButtonGroupProps = {
   children: React.ReactNode
   style?: ViewStyle
   orientation?: Orientation
-}) {
+}
+
+function JoinedButtons({
+  children,
+  style,
+  orientation = "horizontal",
+  scale,
+}: ButtonGroupProps & { scale?: Animated.Value }) {
   const edge = useJoinedEdges()
   const items = React.Children.toArray(children)
   const vertical = style?.flexDirection
     ? style.flexDirection === "column"
     : orientation === "vertical"
   return (
-    <View
+    <Animated.View
       style={[
         {
           flexDirection: vertical ? "column" : "row",
           alignItems: "stretch",
           maxWidth: "100%",
         },
+        scale && { transform: [{ scale }] },
         style,
       ]}
     >
@@ -308,11 +289,19 @@ export function ButtonGroup({
           </JoinedEdge.Provider>
         </JoinedButtonGroup.Provider>
       ))}
-    </View>
+    </Animated.View>
   )
 }
 
-/** A joined action and its independently operable menu trigger. Both can be wrapped by a tooltip. */
+export function ButtonGroup(props: ButtonGroupProps) {
+  return <JoinedButtons {...props} />
+}
+
+/**
+ * A joined action and its independently operable menu trigger. Both can be wrapped by a tooltip. The pointer over a
+ * half that answers grows the whole, unless it is part of a larger group; without a trigger the action answers for
+ * itself.
+ */
 export function SplitButton({
   children,
   trigger,
@@ -320,10 +309,16 @@ export function SplitButton({
   children: React.ReactNode
   trigger?: React.ReactNode
 }) {
+  const halves = useSplitHalves()
+  const nested = useContext(JoinedButtonGroup)
+  const joined = React.Children.toArray([children, trigger]).length > 1
+  const scale = usePressScale(false, joined && !nested && halves.grown)
   return (
-    <ButtonGroup style={{ flexShrink: 0 }}>
-      {children}
-      {trigger}
-    </ButtonGroup>
+    <halves.Provider value={halves.report}>
+      <JoinedButtons scale={scale} style={{ flexShrink: 0 }}>
+        {children}
+        {trigger}
+      </JoinedButtons>
+    </halves.Provider>
   )
 }

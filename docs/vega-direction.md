@@ -316,8 +316,8 @@ first three close gaps Vega needs now.
   - All seven native overlays take their dismissal, initial focus and timing from the model and compose the
     contracts' parts.
 - **Accordion, Collapsible, Slider and InputOTP.**
-  - A disclosure model (`packages/vega-ui/src/disclosure`) shared by `src/accordion` and `src/collapsible`, a slider
-    model (`src/slider`) and a one-time-code model (`src/input-otp`); see the pilot.
+  - A rule for which accordion items open together (`packages/vega-ui/src/accordion`), a slider model
+    (`src/slider`) and a one-time-code model (`src/input-otp`); see the pilot.
   - On web they wrap ui-sdk's accordion, collapsible, slider and OTP input.
   - Native Accordion, Collapsible, Slider and InputOTP take their open state, keys and edits from the models and
     compose the contracts' parts.
@@ -332,8 +332,8 @@ first three close gaps Vega needs now.
     model, and native imports it directly. Both use one-based pages for navigation and report the original
     zero-based slide index to the hero host. Each host handles focus, gestures and its own progress animation.
 - **Calendar, NavigationMenu and Resizable.**
-  - A calendar model with its own date maths (`packages/vega-ui/src/calendar`), a navigation menu model
-    (`src/navigation-menu`) and a layout model (`src/resizable`); see the pilot.
+  - A calendar model with its own date maths (`packages/vega-ui/src/calendar`) and a layout model
+    (`src/resizable`); see the pilot.
   - On web they wrap ui-sdk's calendar, navigation menu and resizable.
   - Native Calendar and Resizable take their keys from the models on macOS. Native has no NavigationMenu; its panel
     menu is `PanelMenu`, which follows none of the contract (decision 41).
@@ -492,9 +492,8 @@ option: arrows, ends, pages and typeahead all skip it.
 ### Overlays
 
 Dialog, Sheet, Drawer, AlertDialog, Popover, Tooltip and HoverCard share one model (`src/overlay`): which ways of
-dismissing close each one, where focus goes on opening and closing, what Tab does inside, how long hover and focus
-wait, and which layer of a stack Escape or a press outside reaches. `overlay.contract.test.tsx` runs all 45 cases on
-the web registry components, plus the nested-dialog Escape order.
+dismissing close each one, where focus goes on opening and closing, what Tab does inside, and how long hover and focus
+wait. `overlay.contract.test.tsx` runs all 45 cases on the web registry components, plus the nested-dialog Escape order.
 
 |                       | Opens with focus on         | Tab                                                                             | Closes on                                           | Hover timing                                                     |
 | --------------------- | --------------------------- | ------------------------------------------------------------------------------- | --------------------------------------------------- | ---------------------------------------------------------------- |
@@ -508,15 +507,16 @@ the web registry components, plus the nested-dialog Escape order.
   lands on something focusable outside, leaves it there.
 - `dismissible={false}` stops Escape and the backdrop; Close parts and triggers still close. A non-modal dialog
   (`modal={false}`) lets focus leave and stays open on a press outside.
-- In a stack, Escape and a press outside reach only the topmost layer, so a nested dialog closes back to its parent
-  with focus on the trigger that opened it; closing a layer closes the layers opened from it.
+- In a stack, Escape reaches only the topmost layer, so a nested dialog closes back to its parent with focus on the
+  trigger that opened it; closing a layer closes the layers opened from it. On native, a press outside closes each
+  non-modal layer it missed and stops at a modal one (`layersPressedOutside`).
 - A tooltip opened while another is open, or within 400 ms of one closing, skips its delay. The registry Tooltip's
   delay is 0, so this matters only for callers that raise it.
 
 ### Disclosures, sliders and codes
 
 Measured on the web registry components in jsdom. `accordion.contract.test.tsx`, `slider.contract.test.tsx` and
-`input-otp.contract.test.tsx` replay every case on them and check their props against the contracts.
+`input-otp.contract.test.tsx` replay every case on them.
 
 |             | Keys                                                                                                                                                                                                                                          | Values and callbacks                                                                                                                                                                                                                                                                     |
 | ----------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -538,8 +538,7 @@ Measured on the web registry components in jsdom. `accordion.contract.test.tsx`,
 ### Calendars, navigation menus, carousels and panels
 
 Measured on the web registry components in jsdom. `calendar.contract.test.tsx`, `navigation-menu.contract.test.tsx`,
-`carousel.contract.test.tsx` and `resizable.contract.test.tsx` replay every case on them and check their props against
-the contracts.
+`carousel.contract.test.tsx` and `resizable.contract.test.tsx` replay every case on them.
 
 |                | Keys                                                                                                                                                                                                                                                                                                                                                         | Values and callbacks                                                                                                                                                                                                                                                                                                                                                                         |
 | -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -561,27 +560,25 @@ the contracts.
 ### Tabs
 
 The prop contract (`src/tabs/tabs.types.ts`) uses compound parts (`Tabs`, `TabsList`, `TabsTrigger`, `TabsContent`)
-on both platforms, the API registry users already have. Native callers moved from the `options` array, and
-`tabs.contract.test.tsx` also checks the web props against the contract.
+on both platforms, the API registry users already have. Native callers moved from the `options` array.
 
 ### Prop contracts
 
 Each component in `packages/vega-ui/src/<component>/<component>.types.ts` declares the props every host accepts.
-`@jackkkonggg/vega-ui/conformance` turns that into a compile-time check: `Expect<Conforms<HostProps, Contract>>` fails
-when a host lacks a contract prop, retypes one, or requires a prop the contract doesn't have.
+`@jackkkonggg/vega-ui/conformance` names every component and its contract once, in `ComponentContracts`. Each host has one
+compile-time check, `Expect<Meets<Hosts, ComponentContracts>>`, which fails when a component is missing, lacks a contract
+prop, retypes one, or requires a prop the contract doesn't have. The error names the component and the props, as in
+`{ Badge: "variant" }`. Add a new part to the table and both hosts must have it.
 
-- **Web:** `apps/v4/registry/simple-components.contract.test.tsx` checks Alert, AspectRatio, Avatar, Badge,
-  Breadcrumb, Button, ButtonGroup, Checkbox, Empty, Field, Input, Item, Kbd, Label, Pagination, Progress, Separator,
-  Spinner, Switch and Toggle, and replays the Checkbox, Switch and Toggle key cases.
-- **Native:** `apps/native-catalog/src/contract-conformance.ts` checks AspectRatio, Badge, ButtonGroup, Checkbox, Kbd,
-  Label, Progress, Separator, Slider (single and range), Spinner, Switch and Toggle. The rest are recorded in [Decisions from the contract
-  rollout](#decisions-from-the-contract-rollout). The harness also replays the activation cases on macOS, skipping
+- **Web:** `apps/v4/registry/simple-components.contract.test.tsx` checks every registry module, and replays the Checkbox,
+  Switch and Toggle key cases.
+- **Native:** `apps/native-catalog/src/contract-conformance.ts` checks the whole package except NavigationMenu
+  (decision 41), and Slider once for a single value and once for a range. The harness also
+  replays the activation cases on macOS, skipping
   indeterminate and disabled starts, which a click can't set up.
 
 ### Gaps to resolve
 
-- **Hover and press.** Vega Web and Vega Native still hold a closed popup's trigger still, and Vega Native also holds
-  radio cards. The Vega apps add the missing feedback themselves. Move it into the packages and drop the overrides.
 - **Prop contracts (rule 2).** RadioGroup and ToggleGroup have no `.types.ts` yet. They still take data props
   (`options`) on native and compound parts on web.
 - **One import path (rule 1).** Registry users copy the web host's source, so it can't import an unpublished package.

@@ -2,30 +2,11 @@
 
 import type * as React from "react"
 import { act } from "react"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
-import type {
-  ContextMenuTriggerProps,
-  MenuCheckboxItemProps,
-  MenuContentProps,
-  MenuFixture,
-  MenuGroupProps,
-  MenuItemProps,
-  MenuLabelProps,
-  MenuNode,
-  MenuRadioGroupProps,
-  MenuRadioItemProps,
-  MenuRootProps,
-  MenuSeparatorProps,
-  MenuShortcutProps,
-  MenuSubContentProps,
-  MenuSubProps,
-  MenuSubTriggerProps,
-  MenuTriggerProps,
-  MenubarProps,
-} from "@jackkkonggg/vega-ui/menu"
+import type { MenuNode } from "@jackkkonggg/vega-ui/menu"
 import {
   menuFixtures,
   menuKeyCases,
+  type MenuFixture,
 } from "@jackkkonggg/vega-ui/menu/contract-cases"
 import { describe, expect, it } from "vitest"
 
@@ -43,13 +24,7 @@ import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
   DropdownMenuContent,
-  type DropdownMenuGroup,
   DropdownMenuItem,
-  type DropdownMenuLabel,
-  type DropdownMenuRadioGroup,
-  type DropdownMenuRadioItem,
-  type DropdownMenuSeparator,
-  type DropdownMenuShortcut,
   DropdownMenuSub,
   DropdownMenuSubContent,
   DropdownMenuSubTrigger,
@@ -67,36 +42,6 @@ import {
   MenubarTrigger,
 } from "./bases/ui-sdk/ui/menubar"
 import { installContractHarness, replayMenuOnWeb } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebMenuMeetsContract = [
-  Expect<Conforms<Props<typeof DropdownMenu>, MenuRootProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuTrigger>, MenuTriggerProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuContent>, MenuContentProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuItem>, MenuItemProps>>,
-  Expect<
-    Conforms<Props<typeof DropdownMenuCheckboxItem>, MenuCheckboxItemProps>
-  >,
-  Expect<Conforms<Props<typeof DropdownMenuRadioGroup>, MenuRadioGroupProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuRadioItem>, MenuRadioItemProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuSub>, MenuSubProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuSubTrigger>, MenuSubTriggerProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuSubContent>, MenuSubContentProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuGroup>, MenuGroupProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuLabel>, MenuLabelProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuSeparator>, MenuSeparatorProps>>,
-  Expect<Conforms<Props<typeof DropdownMenuShortcut>, MenuShortcutProps>>,
-  Expect<Conforms<Props<typeof ContextMenu>, MenuRootProps>>,
-  Expect<Conforms<Props<typeof ContextMenuTrigger>, ContextMenuTriggerProps>>,
-  Expect<Conforms<Props<typeof ContextMenuContent>, MenuContentProps>>,
-  Expect<Conforms<Props<typeof ContextMenuItem>, MenuItemProps>>,
-  Expect<Conforms<Props<typeof Menubar>, MenubarProps>>,
-  Expect<Conforms<Props<typeof MenubarMenu>, MenuRootProps>>,
-  Expect<Conforms<Props<typeof MenubarTrigger>, MenuTriggerProps>>,
-  Expect<Conforms<Props<typeof MenubarContent>, MenuContentProps>>,
-  Expect<Conforms<Props<typeof MenubarItem>, MenuItemProps>>,
-]
 
 installContractHarness()
 

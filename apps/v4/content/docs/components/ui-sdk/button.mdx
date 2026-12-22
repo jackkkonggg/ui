@@ -125,8 +125,7 @@ actions move with the button. Another change reverses from the displayed
 width. Keyboard activation and reduced motion settle immediately.
 
 Keep the control mounted during a pending action. A placeholder uses the
-current content’s dimensions. The optional legacy `labels` list has no effect
-on width. Use one mounted `MorphIcon` for related states.
+current content’s dimensions. Use one mounted `MorphIcon` for related states.
 
 ```tsx
 <Button
@@ -187,8 +186,8 @@ You can use the `buttonVariants` helper to make a link look like a button.
 
 The `Button` component is a wrapper around the `button` element that adds a variety of styles and functionality.
 
-| Prop       | Type                                                                                                                                                     | Default     |
-| ---------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------- |
-| `variant`  | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`                                                                            | `"default"` |
-| `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"`                                                                     | `"default"` |
-| `labelSet` | `{ value: React.ReactNode; labels?: readonly string[]; icon?: React.ReactNode }` or `{ layout: "status"; value: React.ReactNode; icon: React.ReactNode }` | –           |
+| Prop       | Type                                                                                                                          | Default     |
+| ---------- | ----------------------------------------------------------------------------------------------------------------------------- | ----------- |
+| `variant`  | `"default" \| "outline" \| "ghost" \| "destructive" \| "secondary" \| "link"`                                                 | `"default"` |
+| `size`     | `"default" \| "xs" \| "sm" \| "lg" \| "icon" \| "icon-xs" \| "icon-sm" \| "icon-lg"`                                          | `"default"` |
+| `labelSet` | `{ value: React.ReactNode; icon?: React.ReactNode }` or `{ layout: "status"; value: React.ReactNode; icon: React.ReactNode }` | –           |

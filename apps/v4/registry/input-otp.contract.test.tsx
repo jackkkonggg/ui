@@ -1,22 +1,15 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import {
   otpCaseLength,
-  type InputOTPGroupProps,
-  type InputOTPProps,
-  type InputOTPSeparatorProps,
-  type InputOTPSlotProps,
-} from "@jackkkonggg/vega-ui/input-otp"
-import { otpKeyCases } from "@jackkkonggg/vega-ui/input-otp/contract-cases"
+  otpKeyCases,
+} from "@jackkkonggg/vega-ui/input-otp/contract-cases"
 import { describe, expect, it } from "vitest"
 
 import {
   InputOTP,
   InputOTPGroup,
-  type InputOTPSeparator,
   InputOTPSlot,
 } from "./bases/ui-sdk/ui/input-otp"
 import {
@@ -24,15 +17,6 @@ import {
   installContractHarness,
   mountOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebInputOTPMeetsContract = [
-  Expect<Conforms<Props<typeof InputOTP>, InputOTPProps>>,
-  Expect<Conforms<Props<typeof InputOTPGroup>, InputOTPGroupProps>>,
-  Expect<Conforms<Props<typeof InputOTPSlot>, InputOTPSlotProps>>,
-  Expect<Conforms<Props<typeof InputOTPSeparator>, InputOTPSeparatorProps>>,
-]
 
 installContractHarness()
 

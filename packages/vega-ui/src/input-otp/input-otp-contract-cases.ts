@@ -1,5 +1,25 @@
 /** Editing cases for InputOTP, measured on the web registry component with four slots. */
-import type { OtpKeyCase } from "./input-otp-cases"
+import type { OtpPattern } from "./input-otp-model"
+
+export type OtpStep = string | Readonly<{ paste: string }>
+
+export type OtpKeyCase = Readonly<{
+  name: string
+  /** The code before focus. */
+  value?: string
+  pattern?: OtpPattern
+  direction?: "ltr" | "rtl"
+  /** Keys and pastes on the focused field. Codes in cases are four slots long. */
+  steps: readonly OtpStep[]
+  /** The slots at the end, as `otpSlotsText` draws them. */
+  slots: string
+  /** Every `onValueChange` call, in order. */
+  changes: readonly string[]
+  /** Every `onValueCommit` call, in order. */
+  commits: readonly string[]
+}>
+
+export const otpCaseLength = 4
 
 export const otpKeyCases: readonly OtpKeyCase[] = [
   {

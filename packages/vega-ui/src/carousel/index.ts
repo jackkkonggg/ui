@@ -6,4 +6,3 @@ export {
   stepPage,
   type CarouselKeyOptions,
 } from "./carousel-model"
-export { replayCarouselCase, type CarouselKeyCase } from "./carousel-cases"

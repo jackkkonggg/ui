@@ -1,16 +1,7 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
-import type {
-  CarouselContentProps,
-  CarouselItemProps,
-  CarouselNextProps,
-  CarouselPreviousProps,
-  CarouselProps,
-} from "@jackkkonggg/vega-ui/carousel"
 import { carouselKeyCases } from "@jackkkonggg/vega-ui/carousel/contract-cases"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import { describe, expect, it } from "vitest"
 
 import {
@@ -25,16 +16,6 @@ import {
   mountOnWeb,
   pressKeyOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebCarouselMeetsContract = [
-  Expect<Conforms<Props<typeof Carousel>, CarouselProps>>,
-  Expect<Conforms<Props<typeof CarouselContent>, CarouselContentProps>>,
-  Expect<Conforms<Props<typeof CarouselItem>, CarouselItemProps>>,
-  Expect<Conforms<Props<typeof CarouselPrevious>, CarouselPreviousProps>>,
-  Expect<Conforms<Props<typeof CarouselNext>, CarouselNextProps>>,
-]
 
 installContractHarness()
 

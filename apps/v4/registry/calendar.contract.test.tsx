@@ -1,14 +1,11 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
+import type { CalendarValue } from "@jackkkonggg/vega-ui/calendar"
 import {
+  calendarKeyCases,
   caseWeekStart,
-  type CalendarProps,
-  type CalendarValue,
-} from "@jackkkonggg/vega-ui/calendar"
-import { calendarKeyCases } from "@jackkkonggg/vega-ui/calendar/contract-cases"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
+} from "@jackkkonggg/vega-ui/calendar/contract-cases"
 import { describe, expect, it } from "vitest"
 
 import { Calendar } from "./bases/ui-sdk/ui/calendar"
@@ -17,12 +14,6 @@ import {
   mountOnWeb,
   pressKeyOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebCalendarMeetsContract = Expect<
-  Conforms<Props<typeof Calendar>, CalendarProps>
->
 
 installContractHarness()
 

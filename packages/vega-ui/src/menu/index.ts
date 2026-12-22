@@ -6,10 +6,8 @@ export {
   menubarNeighbour,
   menuHighlightForKey,
   menuKey,
-  menuKeys,
   menuMoveKeys,
   menuOpenFocus,
-  menuTriggerKeys,
   menuTypeaheadTimeout,
   typeahead,
   typeaheadActive,
@@ -20,11 +18,3 @@ export {
   type MenuNode,
   type TypeaheadState,
 } from "./menu-model"
-export {
-  replayMenuCase,
-  type MenuFixture,
-  type MenuFixtureMenu,
-  type MenuKeyCase,
-  type MenuOutcome,
-  type MenuStep,
-} from "./menu-cases"

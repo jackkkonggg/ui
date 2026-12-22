@@ -38,3 +38,12 @@ export type NavigationMenuLinkProps = {
   href?: string
   children?: React.ReactNode
 }
+
+/** A top-level trigger or link, as the contract cases describe it. */
+export type NavigationMenuEntry = {
+  /** The item's value, for a trigger; links have none. */
+  value?: string
+  label: string
+  kind: "trigger" | "link"
+  disabled?: boolean
+}

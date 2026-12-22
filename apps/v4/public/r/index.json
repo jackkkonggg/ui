@@ -8454,12 +8454,18 @@
           ".vega-progress-button::after": {
             "transition": "width var(--vega-motion-snap) linear"
           },
+          "[data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]):not(:has(:focus-visible))": {
+            "transition": "scale var(--vega-motion-release) var(--vega-motion-spring)"
+          },
           "@media (hover: hover) and (pointer: fine)": {
-            ".vega-press:hover:not(:active, :focus-visible, :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], .vega-text-action, .vega-navigation, .vega-joined, [aria-haspopup], [data-slot=\"button-group\"] *, [data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]) *)": {
+            ".vega-press:hover:not(:active, :focus-visible, :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], .vega-text-action, .vega-navigation, .vega-joined, [aria-haspopup][aria-expanded=\"true\"], [data-slot=\"button-group\"] *, [data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]) *)": {
+              "scale": "1.02"
+            },
+            "[data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]):has(.vega-press:hover:not(:disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending])):not(:has(:focus-visible, [data-pending]), :has(> [data-slot=\"split-button-trigger\"] [aria-expanded=\"true\"]), [data-slot=\"button-group\"] *)": {
               "scale": "1.02"
             }
           },
-          ".vega-press:active:not(:focus-visible, :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], .vega-navigation, .vega-joined, [aria-haspopup], [data-slot=\"button-group\"] *, [data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]) *)": {
+          ".vega-press:active:not(:focus-visible, :disabled, [aria-disabled=\"true\"], [data-disabled], [data-readonly], [data-pending], .vega-navigation, .vega-joined, [aria-haspopup][aria-expanded=\"true\"], [data-slot=\"button-group\"] *, [data-slot=\"split-button\"]:has(> [data-slot=\"split-button-trigger\"]) *)": {
             "scale": "0.98",
             "--vega-press-response": "var(--vega-motion-press)"
           },

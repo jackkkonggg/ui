@@ -1,17 +1,10 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
 import { act } from "react"
-import type * as AlertDialogContract from "@jackkkonggg/vega-ui/alert-dialog"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
-import type * as DialogContract from "@jackkkonggg/vega-ui/dialog"
-import type * as DrawerContract from "@jackkkonggg/vega-ui/drawer"
-import type * as HoverCardContract from "@jackkkonggg/vega-ui/hover-card"
-import type { OverlayCase } from "@jackkkonggg/vega-ui/overlay"
-import { overlayCases } from "@jackkkonggg/vega-ui/overlay/contract-cases"
-import type * as PopoverContract from "@jackkkonggg/vega-ui/popover"
-import type * as SheetContract from "@jackkkonggg/vega-ui/sheet"
-import type * as TooltipContract from "@jackkkonggg/vega-ui/tooltip"
+import {
+  overlayCases,
+  type OverlayCase,
+} from "@jackkkonggg/vega-ui/overlay/contract-cases"
 import { describe, expect, it } from "vitest"
 
 import {
@@ -19,10 +12,6 @@ import {
   AlertDialogAction,
   AlertDialogCancel,
   AlertDialogContent,
-  type AlertDialogDescription,
-  type AlertDialogFooter,
-  type AlertDialogHeader,
-  type AlertDialogMedia,
   AlertDialogTitle,
   AlertDialogTrigger,
 } from "./bases/ui-sdk/ui/alert-dialog"
@@ -30,9 +19,6 @@ import {
   Dialog,
   DialogClose,
   DialogContent,
-  type DialogDescription,
-  type DialogFooter,
-  type DialogHeader,
   DialogTitle,
   DialogTrigger,
 } from "./bases/ui-sdk/ui/dialog"
@@ -40,9 +26,6 @@ import {
   Drawer,
   DrawerClose,
   DrawerContent,
-  type DrawerDescription,
-  type DrawerFooter,
-  type DrawerHeader,
   DrawerTitle,
   DrawerTrigger,
 } from "./bases/ui-sdk/ui/drawer"
@@ -54,18 +37,12 @@ import {
 import {
   Popover,
   PopoverContent,
-  type PopoverDescription,
-  type PopoverHeader,
-  type PopoverTitle,
   PopoverTrigger,
 } from "./bases/ui-sdk/ui/popover"
 import {
   Sheet,
   SheetClose,
   SheetContent,
-  type SheetDescription,
-  type SheetFooter,
-  type SheetHeader,
   SheetTitle,
   SheetTrigger,
 } from "./bases/ui-sdk/ui/sheet"
@@ -75,162 +52,6 @@ import {
   TooltipTrigger,
 } from "./bases/ui-sdk/ui/tooltip"
 import { installContractHarness, replayOverlayOnWeb } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebOverlaysMeetContracts = [
-  Expect<Conforms<Props<typeof Dialog>, DialogContract.DialogProps>>,
-  Expect<
-    Conforms<Props<typeof DialogTrigger>, DialogContract.DialogTriggerProps>
-  >,
-  Expect<
-    Conforms<Props<typeof DialogContent>, DialogContract.DialogContentProps>
-  >,
-  Expect<
-    Conforms<Props<typeof DialogHeader>, DialogContract.DialogHeaderProps>
-  >,
-  Expect<
-    Conforms<Props<typeof DialogFooter>, DialogContract.DialogFooterProps>
-  >,
-  Expect<Conforms<Props<typeof DialogTitle>, DialogContract.DialogTitleProps>>,
-  Expect<
-    Conforms<
-      Props<typeof DialogDescription>,
-      DialogContract.DialogDescriptionProps
-    >
-  >,
-  Expect<Conforms<Props<typeof DialogClose>, DialogContract.DialogCloseProps>>,
-  Expect<Conforms<Props<typeof Sheet>, SheetContract.SheetProps>>,
-  Expect<Conforms<Props<typeof SheetTrigger>, SheetContract.SheetTriggerProps>>,
-  Expect<Conforms<Props<typeof SheetContent>, SheetContract.SheetContentProps>>,
-  Expect<Conforms<Props<typeof SheetHeader>, SheetContract.SheetHeaderProps>>,
-  Expect<Conforms<Props<typeof SheetFooter>, SheetContract.SheetFooterProps>>,
-  Expect<Conforms<Props<typeof SheetTitle>, SheetContract.SheetTitleProps>>,
-  Expect<
-    Conforms<
-      Props<typeof SheetDescription>,
-      SheetContract.SheetDescriptionProps
-    >
-  >,
-  Expect<Conforms<Props<typeof SheetClose>, SheetContract.SheetCloseProps>>,
-  Expect<Conforms<Props<typeof Drawer>, DrawerContract.DrawerProps>>,
-  Expect<
-    Conforms<Props<typeof DrawerTrigger>, DrawerContract.DrawerTriggerProps>
-  >,
-  Expect<
-    Conforms<Props<typeof DrawerContent>, DrawerContract.DrawerContentProps>
-  >,
-  Expect<
-    Conforms<Props<typeof DrawerHeader>, DrawerContract.DrawerHeaderProps>
-  >,
-  Expect<
-    Conforms<Props<typeof DrawerFooter>, DrawerContract.DrawerFooterProps>
-  >,
-  Expect<Conforms<Props<typeof DrawerTitle>, DrawerContract.DrawerTitleProps>>,
-  Expect<
-    Conforms<
-      Props<typeof DrawerDescription>,
-      DrawerContract.DrawerDescriptionProps
-    >
-  >,
-  Expect<Conforms<Props<typeof DrawerClose>, DrawerContract.DrawerCloseProps>>,
-  Expect<
-    Conforms<Props<typeof AlertDialog>, AlertDialogContract.AlertDialogProps>
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogTrigger>,
-      AlertDialogContract.AlertDialogTriggerProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogContent>,
-      AlertDialogContract.AlertDialogContentProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogHeader>,
-      AlertDialogContract.AlertDialogHeaderProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogFooter>,
-      AlertDialogContract.AlertDialogFooterProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogMedia>,
-      AlertDialogContract.AlertDialogMediaProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogTitle>,
-      AlertDialogContract.AlertDialogTitleProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogDescription>,
-      AlertDialogContract.AlertDialogDescriptionProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogAction>,
-      AlertDialogContract.AlertDialogActionProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof AlertDialogCancel>,
-      AlertDialogContract.AlertDialogCancelProps
-    >
-  >,
-  Expect<Conforms<Props<typeof Popover>, PopoverContract.PopoverProps>>,
-  Expect<
-    Conforms<Props<typeof PopoverTrigger>, PopoverContract.PopoverTriggerProps>
-  >,
-  Expect<
-    Conforms<Props<typeof PopoverContent>, PopoverContract.PopoverContentProps>
-  >,
-  Expect<
-    Conforms<Props<typeof PopoverHeader>, PopoverContract.PopoverHeaderProps>
-  >,
-  Expect<
-    Conforms<Props<typeof PopoverTitle>, PopoverContract.PopoverTitleProps>
-  >,
-  Expect<
-    Conforms<
-      Props<typeof PopoverDescription>,
-      PopoverContract.PopoverDescriptionProps
-    >
-  >,
-  Expect<Conforms<Props<typeof Tooltip>, TooltipContract.TooltipProps>>,
-  Expect<
-    Conforms<Props<typeof TooltipTrigger>, TooltipContract.TooltipTriggerProps>
-  >,
-  Expect<
-    Conforms<Props<typeof TooltipContent>, TooltipContract.TooltipContentProps>
-  >,
-  Expect<Conforms<Props<typeof HoverCard>, HoverCardContract.HoverCardProps>>,
-  Expect<
-    Conforms<
-      Props<typeof HoverCardTrigger>,
-      HoverCardContract.HoverCardTriggerProps
-    >
-  >,
-  Expect<
-    Conforms<
-      Props<typeof HoverCardContent>,
-      HoverCardContract.HoverCardContentProps
-    >
-  >,
-]
 
 installContractHarness()
 

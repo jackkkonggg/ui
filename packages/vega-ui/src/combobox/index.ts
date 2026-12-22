@@ -10,8 +10,3 @@ export {
   type ComboboxOptions,
   type ComboboxState,
 } from "./combobox-model"
-export {
-  replayComboboxCase,
-  type ComboboxKeyCase,
-  type ComboboxOutcome,
-} from "./combobox-cases"

@@ -11,4 +11,3 @@ export {
   type SliderKeyOptions,
   type SliderRange,
 } from "./slider-model"
-export { replaySliderCase, type SliderKeyCase } from "./slider-cases"

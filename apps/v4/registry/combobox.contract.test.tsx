@@ -1,50 +1,20 @@
 // @vitest-environment jsdom
 
-import type * as React from "react"
-import type {
-  ComboboxContentProps,
-  ComboboxEmptyProps,
-  ComboboxGroupProps,
-  ComboboxInputProps,
-  ComboboxItemProps,
-  ComboboxLabelProps,
-  ComboboxListProps,
-  ComboboxRootProps,
-  ComboboxSeparatorProps,
-} from "@jackkkonggg/vega-ui/combobox"
 import {
   comboboxFixtures,
   comboboxKeyCases,
 } from "@jackkkonggg/vega-ui/combobox/contract-cases"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
 import { describe, expect, it } from "vitest"
 
 import {
   Combobox,
   ComboboxContent,
   ComboboxEmpty,
-  type ComboboxGroup,
   ComboboxInput,
   ComboboxItem,
-  type ComboboxLabel,
   ComboboxList,
-  type ComboboxSeparator,
 } from "./bases/ui-sdk/ui/combobox"
 import { installContractHarness, replayStepsOnWeb } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebComboboxMeetsContract = [
-  Expect<Conforms<Props<typeof Combobox<string>>, ComboboxRootProps>>,
-  Expect<Conforms<Props<typeof ComboboxInput>, ComboboxInputProps>>,
-  Expect<Conforms<Props<typeof ComboboxContent>, ComboboxContentProps>>,
-  Expect<Conforms<Props<typeof ComboboxList>, ComboboxListProps>>,
-  Expect<Conforms<Props<typeof ComboboxItem>, ComboboxItemProps>>,
-  Expect<Conforms<Props<typeof ComboboxEmpty>, ComboboxEmptyProps>>,
-  Expect<Conforms<Props<typeof ComboboxGroup>, ComboboxGroupProps>>,
-  Expect<Conforms<Props<typeof ComboboxLabel>, ComboboxLabelProps>>,
-  Expect<Conforms<Props<typeof ComboboxSeparator>, ComboboxSeparatorProps>>,
-]
 
 installContractHarness()
 

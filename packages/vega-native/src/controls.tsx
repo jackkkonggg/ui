@@ -51,7 +51,7 @@ import {
   textRuns,
   usePalette,
 } from "./foundations"
-import { useJoinedStroke } from "./joined-edge"
+import { useJoinedStroke, useSplitHalf } from "./joined-edge"
 import {
   AnimatedPressable,
   motion,
@@ -72,7 +72,8 @@ export const FillButtons = createContext<"row" | "column" | undefined>(
 export const controlHeight = (size: number) =>
   Platform.OS === "ios" ? Math.max(controlHeights.lg, size) : size
 
-const buttonSizes = {
+/** One size recipe for buttons and toggles. */
+export const controlSizes = {
   xs: {
     height: controlHeights.xs,
     padding: controlPadding.xs,
@@ -119,6 +120,8 @@ export type ButtonProps = Omit<ButtonContract, "variant"> &
   > & {
     /** Overlay buttons darken the artwork beneath them in dark mode. */
     variant?: ButtonVariant | "overlay"
+    /** An action inside a coloured notice: the notice's own colour, in place of the variant's. */
+    signal?: { text: string; fill: string; activeFill: string }
     labelStyle?: TextStyle
     labelSet?: ButtonLabelSet
     /** Keep the same measured content in place while waiting. */
@@ -134,9 +137,16 @@ export type ButtonProps = Omit<ButtonContract, "variant"> &
 function buttonColors(
   variant: NonNullable<ButtonProps["variant"]>,
   palette: ReturnType<typeof usePalette>,
-  active: boolean
+  active: boolean,
+  signal: ButtonProps["signal"]
 ) {
   const transparent = "transparent"
+  if (signal)
+    return {
+      background: active ? signal.activeFill : signal.fill,
+      border: transparent,
+      text: signal.text,
+    }
   const foreground = palette.foreground
   switch (variant) {
     case "default":
@@ -202,6 +212,7 @@ export function ProgressButton({
 
 function ButtonFace({
   progress,
+  signal,
   variant = "default",
   size = "default",
   labelStyle,
@@ -231,18 +242,18 @@ function ButtonFace({
   const fill = useContext(FillButtons)
   const iconOnly = size.startsWith("icon")
   const dimensions =
-    buttonSizes[
+    controlSizes[
       size === "icon"
         ? "default"
-        : (size.replace("icon-", "") as keyof typeof buttonSizes)
+        : (size.replace("icon-", "") as keyof typeof controlSizes)
     ]
   const interactive =
     !disabled && (active || hovered || !!props.accessibilityState?.expanded)
   const trailing = joined?.marginStart !== undefined
   const outlined = variant === "outline" || variant === "overlay"
-  const color = buttonColors(variant, palette, interactive)
-  const base = buttonColors(variant, palette, false)
-  const hot = buttonColors(variant, palette, true)
+  const color = buttonColors(variant, palette, interactive, signal)
+  const base = buttonColors(variant, palette, false, signal)
+  const hot = buttonColors(variant, palette, true, signal)
   const stroke = useJoinedStroke(
     outlined,
     interactive || pressed || focused,
@@ -258,13 +269,14 @@ function ButtonFace({
   )
   const scale = usePressScale(
     !joined && !!pressFeedback && pressed && !disabled,
-    props,
     !joined &&
       pressFeedback === true &&
       hovered &&
       !disabled &&
-      variant !== "link"
+      variant !== "link",
+    props.accessibilityState
   )
+  useSplitHalf(hovered && !disabled, pending, props.accessibilityState)
   const destructive = variant === "destructive"
   const focusColor = destructive ? palette.destructive + "66" : palette.ring
   const target = controlHeight(dimensions.height)

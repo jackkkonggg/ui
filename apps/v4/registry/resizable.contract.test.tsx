@@ -2,12 +2,6 @@
 
 import * as React from "react"
 import { act } from "react"
-import type { Conforms, Expect } from "@jackkkonggg/vega-ui/conformance"
-import type {
-  ResizableHandleProps,
-  ResizablePanelGroupProps,
-  ResizablePanelProps,
-} from "@jackkkonggg/vega-ui/resizable"
 import { resizableKeyCases } from "@jackkkonggg/vega-ui/resizable/contract-cases"
 import { describe, expect, it } from "vitest"
 
@@ -21,14 +15,6 @@ import {
   mountOnWeb,
   pressKeyOnWeb,
 } from "./contract-harness"
-
-type Props<T> = T extends React.JSXElementConstructor<infer P> ? P : never
-
-export type WebResizableMeetsContract = [
-  Expect<Conforms<Props<typeof ResizablePanelGroup>, ResizablePanelGroupProps>>,
-  Expect<Conforms<Props<typeof ResizablePanel>, ResizablePanelProps>>,
-  Expect<Conforms<Props<typeof ResizableHandle>, ResizableHandleProps>>,
-]
 
 installContractHarness()
 

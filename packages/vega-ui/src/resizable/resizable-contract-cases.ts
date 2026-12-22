@@ -1,5 +1,25 @@
 /** Keyboard cases for Resizable, measured on the web registry component. Sizes are percent. */
-import type { ResizableKeyCase } from "./resizable-cases"
+import type { ResizablePanelProps } from "./resizable.types"
+
+export type ResizableKeyCase = Readonly<{
+  name: string
+  props: Readonly<{
+    orientation?: "horizontal" | "vertical"
+    step?: number
+    largeStep?: number
+    disabled?: boolean
+  }>
+  panels: readonly Readonly<Omit<ResizablePanelProps, "children">>[]
+  direction?: "ltr" | "rtl"
+  /** The handle with focus, counting from 0. */
+  handle?: number
+  /** Each key goes down and comes up on the focused handle. */
+  keys: readonly Readonly<{ key: string; shift?: boolean }>[]
+  /** Every `onLayoutChange` call, in order. */
+  changes: readonly (readonly number[])[]
+  /** Every `onLayoutCommit` call, in order: one per key that changed the layout. */
+  commits: readonly (readonly number[])[]
+}>
 
 const k = (...keys: string[]) => keys.map((key) => ({ key }))
 

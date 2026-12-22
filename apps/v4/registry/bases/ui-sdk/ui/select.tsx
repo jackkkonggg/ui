@@ -55,7 +55,7 @@ function SelectTrigger({
     <SelectPrimitive.SelectTrigger
       data-size={size}
       className={cn(
-        "vega-tint cn-select-trigger flex min-w-0 items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-12 [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "vega-press cn-select-trigger flex min-w-0 items-center justify-between whitespace-nowrap outline-none disabled:cursor-not-allowed disabled:opacity-50 pointer-coarse:min-h-12 [&_svg]:pointer-events-none [&_svg]:shrink-0",
         layout === "fill" ? "w-full" : "w-fit max-w-[min(100%,16rem)]",
         className
       )}

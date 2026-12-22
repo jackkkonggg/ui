@@ -14,4 +14,3 @@ export {
   type PanelConstraints,
   type ResizableKeyOptions,
 } from "./resizable-model"
-export { replayResizableCase, type ResizableKeyCase } from "./resizable-cases"

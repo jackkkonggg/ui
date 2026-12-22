@@ -6,8 +6,35 @@ import { tabsKeyCases } from "../tabs/tabs-contract-cases"
 import { tabsBehaviour } from "../tabs/tabs-model"
 import { toggleGroupKeyCases } from "../toggle-group/toggle-group-contract-cases"
 import { toggleGroupBehaviour } from "../toggle-group/toggle-group-model"
-import { replayCase } from "./roving-cases"
-import { rovingFocusForKey, rovingKeysFor, rovingStop } from "./roving-model"
+import type { RovingKeyCase } from "./roving-cases"
+import {
+  rovingFocusForKey,
+  rovingKeysFor,
+  rovingStop,
+  selectionAfterFocus,
+  type RovingBehaviour,
+} from "./roving-model"
+
+function replayCase(
+  c: RovingKeyCase,
+  { options, selectionFollowsFocus }: RovingBehaviour
+): { focused: string; selected: string } {
+  let focused = c.start
+  let selected = c.start
+  for (const key of c.keys) {
+    const next = rovingFocusForKey(
+      c.items,
+      focused,
+      key,
+      options(c.orientation, c.direction)
+    )
+    if (next === undefined) continue
+    focused = next
+    if (selectionFollowsFocus)
+      selected = selectionAfterFocus(c.items, focused, selected) ?? selected
+  }
+  return { focused, selected }
+}
 
 describe.each([
   ["Tabs", tabsKeyCases, tabsBehaviour],

@@ -5,4 +5,4 @@ export {
   type ActivationKind,
   type ActivationState,
 } from "./activation-model"
-export { replayActivation, type ActivationCase } from "./activation-cases"
+export type { ActivationCase } from "./activation-cases"

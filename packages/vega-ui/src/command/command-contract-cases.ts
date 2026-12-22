@@ -1,9 +1,24 @@
-import type { CommandKeyCase } from "./command-cases"
+import type { ListStepInput } from "../listbox/listbox-model"
 /**
  * Command's keyboard and filtering contract, measured on the web registry Command
  * (`apps/v4/registry/bases/ui-sdk/ui/command.tsx`) with written items. Options use their label as their value.
  */
 import type { CommandOption } from "./command-model"
+
+export type CommandKeyCase = Readonly<{
+  name: string
+  fixture: string
+  /** Keys and typed text in the focused search field. Typed text is added to the current search. */
+  steps: readonly ListStepInput[]
+  highlighted: string | undefined
+  query: string
+  /** The values shown, in order. Checked only when given. */
+  shown?: readonly string[]
+  /** Group headings still shown. Checked only when given. */
+  groups?: readonly string[]
+  /** Options Enter ran, in order. */
+  ran?: readonly string[]
+}>
 
 const option = (
   label: string,

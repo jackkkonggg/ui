@@ -18,7 +18,6 @@ import { firstEnabled } from "@jackkkonggg/vega-ui/listbox"
 import { fuzzyScore } from "@ui-sdk/core/text-match"
 import { Platform, ScrollView, View, type ViewStyle } from "react-native"
 
-import { Action } from "./action"
 import {
   CollectionScope,
   useCollection,
@@ -28,18 +27,12 @@ import {
 } from "./collection"
 import { useControllableState } from "./controllable"
 import { scaleAlpha } from "./focus"
-import {
-  Foreground,
-  Icon,
-  Text,
-  textOf,
-  textRuns,
-  usePalette,
-} from "./foundations"
+import { Icon, Text, textOf, usePalette } from "./foundations"
 import { useHoverIntent } from "./hover-intent"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 import { keyboardProps } from "./keys"
 import { useOptionListViewport } from "./option-list-viewport"
+import { OptionLabel, OptionRow, OptionSeparator } from "./option-row"
 import { Overlay } from "./overlay"
 import { useControlRadii } from "./radius"
 
@@ -254,24 +247,16 @@ const GroupContext = createContext<string | undefined>(undefined)
 /** Hidden, with its heading, when none of its commands match the search. */
 export function CommandGroup({ heading, children }: CommandGroupProps) {
   const command = useCommand("CommandGroup")
-  const p = usePalette()
   const id = useId()
   const shown = command.groups.has(id)
   return (
     <GroupContext value={id}>
       {shown && heading !== undefined && (
-        <Text
-          type="caption"
-          style={{
-            paddingHorizontal: 12,
-            fontWeight: "500",
-            paddingVertical: 6,
-            lineHeight: 16,
-            color: p["muted-foreground"],
-          }}
+        <OptionLabel
+          style={{ paddingHorizontal: 12, fontWeight: "500", lineHeight: 16 }}
         >
           {heading}
-        </Text>
+        </OptionLabel>
       )}
       {children}
     </GroupContext>
@@ -309,40 +294,28 @@ export function CommandItem({
   const p = usePalette()
   if (!command.visible.has(id)) return null
   return (
-    <Action
-      {...command.viewport.rowProps(id, () => {})}
-      testID={command.testID && command.testID + "-option-" + id}
-      disabled={disabled}
-      accessibilityLabel={label}
-      accessibilityRole="menuitem"
-      active={command.highlighted === id}
-      style={{
-        minHeight: 32,
-        marginHorizontal: 4,
-        backgroundColor: command.highlighted === id ? p.muted : "transparent",
-        paddingVertical: 4,
-        paddingHorizontal: 8,
-        gap: 8,
-      }}
-      onHoverIn={(e) => {
-        if (!disabled && command.hoverMoves(e)) command.highlight(id)
-      }}
-      onPress={run}
-    >
-      <HighlightedItem value={command.highlighted === id}>
-        <Foreground color={p.foreground} iconSize={16}>
-          {textRuns(children, (run) => (
-            <Text
-              type="body-sm"
-              accessible={false}
-              style={{ flexGrow: 1, flexShrink: 1, lineHeight: 20 }}
-            >
-              {run}
-            </Text>
-          ))}
-        </Foreground>
-      </HighlightedItem>
-    </Action>
+    <HighlightedItem value={command.highlighted === id}>
+      <OptionRow
+        {...command.viewport.rowProps(id, () => {})}
+        testID={command.testID && command.testID + "-option-" + id}
+        disabled={disabled}
+        accessibilityLabel={label}
+        accessibilityRole="menuitem"
+        active={command.highlighted === id}
+        compact
+        labelStyle={{ lineHeight: 20 }}
+        style={{
+          marginHorizontal: 4,
+          backgroundColor: command.highlighted === id ? p.muted : "transparent",
+        }}
+        onHoverIn={(e) => {
+          if (!disabled && command.hoverMoves(e)) command.highlight(id)
+        }}
+        onPress={run}
+      >
+        {children}
+      </OptionRow>
+    </HighlightedItem>
   )
 }
 
@@ -364,20 +337,9 @@ export function CommandShortcut({ children }: CommandShortcutProps) {
 }
 
 export function CommandSeparator() {
-  const p = usePalette()
   const command = useCommand("CommandSeparator")
   // A separator between hidden groups would float alone, so it hides while a search runs, as web's does.
-  if (command.query) return null
-  return (
-    <View
-      style={{
-        height: 1,
-        marginVertical: 4,
-        marginHorizontal: -4,
-        backgroundColor: p.border,
-      }}
-    />
-  )
+  return !command.query && <OptionSeparator height={1} />
 }
 
 /** A Command presented over the page. The title and description name it for assistive technology only. */

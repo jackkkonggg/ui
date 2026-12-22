@@ -133,6 +133,7 @@ const values = {
       dimension(motion[`--vega-motion-${name}`], ["ms"]),
     ])
   ),
+  pressScale: { hover: 1.02, press: 0.98 },
   colors: { light: colorValues(light), dark: colorValues(dark) },
   radius: radii.md,
   sharpRadii,
@@ -192,6 +193,7 @@ export const controlPadding: typeof controlHeights
 export const spacing: Readonly<Record<${names(values.spacing)}, number>>
 export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
 export const motionDuration: Readonly<Record<${names(values.motionDuration)}, number>>
+export const pressScale: Readonly<Record<${names(values.pressScale)}, number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
 export const sharpRadii: typeof radii
 export const subtleRadii: typeof radii

@@ -1,6 +1,45 @@
-import type { OverlayCase } from "./overlay-cases"
+import type { OverlayKind, OverlayOptions } from "./overlay-model"
 
-/** Cases measured on the web registry overlays. Every host plays them against the fixture in `overlay-cases.ts`. */
+export { overlayFixtureClose, overlayFixtureStops } from "./overlay-fixture"
+
+/**
+ * One step a case plays. The page around every fixture is a `before` button, the `trigger`, the overlay's content and
+ * an `outside` button, in that order.
+ */
+export type OverlayStep =
+  /** Press the trigger with a pointer, which also focuses it. */
+  | "trigger-press"
+  | "Escape"
+  | "Tab"
+  | "Shift+Tab"
+  /** Press the focusable `outside` button. */
+  | "outside-press"
+  /** Press the dim behind a modal overlay. */
+  | "backdrop-press"
+  /** Press the fixture's Close part. */
+  | "close-press"
+  /** The pointer comes to rest on the trigger, or leaves it. */
+  | "hover"
+  | "unhover"
+  /** Keyboard focus reaches the trigger. */
+  | "focus-trigger"
+  | { wait: number }
+
+export type OverlayCase = {
+  name: string
+  kind: OverlayKind
+  options?: OverlayOptions
+  steps: readonly OverlayStep[]
+  open: boolean
+  /** The focused element's label, `""` when nothing in the fixture holds focus. */
+  focused: string
+  /** Why the web host can't run this case, when it can't. The model still does. */
+  webSkip?: string
+}
+
+export type OverlayOutcome = { open: boolean; focused: string }
+
+/** Cases measured on the web registry overlays. Every host plays them against the fixture in `overlay-fixture.ts`. */
 export const overlayCases: readonly OverlayCase[] = [
   // Dialog
   {

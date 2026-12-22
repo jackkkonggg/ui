@@ -2,7 +2,32 @@
  * Keyboard cases for Calendar, measured on the web registry component with one month shown and weeks starting on
  * Monday unless a case says otherwise. 2026-03-10 is a Tuesday.
  */
-import type { CalendarKeyCase } from "./calendar-cases"
+import type { CalendarPickRules } from "./calendar-model"
+import type { CalendarValue, ISODate, ISOMonth } from "./calendar.types"
+
+export type CalendarKeyCase = Readonly<{
+  name: string
+  props: Readonly<
+    Omit<CalendarPickRules, "unavailable"> & {
+      unavailable?: readonly ISODate[]
+      defaultValue?: CalendarValue
+      /** @defaultValue 1 (Monday) */
+      weekStartsOn?: number
+    }
+  >
+  direction?: "ltr" | "rtl"
+  /** The day that has focus first. The calendar opens on its month. */
+  start: ISODate
+  keys: readonly Readonly<{ key: string; shift?: boolean }>[]
+  /** The day with focus at the end. */
+  focused: ISODate
+  /** Every `onValueChange` call, in order. */
+  changes: readonly CalendarValue[]
+  /** Every `onMonthChange` call, in order. */
+  months: readonly ISOMonth[]
+}>
+
+export const caseWeekStart = (c: CalendarKeyCase) => c.props.weekStartsOn ?? 1
 
 const k = (...keys: string[]) => keys.map((key) => ({ key }))
 

@@ -1,8 +1,11 @@
 import * as uiSdk from "@ui-sdk/core/date"
 import { describe, expect, it } from "vitest"
 
-import { replayCalendarCase } from "./calendar-cases"
-import { calendarKeyCases } from "./calendar-contract-cases"
+import {
+  calendarKeyCases,
+  caseWeekStart,
+  type CalendarKeyCase,
+} from "./calendar-contract-cases"
 import {
   addDays,
   addMonths,
@@ -12,11 +15,65 @@ import {
   daysBetween,
   daysInMonth,
   endOfWeek,
+  escapeCalendar,
   matchesDate,
+  monthOf,
   pickDate,
   startOfWeek,
   weekday,
+  type CalendarPickRules,
 } from "./calendar-model"
+import {
+  type CalendarValue,
+  type ISODate,
+  type ISOMonth,
+} from "./calendar.types"
+
+/** Replays a case through the model. */
+function replayCalendarCase(c: CalendarKeyCase): {
+  focused: ISODate
+  changes: CalendarValue[]
+  months: ISOMonth[]
+} {
+  const rules: CalendarPickRules = { ...c.props }
+  let selection = {
+    value: c.props.defaultValue ?? (c.props.mode === "multiple" ? [] : null),
+    anchor: null as ISODate | null,
+  }
+  let focused = c.start
+  let month = monthOf(c.start)
+  const changes: CalendarValue[] = []
+  const months: ISOMonth[] = []
+  for (const { key, shift } of c.keys) {
+    if (key === "Enter" || key === " ") {
+      const picked = pickDate(selection, focused, rules)
+      selection = {
+        anchor: picked.anchor,
+        value: picked.value === undefined ? selection.value : picked.value,
+      }
+      if (picked.value !== undefined) changes.push(picked.value)
+      continue
+    }
+    if (key === "Escape") {
+      if (escapeCalendar(selection)) selection = { ...selection, anchor: null }
+      continue
+    }
+    const next = calendarKey(focused, key, {
+      shift,
+      direction: c.direction,
+      weekStartsOn: caseWeekStart(c),
+      min: c.props.min,
+      max: c.props.max,
+    })
+    if (next === undefined || next === focused) continue
+    focused = next
+    if (monthOf(focused) !== month) {
+      month = monthOf(focused)
+      months.push(month)
+    }
+  }
+  return { focused, changes, months }
+}
 
 describe("the Calendar model meets its keyboard contract", () => {
   it.each(calendarKeyCases)("$name", (c) => {

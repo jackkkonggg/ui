@@ -39,7 +39,7 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { controlHeight, Button } from "./controls"
+import { Button, controlHeight, JoinedButtonGroup } from "./controls"
 import { useFieldControl } from "./field"
 import {
   focusControl,
@@ -53,15 +53,14 @@ import { Icon, Text, textOf, usePalette } from "./foundations"
 import { useHoverIntent } from "./hover-intent"
 import { keyboardProps, keysPress } from "./keys"
 import { MorphIcon } from "./morph-icon"
+import { AnimatedPressable, usePressFeedback, usePressScale } from "./motion"
 import { recordPress } from "./motion-input"
 import { ChoiceMark } from "./motion-parts"
-import { useOptionListViewport } from "./option-list-viewport"
+import { typeaheadKeys, useOptionListViewport } from "./option-list-viewport"
+import { OptionLabel, OptionSeparator } from "./option-row"
 import { Overlay } from "./overlay"
 import { useControlRadii } from "./radius"
 import { SelectionIndicator } from "./selection-indicator"
-
-/** Printable keys the trigger and list claim for typeahead on macOS. */
-const typeaheadKeys = [..."abcdefghijklmnopqrstuvwxyz0123456789"]
 
 type SelectEntry = { value: string; label: string; disabled: boolean }
 type OpenFocus = "selected" | "first" | "last"
@@ -194,8 +193,12 @@ export function SelectTrigger({
   const select = useSelect("SelectTrigger")
   const palette = usePalette()
   const [focused, setFocused] = useState(false)
-  const [hovered, setHovered] = useState(false)
+  const { hovered, pressed, handlers } = usePressFeedback({})
   const inactive = select.inactive || disabled
+  const moves = !use(JoinedButtonGroup) && !inactive
+  const scale = usePressScale(moves && pressed, moves && hovered, {
+    expanded: select.open,
+  })
   const field = useFieldControl(id, {
     disabled: inactive,
     activate: () => select.openAt("selected"),
@@ -219,8 +222,9 @@ export function SelectTrigger({
     return result.action
   }
   return (
-    <Pressable
+    <AnimatedPressable
       {...vegaFocusProps}
+      {...handlers}
       ref={select.trigger}
       onLayout={(e) => select.setTriggerHeight(e.nativeEvent.layout.height)}
       testID={select.testID}
@@ -230,8 +234,6 @@ export function SelectTrigger({
       accessibilityValue={{ text: chosen?.label }}
       accessibilityState={{ expanded: select.open, disabled: inactive }}
       disabled={inactive}
-      onHoverIn={() => setHovered(true)}
-      onHoverOut={() => setHovered(false)}
       onPress={(event) => {
         recordPress(event)
         // Space reaches the trigger as a press. While a typeahead query is running it extends the query instead
@@ -265,7 +267,7 @@ export function SelectTrigger({
             )
         }
       )}
-      style={({ pressed }) => [
+      style={[
         styles.trigger,
         { borderRadius: radii.md },
         macCursor(inactive ? "default" : "pointer"),
@@ -284,6 +286,7 @@ export function SelectTrigger({
                 ? palette.foreground + "12"
                 : "transparent",
           opacity: inactive ? 0.45 : 1,
+          transform: [{ scale }],
           borderColor: invalid
             ? invalidBorder(palette)
             : focused || select.open
@@ -313,7 +316,7 @@ export function SelectTrigger({
         color={palette["muted-foreground"]}
         size={caret}
       />
-    </Pressable>
+    </AnimatedPressable>
   )
 }
 
@@ -568,35 +571,11 @@ export function SelectGroup({ children }: SelectGroupProps) {
 }
 
 export function SelectLabel({ children }: SelectLabelProps) {
-  const palette = usePalette()
-  if (!use(Presenting)) return null
-  return (
-    <Text
-      type="caption"
-      style={{
-        color: palette["muted-foreground"],
-        paddingHorizontal: 8,
-        paddingVertical: 6,
-      }}
-    >
-      {children}
-    </Text>
-  )
+  return use(Presenting) && <OptionLabel>{children}</OptionLabel>
 }
 
 export function SelectSeparator() {
-  const palette = usePalette()
-  if (!use(Presenting)) return null
-  return (
-    <View
-      style={{
-        height: StyleSheet.hairlineWidth,
-        marginVertical: 4,
-        marginHorizontal: -4,
-        backgroundColor: palette.border,
-      }}
-    />
-  )
+  return use(Presenting) && <OptionSeparator />
 }
 
 const styles = StyleSheet.create({

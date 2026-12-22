@@ -23,7 +23,7 @@ In a Tailwind CSS 4.3 app, import the SDK layer before Tailwind and the Vega the
 @custom-variant dark (&:is(.dark *));
 ```
 
-Import `motion.css` once to enable the shared motion timings, presses, labels, switches, tab indicators, overlays and feedback. Hosts that omit this import must provide their own timings and switch styling. Without a snap duration, icons settle immediately. Hosts with their own buttons or links can import `buttonVariants`, `buttonContent` and `SplitButton` from `@jackkkonggg/vega-web/button-layout` to use the same styling and sizing without loading a second set of event handlers.
+Import `motion.css` once. It is required: it owns the shared motion timings, presses, labels, switches, tab indicators, overlays and feedback. Hosts with their own buttons or links can import `buttonVariants`, `buttonContent` and `SplitButton` from `@jackkkonggg/vega-web/button-layout` to use the same styling and sizing without loading a second set of event handlers.
 
 ## Corner styles
 
@@ -62,7 +62,7 @@ states use `<Reveal ready={status !== "pending"} fallback={<RowSkeleton />}>…<
 module and render errors and empty states inside it. Keep the boundary mounted in one layout slot.
 Use the same grid or flex component for both branches. Keep geometry on the inner layout and give
 the fallback the final line heights, widths and aspect ratios. The outgoing layer is inert and fades
-for one linear snap after a sustained wait. A missing motion token or reduced motion skips the fade.
+for one linear snap after a sustained wait. Reduced motion skips the fade.
 
 ## Content and action layout
 
@@ -79,8 +79,9 @@ Use `AnimatedSize` from `/button` to fit both dimensions, or pass `axis="width"`
 uses it for text and label sets. Keep growing controls outside the clipped content slot.
 Use `ActionGroup` from `/button-group` for independent actions with an 8 px default gap.
 Use `ButtonGroup` for joined segments, or `SplitButton` for an action with a wrapped menu trigger.
-The halves of a joined control stay together. The package also holds popup triggers still; the
-[shared rules](../../docs/vega-direction.md#interactions) now ask a closed trigger to answer like any button. Use matching sizes for text and icon buttons.
+A closed popup's trigger answers hover and press like any button, and keeps still while its popup is open.
+A split button grows as one unit while the pointer is over a half that answers, keeps its size through a press
+and keeps still while its menu is open or its action is pending. Its halves never part. Use matching sizes for text and icon buttons.
 
 ```tsx
 import { Button, ProgressButton } from "@jackkkonggg/vega-web/button"
@@ -123,7 +124,7 @@ Use `<PopoverContent frequency="frequent">` for a search or profile menu. Anchor
 
 Use `Rail` from `@jackkkonggg/vega-web/rail` with `rail.css`. A horizontal swipe advances at most one page. Keep horizontal overflow and native snapping enabled from the first trackpad sample. Chrome owns movement, momentum and reversal. Small movements can settle back in place. Offer adjacent page boundaries and refresh them on scroll end. Keep vertical scrolling on the surrounding page. Do not wrap a rail in a wheel or touch interceptor. All visible rows count, so three columns and two rows advance six items. A short last page ends flush. The 12×2 px dashes have 4 px gaps and jump directly to a page. Focus the track to use the arrow keys, Home or End. Pass `start` to open a collection at a specific item.
 
-A split button paints its shared edge once. The resting edge matches the outline, and either half can highlight it.
+A split button paints its shared edge once. An outline pair shares one edge, which either half can highlight. A filled pair meets without overlapping, and `SplitButton` draws the seam at full height.
 
 Rails containing artwork leave room for activation, lift and the outer ring. Keep the frame outside the image crop. When building a custom scrolling surface, leave enough room for a control at the edge to finish its hover and release. Keep clipping on the image or the progress fill itself.
 
@@ -188,11 +189,9 @@ import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
 - Give each slide a stable `key` and a `title` for its accessible name. `active` and `onSelect` use zero-based indices in the original array. `skipped` is a set of unavailable keys. Controls disappear when fewer than two slides are available. If the active slide becomes unavailable, navigation stays usable and the clock waits for the host to select a replacement.
 - The active fill is the clock. It calls `onElapsed` after `intervalMs` (8,000 by default). The host picks the next slide, loads its artwork and handles swipes. Keep the controls mounted outside the changing slide layers.
 - `playing` records user intent. Set `running` to false when the page or hero is hidden, the menu is open, or the slide content has hover or focus. Leave the controls themselves operable. The fill resumes where it stopped. Start with `playing` false for users who prefer reduced motion and pause when they enable it. The active mark stays static if they choose to play. The clock pauses automatically while the document is hidden or the user scrubs the dots.
-- Mark the split button's dropdown button with `data-hero-action="trigger"`. The row hides secondary labels first, then primary labels as space shrinks. Keep an icon and an accessible name on each action. Use `data-hero-compact` on a secondary icon that should only appear when its label is hidden.
+- Mark the split button's dropdown button with `data-hero-action="trigger"`. The row hides secondary labels first, then primary labels as space shrinks. Keep an icon and an accessible name on each action.
 
 Use `<MorphIcon name="chevron" active={open} />` on the playback trigger. Keep playback quality choices in the menu. The package’s `hero.fixture.tsx` demonstrates a single autoplay control and a Watchlist action that keeps one morphing icon at every width.
-
-For hero artwork, put the slides inside `.vega-hero` and the decorative backdrop images inside `.vega-hero-art` with `aria-hidden="true"` on their container. Keep the outgoing and incoming images mounted and set `aria-current="true"` on the active image for a 500 ms linear fade. Use `.vega-hero-title` on the heading that contains the logo, `.vega-hero-facts` on `Facts`, and `.vega-hero-synopsis` on the description. Use `data-vega-type="metadata"` for years and durations, `label` for genres and `body-sm` for the synopsis.
 
 Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption children and a `variant` (default `portrait`). For custom markup set `data-poster="landscape"` or `data-poster="portrait"` on the artwork clip inside a `data-artwork-frame` wrapper. Landscape images zoom to 104% on hover and portraits lift two pixels with a brighter ring. The link or button enclosing the card compresses to 98% on press. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
 
@@ -207,7 +206,7 @@ Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption chil
 
 ## Layout stability is required
 
-Buttons fit the visible label and icon on the first render. Use `labelSet={{ value, icon }}` for changing faces. The optional legacy `labels` array no longer determines the width. On change, the measured width animates over `ui` and brings neighbouring controls with it. A second change reverses from the current width. Keyboard activation and Reduce Motion settle immediately. Keep pending placeholders matched to the current face and keep the button height stable. Use `layout: "status"` with optional `detail` for a meter and up to two lines.
+Buttons fit the visible label and icon on the first render. Use `labelSet={{ value, icon }}` for changing faces. On change, the measured width animates over `ui` and brings neighbouring controls with it. A second change reverses from the current width. Keyboard activation and Reduce Motion settle immediately. Keep pending placeholders matched to the current face and keep the button height stable. Use `layout: "status"` with optional `detail` for a meter and up to two lines.
 
 ```tsx
 import { Button } from "@jackkkonggg/vega-web/button"

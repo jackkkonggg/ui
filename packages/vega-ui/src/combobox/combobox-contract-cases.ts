@@ -3,8 +3,26 @@
  * (`apps/v4/registry/bases/ui-sdk/ui/combobox.tsx`). Options use their label as their value, as a list of strings
  * does on web.
  */
-import type { ListOption } from "../listbox/listbox-model"
-import type { ComboboxKeyCase } from "./combobox-cases"
+import type { ListOption, ListStepInput } from "../listbox/listbox-model"
+import type { ComboboxFilter } from "./combobox-model"
+
+export type ComboboxKeyCase = Readonly<{
+  name: string
+  fixture: string
+  /** The value selected before the steps; none when absent. */
+  value?: string
+  autoHighlight?: boolean
+  filter?: ComboboxFilter
+  /** Keys and typed text in the focused field. Typed text is added to what the field already holds. */
+  steps: readonly ListStepInput[]
+  open: boolean
+  highlighted?: string
+  selected: string | null
+  /** The field's text after the steps. */
+  query: string
+  /** The values the open list shows, in order. Checked only when given. */
+  shown?: readonly string[]
+}>
 
 const option = (label: string, disabled?: boolean): ListOption => ({
   value: label,

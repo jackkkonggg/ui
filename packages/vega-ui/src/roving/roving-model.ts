@@ -102,3 +102,12 @@ function stepFor(
   if (axis === "vertical") return vertical
   return horizontal || vertical
 }
+
+/** A component's keyboard behaviour: its roving options and whether selection follows focus. */
+export type RovingBehaviour = Readonly<{
+  options: (
+    orientation: "horizontal" | "vertical" | undefined,
+    direction: RovingDirection | undefined
+  ) => RovingOptions
+  selectionFollowsFocus: boolean
+}>

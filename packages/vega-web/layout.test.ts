@@ -9,7 +9,7 @@ import tailwind from "@tailwindcss/postcss"
 import { build } from "esbuild"
 import assert from "node:assert/strict"
 import { resolve } from "node:path"
-import test from "node:test"
+import test, { after } from "node:test"
 import { chromium, type Locator, type Page } from "playwright"
 import postcss from "postcss"
 import { renderToString } from "react-dom/server"
@@ -38,12 +38,9 @@ test("the layout entry point does not load the SDK event handlers", async () => 
   )
 })
 
-async function withFixture(
-  component: ComponentType,
-  verify: (page: Page, hydrate: () => Promise<void>) => Promise<void>,
-  hasTouch = false
-) {
-  const { css } = await postcss([tailwind()]).process(
+const [browser, { css }] = await Promise.all([
+  chromium.launch({ args: ["--mute-audio"] }),
+  postcss([tailwind()]).process(
     `@import "./build/dist/layer.css";
      @import "tailwindcss" source(none);
      @import "./build/dist/theme.css";
@@ -57,10 +54,18 @@ async function withFixture(
      main { display: flex; flex-wrap: wrap; gap: 8px; }
      main.controls { display: grid; grid-template-columns: 1fr; padding: 8px; }`,
     { from: resolve(import.meta.dirname, "consumer.css") }
-  )
+  ),
+])
+after(() => browser.close())
+
+const bundles = new Map<ComponentType, Promise<string>>()
+
+function fixtureScript(component: ComponentType) {
+  const cached = bundles.get(component)
+  if (cached) return cached
   const fixtureName =
     component === Demo ? "layout" : component.name.toLowerCase()
-  const fixture = await build({
+  const script = build({
     stdin: {
       contents: `
         import { hydrateRoot } from "react-dom/client"
@@ -73,10 +78,20 @@ async function withFixture(
     jsx: "automatic",
     bundle: true,
     write: false,
-  })
-  const browser = await chromium.launch({ args: ["--mute-audio"] })
+  }).then((result) => result.outputFiles[0].text)
+  bundles.set(component, script)
+  return script
+}
+
+async function withFixture(
+  component: ComponentType,
+  verify: (page: Page, hydrate: () => Promise<void>) => Promise<void>,
+  hasTouch = false
+) {
+  const script = await fixtureScript(component)
+  const context = await browser.newContext({ hasTouch })
   try {
-    const page = await browser.newPage({ hasTouch })
+    const page = await context.newPage()
     await page.setContent(
       `<!doctype html><html class="dark" data-vega-theme="dark"><head><style>${css}</style></head><body>${renderToString(createElement(component))}</body></html>`
     )
@@ -87,7 +102,7 @@ async function withFixture(
     })
     page.setDefaultTimeout(4000)
     await verify(page, async () => {
-      await page.addScriptTag({ content: fixture.outputFiles[0].text })
+      await page.addScriptTag({ content: script })
       assert.deepEqual(
         await page.evaluate(auditVegaLayout, {}),
         [],
@@ -96,7 +111,7 @@ async function withFixture(
     })
     assert.deepEqual(errors, [])
   } finally {
-    await browser.close()
+    await context.close()
   }
 }
 
@@ -150,7 +165,8 @@ test("button faces fit their current content and move the joined trigger continu
             .getAnimations()
             .filter(
               (a) =>
-                a instanceof CSSTransition && a.transitionProperty === "width"
+                a instanceof CSSTransition &&
+                ["width", "scale"].includes(a.transitionProperty)
             )
             .map((a) => a.finished)
         )
@@ -161,6 +177,7 @@ test("button faces fit their current content and move the joined trigger continu
     assert.deepEqual(await positions(), beforeHydration)
     for (const width of [960, 360]) {
       await page.setViewportSize({ width, height: 640 })
+      await settle()
       const initial = await positions()
       for (const label of ["Saving changes", "Saved", "Try again", "Save"]) {
         if (label === "Saved") {
@@ -173,7 +190,7 @@ test("button faces fit their current content and move the joined trigger continu
           (value) => document.querySelector("button")?.textContent === value,
           label
         )
-        await page.mouse.move(1, 1)
+        await page.mouse.move(1, 639)
         await settle()
         const current = await positions()
         const face = action.locator("[data-action-label]")
@@ -236,6 +253,7 @@ test("button faces fit their current content and move the joined trigger continu
           )
         assert.ok(fits, `The status must be readable: ${text}`)
         await status.click()
+        await page.mouse.move(1, 639)
       }
     }
   })
@@ -807,6 +825,143 @@ test("an outline split paints its adjoining edge exactly once at rest and on hov
     assert.equal(edges[0], edges[1])
     assert.notEqual(edges[0], "rgba(0, 0, 0, 0)")
     assert.equal(edges[2], "1px")
+
+    // The seam holds inside a popup too: only the split's own popup is left out of it.
+    const seam = () =>
+      split
+        .locator('[data-slot="split-button-trigger"]')
+        .evaluate((node) => getComputedStyle(node).marginInlineStart)
+    assert.equal(await seam(), "-1px")
+    await split.evaluate((node) =>
+      node.parentElement!.setAttribute("popover", "")
+    )
+    assert.equal(await seam(), "-1px")
+  })
+})
+
+test("a popup trigger answers while closed and keeps still while open", async () => {
+  await withFixture(Motion, async (page, hydrate) => {
+    await hydrate()
+    const settled = (trigger: Locator) =>
+      trigger.evaluate(async (node) => {
+        await Promise.all(node.getAnimations().map((a) => a.finished))
+        return getComputedStyle(node).scale
+      })
+    // A select opens on pointer down, so it is already an open trigger while pressed.
+    for (const [trigger, pressed] of [
+      [page.locator('[aria-haspopup="dialog"]').first(), "0.98"],
+      [page.getByRole("combobox"), "none"],
+    ] as const) {
+      const press = async () => {
+        await page.mouse.down()
+        const scale = await settled(trigger)
+        await page.mouse.up()
+        return scale
+      }
+      assert.equal(await settled(trigger), "none")
+      await trigger.hover()
+      assert.equal(await settled(trigger), "1.02")
+      assert.equal(await press(), pressed)
+      await page.locator("[data-vega-motion=popup]").waitFor()
+      assert.equal(await trigger.getAttribute("aria-expanded"), "true")
+      assert.equal(await settled(trigger), "none")
+      await page.keyboard.press("Escape")
+      await page
+        .locator("[data-vega-motion=popup]")
+        .waitFor({ state: "hidden" })
+      await page.mouse.move(0, 0)
+      await page.emulateMedia({ reducedMotion: "reduce" })
+      await trigger.hover()
+      assert.equal(await settled(trigger), "none")
+      assert.equal(await press(), "none")
+      await page.keyboard.press("Escape")
+      await page
+        .locator("[data-vega-motion=popup]")
+        .waitFor({ state: "hidden" })
+      await page.mouse.move(0, 0)
+      await page.emulateMedia({ reducedMotion: "no-preference" })
+    }
+  })
+})
+
+test("a split moves whole, holds still while open and draws a filled seam once", async () => {
+  await withFixture(Hero, async (page, hydrate) => {
+    await hydrate()
+    const play = page.getByRole("button", { name: "Play", exact: true })
+    const options = page.getByRole("button", { name: "Playback options" })
+    const split = page.locator("[data-slot=split-button]")
+    const settled = () =>
+      split.evaluate(async (node) => {
+        await Promise.all(node.getAnimations().map((a) => a.finished))
+        const [main, caret] = Array.from(
+          node.querySelectorAll("button"),
+          (el) => el.getBoundingClientRect()
+        )
+        assertJoined(main.right, caret.left)
+        return getComputedStyle(node).scale
+        function assertJoined(end: number, start: number) {
+          if (Math.abs(end - start) > 0.01)
+            throw new Error(`The halves are ${start - end}px apart`)
+        }
+      })
+    const image = (await split.screenshot()).toString("base64")
+    const seam = (await play.boundingBox())!.width
+    const [plate, before, line, after, top, bottom] = await page.evaluate(
+      async ({ image, seam }) => {
+        const img = new Image()
+        img.src = "data:image/png;base64," + image
+        await img.decode()
+        const canvas = document.createElement("canvas")
+        canvas.width = img.width
+        canvas.height = img.height
+        const ctx = canvas.getContext("2d")!
+        ctx.drawImage(img, 0, 0)
+        const x = Math.round(seam)
+        return [
+          [4, 24],
+          [x - 1, 24],
+          [x, 24],
+          [x + 1, 24],
+          [x, 0],
+          [x, img.height - 1],
+        ].map(([left, y]) => ctx.getImageData(left, y, 1, 1).data.join())
+      },
+      { image, seam }
+    )
+    assert.deepEqual([before, after], [plate, plate])
+    assert.notEqual(line, plate)
+    assert.deepEqual([top, bottom], [line, line])
+
+    assert.equal(await settled(), "none")
+    for (const half of [play, options]) {
+      await half.hover()
+      assert.equal(await settled(), "1.02")
+    }
+    await play.hover()
+    await page.mouse.down()
+    assert.equal(await settled(), "1.02")
+    await page.mouse.up()
+    await options.click()
+    await page.locator("[data-vega-motion=popup]").waitFor()
+    assert.equal(await settled(), "none")
+    await page.keyboard.press("Escape")
+    await page.locator("[data-vega-motion=popup]").waitFor({ state: "hidden" })
+    await play.focus()
+    await play.hover()
+    assert.equal(await settled(), "none")
+    await play.evaluate((node: HTMLButtonElement) => {
+      node.blur()
+      node.disabled = true
+    })
+    assert.equal(await settled(), "none")
+    await play.evaluate((node: HTMLButtonElement) => {
+      node.disabled = false
+    })
+    await page.mouse.move(0, 0)
+    await play.hover()
+    assert.equal(await settled(), "1.02")
+    await page.emulateMedia({ reducedMotion: "reduce" })
+    assert.equal(await settled(), "none")
   })
 })
 
@@ -837,7 +992,11 @@ test("joined actions stay aligned, independent buttons and posters compress", as
         const caret = page.getByRole("button", { name: "Playback options" })
         assert.notEqual(
           await caret.evaluate(
-            (node) => getComputedStyle(node).borderInlineStartColor
+            (node) =>
+              getComputedStyle(
+                node.closest("[data-slot=split-button-trigger]")!,
+                "::after"
+              ).backgroundColor
           ),
           "rgba(0, 0, 0, 0)"
         )

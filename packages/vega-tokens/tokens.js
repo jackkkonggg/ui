@@ -72,6 +72,11 @@ export const motionDuration = {
   "ambient": 800
 }
 
+export const pressScale = {
+  "hover": 1.02,
+  "press": 0.98
+}
+
 export const colors = {
   "light": {
     "background": "#fafafb",

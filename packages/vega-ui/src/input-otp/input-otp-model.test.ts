@@ -1,14 +1,52 @@
 import { describe, expect, it } from "vitest"
 
-import { replayOtpCase } from "./input-otp-cases"
-import { otpKeyCases } from "./input-otp-contract-cases"
+import {
+  otpCaseLength,
+  otpKeyCases,
+  type OtpKeyCase,
+} from "./input-otp-contract-cases"
 import {
   acceptOtpText,
   cleanOtpCode,
   otpCommits,
   otpFocus,
   otpKey,
+  otpPaste,
+  otpSlotsText,
+  type OtpOptions,
 } from "./input-otp-model"
+
+/** Replays a case through the model, from focus. */
+function replayOtpCase(c: OtpKeyCase): {
+  slots: string
+  changes: string[]
+  commits: string[]
+} {
+  const options: OtpOptions = {
+    pattern: c.pattern,
+    maxLength: otpCaseLength,
+    direction: c.direction,
+  }
+  let state = otpFocus(c.value ?? "", options)
+  const changes: string[] = []
+  const commits: string[] = []
+  for (const step of c.steps) {
+    const previous = state.value
+    state =
+      typeof step === "string"
+        ? otpKey(state, step, options)
+        : otpPaste(state, step.paste, options)
+    if (state.value === previous) continue
+    changes.push(state.value)
+    if (otpCommits(previous, state.value, otpCaseLength))
+      commits.push(state.value)
+  }
+  return {
+    slots: otpSlotsText(state.value, otpCaseLength, state.selection),
+    changes,
+    commits,
+  }
+}
 
 describe("the InputOTP model meets its editing contract", () => {
   it.each(otpKeyCases)("$name", (c) => {

@@ -49,23 +49,19 @@ export function Hero() {
   const [elapsed, setElapsed] = React.useState(0)
 
   return (
-    <section className="vega-hero bg-background text-foreground px-4 py-8">
-      <div className="vega-hero-art" aria-hidden="true" />
+    <section className="bg-background text-foreground px-4 py-8">
       <header className="mb-8 flex items-center gap-2" data-vega-type="label">
         Watchlist <CountBadge>{saved ? 2 : 1}</CountBadge>
       </header>
-      <h1 data-vega-type="page-title" className="vega-hero-title">
-        {slides[active].title}
-      </h1>
+      <h1 data-vega-type="page-title">{slides[active].title}</h1>
       <Facts
-        className="vega-hero-facts"
         items={[
           <span data-vega-type="metadata">2022</span>,
           <span data-vega-type="label">Thriller</span>,
           <span data-vega-type="metadata">50 min</span>,
         ]}
       />
-      <p data-vega-type="body-sm" className="vega-hero-synopsis">
+      <p data-vega-type="body-sm">
         A team of office workers begins to question the divide between their
         work and their personal lives.
       </p>
@@ -137,7 +133,6 @@ export function Hero() {
           className="px-4"
           labelSet={{
             value: saved ? "In watchlist" : "Watchlist",
-            labels: ["Watchlist", "In watchlist"],
             icon: <MorphIcon name="plus-check" active={saved} />,
           }}
         />

@@ -14,7 +14,6 @@ it.each(["Play", "Resume"])(
     const host = document.createElement("div")
     const labelSet = {
       value,
-      labels: ["Play", "Resume", "Resume"],
       icon: <svg id="play-icon" />,
     }
     host.innerHTML = renderToStaticMarkup(
@@ -28,9 +27,7 @@ it.each(["Play", "Resume"])(
     expect(host.querySelector("[data-label]")).toBeNull()
     expect(host.querySelector("[data-action-label]")?.textContent).toBe(value)
     const placeholder = renderToStaticMarkup(buttonContent({ labelSet }))
-    expect(host.querySelector("[data-action-fit]")?.outerHTML).toBe(
-      placeholder
-    )
+    expect(host.querySelector("[data-action-fit]")?.outerHTML).toBe(placeholder)
   }
 )
 

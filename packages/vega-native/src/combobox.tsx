@@ -23,14 +23,7 @@ import {
   type ComboboxRootProps,
   type ComboboxState,
 } from "@jackkkonggg/vega-ui/combobox"
-import {
-  Platform,
-  ScrollView,
-  StyleSheet,
-  TextInput,
-  View,
-  type ViewStyle,
-} from "react-native"
+import { ScrollView, TextInput, View, type ViewStyle } from "react-native"
 
 import { Action } from "./action"
 import {
@@ -41,22 +34,16 @@ import {
   type Collection,
 } from "./collection"
 import { useControllableState } from "./controllable"
-import { Button, controlHeight } from "./controls"
+import { Button, controlHeight, JoinedButtonGroup } from "./controls"
 import { invalidOutline } from "./focus"
-import {
-  Foreground,
-  Icon,
-  Text,
-  textOf,
-  textRuns,
-  usePalette,
-} from "./foundations"
+import { Icon, Text, textOf, usePalette } from "./foundations"
 import { useHoverIntent } from "./hover-intent"
 import { InputGroup, InputGroupAddon, InputGroupInput } from "./input-group"
 import { keyboardProps } from "./keys"
 import { MorphIcon } from "./morph-icon"
 import { ChoiceMark } from "./motion-parts"
 import { useOptionListViewport } from "./option-list-viewport"
+import { OptionLabel, OptionRow, OptionSeparator } from "./option-row"
 import { Overlay } from "./overlay"
 import { useControlRadii } from "./radius"
 
@@ -362,6 +349,7 @@ export function ComboboxTrigger({
 }) {
   const combo = useCombo("ComboboxTrigger")
   const p = usePalette()
+  const joined = use(JoinedButtonGroup)
   const blocked = combo.disabled || disabled
   const setTriggered = combo.setTriggered
   useLayoutEffect(() => {
@@ -372,6 +360,7 @@ export function ComboboxTrigger({
     <Action
       ref={combo.anchor}
       framed
+      pressFeedback={!joined}
       disabled={blocked}
       testID={combo.testID}
       accessibilityLabel={ariaLabel}
@@ -617,36 +606,12 @@ export function ComboboxGroup({ children }: ComboboxGroupProps) {
 }
 
 export function ComboboxLabel({ children }: ComboboxLabelProps) {
-  const p = usePalette()
   const shown = use(GroupShown)
-  if (!use(Presenting) || !shown) return null
-  return (
-    <Text
-      type="caption"
-      style={{
-        paddingHorizontal: 8,
-        paddingVertical: 6,
-        color: p["muted-foreground"],
-      }}
-    >
-      {children}
-    </Text>
-  )
+  return use(Presenting) && shown && <OptionLabel>{children}</OptionLabel>
 }
 
 export function ComboboxSeparator() {
-  const p = usePalette()
-  if (!use(Presenting)) return null
-  return (
-    <View
-      style={{
-        height: StyleSheet.hairlineWidth,
-        marginVertical: 4,
-        marginHorizontal: -4,
-        backgroundColor: p.border,
-      }}
-    />
-  )
+  return use(Presenting) && <OptionSeparator />
 }
 
 export function ComboboxItem({
@@ -657,7 +622,6 @@ export function ComboboxItem({
   const combo = useCombo("ComboboxItem")
   const presenting = use(Presenting)
   const group = use(GroupContext)
-  const p = usePalette()
   const label = textOf(children) ?? value
   useCollectionItem(presenting ? null : combo.collection.registry, value, {
     value,
@@ -672,7 +636,7 @@ export function ComboboxItem({
   if (!presenting || !shown) return null
   const checked = combo.selected.includes(value)
   return (
-    <Action
+    <OptionRow
       {...combo.viewport.rowProps(value, () => {})}
       testID={combo.testID && combo.testID + "-option-" + value}
       disabled={disabled}
@@ -680,30 +644,17 @@ export function ComboboxItem({
       accessibilityRole={combo.multiple ? "checkbox" : "radio"}
       accessibilityState={{ checked }}
       active={combo.highlighted === value}
-      style={
-        Platform.OS === "macos"
-          ? { minHeight: 32, paddingVertical: 4, paddingHorizontal: 8, gap: 8 }
-          : { gap: 8 }
-      }
       onHoverIn={(e) => {
         if (!disabled && combo.hoverMoves(e)) combo.highlight(value)
       }}
       onPress={() => combo.choose(value)}
-    >
-      <Foreground color={p.foreground} iconSize={16}>
-        {textRuns(children, (run) => (
-          <Text
-            type="body-sm"
-            accessible={false}
-            style={{ flexGrow: 1, flexShrink: 1 }}
-          >
-            {run}
-          </Text>
-        ))}
+      trailing={
         <ChoiceMark selected={checked}>
           <Icon name="check" size={16} />
         </ChoiceMark>
-      </Foreground>
-    </Action>
+      }
+    >
+      {children}
+    </OptionRow>
   )
 }

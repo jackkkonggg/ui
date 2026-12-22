@@ -1,6 +1,32 @@
+import { pressScale } from "@jackkkonggg/vega-tokens"
+
 export type OverlaySide = "top" | "right" | "bottom" | "left"
 export type OverlayAlign = "start" | "center" | "end"
 export type Frame = { x: number; y: number; width: number; height: number }
+
+/**
+ * The box a trigger returns to. Its measured one can still carry the hover or press scale it had when it opened the
+ * popup. Layout sizes are whole numbers, so less than a point of difference is rounding; a scale beyond the control's
+ * own belongs to something around it.
+ */
+export function restingFrame(
+  measured: Frame,
+  layout: { offsetWidth: number; offsetHeight: number }
+): Frame {
+  const { offsetWidth: width, offsetHeight: height } = layout
+  const scale = measured.width / width
+  const own =
+    Math.abs(measured.width - width) >= 1 &&
+    scale > pressScale.press - 0.005 &&
+    scale < pressScale.hover + 0.005
+  if (!own) return measured
+  return {
+    x: measured.x + (measured.width - width) / 2,
+    y: measured.y + (measured.height - height) / 2,
+    width,
+    height,
+  }
+}
 
 export function anchoredFrame(
   bounds: Frame,

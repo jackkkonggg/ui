@@ -36,6 +36,7 @@ import {
 import {
   anchoredFrame,
   layersPressedOutside,
+  restingFrame,
   type Frame,
   type OverlayAlign,
   type OverlaySide,
@@ -470,7 +471,7 @@ function LayerPanel({
     let active = true
     measure(root, (bounds) =>
       measure(trigger, (rect) => {
-        if (active) setPlace({ bounds, trigger: rect })
+        if (active) setPlace({ bounds, trigger: restingFrame(rect, trigger) })
       })
     )
     return () => {

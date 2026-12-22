@@ -23,8 +23,6 @@ import {
   DropdownMenuTrigger,
 } from "@/registry/bases/ui-sdk/ui/dropdown-menu"
 
-const labels = ["Follow", "Following"] as const
-
 export default function ButtonGroupDropdown() {
   const [following, setFollowing] = useState(false)
   return (
@@ -34,7 +32,7 @@ export default function ButtonGroupDropdown() {
         data-vega-type="label"
         aria-pressed={following}
         onClick={() => setFollowing(!following)}
-        labelSet={{ value: following ? labels[1] : labels[0], labels }}
+        labelSet={{ value: following ? "Following" : "Follow" }}
       />
     </SplitButton>
   )

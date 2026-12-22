@@ -1,15 +1,45 @@
 import * as uiSdk from "@ui-sdk/core/number"
 import { describe, expect, it } from "vitest"
 
-import { replaySliderCase } from "./slider-cases"
-import { sliderKeyCases } from "./slider-contract-cases"
+import { sliderKeyCases, type SliderKeyCase } from "./slider-contract-cases"
 import {
   maxOnGrid,
   normalizeSliderValues,
   sliderKey,
   sliderRange,
   snapToStep,
+  type SliderKeyOptions,
 } from "./slider-model"
+import { type SliderValue } from "./slider.types"
+
+/** Replays a case through the model. */
+function replaySliderCase(c: SliderKeyCase): {
+  changes: SliderValue[]
+  commits: SliderValue[]
+} {
+  const range = sliderRange(c.props)
+  const single = typeof c.props.defaultValue === "number"
+  let values: readonly number[] = single
+    ? [c.props.defaultValue as number]
+    : (c.props.defaultValue as number[])
+  const shape = (v: readonly number[]): SliderValue => (single ? v[0] : [...v])
+  const changes: SliderValue[] = []
+  const commits: SliderValue[] = []
+  if (c.props.disabled) return { changes, commits }
+  for (const { key, shift } of c.keys) {
+    const options: SliderKeyOptions = {
+      shift,
+      direction: c.direction,
+      orientation: c.props.orientation,
+    }
+    const next = sliderKey(values, c.thumb ?? 0, key, range, options)
+    if (!next || next === values) continue
+    values = next
+    changes.push(shape(values))
+    commits.push(shape(values))
+  }
+  return { changes, commits }
+}
 
 describe("the Slider model meets its keyboard contract", () => {
   it.each(sliderKeyCases)("$name", (c) => {

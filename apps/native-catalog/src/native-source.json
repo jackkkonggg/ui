@@ -74,9 +74,9 @@
       "code": "<ButtonGroup>\n  <ButtonGroup />\n  <ButtonGroup />\n</ButtonGroup>",
       "runs": "1b11c1b\n3b11c3b\n3b11c3b\n2b11c1b"
     },
-    "```tsx\n<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{\n      value: following ? \"Following\" : \"Follow\",\n      labels: [\"Follow\", \"Following\"],\n    }}\n  />\n</SplitButton>\n```": {
-      "code": "<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{\n      value: following ? \"Following\" : \"Follow\",\n      labels: [\"Follow\", \"Following\"],\n    }}\n  />\n</SplitButton>",
-      "runs": "1b12c7e1a2b16c5b\n3b6c\n4b7e1a9d\n4b14e1a7d\n4b7e1a4b3a12e1b1a11b\n4b8e1a2b\n23b2a12d2a8d1b\n15b8d2b11d2b\n6b\n4b\n2b11c1b"
+    "```tsx\n<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{ value: following ? \"Following\" : \"Follow\" }}\n  />\n</SplitButton>\n```": {
+      "code": "<SplitButton trigger={<ConversationMenu />}>\n  <Button\n    variant=\"outline\"\n    data-vega-type=\"label\"\n    onClick={() => setFollowing(!following)}\n    labelSet={{ value: following ? \"Following\" : \"Follow\" }}\n  />\n</SplitButton>",
+      "runs": "1b12c7e1a2b16c5b\n3b6c\n4b7e1a9d\n4b14e1a7d\n4b7e1a4b3a12e1b1a11b\n4b8e1a20b2a12d2a8d3b\n4b\n2b11c1b"
     },
     "```tsx\n<ButtonGroup>\n  <Button>Button 1</Button>\n  <ButtonGroupSeparator />\n  <Button>Button 2</Button>\n</ButtonGroup>\n```": {
       "code": "<ButtonGroup>\n  <Button>Button 1</Button>\n  <ButtonGroupSeparator />\n  <Button>Button 2</Button>\n</ButtonGroup>",

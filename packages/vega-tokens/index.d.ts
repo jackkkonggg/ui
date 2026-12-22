@@ -32,6 +32,7 @@ export const controlPadding: typeof controlHeights
 export const spacing: Readonly<Record<"xxs" | "xs" | "sm" | "md" | "lg" | "xl" | "xxl", number>>
 export const motionCurve: Readonly<{ ease: readonly [number, number, number, number]; spring: readonly number[] }>
 export const motionDuration: Readonly<Record<"press" | "snap" | "release" | "ui" | "gentle" | "ambient", number>>
+export const pressScale: Readonly<Record<"hover" | "press", number>>
 export const colors: Readonly<Record<ColorMode, Readonly<Record<ColorRole, string>>>>
 export const sharpRadii: typeof radii
 export const subtleRadii: typeof radii

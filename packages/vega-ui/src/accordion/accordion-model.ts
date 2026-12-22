@@ -1,5 +1,3 @@
-import { disclosureActivates } from "../disclosure/disclosure-model"
-
 export type AccordionOptions = {
   multiple?: boolean
   /** Defaults to `true`, as Vega's web Accordion does. */
@@ -24,21 +22,4 @@ export function accordionToggle(
   if (accordionLocked(value, item, options)) return undefined
   if (value.includes(item)) return value.filter((open) => open !== item)
   return options.multiple ? [...value, item] : [item]
-}
-
-/**
- * The open values after `key` on `item`'s focused trigger, or `undefined` when nothing changes. Only Enter and Space
- * do anything: web has no arrow navigation between headers.
- */
-export function accordionKey(
-  value: readonly string[],
-  item: string,
-  key: string,
-  {
-    disabled = false,
-    ...options
-  }: AccordionOptions & { disabled?: boolean } = {}
-): string[] | undefined {
-  if (disabled || !disclosureActivates(key)) return undefined
-  return accordionToggle(value, item, options)
 }

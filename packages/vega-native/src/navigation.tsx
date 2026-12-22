@@ -87,12 +87,10 @@ export function Sidebar(props: NavProps & { children?: React.ReactNode }) {
   return (
     <View style={{ gap: 6 }}>
       <Button
+        pressFeedback={false}
         accessibilityState={{ expanded: open }}
         onClick={() => set(!open)}
-        labelSet={{
-          value: open ? "Hide sidebar" : "Show sidebar",
-          labels: ["Hide sidebar", "Show sidebar"],
-        }}
+        labelSet={{ value: open ? "Hide sidebar" : "Show sidebar" }}
       />
       <View
         style={{ flexDirection: "row" }}

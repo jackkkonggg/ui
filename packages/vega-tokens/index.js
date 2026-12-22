@@ -12,6 +12,7 @@ export {
   morphProgress,
   motionCurve,
   motionDuration,
+  pressScale,
   radii,
   sharpRadii,
   subtleRadii,

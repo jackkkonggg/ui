@@ -46,7 +46,7 @@ Preserve data during refresh. Reduce Motion, keyboard input and fast reads settl
 
 Version 0.3 defaults to `sharp` on both iOS and macOS. To keep the previous token radii, pass `value="rounded"` to `VegaRadiusProvider`. The intermediate preset is `subtle`. Place the appearance and radius providers above each window’s `OverlayHost` so panels inherit the same choices. Count badges, switches, radio indicators and timed carousel marks retain circular ends. Ordinary badges and avatars follow the preset. Manual rail dashes stay straight.
 
-Buttons measure the current face in Yoga. Use `labelSet={{ value, icon }}` for a changing label and glyph, or `layout: "status"` with optional `detail` for a two-line action. The optional legacy `labels` array has no effect on sizing. As the face changes, animate its width on `ui` and let the row move with it. Preserve height and the split seam. Pending controls use their current face. Keyboard input and Reduce Motion settle immediately.
+Buttons measure the current face in Yoga. Use `labelSet={{ value, icon }}` for a changing label and glyph, or `layout: "status"` with optional `detail` for a two-line action. As the face changes, animate its width on `ui` and let the row move with it. Preserve height and the split seam. Pending controls use their current face. Keyboard input and Reduce Motion settle immediately.
 
 ```tsx
 import {
@@ -77,7 +77,7 @@ import {
 
 Use `Input variant="ghost"` inside a search bar or field group that draws its own focus ring and border.
 
-Use `Button variant="overlay"` for actions placed over artwork. Its tinted background keeps the label legible as the image changes.
+Use `Button variant="overlay"` for actions placed over artwork. Its tinted background keeps the label legible as the image changes. An action inside a coloured notice takes the notice’s colour: pass it as `signal={{ text, fill, activeFill }}`.
 
 Use `RadioCard` inside `RadioGroup` for a single choice and `ToggleCard` for independent choices. The default group has one Tab stop. Use `tabStops="all"` when the window’s key loop visits every choice. For page navigation, `TabsList activation="manual"` moves focus without opening a page until the user activates the tab. Pass `previousValue` to a newly mounted list to carry the indicator across pages. When a new panel gives focus to an input, set `focusOnPress={false}` on its trigger so the tab leaves focus there. Use a fixed tab allocation around a changing `CountBadge`. Test changes at the minimum and normal window sizes, including the frame of the next action.
 
@@ -101,7 +101,7 @@ panel narrower than the window, including keyboard movement across rows.
 
 ## Interaction and motion
 
-Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 70 ms and release over 300 ms. Leave room at the edges for that movement. Keep navigation and the halves of joined controls stationary. The package also holds popup triggers and radio cards still; the shared rules now ask them to answer like any button. `ButtonGroup` owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. `SplitButton` uses that same group.
+Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 70 ms and release over 300 ms. Leave room at the edges for that movement. A closed popup’s trigger, a select’s trigger and a radio card answer the same way. A trigger stays still while its popup is open, and so does a busy control. Pass `pressFeedback={false}` to a `Button` that is structural navigation. `ButtonGroup` keeps its segments stationary and owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. `SplitButton` uses that same group and grows as one unit while the pointer is over a half that answers, so a disabled half does not move it. Pressing or focusing a half does not resize it, and an open menu or pending action holds it still.
 
 Use `ActionGroup` for separate actions in a row. Its default gap is 8 points. Pair text and icon sizes by suffix, such as `size="lg"` and `size="icon-lg"`. The xs, sm, default and lg controls have minimum heights of 24, 32, 40 and 48 points. Their matching icon slots are 12, 16, 16 and 20 points. Use `ProgressButton progress={fraction}` to show a 0–1 progress value at the bottom edge without changing button geometry.
 

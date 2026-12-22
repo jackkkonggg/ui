@@ -52,7 +52,7 @@ function ComboboxTrigger({
       onPointerDown={onPointerDown}
       render={allowTouchClick("button", render, onPointerDown)}
       aria-label={children == null ? "Toggle options" : undefined}
-      className={cn("vega-tint cn-combobox-trigger", className)}
+      className={cn("vega-press cn-combobox-trigger", className)}
       {...props}
     >
       {({ open }) => (

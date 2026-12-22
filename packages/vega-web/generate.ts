@@ -9,7 +9,6 @@ import {
 } from "node:fs"
 import { resolve } from "node:path"
 import { fileURLToPath } from "node:url"
-import postcss from "postcss"
 
 import manifest from "./package.json" with { type: "json" }
 import {
@@ -171,27 +170,6 @@ function radiusBlock(preset: RadiusPreset) {
   )
 }
 
-// Tabs need their measured indicator and server-rendered fallback even when a
-// host supplies its own motion timings and omits the optional motion sheet.
-const controls = postcss.parse(
-  readFileSync(
-    resolve(catalog, "registry/styles/vega-motion-controls.css"),
-    "utf8"
-  )
-)
-const indicator = controls.nodes
-  .filter(
-    (node) =>
-      node.type === "rule" &&
-      (node.selector.includes("vega-tab-") ||
-        node.selector.includes('[data-variant="line"]') ||
-        node.selector.includes('[data-slot="tabs-list"]') ||
-        (node.selector === ":where(.dark)" &&
-          node.toString().includes("--vega-tab-fill")))
-  )
-  .map((node) => node.toString())
-  .join("\n")
-
 writeFileSync(
   resolve(dist, "theme.css"),
   [
@@ -210,7 +188,6 @@ writeFileSync(
     ...radiusPresets
       .filter((preset) => preset !== defaultRadiusPreset)
       .map(radiusBlock),
-    indicator,
     "",
   ].join("\n\n")
 )

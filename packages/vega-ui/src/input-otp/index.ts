@@ -15,9 +15,3 @@ export {
   type OtpSelection,
   type OtpState,
 } from "./input-otp-model"
-export {
-  otpCaseLength,
-  replayOtpCase,
-  type OtpKeyCase,
-  type OtpStep,
-} from "./input-otp-cases"

@@ -7,7 +7,6 @@ import { Text, textRuns } from "./foundations"
 export type ButtonLabelSet =
   | {
       value: React.ReactNode
-      labels?: readonly string[]
       icon?: React.ReactNode
     }
   | {

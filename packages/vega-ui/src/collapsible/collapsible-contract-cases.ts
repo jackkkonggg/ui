@@ -1,4 +1,13 @@
-import type { CollapsibleKeyCase } from "./collapsible-cases"
+export type CollapsibleKeyCase = Readonly<{
+  name: string
+  open: boolean
+  disabled?: boolean
+  keys: readonly string[]
+  /** Open state after the keys. */
+  expected: boolean
+  /** Every `onOpenChange` call, in order. */
+  changes: readonly boolean[]
+}>
 
 /**
  * Keyboard cases for Collapsible, measured on the web registry component. Each key is pressed on the focused trigger.
