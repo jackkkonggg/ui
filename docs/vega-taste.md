@@ -37,7 +37,8 @@ away in a menu, a tab or a tooltip.
 - Comparing is the exception. In a list made for comparison, such as the sources of
   a title, show every known fact on the row and let it wrap. Do not fold facts behind “+1”.
 
-An error says what actually went wrong.
+An error says what actually went wrong. Debug details appear only when something failed;
+a search that worked does not report how it went.
 
 ## What earns space?
 
@@ -79,6 +80,9 @@ it grows slightly under a mouse and goes inward on a press. Release returns to
 the current hover or resting state. A changing label carries its neighbours with it.
 Keep the underline when the panel changes. A horizontal gesture pages a rail
 while a vertical gesture scrolls the screen. A menu appears from its anchor.
+
+When something is dismissed, it fades, then what was under it slides up into its place.
+Nothing jumps to fill a gap.
 
 Watch the last frame as carefully as the first. Close, reopen midway, then
 reverse again. A disappearing layer stops taking input at once and finishes
