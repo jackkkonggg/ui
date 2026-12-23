@@ -10,7 +10,7 @@ import { css, html } from "react-strict-dom"
 import { IconContext } from "../icon-context"
 import { layers } from "../layers"
 import { motion, scales } from "../motion.css"
-import { button as recipe } from "../recipes"
+import { focusRing, button as recipe } from "../recipes"
 import { oneLine, roles } from "../text.native"
 import { colors, sizes, text, tints } from "../values.css"
 import type { ButtonProps, ButtonSize, ButtonVariant } from "./button.types"
@@ -74,6 +74,7 @@ export function ButtonFace({
   const lit = held || (state.hovered && !idle)
   const focused = state.focused && !idle
   const outlined = variant === "overlay" && !pending
+  const bare = variant === "quiet" && !icon && !pending
   // An open panel hangs from its button, so that button keeps still; so does one the keyboard is on. A half of a
   // split moves as a whole (`SplitHalfFace`).
   const moves = !idle && !expanded && !focused && edge === undefined
@@ -98,7 +99,7 @@ export function ButtonFace({
         icon ? squares[size] : boxes[size],
         !icon && startIcon !== undefined && startSides[size],
         !icon && endIcon !== undefined && endSides[size],
-        variant === "quiet" && !icon && !pending && base.bare,
+        bare && base.bare,
         align === "start" && base.start,
         labels[ghostLit ? "secondary" : variant],
         pending
@@ -154,6 +155,7 @@ export function ButtonFace({
               layers.inert,
               outline.edge,
               focus.edge,
+              bare && focus.sides(EDGE_SIDES),
               variant === "danger" && focus.edgeDanger,
             ]}
           />
@@ -161,6 +163,7 @@ export function ButtonFace({
             style={[
               layers.inert,
               focus.place(RING_INSET),
+              bare && focus.sides(RING_SIDES),
               focus.ring,
               variant === "danger" && focus.ringDanger,
             ]}
@@ -610,6 +613,8 @@ const focus = css.create({
     bottom: inset,
     left: inset,
   }),
+  /** Clear of the words of a button that has no sides of its own. */
+  sides: (inset: string) => ({ right: inset, left: inset }),
   ring: {
     borderWidth: sizes.buttonFocusWidth,
     borderStyle: "solid",
@@ -620,6 +625,8 @@ const focus = css.create({
   edgeDanger: { borderColor: tints.focusRingDanger },
 })
 const RING_INSET = `-${recipe.borderWidth + recipe.focus.width}px`
+const EDGE_SIDES = `-${recipe.borderWidth + focusRing.sideRoom}px`
+const RING_SIDES = `-${recipe.borderWidth + recipe.focus.width + focusRing.sideRoom}px`
 
 /** How the face answers: colours on `snap`; in on a press at once, out and back on the spring. The keyboard moves nothing. */
 export const answer = css.create({

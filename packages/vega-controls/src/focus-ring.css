@@ -56,3 +56,11 @@
   > [data-focus-ring="auto"] {
   visibility: visible;
 }
+
+/* A ring wider than its control takes no room while hidden, or a scroller around a list could scroll to it. */
+[data-focus-ring="auto"][data-focus-wide] {
+  display: none;
+}
+:is(a, button):focus-visible > [data-focus-ring="auto"][data-focus-wide] {
+  display: block;
+}

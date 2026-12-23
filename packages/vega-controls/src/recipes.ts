@@ -660,6 +660,7 @@ export const fade = {
 
 export const focusRing = {
   width: 3,
+  sideRoom: 8,
   opacity: 0.5,
   dangerOpacity: 0.4,
   warningOpacity: 0.4,

@@ -545,6 +545,8 @@ export const controls = {
     /** The keyboard's ring round any control; its colour follows the control's tone. */
     focusRing: {
       width: 3,
+      /** Between the ring and the words of a control that has no sides of its own: a text button, a list's row. */
+      sideRoom: 8,
       opacity: 0.5,
       dangerOpacity: 0.4,
       warningOpacity: 0.4,

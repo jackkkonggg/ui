@@ -8,6 +8,11 @@
   .vega-button {
     @apply relative max-w-full overflow-hidden;
   }
+  /* Bare words, whose ring still stands clear of them: the box is wider than its place, which stays the words' own. */
+  .vega-button-quiet:not(.vega-button-icon, .vega-button-pending) {
+    margin-inline: calc(-1 * var(--vega-focus-ring-side-room));
+    max-width: calc(100% + 2 * var(--vega-focus-ring-side-room));
+  }
 }
 
 @layer vega-button {
@@ -99,6 +104,9 @@
   }
   .vega-button-quiet {
     @apply px-0 decoration-1 underline-offset-4 has-data-[icon=inline-end]:pr-0 has-data-[icon=inline-start]:pl-0;
+  }
+  .vega-button-quiet:not(.vega-button-icon, .vega-button-pending) {
+    @apply px-(--vega-focus-ring-side-room) has-data-[icon=inline-end]:pr-(--vega-focus-ring-side-room) has-data-[icon=inline-start]:pl-(--vega-focus-ring-side-room);
   }
   /* The fitted label clips its sides as it changes width; the underline hangs below a small one's line. */
   .vega-button-quiet [data-animated-size] {

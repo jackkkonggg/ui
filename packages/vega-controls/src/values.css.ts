@@ -569,6 +569,7 @@ export const sizes = css.defineConsts({
   touchPressOpacity: "0.65",
   fadeDuration: "0.15s",
   focusRingWidth: "3px",
+  focusRingSideRoom: "8px",
   focusRingOpacity: "0.5",
   focusRingDangerOpacity: "0.4",
   focusRingWarningOpacity: "0.4",

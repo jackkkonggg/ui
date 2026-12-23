@@ -4,6 +4,7 @@ import { focusRing as recipe } from "./recipes"
 import { sizes, tints } from "./values.css"
 
 const OUT = `-${sizes.focusRingWidth}`
+const WIDE = `${-recipe.width - recipe.sideRoom}px`
 
 /** React Native: the ring as the border of a box around the control. Its outer corner is the control's, a ring wider. */
 export const ringLine = css.create({
@@ -15,6 +16,7 @@ export const ringLine = css.create({
     borderWidth: sizes.focusRingWidth,
     borderStyle: "solid",
   },
+  wide: { left: WIDE, right: WIDE },
   normal: { borderColor: tints.focusRing },
   danger: { borderColor: tints.focusRingDanger },
   warning: { borderColor: tints.focusRingWarning },

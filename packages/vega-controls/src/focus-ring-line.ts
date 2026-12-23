@@ -10,6 +10,10 @@ const RING = `0 0 0 ${sizes.focusRingWidth}`
  */
 export const ringLine = css.create({
   box: { top: 0, right: 0, bottom: 0, left: 0 },
+  wide: {
+    left: `-${sizes.focusRingSideRoom}`,
+    right: `-${sizes.focusRingSideRoom}`,
+  },
   normal: { boxShadow: `${RING} ${tints.focusRing}` },
   danger: { boxShadow: `${RING} ${tints.focusRingDanger}` },
   warning: { boxShadow: `${RING} ${tints.focusRingWarning}` },

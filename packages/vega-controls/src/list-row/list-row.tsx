@@ -74,7 +74,7 @@ export function ListRow({
       {({ focused }) => (
         <>
           {inside}
-          <FocusRing visible={focused} />
+          <FocusRing wide visible={focused} />
         </>
       )}
     </PressTarget>

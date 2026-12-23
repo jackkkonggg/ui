@@ -13,12 +13,15 @@ export function FocusRing({
   visible,
   tone = "normal",
   radius = 0,
+  wide = false,
   shape,
 }: {
   visible?: boolean
   tone?: FocusRingTone
   /** The control's own corner. */
   radius?: number
+  /** Stands clear of the words at the sides, for a control that has no sides of its own. */
+  wide?: boolean
   /** Takes the corner the theme gives this kind of box instead. */
   shape?: "artwork" | "panel" | "control" | "detail"
 }) {
@@ -28,10 +31,12 @@ export function FocusRing({
       aria-hidden
       data-focus-ring={visible === undefined ? "auto" : ""}
       data-focus-shape={shape}
+      data-focus-wide={wide ? "" : undefined}
       style={[
         styles.layer,
         ringLine.box,
         ringLine[tone],
+        wide && ringLine.wide,
         radius > 0 && ringLine.radius(radius),
       ]}
     />
