@@ -13,6 +13,8 @@ type Size = { width: number; height: number; changed: boolean }
 
 /** Less than this is rounding, not a lack of room. */
 const SLACK = 0.5
+/** A line that ends in an ellipsis is narrower than its room by up to the letter it left out. */
+const LETTER = 16
 
 /** The inner view stays intrinsic while the outer view drives sibling layout. */
 export function AnimatedSize({ axis = "both", children }: AnimatedSizeProps) {
@@ -77,7 +79,12 @@ function SizeSlot({
         flexDirection: fitWidth ? "row" : "column",
         justifyContent: fitWidth ? "center" : "flex-start",
         alignSelf: fitWidth ? "center" : "stretch",
-        alignItems: fitWidth ? "center" : "stretch",
+        // A line cut to its room starts where the room does.
+        alignItems: !fitWidth
+          ? "stretch"
+          : room === undefined
+            ? "center"
+            : "flex-start",
         // Yoga measures a row's content free of the row's width only when the row scrolls. It clips as `hidden` does.
         overflow: fitWidth ? "scroll" : "hidden",
         ...(fitWidth && { flexShrink: 1, minWidth: 0 }),
@@ -91,7 +98,7 @@ function SizeSlot({
         onLayout={({ nativeEvent: { layout } }) => {
           const { height } = layout
           // Kept to the room there is, it says how wide it may be, unless what it holds became shorter than that.
-          const kept = room !== undefined && layout.width >= room - SLACK
+          const kept = room !== undefined && layout.width >= room - LETTER
           const width = kept && size ? size.width : layout.width
           setSize((current) =>
             current &&

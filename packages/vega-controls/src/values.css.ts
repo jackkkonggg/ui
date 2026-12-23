@@ -644,7 +644,7 @@ export const text = css.defineConsts({
   metadataLineHeight: "16.25px",
   metadataTracking: "0px",
   metadataShift: "0.33px",
-  metadataLooseShift: "-0.5px",
+  metadataLooseShift: "-1px",
   tagWeight: "500",
   tagNativeFamily: "IBMPlexMono-Medium",
   tagNativeWeight: "normal",
