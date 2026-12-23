@@ -20,10 +20,10 @@ import { useDirection } from "./direction"
 import { useChoiceField } from "./field"
 import { invalidBorder, invalidOutline, scaleAlpha } from "./focus"
 import { usePalette } from "./foundations"
-import { JoinedEdge, useJoinedEdges, useSplitHalves } from "./joined-edge"
+import { JoinedEdge, SplitHalf, useJoinedEdges } from "./joined-edge"
 import { pressKeyFilter } from "./keys"
 import { MorphIcon } from "./morph-icon"
-import { motion, useMotionValue, usePressScale } from "./motion"
+import { motion, useMotionValue } from "./motion"
 import { ChoiceMark } from "./motion-parts"
 import { useControlRadii } from "./radius"
 import { ToggleFace } from "./toggle-face"
@@ -60,7 +60,7 @@ export function SwitchSkeleton({
     <View
       style={{
         ...switchSize[size],
-        backgroundColor: p.muted,
+        backgroundColor: p.foreground + "26",
         borderRadius: 10,
       }}
     />
@@ -252,26 +252,24 @@ type ButtonGroupProps = {
   orientation?: Orientation
 }
 
-function JoinedButtons({
+export function ButtonGroup({
   children,
   style,
   orientation = "horizontal",
-  scale,
-}: ButtonGroupProps & { scale?: Animated.Value }) {
+}: ButtonGroupProps) {
   const edge = useJoinedEdges()
   const items = React.Children.toArray(children)
   const vertical = style?.flexDirection
     ? style.flexDirection === "column"
     : orientation === "vertical"
   return (
-    <Animated.View
+    <View
       style={[
         {
           flexDirection: vertical ? "column" : "row",
           alignItems: "stretch",
           maxWidth: "100%",
         },
-        scale && { transform: [{ scale }] },
         style,
       ]}
     >
@@ -289,18 +287,14 @@ function JoinedButtons({
           </JoinedEdge.Provider>
         </JoinedButtonGroup.Provider>
       ))}
-    </Animated.View>
+    </View>
   )
 }
 
-export function ButtonGroup(props: ButtonGroupProps) {
-  return <JoinedButtons {...props} />
-}
-
 /**
- * A joined action and its independently operable menu trigger. Both can be wrapped by a tooltip. The pointer over a
- * half that answers grows the whole, unless it is part of a larger group; without a trigger the action answers for
- * itself.
+ * A joined action and its independently operable menu trigger. Both can be wrapped by a tooltip. The half under the
+ * pointer grows away from the seam and compresses toward it, unless the split is part of a larger group; without a
+ * trigger the action answers for itself.
  */
 export function SplitButton({
   children,
@@ -309,16 +303,19 @@ export function SplitButton({
   children: React.ReactNode
   trigger?: React.ReactNode
 }) {
-  const halves = useSplitHalves()
-  const nested = useContext(JoinedButtonGroup)
-  const joined = React.Children.toArray([children, trigger]).length > 1
-  const scale = usePressScale(false, joined && !nested && halves.grown)
+  const nested = useContext(JoinedButtonGroup) !== undefined
+  const joined = React.Children.toArray(trigger).length > 0
+  const still = nested || !joined
   return (
-    <halves.Provider value={halves.report}>
-      <JoinedButtons scale={scale} style={{ flexShrink: 0 }}>
+    <ButtonGroup style={{ flexShrink: 0 }}>
+      <SplitHalf edge="start" still={still}>
         {children}
-        {trigger}
-      </JoinedButtons>
-    </halves.Provider>
+      </SplitHalf>
+      {joined && (
+        <SplitHalf edge="end" still={still}>
+          {trigger}
+        </SplitHalf>
+      )}
+    </ButtonGroup>
   )
 }

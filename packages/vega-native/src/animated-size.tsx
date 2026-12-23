@@ -46,7 +46,8 @@ function SizeSlot({
         justifyContent: fitWidth ? "center" : "flex-start",
         alignSelf: fitWidth ? "center" : "stretch",
         alignItems: fitWidth ? "center" : "stretch",
-        overflow: "hidden",
+        // Yoga measures a row's content free of the row's width only when the row scrolls. It clips as `hidden` does.
+        overflow: fitWidth ? "scroll" : "hidden",
       }}
     >
       <View

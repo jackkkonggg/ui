@@ -2,7 +2,6 @@ import React from "react"
 import {
   Animated,
   Easing,
-  Platform,
   View,
   type GestureResponderEvent,
 } from "react-native"
@@ -136,7 +135,7 @@ function CarouselDash({
       onHoverIn={() => setHover(true)}
       onHoverOut={() => setHover(false)}
       style={{
-        minHeight: Platform.OS === "macos" ? 28 : 48,
+        minHeight: 48,
         width: pitch,
         paddingHorizontal: 0,
         borderWidth: 0,

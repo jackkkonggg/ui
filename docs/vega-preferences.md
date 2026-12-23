@@ -66,8 +66,9 @@ for exact recipes. These examples explain how to apply them in a screen.
 - Focus each control with the keyboard. It shows one square ring, with no browser
   outline under it. On a Mac, everything clickable shows the pointing hand.
 - Inspect both sides of a joined control on hover, press and open. Paint the
-  seam once. A split button grows as one unit, and its halves never part. A press compresses
-  the card or independent action. Check the first and last item's entire ring
+  seam once. Only the half of a split button under the pointer grows, away from the seam: Play grows
+  to the left. A press compresses that half toward the seam, and the halves never part. A press
+  compresses the card or independent action. Check the first and last item's entire ring
   through hover, press and release at every clipping boundary.
 - Dismiss each notice with content under it. The notice fades, then the content slides up.
 - Look at every alert, toast and player notice in its three tones. Colour stays in the tile at the

@@ -2,6 +2,7 @@ import {
   createContext,
   useLayoutEffect,
   useRef,
+  useState,
   type ReactNode,
   type Ref,
 } from "react"
@@ -20,7 +21,13 @@ import {
   rovingKeysFor,
   rovingStop,
 } from "@jackkkonggg/vega-ui/roving"
-import { Animated, Platform, View, type ViewStyle } from "react-native"
+import {
+  Animated,
+  Platform,
+  View,
+  type TextStyle,
+  type ViewStyle,
+} from "react-native"
 
 import { Action } from "./action"
 import { AnimatedContent } from "./animated-size"
@@ -262,6 +269,7 @@ type ChoiceCardProps = {
   "aria-label"?: string
   testID?: string
   style?: ViewStyle
+  labelStyle?: TextStyle
 }
 
 function ChoiceCard({
@@ -270,6 +278,7 @@ function ChoiceCard({
   radio,
   layout = "fill",
   style,
+  labelStyle,
   ...props
 }: ChoiceCardProps & {
   selected: boolean
@@ -291,14 +300,20 @@ function ChoiceCard({
         flexShrink: 1,
         fontSize: 14,
         lineHeight: 18,
+        ...labelStyle,
       }}
     >
       {text}
     </Text>
   ))
+  const [hovered, setHovered] = useState(false)
+  const chosen = useMotionValue(Number(selected), motion.snap)
   return (
     <Action
       {...props}
+      onHoverIn={() => setHovered(true)}
+      onHoverOut={() => setHovered(false)}
+      hotBorderColor={palette.ring}
       accessibilityRole={radio ? "radio" : "button"}
       accessibilityState={radio ? { checked: selected } : { selected }}
       framed
@@ -315,15 +330,28 @@ function ChoiceCard({
         paddingVertical: 0,
         justifyContent: "center",
         borderRadius: radii.md,
-        ...(selected && {
-          backgroundColor: palette.primary,
-          borderColor: palette.primary,
-        }),
         ...style,
       }}
     >
+      <Animated.View
+        pointerEvents="none"
+        style={{
+          position: "absolute",
+          top: -1,
+          right: -1,
+          bottom: -1,
+          left: -1,
+          borderRadius: radii.md,
+          backgroundColor: palette.primary,
+          opacity: chosen,
+        }}
+      />
       <Foreground
-        color={selected ? palette["primary-foreground"] : palette.foreground}
+        color={
+          selected
+            ? palette["primary-foreground"]
+            : palette.foreground + (hovered && !props.disabled ? "" : "cc")
+        }
       >
         {layout === "fit" ? (
           <AnimatedContent gap={8}>{label}</AnimatedContent>

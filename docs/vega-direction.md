@@ -165,8 +165,8 @@ alone does not establish parity.
    Full-width form fields retain the width of their column.
 2. **Give the whole action feedback.** Every rectangular control that stands alone grows to 1.02 on fine pointer
    hover and compresses to 0.98 on press: buttons, filters, chips, transport controls and the trigger of a closed
-   popup. A wide row that is itself a button, such as a source, uses 1.01 and 0.99. A split button moves as one unit.
-   Keep its halves together, and keep tabs, navigation, flush list rows and the trigger of an open popup stationary.
+   popup. A wide row that is itself a button, such as a source, uses 1.01 and 0.99. Each half of a split button
+   answers alone, growing away from the seam and compressing toward it, so the halves never part. Keep tabs, navigation, flush list rows and the trigger of an open popup stationary.
    An episode row only draws in, to 0.99 of its width at a constant height, controls included.
    Keyboard focus draws one ring that follows the control's corners. Suppress the browser's outline beneath it.
    Paint the shared edge once at the same strength as the outline. Keep the full edge visible on hover and when open. Keep glyphs at the control's scale.
@@ -270,7 +270,7 @@ and both native catalog UI suites after changing common controls.
 
 | Interaction | Look for during the change | Finish and interruption |
 | --- | --- | --- |
-| Button and split action | Hover grows and contact compresses an independent target. A split button moves whole, and its segments retain one edge. | Release to the current hover or idle state. Never scale a glyph twice. |
+| Button and split action | Hover grows and contact compresses an independent target. Only the half of a split button under the pointer moves, away from the seam on hover and toward it on press. The seam stays where it is. | Release to the current hover or idle state. Never scale a glyph twice. |
 | Select, filter and chip | The label and any visible mark determine the width. Adjacent controls follow the moving edge. | Restore original width when cleared. Reverse again before the first resize finishes. |
 | Tabs and switch | Keep one indicator. Move on `ui`, resize the tab mark on `snap`. A switch uses `release` for travel. | A second choice takes effect immediately. Preserve the measured position through a panel replacement. |
 | Menu, dialog, sheet and disclosure | Inspect a frame between closed and open. Test the actual placement and the hosting container. | Dismiss by each supported path. Stop input and pending work promptly. Keep the departing visual until settled. |

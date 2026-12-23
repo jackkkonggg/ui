@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-web",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Vega registry components for React and Tailwind CSS.",
   "license": "MIT",
   "publishConfig": {

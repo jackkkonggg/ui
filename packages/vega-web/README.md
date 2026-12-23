@@ -80,8 +80,8 @@ uses it for text and label sets. Keep growing controls outside the clipped conte
 Use `ActionGroup` from `/button-group` for independent actions with an 8 px default gap.
 Use `ButtonGroup` for joined segments, or `SplitButton` for an action with a wrapped menu trigger.
 A closed popup's trigger answers hover and press like any button, and keeps still while its popup is open.
-A split button grows as one unit while the pointer is over a half that answers, keeps its size through a press
-and keeps still while its menu is open or its action is pending. Its halves never part. Use matching sizes for text and icon buttons.
+Each half of a split button answers alone: it grows away from the seam under the pointer and compresses toward it on
+press. A half keeps still while its menu is open or its action is pending. The halves never part. Use matching sizes for text and icon buttons.
 
 ```tsx
 import { Button, ProgressButton } from "@jackkkonggg/vega-web/button"

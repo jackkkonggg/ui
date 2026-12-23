@@ -13,7 +13,14 @@ import {
   type HeroControlsProps,
   stepPage,
 } from "@jackkkonggg/vega-ui/carousel"
-import { Animated, AppState, Easing, Pressable, View } from "react-native"
+import {
+  Animated,
+  AppState,
+  Easing,
+  Platform,
+  Pressable,
+  View,
+} from "react-native"
 
 import { Action } from "./action"
 import { useDirection } from "./direction"
@@ -34,6 +41,13 @@ export type { HeroControlsProps }
 const dot = 6
 const extension = 30
 const control = controlHeights.lg
+/** A mark's 24 by 48 share of the row, around its dot. */
+const slotAround = {
+  top: (dot - control) / 2,
+  bottom: (dot - control) / 2,
+  left: (dot - 24) / 2,
+  right: (dot - 24) / 2,
+}
 
 /** One adjustable touch target keeps even a compact row of marks operable. */
 export function HeroControls(props: HeroControlsProps) {
@@ -42,6 +56,8 @@ export function HeroControls(props: HeroControlsProps) {
   const direction = useDirection()
   const [tracking, setTracking] = useState(false)
   const [width, setWidth] = useState(0)
+  const [hovered, setHovered] = useState<number>()
+  const pressed = useRef<number>(undefined)
   const { visible, page, label, toggleLabel, intervalMs, advancing } =
     heroState(props, tracking)
   const count = visible.length
@@ -113,6 +129,11 @@ export function HeroControls(props: HeroControlsProps) {
             locationY > control
           )
             return
+          // On macOS a press lands on a mark's own slot, and its place is told from there.
+          const slotPressed = pressed.current
+          pressed.current = undefined
+          if (slotPressed !== undefined)
+            return choose(visible.indexOf(slotPressed) + 1)
           const x = direction === "rtl" ? width - locationX : locationX
           const slot = (width - extra) / count
           const before = (page - 1) * slot
@@ -127,6 +148,15 @@ export function HeroControls(props: HeroControlsProps) {
             rtl={direction === "rtl"}
             diameter={diameter}
             extra={extra}
+            hovered={index === hovered}
+            onPressSlot={() => {
+              pressed.current = index
+            }}
+            onHover={(over) =>
+              setHovered((current) =>
+                over ? index : current === index ? undefined : current
+              )
+            }
           >
             {index === active && (
               <ProgressFill
@@ -194,31 +224,72 @@ type MarkSize = { diameter: number; extra: number }
 
 function HeroMark({
   active,
+  hovered,
+  onHover,
+  onPressSlot,
   rtl,
   diameter,
   extra,
   children,
-}: MarkSize & { active: boolean; rtl: boolean; children: React.ReactNode }) {
+}: MarkSize & {
+  active: boolean
+  hovered: boolean
+  onHover: (over: boolean) => void
+  onPressSlot: () => void
+  rtl: boolean
+  children: React.ReactNode
+}) {
   const palette = usePalette()
+  const lit = useMotionValue(
+    Number(hovered && !active),
+    motion.snap,
+    Easing.linear,
+    false
+  )
   const amount = useMotionValue(Number(active), motion.ui, motion.ease, false)
+  // The mark is far smaller than its share of the row, which is what the pointer is over.
+  const reach = {
+    onMouseEnter: () => onHover(true),
+    onMouseLeave: () => onHover(false),
+    onTouchStart: onPressSlot,
+  }
   return (
-    <Animated.View
+    <View
       accessible={false}
-      pointerEvents="none"
-      style={{
-        width: amount.interpolate({
-          inputRange: [0, 1],
-          outputRange: [diameter, diameter + extra],
-        }),
-        height: diameter,
-        borderRadius: diameter / 2,
-        backgroundColor: palette["muted-foreground"],
-        overflow: "hidden",
-        transform: [{ scaleX: rtl ? -1 : 1 }],
-      }}
+      // On macOS the slot takes the pointer: React Native hovers only a view the pointer can reach.
+      pointerEvents={Platform.OS === "macos" ? "box-none" : "none"}
     >
-      {children}
-    </Animated.View>
+      {Platform.OS === "macos" && (
+        <View {...reach} style={{ position: "absolute", ...slotAround }} />
+      )}
+      <Animated.View
+        pointerEvents="none"
+        style={{
+          width: amount.interpolate({
+            inputRange: [0, 1],
+            outputRange: [diameter, diameter + extra],
+          }),
+          height: diameter,
+          borderRadius: diameter / 2,
+          backgroundColor: palette["muted-foreground"],
+          overflow: "hidden",
+          transform: [{ scaleX: rtl ? -1 : 1 }],
+        }}
+      >
+        <Animated.View
+          style={{
+            position: "absolute",
+            top: 0,
+            right: 0,
+            bottom: 0,
+            left: 0,
+            backgroundColor: palette.foreground,
+            opacity: lit,
+          }}
+        />
+        {children}
+      </Animated.View>
+    </View>
   )
 }
 

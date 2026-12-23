@@ -156,6 +156,7 @@ export function ToggleGroupItem({
       variant={group.variant}
       pressed={checked}
       joined={joined}
+      pressFeedback={!joined}
       ref={(node) => {
         if (node) group.views.set(value, node)
         else group.views.delete(value)

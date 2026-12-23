@@ -884,25 +884,23 @@ test("a popup trigger answers while closed and keeps still while open", async ()
   })
 })
 
-test("a split moves whole, holds still while open and draws a filled seam once", async () => {
+test("a split's halves answer one at a time from the seam, which is drawn once", async () => {
   await withFixture(Hero, async (page, hydrate) => {
     await hydrate()
     const play = page.getByRole("button", { name: "Play", exact: true })
     const options = page.getByRole("button", { name: "Playback options" })
     const split = page.locator("[data-slot=split-button]")
+    // Each half's scale, once nothing moves. The outer edges may move; the seam and the outer box do not.
     const settled = () =>
       split.evaluate(async (node) => {
-        await Promise.all(node.getAnimations().map((a) => a.finished))
-        const [main, caret] = Array.from(
-          node.querySelectorAll("button"),
-          (el) => el.getBoundingClientRect()
+        const halves = Array.from(node.children)
+        await Promise.all(
+          halves.flatMap((half) => half.getAnimations().map((a) => a.finished))
         )
-        assertJoined(main.right, caret.left)
-        return getComputedStyle(node).scale
-        function assertJoined(end: number, start: number) {
-          if (Math.abs(end - start) > 0.01)
-            throw new Error(`The halves are ${start - end}px apart`)
-        }
+        const [main, caret] = halves.map((half) => half.getBoundingClientRect())
+        if (Math.abs(main!.right - caret!.left) > 0.01)
+          throw new Error(`The halves are ${caret!.left - main!.right}px apart`)
+        return halves.map((half) => getComputedStyle(half).scale)
       })
     const image = (await split.screenshot()).toString("base64")
     const seam = (await play.boundingBox())!.width
@@ -932,36 +930,38 @@ test("a split moves whole, holds still while open and draws a filled seam once",
     assert.notEqual(line, plate)
     assert.deepEqual([top, bottom], [line, line])
 
-    assert.equal(await settled(), "none")
-    for (const half of [play, options]) {
-      await half.hover()
-      assert.equal(await settled(), "1.02")
-    }
+    const still = ["none", "none"]
+    assert.deepEqual(await settled(), still)
+    await options.hover()
+    assert.deepEqual(await settled(), ["none", "1.02"])
     await play.hover()
+    assert.deepEqual(await settled(), ["1.02", "none"])
     await page.mouse.down()
-    assert.equal(await settled(), "1.02")
+    assert.deepEqual(await settled(), ["0.98", "none"])
+    await page.mouse.move(0, 0)
     await page.mouse.up()
+    assert.deepEqual(await settled(), still)
     await options.click()
     await page.locator("[data-vega-motion=popup]").waitFor()
-    assert.equal(await settled(), "none")
+    assert.deepEqual(await settled(), still)
     await page.keyboard.press("Escape")
     await page.locator("[data-vega-motion=popup]").waitFor({ state: "hidden" })
     await play.focus()
     await play.hover()
-    assert.equal(await settled(), "none")
+    assert.deepEqual(await settled(), still)
     await play.evaluate((node: HTMLButtonElement) => {
       node.blur()
       node.disabled = true
     })
-    assert.equal(await settled(), "none")
+    assert.deepEqual(await settled(), still)
     await play.evaluate((node: HTMLButtonElement) => {
       node.disabled = false
     })
     await page.mouse.move(0, 0)
     await play.hover()
-    assert.equal(await settled(), "1.02")
+    assert.deepEqual(await settled(), ["1.02", "none"])
     await page.emulateMedia({ reducedMotion: "reduce" })
-    assert.equal(await settled(), "none")
+    assert.deepEqual(await settled(), still)
   })
 })
 

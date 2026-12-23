@@ -252,7 +252,7 @@ function ButtonFace({
   const tint = useMotionValue(
     disabled
       ? 0
-      : pressed && variant === "secondary"
+      : (pressed || active) && variant === "secondary"
         ? 2
         : Number(pressed || interactive),
     motion.snap
@@ -266,7 +266,13 @@ function ButtonFace({
       variant !== "link",
     props.accessibilityState
   )
-  useSplitHalf(hovered && !disabled, pending, props.accessibilityState)
+  useSplitHalf({
+    focused,
+    hovered: hovered && !disabled,
+    pressed: pressed && !disabled,
+    pending,
+    state: props.accessibilityState,
+  })
   const destructive = variant === "destructive"
   const focusColor = destructive ? palette.destructive + "66" : palette.ring
   const target = controlHeight(dimensions.height)
@@ -371,9 +377,15 @@ function ButtonFace({
         fill && (fill === "row" ? styles.fillRow : styles.fillColumn),
         style,
         pending && {
-          backgroundColor: palette.muted,
+          backgroundColor: palette.foreground + "26",
           borderColor: "transparent",
           opacity: 1,
+          // Translucent halves meet instead of overlapping, in the same box as the button they stand for.
+          ...(trailing && {
+            marginStart: 0,
+            borderStartWidth: 0,
+            ...(iconOnly && { minWidth: target - 1 }),
+          }),
         },
         destructive && focused && !disabled && Platform.OS === "macos"
           ? invalidOutline(palette)

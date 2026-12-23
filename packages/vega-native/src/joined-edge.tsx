@@ -1,5 +1,8 @@
 import React, { createContext, useContext, useId, useLayoutEffect } from "react"
-import type { AccessibilityState, ViewStyle } from "react-native"
+import { Animated, type AccessibilityState, type ViewStyle } from "react-native"
+
+import { useDirection } from "./direction"
+import { usePressScale } from "./motion"
 
 /** What each joined item last reported about itself, while it is mounted. */
 function useReports<T>() {
@@ -60,42 +63,86 @@ export function useJoinedStroke(
       }
 }
 
-type Half = "over" | "held"
-const SplitHalves = createContext<
-  ((key: string, half: Half | undefined) => void) | null
+/** What a half's button is doing, the earlier outranking the later. */
+const halfStates = ["held", "pressed", "over", "focused"] as const
+type HalfState = (typeof halfStates)[number]
+const SplitHalfContext = createContext<
+  ((key: string, state: HalfState | undefined) => void) | null
 >(null)
 
 /**
- * Lets a half say what it means for its split button: the pointer is over it and it answers, or an open menu or work
- * in progress holds the whole still.
+ * Tells the half of a split button around this one what it is doing, so the half moves with everything it holds. An open menu
+ * or work in progress holds it still.
  */
-export function useSplitHalf(
-  hovered: boolean,
-  pending: boolean,
+export function useSplitHalf({
+  focused,
+  hovered,
+  pressed,
+  pending,
+  state,
+}: {
+  focused: boolean
+  hovered: boolean
+  pressed: boolean
+  pending: boolean
   state: AccessibilityState | undefined
-) {
-  const report = useContext(SplitHalves)
+}) {
+  const report = useContext(SplitHalfContext)
   const key = useId()
   const half =
     pending || state?.expanded || state?.busy
       ? "held"
-      : hovered
-        ? "over"
-        : undefined
+      : pressed
+        ? "pressed"
+        : hovered
+          ? "over"
+          : undefined
   useLayoutEffect(() => {
     if (!report || !half) return
     report(key, half)
     return () => report(key, undefined)
   }, [report, key, half])
+  useLayoutEffect(() => {
+    if (!report || !focused) return
+    report(key + "-focus", "focused")
+    return () => report(key + "-focus", undefined)
+  }, [report, key, focused])
 }
 
-/** The halves of a split button, and whether the whole grows. */
-export function useSplitHalves() {
-  const [reports, report] = useReports<Half>()
-  const halves = Object.values(reports)
-  return {
-    Provider: SplitHalves.Provider,
-    report,
-    grown: halves.includes("over") && !halves.includes("held"),
-  }
+/** One half of a split button: it grows and compresses from the seam, which stays where it is. */
+export function SplitHalf({
+  children,
+  edge,
+  still,
+}: {
+  children: React.ReactNode
+  /** The half's side of the split; its other side is the seam. */
+  edge: "start" | "end"
+  still: boolean
+}) {
+  const [reports, report] = useReports<HalfState>()
+  const states = Object.values(reports)
+  const state = halfStates.find((name) => states.includes(name))
+  const scale = usePressScale(
+    !still && state === "pressed",
+    !still && state === "over"
+  )
+  const seamOnRight = (edge === "start") === (useDirection() === "ltr")
+  return (
+    <SplitHalfContext.Provider value={report}>
+      <Animated.View
+        style={{
+          flexDirection: "row",
+          alignItems: "stretch",
+          flexShrink: edge === "start" ? 1 : 0,
+          transformOrigin: seamOnRight ? "right" : "left",
+          transform: [{ scale }],
+          // A focus ring lies over the other half. The menu's half otherwise stays on top: it draws the seam.
+          zIndex: states.includes("focused") ? 1 : 0,
+        }}
+      >
+        {children}
+      </Animated.View>
+    </SplitHalfContext.Provider>
+  )
 }

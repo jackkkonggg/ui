@@ -237,63 +237,74 @@ describe("a split button", () => {
       </Button>
     </SplitButton>
   )
-  const group = () => view("play").parent
+  const half = (name: string) => view(name).parent
+  const moved = () => ["play", "more"].map((name) => scaleOf(half(name)))
   const leave = (name: string) => act(() => view(name).onHoverOut({}))
-  const halves = () => [scale("play"), scale("more")]
 
-  it("grows whole under the pointer, and neither a press nor a half changes that", async () => {
+  it("moves only the half under the pointer, from the seam, on hover and on press", async () => {
     await render(split())
-    for (const half of ["play", "more"]) {
-      hover(half)
-      press(half)
-      expect(scaleOf(group())).toBe(1.02)
-      expect(halves()).toEqual([1, 1])
-      release(half)
-      leave(half)
-      expect(scaleOf(group())).toBe(1)
+    for (const [name, over, down] of [
+      ["play", [1.02, 1], [0.98, 1]],
+      ["more", [1, 1.02], [1, 0.98]],
+    ] as const) {
+      hover(name)
+      expect(moved()).toEqual(over)
+      press(name)
+      expect(moved()).toEqual(down)
+      expect(scale(name)).toBe(1)
+      release(name)
+      expect(moved()).toEqual(over)
+      leave(name)
+      expect(moved()).toEqual([1, 1])
     }
+    expect(flat(half("play").style).transformOrigin).toBe("right")
+    expect(flat(half("more").style).transformOrigin).toBe("left")
   })
 
-  it("holds still while its menu is open and grows again under the pointer when it closes", async () => {
+  it("holds the menu's half still while it is open, and lets it grow again under the pointer when it closes", async () => {
     await render(split({}, { accessibilityState: { expanded: false } }))
     hover("more")
-    expect(scaleOf(group())).toBe(1.02)
+    expect(moved()).toEqual([1, 1.02])
     await render(split({}, { accessibilityState: { expanded: true } }))
-    expect(scaleOf(group())).toBe(1)
+    expect(moved()).toEqual([1, 1])
     await render(split({}, { accessibilityState: { expanded: false } }))
-    expect(scaleOf(group())).toBe(1.02)
+    expect(moved()).toEqual([1, 1.02])
   })
 
   it.each([
-    ["the action is pending", { pending: true }, {}, [1, 1]],
-    ["the action is busy", { accessibilityState: { busy: true } }, {}, [1, 1]],
-    [
-      "both halves are disabled",
-      { disabled: true },
-      { disabled: true },
-      [1, 1],
-    ],
-    ["only the action is disabled", { disabled: true }, {}, [1, 1.02]],
-    ["only the menu is disabled", {}, { disabled: true }, [1.02, 1]],
+    ["pending", { pending: true }],
+    ["busy", { accessibilityState: { busy: true } }],
+    ["disabled", { disabled: true }],
   ] as const)(
-    "grows only over a half that answers when %s",
-    async (_name, primary, trigger, expected) => {
-      await render(split(primary, trigger))
-      for (const [index, half] of ["play", "more"].entries()) {
-        hover(half)
-        expect(scaleOf(group())).toBe(expected[index])
-        leave(half)
-      }
+    "keeps a %s half still and lets the other answer",
+    async (_name, primary) => {
+      await render(split(primary))
+      hover("play")
+      expect(moved()).toEqual([1, 1])
+      leave("play")
+      hover("more")
+      expect(moved()).toEqual([1, 1.02])
     }
   )
 
-  it("does not grow under Reduce Motion or from keyboard focus", async () => {
+  it("waits as one light placeholder, its halves side by side in the button's own width", async () => {
+    await render(split({ pending: true }, { pending: true, size: "icon-lg" }))
+    const [play, more] = ["play", "more"].map((name) => flat(view(name).style))
+    expect(more.backgroundColor).toBe(play.backgroundColor)
+    expect(more.backgroundColor).toMatch(/26$/)
+    expect([more.marginStart, more.minWidth]).toEqual([0, 47])
+  })
+
+  it("does not move under Reduce Motion or from keyboard focus", async () => {
     await render(split())
+    expect(flat(half("play").style).zIndex).toBe(0)
     act(() => view("play").onFocus({}))
-    expect(scaleOf(group())).toBe(1)
+    expect(moved()).toEqual([1, 1])
+    // Its ring is drawn over the other half.
+    expect(flat(half("play").style).zIndex).toBe(1)
     hover("play")
     act(() => native.reduce(true))
-    expect(scaleOf(group())).toBe(1)
+    expect(moved()).toEqual([1, 1])
   })
 
   it("stays with the rest of a larger group", async () => {
@@ -304,15 +315,16 @@ describe("a split button", () => {
       </ButtonGroup>
     )
     hover("play")
+    press("play")
     hover("last")
-    expect(scaleOf(group())).toBe(1)
+    expect(moved()).toEqual([1, 1])
     expect(scale("last")).toBe(1)
   })
 
   it("leaves the movement to its action when there is no trigger", async () => {
     await render(split({}, null))
     hover("play")
-    expect(scaleOf(group())).toBe(1)
+    expect(scaleOf(half("play"))).toBe(1)
     expect(scale("play")).toBe(1.02)
   })
 })

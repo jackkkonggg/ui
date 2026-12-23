@@ -23,7 +23,7 @@ import {
   usePressFeedback,
   usePressScale,
 } from "./motion"
-import { recordPress } from "./motion-input"
+import { keyboardInput, recordPress } from "./motion-input"
 import { useControlRadii } from "./radius"
 
 type ActionProps = Omit<PressableProps, "children" | "style"> & {
@@ -39,6 +39,10 @@ type ActionProps = Omit<PressableProps, "children" | "style"> & {
   onFocusVisibleChange?: (visible: boolean) => void
   framed?: boolean
   restingBackgroundColor?: string
+  /** The fill while hovered, pressed or active. */
+  hotBackgroundColor?: string
+  /** A framed action's border while hovered, pressed or active; it stays as it was without one. */
+  hotBorderColor?: string
   style?: ViewStyle
 }
 export function Action({
@@ -49,6 +53,8 @@ export function Action({
   pressFeedback = false,
   highlightDuration = motion.snap,
   restingBackgroundColor = "transparent",
+  hotBackgroundColor,
+  hotBorderColor,
   style,
   onFocus,
   onBlur,
@@ -62,7 +68,6 @@ export function Action({
   const palette = usePalette()
   const radii = useControlRadii()
   const [focus, setFocus] = useState(false)
-  const pointerFocus = useRef(false)
   function showFocus(visible: boolean) {
     setFocus(visible)
     onFocusVisibleChange?.(visible)
@@ -98,10 +103,9 @@ export function Action({
         disabled
           ? undefined
           : (event) => {
-              const keyboard = recordPress(event)
+              recordPress(event)
               if (focusOnPress && pressFocuses) {
-                pointerFocus.current = !keyboard
-                showFocus(!pointerFocus.current)
+                showFocus(keyboardInput())
                 focusControl(own.current)
               }
               onPress?.(event)
@@ -109,11 +113,11 @@ export function Action({
       }
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       onFocus={(e) => {
-        showFocus(!pointerFocus.current)
+        // As `:focus-visible`: a click that lands focus here, at once or a frame later, draws no ring.
+        showFocus(!pressFocuses || keyboardInput())
         onFocus?.(e)
       }}
       onBlur={(e) => {
-        pointerFocus.current = false
         showFocus(false)
         onBlur?.(e)
       }}
@@ -125,11 +129,20 @@ export function Action({
         {
           backgroundColor: tint.interpolate({
             inputRange: [0, 1],
-            outputRange: [restingBackgroundColor, palette.accent],
+            outputRange: [
+              restingBackgroundColor,
+              hotBackgroundColor ?? palette.accent,
+            ],
           }),
-          borderColor: focusTint.interpolate({
+          borderColor: (hotBorderColor && !focus
+            ? tint
+            : focusTint
+          ).interpolate({
             inputRange: [0, 1],
-            outputRange: [framed ? palette.input : "transparent", palette.ring],
+            outputRange: [
+              framed ? palette.input : "transparent",
+              (!focus && hotBorderColor) || palette.ring,
+            ],
           }),
           ...(pressFeedback ? { transform: [{ scale }] } : {}),
           opacity: disabled ? 0.5 : 1,

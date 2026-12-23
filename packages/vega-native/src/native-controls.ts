@@ -42,4 +42,10 @@ export { RailPager, railPagingProps } from "./rail"
 export { Pending, Reveal, TextLineSkeleton } from "./reveal"
 
 export { DisclosurePanel } from "./motion-parts"
-export { motion, popupMotion, useMotionPreference, useMotionValue } from "./motion"
+export {
+  motion,
+  popupMotion,
+  useMotionPreference,
+  useMotionValue,
+} from "./motion"
+export { keyboardInput } from "./motion-input"

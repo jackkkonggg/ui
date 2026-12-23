@@ -4,7 +4,7 @@ import type { ToggleSize, ToggleVariant } from "@jackkkonggg/vega-ui/toggle"
 import { Action } from "./action"
 import { AnimatedContent } from "./animated-size"
 import { controlHeight, controlSizes } from "./controls"
-import { Text, textRuns } from "./foundations"
+import { Text, textRuns, usePalette } from "./foundations"
 import { useControlRadii } from "./radius"
 
 /** A toggle, alone or in a group. Joined items sit closer to their edges. */
@@ -25,11 +25,13 @@ export function ToggleFace({
   numberOfLines?: number
 }) {
   const radii = useControlRadii()
+  const palette = usePalette()
   const { height, padding, font, gap } = controlSizes[size]
   return (
     <Action
       {...props}
       active={pressed}
+      hotBackgroundColor={palette.muted}
       accessibilityState={{ selected: pressed }}
       framed={variant === "outline"}
       focusOnPress
