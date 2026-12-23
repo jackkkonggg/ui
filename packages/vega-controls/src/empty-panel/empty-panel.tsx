@@ -23,6 +23,7 @@ export function EmptyPanel({
   actions,
   footer,
   size = "page",
+  underHeading = false,
   role,
   testId = "empty-panel",
 }: {
@@ -34,6 +35,8 @@ export function EmptyPanel({
   /** Small print under the actions: an error's reference. */
   footer?: ReactNode
   size?: EmptyPanelSize
+  /** It stands under a section's heading, so its own title is a size smaller. */
+  underHeading?: boolean
   role?: "status" | "alert"
   testId?: string
 }) {
@@ -61,6 +64,7 @@ export function EmptyPanel({
         styles.box,
         styles.column,
         phone ? styles.phone : [styles.edge, styles[size]],
+        underHeading && !phone && styles.close,
       ]}
     >
       {!phone && <Mark />}
@@ -68,7 +72,11 @@ export function EmptyPanel({
         <html.h2
           id={titleId}
           tabIndex={titleId === undefined ? undefined : -1}
-          style={[roles.heading, breaks.balance, styles.title]}
+          style={[
+            underHeading ? roles.bodyStrong : roles.heading,
+            breaks.balance,
+            styles.title,
+          ]}
         >
           {title}
         </html.h2>
@@ -115,6 +123,8 @@ const styles = css.create({
     paddingInline: sizes.emptyPanelPanelPaddingX,
     paddingBlock: sizes.emptyPanelPanelPaddingY,
   },
+  /** Beside a smaller title the page's own gap looks loose. */
+  close: { gap: sizes.emptyPanelPanelGap },
   phone: {
     gap: sizes.emptyPanelPhoneGap,
     paddingInline: sizes.emptyPanelPhonePaddingX,
