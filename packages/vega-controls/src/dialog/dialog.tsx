@@ -42,6 +42,7 @@ export function Dialog({
 }: DialogProps) {
   const [open, setOpen] = useOpenState(openState)
   const footer = useRef<HTMLDivElement>(null)
+  const panel = useRef<HTMLDivElement>(null)
   return (
     <DialogRoot
       open={open}
@@ -68,11 +69,13 @@ export function Dialog({
       <DialogContent
         data-slot="dialog-content"
         data-vega-motion="dialog-face"
-        initialFocus={
+        // Without a footer the panel has the keyboard: its first field would open ringed, as if chosen.
+        initialFocus={() =>
           actions?.length
-            ? () => footer.current?.querySelectorAll("button")[initialAction]
-            : undefined
+            ? footer.current?.querySelectorAll("button")[initialAction]
+            : panel.current
         }
+        ref={panel}
         className={() =>
           classesOf([
             placement.panel,
