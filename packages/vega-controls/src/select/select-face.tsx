@@ -71,19 +71,13 @@ export function TriggerContents({
   const detail = options.find((option) => option.value === value)?.triggerDetail
   const content = (
     <>
-      <html.span
-        style={[
-          compact ? roles.labelStrong : [roles.bodyStrong, trigger.large],
-          trigger.label,
-          oneLine,
-        ]}
-      >
+      <html.span style={[roles.label, trigger.label, oneLine]}>
         {selectedLabel(options, value, label)}
       </html.span>
       {Boolean(detail) && (
         <html.span
           style={[
-            roles.labelStrong,
+            roles.label,
             trigger.detail,
             oneLine,
             compact && trigger.roomyOnly,
@@ -230,10 +224,6 @@ const CAPTION_POINTS = Number.parseFloat(text.captionSize)
 
 const trigger = css.create({
   label: { minWidth: 0, flexShrink: 1, color: colors.foreground },
-  large: {
-    fontSize: sizes.selectLargeFontSize,
-    lineHeight: sizes.selectLargeLineHeight,
-  },
   detail: {
     flexShrink: 0,
     marginInlineStart: "auto",
