@@ -228,14 +228,19 @@
   outline: 2px solid currentColor;
   outline-offset: -2px;
 }
+/* A narrow row draws the steps closer together, so a finger still scrubs them; past that the strip scrolls. */
 .vega-hero-step {
-  flex: 0 0 var(--hero-slot);
+  flex: 0 1 var(--hero-slot);
+  min-width: calc(var(--hero-dot) + 2px);
 }
 .vega-hero-step[aria-current] {
   flex-basis: calc(var(--hero-slot) + var(--hero-extra));
 }
 .vega-hero-mark {
-  width: calc(100% - var(--hero-slot) + var(--hero-dot));
+  width: max(
+    var(--hero-dot),
+    calc(100% - var(--hero-slot) + var(--hero-dot))
+  );
   height: var(--hero-dot);
   overflow: hidden;
   border-radius: 999px;
