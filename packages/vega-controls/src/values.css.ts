@@ -264,7 +264,7 @@ export const sizes = css.defineConsts({
   selectFactsOpacity: "0.65",
   selectSheetPaddingX: "20px",
   tabsHeight: "32px",
-  tabsPanelHeight: "46px",
+  tabsPanelHeight: "44px",
   tabsTouchHeight: "48px",
   tabsLineHeight: "2px",
   tabsTop: "14px",

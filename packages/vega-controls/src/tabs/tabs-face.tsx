@@ -73,7 +73,8 @@ export function TabFace({
         roles.label,
         tab.root,
         line ? tab.onLine : tab.onPlate,
-        line && (touch || look === "panel") && tab.lowered,
+        look === "panel" && tab.inPanel,
+        line && touch && tab.lowered,
         look === "rail" && tab.inRail,
         touch &&
           !line &&
@@ -269,7 +270,15 @@ const tab = css.create({
     paddingInlineStart: sizes.tabsPaddingX,
     paddingInlineEnd: sizes.tabsPaddingX,
   },
-  lowered: { paddingTop: sizes.tabsTop },
+  lowered: { paddingTop: sizes.tabsTop, alignItems: "center" },
+  /** Its names hang from the panel's edge, as far down as the panel's content stands in from its sides. */
+  inPanel: {
+    paddingTop: {
+      default: sizes.tabsPanelInset,
+      [media.coarse]: sizes.tabsTop,
+    },
+    alignItems: { default: "flex-start", [media.coarse]: "center" },
+  },
   onPlate: {
     minHeight: {
       default: sizes.tabsPlateTabHeight,

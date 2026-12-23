@@ -2,6 +2,9 @@
  * The controls' own values, each defined here once: sizes, opacities, timings and colours. Lengths are logical pixels
  * and durations seconds. A tint is a theme colour (`{color.*}`) at an alpha, or mixed over another in OKLab.
  */
+/** A panel of the player keeps this much between its edge and what it holds. */
+const panelInset = 16
+
 export const controls = {
   recipes: {
     button: {
@@ -176,10 +179,11 @@ export const controls = {
     tabs: {
       /** Underlined names over a rule. */
       height: 32,
-      panelHeight: 46,
+      /** In a panel: its inset over the 20 tall names, and 8 under them. */
+      panelHeight: panelInset + 28,
       touchHeight: 48,
       lineHeight: 2,
-      /** Over the names in a panel and under a finger; along a page the bar fits its names. */
+      /** Over the names under a finger; along a page the bar fits its names. */
       top: 14,
       /** Under a name, where its line runs. */
       foot: 4,
@@ -188,8 +192,8 @@ export const controls = {
       /** On a phone, and in a panel, which has no more room than one. */
       phoneGap: 16,
       narrowGap: 8,
-      /** A panel's bar starts where the panel's content does. */
-      panelInset: 16,
+      /** A panel's bar starts where the panel's content does, and its names as far from the panel's top. */
+      panelInset,
       /** The ring stands round the name, this far from it, and the scroller leaves it the room. */
       ringX: 6,
       ringY: 2,

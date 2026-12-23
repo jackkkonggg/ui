@@ -188,7 +188,7 @@ export const select = {
 
 export const tabs = {
   height: 32,
-  panelHeight: 46,
+  panelHeight: 44,
   touchHeight: 48,
   lineHeight: 2,
   top: 14,
