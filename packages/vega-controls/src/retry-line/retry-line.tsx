@@ -37,7 +37,7 @@ export function RetryLine({
       style={[styles.line, boxed && styles.boxed]}
     >
       <html.div style={styles.words}>
-        <html.p style={[roles.bodySm, breaks.pretty, styles.message]}>
+        <html.p style={[roles.note, breaks.pretty, styles.message]}>
           {message}
         </html.p>
       </html.div>

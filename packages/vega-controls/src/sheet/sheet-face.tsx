@@ -63,7 +63,7 @@ export function SheetTitleFace({
   children: ReactNode
 }) {
   return (
-    <html.span style={[roles.bodyStrong, phone && styles.phoneTitle]}>
+    <html.span style={[roles.itemTitle, phone && styles.phoneTitle]}>
       {children}
     </html.span>
   )
@@ -71,7 +71,7 @@ export function SheetTitleFace({
 
 export function SheetDescriptionFace({ children }: { children: ReactNode }) {
   return (
-    <html.span style={[roles.bodySm, styles.description]}>{children}</html.span>
+    <html.span style={[roles.note, styles.description]}>{children}</html.span>
   )
 }
 

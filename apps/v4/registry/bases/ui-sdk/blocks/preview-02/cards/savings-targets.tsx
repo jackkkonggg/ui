@@ -60,7 +60,7 @@ export function SavingsTargets() {
             <Item variant="muted">
               <ItemContent className="gap-3">
                 <ItemDescription
-                  data-vega-type="tag"
+                  data-vega-type="stamp"
                   className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground"
                 >
                   Retirement
@@ -82,7 +82,7 @@ export function SavingsTargets() {
             <Item variant="muted">
               <ItemContent className="gap-3">
                 <ItemDescription
-                  data-vega-type="tag"
+                  data-vega-type="stamp"
                   className="cn-font-heading text-xs font-medium tracking-wider text-muted-foreground"
                 >
                   Real Estate

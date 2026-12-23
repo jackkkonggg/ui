@@ -37,7 +37,7 @@ export function RollerShades() {
         </div>
         <div className="flex items-center gap-3">
           <span
-            data-vega-type="tag"
+            data-vega-type="stamp"
             className="text-xs font-medium tracking-wider text-muted-foreground"
           >
             Open
@@ -52,7 +52,7 @@ export function RollerShades() {
             className="flex-1"
           />
           <span
-            data-vega-type="tag"
+            data-vega-type="stamp"
             className="text-xs font-medium tracking-wider text-muted-foreground"
           >
             Close

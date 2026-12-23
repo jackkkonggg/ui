@@ -131,7 +131,7 @@ export function MenuStaticEntry({
       return (
         <html.div style={styles.heading}>
           {glyphs && <html.div style={styles.gutter} />}
-          <html.span style={[roles.bodySm, breaks.pretty, styles.muted]}>
+          <html.span style={[roles.note, breaks.pretty, styles.muted]}>
             {entry.label}
           </html.span>
         </html.div>
@@ -143,7 +143,7 @@ export function MenuStaticEntry({
           <html.span style={[roles.caption, styles.muted]}>
             {`${entry.label} `}
           </html.span>
-          <html.span style={[roles.metadata, styles.muted]}>
+          <html.span style={[roles.data, styles.muted]}>
             {entry.value}
           </html.span>
         </html.div>

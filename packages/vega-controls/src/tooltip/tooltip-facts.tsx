@@ -14,7 +14,7 @@ export function TooltipFacts({ items }: { items: readonly string[] }) {
       items={items.map((item, index) => (
         <html.span
           key={item}
-          style={[index === 0 ? roles.labelStrong : roles.bodySm, styles.fact]}
+          style={[index === 0 ? roles.label : roles.note, styles.fact]}
         >
           {item}
         </html.span>

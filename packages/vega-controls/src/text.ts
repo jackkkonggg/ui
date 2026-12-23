@@ -4,12 +4,12 @@ import { media, sizes, text } from "./values.css"
 
 /** Web: the type roles the controls use, in the faces the host page loads. */
 export const roles = css.create({
-  bodySm: {
+  note: {
     fontFamily: text.sans,
-    fontWeight: text.bodySmWeight,
-    fontSize: text.bodySmSize,
-    lineHeight: text.bodySmLineHeight,
-    letterSpacing: text.bodySmTracking,
+    fontWeight: text.noteWeight,
+    fontSize: text.noteSize,
+    lineHeight: text.noteLineHeight,
+    letterSpacing: text.noteTracking,
   },
   body: {
     fontFamily: text.sans,
@@ -18,12 +18,19 @@ export const roles = css.create({
     lineHeight: text.bodyLineHeight,
     letterSpacing: text.bodyTracking,
   },
-  bodyStrong: {
+  title: {
     fontFamily: text.sans,
-    fontWeight: text.bodyStrongWeight,
-    fontSize: text.bodyStrongSize,
-    lineHeight: text.bodyStrongLineHeight,
-    letterSpacing: text.bodyStrongTracking,
+    fontWeight: text.titleWeight,
+    fontSize: text.titleSize,
+    lineHeight: text.titleLineHeight,
+    letterSpacing: text.titleTracking,
+  },
+  itemTitle: {
+    fontFamily: text.sans,
+    fontWeight: text.itemTitleWeight,
+    fontSize: text.itemTitleSize,
+    lineHeight: text.itemTitleLineHeight,
+    letterSpacing: text.itemTitleTracking,
   },
   caption: {
     fontFamily: text.sans,
@@ -39,27 +46,22 @@ export const roles = css.create({
     lineHeight: text.labelLineHeight,
     letterSpacing: text.labelTracking,
   },
-  eyebrowSm: {
-    fontFamily: text.sans,
-    fontWeight: text.eyebrowSmWeight,
-    fontSize: text.eyebrowSmSize,
-    lineHeight: text.eyebrowSmLineHeight,
-    letterSpacing: text.eyebrowSmTracking,
-  },
-  labelStrong: {
-    fontFamily: text.sans,
-    fontWeight: text.labelStrongWeight,
-    fontSize: text.labelStrongSize,
-    lineHeight: text.labelStrongLineHeight,
-    letterSpacing: text.labelStrongTracking,
-  },
-  metadata: {
+  data: {
     fontFamily: text.mono,
-    fontWeight: text.metadataWeight,
-    fontSize: text.metadataSize,
-    lineHeight: text.metadataLineHeight,
-    letterSpacing: text.metadataTracking,
+    fontWeight: text.dataWeight,
+    fontSize: text.dataSize,
+    lineHeight: text.dataLineHeight,
+    letterSpacing: text.dataTracking,
     fontVariant: "tabular-nums",
+  },
+  stamp: {
+    fontFamily: text.mono,
+    fontWeight: text.stampWeight,
+    fontSize: text.stampSize,
+    lineHeight: text.stampLineHeight,
+    letterSpacing: text.stampTracking,
+    fontVariant: "tabular-nums",
+    textTransform: "uppercase",
   },
   heading: {
     fontFamily: text.sans,
@@ -74,18 +76,10 @@ export const roles = css.create({
       [media.smUp]: text.headingSmUpTracking,
     },
   },
-  tag: {
-    fontFamily: text.mono,
-    fontWeight: text.tagWeight,
-    fontSize: text.tagSize,
-    lineHeight: text.tagLineHeight,
-    letterSpacing: text.tagTracking,
-    textTransform: "uppercase",
-  },
 })
 
-/** `metadata` in a line taller than its letters, which a browser centres by itself. */
-export const looseMetadata = undefined
+/** `data` in a line taller than its letters, which a browser centres by itself. */
+export const looseData = undefined
 
 /** A tag's letters in a line no taller than they are, where they are centred in it. */
 export const tightTag = css.create({

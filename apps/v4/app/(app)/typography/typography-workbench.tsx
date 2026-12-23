@@ -31,29 +31,19 @@ import {
 import { OpenTypeFeaturePicker } from "./opentype-feature-picker"
 
 const samples: Record<string, string> = {
-  display: "Beyond the ordinary",
   "page-title": "Your library",
-  "section-title": "Continue watching",
   "panel-title": "Up next for you",
   heading: "Recently played",
-  "body-lg": "There’s always another story to discover.",
+  title: "Going offline",
+  "item-title": "The night sky",
+  prose: "There’s always another story to discover.",
   body: "Your saved episodes are ready to watch offline.",
-  "body-strong": "Ready to play",
-  "body-sm": "Available on this device for 7 days.",
+  note: "Available on this device for 7 days.",
   label: "Play episode",
-  "label-strong": "Save to library",
   caption: "Last synced yesterday",
-  "card-title": "The night sky",
-  "card-meta": "Mystery",
-  numeral: "08",
-  "numeral-lg": "12",
-  eyebrow: "Episode groups",
-  "eyebrow-sm": "See all",
-  "label-caps": "Runtime",
-  tag: "New season",
-  metadata: "2h 46min",
-  reading: "Stereo",
-  stat: "81.2%",
+  data: "2h 46min",
+  stamp: "New season",
+  number: "08",
 }
 
 const asOption = (value: string, label: string) => ({ value, label })
@@ -190,7 +180,7 @@ export function TypographyWorkbench() {
       <section aria-labelledby="roles-heading">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
           <div>
-            <h2 id="roles-heading" data-vega-type="section-title">
+            <h2 id="roles-heading" data-vega-type="heading">
               Web type scale
             </h2>
             <p className="mt-1 text-sm text-muted-foreground">

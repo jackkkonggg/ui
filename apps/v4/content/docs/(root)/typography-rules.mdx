@@ -3,49 +3,55 @@ title: Typography rules
 description: Choose a Vega web type role for titles, controls, measurements, and stamps. See which words take capitals and when to preserve the case of a value.
 ---
 
-Use Onest for what a person would say, including titles, names, sentences, buttons, and field labels. Use IBM Plex Mono for what a system reports, including measurements, identifiers, formats, and short states. “English” is a name. “Stereo” reports an audio format.
+Use Onest for what a person would say, including titles, names, sentences, buttons, and field labels. Use IBM Plex Mono for what a system reports, including measurements, codes and file names. “English” is a name and “Stereo” a word, so both use Onest; “5.1” is a measurement.
 
 ## Choose a role
 
-| What you’re showing                                        | Web role                                                   | Example                 |
-| ---------------------------------------------------------- | ---------------------------------------------------------- | ----------------------- |
-| A hero, page, section, or panel title                      | `display`, `page-title`, `section-title`, or `panel-title` | Library                 |
-| A mid-page heading or a title on a card                    | `heading` or `card-title`                                  | Recently played         |
-| An introduction, description, hint, or compact card detail | `body`, `body-sm`, `caption`, or `card-meta`               | Your download is ready. |
-| A group, field, compact column label, or key               | `section-label`, `label`, `label-sm`, or `key`             | Runtime                 |
-| A measurement or code                                      | `metadata`                                                 | 2h 46min                |
-| A format or short state in a line                          | `reading`                                                  | Stereo                  |
-| A short stamp on artwork, a row, or a badge                | `tag`                                                      | On dark                 |
-| A headline figure or a prominent episode number            | `stat`, `numeral`, or `numeral-lg`                         | 04                      |
+| What you’re showing                                    | Web role      | Size/line and weight    | Example                 |
+| ------------------------------------------------------ | ------------- | ----------------------- | ----------------------- |
+| A page’s title                                         | `page-title`  | 36/45, 700 (phone 30)   | Library                 |
+| The player’s title or a headline figure                | `panel-title` | 26/32.5, 700 (phone 21) | Winter Is Coming        |
+| A section’s heading                                    | `heading`     | 22.4/28, 600 (phone 20) | Recently played         |
+| A dialog’s title                                       | `title`       | 18/24, 600              | Going offline           |
+| A card, a row, a group                                 | `item-title`  | 15.2/20.9, 600          | The night sky           |
+| A title’s overview                                     | `prose`       | 16.8/26.9, 400          | A story of two brothers |
+| An introduction or a longer explanation                | `body`        | 15.2/24, 400            | Your download is ready. |
+| Help, facts and their keys, a field’s text             | `note`        | 14/20, 400              | Runtime                 |
+| A tab, a menu, a chip, an option, a link to more       | `label`       | 14/20, 500              | See all                 |
+| A date, a footnote                                     | `caption`     | 12/18, 400              | Last synced yesterday   |
+| A measurement, a code or a file’s name, in mono        | `data`        | 13/16.25, 500           | 2h 46min                |
+| A mark on artwork or a badge, in mono                  | `stamp`       | 11/13.75, 500           | New season              |
+| An episode’s number, in mono                           | `number`      | 22/22, 500              | 04                      |
 
-Choose the heading role for its place in the hierarchy. Give a page one hero or page title and place counts, time windows, or status details beside or below it. Use a sentence-case label to introduce a group of fields. Emphasize body copy with a weight step at the same size, such as `body-strong` or `label-strong`.
+Text has four strengths: full, 65% for what is secondary, 45% for counts and what is unavailable, and 85% over artwork.
+
+Choose the heading role for its place in the hierarchy. Give a page one title and place counts, time windows, or status details beside or below it. Use a sentence-case label to introduce a group of fields. Emphasize a `body` line with `item-title` and a `note` with `label`, one step heavier at the same size.
 
 ## Capitals and measurements
 
-Write words in sentence case. The `reading` role draws inline words in capitals. The smaller `tag` role does the same for stamps. Keep the written case of digits and units in `metadata`, such as `1080p`, `12 ms`, and `S01E04`.
+Write words in sentence case. Only the `stamp` role draws words in capitals. Keep the written case of digits and units in `data`, such as `1080p`, `12 ms`, and `S01E04`.
 
 <div data-not-typeset className="flex flex-wrap items-baseline gap-x-6 gap-y-3 rounded-lg border bg-card px-4 py-3">
-  <span data-vega-type="tag">On dark</span>
-  <span data-vega-type="reading">Stereo</span>
-  <span data-vega-type="metadata">2h 46min</span>
+  <span data-vega-type="stamp">On dark</span>
+  <span data-vega-type="data">2h 46min</span>
 </div>
 
 Apply the role to its semantic element. A caption stamped on artwork uses the same markup as the logo specimens.
 
 ```tsx
-<figcaption data-vega-type="tag">On dark</figcaption>
+<figcaption data-vega-type="stamp">On dark</figcaption>
 ```
 
-- Use `reading` for file and host names, including names containing digits. Preserve the source string. For a truncated name, expose the full name in its `title`; a card heading can wrap anywhere. A source picker’s row title and a download confirmation path use Onest.
-- Keep a standalone value in mono. In a control labelled “Saved 4.2 GB”, align the Onest label and mono value on one baseline. Within a sentence such as “You need 2 GB more space”, the whole line uses Onest. Written dates also use Onest. A card can keep its air date and runtime together in `card-meta`.
+- Use `data` for file and host names, including names containing digits. Preserve the source string. For a truncated name, expose the full name in its `title`; a card heading can wrap anywhere. A source picker’s row title and a download confirmation path use Onest.
+- Keep a standalone value in mono. In a control labelled “Saved 4.2 GB”, align the Onest label and mono value on one baseline. Within a sentence such as “You need 2 GB more space”, the whole line uses Onest. Written dates also use Onest. A card can keep its air date and runtime together in `caption`.
 - Give a headline figure and its unit one role. For changing numbers in Onest, use tabular digits to hold their width steady. Keep the role’s default figures for static text.
-- Use Onest for a status expressed as a sentence. “Waiting for a free slot” takes `caption`; the short inline state “Ready” takes `reading`.
+- Use Onest for a status expressed as a sentence. “Waiting for a free slot” takes `caption`; the short inline state “Ready” takes `note`.
 
 ## Mixed labels and changing controls
 
-- Keep action labels and selected names in Onest. “Download season”, “Season 1” and “Recommended” remain labels even when they contain a number. A separate episode count or duration uses `metadata`.
+- Keep action labels and selected names in Onest. “Download season”, “Season 1” and “Recommended” remain labels even when they contain a number. A separate episode count or duration uses `data`.
 - Put an episode code such as `S01E04` and its title on the same baseline. Centre the hairline on their shared line. Keep the title’s reading size and the code’s original case.
-- Use `caption` for a diagnostic sentence. Use `metadata` for the adjacent count or timing. A short technical state uses `reading`. Show a successful check only when the viewer needs that feedback.
+- Use `caption` for a diagnostic sentence. Use `data` for the adjacent count or timing. A short technical state uses `note`. Show a successful check only when the viewer needs that feedback.
 - Keep the same type role and line height when a control changes state. Fit the current label. A neutral chip has equal inline insets. Include a check and its gap only while the check is visible.
 - Compare the visible edges of a Play triangle and its label after fonts load. Keep brand corrections with the logo. A local change to a row’s padding will move its other contents too.
 
@@ -58,4 +64,4 @@ Give each piece of text one `data-vega-type` role. The role sets the font family
 - Centre a leading icon against the first line of text. Give its box the line’s height and keep a trailing button in the layout so wrapped text can flow beside it.
 - A component that owns a glyph’s size, such as a chart readout or monogram tile, can set its typeface locally. Brand marks, title artwork, and rendered subtitles retain their own typography.
 
-Open the [web type scale](/typography#roles-heading) for each role’s responsive sizes, weights, tracking, and line height. Vega’s Apple apps share role names and have their own metrics.
+Open the [web type scale](/typography#roles-heading) for each role’s responsive sizes, weights, tracking, and line height. Vega’s Mac app uses the same roles and sizes.

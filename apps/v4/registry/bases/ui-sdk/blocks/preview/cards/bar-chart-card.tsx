@@ -97,7 +97,7 @@ export function BarChartCard() {
         <div className="grid w-full grid-cols-3 divide-x divide-border/60">
           <div className="px-2 text-center">
             <div
-              data-vega-type="tag"
+              data-vega-type="stamp"
               className="text-[0.65rem] text-muted-foreground"
             >
               Desktop
@@ -108,7 +108,7 @@ export function BarChartCard() {
           </div>
           <div className="px-2 text-center">
             <div
-              data-vega-type="tag"
+              data-vega-type="stamp"
               className="text-[0.65rem] text-muted-foreground"
             >
               Mobile
@@ -119,7 +119,7 @@ export function BarChartCard() {
           </div>
           <div className="px-2 text-center">
             <div
-              data-vega-type="tag"
+              data-vega-type="stamp"
               className="text-[0.65rem] text-muted-foreground"
             >
               Mix Delta

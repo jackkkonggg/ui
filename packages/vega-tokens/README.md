@@ -14,7 +14,7 @@ const panel = {
   borderColor: colors.dark.border,
   borderRadius: sharpRadii.lg,
 }
-const heading = textStyle("section-title", 720)
+const heading = textStyle("heading", 720)
 ```
 
 Color roles use the same names as the public registry, including `colors.dark["muted-foreground"]`. Colors are resolved sRGB hex strings with an alpha byte for translucent values. Radii use unitless logical sizes. Use `sharpRadii` by default and `subtleRadii` for a softer preset. The opt-in rounded scale uses `radii.sm` (4) for details such as badges and menu items, `radii.md` (6) for controls, and `radii.lg` (8) for panels. The `radius` export is the control size for the rounded preset. Both component packages default to sharp corners. The other named corner sizes map to the nearest of these three steps.
@@ -27,8 +27,7 @@ Color roles use the same names as the public registry, including `colors.dark["m
 
 For layout and tone, select a semantic role before choosing a metric. Onest
 covers names, controls and sentences. IBM Plex Mono covers measurements,
-codes and technical states. A `stat` headline uses Onest. Only `reading` and
-`tag` apply capitals. Keep tabular figures for changing measurements.
+codes and technical states. Only `stamp` applies capitals. Keep tabular figures for changing measurements.
 
 Use the spring for contact, release and switch travel. Use the ease curve for
 layout, linear interpolation for opacity and elapsed time, and `morphProgress`

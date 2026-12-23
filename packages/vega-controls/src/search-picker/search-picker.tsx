@@ -83,9 +83,7 @@ export function SearchPicker<Value extends string>({
           start={icons.search}
           end={
             count !== undefined && (
-              <html.span style={[roles.eyebrowSm, styles.count]}>
-                {count}
-              </html.span>
+              <html.span style={[roles.label, styles.count]}>{count}</html.span>
             )
           }
           value={query}
@@ -98,7 +96,7 @@ export function SearchPicker<Value extends string>({
       </html.div>
       {quick !== undefined && quick.options.length > 0 && (
         <html.div style={[layers.column, styles.quick]}>
-          <html.p style={[roles.eyebrowSm, styles.quickLabel]}>
+          <html.p style={[roles.label, styles.quickLabel]}>
             {quick.label}
           </html.p>
           <html.div style={[layers.row, styles.quickOptions]}>
@@ -138,7 +136,7 @@ export function SearchPicker<Value extends string>({
           />
         )}
         empty={
-          <html.p style={[roles.bodySm, breaks.pretty, styles.empty]}>
+          <html.p style={[roles.note, breaks.pretty, styles.empty]}>
             {empty}
           </html.p>
         }
@@ -198,9 +196,7 @@ function OptionRow({
         added && styles.optionAdded,
       ]}
     >
-      <html.span style={[roles.labelStrong, styles.optionLabel]}>
-        {label}
-      </html.span>
+      <html.span style={[roles.label, styles.optionLabel]}>{label}</html.span>
       {description !== undefined && (
         <html.div style={styles.optionDescription}>
           <html.span style={[roles.caption, oneLine]}>{description}</html.span>
@@ -208,7 +204,7 @@ function OptionRow({
       )}
       <html.div style={[layers.row, styles.optionEnd]}>
         {meta !== undefined && (
-          <html.span style={[roles.metadata, styles.muted]}>{meta}</html.span>
+          <html.span style={[roles.data, styles.muted]}>{meta}</html.span>
         )}
         {added && (
           <IconContext

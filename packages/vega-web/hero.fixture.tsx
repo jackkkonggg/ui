@@ -56,12 +56,12 @@ export function Hero() {
       <h1 data-vega-type="page-title">{slides[active].title}</h1>
       <Facts
         items={[
-          <span data-vega-type="metadata">2022</span>,
+          <span data-vega-type="data">2022</span>,
           <span data-vega-type="label">Thriller</span>,
-          <span data-vega-type="metadata">50 min</span>,
+          <span data-vega-type="data">50 min</span>,
         ]}
       />
-      <p data-vega-type="body-sm">
+      <p data-vega-type="note">
         A team of office workers begins to question the divide between their
         work and their personal lives.
       </p>

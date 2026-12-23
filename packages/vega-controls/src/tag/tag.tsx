@@ -35,7 +35,7 @@ export function Tag({
         tone === "warning" && styles.warning,
       ]}
     >
-      <html.span style={[roles.tag, look === "outline" ? oneLine : tightTag]}>
+      <html.span style={[roles.stamp, look === "outline" ? oneLine : tightTag]}>
         {children}
       </html.span>
     </html.div>

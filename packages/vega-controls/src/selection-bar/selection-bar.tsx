@@ -28,7 +28,7 @@ export function SelectionBar({
       data-testid={testId}
       style={styles.bar}
     >
-      <html.span style={[roles.eyebrowSm, styles.count]}>{count}</html.span>
+      <html.span style={[roles.label, styles.count]}>{count}</html.span>
       {picks}
       <html.div style={styles.spacer} />
       {children}

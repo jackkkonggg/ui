@@ -8112,30 +8112,12 @@
         }
       },
       "@layer components": {
-        "[data-vega-type=\"display\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "2.25rem",
-          "font-weight": "700",
-          "line-height": "1",
-          "letter-spacing": "-0.02em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
         "[data-vega-type=\"page-title\"]": {
           "font-family": "var(--font-sans)",
           "font-size": "1.875rem",
           "font-weight": "700",
           "line-height": "1.25",
           "letter-spacing": "-0.025em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"section-title\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "1.5rem",
-          "font-weight": "700",
-          "line-height": "1.25",
-          "letter-spacing": "-0.01em",
           "text-transform": "none",
           "font-variant-numeric": "normal"
         },
@@ -8146,7 +8128,7 @@
           "line-height": "1.25",
           "letter-spacing": "-0.025em",
           "text-transform": "none",
-          "font-variant-numeric": "normal"
+          "font-variant-numeric": "tabular-nums"
         },
         "[data-vega-type=\"heading\"]": {
           "font-family": "var(--font-sans)",
@@ -8157,7 +8139,25 @@
           "text-transform": "none",
           "font-variant-numeric": "normal"
         },
-        "[data-vega-type=\"body-lg\"]": {
+        "[data-vega-type=\"title\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "1.125rem",
+          "font-weight": "600",
+          "line-height": "1.333333333333",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"item-title\"]": {
+          "font-family": "var(--font-sans)",
+          "font-size": "0.95rem",
+          "font-weight": "600",
+          "line-height": "1.375",
+          "letter-spacing": "0em",
+          "text-transform": "none",
+          "font-variant-numeric": "normal"
+        },
+        "[data-vega-type=\"prose\"]": {
           "font-family": "var(--font-sans)",
           "font-size": "1.05rem",
           "font-weight": "400",
@@ -8175,20 +8175,11 @@
           "text-transform": "none",
           "font-variant-numeric": "normal"
         },
-        "[data-vega-type=\"body-strong\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.95rem",
-          "font-weight": "600",
-          "line-height": "1.5rem",
-          "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"body-sm\"]": {
+        "[data-vega-type=\"note\"]": {
           "font-family": "var(--font-sans)",
           "font-size": "0.875rem",
           "font-weight": "400",
-          "line-height": "1.5rem",
+          "line-height": "1.25rem",
           "letter-spacing": "0em",
           "text-transform": "none",
           "font-variant-numeric": "normal"
@@ -8197,16 +8188,7 @@
           "font-family": "var(--font-sans)",
           "font-size": "0.875rem",
           "font-weight": "500",
-          "line-height": "1.5rem",
-          "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"label-strong\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.875rem",
-          "font-weight": "600",
-          "line-height": "1.5rem",
+          "line-height": "1.25rem",
           "letter-spacing": "0em",
           "text-transform": "none",
           "font-variant-numeric": "normal"
@@ -8220,25 +8202,25 @@
           "text-transform": "none",
           "font-variant-numeric": "normal"
         },
-        "[data-vega-type=\"card-title\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.95rem",
-          "font-weight": "600",
-          "line-height": "1.375",
+        "[data-vega-type=\"data\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "0.8125rem",
+          "font-weight": "500",
+          "line-height": "1.25",
           "letter-spacing": "0em",
           "text-transform": "none",
-          "font-variant-numeric": "normal"
+          "font-variant-numeric": "tabular-nums"
         },
-        "[data-vega-type=\"card-meta\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.69rem",
-          "font-weight": "400",
-          "line-height": "1.5",
+        "[data-vega-type=\"stamp\"]": {
+          "font-family": "var(--font-mono)",
+          "font-size": "0.6875rem",
+          "font-weight": "500",
+          "line-height": "1.25",
           "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
+          "text-transform": "uppercase",
+          "font-variant-numeric": "tabular-nums"
         },
-        "[data-vega-type=\"numeral\"]": {
+        "[data-vega-type=\"number\"]": {
           "font-family": "var(--font-mono)",
           "font-size": "1.375rem",
           "font-weight": "500",
@@ -8247,101 +8229,15 @@
           "text-transform": "none",
           "font-variant-numeric": "tabular-nums"
         },
-        "[data-vega-type=\"numeral-lg\"]": {
-          "font-family": "var(--font-mono)",
-          "font-size": "2.875rem",
-          "font-weight": "600",
-          "line-height": "1",
-          "letter-spacing": "-0.01em",
-          "text-transform": "none",
-          "font-variant-numeric": "tabular-nums"
-        },
-        "[data-vega-type=\"eyebrow\"],\n[data-vega-type=\"section-label\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.875rem",
-          "font-weight": "500",
-          "line-height": "1.25",
-          "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"eyebrow-sm\"],\n[data-vega-type=\"label-sm\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.8125rem",
-          "font-weight": "500",
-          "line-height": "1.25",
-          "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"label-caps\"],\n[data-vega-type=\"key\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "0.8125rem",
-          "font-weight": "400",
-          "line-height": "1.25",
-          "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"tag\"]": {
-          "font-family": "var(--font-mono)",
-          "font-size": "0.625rem",
-          "font-weight": "500",
-          "line-height": "1.25",
-          "letter-spacing": "0em",
-          "text-transform": "uppercase",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"metadata\"]": {
-          "font-family": "var(--font-mono)",
-          "font-size": "0.8125rem",
-          "font-weight": "500",
-          "line-height": "1.25",
-          "letter-spacing": "0em",
-          "text-transform": "none",
-          "font-variant-numeric": "tabular-nums"
-        },
-        "[data-vega-type=\"reading\"]": {
-          "font-family": "var(--font-mono)",
-          "font-size": "0.8125rem",
-          "font-weight": "500",
-          "line-height": "1.25",
-          "letter-spacing": "0em",
-          "text-transform": "uppercase",
-          "font-variant-numeric": "normal"
-        },
-        "[data-vega-type=\"stat\"]": {
-          "font-family": "var(--font-sans)",
-          "font-size": "2rem",
-          "font-weight": "700",
-          "line-height": "1",
-          "letter-spacing": "-0.025em",
-          "text-transform": "none",
-          "font-variant-numeric": "tabular-nums"
-        },
         "@media (min-width: 640px)": {
-          "[data-vega-type=\"display\"]": {
-            "font-size": "3rem"
-          },
           "[data-vega-type=\"page-title\"]": {
             "font-size": "2.25rem"
-          },
-          "[data-vega-type=\"section-title\"]": {
-            "font-size": "2.1rem"
           },
           "[data-vega-type=\"panel-title\"]": {
             "font-size": "1.625rem"
           },
           "[data-vega-type=\"heading\"]": {
             "font-size": "1.4rem"
-          },
-          "[data-vega-type=\"stat\"]": {
-            "font-size": "2.25rem"
-          }
-        },
-        "@media (min-width: 1024px)": {
-          "[data-vega-type=\"display\"]": {
-            "font-size": "3.75rem"
           }
         }
       },

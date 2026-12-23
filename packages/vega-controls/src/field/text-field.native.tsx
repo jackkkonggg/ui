@@ -84,7 +84,7 @@ const NO_SYSTEM_RING =
 
 const styles = StyleSheet.create({
   input: {
-    ...textStyle(Platform.OS === "macos" ? "body-sm" : "body"),
+    ...textStyle(Platform.OS === "macos" ? "note" : "body"),
     // An Apple editor places one line of text and its selection by the font's own metrics.
     lineHeight: undefined,
     color: colors.dark.foreground,

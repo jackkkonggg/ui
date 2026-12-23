@@ -10,7 +10,7 @@ import { PressTarget } from "../press-target"
 import type { PressTargetProps } from "../press-target.types"
 import { listRow as recipe } from "../recipes"
 import { Skeleton } from "../skeleton"
-import { clamp, looseMetadata, oneLine, roles } from "../text"
+import { clamp, looseData, oneLine, roles } from "../text"
 import { touchPress } from "../touch-press"
 import { colors, sizes, text, tints } from "../values.css"
 
@@ -23,8 +23,8 @@ export type ListRowProps = Pick<
   lines?: 1 | 2
   /** A second line: what the row leads to, or its state. */
   detail?: string
-  /** `reading` for a date, a code or a measurement. */
-  detailRole?: "caption" | "reading"
+  /** `data` for a date, a code or a measurement. */
+  detailRole?: "caption" | "data"
   /** A glyph, a logo or initials before the words. */
   start?: ReactNode
   /** A poster before the words, in its own box; the row is then as tall as it needs. */
@@ -106,7 +106,7 @@ function Content({
       <html.div style={styles.words}>
         <html.span
           style={[
-            roles.bodyStrong,
+            roles.itemTitle,
             styles.title,
             lines === 1 ? oneLine : clamp.two,
           ]}
@@ -116,8 +116,8 @@ function Content({
         {detail !== undefined && (
           <html.span
             style={[
-              detailRole === "reading" ? roles.metadata : roles.caption,
-              detailRole === "reading" && [styles.reading, looseMetadata],
+              detailRole === "data" ? roles.data : roles.caption,
+              detailRole === "data" && [styles.data, looseData],
               styles.quiet,
               oneLine,
             ]}
@@ -130,7 +130,7 @@ function Content({
       {end !== undefined && (
         <html.div style={styles.end}>
           {typeof end === "string" ? (
-            <html.span style={[roles.bodySm, styles.quiet]}>{end}</html.span>
+            <html.span style={[roles.note, styles.quiet]}>{end}</html.span>
           ) : (
             end
           )}
@@ -226,7 +226,7 @@ const styles = css.create({
     fontSize: sizes.listRowTitleSize,
     lineHeight: sizes.listRowTitleLineHeight,
   },
-  reading: { fontSize: text.captionSize },
+  data: { fontSize: text.captionSize },
   quiet: { color: colors.mutedForeground },
   end: {
     display: "flex",

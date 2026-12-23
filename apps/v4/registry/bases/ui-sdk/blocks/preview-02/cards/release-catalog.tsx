@@ -87,7 +87,7 @@ export function ReleaseCatalog() {
               <ItemContent>
                 <ItemTitle>{holding.name}</ItemTitle>
                 <ItemDescription
-                  data-vega-type="tag"
+                  data-vega-type="stamp"
                   className="text-xs tracking-wider"
                 >
                   {holding.shares} Shares · {holding.added}
@@ -97,7 +97,7 @@ export function ReleaseCatalog() {
                 <Badge variant="outline">{holding.type}</Badge>
                 <div className="flex flex-col items-end gap-0.5">
                   <span
-                    data-vega-type="tag"
+                    data-vega-type="stamp"
                     className="text-xs tracking-wider text-muted-foreground"
                   >
                     Value

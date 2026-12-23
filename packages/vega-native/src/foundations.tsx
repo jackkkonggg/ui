@@ -55,7 +55,7 @@ export function Text({
   style,
   ...props
 }: Pick<TextProps, "accessible" | "numberOfLines" | "style" | "children"> & {
-  type?: "body" | "label" | "metadata"
+  type?: "body" | "label" | "data"
 }) {
   const color = useForeground() ?? palette.foreground
   const text = (

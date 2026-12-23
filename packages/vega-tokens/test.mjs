@@ -138,19 +138,17 @@ test("type metrics follow the catalog sizes, tracking, line height and figures",
   assert.equal(fontFamilies.sans, "Onest")
   assert.equal(fontFamilies.mono, "IBM Plex Mono")
   assert.equal(textStyle("body").lineHeight, 24)
-  assert.deepEqual(textStyle("numeral").fontVariant, ["tabular-nums"])
-  assert.equal(textStyle("eyebrow").textTransform, "none")
-  assert.equal(textStyle("display").fontWeight, 700)
-  assert.equal(textStyle("body-sm").letterSpacing, 0)
-  assert.equal(textStyle("reading").textTransform, "uppercase")
-  assert.equal(textStyle("metadata").fontFamily, "IBM Plex Mono")
-  assert.equal(textStyle("numeral-lg").fontWeight, 600)
-  assert.equal(textStyle("display", breakpoints.medium - 1).fontSize, 36)
+  assert.deepEqual(textStyle("number").fontVariant, ["tabular-nums"])
+  assert.equal(textStyle("label").textTransform, "none")
+  assert.equal(textStyle("panel-title").fontWeight, 700)
+  assert.equal(textStyle("note").letterSpacing, 0)
+  assert.equal(textStyle("stamp").textTransform, "uppercase")
+  assert.equal(textStyle("data").fontFamily, "IBM Plex Mono")
+  assert.equal(textStyle("page-title", breakpoints.medium - 1).fontSize, 30)
   assert.equal(
-    textStyle("display", breakpoints.medium).letterSpacing,
-    48 * -0.02
+    textStyle("page-title", breakpoints.medium).letterSpacing,
+    36 * -0.025
   )
-  assert.equal(textStyle("display", breakpoints.large).fontSize, 60)
   assert.equal(textStyle("page-title", breakpoints.large).fontSize, 36)
   for (const role of Object.keys(typography)) {
     const style = textStyle(role)
@@ -159,8 +157,8 @@ test("type metrics follow the catalog sizes, tracking, line height and figures",
   }
 })
 
-test("roles whose names resemble size suffixes do not introduce breakpoints", () => {
-  for (const name of ["body", "eyebrow", "numeral"]) {
+test("roles of one size have no breakpoints", () => {
+  for (const name of ["body", "label", "number"]) {
     assert.equal(typography[name].fontSizeMedium, null)
     assert.equal(typography[name].fontSizeLarge, null)
     assert.deepEqual(textStyle(name, breakpoints.large), textStyle(name))

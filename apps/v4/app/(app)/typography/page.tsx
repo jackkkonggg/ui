@@ -29,7 +29,7 @@ export default function TypographyPage() {
         <nav
           aria-label="Typography resources"
           className="flex flex-wrap gap-x-5 gap-y-2"
-          data-vega-type="label-sm"
+          data-vega-type="label"
         >
           <Link
             href="/docs/typography-rules"

@@ -111,7 +111,7 @@ export function Button(props: ButtonProps) {
       {trailingText && (
         <html.span
           data-hero-detail={heroAction ? "" : undefined}
-          style={[roles.metadata, styles.trailing]}
+          style={[roles.data, styles.trailing]}
         >
           {trailingText}
         </html.span>

@@ -86,18 +86,14 @@ export function Notice({
         <html.div style={styles.words}>
           {title !== undefined && (
             <html.p
-              style={[
-                roles.labelStrong,
-                breaks.wholeWords,
-                pictured && oneLine,
-              ]}
+              style={[roles.label, breaks.wholeWords, pictured && oneLine]}
             >
               {title}
             </html.p>
           )}
           <html.p
             style={[
-              roles.bodySm,
+              roles.note,
               breaks.wholeWords,
               title !== undefined && styles.muted,
               pictured ? clamp.two : styles.selectable,

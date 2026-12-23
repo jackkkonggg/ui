@@ -20,7 +20,7 @@ export function SettingRow({
   return (
     <html.div data-testid={testId} style={styles.row}>
       <html.div style={styles.words}>
-        <html.p style={[roles.bodySm, breaks.pretty, styles.label]}>
+        <html.p style={[roles.note, breaks.pretty, styles.label]}>
           {label}
         </html.p>
         {caption !== undefined && (

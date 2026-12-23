@@ -4,12 +4,12 @@ import { media, sizes, text } from "./values.css"
 
 /** React Native: the type roles the controls use, by the PostScript names the app registers. */
 export const roles = css.create({
-  bodySm: {
-    fontFamily: text.bodySmNativeFamily,
-    fontWeight: text.bodySmNativeWeight,
-    fontSize: text.bodySmSize,
-    lineHeight: text.bodySmLineHeight,
-    letterSpacing: text.bodySmTracking,
+  note: {
+    fontFamily: text.noteNativeFamily,
+    fontWeight: text.noteNativeWeight,
+    fontSize: text.noteSize,
+    lineHeight: text.noteLineHeight,
+    letterSpacing: text.noteTracking,
   },
   body: {
     fontFamily: text.bodyNativeFamily,
@@ -18,12 +18,19 @@ export const roles = css.create({
     lineHeight: text.bodyLineHeight,
     letterSpacing: text.bodyTracking,
   },
-  bodyStrong: {
-    fontFamily: text.bodyStrongNativeFamily,
-    fontWeight: text.bodyStrongNativeWeight,
-    fontSize: text.bodyStrongSize,
-    lineHeight: text.bodyStrongLineHeight,
-    letterSpacing: text.bodyStrongTracking,
+  title: {
+    fontFamily: text.titleNativeFamily,
+    fontWeight: text.titleNativeWeight,
+    fontSize: text.titleSize,
+    lineHeight: text.titleLineHeight,
+    letterSpacing: text.titleTracking,
+  },
+  itemTitle: {
+    fontFamily: text.itemTitleNativeFamily,
+    fontWeight: text.itemTitleNativeWeight,
+    fontSize: text.itemTitleSize,
+    lineHeight: text.itemTitleLineHeight,
+    letterSpacing: text.itemTitleTracking,
   },
   caption: {
     fontFamily: text.captionNativeFamily,
@@ -39,29 +46,26 @@ export const roles = css.create({
     lineHeight: text.labelLineHeight,
     letterSpacing: text.labelTracking,
   },
-  eyebrowSm: {
-    fontFamily: text.eyebrowSmNativeFamily,
-    fontWeight: text.eyebrowSmNativeWeight,
-    fontSize: text.eyebrowSmSize,
-    lineHeight: text.eyebrowSmLineHeight,
-    letterSpacing: text.eyebrowSmTracking,
-  },
-  labelStrong: {
-    fontFamily: text.labelStrongNativeFamily,
-    fontWeight: text.labelStrongNativeWeight,
-    fontSize: text.labelStrongSize,
-    lineHeight: text.labelStrongLineHeight,
-    letterSpacing: text.labelStrongTracking,
-  },
-  metadata: {
-    fontFamily: text.metadataNativeFamily,
-    fontWeight: text.metadataNativeWeight,
-    fontSize: text.metadataSize,
-    lineHeight: text.metadataLineHeight,
-    letterSpacing: text.metadataTracking,
+  data: {
+    fontFamily: text.dataNativeFamily,
+    fontWeight: text.dataNativeWeight,
+    fontSize: text.dataSize,
+    lineHeight: text.dataLineHeight,
+    letterSpacing: text.dataTracking,
     fontVariant: "tabular-nums",
     position: "relative",
-    top: text.metadataShift,
+    top: text.dataShift,
+  },
+  stamp: {
+    fontFamily: text.stampNativeFamily,
+    fontWeight: text.stampNativeWeight,
+    fontSize: text.stampSize,
+    lineHeight: text.stampLineHeight,
+    letterSpacing: text.stampTracking,
+    fontVariant: "tabular-nums",
+    textTransform: "uppercase",
+    position: "relative",
+    top: text.stampShift,
   },
   heading: {
     fontFamily: text.headingNativeFamily,
@@ -78,26 +82,16 @@ export const roles = css.create({
     position: "relative",
     top: { default: text.headingShift, [media.smUp]: text.headingSmUpShift },
   },
-  tag: {
-    fontFamily: text.tagNativeFamily,
-    fontWeight: text.tagNativeWeight,
-    fontSize: text.tagSize,
-    lineHeight: text.tagLineHeight,
-    letterSpacing: text.tagTracking,
-    textTransform: "uppercase",
-    position: "relative",
-    top: text.tagShift,
-  },
 })
 
-/** `metadata` in a line taller than its letters. React Native stands them on its foot, so they go up to the middle. */
-export const looseMetadata = css.create({
-  line: { top: text.metadataLooseShift },
+/** `data` in a line taller than its letters. React Native stands them on its foot, so they go up to the middle. */
+export const looseData = css.create({
+  line: { top: text.dataLooseShift },
 }).line
 
 /** A tag's letters in a line no taller than they are. React Native hangs them from its top, so they come down to the middle. */
 export const tightTag = css.create({
-  line: { lineHeight: sizes.tagArtLineHeight, top: text.tagTightShift },
+  line: { lineHeight: sizes.tagArtLineHeight, top: text.stampTightShift },
 }).line
 
 /** React Native breaks lines its own way and has none of these properties. */

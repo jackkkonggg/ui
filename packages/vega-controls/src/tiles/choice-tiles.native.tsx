@@ -125,7 +125,7 @@ function Tile({
     >
       {option.startIcon && <Glyph>{option.startIcon}</Glyph>}
       {option.measure && !option.startIcon ? (
-        <Text type="metadata" numberOfLines={1}>
+        <Text type="data" numberOfLines={1}>
           {text}
         </Text>
       ) : (
@@ -139,7 +139,7 @@ function Tile({
     return (
       <View style={styles.explained}>
         {tile}
-        <Text type="metadata">{unavailable}</Text>
+        <Text type="data">{unavailable}</Text>
       </View>
     )
   return (

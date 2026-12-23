@@ -193,7 +193,7 @@ function TooltipLayer({
 
 const face = css.create({
   note: { flexShrink: 1 },
-  words: { fontFamily: text.bodySmNativeFamily },
+  words: { fontFamily: text.noteNativeFamily },
   at: (left: number) => ({ left }),
   arrowAbove: { top: `-${sizes.tooltipArrowOut}` },
   arrowBelow: { bottom: `-${sizes.tooltipArrowOut}` },

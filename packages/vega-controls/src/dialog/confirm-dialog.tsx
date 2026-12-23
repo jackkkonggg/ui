@@ -75,7 +75,7 @@ export function ConfirmDialog({
       {children}
       {issue !== null && (
         <html.div role="alert" style={styles.issue}>
-          <html.span style={[roles.bodySm, styles.message, breaks.pretty]}>
+          <html.span style={[roles.note, styles.message, breaks.pretty]}>
             {issue}
           </html.span>
         </html.div>

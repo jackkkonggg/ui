@@ -55,7 +55,7 @@ export function PlayerButton({
   const [over, setOver] = useState(false)
   const hovered = over && !disabled
   const open = expanded === true
-  const words = size === "md" ? [roles.label, styles.label] : roles.eyebrowSm
+  const words = size === "md" ? [roles.label, styles.label] : roles.label
   const plate = solid || open
   const color = plate
     ? colors.background
@@ -71,7 +71,7 @@ export function PlayerButton({
       expanded={expanded}
       onHover={setOver}
       style={[
-        roles.eyebrowSm,
+        roles.label,
         styles.box,
         size === "md" ? styles.md : playerButtonSize.box,
         text !== undefined &&

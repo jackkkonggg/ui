@@ -268,7 +268,7 @@ export function ButtonContents({
 function Trailing({ children }: { children: string }) {
   return (
     <html.div style={base.trailing}>
-      <html.span style={[roles.metadata, oneLine]}>{children}</html.span>
+      <html.span style={[roles.data, oneLine]}>{children}</html.span>
     </html.div>
   )
 }

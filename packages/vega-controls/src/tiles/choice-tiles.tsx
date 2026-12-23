@@ -25,7 +25,7 @@ export function ChoiceTiles({
   const layout = fit ? "fit" : "fill"
   const cards = options.map((option) => {
     const { className } = resolveStyles([
-      option.measure && roles.metadata,
+      option.measure && roles.data,
       styles.words,
       !fit && styles.narrow,
     ])

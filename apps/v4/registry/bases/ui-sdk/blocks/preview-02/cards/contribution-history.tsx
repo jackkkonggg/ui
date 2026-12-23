@@ -78,7 +78,7 @@ export function ContributionHistory() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
               <ItemDescription
-                data-vega-type="tag"
+                data-vega-type="stamp"
                 className="text-xs font-medium tracking-wider text-muted-foreground"
               >
                 Upcoming
@@ -94,7 +94,7 @@ export function ContributionHistory() {
           <Item variant="muted" className="flex-col items-stretch">
             <ItemContent className="gap-1">
               <ItemDescription
-                data-vega-type="tag"
+                data-vega-type="stamp"
                 className="text-xs font-medium tracking-wider text-muted-foreground"
               >
                 Auto-Save Plan

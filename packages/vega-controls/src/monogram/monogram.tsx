@@ -6,7 +6,7 @@ import { css, html } from "react-strict-dom"
 import { CountBadge } from "../count-badge/count-badge"
 import { layers } from "../layers"
 import { motion } from "../motion.css"
-import { looseMetadata, roles } from "../text"
+import { looseData, roles } from "../text"
 import { colors, media, sizes, tints } from "../values.css"
 
 /** A person as a square: their initial, or their picture. What it stands beside names them, so it is hidden itself. */
@@ -62,7 +62,7 @@ export function Monogram({
           style={[layers.fill, styles.picture]}
         />
       ) : (
-        <html.span style={[roles.metadata, styles.initial, looseMetadata]}>
+        <html.span style={[roles.data, styles.initial, looseData]}>
           {initial.toUpperCase()}
         </html.span>
       )}

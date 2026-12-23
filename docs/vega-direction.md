@@ -135,8 +135,8 @@ alone does not establish parity.
 - In the iPhone design, the floating top and bottom bars and the player use Liquid Glass. Buttons, artwork and sheets stay `sharp`.
 - Apply the [type guide](../apps/v4/content/docs/%28root%29/typography-rules.mdx). Use Onest for names,
   choices and sentences, including diagnostic explanations. Use IBM Plex Mono for standalone
-  measurements, codes, durations, years, counts and tags. A headline statistic uses `stat`.
-  Use sentence case. Only `reading` and `tag` transform words to capitals. Preserve authored identifiers.
+  measurements, codes, durations, years, counts and stamps. A headline figure uses `panel-title`.
+  Use sentence case. Only `stamp` transforms words to capitals. Preserve authored identifiers.
 - Align adjacent text on a common baseline. Centre a single icon against its accompanying line.
   Centre format and service logos on the line and equalise their visible heights. Service logos may be slightly larger.
   In a stack, align a row icon to the first line and a trailing action to the full group.

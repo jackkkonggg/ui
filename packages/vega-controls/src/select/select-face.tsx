@@ -172,7 +172,7 @@ export function OptionContents({
     <>
       <html.div style={[parts.title, !chosen && parts.soft]}>
         <html.div style={parts.label}>
-          <html.span style={[roles.labelStrong, breaks.pretty, parts.words]}>
+          <html.span style={[roles.label, breaks.pretty, parts.words]}>
             {option.label}
           </html.span>
         </html.div>
@@ -228,7 +228,7 @@ const trigger = css.create({
     flexShrink: 0,
     marginInlineStart: "auto",
     maxWidth: sizes.selectDetailMaxWidth,
-    fontSize: text.metadataSize,
+    fontSize: text.dataSize,
     color: tints.selectTriggerDetail,
   },
   /** A row of controls on a phone has no room for it. */
@@ -256,7 +256,7 @@ const parts = css.create({
   label: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
   note: {
     marginTop: sizes.selectNoteTop,
-    minHeight: text.labelStrongLineHeight,
+    minHeight: text.labelLineHeight,
     flexShrink: 0,
   },
   soft: { opacity: sizes.selectSoftOpacity },

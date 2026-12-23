@@ -63,7 +63,7 @@ export function DataTable({
             >
               <html.span
                 style={[
-                  plain ? roles.caption : roles.eyebrowSm,
+                  plain ? roles.caption : roles.label,
                   !plain && styles.muted,
                   breaks.wholeWords,
                 ]}
@@ -117,9 +117,9 @@ function Cell({
   if (typeof children !== "string") return children
   const role =
     column.reading && !plain
-      ? roles.metadata
+      ? roles.data
       : names && !plain
-        ? roles.labelStrong
+        ? roles.label
         : roles.caption
   return <html.span style={[role, breaks.wholeWords]}>{children}</html.span>
 }

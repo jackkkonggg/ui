@@ -181,8 +181,8 @@ export const select = {
   tick: 16,
   tickInset: 8,
   noteTop: 2,
-  softOpacity: 0.75,
-  factsOpacity: 0.5,
+  softOpacity: 0.65,
+  factsOpacity: 0.65,
   sheetPaddingX: 20,
 } as const
 
@@ -274,7 +274,7 @@ export const chip = {
   smallPaddingX: 10,
   smallPaddingY: 4,
   borderWidth: 1,
-  softOpacity: 0.7,
+  softOpacity: 0.65,
   hoverFillOpacity: 0.04,
 } as const
 
@@ -457,7 +457,7 @@ export const tag = {
   art: {
     paddingX: 8,
     paddingY: 6,
-    lineHeight: 10,
+    lineHeight: 11,
     blur: 8,
   },
 } as const

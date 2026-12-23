@@ -50,7 +50,7 @@ export function EmptyPanel({
       >
         <Mark />
         <html.div style={styles.beside}>
-          <html.p style={[roles.bodySm, breaks.pretty, styles.description]}>
+          <html.p style={[roles.note, breaks.pretty, styles.description]}>
             {description}
           </html.p>
         </html.div>
@@ -73,7 +73,7 @@ export function EmptyPanel({
           id={titleId}
           tabIndex={titleId === undefined ? undefined : -1}
           style={[
-            underHeading ? roles.bodyStrong : roles.heading,
+            underHeading ? roles.itemTitle : roles.heading,
             breaks.balance,
             styles.title,
           ]}
@@ -84,7 +84,7 @@ export function EmptyPanel({
       <html.div style={styles.words}>
         <html.p
           style={[
-            roles.bodySm,
+            roles.note,
             breaks.pretty,
             styles.description,
             styles.centred,

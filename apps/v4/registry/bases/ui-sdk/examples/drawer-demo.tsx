@@ -93,7 +93,7 @@ export default function DrawerDemo() {
                   {goal}
                 </div>
                 <div
-                  data-vega-type="tag"
+                  data-vega-type="stamp"
                   className="text-[0.70rem] text-muted-foreground"
                 >
                   Calories/day

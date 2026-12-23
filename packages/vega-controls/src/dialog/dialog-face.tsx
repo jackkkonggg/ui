@@ -68,7 +68,7 @@ export function DialogTitleFace({
       id={id}
       ref={ref}
       data-slot="dialog-title"
-      style={[roles.labelStrong, styles.title, breaks.wholeWords]}
+      style={[roles.title, styles.title, breaks.wholeWords]}
     >
       {children}
     </html.h2>
@@ -85,7 +85,7 @@ export function DialogDescriptionFace({
       id={id}
       ref={ref}
       data-slot="dialog-description"
-      style={[roles.bodySm, styles.description, breaks.wholeWords]}
+      style={[roles.note, styles.description, breaks.wholeWords]}
     >
       {children}
     </html.p>
@@ -161,10 +161,7 @@ const styles = css.create({
     flexDirection: "column",
     gap: sizes.dialogHeaderGap,
   },
-  title: {
-    fontSize: sizes.dialogTitleSize,
-    lineHeight: sizes.dialogTitleLineHeight,
-  },
+  title: { margin: 0 },
   description: {
     lineHeight: sizes.dialogTextLineHeight,
     color: colors.mutedForeground,

@@ -31,7 +31,7 @@ export function TextLink({
   /** An arrow after the words, which leans on as the pointer comes: it goes to another page. */
   arrow?: boolean
   /** Among plain words, in their size and underlined: nothing else there says that these open something. */
-  among?: "caption" | "bodySm"
+  among?: "caption" | "note"
   /** Whether what it opens in place is open. */
   expanded?: boolean
   onPress?: () => void

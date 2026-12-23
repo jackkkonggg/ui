@@ -51,9 +51,9 @@ import { TextLineSkeleton } from "@jackkkonggg/vega-web/skeleton"
 
 ;<Pending
   value={count}
-  fallback={<TextLineSkeleton type="metadata" width="8ch" />}
+  fallback={<TextLineSkeleton type="data" width="8ch" />}
 >
-  {(value) => <div data-vega-type="metadata">{value} results</div>}
+  {(value) => <div data-vega-type="data">{value} results</div>}
 </Pending>
 ```
 

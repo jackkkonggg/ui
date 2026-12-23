@@ -7,7 +7,7 @@ import { colors, sizes } from "../values.css"
 export function CountBadge({ children }: { children: string }) {
   return (
     <html.div aria-hidden data-testid="count-badge" style={styles.plate}>
-      <html.span style={[roles.tag, styles.count]}>{children}</html.span>
+      <html.span style={[roles.stamp, styles.count]}>{children}</html.span>
     </html.div>
   )
 }

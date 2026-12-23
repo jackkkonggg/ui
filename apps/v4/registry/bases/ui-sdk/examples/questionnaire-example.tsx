@@ -239,7 +239,7 @@ function QuestionnaireDialog() {
                 Answer three questions to shape the next prototype.
               </DialogDescription>
               <QuestionnaireProgress
-                data-vega-type="tag"
+                data-vega-type="stamp"
                 className="font-semibold tracking-widest text-foreground"
                 render={(props, state) => (
                   <span {...props}>

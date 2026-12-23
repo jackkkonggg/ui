@@ -9,12 +9,12 @@ import {
 import catalog from "./vega-typography.json"
 
 const body = catalog.roles.find((role) => role.name === "body")!
-const stat = catalog.roles.find((role) => role.name === "stat")!
+const rating = catalog.roles.find((role) => role.name === "panel-title")!
 
 describe("Vega typography", () => {
   it("keeps each role’s source figures until overridden", () => {
     expect(resolveFeatures(body, "diagonal", {}).figures).toBe("proportional")
-    expect(resolveFeatures(stat, "diagonal", {}).figures).toBe("tabular")
+    expect(resolveFeatures(rating, "diagonal", {}).figures).toBe("tabular")
   })
 
   it("gives a role override precedence over shared settings, including an empty feature list", () => {
@@ -29,7 +29,7 @@ describe("Vega typography", () => {
       figures: "proportional",
       extra: "",
     })
-    expect(resolveFeatures(stat, "diagonal", settings)).toEqual({
+    expect(resolveFeatures(rating, "diagonal", settings)).toEqual({
       letters: "diagonal",
       figures: "tabular",
       extra: '"case" 1',
@@ -44,9 +44,9 @@ describe("Vega typography", () => {
     expect(resolveFeatures(body, settings.all.letters!, settings).letters).toBe(
       "original"
     )
-    expect(resolveFeatures(stat, settings.all.letters!, settings).letters).toBe(
-      "ss01"
-    )
+    expect(
+      resolveFeatures(rating, settings.all.letters!, settings).letters
+    ).toBe("ss01")
   })
 
   it("accepts supported tags and ignores unsupported or damaged saved settings", () => {
