@@ -90,7 +90,7 @@ test("portable motion curves and durations match the installed component theme",
     `linear(${motionCurve.spring.join(", ")})`
   )
   assert.deepEqual(motionDuration, {
-    press: 70,
+    press: 150,
     snap: 150,
     ui: 300,
     release: 300,
@@ -105,7 +105,10 @@ test("portable motion curves and durations match the installed component theme",
 test("web controls and posters use the portable hover and press scales", async () => {
   const states = { ":hover": pressScale.hover, ":active": pressScale.press }
   for (const [file, names] of [
-    ["../../apps/v4/registry/styles/vega-motion-controls.css", Object.keys(states)],
+    [
+      "../../apps/v4/registry/styles/vega-motion-controls.css",
+      Object.keys(states),
+    ],
     ["../vega-web/rail.css", [":active"]],
   ]) {
     const css = postcss.parse(await readFile(new URL(file, import.meta.url)))
@@ -216,7 +219,7 @@ test("a clean consumer imports the packed package using the react-native conditi
         .map((file) => file.path)
         .filter((path) => !/^(README|LICENSE)/.test(path))
         .sort(),
-      ["index.d.ts", "index.js", "package.json", "tokens.js"]
+      ["controls.js", "index.d.ts", "index.js", "package.json", "tokens.js"]
     )
   } finally {
     await rm(cwd, { recursive: true, force: true })

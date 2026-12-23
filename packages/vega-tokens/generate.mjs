@@ -3,6 +3,8 @@ import { readFile, writeFile } from "node:fs/promises"
 import { stripTypeScriptTypes } from "node:module"
 import postcss from "postcss"
 
+import { controls } from "./controls.js"
+
 const app = new URL("../../apps/v4/", import.meta.url)
 const read = (path) => readFile(new URL(path, app), "utf8")
 const pathsSource = new URL("registry/bases/ui-sdk/lib/morph-paths.ts", app)
@@ -149,6 +151,16 @@ const values = {
   typography: roles,
 }
 
+// The shape of the authored control values, without their numbers.
+function shape(value) {
+  if (Array.isArray(value)) return `readonly [${value.map(shape).join(", ")}]`
+  if (typeof value !== "object") return typeof value
+  const entries = Object.entries(value).map(
+    ([key, item]) => `readonly ${JSON.stringify(key)}: ${shape(item)}`
+  )
+  return `{ ${entries.join("; ")} }`
+}
+
 const data = Object.entries(values)
   .map(
     ([name, value]) =>
@@ -202,6 +214,12 @@ export const radii: Readonly<Record<${names(values.radii)}, number>>
 export const fontFamilies: Readonly<{ sans: string; mono: string }>
 export const breakpoints: Readonly<{ medium: number; large: number }>
 export const typography: Readonly<Record<TypeRole, TypeMetrics>>
+export interface ControlTint { readonly color: string; readonly alpha: string | number; readonly over?: string }
+export const controls: {
+  readonly recipes: ${shape(controls.recipes)}
+  readonly settleCurve: ${shape(controls.settleCurve)}
+  readonly tints: Readonly<Record<${names(controls.tints)}, ControlTint>>
+}
 export function textStyle(role: TypeRole, width?: number): TextStyle
 `
 for (const [file, output] of [

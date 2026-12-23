@@ -1,5 +1,7 @@
 import { breakpoints, typography } from "./tokens.js"
 
+export { controls } from "./controls.js"
+
 export {
   breakpoints,
   colors,

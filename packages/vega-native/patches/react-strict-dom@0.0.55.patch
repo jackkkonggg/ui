@@ -1,0 +1,464 @@
+diff --git a/dist/native/index.d.ts b/dist/native/index.d.ts
+index df7abff1a867da4c8ee518769e63833674812e84..3cfc647a6a560d924c2024eb75c8b8d7db715124 100644
+--- a/dist/native/index.d.ts
++++ b/dist/native/index.d.ts
+@@ -35,14 +35,21 @@ type ProviderProps = Readonly<{
+ export type { StaticStyles, StyleTheme, StyleVars, Styles, StylesWithout };
+ declare function ThemeProvider(props: ProviderProps): React.ReactNode;
+ declare const contexts: {
++  ViewportWidth: React.Context<number | undefined>;
+   ThemeProvider: typeof ThemeProvider;
+   ViewportProvider: typeof ProvideViewportScale;
+ };
+ declare const css: TStyleX;
++/**
++ * The host view that runs CSS transitions and starting styles. Call it before the first render: without one,
++ * elements use React Native's Animated.
++ */
++declare function registerTransitionView(view: React.ComponentType<any>): void;
+ export {
+   compat,
+   contexts,
+   css,
+   html,
++  registerTransitionView,
+   useViewportScale as useViewportScale_DO_NOT_USE
+ };
+diff --git a/dist/native/index.js b/dist/native/index.js
+index d90afcb197740d85a7a1989fc2a657580abb8170..416212dc9c493457f64c0d35ce5002344219d06d 100644
+--- a/dist/native/index.js
++++ b/dist/native/index.js
+@@ -9,7 +9,7 @@
+ 'use strict';
+ import * as React from 'react';
+ import { useState, useEffect, useRef, useCallback } from 'react';
+-import { Platform, AccessibilityInfo, Animated, Easing, useWindowDimensions, useColorScheme, Text, Pressable, experimental_LayoutConformance, Image, TextInput } from 'react-native';
++import { Platform, AccessibilityInfo, Animated, Easing, Dimensions, useWindowDimensions, useColorScheme, Text, Pressable, experimental_LayoutConformance, Image, TextInput } from 'react-native';
+ import { jsx } from 'react/jsx-runtime';
+ import TextAncestor from 'react-native/Libraries/Text/TextAncestor';
+ import ViewNativeComponent from 'react-native/Libraries/Components/View/ViewNativeComponent';
+@@ -888,6 +888,7 @@ const MEDIA = '@media';
+ function mediaQueryMatches(query, width, height, prefersReducedMotion) {
+   const q = query.split(MEDIA)[1];
+   return mediaQuery.match(q, {
++    type: 'screen',
+     width: width,
+     height: height,
+     orientation: width > height ? 'landscape' : 'portrait',
+@@ -905,7 +906,7 @@ function isAllowedShortFormValue(propName, propValue) {
+   return true;
+ }
+ 
+-const allowedStyleKeySet = new Set(['alignContent', 'alignItems', 'alignSelf', 'animationDelay', 'animationDuration', 'aspectRatio', 'backfaceVisibility', 'backgroundColor', 'backgroundImage', 'blockSize', 'borderBottomColor', 'borderBottomLeftRadius', 'borderBottomRightRadius', 'borderBottomStyle', 'borderBottomWidth', 'borderBlockColor', 'borderBlockStyle', 'borderBlockWidth', 'borderBlockEndColor', 'borderBlockEndStyle', 'borderBlockEndWidth', 'borderBlockStartColor', 'borderBlockStartStyle', 'borderBlockStartWidth', 'borderColor', 'borderEndEndRadius', 'borderEndStartRadius', 'borderInlineColor', 'borderInlineStyle', 'borderInlineWidth', 'borderInlineEndColor', 'borderInlineEndStyle', 'borderInlineEndWidth', 'borderInlineStartColor', 'borderInlineStartStyle', 'borderInlineStartWidth', 'borderLeftColor', 'borderLeftStyle', 'borderLeftWidth', 'borderRadius', 'borderRightColor', 'borderRightStyle', 'borderRightWidth', 'borderStartEndRadius', 'borderStartStartRadius', 'borderStyle', 'borderTopColor', 'borderTopLeftRadius', 'borderTopRightRadius', 'borderTopStyle', 'borderTopWidth', 'borderWidth', 'bottom', 'boxShadow', 'boxSizing', 'caretColor', 'color', 'columnGap', 'cursor', 'cursorColor', 'direction', 'display', 'filter', 'flex', 'flexBasis', 'flexDirection', 'flexGrow', 'flexShrink', 'flexWrap', 'fontFamily', 'fontSize', 'fontStyle', 'fontWeight', 'fontVariant', 'gap', 'height', 'inlineSize', 'inset', 'insetBlock', 'insetBlockEnd', 'insetBlockStart', 'insetInline', 'insetInlineEnd', 'insetInlineStart', 'isolation', 'justifyContent', 'left', 'letterSpacing', 'lineClamp', 'lineHeight', 'margin', 'marginBlock', 'marginBlockEnd', 'marginBlockStart', 'marginBottom', 'marginInline', 'marginInlineEnd', 'marginInlineStart', 'marginLeft', 'marginRight', 'marginTop', 'maxBlockSize', 'maxHeight', 'maxInlineSize', 'maxWidth', 'minBlockSize', 'minHeight', 'minInlineSize', 'minWidth', 'mixBlendMode', 'objectFit', 'opacity', 'overflow', 'padding', 'paddingBlock', 'paddingBlockEnd', 'paddingBlockStart', 'paddingBottom', 'paddingInline', 'paddingInlineEnd', 'paddingInlineStart', 'paddingLeft', 'paddingRight', 'paddingTop', 'placeContent', 'pointerEvents', 'position', 'right', 'rowGap', 'textAlign', 'textDecorationColor', 'textDecorationLine', 'textDecorationStyle', 'textShadow', 'textTransform', 'transform', 'transformOrigin', 'transitionDelay', 'transitionDuration', 'transitionProperty', 'transitionTimingFunction', 'top', 'userSelect', 'verticalAlign', 'visibility', 'width', 'willChange', 'zIndex', 'default', ':active', ':focus', ':hover', '::placeholder']);
++const allowedStyleKeySet = new Set(['alignContent', 'alignItems', 'alignSelf', 'animationDelay', 'animationDuration', 'aspectRatio', 'backfaceVisibility', 'backgroundColor', 'backgroundImage', 'blockSize', 'borderBottomColor', 'borderBottomLeftRadius', 'borderBottomRightRadius', 'borderBottomStyle', 'borderBottomWidth', 'borderBlockColor', 'borderBlockStyle', 'borderBlockWidth', 'borderBlockEndColor', 'borderBlockEndStyle', 'borderBlockEndWidth', 'borderBlockStartColor', 'borderBlockStartStyle', 'borderBlockStartWidth', 'borderColor', 'borderEndEndRadius', 'borderEndStartRadius', 'borderInlineColor', 'borderInlineStyle', 'borderInlineWidth', 'borderInlineEndColor', 'borderInlineEndStyle', 'borderInlineEndWidth', 'borderInlineStartColor', 'borderInlineStartStyle', 'borderInlineStartWidth', 'borderLeftColor', 'borderLeftStyle', 'borderLeftWidth', 'borderRadius', 'borderRightColor', 'borderRightStyle', 'borderRightWidth', 'borderStartEndRadius', 'borderStartStartRadius', 'borderStyle', 'borderTopColor', 'borderTopLeftRadius', 'borderTopRightRadius', 'borderTopStyle', 'borderTopWidth', 'borderWidth', 'bottom', 'boxShadow', 'boxSizing', 'caretColor', 'color', 'columnGap', 'cursor', 'cursorColor', 'direction', 'display', 'filter', 'flex', 'flexBasis', 'flexDirection', 'flexGrow', 'flexShrink', 'flexWrap', 'fontFamily', 'fontSize', 'fontStyle', 'fontWeight', 'fontVariant', 'gap', 'height', 'inlineSize', 'inset', 'insetBlock', 'insetBlockEnd', 'insetBlockStart', 'insetInline', 'insetInlineEnd', 'insetInlineStart', 'isolation', 'justifyContent', 'left', 'letterSpacing', 'lineClamp', 'lineHeight', 'margin', 'marginBlock', 'marginBlockEnd', 'marginBlockStart', 'marginBottom', 'marginInline', 'marginInlineEnd', 'marginInlineStart', 'marginLeft', 'marginRight', 'marginTop', 'maxBlockSize', 'maxHeight', 'maxInlineSize', 'maxWidth', 'minBlockSize', 'minHeight', 'minInlineSize', 'minWidth', 'mixBlendMode', 'objectFit', 'opacity', 'overflow', 'padding', 'paddingBlock', 'paddingBlockEnd', 'paddingBlockStart', 'paddingBottom', 'paddingInline', 'paddingInlineEnd', 'paddingInlineStart', 'paddingLeft', 'paddingRight', 'paddingTop', 'placeContent', 'pointerEvents', 'position', 'right', 'rotate', 'rowGap', 'scale', 'textAlign', 'textDecorationColor', 'textDecorationLine', 'textDecorationStyle', 'textShadow', 'textTransform', 'transform', 'transformOrigin', 'transitionDelay', 'transitionDuration', 'transitionProperty', 'transitionTimingFunction', 'top', 'userSelect', 'verticalAlign', 'visibility', 'width', 'willChange', 'zIndex', 'default', '@starting-style', ':active', ':focus', ':hover', '::placeholder']);
+ if (version.experimental) {
+   allowedStyleKeySet.add('outlineColor');
+   allowedStyleKeySet.add('outlineOffset');
+@@ -1221,6 +1222,17 @@ function processStyle(style, skipValidation) {
+       } else if (propName === 'opacity') {
+         result[propName] = parseFloat(styleValue);
+         continue;
++      } else if (propName === 'rotate') {
++        result[propName] = styleValue === 'none' ? '0deg' : styleValue;
++        continue;
++      } else if (propName === 'scale') {
++        const scale = styleValue === 'none' ? 1 : Number(styleValue);
++        if (!Number.isNaN(scale)) {
++          result[propName] = scale;
++        } else if (__DEV__) {
++          warnMsg(`unsupported style value in "${propName}:${String(styleValue)}"`);
++        }
++        continue;
+       } else if (propName === 'placeContent') {
+         if (!placeContentValidValues.has(styleValue)) {
+           if (__DEV__) {
+@@ -1251,7 +1263,7 @@ function processStyle(style, skipValidation) {
+         result[propName] = parseTransform(styleValue);
+         continue;
+       } else if (timeValuedProperties.has(propName)) {
+-        result[propName] = parseTimeValue(styleValue);
++        result[propName] = styleValue.includes(',') ? styleValue.split(',').map(parseTimeValue) : parseTimeValue(styleValue);
+         continue;
+       }
+       const maybeLengthUnitValue = CSSLengthUnitValue.parse(styleValue);
+@@ -1383,6 +1395,9 @@ function resolveStyle(style, options) {
+       continue;
+     }
+     if (styleValue instanceof CSSLengthUnitValue) {
++      if (options.viewportReads != null && styleValue.unit.startsWith('v')) {
++        options.viewportReads.units = true;
++      }
+       const fontSize = flatStyle.fontSize != null ? flatStyle.fontSize : _fontSize;
+       if (propName === 'fontSize' || fontSize == null) {
+         result[propName] = styleValue.resolvePixelValue({
+@@ -1419,6 +1434,9 @@ function resolveStyle(style, options) {
+     }
+     if (styleValue != null && typeof styleValue === 'object' && Object.hasOwn(styleValue, 'default')) {
+       let activeVariant = 'default';
++      if (options.startingStyle != null && Object.hasOwn(styleValue, '@starting-style')) {
++        options.startingStyle[propName] = styleValue['@starting-style'];
++      }
+       if (Object.hasOwn(styleValue, ':hover') && hover === true) {
+         activeVariant = ':hover';
+       }
+@@ -1433,6 +1451,7 @@ function resolveStyle(style, options) {
+       }
+       for (const variant in styleValue) {
+         if (variant.startsWith('@media') && variant !== mqDark) {
++          options.viewportReads?.queries.push(variant);
+           const matches = mediaQueryMatches(variant, viewportWidth, viewportHeight, prefersReducedMotion);
+           if (matches) {
+             activeVariant = variant;
+@@ -1626,6 +1645,15 @@ function props(...style) {
+       });
+     }
+   }
++  // CSS applies the `rotate` and `scale` properties, in that order, before `transform`.
++  for (const part of ['scale', 'rotate']) {
++    if (nextStyle[part] != null) {
++      nextStyle.transform = [{
++        [part]: nextStyle[part]
++      }, ...(nextStyle.transform ?? [])];
++      delete nextStyle[part];
++    }
++  }
+   nativeProps.style = nextStyle;
+   return nativeProps;
+ }
+@@ -1861,7 +1889,7 @@ function getTransitionProperties(property) {
+     return ['opacity', 'transform'];
+   }
+   if (typeof property === 'string') {
+-    return property.split(',').map(p => p.trim());
++    return property.split(',').map(p => ['rotate', 'scale'].includes(p.trim()) ? 'transform' : p.trim());
+   }
+   return null;
+ }
+@@ -1960,6 +1988,116 @@ function getAnimation(animatedValue, delay, duration, timingFunction, shouldUseN
+     useNativeDriver: shouldUseNativeDriver
+   });
+ }
++function firstTime(value, fallback) {
++  const first = Array.isArray(value) ? value[0] : value;
++  return isNumber(first) ? first : fallback;
++}
++// vega patch: the app's Core Animation view (`registerTransitionView`). Elements with a CSS transition or a starting
++// style are drawn by it, each property on its own timing. Without one they stay on Animated.
++let TransitionView = null;
++function registerTransitionView(view) {
++  TransitionView = view;
++}
++const TIMING_CURVES = {
++  linear: [0, 0, 1, 1],
++  ease: [0.25, 0.1, 0.25, 1],
++  'ease-in': [0.42, 0, 1, 1],
++  'ease-out': [0, 0, 0.58, 1],
++  'ease-in-out': [0.42, 0, 0.58, 1]
++};
++function getTimingCurve(input) {
++  const bezier = /^cubic-bezier\((.*)\)$/.exec(input);
++  return bezier != null ? bezier[1].split(',').map(Number) : TIMING_CURVES[input] ?? TIMING_CURVES.ease;
++}
++const TRANSITION_GROUPS = {
++  opacity: 'opacity',
++  transform: 'transform',
++  rotate: 'transform',
++  scale: 'transform',
++  'background-color': 'color',
++  backgroundColor: 'color',
++  width: 'layout',
++  height: 'layout',
++  top: 'layout',
++  right: 'layout',
++  bottom: 'layout',
++  left: 'layout'
++};
++// The view's timing props for a style, or null when the style has no transition. Lists repeat to the length of
++// `transition-property`, as in CSS. `all` leaves the frame out: the view animates any new frame, and in CSS a
++// neighbour's reflow never starts a transition.
++function getTransitionViewProps(style, starting) {
++  const {
++    transitionDelay,
++    transitionDuration,
++    transitionProperty,
++    transitionTimingFunction
++  } = style;
++  const startsFrom = starting.opacity != null || starting.scale != null || starting.transform != null;
++  if (transitionDelay == null && transitionDuration == null && transitionProperty == null && transitionTimingFunction == null && !startsFrom) {
++    return null;
++  }
++  const durations = [transitionDuration ?? 0].flat();
++  const delays = [transitionDelay ?? 0].flat();
++  const curves = (transitionTimingFunction ?? 'ease').split(VALUES_REG).map(value => value.trim());
++  const result = {};
++  const waits = {};
++  let transformTiming;
++  (transitionProperty ?? 'all').split(',').forEach((name, index) => {
++    const property = name.trim();
++    for (const group of property === 'all' ? ['opacity', 'transform', 'color'] : [TRANSITION_GROUPS[property]]) {
++      if (group != null) {
++        result[group + 'Duration'] = durations[index % durations.length];
++        result[group + 'Easing'] = getTimingCurve(curves[index % curves.length]);
++        waits[group] = delays[index % delays.length];
++        if (__DEV__ && group === 'transform') {
++          const timing = [result.transformDuration, result.transformEasing, waits.transform].join();
++          if (transformTiming != null && transformTiming !== timing) {
++            warnMsg('"rotate", "scale" and "transform" are one property here and must transition on the same timing.');
++          }
++          transformTiming = timing;
++        }
++      }
++    }
++  });
++  // The view has one delay, for opacity and transform together.
++  result.transitionDelay = waits.opacity ?? waits.transform ?? 0;
++  if (starting.opacity != null) {
++    result.startingOpacity = starting.opacity;
++  }
++  const scale = starting.scale ?? starting.transform?.[0]?.scale;
++  if (scale != null) {
++    result.startingScale = scale;
++  }
++  if (__DEV__) {
++    if (waits.opacity != null && waits.transform != null && waits.opacity !== waits.transform || waits.color > 0 || waits.layout > 0) {
++      warnMsg('"transitionDelay" must be the same for "opacity" and "transform", and has no effect on other properties.');
++    }
++    // The view starts from the scale alone, so nothing else may be part of the transform.
++    const parts = [...(starting.transform ?? []), ...(style.transform ?? [])];
++    if (Object.keys(starting).some(key => key !== 'opacity' && key !== 'scale' && key !== 'transform') || (starting.scale != null || starting.transform != null) && parts.some(part => part.scale == null) || starting.scale != null && starting.transform != null) {
++      warnMsg('"@starting-style" supports only "opacity" and one scale, on an element with no other transform.');
++    }
++  }
++  return result;
++}
++// Pressable and View pick their own host view. Rendering both in place keeps their press, hover and key handling and
++// changes only the view they end in. The element is never under a text ancestor here, so View returns its host.
++function TransitionPressable(props) {
++  const {
++    type: View,
++    props: {
++      ref,
++      ...viewProps
++    }
++  } = Pressable.type(props);
++  // React Native compiles View to a function or to a forwardRef, by the React version it targets.
++  const host = View.render != null ? View.render(viewProps, ref) : View({
++    ...viewProps,
++    ref
++  });
++  return jsx(TransitionView, host.props);
++}
+ function useStyleTransition(style) {
+   const {
+     transitionDelay: _delay,
+@@ -1967,8 +2105,8 @@ function useStyleTransition(style) {
+     transitionProperty: _transitionProperty,
+     transitionTimingFunction: _timingFunction
+   } = style;
+-  const transitionDelay = isNumber(_delay) ? _delay : 0;
+-  const transitionDuration = isNumber(_duration) ? _duration : 16;
++  const transitionDelay = firstTime(_delay, 0);
++  const transitionDuration = firstTime(_duration, 16);
+   const transitionTimingFunction = isString(_timingFunction) ? _timingFunction : null;
+   const transitionStyle = getTransitionProperties(_transitionProperty)?.reduce((output, property) => {
+     const value = style[property];
+@@ -2237,6 +2375,58 @@ function resolveUnitlessLineHeight(style) {
+   }
+   return style;
+ }
++// The shared Dimensions listener lives for the JS runtime. Only mounted elements subscribe to its updates.
++const ViewportWidth = React.createContext(undefined);
++const viewportSubscribers = new Set();
++let viewportSubscription = null;
++function subscribeViewport(callback) {
++  viewportSubscribers.add(callback);
++  if (viewportSubscription == null) {
++    viewportSubscription = Dimensions.addEventListener('change', () => {
++      for (const subscriber of viewportSubscribers) {
++        subscriber();
++      }
++    });
++  }
++  return () => {
++    viewportSubscribers.delete(callback);
++  };
++}
++function viewportSignature(reads, window) {
++  if (reads == null) {
++    return '';
++  }
++  const width = reads.width ?? window.width;
++  let signature = String(window.fontScale);
++  if (reads.units) {
++    return signature + ':' + width + 'x' + window.height;
++  }
++  for (const query of reads.queries) {
++    signature += mediaQueryMatches(query, width, window.height, reads.prefersReducedMotion) ? '1' : '0';
++  }
++  return signature;
++}
++function useStyleViewport() {
++  const [, rerender] = React.useReducer(count => count + 1, 0);
++  const viewport = useRef(null);
++  if (viewport.current == null) {
++    viewport.current = {
++      reads: null,
++      signature: ''
++    };
++  }
++  useEffect(() => {
++    const check = () => {
++      const current = viewport.current;
++      if (viewportSignature(current.reads, Dimensions.get('window')) !== current.signature) {
++        rerender();
++      }
++    };
++    check();
++    return subscribeViewport(check);
++  }, []);
++  return viewport.current;
++}
+ function useStyleProps(flatStyle, options) {
+   const {
+     customProperties,
+@@ -2245,11 +2435,15 @@ function useStyleProps(flatStyle, options) {
+     withInheritedStyle,
+     writingDirection: dir
+   } = options;
++  const viewport = useStyleViewport();
++  const windowDimensions = Dimensions.get('window');
++  const contentWidth = React.useContext(ViewportWidth);
+   const {
+     fontScale,
+     height,
+-    width
+-  } = useWindowDimensions();
++    width: windowWidth
++  } = windowDimensions;
++  const width = contentWidth ?? windowWidth;
+   const colorScheme = useColorScheme();
+   const {
+     scale: viewportScale
+@@ -2280,7 +2474,14 @@ function useStyleProps(flatStyle, options) {
+     handlers
+   } = usePseudoStates(flatStyle);
+   const prefersReducedMotion = usePrefersReducedMotion();
+-  const styleProps = props.call({
++  const startingStyle = {};
++  const reads = {
++    width: contentWidth,
++    units: false,
++    queries: [],
++    prefersReducedMotion
++  };
++  const styleOptions = {
+     active,
+     colorScheme: colorScheme === 'unspecified' ? 'light' : colorScheme,
+     customProperties: customProperties ?? emptyObject$1,
+@@ -2290,9 +2491,16 @@ function useStyleProps(flatStyle, options) {
+     inheritedFontSize: typeof inheritedFontSize === 'number' ? inheritedFontSize : undefined,
+     prefersReducedMotion,
+     viewportHeight: height,
++    viewportReads: reads,
+     viewportScale,
+     viewportWidth: width
++  };
++  const styleProps = props.call({
++    ...styleOptions,
++    startingStyle
+   }, flatStyle);
++  viewport.reads = reads;
++  viewport.signature = viewportSignature(reads, windowDimensions);
+   if (handlers != null) {
+     for (const handler of eventHandlerNames) {
+       const handlerValue = handlers[handler];
+@@ -2307,6 +2515,20 @@ function useStyleProps(flatStyle, options) {
+     }
+     styleProps.style.writingDirection = dir;
+   }
++  if (options.drawsTransitions === true && TransitionView != null) {
++    const transition = getTransitionViewProps(styleProps.style, resolveStyle(processStyle(startingStyle, true), styleOptions));
++    if (transition != null) {
++      const {
++        transitionDelay,
++        transitionDuration,
++        transitionProperty,
++        transitionTimingFunction,
++        ...style
++      } = styleProps.style;
++      styleProps.style = style;
++      styleProps.transition = transition;
++    }
++  }
+   const styleWithAnimations = useStyleTransition(styleProps.style);
+   if (styleProps.style !== styleWithAnimations) {
+     styleProps.animated = true;
+@@ -2349,7 +2571,9 @@ function useStyleProps(flatStyle, options) {
+   }
+   if (hasInheritableStyle) {
+     for (const key in styleProps.style) {
+-      if (!inheritedValues.hasOwnProperty(key)) {
++      // vega patch: `cursor` is inherited like CSS but is also a View style on React Native macOS (cursor rects);
++      // without it here no element shows `cursor: pointer`.
++      if (!inheritedValues.hasOwnProperty(key) || key === 'cursor') {
+         viewStyle[key] = styleProps.style[key];
+       }
+     }
+@@ -2506,6 +2730,7 @@ function useNativeProps(defaultProps, props, options) {
+     inheritableStyle
+   } = useStyleProps(extractedStyle, {
+     customProperties,
++    drawsTransitions: options.drawsTransitions,
+     provideInheritableStyle: options.provideInheritableStyle,
+     withTextStyle: options.withTextStyle,
+     withInheritedStyle: options.withInheritedStyle,
+@@ -2856,6 +3081,7 @@ function createStrictDOMComponent(tagName, defaultProps) {
+       nativeProps,
+       inheritableStyle
+     } = useNativeProps(defaultProps, props, {
++      drawsTransitions: true,
+       provideInheritableStyle,
+       withInheritedStyle: false,
+       withTextStyle: false
+@@ -2873,6 +3099,14 @@ function createStrictDOMComponent(tagName, defaultProps) {
+       nativeProps.role ??= 'list';
+     }
+     if (NativeComponent === Pressable) {
++      // vega-spike patch: React Native macOS's Pressable owns hover and press through onHoverIn/onHoverOut and
++      // onPressIn/onPressOut and drops mouse and pointer handlers passed to it, so :hover, :active and
++      // onMouseEnter never fire on pressable elements.
++      const { onMouseEnter, onMouseLeave, onPointerEnter, onPointerLeave, onPointerDown, onPointerUp, onPointerCancel } = nativeProps;
++      if (onMouseEnter != null || onPointerEnter != null) nativeProps.onHoverIn = combineEventHandlers(onMouseEnter, onPointerEnter);
++      if (onMouseLeave != null || onPointerLeave != null) nativeProps.onHoverOut = combineEventHandlers(onMouseLeave, onPointerLeave);
++      if (onPointerDown != null) nativeProps.onPressIn = onPointerDown;
++      if (onPointerUp != null || onPointerCancel != null) nativeProps.onPressOut = combineEventHandlers(onPointerUp, onPointerCancel);
+       if (props.disabled === true) {
+         nativeProps.disabled = true;
+         nativeProps.focusable = false;
+@@ -2923,6 +3157,14 @@ function createStrictDOMComponent(tagName, defaultProps) {
+     if (displayInsideValue === 'flex') {
+       nativeProps.style.flexShrink ??= 1;
+     }
++    if (nativeProps.transition != null) {
++      const {
++        transition
++      } = nativeProps;
++      delete nativeProps.transition;
++      Object.assign(nativeProps, transition);
++      NativeComponent = NativeComponent === Pressable ? TransitionPressable : TransitionView;
++    }
+     if (nativeProps.animated === true) {
+       if (NativeComponent === ViewNativeComponent) {
+         NativeComponent = Animated.View;
+@@ -3623,9 +3865,10 @@ function ThemeProvider(props) {
+   }) : children;
+ }
+ const contexts = {
++  ViewportWidth,
+   ThemeProvider: ThemeProvider,
+   ViewportProvider: ProvideViewportScale
+ };
+ const css = _css;
+ 
+-export { compat, contexts, css, html, useViewportScale as useViewportScale_DO_NOT_USE };
++export { compat, contexts, css, html, registerTransitionView, useViewportScale as useViewportScale_DO_NOT_USE };

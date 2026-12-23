@@ -1,0 +1,83 @@
+/*
+ * The button recipe (`controls.recipes.button` in vega-tokens) over the registry button's classes. The layer comes after
+ * Tailwind's utilities, where those classes are, so it sets the recipe's values only; a caller that gives a button side
+ * padding of its own at a breakpoint keeps it. The app declares the `--vega-button-*` properties it reads.
+ */
+@layer vega-button {
+  .vega-button {
+    @apply disabled:opacity-(--vega-button-disabled-opacity) aria-disabled:opacity-(--vega-button-disabled-opacity) pointer-coarse:min-h-(--vega-button-lg-height) pointer-coarse:min-w-(--vega-button-lg-height);
+  }
+  .vega-button-sm {
+    --button-label-icon-size: var(--vega-button-sm-glyph);
+    @apply h-(--vega-button-sm-height) [&_svg:not([class*='size-'])]:size-(--vega-button-sm-glyph);
+  }
+  .vega-button-sm:not(.vega-button-icon) {
+    @apply gap-(--vega-button-sm-gap) text-(length:--vega-button-sm-font-size)/(--vega-button-sm-line-height);
+  }
+  .vega-button-sm:not(.vega-button-icon, .vega-button-quiet, [class*=":px-"]) {
+    @apply px-(--vega-button-sm-padding-x) has-data-[icon=inline-end]:pr-(--vega-button-sm-icon-side-padding) has-data-[icon=inline-start]:pl-(--vega-button-sm-icon-side-padding);
+  }
+  .vega-button-sm.vega-button-icon {
+    @apply w-(--vega-button-sm-height);
+  }
+  .vega-button-md {
+    --button-label-icon-size: var(--vega-button-md-glyph);
+    @apply h-(--vega-button-md-height) [&_svg:not([class*='size-'])]:size-(--vega-button-md-glyph);
+  }
+  .vega-button-md:not(.vega-button-icon) {
+    @apply gap-(--vega-button-md-gap) text-(length:--vega-button-md-font-size)/(--vega-button-md-line-height);
+  }
+  .vega-button-md:not(.vega-button-icon, .vega-button-quiet, [class*=":px-"]) {
+    @apply px-(--vega-button-md-padding-x) has-data-[icon=inline-end]:pr-(--vega-button-md-icon-side-padding) has-data-[icon=inline-start]:pl-(--vega-button-md-icon-side-padding);
+  }
+  .vega-button-md.vega-button-icon {
+    @apply w-(--vega-button-md-height);
+  }
+  .vega-button-lg {
+    --button-label-icon-size: var(--vega-button-lg-glyph);
+    @apply h-(--vega-button-lg-height) [&_svg:not([class*='size-'])]:size-(--vega-button-lg-glyph);
+  }
+  .vega-button-lg:not(.vega-button-icon) {
+    @apply gap-(--vega-button-lg-gap) text-(length:--vega-button-lg-font-size)/(--vega-button-lg-line-height);
+  }
+  .vega-button-lg:not(.vega-button-icon, .vega-button-quiet, [class*=":px-"]) {
+    @apply px-(--vega-button-lg-padding-x) has-data-[icon=inline-end]:pr-(--vega-button-lg-icon-side-padding) has-data-[icon=inline-start]:pl-(--vega-button-lg-icon-side-padding);
+  }
+  .vega-button-lg.vega-button-icon {
+    @apply w-(--vega-button-lg-height);
+  }
+  .vega-button-primary {
+    @apply hover:bg-primary/(--vega-button-primary-hover-opacity);
+  }
+  .vega-button-secondary {
+    @apply bg-foreground/(--vega-button-secondary-fill-opacity) hover:bg-foreground/(--vega-button-secondary-hover-fill-opacity) active:bg-foreground/(--vega-button-secondary-pressed-fill-opacity) aria-expanded:bg-foreground/(--vega-button-secondary-hover-fill-opacity) aria-pressed:bg-foreground/(--vega-button-secondary-pressed-fill-opacity);
+  }
+  .vega-button-overlay:not([aria-expanded="true"]) {
+    @apply bg-background/(--vega-button-overlay-fill-opacity) hover:bg-background/(--vega-button-overlay-hover-fill-opacity);
+  }
+  .vega-button-overlay:not(
+    [aria-expanded="true"],
+    :focus-visible,
+    [aria-invalid="true"]
+  ) {
+    @apply border-white/(--vega-button-overlay-border-opacity) hover:border-white/(--vega-button-overlay-hover-border-opacity);
+  }
+  .vega-button-ghost:not(
+    :hover,
+    [aria-expanded="true"],
+    [aria-pressed="true"],
+    [aria-current="true"],
+    [data-slot="skeleton"]
+  ) {
+    @apply text-foreground/(--vega-button-ghost-label-opacity);
+  }
+  .vega-button-quiet {
+    @apply px-0 has-data-[icon=inline-end]:pr-0 has-data-[icon=inline-start]:pl-0;
+  }
+  .vega-button-danger {
+    @apply text-[color-mix(in_oklab,var(--destructive)_var(--vega-button-danger-label-mix-opacity),var(--foreground))] dark:bg-destructive/(--vega-button-danger-fill-opacity) dark:hover:bg-destructive/(--vega-button-danger-hover-fill-opacity);
+  }
+  .vega-button-danger:not([aria-invalid="true"]) {
+    @apply focus-visible:border-destructive/(--vega-button-danger-focus-opacity);
+  }
+}

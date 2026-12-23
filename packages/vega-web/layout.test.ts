@@ -1008,7 +1008,7 @@ test("joined actions stay aligned, independent buttons and posters compress", as
       assert.deepEqual(
         await scale(),
         name === "Watchlist"
-          ? ["0.98", "70ms", "none"]
+          ? ["0.98", "150ms", "none"]
           : ["none", "300ms", "none"]
       )
       await page.mouse.move(1, 1)

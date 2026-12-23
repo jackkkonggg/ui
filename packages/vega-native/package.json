@@ -1,6 +1,6 @@
 {
   "name": "@jackkkonggg/vega-native",
-  "version": "0.4.2",
+  "version": "0.5.0",
   "description": "Vega components for React Native on iOS and macOS.",
   "license": "MIT",
   "publishConfig": {
@@ -20,7 +20,9 @@
     "./controls": "./src/native-controls.ts",
     "./apple/VegaRailPaging.swift": "./apple/VegaRailPaging.swift",
     "./fonts/*": "./assets/fonts/*",
-    "./provider-settings": "./src/provider-settings.tsx"
+    "./provider-settings": "./src/provider-settings.tsx",
+    "./transition": "./src/transition/TransitionViewNativeComponent.ts",
+    "./package.json": "./package.json"
   },
   "files": [
     "src",
@@ -28,9 +30,11 @@
     "!src/**/*.test.tsx",
     "assets",
     "VegaNative.podspec",
+    "VegaNativeTransition.podspec",
     "apple",
     "ios",
     "macos",
+    "transition",
     "patches",
     "README.md",
     "LICENSE.md"
@@ -63,5 +67,15 @@
     "prepack": "node scripts/sync-settings-model.mjs --check",
     "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
     "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
+  },
+  "codegenConfig": {
+    "name": "VegaTransitionSpec",
+    "type": "components",
+    "jsSrcsDir": "src/transition",
+    "ios": {
+      "componentProvider": {
+        "VegaTransitionView": "VegaTransitionComponentView"
+      }
+    }
   }
 }

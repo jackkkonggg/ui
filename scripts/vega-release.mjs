@@ -5,7 +5,7 @@ import { pathToFileURL } from "node:url"
 
 const registry = "https://npm.pkg.github.com"
 const repo = "jackkkonggg/ui"
-const packages = ["tokens", "ui", "web", "native"]
+const packages = ["tokens", "ui", "web", "native", "controls"]
 const output = ".codex-artifacts/vega-release"
 const run = (cmd, ...args) =>
   execFileSync(cmd, args, { encoding: "utf8" }).trim()
@@ -26,13 +26,15 @@ export function bump(version, level) {
 
 export function bumps(level, selected) {
   if (!selected.length || selected.some((key) => !packages.includes(key)))
-    throw new Error("Choose one or more of tokens, ui, web, native")
+    throw new Error("Choose one or more of tokens, ui, web, native, controls")
   const changes = new Map(selected.map((key) => [key, level]))
   // Native pins both workspace packages. Web bundles the shared carousel model.
   if (changes.has("tokens") || changes.has("ui")) {
     for (const key of ["web", "native"])
       if (!changes.has(key)) changes.set(key, "patch")
   }
+  // The controls pin the tokens and both renderers they are built on.
+  if (changes.size && !changes.has("controls")) changes.set("controls", "patch")
   return changes
 }
 
@@ -112,7 +114,7 @@ function pack(releases) {
     )
     if (packed.name !== pkg.name || packed.version !== pkg.version)
       throw new Error(`Wrong archive: ${archive}`)
-    for (const key of ["ui", "tokens"]) {
+    for (const key of packages) {
       const dependency = manifest(key).pkg
       if (
         pkg.dependencies?.[dependency.name] &&

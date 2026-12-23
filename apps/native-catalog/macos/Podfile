@@ -5,6 +5,7 @@ prepare_react_native_project!
 
 target 'VegaCatalog' do
   pod 'VegaNative', :path => '../node_modules/@jackkkonggg/vega-native'
+  pod 'VegaNativeTransition', :path => '../node_modules/@jackkkonggg/vega-native'
   pod 'RNSVG', :path => '../node_modules/react-native-svg'
   pod 'RNCAsyncStorage', :path => '../node_modules/@react-native-async-storage/async-storage'
   renderer = '../node_modules/react-native-macos'

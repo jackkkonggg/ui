@@ -33,21 +33,24 @@
     "lint": "oxlint --deny-warnings --report-unused-disable-directives .",
     "lint:fix": "pnpm lint --fix",
     "preview": "turbo run preview",
-    "typecheck": "pnpm --filter=v4 typecheck && pnpm --filter @vega/native-catalog typecheck && pnpm --filter @jackkkonggg/vega-ui typecheck",
+    "typecheck": "pnpm --filter=v4 typecheck && pnpm --filter @vega/native-catalog typecheck && pnpm --filter @jackkkonggg/vega-ui typecheck && pnpm --filter @jackkkonggg/vega-controls typecheck",
     "format:write": "turbo run format:write",
     "format:check": "turbo run format:check",
     "sync:templates": "./scripts/sync-templates.sh \"templates/*\"",
     "check": "pnpm lint && turbo run typecheck format:check",
     "release": "changeset version",
     "version:vega": "node scripts/vega-release.mjs version",
+    "link:vega": "node scripts/vega-consumer.mjs link",
+    "restore:vega": "node scripts/vega-consumer.mjs restore",
+    "install:vega": "node scripts/vega-consumer.mjs install",
     "pack:vega": "node scripts/vega-release.mjs pack",
     "pub:beta": "cd packages/shadcn && pnpm pub:beta",
     "pub:rc": "cd packages/shadcn && pnpm pub:rc",
     "pub:release": "cd packages/shadcn && pnpm pub:release",
     "test:dev": "turbo run test --force --only",
-    "test": "pnpm --filter=v4 test && pnpm --filter @jackkkonggg/vega-native check:model && pnpm --filter @vega/native-catalog check:catalog && vitest run apps/v4 packages/vega-ui packages/vega-native",
+    "test": "pnpm --filter=v4 test && pnpm --filter @jackkkonggg/vega-native check:model && pnpm --filter @vega/native-catalog check:catalog && vitest run apps/v4 packages/vega-ui packages/vega-native packages/vega-controls",
     "validate:registries": "pnpm --filter=v4 validate:registries",
-    "test:vega": "pnpm --filter @jackkkonggg/vega-web test && vitest run packages/vega-native packages/vega-ui",
+    "test:vega": "pnpm --filter @jackkkonggg/vega-web test && pnpm --filter @jackkkonggg/vega-controls check && vitest run packages/vega-native packages/vega-ui packages/vega-controls",
     "test:apps": "pnpm --filter=v4 test:apps",
     "start": "pnpm --filter=v4 start"
   },
@@ -95,7 +98,8 @@
       }
     },
     "patchedDependencies": {
-      "react-native-macos@0.83.1": "packages/vega-native/patches/react-native-macos@0.83.1.patch"
+      "react-native-macos@0.83.1": "packages/vega-native/patches/react-native-macos@0.83.1.patch",
+      "react-strict-dom@0.0.55": "packages/vega-native/patches/react-strict-dom@0.0.55.patch"
     }
   }
 }

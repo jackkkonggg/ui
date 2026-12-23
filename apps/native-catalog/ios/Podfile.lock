@@ -2587,8 +2587,36 @@ PODS:
     - SocketRocket
     - Yoga
   - SocketRocket (0.7.1)
-  - VegaNative (0.3.8):
+  - VegaNative (0.5.0):
     - React-Core
+  - VegaNativeTransition (0.5.0):
+    - boost
+    - DoubleConversion
+    - fast_float
+    - fmt
+    - glog
+    - hermes-engine
+    - RCT-Folly
+    - RCT-Folly/Fabric
+    - RCTRequired
+    - RCTTypeSafety
+    - React-Core
+    - React-debug
+    - React-Fabric
+    - React-featureflags
+    - React-graphics
+    - React-ImageManager
+    - React-jsi
+    - React-NativeModulesApple
+    - React-RCTFabric
+    - React-renderercss
+    - React-rendererdebug
+    - React-utils
+    - ReactCodegen
+    - ReactCommon/turbomodule/bridging
+    - ReactCommon/turbomodule/core
+    - SocketRocket
+    - Yoga
   - Yoga (0.0.0)
 
 DEPENDENCIES:
@@ -2674,6 +2702,7 @@ DEPENDENCIES:
   - RNSVG (from `../node_modules/react-native-svg`)
   - SocketRocket (~> 0.7.1)
   - "VegaNative (from `../node_modules/@jackkkonggg/vega-native`)"
+  - "VegaNativeTransition (from `../node_modules/@jackkkonggg/vega-native`)"
   - Yoga (from `../node_modules/react-native/ReactCommon/yoga`)
 
 SPEC REPOS:
@@ -2842,6 +2871,8 @@ EXTERNAL SOURCES:
     :path: "../node_modules/react-native-svg"
   VegaNative:
     :path: "../node_modules/@jackkkonggg/vega-native"
+  VegaNativeTransition:
+    :path: "../node_modules/@jackkkonggg/vega-native"
   Yoga:
     :path: "../node_modules/react-native/ReactCommon/yoga"
 
@@ -2926,9 +2957,10 @@ SPEC CHECKSUMS:
   RNCAsyncStorage: 29f0230e1a25f36c20b05f65e2eb8958d6526e82
   RNSVG: fe97058a8b80b065ec20e9560186506fdc3a5da6
   SocketRocket: d4aabe649be1e368d1318fdf28a022d714d65748
-  VegaNative: 400ccdbe45f8d333a43c6d05b5b98277b59e0b0c
+  VegaNative: 5bda9b3cbd1a153f9fd84cd8363ffab2888449b0
+  VegaNativeTransition: 3f6a588d3556f81054b706775b62b8d150fd6df5
   Yoga: d2ed98551adb569fc38be0148666854e1ff60692
 
-PODFILE CHECKSUM: e3798c37be7e9157b08e6e1e8afa083e170b7857
+PODFILE CHECKSUM: fbbe81758ba73bd5990bfedd85ba55bd6130ff0d
 
 COCOAPODS: 1.17.0

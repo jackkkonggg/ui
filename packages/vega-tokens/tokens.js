@@ -64,7 +64,7 @@ export const motionCurve = {
 }
 
 export const motionDuration = {
-  "press": 70,
+  "press": 150,
   "snap": 150,
   "release": 300,
   "ui": 300,

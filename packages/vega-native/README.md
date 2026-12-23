@@ -21,6 +21,19 @@ pod 'VegaNative', :path => '../node_modules/@jackkkonggg/vega-native'
 
 For the macOS 0.83.1 renderer, copy the [renderer patch](patches/react-native-macos@0.83.1.patch) into the consuming workspace and register it under `pnpm.patchedDependencies["react-native-macos@0.83.1"]` before installing pods. It aligns clickable text with its glyphs, refreshes cursor regions when controls are disabled or clipped, and uses an AppKit secure text field so password inputs can receive focus safely. This workspace already applies it.
 
+### Transition view and react-strict-dom
+
+The [react-strict-dom patch](patches/react-strict-dom@0.0.55.patch) hands CSS transitions and `@starting-style` to
+`TransitionView` from `@jackkkonggg/vega-native/transition`, a Core Animation view. Register the patch as above, under
+`react-strict-dom@0.0.55`. React Native's codegen reads this package's `codegenConfig` in every host, so each Podfile
+needs the view's pod beside `VegaNative`, or without it:
+
+```ruby
+pod 'VegaNativeTransition', :path => '../node_modules/@jackkkonggg/vega-native'
+```
+
+Import `@jackkkonggg/vega-controls/register-transitions` once in the entry file, before anything renders.
+
 Add `Onest.ttf`, `IBMPlexMono-500.ttf` and `IBMPlexMono-600.ttf` from the package’s `assets/fonts` directory to the host’s Copy Bundle Resources phase. Register the bundled fonts before mounting React. The [catalog host](../../apps/native-catalog/apple/CatalogHost.mm) uses Core Text on both platforms. For custom native text, use the package’s `nativeTextStyle(role, width)`. It maps the shared type role to the registered PostScript face for each IBM Plex Mono weight. The Phosphor glyphs travel with the Metro bundle.
 
 On macOS, use the react-native-macos renderer for both application and dependency imports of `react-native`. The [catalog Metro configuration](../../apps/native-catalog/metro.config.cjs) shows how both renderers can share one entry point. The VegaNative pod provides scroll-edge masks and message blur on both platforms, and scopes accessibility to the foreground overlay on AppKit.
@@ -101,7 +114,7 @@ panel narrower than the window, including keyboard movement across rows.
 
 ## Interaction and motion
 
-Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 70 ms and release over 300 ms. Leave room at the edges for that movement. A closed popup’s trigger, a select’s trigger and a radio card answer the same way. A trigger stays still while its popup is open, and so does a busy control. Pass `pressFeedback={false}` to a `Button` that is structural navigation. `ButtonGroup` keeps its segments stationary and owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. Each half of a `SplitButton` answers alone, with everything it holds: it grows away from the seam under the pointer and compresses toward it on press. A disabled or pending half, and one whose menu is open, keeps still.
+Use the [shared Vega rules](../../docs/vega-direction.md) on both Apple platforms. Independent buttons grow to 102% on pointer hover, compress to 98% in 150 ms and release over 300 ms. Leave room at the edges for that movement. A closed popup’s trigger, a select’s trigger and a radio card answer the same way. A trigger stays still while its popup is open, and so does a busy control. Pass `pressFeedback={false}` to a `Button` that is structural navigation. `ButtonGroup` keeps its segments stationary and owns each outlined seam once, including vertical groups. An active neighbor can highlight the shared border. Each half of a `SplitButton` answers alone, with everything it holds: it grows away from the seam under the pointer and compresses toward it on press. A disabled or pending half, and one whose menu is open, keeps still.
 
 Use `ActionGroup` for separate actions in a row. Its default gap is 8 points. Pair text and icon sizes by suffix, such as `size="lg"` and `size="icon-lg"`. The xs, sm, default and lg controls have minimum heights of 24, 32, 40 and 48 points. Their matching icon slots are 12, 16, 16 and 20 points. Use `ProgressButton progress={fraction}` to show a 0–1 progress value at the bottom edge without changing button geometry.
 

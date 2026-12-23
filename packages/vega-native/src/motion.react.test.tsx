@@ -272,7 +272,7 @@ it("holds an open trigger, presses standalone actions and cancels a pending rele
   expect(native.runs).toHaveLength(0)
   await render(<Press down />)
   expect(native.runs[0].toValue).toBe(0.98)
-  expect(native.runs[0].duration).toBe(70)
+  expect(native.runs[0].duration).toBe(150)
   await render(<Press down={false} />)
   expect(native.runs[0].stopped).toBe(true)
   expect(native.runs[1].duration).toBe(300)
@@ -666,7 +666,7 @@ it("interrupts a poster compression on touch cancellation", async () => {
     frame.dispatchEvent(new Event("touchstart", { bubbles: true }))
   })
   expect(native.runs[0]).toMatchObject({
-    duration: 70,
+    duration: 150,
     toValue: 0.98,
     easing: motion.spring,
   })

@@ -1,5 +1,5 @@
 :root {
-  --vega-motion-press: 70ms;
+  --vega-motion-press: 150ms;
   --vega-motion-snap: 150ms;
   --vega-motion-ui: 300ms;
   --vega-motion-release: 300ms;

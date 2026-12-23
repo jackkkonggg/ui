@@ -28,6 +28,7 @@ jobs:
       - run: node --test scripts/vega-release.test.mjs
       - run: pnpm --filter @jackkkonggg/vega-tokens test
       - run: pnpm --filter @jackkkonggg/vega-ui typecheck
+      - run: pnpm --filter @jackkkonggg/vega-controls typecheck
       - run: pnpm --filter @jackkkonggg/vega-web exec playwright install --with-deps --only-shell chromium
       - run: pnpm test:vega
       - run: pnpm pack:vega

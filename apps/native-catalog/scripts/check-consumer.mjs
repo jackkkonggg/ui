@@ -94,6 +94,8 @@ try {
   const native = join(sandbox, "node_modules/@jackkkonggg/vega-native")
   for (const file of [
     "VegaNative.podspec",
+    "VegaNativeTransition.podspec",
+    "transition/VegaTransitionComponentView.mm",
     "apple/VegaScrollFadeManager.m",
     "ios/VegaMessageBlurManager.m",
     "macos/VegaAccessibilityBoundaryManager.m",

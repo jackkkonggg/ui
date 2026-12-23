@@ -45,6 +45,8 @@ comparison and XCUITests catch them there.
      `vega/packages/universal-ui` already does for `label-swap`. Callers never import a host file directly.
    - A purely presentational component written fully in react-strict-dom has no host files: `.types.ts` and one
      `.tsx`.
+   - A control's visible part is one react-strict-dom face that both hosts draw (`menu-face.tsx`), in
+     [vega-controls](vega-packages.md#where-a-control-lives).
    - A component without interaction state has no `-model.ts`.
 
 2. **Shared, decided once.**
@@ -55,7 +57,7 @@ comparison and XCUITests catch them there.
      than reimplementing it. `@ui-sdk/core` modules without DOM dependencies (text matching, dates, numbers, drawer and
      gesture maths) may be used here.
    - **Values.** Colour, type, spacing and motion come from tokens and motion recipes (rule 7). Host files contain no
-     numeric durations, curves or colours.
+     sizes, durations, curves or colours.
 3. **Per-platform, allowed in host files.**
    - **Rendering.** DOM and CSS on web, native views on Apple platforms. Includes effects one side lacks, such as CSS
      keyframes and blur on web or Liquid Glass on native.
@@ -249,7 +251,7 @@ The eight-second default autoplay interval is a clock, separate from transition 
 
 | Token | Duration | Use |
 | --- | ---: | --- |
-| `press` | 70 ms | Contact on an action |
+| `press` | 150 ms | Contact on an action |
 | `snap` | 150 ms | Icon morphs, label fades, colour, popup and dialog exit |
 | `release` | 300 ms | Release and switch thumb |
 | `ui` | 300 ms | Width and height changes, tab travel, popup entry, dialog scale in, sheet exit and page reveal |

@@ -1,0 +1,87 @@
+{
+  "name": "@jackkkonggg/vega-controls",
+  "version": "0.1.0",
+  "description": "Vega controls drawn once for the web, iOS and macOS.",
+  "license": "MIT",
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com",
+    "access": "restricted"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jackkkonggg/ui.git",
+    "directory": "packages/vega-controls"
+  },
+  "type": "module",
+  "exports": {
+    "./button": {
+      "react-native": "./src/button/button.native.tsx",
+      "default": "./src/button/button.tsx"
+    },
+    "./button.css": "./src/button/button.css",
+    "./button-element": "./src/button/button-element.tsx",
+    "./confirm-dialog": "./src/dialog/confirm-dialog.tsx",
+    "./dialog": {
+      "react-native": "./src/dialog/dialog.native.tsx",
+      "default": "./src/dialog/dialog.tsx"
+    },
+    "./fade": "./src/fade/fade.tsx",
+    "./fullscreen-layer": "./src/fullscreen-layer.ts",
+    "./host": {
+      "react-native": "./src/host.native.ts",
+      "default": "./src/host.ts"
+    },
+    "./icon-context": "./src/icon-context.ts",
+    "./key-press": "./src/key-press.native.ts",
+    "./measure": "./src/measure.native.ts",
+    "./motion.css": "./src/motion.css.ts",
+    "./open-state": "./src/open-state.ts",
+    "./placement": "./src/placement.ts",
+    "./presence": "./src/presence.ts",
+    "./overlay.types": "./src/overlay.types.ts",
+    "./register-transitions": "./src/register-transitions.native.ts",
+    "./tooltip": {
+      "react-native": "./src/tooltip/tooltip.native.tsx",
+      "default": "./src/tooltip/tooltip.tsx"
+    }
+  },
+  "files": [
+    "src",
+    "!src/**/*.test.ts",
+    "!src/**/*.test.tsx",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "generate": "node generate.mjs",
+    "check": "node generate.mjs --check",
+    "typecheck": "tsc -p tsconfig.json && tsc -p tsconfig.native.json",
+    "prepack": "node generate.mjs --check",
+    "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
+    "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
+  },
+  "dependencies": {
+    "@jackkkonggg/vega-native": "workspace:*",
+    "@jackkkonggg/vega-tokens": "workspace:*",
+    "@jackkkonggg/vega-web": "workspace:*",
+    "@ui-sdk/core": "0.1.0-beta.24",
+    "@ui-sdk/react": "0.1.0-beta.24",
+    "tailwind-merge": "^3.6.0"
+  },
+  "peerDependencies": {
+    "react": "^19.2.0",
+    "react-strict-dom": "0.0.55"
+  },
+  "devDependencies": {
+    "@asamuzakjp/css-color": "5.1.11",
+    "@types/react": "19.2.2",
+    "react": "19.2.0",
+    "react-dom": "19.2.0",
+    "react-native": "0.83.10",
+    "react-strict-dom": "0.0.55",
+    "typescript": "^5.9.2"
+  }
+}

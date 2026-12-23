@@ -16,8 +16,13 @@ test("a shared release updates both renderers once, preserving explicit bumps", 
     web: "minor",
     ui: "minor",
     native: "patch",
+    controls: "patch",
   })
-  assert.deepEqual([...bumps("patch", ["native"])], [["native", "patch"]])
+  assert.deepEqual(Object.fromEntries(bumps("minor", ["native"])), {
+    native: "minor",
+    controls: "patch",
+  })
+  assert.deepEqual([...bumps("patch", ["controls"])], [["controls", "patch"]])
   assert.throws(() => bumps("patch", ["shadcn"]))
 })
 

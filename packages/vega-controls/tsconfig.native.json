@@ -1,0 +1,24 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "lib": ["ES2022", "WebWorker"],
+    "customConditions": ["react-native"],
+    "moduleSuffixes": [".native", ""],
+    "paths": {
+      "react-strict-dom": [
+        "./node_modules/react-strict-dom/dist/native/index.d.ts"
+      ]
+    }
+  },
+  "include": ["src"],
+  "exclude": [
+    "src/**/*.test.*",
+    "src/button/button.tsx",
+    "src/button/button-element.tsx",
+    "src/dialog/dialog.tsx",
+    "src/tooltip/tooltip.tsx",
+    "src/fullscreen-layer.ts",
+    "src/host.ts",
+    "src/text.ts"
+  ]
+}
