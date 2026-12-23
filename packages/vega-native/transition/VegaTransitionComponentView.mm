@@ -47,7 +47,14 @@ static NSString *const LoopOpacityKey = @"vega-transition-loop-opacity";
     // A transition starts from what shows now, so one that turns around mid-way does not jump.
     CALayer *shown = self.layer.presentationLayer ?: self.layer;
     float fromOpacity = shown.opacity;
-    CATransform3D fromTransform = shown.transform;
+    // With no motion running, the view's own transform: what shows may still be a recycled view's last pose. AppKit
+    // clears a layer's transform as it lays the view out, so there the view keeps it.
+#if TARGET_OS_OSX
+    CATransform3D ownTransform = self.transform3D;
+#else
+    CATransform3D ownTransform = self.layer.transform;
+#endif
+    CATransform3D fromTransform = [self.layer animationForKey:TransformKey] ? shown.transform : ownTransform;
     [super updateProps:props oldProps:oldProps];
     // A view that is being created (no old props) or is outside a window takes its values at once.
     BOOL live = oldProps != nullptr && self.window != nil;

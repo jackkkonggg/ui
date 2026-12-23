@@ -3,7 +3,6 @@ import { css, html } from "react-strict-dom"
 
 import { Button } from "../button/button"
 import { useControlsHost } from "../host"
-import { layers } from "../layers"
 import { motion } from "../motion.css"
 import { breaks, roles } from "../text"
 import { colors, media, sizes, tints } from "../values.css"
@@ -97,7 +96,7 @@ export function DialogDescriptionFace({
 export function DialogBody({
   heading,
   actions,
-  focusedAction,
+  autoFocusAction,
   footer,
   onClose,
   children,
@@ -105,14 +104,14 @@ export function DialogBody({
   /** The title and description, wrapped in whatever the host needs to tie them to the dialog. */
   heading: ReactNode
   actions?: readonly DialogAction[]
-  /** A host whose panel keeps the keyboard names the action to ring, or null for none. The browser rings its own. */
-  focusedAction?: number | null
+  /** The action that takes the keyboard as the dialog opens, for a host that does not find it through `footer`. */
+  autoFocusAction?: number
   footer?: Ref<HTMLDivElement>
   /** Draws the corner close button, which calls it. */
   onClose?: () => void
   children?: ReactNode
 }) {
-  const { closeIcon } = useControlsHost()
+  const { icons } = useControlsHost()
   return (
     <>
       <html.div data-slot="dialog-header" style={styles.header}>
@@ -126,28 +125,17 @@ export function DialogBody({
           data-dialog-actions=""
           style={styles.footer}
         >
-          {actions.map((action, index) => {
-            const button = (
-              <Button
-                key={action.label}
-                variant={action.variant ?? "secondary"}
-                disabled={action.disabled}
-                onPress={action.onPress}
-              >
-                {action.label}
-              </Button>
-            )
-            return focusedAction === undefined ? (
-              button
-            ) : (
-              <html.div key={action.label} style={styles.action}>
-                {button}
-                {focusedAction === index && (
-                  <html.div aria-hidden style={[layers.inert, styles.ring]} />
-                )}
-              </html.div>
-            )
-          })}
+          {actions.map((action, index) => (
+            <Button
+              key={action.label}
+              variant={action.variant ?? "secondary"}
+              disabled={action.disabled}
+              autoFocus={index === autoFocusAction || undefined}
+              onPress={action.onPress}
+            >
+              {action.label}
+            </Button>
+          ))}
         </html.div>
       )}
       {onClose !== undefined && (
@@ -159,7 +147,7 @@ export function DialogBody({
             label="Close"
             onPress={onClose}
           >
-            {closeIcon}
+            {icons.close}
           </Button>
         </html.div>
       )}
@@ -187,18 +175,6 @@ const styles = css.create({
     flexDirection: { default: "column-reverse", [media.smUp]: "row" },
     justifyContent: { default: null, [media.smUp]: "flex-end" },
     gap: sizes.dialogFooterGap,
-  },
-  action: { position: "relative", display: "flex", flexDirection: "column" },
-  ring: {
-    position: "absolute",
-    top: `-${sizes.focusRingWidth}`,
-    right: `-${sizes.focusRingWidth}`,
-    bottom: `-${sizes.focusRingWidth}`,
-    left: `-${sizes.focusRingWidth}`,
-    borderWidth: sizes.focusRingWidth,
-    borderStyle: "solid",
-    borderColor: colors.ring,
-    opacity: sizes.focusRingOpacity,
   },
   close: {
     position: "absolute",

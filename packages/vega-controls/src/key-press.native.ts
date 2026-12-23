@@ -11,6 +11,11 @@ export function notePress(byKey: boolean) {
   theirs = keyboardInput()
 }
 
+/** Notes a key heard by an open panel, pressing nothing yet. */
+export function noteKey() {
+  notePress(true)
+}
+
 /** Notes the mouse moving onto a control. */
 export function notePointer() {
   ours = false

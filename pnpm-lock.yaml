@@ -12,7 +12,7 @@ packageExtensionsChecksum: sha256-5xwqV0Xm0bna/9c3RXU7OvpTUl7eZ8rqa4Oaoj+NAFs=
 
 patchedDependencies:
   react-native-macos@0.83.1:
-    hash: 0966f73b49c9b9acb4b7bb1fe190cfb9c7b1ddec03ae62297813ecec993ee9bd
+    hash: 0d02a31f8cb70cfd0153df890342a8228e225534c7c0ec547efa3255401a5bdb
     path: packages/vega-native/patches/react-native-macos@0.83.1.patch
   react-strict-dom@0.0.55:
     hash: 1fb45969791af68b1edb667734e117e4d0cb05c9cfc46325f582f3fe8ff9bc05
@@ -133,7 +133,7 @@ importers:
         version: 0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0)
       react-native-macos:
         specifier: 0.83.1
-        version: 0.83.1(patch_hash=0966f73b49c9b9acb4b7bb1fe190cfb9c7b1ddec03ae62297813ecec993ee9bd)(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))(react@19.2.0)
+        version: 0.83.1(patch_hash=0d02a31f8cb70cfd0153df890342a8228e225534c7c0ec547efa3255401a5bdb)(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))(react@19.2.0)
       react-native-svg:
         specifier: 15.16.2
         version: 15.16.2(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))(react@19.2.0)
@@ -870,6 +870,9 @@ importers:
       '@asamuzakjp/css-color':
         specifier: 5.1.11
         version: 5.1.11
+      '@base-ui/react':
+        specifier: 1.9.0
+        version: 1.9.0(@date-fns/tz@1.3.1)(@types/react@19.2.2)(date-fns@4.1.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
       '@types/react':
         specifier: 19.2.2
         version: 19.2.2
@@ -1661,8 +1664,35 @@ packages:
       date-fns:
         optional: true
 
+  '@base-ui/react@1.9.0':
+    resolution: {integrity: sha512-S8CSYosASBKtpL8SWUfS78rFElfLijiCgA7oHOK22jCJ95FULsYyKwBNFOgudt0RA+/7yNc7F81bOvQnRgbBiQ==}
+    engines: {node: '>=14.0.0'}
+    peerDependencies:
+      '@date-fns/tz': ^1.2.0
+      '@types/react': 19.2.2
+      date-fns: ^4.0.0
+      react: ^17 || ^18 || ^19
+      react-dom: ^17 || ^18 || ^19
+    peerDependenciesMeta:
+      '@date-fns/tz':
+        optional: true
+      '@types/react':
+        optional: true
+      date-fns:
+        optional: true
+
   '@base-ui/utils@0.3.1':
     resolution: {integrity: sha512-gFFiltORVmW/N6IILTGxizP3PBpVpysqML1ALY5Vk0mH+7faVkCknOU31goYHN5Aoek2dkjxva1XOD2Ce9WuIg==}
+    peerDependencies:
+      '@types/react': 19.2.2
+      react: ^17 || ^18 || ^19
+      react-dom: ^17 || ^18 || ^19
+    peerDependenciesMeta:
+      '@types/react':
+        optional: true
+
+  '@base-ui/utils@0.5.0':
+    resolution: {integrity: sha512-dYGGcEttjkYiMoa5nHm8vLaJ2UcuTWxo3BFAwOYXeRg/q7UVVvA6cacEIXEs3FgBfK1CGtW1ptElqs7wsx+t9A==}
     peerDependencies:
       '@types/react': 19.2.2
       react: ^17 || ^18 || ^19
@@ -2561,8 +2591,20 @@ packages:
   '@floating-ui/core@1.7.5':
     resolution: {integrity: sha512-1Ih4WTWyw0+lKyFMcBHGbb5U5FtuHJuujoyyr5zTaWS5EYMeT6Jb2AuDeftsCsEuchO+mM2ij5+q9crhydzLhQ==}
 
+  '@floating-ui/core@1.8.1':
+    resolution: {integrity: sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA==}
+
   '@floating-ui/dom@1.7.6':
     resolution: {integrity: sha512-9gZSAI5XM36880PPMm//9dfiEngYoC6Am2izES1FF406YFsjvyBMmeJ2g4SAju3xWwtuynNRFL2s9hgxpLI5SQ==}
+
+  '@floating-ui/dom@1.8.1':
+    resolution: {integrity: sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ==}
+
+  '@floating-ui/react-dom@2.1.10':
+    resolution: {integrity: sha512-rbjyfi7cBNlrZQ1lV1v1WDz3U8C9licdR8uN0f2c3k3Oe7ows+ZEX8wXeMAeJDPaum007laTEP2P3KesMNOd3Q==}
+    peerDependencies:
+      react: '>=16.8.0'
+      react-dom: '>=16.8.0'
 
   '@floating-ui/react-dom@2.1.8':
     resolution: {integrity: sha512-cC52bHwM/n/CxS87FH0yWdngEZrjdtLW/qVruo68qg+prK7ZQ4YGdut2GyDVpoGeAYe/h899rVeOVm6Oi40k2A==}
@@ -2572,6 +2614,9 @@ packages:
 
   '@floating-ui/utils@0.2.11':
     resolution: {integrity: sha512-RiB/yIh78pcIxl6lLMG0CgBXAZ2Y0eVHqMPYugu+9U0AeT6YBeiJpf7lbdJNIugFP5SIjwNRgo4DhR1Qxi26Gg==}
+
+  '@floating-ui/utils@0.2.13':
+    resolution: {integrity: sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg==}
 
   '@fontsource-variable/dm-sans@5.3.0':
     resolution: {integrity: sha512-BpUG5bqePiDFMBM4ZtLSlPdAIOM990uB1dlXzIf4aw21yQR7BmykedLXXXMqGWsR18aMLOsbWccwJNh3ztTQaA==}
@@ -9337,6 +9382,9 @@ packages:
   reselect@5.2.0:
     resolution: {integrity: sha512-AgZ3UOZm3YndfrJ4OYjgrT7bmCm/1iqkjvEfH/oYjzh6PD2qw4QuT3jjnXIrpdt4MTpMXclMT3lXbmRY+XRakw==}
 
+  reselect@5.4.0:
+    resolution: {integrity: sha512-ctMQkknXkJENJBshtyFPQ649/icfW2AwdPI5yKPUaRXeCgjm0a+TSfVv+KCin5BrvMp6j58VCnfU4gDXiFEQEQ==}
+
   resolve-from@4.0.0:
     resolution: {integrity: sha512-pb/MYmXstAkysRFx8piNI1tGFNQIFA3vkE3Gq4EuA1dF6gHp/+vgZqsCGJapvy8N3Q+4o7FwvquPJcnZ7RYy4g==}
     engines: {node: '>=4'}
@@ -10154,6 +10202,11 @@ packages:
 
   use-sync-external-store@1.6.0:
     resolution: {integrity: sha512-Pp6GSwGP/NrPIrxVFAIkOQeyw8lFenOHijQWkUTrDvrF4ALqylP2C/KCkeS9dpUM3KvYRQhna5vt7IL95+ZQ9w==}
+    peerDependencies:
+      react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
+
+  use-sync-external-store@1.7.0:
+    resolution: {integrity: sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A==}
     peerDependencies:
       react: ^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0
 
@@ -11281,6 +11334,20 @@ snapshots:
       '@types/react': 19.2.2
       date-fns: 4.1.0
 
+  '@base-ui/react@1.9.0(@date-fns/tz@1.3.1)(@types/react@19.2.2)(date-fns@4.1.0)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
+    dependencies:
+      '@babel/runtime': 7.29.17
+      '@base-ui/utils': 0.5.0(@types/react@19.2.2)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@floating-ui/react-dom': 2.1.10(react-dom@19.2.0(react@19.2.0))(react@19.2.0)
+      '@floating-ui/utils': 0.2.13
+      react: 19.2.0
+      react-dom: 19.2.0(react@19.2.0)
+      use-sync-external-store: 1.7.0(react@19.2.0)
+    optionalDependencies:
+      '@date-fns/tz': 1.3.1
+      '@types/react': 19.2.2
+      date-fns: 4.1.0
+
   '@base-ui/utils@0.3.1(@types/react@19.2.2)(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
       '@babel/runtime': 7.29.2
@@ -11289,6 +11356,17 @@ snapshots:
       react-dom: 19.2.3(react@19.2.3)
       reselect: 5.2.0
       use-sync-external-store: 1.6.0(react@19.2.3)
+    optionalDependencies:
+      '@types/react': 19.2.2
+
+  '@base-ui/utils@0.5.0(@types/react@19.2.2)(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
+    dependencies:
+      '@babel/runtime': 7.29.17
+      '@floating-ui/utils': 0.2.13
+      react: 19.2.0
+      react-dom: 19.2.0(react@19.2.0)
+      reselect: 5.4.0
+      use-sync-external-store: 1.7.0(react@19.2.0)
     optionalDependencies:
       '@types/react': 19.2.2
 
@@ -11998,10 +12076,25 @@ snapshots:
     dependencies:
       '@floating-ui/utils': 0.2.11
 
+  '@floating-ui/core@1.8.1':
+    dependencies:
+      '@floating-ui/utils': 0.2.13
+
   '@floating-ui/dom@1.7.6':
     dependencies:
       '@floating-ui/core': 1.7.5
       '@floating-ui/utils': 0.2.11
+
+  '@floating-ui/dom@1.8.1':
+    dependencies:
+      '@floating-ui/core': 1.8.1
+      '@floating-ui/utils': 0.2.13
+
+  '@floating-ui/react-dom@2.1.10(react-dom@19.2.0(react@19.2.0))(react@19.2.0)':
+    dependencies:
+      '@floating-ui/dom': 1.8.1
+      react: 19.2.0
+      react-dom: 19.2.0(react@19.2.0)
 
   '@floating-ui/react-dom@2.1.8(react-dom@19.2.3(react@19.2.3))(react@19.2.3)':
     dependencies:
@@ -12010,6 +12103,8 @@ snapshots:
       react-dom: 19.2.3(react@19.2.3)
 
   '@floating-ui/utils@0.2.11': {}
+
+  '@floating-ui/utils@0.2.13': {}
 
   '@fontsource-variable/dm-sans@5.3.0': {}
 
@@ -19126,7 +19221,7 @@ snapshots:
 
   react-is@18.3.1: {}
 
-  react-native-macos@0.83.1(patch_hash=0966f73b49c9b9acb4b7bb1fe190cfb9c7b1ddec03ae62297813ecec993ee9bd)(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))(react@19.2.0):
+  react-native-macos@0.83.1(patch_hash=0d02a31f8cb70cfd0153df890342a8228e225534c7c0ec547efa3255401a5bdb)(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))(react@19.2.0):
     dependencies:
       '@jest/create-cache-key-function': 29.7.0
       '@react-native-macos/virtualized-lists': 0.83.1(@types/react@19.2.2)(react-native@0.83.10(@babel/core@7.29.13)(@react-native-community/cli@20.1.3(typescript@5.9.2))(@react-native/metro-config@0.83.10(@babel/core@7.29.13))(@types/react@19.2.2)(react@19.2.0))(react@19.2.0)
@@ -19549,6 +19644,8 @@ snapshots:
   reselect@5.1.1: {}
 
   reselect@5.2.0: {}
+
+  reselect@5.4.0: {}
 
   resolve-from@4.0.0: {}
 
@@ -20466,6 +20563,10 @@ snapshots:
   use-sync-external-store@1.6.0(react@19.2.3):
     dependencies:
       react: 19.2.3
+
+  use-sync-external-store@1.7.0(react@19.2.0):
+    dependencies:
+      react: 19.2.0
 
   util-deprecate@1.0.2: {}
 

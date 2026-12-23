@@ -8,5 +8,6 @@ export const layers = css.create({
   fill: { position: "absolute", top: 0, left: 0, right: 0, bottom: 0 },
   inert: { pointerEvents: "none" },
   passThrough: { pointerEvents: BOX_NONE },
+  row: { display: "flex", flexDirection: "row" },
   column: { display: "flex", flexDirection: "column" },
 })

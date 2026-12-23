@@ -1,7 +1,6 @@
 "use client"
 
 import { useRef } from "react"
-import { sourceOf } from "@ui-sdk/core"
 import {
   DialogBackdrop,
   DialogContent,
@@ -10,12 +9,12 @@ import {
   DialogTitle,
 } from "@ui-sdk/react/dialog"
 import { css } from "react-strict-dom"
-import { merge } from "react-strict-dom/runtime"
 
 import { fullscreenLayer } from "../fullscreen-layer"
 import { useOpenState } from "../open-state"
 import { dialog as recipe } from "../recipes"
-import { media, sizes } from "../values.css"
+import { colors, media, sizes } from "../values.css"
+import { classesOf } from "../web-classes"
 import {
   DialogBody,
   DialogDescriptionFace,
@@ -38,6 +37,7 @@ export function Dialog({
   dismissible = true,
   showCloseButton = true,
   width = recipe.width,
+  bare = false,
   ...openState
 }: DialogProps) {
   const [open, setOpen] = useOpenState(openState)
@@ -77,55 +77,48 @@ export function Dialog({
           classesOf([
             placement.panel,
             dialogFace.panel,
-            dialogFace.body,
+            bare ? placement.reading : dialogFace.body,
             dialogFace.panelMotion,
             open ? dialogFace.panelShown : dialogFace.panelHidden,
           ])
         }
+        aria-label={bare ? title : undefined}
         style={{ width }}
       >
-        <DialogBody
-          heading={
-            <>
-              <DialogTitle
-                render={({ id, ref, children }) => (
-                  <DialogTitleFace {...{ id, ref, children }} />
-                )}
-              >
-                {title}
-              </DialogTitle>
-              {description !== undefined && (
-                <DialogDescription
+        {bare ? (
+          children
+        ) : (
+          <DialogBody
+            heading={
+              <>
+                <DialogTitle
                   render={({ id, ref, children }) => (
-                    <DialogDescriptionFace {...{ id, ref, children }} />
+                    <DialogTitleFace {...{ id, ref, children }} />
                   )}
                 >
-                  {description}
-                </DialogDescription>
-              )}
-            </>
-          }
-          actions={actions}
-          footer={footer}
-          onClose={showCloseButton ? () => setOpen(false) : undefined}
-        >
-          {children}
-        </DialogBody>
+                  {title}
+                </DialogTitle>
+                {description !== undefined && (
+                  <DialogDescription
+                    render={({ id, ref, children }) => (
+                      <DialogDescriptionFace {...{ id, ref, children }} />
+                    )}
+                  >
+                    {description}
+                  </DialogDescription>
+                )}
+              </>
+            }
+            actions={actions}
+            footer={footer}
+            onClose={showCloseButton ? () => setOpen(false) : undefined}
+          >
+            {children}
+          </DialogBody>
+        )}
       </DialogContent>
     </DialogRoot>
   )
-}
-
-/**
- * The SDK renders the scrim's and panel's own elements, so the face goes on them as classes, resolved as `html.*`
- * resolves its `style`. SAFETY: `merge` types the compiled form of a style, which every `css.create` entry is by then.
- */
-const resolve = merge as unknown as (styles: readonly unknown[]) => {
-  className?: string
-}
-function classesOf(styles: readonly unknown[]) {
-  const { className = "" } = resolve(styles)
-  return `${className} motion-reduce:transition-none!${sourceOf() === "keyboard" ? " vega-instant" : ""}`
 }
 
 const placement = css.create({
@@ -146,5 +139,13 @@ const placement = css.create({
     },
     maxHeight: `calc(100dvh - 2 * ${sizes.dialogMargin})`,
     overflowY: "auto",
+  },
+  /** The children scroll inside it, under a heading that stays. */
+  reading: {
+    display: "flex",
+    flexDirection: "column",
+    maxHeight: `min(${sizes.dialogReadingHeightFraction} * 100vh, ${sizes.dialogReadingMaxHeight})`,
+    overflowY: "hidden",
+    color: colors.popoverForeground,
   },
 })

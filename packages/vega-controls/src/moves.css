@@ -1,0 +1,14 @@
+/*
+ * A control's moving parts (`data-moves`: a tab's mark, a switch's thumb) change at once for the keyboard, in their
+ * first place and where the system asks for less motion.
+ */
+:focus-visible [data-moves],
+[role="tablist"]:has(:focus-visible) [data-moves],
+[data-activation-direction="none"] > [data-moves] {
+  transition-duration: 0s !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  [data-moves] {
+    transition-duration: 0s !important;
+  }
+}

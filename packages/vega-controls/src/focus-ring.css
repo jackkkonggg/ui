@@ -1,0 +1,58 @@
+/*
+ * The keyboard's one ring, for an element that is not drawn with `FocusRing`: `focus-ring` outside the box, `-inset`
+ * inside it where an edge would cut it, `-within` round a wrapper that holds a field. A mouse click shows none. The app
+ * declares the `--vega-focus-ring-*` properties from the tokens' `focusRing` recipe.
+ */
+@utility focus-ring {
+  outline: none;
+  &:focus-visible {
+    @apply ring-(length:--vega-focus-ring-width) ring-ring/(--vega-focus-ring-opacity);
+  }
+}
+@utility focus-ring-danger {
+  outline: none;
+  &:focus-visible {
+    @apply ring-(length:--vega-focus-ring-width) ring-destructive/(--vega-focus-ring-danger-opacity);
+  }
+}
+@utility focus-ring-inset {
+  outline: none;
+  &:focus-visible {
+    @apply ring-(length:--vega-focus-ring-width) ring-ring/(--vega-focus-ring-opacity) ring-inset;
+  }
+}
+@utility focus-ring-within {
+  &:has(:focus-visible) {
+    @apply ring-(length:--vega-focus-ring-width) ring-ring/(--vega-focus-ring-opacity);
+  }
+}
+
+/* A control that draws the ring has no browser outline under it, whose rounded corners would show. */
+:focus-visible:has([data-focus-ring]) {
+  outline: none;
+}
+
+/* Shows a `FocusRing` while its control has the keyboard, with no React state. */
+[data-focus-ring="auto"] {
+  visibility: hidden;
+}
+:focus-visible > [data-focus-ring="auto"],
+/* The ring may sit deeper in a control, but a panel or list that has the keyboard does not ring what it holds. */
+:is(
+    a,
+    button,
+    input,
+    [role="tab"],
+    [role="option"],
+    [role^="menuitem"],
+    [role="switch"],
+    [role="checkbox"],
+    [role="radio"],
+    [role="slider"]
+  ):focus-visible
+  [data-focus-ring="auto"],
+/* A field's box rings for the line of text in it, not for a button beside that. */
+[data-field-box]:has(> :is(input, textarea):focus-visible)
+  > [data-focus-ring="auto"] {
+  visibility: visible;
+}

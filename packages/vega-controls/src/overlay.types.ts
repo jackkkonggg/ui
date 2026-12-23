@@ -24,3 +24,13 @@ export type RenderTrigger = (state: TriggerState) => ReactNode
 /** Where an anchored overlay sits against its trigger. */
 export type OverlaySide = "top" | "bottom"
 export type OverlayAlign = "start" | "center" | "end"
+
+/** React Native: what covers the window's edges, in points from each. `keyboard` and `tabBar` include the safe area. */
+export type OverlayInsets = Readonly<{
+  top: number
+  bottom: number
+  left: number
+  right: number
+  tabBar: number
+  keyboard: number
+}>

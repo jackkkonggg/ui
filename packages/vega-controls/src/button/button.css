@@ -78,6 +78,6 @@
     @apply text-[color-mix(in_oklab,var(--destructive)_var(--vega-button-danger-label-mix-opacity),var(--foreground))] dark:bg-destructive/(--vega-button-danger-fill-opacity) dark:hover:bg-destructive/(--vega-button-danger-hover-fill-opacity);
   }
   .vega-button-danger:not([aria-invalid="true"]) {
-    @apply focus-visible:border-destructive/(--vega-button-danger-focus-opacity);
+    @apply focus-visible:border-destructive/(--vega-focus-ring-danger-opacity);
   }
 }

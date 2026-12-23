@@ -11,6 +11,41 @@ export const roles = css.create({
     lineHeight: text.bodySmLineHeight,
     letterSpacing: text.bodySmTracking,
   },
+  body: {
+    fontFamily: text.sans,
+    fontWeight: text.bodyWeight,
+    fontSize: text.bodySize,
+    lineHeight: text.bodyLineHeight,
+    letterSpacing: text.bodyTracking,
+  },
+  bodyStrong: {
+    fontFamily: text.sans,
+    fontWeight: text.bodyStrongWeight,
+    fontSize: text.bodyStrongSize,
+    lineHeight: text.bodyStrongLineHeight,
+    letterSpacing: text.bodyStrongTracking,
+  },
+  caption: {
+    fontFamily: text.sans,
+    fontWeight: text.captionWeight,
+    fontSize: text.captionSize,
+    lineHeight: text.captionLineHeight,
+    letterSpacing: text.captionTracking,
+  },
+  label: {
+    fontFamily: text.sans,
+    fontWeight: text.labelWeight,
+    fontSize: text.labelSize,
+    lineHeight: text.labelLineHeight,
+    letterSpacing: text.labelTracking,
+  },
+  eyebrowSm: {
+    fontFamily: text.sans,
+    fontWeight: text.eyebrowSmWeight,
+    fontSize: text.eyebrowSmSize,
+    lineHeight: text.eyebrowSmLineHeight,
+    letterSpacing: text.eyebrowSmTracking,
+  },
   labelStrong: {
     fontFamily: text.sans,
     fontWeight: text.labelStrongWeight,
@@ -34,4 +69,30 @@ export const breaks = css.create({
   wholeWords: { wordWrap: "normal" },
   /** No lone last word. SAFETY: StyleX compiles the literal it reads through the cast. */
   pretty: { textWrap: "pretty" as "wrap" },
+})
+
+/** One line, cut with an ellipsis. */
+export const oneLine = css.create({
+  line: {
+    display: "block",
+    overflow: "hidden",
+    textOverflow: "ellipsis",
+    whiteSpace: "nowrap",
+  },
+}).line
+
+/** Text cut after so many lines, which a browser does only in this older kind of box. */
+export const clamp = css.create({
+  one: {
+    display: "-webkit-box",
+    WebkitBoxOrient: "vertical",
+    WebkitLineClamp: 1,
+    overflow: "hidden",
+  },
+  two: {
+    display: "-webkit-box",
+    WebkitBoxOrient: "vertical",
+    WebkitLineClamp: 2,
+    overflow: "hidden",
+  },
 })

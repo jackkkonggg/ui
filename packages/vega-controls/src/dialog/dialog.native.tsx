@@ -2,6 +2,7 @@ import { useState, type ReactNode } from "react"
 import { Pressable, ScrollView, StyleSheet, View } from "react-native"
 import { css, html } from "react-strict-dom"
 
+import { FocusPanel } from "../focus-panel.native"
 import { useAfter } from "../framework/use-after"
 import { useControlsHost, type PanelKey } from "../host.native"
 import { lastPressWasKey } from "../key-press.native"
@@ -20,9 +21,9 @@ import type { DialogAction, DialogProps } from "./dialog.types"
 export type { DialogProps }
 
 /**
- * React Native: hosts the shared dialog face in the window's overlay layer, centred over the scrim. The panel takes
- * keyboard focus: Escape closes it (when `dismissible`), Tab, Shift-Tab and the arrow keys move the focus ring between
- * the footer's buttons, Return presses the focused one, and focus goes back to what had it.
+ * React Native: hosts the shared dialog face in the window's overlay layer, centred over the scrim. The initial action
+ * has the keyboard as it opens, Tab reaches what the system lets it inside the dialog, Escape closes it (when
+ * `dismissible`), Return presses the focused control or else the initial action, and focus goes back to what had it.
  */
 export function Dialog({ trigger, ...props }: DialogProps) {
   const [open, setOpen] = useOpenState(props)
@@ -67,14 +68,10 @@ function DialogLayer({
   onClose: () => void
   children?: ReactNode
 }) {
-  const { useOverlay, useCloseOnNavigation, FocusPanel } = useControlsHost()
+  const { useOverlay, useCloseOnNavigation } = useControlsHost()
   const { log } = useOverlay()
-  const [focused, setFocused] = useState(initialAction)
-  // As `:focus-visible`: the ring shows for a dialog the keyboard opened, or once the keyboard moves in it.
-  const [ring, setRing] = useState(lastPressWasKey)
-  // A change a key press made shows at once: the press that opened it, then the last one here. The panel's keys never
-  // reach the controls' own record of the keyboard, so the panel keeps this one.
-  const [keyed, setKeyed] = useState(ring)
+  // A change a key press made shows at once: the press that opened it, then the one that closed it.
+  const [keyed, setKeyed] = useState(lastPressWasKey)
   useAfter(leaving, recipe.exitDuration * 1000, onExited)
 
   function dismiss(how: string) {
@@ -86,30 +83,14 @@ function DialogLayer({
   // A dialog its owner keeps open (`dismissible` false) stays across a page change too.
   const closeOnNavigation = useCloseOnNavigation(() => dismiss("navigation"))
 
-  function onKey({ key, shiftKey }: PanelKey) {
-    if (leaving) return
-    if (key === "Escape") return dismiss("Escape")
-    if (key === "Enter") return activate(actions?.[focused], true)
-    const count = actions?.length ?? 0
-    const step =
-      key === "Tab"
-        ? shiftKey === true
-          ? -1
-          : 1
-        : key === "ArrowLeft"
-          ? -1
-          : key === "ArrowRight"
-            ? 1
-            : 0
-    if (count > 0 && step !== 0) {
-      setRing(true)
-      setFocused((focused + step + count) % count)
-    }
+  function onKey({ key }: PanelKey, own: boolean) {
+    if (key === "Escape") dismiss("Escape")
+    else if (own) activate(actions?.[initialAction])
   }
 
-  function activate(action: DialogAction | undefined, byKey: boolean) {
-    if (action === undefined || action.disabled === true) return
-    setKeyed(byKey)
+  function activate(action: DialogAction | undefined) {
+    if (leaving || action === undefined || action.disabled === true) return
+    setKeyed(lastPressWasKey())
     log(`dialog press ${action.label}`)
     action.onPress()
   }
@@ -153,6 +134,7 @@ function DialogLayer({
           <FocusPanel
             name="dialog"
             onKey={onKey}
+            active={!leaving}
             style={[styles.focus, bare && styles.reading]}
           >
             {bare ? (
@@ -173,9 +155,9 @@ function DialogLayer({
                     }
                     actions={actions?.map((action) => ({
                       ...action,
-                      onPress: () => activate(action, false),
+                      onPress: () => activate(action),
                     }))}
-                    focusedAction={ring ? focused : null}
+                    autoFocusAction={initialAction}
                     onClose={
                       showCloseButton
                         ? () => dismiss("close button")

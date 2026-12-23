@@ -26,6 +26,9 @@
       "default": "./src/dialog/dialog.tsx"
     },
     "./fade": "./src/fade/fade.tsx",
+    "./focus-panel": "./src/focus-panel.native.tsx",
+    "./focus-ring": "./src/focus-ring.tsx",
+    "./focus-ring.css": "./src/focus-ring.css",
     "./fullscreen-layer": "./src/fullscreen-layer.ts",
     "./host": {
       "react-native": "./src/host.native.ts",
@@ -34,12 +37,95 @@
     "./icon-context": "./src/icon-context.ts",
     "./key-press": "./src/key-press.native.ts",
     "./measure": "./src/measure.native.ts",
+    "./menu": {
+      "react-native": "./src/menu/menu.native.tsx",
+      "default": "./src/menu/menu.tsx"
+    },
+    "./menu-sheet": "./src/menu/menu-sheet.tsx",
+    "./menu-entries": "./src/menu/separated.ts",
     "./motion.css": "./src/motion.css.ts",
     "./open-state": "./src/open-state.ts",
     "./placement": "./src/placement.ts",
     "./presence": "./src/presence.ts",
     "./overlay.types": "./src/overlay.types.ts",
     "./register-transitions": "./src/register-transitions.native.ts",
+    "./popover": {
+      "react-native": "./src/popover/popover.native.tsx",
+      "default": "./src/popover/popover.tsx"
+    },
+    "./sheet": {
+      "react-native": "./src/sheet/sheet.native.tsx",
+      "default": "./src/sheet/sheet.tsx"
+    },
+    "./loader": {
+      "react-native": "./src/loader/loader.native.tsx",
+      "default": "./src/loader/loader.tsx"
+    },
+    "./meter": "./src/progress/meter.tsx",
+    "./moves.css": "./src/moves.css",
+    "./pressable": "./src/pressable.ts",
+    "./progress-bar": "./src/progress/progress-bar.tsx",
+    "./recipes": "./src/recipes.ts",
+    "./shutter-pulse": {
+      "react-native": "./src/loader/shutter-pulse.native.tsx",
+      "default": "./src/loader/shutter-pulse.tsx"
+    },
+    "./skeleton-element": "./src/skeleton-element.tsx",
+    "./skeleton": "./src/skeleton.tsx",
+    "./switch": {
+      "react-native": "./src/switch/switch.native.tsx",
+      "default": "./src/switch/switch.tsx"
+    },
+    "./choice-tiles": {
+      "react-native": "./src/tiles/choice-tiles.native.tsx",
+      "default": "./src/tiles/choice-tiles.tsx"
+    },
+    "./choice-tiles.types": "./src/tiles/choice-tiles.types.ts",
+    "./choice-tiles-skeleton": "./src/tiles/choice-tiles-skeleton.tsx",
+    "./chip": "./src/chip/chip-face.tsx",
+    "./cross-label": {
+      "react-native": "./src/chip/cross-label.native.tsx",
+      "default": "./src/chip/cross-label.tsx"
+    },
+    "./disclosure": "./src/disclosure/disclosure.tsx",
+    "./disclosure-panel": {
+      "react-native": "./src/disclosure/disclosure-panel.native.tsx",
+      "default": "./src/disclosure/disclosure-panel.tsx"
+    },
+    "./field": "./src/field/field.tsx",
+    "./field-box": "./src/field/field-box.tsx",
+    "./field-input": "./src/field/field-input.tsx",
+    "./hover": {
+      "react-native": "./src/hover.native.ts",
+      "default": "./src/hover.ts"
+    },
+    "./notice": "./src/notice/notice.tsx",
+    "./player-button": "./src/player-button/player-button.tsx",
+    "./segments": {
+      "react-native": "./src/segments/segments.native.tsx",
+      "default": "./src/segments/segments.tsx"
+    },
+    "./text-link": "./src/link/text-link.tsx",
+    "./ring-button": "./src/ring-button.tsx",
+    "./use-focus-ring": {
+      "react-native": "./src/use-focus-ring.native.tsx",
+      "default": "./src/use-focus-ring.tsx"
+    },
+    "./tabs": {
+      "react-native": "./src/tabs/tabs.native.tsx",
+      "default": "./src/tabs/tabs.tsx"
+    },
+    "./tabs-space": "./src/tabs/tabs-face.tsx",
+    "./tabs.types": "./src/tabs/tabs.types.ts",
+    "./select": {
+      "react-native": "./src/select/select.native.tsx",
+      "default": "./src/select/select.tsx"
+    },
+    "./toast-stack": {
+      "react-native": "./src/toast/toast-stack.native.tsx",
+      "default": "./src/toast/toast-stack.tsx"
+    },
+    "./toast-store": "./src/toast/toast-store.ts",
     "./tooltip": {
       "react-native": "./src/tooltip/tooltip.native.tsx",
       "default": "./src/tooltip/tooltip.tsx"
@@ -72,11 +158,18 @@
     "tailwind-merge": "^3.6.0"
   },
   "peerDependencies": {
+    "@base-ui/react": "^1.9.0",
     "react": "^19.2.0",
     "react-strict-dom": "0.0.55"
   },
+  "peerDependenciesMeta": {
+    "@base-ui/react": {
+      "optional": true
+    }
+  },
   "devDependencies": {
     "@asamuzakjp/css-color": "5.1.11",
+    "@base-ui/react": "1.9.0",
     "@types/react": "19.2.2",
     "react": "19.2.0",
     "react-dom": "19.2.0",

@@ -210,7 +210,16 @@ diff --git a/Libraries/Text/TextInput/Singleline/RCTUITextField.mm b/Libraries/T
 diff --git a/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm b/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm
 --- a/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm
 +++ b/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponentView.mm
-@@ -1398,7 +1398,7 @@
+@@ -121,6 +121,8 @@
+     _backedTextInputView = defaultProps->multiline ? [RCTUITextView new] : [RCTUITextField new];
+ #else // [macOS
+     _backedTextInputView = defaultProps->multiline ? [[RCTWrappedTextView alloc] initWithFrame:self.bounds] : [RCTUITextField new];
++    // vega patch: AppKit gives a field its ring by default, and only a changed prop would take it away.
++    [_backedTextInputView setEnableFocusRing:defaultProps->enableFocusRing];
+ #endif // macOS]
+     _backedTextInputView.textInputDelegate = self;
+     _ignoreNextTextInputCall = NO;
+@@ -1398,7 +1400,7 @@
    RCTCopyBackedTextInput(_backedTextInputView, backedTextInputView);
  
    // Copy the text field specific properties if we came from a single line input before the switch
@@ -219,3 +228,29 @@ diff --git a/React/Fabric/Mounting/ComponentViews/TextInput/RCTTextInputComponen
      RCTUITextField *previousTextField = (RCTUITextField *)_backedTextInputView;
      RCTUITextField *newTextField = (RCTUITextField *)backedTextInputView;
      newTextField.textAlignment = previousTextField.textAlignment;
+diff --git a/Libraries/Components/Pressable/Pressable.js b/Libraries/Components/Pressable/Pressable.js
+--- a/Libraries/Components/Pressable/Pressable.js
++++ b/Libraries/Components/Pressable/Pressable.js
+@@ -387,7 +387,8 @@
+     hitSlop,
+     // [macOS
+     acceptsFirstMouse: acceptsFirstMouse !== false && !disabled,
+-    enableFocusRing: enableFocusRing !== false && !disabled,
++    // vega patch: off unless asked for, as in HostPlatformViewProps.h.
++    enableFocusRing: enableFocusRing === true && !disabled,
+     keyDownEvents:
+       keyDownEvents ??
+       // $FlowFixMe[unclear-type] Legacy props not in type definitions
+diff --git a/ReactCommon/react/renderer/components/view/platform/macos/react/renderer/components/view/HostPlatformViewProps.h b/ReactCommon/react/renderer/components/view/platform/macos/react/renderer/components/view/HostPlatformViewProps.h
+--- a/ReactCommon/react/renderer/components/view/platform/macos/react/renderer/components/view/HostPlatformViewProps.h
++++ b/ReactCommon/react/renderer/components/view/platform/macos/react/renderer/components/view/HostPlatformViewProps.h
+@@ -42,7 +42,8 @@
+ #pragma mark - Props
+ 
+   bool focusable{false};
+-  bool enableFocusRing{true};
++  // vega patch: controls draw their own focus ring, so AppKit draws one only where a view asks for it.
++  bool enableFocusRing{false};
+ 
+   std::vector<HandledKey> keyDownEvents{};
+   std::vector<HandledKey> keyUpEvents{};

@@ -11,6 +11,7 @@ import { css } from "react-strict-dom"
 import { tooltip as recipe } from "../recipes"
 import { sizes } from "../values.css"
 import { TooltipFace } from "./tooltip-face"
+import { TooltipFacts } from "./tooltip-facts"
 import type { TooltipProps } from "./tooltip.types"
 
 export type { TooltipProps }
@@ -20,6 +21,7 @@ const { openDelay, offset } = recipe
 /** Web: the SDK places the shared face, opens it on hover and keyboard focus, and dismisses it. */
 export function Tooltip({
   content,
+  facts,
   onEscape,
   side = "top",
   fill = false,
@@ -62,7 +64,7 @@ export function Tooltip({
             style={[styles.tip, wrap ? styles.wrap : styles.line]}
             arrowStyle={styles.arrow}
           >
-            {content}
+            {facts ? <TooltipFacts items={facts} /> : content}
           </TooltipFace>
         )}
       />

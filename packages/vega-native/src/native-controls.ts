@@ -24,6 +24,7 @@ export { CountBadge, Kbd, Skeleton } from "./display"
 export { RadioGroup, RadioCard, ToggleCard } from "./radio-group"
 export { ToggleGroup, ToggleGroupItem } from "./toggle-group"
 export { Tabs, TabsList, TabsTrigger } from "./tabs"
+export { useTabList, useTabStop, type TabList } from "./tab-list"
 export {
   VegaRadiusProvider,
   useControlRadii,
@@ -46,6 +47,7 @@ export {
   motion,
   popupMotion,
   useMotionPreference,
+  useReducedMotion,
   useMotionValue,
 } from "./motion"
-export { keyboardInput } from "./motion-input"
+export { keyboardInput, recordPress } from "./motion-input"

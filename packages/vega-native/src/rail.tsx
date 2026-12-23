@@ -8,6 +8,7 @@ import {
 
 import { Action } from "./action"
 import { useDirection } from "./direction"
+import { macFocusOutline } from "./focus"
 import { usePalette } from "./foundations"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
 import { keyboardInput, recordPointer } from "./motion-input"
@@ -121,6 +122,7 @@ function CarouselDash({
 }) {
   const palette = usePalette()
   const [hover, setHover] = React.useState(false)
+  const [focused, setFocused] = React.useState(false)
   const opacity = useMotionValue(
     hover ? 0.95 : active ? 0.85 : 0.25,
     motion.snap,
@@ -134,6 +136,7 @@ function CarouselDash({
       onTouchStart={onTouchStart}
       onHoverIn={() => setHover(true)}
       onHoverOut={() => setHover(false)}
+      onFocusVisibleChange={setFocused}
       style={{
         minHeight: 48,
         width: pitch,
@@ -141,17 +144,21 @@ function CarouselDash({
         borderWidth: 0,
         backgroundColor: "transparent",
         justifyContent: "center",
+        // The dash itself rings, not the room a finger has round it.
+        outlineWidth: 0,
       }}
     >
-      <Animated.View
-        pointerEvents="none"
-        style={{
-          opacity,
-          width: 12,
-          height: 2,
-          backgroundColor: palette.foreground,
-        }}
-      />
+      <View style={macFocusOutline(focused, palette.ring)}>
+        <Animated.View
+          pointerEvents="none"
+          style={{
+            opacity,
+            width: 12,
+            height: 2,
+            backgroundColor: palette.foreground,
+          }}
+        />
+      </View>
     </Action>
   )
 }

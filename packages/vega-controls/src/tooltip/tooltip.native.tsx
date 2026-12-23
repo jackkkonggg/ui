@@ -9,6 +9,7 @@ import { clamp, placeAnchored, type Size } from "../placement"
 import { tooltip as tip } from "../recipes"
 import { sizes, text } from "../values.css"
 import { TooltipFace } from "./tooltip-face"
+import { TooltipFacts } from "./tooltip-facts"
 import type { TooltipProps } from "./tooltip.types"
 
 export type { TooltipProps }
@@ -30,13 +31,14 @@ const sweep: { close: (() => void) | null; closedAt: number } = {
  */
 export function Tooltip({
   content,
+  facts,
   side = "top",
   fill = false,
   shrink = false,
   wrap = false,
   children,
 }: TooltipProps) {
-  const { PointerArea, OverlayPortal, useOverlay } = useControlsHost()
+  const { InputArea, OverlayPortal, useOverlay } = useControlsHost()
   const { log } = useOverlay()
   const [shown, setShown] = useState<{ instant: boolean } | null>(null)
   const [timer] = useState(() => createTimer())
@@ -49,7 +51,7 @@ export function Tooltip({
   }
   const anchor = useRef<View>(null)
   return (
-    <PointerArea
+    <InputArea
       ref={anchor}
       collapsable={false}
       style={fill ? styles.fill : shrink ? styles.shrink : styles.slot}
@@ -74,6 +76,7 @@ export function Tooltip({
         <OverlayPortal>
           <TooltipLayer
             content={content}
+            facts={facts}
             wrap={wrap}
             side={side}
             anchor={anchor}
@@ -86,12 +89,13 @@ export function Tooltip({
           />
         </OverlayPortal>
       )}
-    </PointerArea>
+    </InputArea>
   )
 }
 
 function TooltipLayer({
   content,
+  facts,
   wrap,
   side,
   anchor,
@@ -99,6 +103,7 @@ function TooltipLayer({
   onNavigation,
 }: {
   content: string
+  facts?: readonly string[]
   wrap: boolean
   side: OverlaySide
   anchor: RefObject<View | null>
@@ -176,7 +181,11 @@ function TooltipLayer({
           instant={instant}
         >
           {/* A bare string draws nothing inside a native box. */}
-          <html.span style={face.note}>{content}</html.span>
+          {facts ? (
+            <TooltipFacts items={facts} />
+          ) : (
+            <html.span style={face.note}>{content}</html.span>
+          )}
         </TooltipFace>
       </View>
     </View>

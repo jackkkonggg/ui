@@ -546,16 +546,16 @@ const focus = css.create({
   ring: {
     borderWidth: sizes.buttonFocusWidth,
     borderStyle: "solid",
-    borderColor: tints.buttonFocusRing,
+    borderColor: tints.focusRing,
   },
-  ringDanger: { borderColor: tints.buttonDangerFocus },
+  ringDanger: { borderColor: tints.focusRingDanger },
   edge: { borderColor: colors.ring },
-  edgeDanger: { borderColor: tints.buttonDangerFocus },
+  edgeDanger: { borderColor: tints.focusRingDanger },
 })
 const RING_INSET = `-${recipe.borderWidth + recipe.focus.width}px`
 
 /** How the face answers: colours on `snap`; in on a press at once, out and back on the spring. The keyboard moves nothing. */
-const answer = css.create({
+export const answer = css.create({
   motion: {
     transitionProperty: "background-color, transform, opacity",
     transitionDuration: `${motion.snapDuration}, ${motion.uiDuration}, ${motion.snapDuration}`,

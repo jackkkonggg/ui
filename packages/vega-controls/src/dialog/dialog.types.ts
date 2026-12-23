@@ -34,7 +34,7 @@ export type DialogProps = OpenStateProps & {
   showCloseButton?: boolean
   /** The panel's width in points; default 384. */
   width?: number
-  /** React Native: the children draw the whole panel, their own heading and Close button included, and scroll inside it. */
+  /** The children draw the whole panel, their own heading and Close button included, and scroll inside it. */
   bare?: boolean
 }
 

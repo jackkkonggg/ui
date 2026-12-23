@@ -2,9 +2,10 @@ import { createContext, use, useRef, useState, type ReactNode } from "react"
 import { AnimatedContent } from "@jackkkonggg/vega-native/controls"
 import { Pressable, StyleSheet, View, type ViewStyle } from "react-native"
 
+import { useInitialFocus } from "../focus-panel.native"
 import { useHeld } from "../framework/use-held"
 import { useControlsHost } from "../host.native"
-import { notePointer, notePress } from "../key-press.native"
+import { lastPressWasKey, notePointer, notePress } from "../key-press.native"
 import { button as recipe } from "../recipes"
 import {
   ButtonContents,
@@ -57,7 +58,10 @@ export function Button(props: ButtonProps & { onIntent?: () => void }) {
   const half = use(SplitHalfContext)
   const [hovered, setHovered] = useState(false)
   const [held, setHeld] = useState(false)
+  // Whether its ring shows, as `:focus-visible`. Outside a panel only the keyboard focuses a button. A panel also gives
+  // focus itself: the ring then waits for a key.
   const [focused, setFocused] = useState(false)
+  const openInPanel = useInitialFocus()
   const [focusOnMount] = useState(autoFocus)
   // Return and Space reach React as an ordinary click on the focused button, so a press's
   // event cannot say which it was. Only the keyboard focuses a button and a real click enters it first: the later of
@@ -89,14 +93,13 @@ export function Button(props: ButtonProps & { onIntent?: () => void }) {
   )
   const button = (
     <Pressable
-      ref={focusOnMount && !idle ? focusNode : undefined}
+      ref={focusOnMount && !idle ? (openInPanel ?? focusNode) : undefined}
       testID={testId}
       role="button"
       aria-label={label ?? words(children)}
       aria-expanded={expanded}
       aria-selected={pressed ?? current}
       disabled={idle}
-      {...{ enableFocusRing: false }}
       onHoverIn={() => {
         byKeyboard.current = false
         notePointer()
@@ -110,8 +113,9 @@ export function Button(props: ButtonProps & { onIntent?: () => void }) {
       }}
       onPressOut={() => setHeld(false)}
       onFocus={() => {
-        byKeyboard.current = true
-        setFocused(true)
+        const visible = openInPanel === null || lastPressWasKey()
+        byKeyboard.current = visible
+        setFocused(visible)
         onIntent?.()
         onFocusChange?.(true)
       }}
@@ -120,7 +124,12 @@ export function Button(props: ButtonProps & { onIntent?: () => void }) {
         setFocused(false)
         onFocusChange?.(false)
       }}
-      onPress={onPress && (() => onPress())}
+      {...onKeyDown(() => {
+        byKeyboard.current = true
+        setFocused(true)
+      })}
+      // React Native macOS presses a disabled button that still has the keyboard.
+      onPress={onPress && (() => !idle && onPress())}
       style={[styles.host, idle ? styles.arrow : styles.hand]}
     >
       <ButtonFace
@@ -174,6 +183,11 @@ export function SplitButton({ children, trigger }: SplitButtonProps) {
       ))}
     </View>
   )
+}
+
+/** React Native macOS reports keys to a pressable; its types do not list the prop. */
+function onKeyDown(run: () => void) {
+  return { onKeyDown: run }
 }
 
 function focusNode(node: View | null) {

@@ -204,6 +204,7 @@ vi.mock("./field", () => ({ useChoiceField: () => ({}) }))
 vi.mock("./focus", () => ({
   hoverEvents: () => ({}),
   macCursor: () => undefined,
+  macFocusOutline: () => undefined,
 }))
 
 let container: HTMLElement

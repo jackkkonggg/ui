@@ -119,15 +119,7 @@
 [data-artwork-frame]:has(> [data-poster="portrait"]) {
   box-shadow: 0 0 0 1px rgb(255 255 255 / 10%);
 }
-:is(a, button):focus-visible
-  [data-artwork-frame]:has(> [data-poster="portrait"]),
-[data-poster="portrait"]:focus-visible {
-  box-shadow: 0 0 0 1px rgb(255 255 255 / 85%);
-}
 @media (hover: hover) and (pointer: fine) and (not (any-pointer: coarse)) {
-  :is(a, button):hover [data-artwork-frame]:has(> [data-poster="portrait"]) {
-    box-shadow: 0 0 0 1px rgb(255 255 255 / 85%);
-  }
   :is(a, button):hover [data-artwork-frame]:has(> [data-poster="landscape"]) {
     box-shadow: var(
       --vega-shadow-elevation-card-hover,

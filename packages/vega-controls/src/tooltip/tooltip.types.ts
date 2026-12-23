@@ -9,6 +9,8 @@ import type { OverlaySide } from "../overlay.types"
 export type TooltipProps = {
   /** Empty shows nothing, for a control that only sometimes needs a note. */
   content: string
+  /** Facts in place of the words, the first of them (a date) in bold. `content` still names the note. */
+  facts?: readonly string[]
   /** Escape over a passive hint can also dismiss the picker that owns it. */
   onEscape?: () => void
   side?: OverlaySide

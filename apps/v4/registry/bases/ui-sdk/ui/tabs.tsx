@@ -105,7 +105,7 @@ function TabsTrigger({
       ref={attach}
       data-tab-value={props.value}
       className={cn(
-        "cn-tabs-trigger vega-tint relative z-1 inline-flex flex-1 items-center justify-center bg-transparent whitespace-nowrap text-foreground/60 hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 focus-visible:outline-1 focus-visible:outline-ring disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground data-vertical:w-full data-vertical:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0",
+        "cn-tabs-trigger vega-tint relative z-1 inline-flex flex-1 items-center justify-center bg-transparent whitespace-nowrap text-foreground/60 hover:text-foreground focus-visible:border-ring focus-visible:ring-[3px] focus-visible:ring-ring/50 outline-none disabled:pointer-events-none disabled:opacity-50 aria-disabled:pointer-events-none aria-disabled:opacity-50 dark:text-muted-foreground dark:hover:text-foreground data-vertical:w-full data-vertical:justify-start [&_svg]:pointer-events-none [&_svg]:shrink-0",
         "data-[selected]:text-foreground dark:data-[selected]:text-foreground",
         className
       )}

@@ -68,6 +68,8 @@ export function Action({
   const palette = usePalette()
   const radii = useControlRadii()
   const [focus, setFocus] = useState(false)
+  // A click can hand over the keyboard too, at once or a frame later. Any other way here is the keyboard's own.
+  const clicked = useRef(false)
   function showFocus(visible: boolean) {
     setFocus(visible)
     onFocusVisibleChange?.(visible)
@@ -103,7 +105,7 @@ export function Action({
         disabled
           ? undefined
           : (event) => {
-              recordPress(event)
+              clicked.current = !recordPress(event)
               if (focusOnPress && pressFocuses) {
                 showFocus(keyboardInput())
                 focusControl(own.current)
@@ -113,15 +115,20 @@ export function Action({
       }
       accessibilityState={{ ...props.accessibilityState, disabled: !!disabled }}
       onFocus={(e) => {
-        // As `:focus-visible`: a click that lands focus here, at once or a frame later, draws no ring.
-        showFocus(!pressFocuses || keyboardInput())
+        // As `:focus-visible`: focus from a click draws no ring.
+        showFocus(!clicked.current)
         onFocus?.(e)
       }}
       onBlur={(e) => {
+        clicked.current = false
         showFocus(false)
         onBlur?.(e)
       }}
       {...handlers}
+      onHoverOut={(e) => {
+        clicked.current = false
+        handlers.onHoverOut?.(e)
+      }}
       style={[
         styles.action,
         { borderRadius: radii.sm },
