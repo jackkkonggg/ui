@@ -95,7 +95,8 @@ function DrawerLayer({
         style={[
           styles.place,
           {
-            width,
+            // The layer's own width: a window can be wider than it.
+            width: tone === "player" ? width : "100%",
             transform: [{ translateX: entered && !leaving ? 0 : width }],
           },
         ]}

@@ -206,6 +206,7 @@ const values =
     ...role("eyebrow-sm", { family: "Onest", weight: "500" }),
     ...role("metadata", { family: "IBMPlexMono-Medium", weight: "normal" }),
     ["metadataShift", "0.33px"],
+    ["metadataLooseShift", "-0.5px"],
     ...role("tag", { family: "IBMPlexMono-Medium", weight: "normal" }),
     ["tagShift", "0.25px"],
     ["tagTightShift", "1px"],

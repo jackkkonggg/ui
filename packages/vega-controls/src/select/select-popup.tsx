@@ -103,6 +103,7 @@ export default function SelectPopup({
             popupFace.motion,
             popupMarks.pose,
             placement.list,
+            props.fullWidth && placement.asWide,
           ])
         }
       >
@@ -149,6 +150,8 @@ function neighbours(options: SelectProps["options"], chosen: string): string[] {
 }
 
 const placement = css.create({
+  /** The popup's own variable, which it writes on the positioner. */
+  asWide: { width: "var(--anchor-width)" },
   list: {
     position: "relative",
     zIndex: 50,

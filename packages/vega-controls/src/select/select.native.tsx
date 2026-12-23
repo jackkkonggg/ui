@@ -156,6 +156,7 @@ export function Select({
                 anchor,
                 area,
                 align,
+                fullWidth,
               }}
               leaving={presence.leaving}
               onExited={presence.exited}
@@ -176,6 +177,7 @@ function SelectLayer({
   anchor,
   area,
   align,
+  fullWidth,
   leaving,
   onExited,
   onChoose,
@@ -187,6 +189,8 @@ function SelectLayer({
   anchor: RefObject<View | null>
   area: RefObject<View | null>
   align: OverlayAlign
+  /** The list is as wide as its trigger, which fills its container. */
+  fullWidth: boolean
   onChoose: (value: string) => void
   onClose: () => void
 }) {
@@ -198,6 +202,7 @@ function SelectLayer({
   const [place, setPlace] = useState<
     (PopupPlace & { maxHeight: number }) | null
   >(null)
+  const [width, setWidth] = useState<number>(recipe.width)
   const [layer, setLayer] = useState<Size | null>(null)
   const [typeahead] = useState(() => createTypeahead())
   const [claim] = useState(() => createListClaim(claimFocus))
@@ -214,6 +219,9 @@ function SelectLayer({
       area.current ?? frame.current
     )
     if (measured === null) return
+    if (fullWidth && Math.abs(measured.anchor.width - width) > 0.5)
+      // Its rows may take another height at this width, so it is placed once they are laid out.
+      return setWidth(measured.anchor.width)
     const { origin, ...placed } = placeAnchored({
       ...measured,
       panel,
@@ -304,7 +312,7 @@ function SelectLayer({
         onExited={onExited}
         onDismiss={() => close("outside")}
         onKey={onKey}
-        style={{ width: recipe.width, maxHeight: place?.maxHeight }}
+        style={{ width, maxHeight: place?.maxHeight }}
       >
         <ScrollView
           ref={list}
@@ -315,7 +323,7 @@ function SelectLayer({
         >
           <View
             onLayout={({ nativeEvent: { layout } }) => {
-              const first = natural.current === null
+              const first = natural.current?.width !== layout.width
               natural.current = { width: layout.width, height: layout.height }
               if (first) void placeList(natural.current)
             }}

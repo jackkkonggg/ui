@@ -22,7 +22,10 @@ export function CrossLabel({
   const [settled, setSettled] = useState(was === undefined || was === selected)
   const shown = settled ? selected : (was ?? selected)
   return (
-    <View onLayout={settled ? undefined : () => setSettled(true)}>
+    <View
+      style={styles.shrinks}
+      onLayout={settled ? undefined : () => setSettled(true)}
+    >
       <TransitionView
         keyboardInstant
         opacityDuration={SNAP_MS}
@@ -41,3 +44,5 @@ export function CrossLabel({
     </View>
   )
 }
+
+const styles = StyleSheet.create({ shrinks: { flexShrink: 1, minWidth: 0 } })

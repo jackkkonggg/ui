@@ -84,6 +84,9 @@ export const roles = css.create({
   },
 })
 
+/** `metadata` in a line taller than its letters, which a browser centres by itself. */
+export const looseMetadata = undefined
+
 /** A tag's letters in a line no taller than they are, where they are centred in it. */
 export const tightTag = css.create({
   line: { lineHeight: sizes.tagArtLineHeight, whiteSpace: "nowrap" },
@@ -113,12 +116,6 @@ export const oneLine = css.create({
 
 /** Text cut after so many lines, which a browser does only in this older kind of box. */
 export const clamp = css.create({
-  one: {
-    display: "-webkit-box",
-    WebkitBoxOrient: "vertical",
-    WebkitLineClamp: 1,
-    overflow: "hidden",
-  },
   two: {
     display: "-webkit-box",
     WebkitBoxOrient: "vertical",

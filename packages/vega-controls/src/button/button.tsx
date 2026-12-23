@@ -46,7 +46,7 @@ function Face({ size, startIcon, endIcon, children }: ButtonStyleProps) {
           {startIcon}
         </span>
       )}
-      {children}
+      {words(children)}
       {endIcon && (
         <span style={inline} data-icon="inline-end">
           {endIcon}
@@ -55,7 +55,17 @@ function Face({ size, startIcon, endIcon, children }: ButtonStyleProps) {
     </Glyph>
   )
 }
-const inline = { display: "inline-flex" }
+const inline = { display: "inline-flex", flexShrink: 0 }
+
+/** Plain words in a box that can end in an ellipsis; anything else as given. */
+const words = (children: ReactNode) =>
+  Children.map(children, (child) =>
+    typeof child === "string" || typeof child === "number" ? (
+      <span className="vega-button-words">{child}</span>
+    ) : (
+      child
+    )
+  )
 
 /** The registry animates the width of a single label, with its leading icon, as either changes. */
 function content(props: ButtonProps) {

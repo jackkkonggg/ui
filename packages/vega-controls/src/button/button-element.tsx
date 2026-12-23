@@ -16,19 +16,25 @@ const variants = {
   overlay: "outline",
   quiet: "link",
 } as const
-const sizes = { sm: "sm", md: "default", lg: "lg" } as const
-const iconSizes = { sm: "icon-sm", md: "icon", lg: "icon-lg" } as const
+const sizes = { xs: "xs", sm: "sm", md: "default", lg: "lg" } as const
+const iconSizes = {
+  xs: "icon-xs",
+  sm: "icon-sm",
+  md: "icon",
+  lg: "icon-lg",
+} as const
 
 type Look = Pick<ButtonStyleProps, "variant" | "size" | "icon" | "grow">
 
-/** The recipe (`button.css`) by name, over the registry button's own classes. */
+/**
+ * The recipe (`button.css`) by name, over the registry button's own classes. Every rule of it is there: an app's
+ * Tailwind does not read this package, so a utility written here may have no rule at all.
+ */
 function recipe({ variant = "secondary", size = "md", icon, grow }: Look) {
   return [
-    `vega-button vega-button-${size} vega-button-${variant} relative overflow-hidden aria-disabled:pointer-events-none`,
+    `vega-button vega-button-${size} vega-button-${variant}`,
     icon && "vega-button-icon",
     grow === false && "vega-text-action",
-    variant === "ghost" &&
-      "aria-current:text-foreground aria-pressed:bg-accent aria-pressed:text-foreground",
   ]
     .filter(Boolean)
     .join(" ")
@@ -91,7 +97,7 @@ export function ButtonElement({
         data-skeleton-for={pair}
         className={twMerge(
           buttonStyles({ variant: "ghost", size, icon }),
-          "pointer-events-none bg-clip-border text-transparent",
+          "vega-button-pending",
           className
         )}
       >

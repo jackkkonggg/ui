@@ -6,7 +6,7 @@ import { css, html } from "react-strict-dom"
 
 import { useOpenState } from "../open-state"
 import { useOverlayLayer } from "../use-overlay-layer"
-import { sizes, tints } from "../values.css"
+import { sizes } from "../values.css"
 import { resolveStyles } from "../web-classes"
 import {
   SheetDescriptionFace,
@@ -92,7 +92,6 @@ export function Sheet({
                     rest === "tall" && placement.tall,
                     sheetFace.panel,
                     sheetFace[tone],
-                    tone === "player" && placement.raised,
                     sheetFace.motion,
                     hidden(state) ? placement.hidden : placement.shown,
                     state.transitionStatus === "ending"
@@ -148,8 +147,6 @@ const placement = css.create({
     pointerEvents: "auto",
     outline: "none",
   },
-  // Over the lit frame around it. A native sheet dims the whole window and has none.
-  raised: { boxShadow: `0 -20px 50px ${tints.sheetPlayerShadow}` },
   tall: { height: `calc(${sizes.sheetCapFraction} * 100svh)` },
   hidden: { transform: "translateY(100%)" },
   // Base UI's variable follows the finger.

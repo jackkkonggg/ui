@@ -19,6 +19,15 @@ export const button = {
     detailMaxWidth: 192,
     detailOpacity: 0.75,
   },
+  xs: {
+    height: 28,
+    paddingX: 10,
+    iconSidePadding: 8,
+    gap: 4,
+    glyph: 16,
+    fontSize: 12,
+    lineHeight: 16,
+  },
   sm: {
     height: 32,
     paddingX: 12,
@@ -65,6 +74,10 @@ export const button = {
     fillOpacity: 0.07,
     foregroundOpacity: 0.75,
     labelOpacity: 0.8,
+  },
+  quiet: {
+    underlineOffset: 4,
+    underlineWidth: 1,
   },
   danger: {
     fillOpacity: 0.2,
@@ -601,12 +614,13 @@ export const monogram = {
   borderWidth: 1,
   fontSize: 15,
   lineHeight: 20,
+  row: 28,
   small: 32,
   medium: 36,
   header: 40,
   headerTouch: 48,
   large: 56,
-  badgeOffset: 4,
+  badgeOffset: 6,
 } as const
 
 export const card = {

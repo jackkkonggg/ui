@@ -200,12 +200,16 @@ export function ButtonContents({
   "icon" | "startIcon" | "endIcon" | "labelLayout" | "trailingText" | "children"
 > & {
   size: ButtonSize
-  underline: boolean
+  /** Whether the line under the words shows. Left out, it has none. */
+  underline?: boolean
 }) {
+  const lined = underline !== undefined && !icon
   const type = [
     labelType.face,
     icon ? labelType.md : labelType[size],
-    underline && base.underline,
+    base.words,
+    oneLine,
+    lined && base.lined,
   ]
   if (labelLayout) {
     const detail = labelLayout === "status" ? null : labelLayout.detail
@@ -239,6 +243,19 @@ export function ButtonContents({
     <>
       {startIcon}
       {runs(children, type)}
+      {lined && (
+        <html.div
+          style={[
+            layers.inert,
+            base.underline(
+              UNDERLINE_TOP[size],
+              beside(size, startIcon),
+              beside(size, endIcon)
+            ),
+            !underline && base.unseen,
+          ]}
+        />
+      )}
       {trailingText && <Trailing>{trailingText}</Trailing>}
       {endIcon}
     </>
@@ -356,7 +373,17 @@ const base = css.create({
   },
   start: { justifyContent: "flex-start" },
   bare: { paddingInlineStart: 0, paddingInlineEnd: 0 },
-  underline: { textDecorationLine: "underline" },
+  words: { flexShrink: 1, minWidth: 0 },
+  // Keeps the line inside the fitted label, which clips, under the smallest type too.
+  lined: { paddingBlock: `${recipe.quiet.underlineOffset / 2}px` },
+  underline: (top: string, left: string, right: string) => ({
+    position: "absolute",
+    top,
+    left,
+    right,
+    height: `${recipe.quiet.underlineWidth}px`,
+    backgroundColor: colors.primary,
+  }),
   disabled: { opacity: sizes.buttonDisabledOpacity },
   // Placed, so it paints over an outlined button's plate.
   content: {
@@ -365,6 +392,8 @@ const base = css.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "center",
+    flexShrink: 1,
+    minWidth: 0,
   },
   unseen: { opacity: 0 },
   trailing: { opacity: sizes.buttonTrailingOpacity },
@@ -386,6 +415,11 @@ const half = css.create({
 })
 
 const boxes = css.create({
+  xs: {
+    height: sizes.buttonXsHeight,
+    paddingInlineStart: sizes.buttonXsPaddingX,
+    paddingInlineEnd: sizes.buttonXsPaddingX,
+  },
   sm: {
     height: sizes.buttonSmHeight,
     paddingInlineStart: sizes.buttonSmPaddingX,
@@ -403,21 +437,25 @@ const boxes = css.create({
   },
 })
 const squares = css.create({
+  xs: { height: sizes.buttonXsHeight, width: sizes.buttonXsHeight },
   sm: { height: sizes.buttonSmHeight, width: sizes.buttonSmHeight },
   md: { height: sizes.buttonMdHeight, width: sizes.buttonMdHeight },
   lg: { height: sizes.buttonLgHeight, width: sizes.buttonLgHeight },
 })
 const startSides = css.create({
+  xs: { paddingInlineStart: sizes.buttonXsIconSidePadding },
   sm: { paddingInlineStart: sizes.buttonSmIconSidePadding },
   md: { paddingInlineStart: sizes.buttonMdIconSidePadding },
   lg: { paddingInlineStart: sizes.buttonLgIconSidePadding },
 })
 const endSides = css.create({
+  xs: { paddingInlineEnd: sizes.buttonXsIconSidePadding },
   sm: { paddingInlineEnd: sizes.buttonSmIconSidePadding },
   md: { paddingInlineEnd: sizes.buttonMdIconSidePadding },
   lg: { paddingInlineEnd: sizes.buttonLgIconSidePadding },
 })
 const gaps = css.create({
+  xs: { gap: sizes.buttonXsGap },
   sm: { gap: sizes.buttonSmGap },
   md: { gap: sizes.buttonMdGap },
   lg: { gap: sizes.buttonLgGap },
@@ -427,6 +465,10 @@ const labelType = css.create({
   face: {
     fontFamily: text.labelNativeFamily,
     fontWeight: text.labelNativeWeight,
+  },
+  xs: {
+    fontSize: sizes.buttonXsFontSize,
+    lineHeight: sizes.buttonXsLineHeight,
   },
   sm: {
     fontSize: sizes.buttonSmFontSize,
@@ -499,6 +541,31 @@ const lacking = NATURAL_LINE - recipe.status.lineHeight / recipe.status.fontSize
 const { statusShift } = css.create({
   statusShift: { position: "relative", top: `${+(lacking / 2).toFixed(4)}em` },
 })
+
+/** Onest's ascent, in ems. */
+const ASCENT = 0.97
+/** React Native draws a text's own underline at a distance of its font's, so the line is a box under the baseline. */
+const underlineTop = ({
+  fontSize,
+  lineHeight,
+}: {
+  fontSize: number
+  lineHeight: number
+}) => {
+  const { underlineOffset } = recipe.quiet
+  const baseline =
+    (lineHeight - NATURAL_LINE * fontSize) / 2 + ASCENT * fontSize
+  return `${Math.round((underlineOffset / 2 + baseline + underlineOffset) * 2) / 2}px`
+}
+/** The room an icon takes beside the words, which the line under them leaves out. */
+const beside = (size: ButtonSize, icon: ReactNode) =>
+  icon === undefined ? "0px" : `${recipe[size].glyph + recipe[size].gap}px`
+const UNDERLINE_TOP = {
+  xs: underlineTop(recipe.xs),
+  sm: underlineTop(recipe.sm),
+  md: underlineTop(recipe.md),
+  lg: underlineTop(recipe.lg),
+}
 
 /** An overlay button's hairline: its own layer over the border, faded, so its change runs with the plate's. */
 const outline = css.create({

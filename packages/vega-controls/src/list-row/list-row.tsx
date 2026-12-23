@@ -10,7 +10,7 @@ import { PressTarget } from "../press-target"
 import type { PressTargetProps } from "../press-target.types"
 import { listRow as recipe } from "../recipes"
 import { Skeleton } from "../skeleton"
-import { clamp, oneLine, roles } from "../text"
+import { clamp, looseMetadata, oneLine, roles } from "../text"
 import { touchPress } from "../touch-press"
 import { colors, sizes, text, tints } from "../values.css"
 
@@ -117,7 +117,7 @@ function Content({
           <html.span
             style={[
               detailRole === "reading" ? roles.metadata : roles.caption,
-              detailRole === "reading" && styles.reading,
+              detailRole === "reading" && [styles.reading, looseMetadata],
               styles.quiet,
               oneLine,
             ]}

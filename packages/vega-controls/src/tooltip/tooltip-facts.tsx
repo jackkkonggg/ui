@@ -1,6 +1,7 @@
 import { css, html } from "react-strict-dom"
 
 import { Facts } from "../fitted"
+import { tooltip as recipe } from "../recipes"
 import { roles } from "../text"
 import { colors, sizes } from "../values.css"
 
@@ -8,6 +9,7 @@ import { colors, sizes } from "../values.css"
 export function TooltipFacts({ items }: { items: readonly string[] }) {
   return (
     <Facts
+      fontSize={recipe.fontSize}
       ruleColor={colors.background}
       items={items.map((item, index) => (
         <html.span

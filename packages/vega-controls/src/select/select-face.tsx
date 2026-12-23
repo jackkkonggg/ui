@@ -264,7 +264,11 @@ const parts = css.create({
     gap: sizes.selectGap,
   },
   label: { flexGrow: 1, flexShrink: 1, minWidth: 0 },
-  note: { marginTop: sizes.selectNoteTop, flexShrink: 0 },
+  note: {
+    marginTop: sizes.selectNoteTop,
+    minHeight: text.labelStrongLineHeight,
+    flexShrink: 0,
+  },
   soft: { opacity: sizes.selectSoftOpacity },
   facts: { display: "flex", opacity: sizes.selectFactsOpacity },
   faint: { opacity: sizes.selectFactsOpacity },

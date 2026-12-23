@@ -6,7 +6,7 @@ import { css, html } from "react-strict-dom"
 import { CountBadge } from "../count-badge/count-badge"
 import { layers } from "../layers"
 import { motion } from "../motion.css"
-import { roles } from "../text"
+import { looseMetadata, roles } from "../text"
 import { colors, media, sizes, tints } from "../values.css"
 
 /** A person as a square: their initial, or their picture. What it stands beside names them, so it is hidden itself. */
@@ -20,11 +20,12 @@ export function Monogram({
   count,
   testId,
 }: {
+  /** Empty while the person is not known yet. */
   initial: string
   /** Shown in place of the initial, unless it cannot be read. */
   imageUrl?: string
-  /** `header` grows for a finger. */
-  size?: "sm" | "md" | "header" | "lg"
+  /** `row` stands in the account row of a Mac window's sidebar; `header` grows for a finger. */
+  size?: "row" | "sm" | "md" | "header" | "lg"
   /** `solid` marks the viewer among others. */
   tone?: "plate" | "solid"
   /** The page it opens is the one shown. */
@@ -61,7 +62,7 @@ export function Monogram({
           style={[layers.fill, styles.picture]}
         />
       ) : (
-        <html.span style={[roles.metadata, styles.initial]}>
+        <html.span style={[roles.metadata, styles.initial, looseMetadata]}>
           {initial.toUpperCase()}
         </html.span>
       )}
@@ -92,17 +93,17 @@ const styles = css.create({
   plate: {
     borderColor: tints.monogramEdge,
     backgroundColor: tints.monogramFill,
-    color: colors.foreground,
+    color: tints.monogramLetter,
   },
   lit: {
     borderColor: tints.monogramEdgeLit,
     backgroundColor: tints.monogramFillLit,
-    color: colors.foreground,
+    color: tints.monogramLetter,
   },
   active: {
     borderColor: colors.foreground,
     backgroundColor: tints.monogramFillActive,
-    color: colors.foreground,
+    color: tints.monogramLetter,
   },
   solid: {
     borderColor: colors.foreground,
@@ -118,6 +119,7 @@ const styles = css.create({
 })
 
 const squares = css.create({
+  row: { width: sizes.monogramRow, height: sizes.monogramRow },
   sm: { width: sizes.monogramSmall, height: sizes.monogramSmall },
   md: { width: sizes.monogramMedium, height: sizes.monogramMedium },
   header: {

@@ -20,6 +20,16 @@ export const controls = {
         detailMaxWidth: 192,
         detailOpacity: 0.75,
       },
+      /** The top bar of a Mac window: a square beside the traffic lights, whose row has no room for `sm`. */
+      xs: {
+        height: 28,
+        paddingX: 10,
+        iconSidePadding: 8,
+        gap: 4,
+        glyph: 16,
+        fontSize: 12,
+        lineHeight: 16,
+      },
       sm: {
         height: 32,
         paddingX: 12,
@@ -63,6 +73,8 @@ export const controls = {
         hoverBorderOpacity: 0.45,
       },
       ghost: { fillOpacity: 0.07, foregroundOpacity: 0.75, labelOpacity: 0.8 },
+      /** The line under its words when it is lit: this far under their baseline, at every size. */
+      quiet: { underlineOffset: 4, underlineWidth: 1 },
       danger: {
         fillOpacity: 0.2,
         hoverFillOpacity: 0.3,
@@ -499,12 +511,15 @@ export const controls = {
       borderWidth: 1,
       fontSize: 15,
       lineHeight: 20,
+      /** The account at the foot of a Mac window's sidebar, whose row is as tall as two lines of text. */
+      row: 28,
       small: 32,
       medium: 36,
       header: 40,
       headerTouch: 48,
       large: 56,
-      badgeOffset: 4,
+      /** Past the corner; the border takes one of it. */
+      badgeOffset: 6,
     },
     card: { padding: 16, gap: 12, edgeWidth: 1 },
     keycap: {
@@ -687,6 +702,7 @@ export const controls = {
     dataTableRule: { color: "{color.white}", alpha: 0.08 },
     listRowRule: { color: "{color.white}", alpha: 0.1 },
     listRowCaret: { color: "{color.foreground}", alpha: 0.6 },
+    monogramLetter: { color: "{color.foreground}", alpha: 0.8 },
     monogramEdge: { color: "{color.white}", alpha: 0.15 },
     monogramEdgeLit: { color: "{color.white}", alpha: 0.45 },
     monogramFill: { color: "{color.white}", alpha: 0.05 },

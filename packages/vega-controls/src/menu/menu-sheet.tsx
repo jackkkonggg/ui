@@ -183,6 +183,7 @@ const styles = css.create({
   },
   headedList: { paddingBottom: 0, paddingInline: sizes.menuSheetRowPaddingX },
   row: {
+    boxSizing: "border-box",
     display: "flex",
     flexDirection: "row",
     alignItems: "center",

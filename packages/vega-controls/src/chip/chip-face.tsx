@@ -4,7 +4,7 @@ import { FocusRing } from "../focus-ring"
 import { layers } from "../layers"
 import { motion } from "../motion.css"
 import { pressable } from "../pressable"
-import { roles } from "../text"
+import { oneLine, roles } from "../text"
 import { colors, media, sizes, text, tints } from "../values.css"
 import { CrossLabel } from "./cross-label"
 
@@ -94,7 +94,9 @@ export function ChipFace({
               lit ? styles.onPlate : styles.onPage,
             ]}
           >
-            <html.span style={[roles.label, size === "sm" && styles.small]}>
+            <html.span
+              style={[roles.label, size === "sm" && styles.small, oneLine]}
+            >
               {children}
             </html.span>
           </html.div>
@@ -183,6 +185,8 @@ const styles = css.create({
   label: {
     position: "relative",
     display: "flex",
+    minWidth: 0,
+    flexShrink: 1,
     transitionProperty: "opacity",
     transitionDuration: motion.snapDuration,
     transitionTimingFunction: motion.easeOut,

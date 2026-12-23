@@ -1,4 +1,4 @@
-import type { ReactNode } from "react"
+import { useState, type ReactNode } from "react"
 import {
   RadioCard,
   RadioGroup,
@@ -25,6 +25,15 @@ export function ChoiceTiles({
 }: ChoiceTilesProps) {
   const { useTouch } = useControlsHost()
   const touch = useTouch()
+  const [width, setWidth] = useState(0)
+  const wraps = columns === undefined
+  const gap = wraps ? recipe.wrapGap : recipe.gap
+  const across = wraps
+    ? Math.min(
+        options.length,
+        Math.floor((width + gap) / (recipe.minWidth + gap))
+      )
+    : columns
   const cards = options.map((option) => (
     <Tile
       key={option.id}
@@ -38,7 +47,8 @@ export function ChoiceTiles({
   const content =
     columns === "fit" ? (
       <View style={styles.row}>{cards}</View>
-    ) : columns === undefined ? (
+    ) : across === "fit" || across < 1 ? (
+      // The first frame, before its width is known.
       <View style={styles.wraps}>
         {cards.map((card) => (
           <View key={card.key} style={styles.grows}>
@@ -47,17 +57,27 @@ export function ChoiceTiles({
         ))}
       </View>
     ) : (
-      Array.from({ length: Math.ceil(cards.length / columns) }, (_, row) => (
-        <View key={row} style={styles.row}>
-          {Array.from({ length: columns }, (_, column) => (
+      Array.from({ length: Math.ceil(cards.length / across) }, (_, row) => (
+        <View key={row} style={[styles.row, { gap }]}>
+          {Array.from({ length: across }, (_, column) => (
             <View key={column} style={styles.cell}>
-              {cards[row * columns + column]}
+              {cards[row * across + column]}
             </View>
           ))}
         </View>
       ))
     )
-  if (toggles) return <View style={styles.rows}>{content}</View>
+  const measured = wraps ? (
+    <View
+      style={{ gap }}
+      onLayout={({ nativeEvent }) => setWidth(nativeEvent.layout.width)}
+    >
+      {content}
+    </View>
+  ) : (
+    content
+  )
+  if (toggles) return <View style={styles.rows}>{measured}</View>
   return (
     <RadioGroup
       aria-label={label}
@@ -68,7 +88,7 @@ export function ChoiceTiles({
       }
       style={styles.rows}
     >
-      {content}
+      {measured}
     </RadioGroup>
   )
 }

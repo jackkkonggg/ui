@@ -27,7 +27,6 @@ export function Loader({
       style={{
         flexDirection: "row",
         alignItems: "center",
-        alignSelf: "flex-start",
         gap,
       }}
     >

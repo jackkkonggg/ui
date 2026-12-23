@@ -33,6 +33,7 @@ export const sheetFace = css.create({
   player: {
     backgroundColor: tints.sheetPlayerPanel,
     borderColor: tints.sheetPlayerEdge,
+    boxShadow: `0 -20px 50px ${tints.sheetPlayerShadow}`,
   },
   motion: {
     transitionProperty: "transform",

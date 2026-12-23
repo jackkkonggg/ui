@@ -13,6 +13,7 @@ import { IconContext } from "../icon-context"
 import { tabs as recipe } from "../recipes"
 import { useStill } from "../still"
 import { colors } from "../values.css"
+import { equalShares } from "./equal-shares"
 import { hasLine, TabFace, TabMark, tabsFace, type TabsLook } from "./tabs-face"
 import type { RouteTabsProps, TabBarProps } from "./tabs.types"
 
@@ -112,6 +113,16 @@ function Bar({
     strip,
     inset: roomy ? 2 * recipe.ringRoom : 0,
   })
+  const [names, setNames] = useState<Readonly<Record<string, number>>>({})
+  const [across, setAcross] = useState(0)
+  const needs = items.flatMap(({ value }) => {
+    const width = names[value]
+    return width === undefined ? [] : [width + 2 * recipe.plateTabPaddingX]
+  })
+  const shares =
+    look === "segments" && across > 0 && needs.length === items.length
+      ? equalShares(across - 2 * recipe.plateInset, needs)
+      : undefined
   // Placed where the bar it replaced had its line, the mark sets off once it is on screen.
   const [departed, setDeparted] = useState(previous === undefined)
   const place = departed ? active : (from ?? active)
@@ -146,7 +157,7 @@ function Bar({
             />
           </View>
         )}
-        {items.map((item) => (
+        {items.map((item, index) => (
           <TabButton
             key={item.value}
             item={{
@@ -158,6 +169,14 @@ function Bar({
             selected={item.value === value}
             touch={touch}
             route={routes}
+            share={shares?.[index]}
+            onName={(width) =>
+              setNames((now) =>
+                now[item.value] === width
+                  ? now
+                  : { ...now, [item.value]: width }
+              )
+            }
           />
         ))}
       </html.div>
@@ -167,12 +186,14 @@ function Bar({
     <html.div style={[tabsFace.bar(ruled), column && hosts.fits]}>
       {column ? (
         <ScrollView style={styles.column}>{tablist}</ScrollView>
-      ) : look === "segments" ? (
-        tablist
       ) : (
         <ScrollView
           ref={strip}
           {...scroller}
+          onLayout={(event) => {
+            scroller.onLayout?.(event)
+            setAcross(event.nativeEvent.layout.width)
+          }}
           horizontal
           showsHorizontalScrollIndicator={false}
           style={[styles.row, roomy && styles.roomy]}
@@ -192,6 +213,8 @@ function TabButton({
   selected,
   touch,
   route,
+  share,
+  onName,
 }: {
   item: Tab
   list: TabList
@@ -199,6 +222,9 @@ function TabButton({
   selected: boolean
   touch: boolean
   route: boolean
+  /** Its width among equal shares, once every name has been measured. */
+  share: number | undefined
+  onName: (width: number) => void
 }) {
   const { useLink } = useControlsHost()
   const link = useLink(item.value)
@@ -208,6 +234,7 @@ function TabButton({
   const [focused, setFocused] = useState(false)
   // A click gives the tab the keyboard too, at once or a frame later, and that draws no ring.
   const clicked = useRef(false)
+  const equal = look === "segments"
   const ready = route ? link.onIntent : undefined
   return (
     <Pressable
@@ -239,7 +266,8 @@ function TabButton({
       }}
       style={[
         styles.tab,
-        look === "segments" && styles.equal,
+        equal && share === undefined && styles.equal,
+        share !== undefined && { width: share },
         look === "rail" && styles.wide,
       ]}
     >
@@ -257,10 +285,36 @@ function TabButton({
           touch={touch}
           badge={item.badge}
         >
-          {item.label}
+          {equal ? <Whole onWidth={onName}>{item.label}</Whole> : item.label}
         </TabFace>
       </IconContext>
     </Pressable>
+  )
+}
+
+/** A name in however little room, saying how wide it is when whole. */
+function Whole({
+  onWidth,
+  children,
+}: {
+  onWidth: (width: number) => void
+  children: ReactNode
+}) {
+  return (
+    <View style={styles.unbounded}>
+      <View
+        style={styles.whole}
+        onLayout={({ nativeEvent }) =>
+          onWidth(Math.ceil(nativeEvent.layout.width))
+        }
+      >
+        {typeof children === "string" ? (
+          <html.span>{children}</html.span>
+        ) : (
+          children
+        )}
+      </View>
+    </View>
   )
 }
 
@@ -286,4 +340,12 @@ const styles = StyleSheet.create({
   tab: { cursor: "pointer", flexShrink: 0 },
   equal: { flexGrow: 1, flexShrink: 1, flexBasis: 0 },
   wide: { width: "100%" },
+  // Yoga measures a row's content free of the row's width only when the row scrolls.
+  unbounded: {
+    flexDirection: "row",
+    flexShrink: 1,
+    minWidth: 0,
+    overflow: "scroll",
+  },
+  whole: { flexShrink: 0 },
 })

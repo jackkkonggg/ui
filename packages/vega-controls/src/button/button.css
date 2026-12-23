@@ -3,9 +3,29 @@
  * Tailwind's utilities, where those classes are, so it sets the recipe's values only; a caller that gives a button side
  * padding of its own at a breakpoint keeps it. The app declares the `--vega-button-*` properties it reads.
  */
+/* Before the utilities, so a caller's own position, width or overflow wins: a count on its corner has to show whole. */
+@layer components {
+  .vega-button {
+    @apply relative max-w-full overflow-hidden;
+  }
+}
+
 @layer vega-button {
   .vega-button {
-    @apply disabled:opacity-(--vega-button-disabled-opacity) aria-disabled:opacity-(--vega-button-disabled-opacity) pointer-coarse:min-h-(--vega-button-lg-height) pointer-coarse:min-w-(--vega-button-lg-height);
+    @apply aria-disabled:pointer-events-none disabled:opacity-(--vega-button-disabled-opacity) aria-disabled:opacity-(--vega-button-disabled-opacity) pointer-coarse:min-h-(--vega-button-lg-height) pointer-coarse:min-w-(--vega-button-lg-height);
+  }
+  .vega-button-xs {
+    --button-label-icon-size: var(--vega-button-xs-glyph);
+    @apply h-(--vega-button-xs-height) [&_svg:not([class*='size-'])]:size-(--vega-button-xs-glyph);
+  }
+  .vega-button-xs:not(.vega-button-icon) {
+    @apply gap-(--vega-button-xs-gap) text-(length:--vega-button-xs-font-size)/(--vega-button-xs-line-height);
+  }
+  .vega-button-xs:not(.vega-button-icon, .vega-button-quiet, [class*=":px-"]) {
+    @apply px-(--vega-button-xs-padding-x) has-data-[icon=inline-end]:pr-(--vega-button-xs-icon-side-padding) has-data-[icon=inline-start]:pl-(--vega-button-xs-icon-side-padding);
+  }
+  .vega-button-xs.vega-button-icon {
+    @apply w-(--vega-button-xs-height);
   }
   .vega-button-sm {
     --button-label-icon-size: var(--vega-button-sm-glyph);
@@ -71,8 +91,33 @@
   ) {
     @apply text-foreground/(--vega-button-ghost-label-opacity);
   }
+  .vega-button-ghost:is([aria-current="true"], [aria-pressed="true"]) {
+    @apply text-foreground;
+  }
+  .vega-button-ghost[aria-pressed="true"] {
+    @apply bg-accent;
+  }
   .vega-button-quiet {
-    @apply px-0 has-data-[icon=inline-end]:pr-0 has-data-[icon=inline-start]:pl-0;
+    @apply px-0 decoration-1 underline-offset-4 has-data-[icon=inline-end]:pr-0 has-data-[icon=inline-start]:pl-0;
+  }
+  /* The fitted label clips its sides as it changes width; the underline hangs below a small one's line. */
+  .vega-button-quiet [data-animated-size] {
+    overflow-y: visible;
+  }
+  /* Its bone: the box, with what it holds unseen. */
+  .vega-button-pending {
+    @apply pointer-events-none bg-clip-border text-transparent;
+  }
+  /* Words with less room than they need end in an ellipsis; a glyph beside them stays whole. */
+  .vega-button-words,
+  .vega-button [data-cut] > .vega-action-text {
+    min-width: 0;
+    overflow-x: clip;
+    overflow-y: visible;
+    text-overflow: ellipsis;
+  }
+  .vega-button [data-cut] > .vega-action-text {
+    display: block;
   }
   .vega-button-danger {
     @apply text-[color-mix(in_oklab,var(--destructive)_var(--vega-button-danger-label-mix-opacity),var(--foreground))] dark:bg-destructive/(--vega-button-danger-fill-opacity) dark:hover:bg-destructive/(--vega-button-danger-hover-fill-opacity);

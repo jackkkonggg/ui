@@ -5,7 +5,7 @@ import { Button, ButtonLink } from "../button/button"
 import { useControlsHost } from "../host"
 import { IconContext } from "../icon-context"
 import { notice as recipe } from "../recipes"
-import { breaks, clamp, roles } from "../text"
+import { breaks, clamp, oneLine, roles } from "../text"
 import { colors, sizes, tints } from "../values.css"
 
 /** News, something missing that the viewer can carry on without, or something that failed. */
@@ -89,7 +89,7 @@ export function Notice({
               style={[
                 roles.labelStrong,
                 breaks.wholeWords,
-                pictured && clamp.one,
+                pictured && oneLine,
               ]}
             >
               {title}

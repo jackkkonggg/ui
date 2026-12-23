@@ -19,8 +19,8 @@ export type ButtonVariant =
   | "ghost"
   | "quiet"
   | "danger"
-/** 32, 40 and 48 points tall. */
-export type ButtonSize = "sm" | "md" | "lg"
+/** 28, 32, 40 and 48 points tall. `xs` is only for the squares in a Mac window's top bar, beside the traffic lights. */
+export type ButtonSize = "xs" | "sm" | "md" | "lg"
 
 export type ButtonStyleProps = {
   variant?: ButtonVariant

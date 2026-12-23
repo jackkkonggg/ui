@@ -68,6 +68,8 @@ export function Button(props: ButtonProps & { onIntent?: () => void }) {
   // the two tells.
   const byKeyboard = useRef(false)
   const idle = !!(disabled || pending)
+  // It comes back at rest, as in a browser, until the pointer enters it again.
+  if (idle && hovered) setHovered(false)
   const state = {
     hovered: hovered && !idle,
     held: held && !idle,
@@ -86,7 +88,7 @@ export function Button(props: ButtonProps & { onIntent?: () => void }) {
     <ButtonContents
       {...props}
       size={fitted}
-      underline={variant === "quiet" && (state.hovered || state.held)}
+      underline={variant === "quiet" ? state.hovered || state.held : undefined}
     >
       {children}
     </ButtonContents>
@@ -204,7 +206,7 @@ function words(children: ReactNode) {
 
 const styles = StyleSheet.create({
   // A column: the face takes the host's width when a caller stretches it, and its own width otherwise.
-  host: { alignItems: "stretch" },
+  host: { alignItems: "stretch", maxWidth: "100%" },
   hand: { cursor: "pointer" },
   // React Native macOS takes the desktop's cursors; its types list the phone's two.
   arrow: { cursor: "default" as ViewStyle["cursor"] },

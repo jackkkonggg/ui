@@ -97,9 +97,11 @@ function buttonContent({ labelSet, children, size }: ButtonContentProps) {
           </span>
         )}
         {detail != null ? (
-          <span className="inline-grid min-w-0 justify-items-center text-xs leading-4 tabular-nums">
-            <span>{value}</span>
-            <span className="font-medium opacity-75">{detail}</span>
+          <span className="inline-grid min-w-0 grid-cols-[minmax(0,auto)] justify-items-center text-xs leading-4 tabular-nums">
+            <span className="max-w-full truncate">{value}</span>
+            <span className="max-w-full truncate font-medium opacity-75">
+              {detail}
+            </span>
           </span>
         ) : (
           <span

@@ -90,6 +90,11 @@ export const roles = css.create({
   },
 })
 
+/** `metadata` in a line taller than its letters. React Native stands them on its foot, so they go up to the middle. */
+export const looseMetadata = css.create({
+  line: { top: text.metadataLooseShift },
+}).line
+
 /** A tag's letters in a line no taller than they are. React Native hangs them from its top, so they come down to the middle. */
 export const tightTag = css.create({
   line: { lineHeight: sizes.tagArtLineHeight, top: text.tagTightShift },
@@ -112,6 +117,5 @@ export const oneLine = css.create({ line: { lineClamp: 1 } })
 
 /** Text cut after so many lines, typed as `oneLine` is. */
 export const clamp = css.create({
-  one: { lineClamp: 1 },
   two: { lineClamp: 2 },
-}) as unknown as Readonly<Record<"one" | "two", StaticStyles>>
+}) as unknown as Readonly<Record<"two", StaticStyles>>

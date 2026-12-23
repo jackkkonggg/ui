@@ -36,6 +36,7 @@ export function TextField({
     null
   )
   useHeld(edit, () => setEdit(null))
+  const [editing, setEditing] = useState(false)
   return (
     <Input
       ref={handle}
@@ -53,8 +54,16 @@ export function TextField({
         onChange(text)
       }}
       onSubmitEditing={onSubmit}
-      onFocus={() => onFocusChange?.(true)}
-      onBlur={() => onFocusChange?.(false)}
+      // A long line ends in an ellipsis at rest. The editor scrolls it instead.
+      lineBreakModeIOS={editing ? "clip" : "tail"}
+      onFocus={() => {
+        setEditing(true)
+        onFocusChange?.(true)
+      }}
+      onBlur={() => {
+        setEditing(false)
+        onFocusChange?.(false)
+      }}
       onKeyPress={
         onEscape === undefined
           ? undefined
