@@ -14,6 +14,17 @@ for exact recipes. These examples explain how to apply them in a screen.
 - Give each page one owner for its gutters. Compare the left and right edges of
   adjacent sections. Search results, Channels and On TV should line up. Keep
   secondary actions such as Sort at the trailing edge, even after wrapping.
+- On the Mac a page starts where the trail's first word starts, 54 from the sidebar, with
+  the same margin on the right, at every window width: title, tabs, posters, heroes and
+  placeholders. The title stands level with the VEGA wordmark. The website keeps its own margins.
+- Leave 16 under a heading and between a section's tabs and what they show, 24 from a page's title
+  to its tabs or filters, 32 from there to the content, and 48 between sections. Cards keep
+  their own, tighter gaps.
+- Give a page one biggest thing. A second level never outgrows the page's title: a person's name
+  and an account's section stay at or under it. Put no line under a page title.
+- Never write a page's name twice on one screen. The Mac's bar names the page only once its own
+  title has scrolled away.
+- Keep Play and the next heading in view: a top picture stops 80 above the window's bottom.
 - Use 8 or 16 unit steps for larger sizes and 2 or 4 for small adjustments.
   Keep hairlines, intrinsic dimensions, aspect ratios and fluid sizing. Retain
   intentional optical corrections and explain them at the component.
@@ -39,6 +50,11 @@ for exact recipes. These examples explain how to apply them in a screen.
   translucent. Use 12-unit straight dashes with 4-unit
   gaps for manual pages. Let horizontal swipes follow the fingers and settle
   by page. Vertical scrolling belongs to the page.
+- Fade a title's picture into the page with no edge at its foot, and keep the picture as bright as
+  that allows. Check a bright title, a colourful one and a dark one.
+- Use the thirteen text styles as they are. If none fits, question the design before the style.
+- Draw every "more" link the same: "See all" for a list, "Read more" for a text, in 65% white.
+- Say once that a part didn't load, at the end of what did.
 - Use Onest for reading and IBM Plex Mono for compact data. Show diagnostics
   when something needs attention. Make selection clear beyond an icon fill.
   A recommended source's rocket should share its green emphasis.
@@ -47,8 +63,12 @@ for exact recipes. These examples explain how to apply them in a screen.
   scrims mirror each other.
 - Use the underlined tabs to move between pages and sections, as in Library, Profile
   and a title page. Do not mix in a segmented control for the same job.
-  The bar is as tall as its names, with no empty space above them.
-- On a title page, leave 16px under every section heading and between tabs and what they show.
+  The bar is as tall as its names, with no empty space above them. In a panel, the names
+  stand as far from the panel's top as its content stands from the sides, 16, and 8 over the line.
+- Keep words clear of pictures: an episode card's number, name and buttons stand under a clean still.
+- Let read items fade instead of marking new ones. Group a diary by day, with the day in the margin.
+- Put a date or year beside its titles, in one tone. A history's date is no bigger than a card's title.
+- Close the hole in a caption: the facts and the rating follow the last line of the title.
 - Run menu, select and popover rows to the panel's edges. The padded version is banned.
   A new list should look like the season selector's.
 - Show hierarchy with size, tone and space before adding a line. Fade secondary facts
