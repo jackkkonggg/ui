@@ -535,8 +535,8 @@ export const searchPicker = {
 
 export const expandableText = {
   lg: {
-    lineHeight: 28,
-    clampHeight: 140,
+    lineHeight: 24,
+    clampHeight: 120,
     gap: 4,
   },
   md: {

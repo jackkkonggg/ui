@@ -454,7 +454,7 @@ export const controls = {
     /** Text cut to a height of whole lines. */
     expandableText: {
       /** A page's own text: five lines. */
-      lg: { lineHeight: 28, clampHeight: 140, gap: 4 },
+      lg: { lineHeight: 24, clampHeight: 120, gap: 4 },
       /** One of many in a list: four lines. */
       md: { lineHeight: 24, clampHeight: 96, gap: 0 },
       /** The share of the cut text its fade covers, and the fade's shoulder, exponent and stops. */
