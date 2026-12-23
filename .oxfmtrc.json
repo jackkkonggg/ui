@@ -106,8 +106,6 @@
     "templates/**",
     "pnpm-lock.yaml",
     "packages/**/fixtures/**",
-    "apps/native-catalog/fixtures/**",
-    "apps/native-catalog/src/galleries/registry.generated.ts",
     "packages/vega-tokens/index.d.ts",
     "packages/vega-tokens/tokens.js"
   ],

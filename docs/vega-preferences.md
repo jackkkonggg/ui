@@ -47,6 +47,8 @@ for exact recipes. These examples explain how to apply them in a screen.
   scrims mirror each other.
 - Use the underlined tabs to move between pages and sections, as in Library, Profile
   and a title page. Do not mix in a segmented control for the same job.
+  The bar is as tall as its names, with no empty space above them.
+- On a title page, leave 16px under every section heading and between tabs and what they show.
 - Run menu, select and popover rows to the panel's edges. The padded version is banned.
   A new list should look like the season selector's.
 - Show hierarchy with size, tone and space before adding a line. Fade secondary facts

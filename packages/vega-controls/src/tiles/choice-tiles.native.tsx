@@ -1,10 +1,9 @@
 import { useState, type ReactNode } from "react"
 import {
-  RadioCard,
-  RadioGroup,
+  ChoiceCard,
   Text,
-  ToggleCard,
   useForeground,
+  useRadioKeys,
 } from "@jackkkonggg/vega-native/controls"
 import { StyleSheet, View } from "react-native"
 
@@ -21,7 +20,7 @@ export function ChoiceTiles({
   options,
   label,
   columns,
-  toggles,
+  toggles = false,
 }: ChoiceTilesProps) {
   const { useTouch } = useControlsHost()
   const touch = useTouch()
@@ -34,11 +33,16 @@ export function ChoiceTiles({
         Math.floor((width + gap) / (recipe.minWidth + gap))
       )
     : columns
+  const { keys, radio } = useRadioKeys(
+    options.map((option) => ({ value: option.id, disabled: isOff(option) })),
+    options.find((option) => option.selected)?.id,
+    (id) => options.find((option) => option.id === id)?.onPress()
+  )
   const cards = options.map((option) => (
     <Tile
       key={option.id}
       option={option}
-      toggle={toggles}
+      radio={toggles ? undefined : radio(option.id)}
       fit={columns === "fit"}
       touch={touch}
     />
@@ -79,53 +83,55 @@ export function ChoiceTiles({
   )
   if (toggles) return <View style={styles.rows}>{measured}</View>
   return (
-    <RadioGroup
-      aria-label={label}
-      tabStops="all"
-      value={options.find((option) => option.selected)?.id ?? null}
-      onValueChange={(id) =>
-        options.find((option) => option.id === id)?.onPress()
-      }
+    <View
+      accessibilityRole="radiogroup"
+      accessibilityLabel={label}
       style={styles.rows}
+      {...keys}
     >
       {measured}
-    </RadioGroup>
+    </View>
   )
 }
 
+const isOff = ({ disabled, unavailable }: ChoiceTile) =>
+  disabled === true || unavailable !== undefined
+
 function Tile({
   option,
-  toggle,
+  radio,
   fit,
   touch,
 }: {
   option: ChoiceTile
-  toggle?: boolean
+  /** Its part in the set's arrow keys; none for a choice that is on or off by itself. */
+  radio: ReturnType<ReturnType<typeof useRadioKeys>["radio"]> | undefined
   fit: boolean
   touch: boolean
 }) {
-  const { id, text, label, unavailable, selected } = option
-  const card = {
-    layout: fit ? ("fit" as const) : ("fill" as const),
-    style: touch ? styles.touch : undefined,
-    labelStyle: styles.words,
-    "aria-label": label ?? text,
-    testID: option.testId,
-    disabled: option.disabled || unavailable !== undefined,
-    children: option.startIcon ? (
-      [<Glyph key="icon">{option.startIcon}</Glyph>, text]
-    ) : option.measure ? (
-      <Text type="metadata" numberOfLines={1}>
-        {text}
-      </Text>
-    ) : (
-      text
-    ),
-  }
-  const tile = toggle ? (
-    <ToggleCard {...card} pressed={selected} onPressedChange={option.onPress} />
-  ) : (
-    <RadioCard {...card} value={id} />
+  const { text, label, unavailable } = option
+  const tile = (
+    <ChoiceCard
+      {...radio}
+      radio={radio !== undefined}
+      fit={fit}
+      style={touch ? styles.touch : undefined}
+      labelStyle={styles.words}
+      aria-label={label ?? text}
+      testID={option.testId}
+      disabled={isOff(option)}
+      selected={option.selected}
+      onPress={option.onPress}
+    >
+      {option.startIcon && <Glyph>{option.startIcon}</Glyph>}
+      {option.measure && !option.startIcon ? (
+        <Text type="metadata" numberOfLines={1}>
+          {text}
+        </Text>
+      ) : (
+        text
+      )}
+    </ChoiceCard>
   )
   if (unavailable === undefined) return tile
   // Fingers rest on nothing, so the reason stands under the tile.
@@ -143,16 +149,10 @@ function Tile({
   )
 }
 
-/** An icon inside one of `vega-native`'s own controls takes that control's colour and glyph size. */
+/** An icon inside one of `vega-native`'s own controls takes that control's colour. */
 function Glyph({ children }: { children: ReactNode }) {
-  const foreground = useForeground()
-  return (
-    <IconContext
-      value={{ color: foreground?.color, size: foreground?.iconSize }}
-    >
-      {children}
-    </IconContext>
-  )
+  const color = useForeground()
+  return <IconContext value={{ color }}>{children}</IconContext>
 }
 
 const styles = StyleSheet.create({

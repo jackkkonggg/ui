@@ -1,9 +1,8 @@
 import type { ReactNode } from "react"
 
 /**
- * The Tabs contract shared by every host. Web (`apps/v4/registry/bases/ui-sdk/ui/tabs.tsx`) and React Native
- * (`packages/vega-native/src/tabs.tsx`) accept at least these props with these meanings. Hosts may add
- * platform props (`className` on web, `testID` on native) but never rename or reinterpret these.
+ * The Tabs contract: the registry's tabs (`apps/v4/registry/bases/ui-sdk/ui/tabs.tsx`) accept at least these props
+ * with these meanings. A host may add its own props (`className`) but never renames or reinterprets these.
  */
 
 export type TabsOrientation = "horizontal" | "vertical"

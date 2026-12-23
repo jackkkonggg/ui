@@ -29,14 +29,11 @@
     "./focus-panel": "./src/focus-panel.native.tsx",
     "./focus-ring": "./src/focus-ring.tsx",
     "./focus-ring.css": "./src/focus-ring.css",
-    "./fullscreen-layer": "./src/fullscreen-layer.ts",
     "./host": {
       "react-native": "./src/host.native.ts",
       "default": "./src/host.ts"
     },
     "./icon-context": "./src/icon-context.ts",
-    "./key-press": "./src/key-press.native.ts",
-    "./measure": "./src/measure.native.ts",
     "./menu": {
       "react-native": "./src/menu/menu.native.tsx",
       "default": "./src/menu/menu.tsx"
@@ -44,8 +41,6 @@
     "./menu-sheet": "./src/menu/menu-sheet.tsx",
     "./menu-entries": "./src/menu/separated.ts",
     "./motion.css": "./src/motion.css.ts",
-    "./open-state": "./src/open-state.ts",
-    "./placement": "./src/placement.ts",
     "./presence": "./src/presence.ts",
     "./overlay.types": "./src/overlay.types.ts",
     "./register-transitions": "./src/register-transitions.native.ts",

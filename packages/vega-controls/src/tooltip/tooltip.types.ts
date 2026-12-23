@@ -20,9 +20,4 @@ export type TooltipProps = {
   fill?: boolean
   /** A long note (a file's path) wraps at 320 points instead of staying on one line. */
   wrap?: boolean
-  /**
-   * Native: the trigger may shrink below its control's width in a row, as a breadcrumb cut short does. An inline
-   * span on the web already does.
-   */
-  shrink?: boolean
 }

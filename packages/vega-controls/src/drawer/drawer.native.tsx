@@ -7,6 +7,7 @@ import { FocusPanel } from "../focus-panel.native"
 import { useAfter } from "../framework/use-after"
 import { useControlsHost } from "../host.native"
 import { notePress } from "../key-press.native"
+import { useLayerClose } from "../layer-host.native"
 import { layers } from "../layers"
 import { useOpenState } from "../open-state"
 import { usePresence } from "../presence"
@@ -47,27 +48,16 @@ function DrawerLayer({
   onExited: () => void
   onClose: () => void
 }) {
-  const { useOverlay, useCloseOnNavigation } = useControlsHost()
-  const { insets, log } = useOverlay()
+  const { insets } = useControlsHost().useOverlay()
+  const { close, root } = useLayerClose("drawer", leaving, onClose)
   const window = useWindowDimensions()
   const width =
     tone === "player" ? Math.min(recipe.width, window.width) : window.width
   // Laid out beside the window first, so its first frame there is the one it slides from.
   const [entered, setEntered] = useState(false)
   useAfter(leaving, recipe.exitDuration * 1000, onExited)
-
-  const close = (how: string) => {
-    if (leaving) return
-    log(`drawer close ${how}`)
-    onClose()
-  }
-  const closeOnNavigation = useCloseOnNavigation(() => close("navigation"))
   return (
-    <View
-      ref={closeOnNavigation}
-      style={StyleSheet.absoluteFill}
-      pointerEvents={leaving ? "none" : "box-none"}
-    >
+    <View {...root} pointerEvents={leaving ? "none" : "box-none"}>
       {tone === "player" && (
         <TransitionView
           startingOpacity={0}

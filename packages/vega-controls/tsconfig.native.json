@@ -17,6 +17,7 @@
     "src/button/button-element.tsx",
     "src/dialog/dialog.tsx",
     "src/drawer/drawer.tsx",
+    "src/drawer-parts.ts",
     "src/progress/sweep.tsx",
     "src/loader/loader.tsx",
     "src/loader/shutter-pulse.tsx",

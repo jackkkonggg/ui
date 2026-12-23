@@ -16,6 +16,7 @@ import { useHeld } from "../framework/use-held"
 import { useControlsHost } from "../host.native"
 import { IconContext } from "../icon-context"
 import { notePress } from "../key-press.native"
+import { useLayerClose } from "../layer-host.native"
 import { layers } from "../layers"
 import { useOpenState } from "../open-state"
 import { usePresence } from "../presence"
@@ -70,15 +71,16 @@ function SheetLayer({
   onExited,
   onClose,
   children,
-}: Omit<SheetProps, "open" | "defaultOpen" | "onOpenChange"> & {
+}: Omit<SheetProps, "open" | "onOpenChange"> & {
   compact: boolean
   leaving: boolean
   onExited: () => void
   onClose: () => void
   children: ReactNode
 }) {
-  const { icons, useOverlay, useCloseOnNavigation } = useControlsHost()
-  const { insets, log } = useOverlay()
+  const { icons, useOverlay } = useControlsHost()
+  const { insets } = useOverlay()
+  const { close, root } = useLayerClose("sheet", leaving, onClose)
   const window = useWindowDimensions()
   const { cap, padding } = sheetGeometry(window.height, insets)
   // Below the window until it is measured, so its first frame never shows it at rest. The backdrop dims by it too.
@@ -106,12 +108,6 @@ function SheetLayer({
       useNativeDriver: true,
     }).start()
 
-  const close = (how: string) => {
-    if (leaving) return
-    log(`sheet close ${how}`)
-    onClose()
-  }
-  const closeOnNavigation = useCloseOnNavigation(() => close("navigation"))
   const pan = PanResponder.create({
     onStartShouldSetPanResponderCapture: (event) =>
       drag.start(event.nativeEvent.pageX),
@@ -128,11 +124,7 @@ function SheetLayer({
     onPanResponderTerminate: settle,
   })
   return (
-    <View
-      ref={closeOnNavigation}
-      style={StyleSheet.absoluteFill}
-      pointerEvents={leaving ? "none" : "box-none"}
-    >
+    <View {...root} pointerEvents={leaving ? "none" : "box-none"}>
       <Animated.View
         style={[
           StyleSheet.absoluteFill,

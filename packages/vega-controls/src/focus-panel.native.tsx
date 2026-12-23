@@ -1,10 +1,5 @@
 import { createContext, use, useRef, useState, type ReactNode } from "react"
-import type {
-  LayoutChangeEvent,
-  StyleProp,
-  View,
-  ViewStyle,
-} from "react-native"
+import type { StyleProp, View, ViewStyle } from "react-native"
 
 import { useHeld } from "./framework/use-held"
 import { useControlsHost, type PanelKey } from "./host.native"
@@ -41,7 +36,6 @@ export function FocusPanel({
   name,
   keys = PANEL_KEYS,
   onKey,
-  onLayout,
   active = true,
   style,
   children,
@@ -51,7 +45,6 @@ export function FocusPanel({
   keys?: readonly PanelKey[]
   /** `own`: the panel itself had the keyboard, so no control in it acted on the key. */
   onKey: (key: PanelKey, own: boolean) => void
-  onLayout?: (event: LayoutChangeEvent) => void
   /** False gives the keyboard back, before the panel has finished leaving. */
   active?: boolean
   style?: StyleProp<ViewStyle>
@@ -84,7 +77,6 @@ export function FocusPanel({
           log(`${name} key ${key.shiftKey === true ? "Shift+" : ""}${key.key}`)
           onKey(key, own)
         }}
-        onLayout={onLayout}
         style={style}
       >
         {children}

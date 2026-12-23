@@ -1,13 +1,11 @@
 import type { ReactNode } from "react"
 
 /**
- * The props every overlay takes for its open state. Leave `open` unset for an overlay that keeps its own state
- * (`defaultOpen` is where it starts); set it, with `onOpenChange`, to control it. `onOpenChange` fires on every
- * request either way: a trigger press, Escape, a click outside, an item chosen.
+ * The props every overlay takes for its open state. Leave `open` unset for an overlay that keeps its own state;
+ * set it, with `onOpenChange`, to control it. `onOpenChange` fires on every request either way: a trigger press, Escape, a click outside, an item chosen.
  */
 export type OpenStateProps = {
   open?: boolean
-  defaultOpen?: boolean
   onOpenChange?: (open: boolean) => void
 }
 

@@ -1,65 +1,11 @@
 import React, { useState } from "react"
-import { Animated, Easing, View } from "react-native"
+import { Animated, View } from "react-native"
 
-import { motion, useMotionValue, useReducedMotion } from "./motion"
+import { motion, useReducedMotion } from "./motion"
 import { keyboardInput } from "./motion-input"
 
-export function ChoiceMark({
-  selected,
-  children,
-}: {
-  selected: boolean
-  children: React.ReactNode
-}) {
-  const opacity = useMotionValue(Number(selected), motion.snap, Easing.linear)
-  return (
-    <Animated.View accessible={false} pointerEvents="none" style={{ opacity }}>
-      {children}
-    </Animated.View>
-  )
-}
-
-export function DisclosureCaret({
-  open,
-  closedAngle = 0,
-  openAngle = 180,
-  children,
-}: {
-  open: boolean
-  closedAngle?: number
-  openAngle?: number
-  children: React.ReactNode
-}) {
-  const angle = useMotionValue(
-    open ? openAngle : closedAngle,
-    motion.snap,
-    motion.ease
-  )
-  return (
-    <Animated.View
-      accessible={false}
-      style={{
-        transform: [
-          {
-            rotate: angle.interpolate({
-              inputRange: [0, 360],
-              outputRange: ["0deg", "360deg"],
-            }),
-          },
-        ],
-      }}
-    >
-      {children}
-    </Animated.View>
-  )
-}
-
 /** Keep children available for measurement until the closing animation finishes. */
-export function usePanelPresence(
-  visible: boolean,
-  target: number,
-  duration: number
-) {
+function usePanelPresence(visible: boolean, target: number, duration: number) {
   const reduced = useReducedMotion()
   const [phase, setPhase] = useState(visible ? "open" : "closed")
   const [value] = useState(() => new Animated.Value(target))

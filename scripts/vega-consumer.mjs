@@ -87,8 +87,11 @@ function link(app) {
   for (const [key, copies] of installed(app)) {
     if (!copies.size) continue
     const from = source(key)
-    const [{ files }] = JSON.parse(
-      run(from, "npm", "pack", "--dry-run", "--json", "--ignore-scripts")
+    // npm lists the packages in an array, and from version 12 in an object by name.
+    const [{ files }] = Object.values(
+      JSON.parse(
+        run(from, "npm", "pack", "--dry-run", "--json", "--ignore-scripts")
+      )
     )
     const contents = new Map(
       files.map(({ path }) => [path, readFileSync(join(from, path))])

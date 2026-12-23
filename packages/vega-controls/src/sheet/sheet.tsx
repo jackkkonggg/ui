@@ -4,6 +4,7 @@ import { useRef } from "react"
 import { Drawer } from "@base-ui/react/drawer"
 import { css, html } from "react-strict-dom"
 
+import { away, drawerParts } from "../drawer-parts"
 import { useOpenState } from "../open-state"
 import { useOverlayLayer } from "../use-overlay-layer"
 import { sizes } from "../values.css"
@@ -17,13 +18,6 @@ import {
 import type { SheetProps } from "./sheet.types"
 
 export type { SheetProps }
-
-type DrawerState = {
-  transitionStatus?: "starting" | "ending" | "idle" | undefined
-  swiping?: boolean
-}
-const hidden = ({ transitionStatus }: DrawerState) =>
-  transitionStatus === "starting" || transitionStatus === "ending"
 
 /**
  * Web: Base UI's drawer owns the drag, focus and dismissal; the scrim and panel wear the shared face. Focus moves into
@@ -54,11 +48,11 @@ export function Sheet({
                 {...props}
                 style={undefined}
                 {...resolveStyles([
-                  placement.scrim,
+                  drawerParts.window,
                   sheetFace.scrim,
                   tone === "page" ? sheetFace.pageScrim : sheetFace.playerScrim,
-                  hidden(state) ? sheetFace.scrimHidden : sheetFace.scrimShown,
-                  state.transitionStatus === "ending" && placement.inert,
+                  away(state) ? sheetFace.scrimHidden : sheetFace.scrimShown,
+                  state.transitionStatus === "ending" && drawerParts.inert,
                 ])}
               />
             )}
@@ -67,9 +61,9 @@ export function Sheet({
             render={
               <div
                 {...resolveStyles([
-                  placement.viewport,
-                  placement.inert,
-                  tone === "player" && placement.overPlayer,
+                  drawerParts.window,
+                  drawerParts.inert,
+                  tone === "player" && drawerParts.overPlayer,
                 ])}
               />
             }
@@ -93,12 +87,12 @@ export function Sheet({
                     sheetFace.panel,
                     sheetFace[tone],
                     sheetFace.motion,
-                    hidden(state) ? placement.hidden : placement.shown,
+                    away(state) ? placement.hidden : placement.shown,
                     state.transitionStatus === "ending"
                       ? sheetFace.falling
                       : sheetFace.rising,
                     state.swiping && sheetFace.dragged,
-                    state.transitionStatus === "ending" && placement.inert,
+                    state.transitionStatus === "ending" && drawerParts.inert,
                   ])}
                 />
               )}
@@ -106,7 +100,7 @@ export function Sheet({
               <html.div style={placement.header}>
                 <SheetHandle />
                 <html.div
-                  style={hideHeading ? placement.unseen : placement.heading}
+                  style={hideHeading ? drawerParts.unseen : placement.heading}
                 >
                   <Drawer.Title render={<h2 {...plain} />}>
                     <SheetTitleFace>{title}</SheetTitleFace>
@@ -132,10 +126,6 @@ export function Sheet({
 }
 
 const placement = css.create({
-  scrim: { position: "fixed", inset: 0, zIndex: 50 },
-  inert: { pointerEvents: "none" },
-  viewport: { position: "fixed", inset: 0, zIndex: 50 },
-  overPlayer: { zIndex: 100 },
   panel: {
     position: "absolute",
     insetInline: 0,
@@ -165,14 +155,6 @@ const placement = css.create({
     flexDirection: "column",
     gap: sizes.sheetHeadingGap,
     marginTop: sizes.sheetHeadingTop,
-  },
-  unseen: {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    overflow: "hidden",
-    clipPath: "inset(50%)",
-    whiteSpace: "nowrap",
   },
   plain: { margin: 0, font: "inherit" },
   /** Scrolls a body taller than the sheet; a body that scrolls itself fills it. */

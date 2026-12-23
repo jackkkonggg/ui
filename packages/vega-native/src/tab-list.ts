@@ -26,7 +26,7 @@ import type {
   View,
 } from "react-native"
 
-import { useDirection } from "./direction"
+import { readingDirection } from "./direction"
 import { focusControl } from "./focus"
 import { keyboardProps, pressFocuses, rovingTabStop } from "./keys"
 import { useReducedMotion } from "./motion"
@@ -70,7 +70,7 @@ export function useTabList({
   const [cursor, setCursor] = useState<string>()
   const pendingFocus = useRef<string | null>(null)
   const vertical = orientation === "vertical"
-  const rtl = useDirection() === "rtl"
+  const rtl = readingDirection() === "rtl"
   // Keys follow the order tabs appear in, as DOM order does on web. Until every tab is measured, use mount order.
   const ordered = stops.every((tab) => frames[tab.value])
     ? [...stops].sort((a, b) => position(a) - position(b))

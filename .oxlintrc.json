@@ -11,8 +11,7 @@
     "apps/.*/**",
     "packages/tests/temp/**",
     "templates/**",
-    "packages/**/fixtures/**",
-    "apps/native-catalog/fixtures/**"
+    "packages/**/fixtures/**"
   ],
   "rules": {
     "no-unused-vars": [

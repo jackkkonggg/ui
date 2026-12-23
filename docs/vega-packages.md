@@ -20,7 +20,7 @@ pnpm add --save-exact @jackkkonggg/vega-web
 | Package                                              | Use                                                                    |
 | ---------------------------------------------------- | ---------------------------------------------------------------------- |
 | [vega-web](../packages/vega-web/README.md)           | React components, theme, typography, motion and rendered layout checks |
-| [vega-native](../packages/vega-native/README.md)     | React Native controls, Apple sources and renderer patch                |
+| [vega-native](../packages/vega-native/README.md)     | Native parts of the controls, Apple sources, renderer patch            |
 | [vega-tokens](../packages/vega-tokens/README.md)     | Design values for standalone use                                       |
 | [vega-ui](../packages/vega-ui)                       | Shared models and keyboard contracts                                   |
 | [vega-controls](../packages/vega-controls/README.md) | Controls defined once for the web, iOS and macOS                       |
@@ -34,7 +34,7 @@ react-strict-dom, with a thin web and native host beside it. The other packages 
 vega-tokens     every value: theme, type, motion, and each control's sizes and timings (`controls`)
 vega-ui         models: what a key does, what is highlighted
 vega-web        registry components as built JavaScript and CSS
-vega-native     React Native parts, Apple sources, the renderer patches, the transition view
+vega-native     React Native parts, Apple sources, the renderer patch, the transition view
 vega-controls   the shared controls, on top of all four
 ```
 
@@ -80,7 +80,7 @@ pnpm version:vega patch web
 pnpm pack:vega
 ```
 
-Choose `patch` for a compatible fix, `minor` for compatible features and `major` for breaking changes. Supply one or more of `web`, `native`, `tokens`, `ui`, `controls`. A shared bump includes patch bumps for the renderers, and any bump one for the controls, unless you explicitly selected them too. Include web for registry or stylesheet changes that affect its generated output. When native changes, run `pod install --no-repo-update` in both native catalog platform directories and commit both lockfiles. Review the archives in `.codex-artifacts/vega-release`.
+Choose `patch` for a compatible fix, `minor` for compatible features and `major` for breaking changes. Supply one or more of `web`, `native`, `tokens`, `ui`, `controls`. A shared bump includes patch bumps for the renderers, and any bump one for the controls, unless you explicitly selected them too. Include web for registry or stylesheet changes that affect its generated output. Review the archives in `.codex-artifacts/vega-release`.
 
 Commit the changes with a descriptive subject and push to main. Run **Actions → Verify Vega release archives** to test and package the selected versions. This public workflow has read-only permissions.
 

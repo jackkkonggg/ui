@@ -16,7 +16,7 @@ export type SelectOption = {
 }
 
 /** A trigger showing the chosen option's label, and a list below it with the chosen one marked. */
-export type SelectProps = Omit<OpenStateProps, "defaultOpen"> & {
+export type SelectProps = OpenStateProps & {
   /** Names the control. */
   label: string
   options: readonly SelectOption[]

@@ -23,9 +23,9 @@ import {
 } from "react-native"
 
 import { Action } from "./action"
-import { useDirection } from "./direction"
+import { readingDirection } from "./direction"
 import { macCursor } from "./focus"
-import { usePalette } from "./foundations"
+import { palette } from "./foundations"
 import { keyboardProps } from "./keys"
 import { MorphIcon } from "./morph-icon"
 import {
@@ -35,8 +35,6 @@ import {
   useReducedMotion,
 } from "./motion"
 import { recordKey, recordPointer } from "./motion-input"
-
-export type { HeroControlsProps }
 
 const dot = 6
 const extension = 30
@@ -53,7 +51,7 @@ const slotAround = {
 export function HeroControls(props: HeroControlsProps) {
   const { slides, active, playing, onSelect, onTogglePlaying, onElapsed } =
     props
-  const direction = useDirection()
+  const direction = readingDirection()
   const [tracking, setTracking] = useState(false)
   const [width, setWidth] = useState(0)
   const [hovered, setHovered] = useState<number>()
@@ -209,8 +207,6 @@ function HeroToggle({
         minHeight: control,
         paddingHorizontal: 0,
         justifyContent: "center",
-        borderWidth: 0,
-        backgroundColor: "transparent",
       }}
     >
       <Animated.View style={{ opacity }}>
@@ -239,7 +235,6 @@ function HeroMark({
   rtl: boolean
   children: React.ReactNode
 }) {
-  const palette = usePalette()
   const lit = useMotionValue(
     Number(hovered && !active),
     motion.snap,
@@ -308,7 +303,6 @@ function ProgressFill({
   extra,
 }: MarkSize &
   Pick<HeroControlsProps, "running" | "onElapsed"> & { intervalMs: number }) {
-  const palette = usePalette()
   const reduced = useReducedMotion()
   const visible = useSyncExternalStore(subscribeVisibility, isVisible)
   const [value] = useState(() => new Animated.Value(0))

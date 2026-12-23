@@ -2,8 +2,8 @@ import React, { useCallback, useRef, useState } from "react"
 import {
   Platform,
   StyleSheet,
-  View,
   type PressableProps,
+  type View,
   type ViewStyle,
 } from "react-native"
 
@@ -13,8 +13,7 @@ import {
   macFocusOutline,
   vegaFocusProps,
 } from "./focus"
-import { useFocusStop } from "./focus-scope"
-import { Text, usePalette } from "./foundations"
+import { palette } from "./foundations"
 import { pressFocuses } from "./keys"
 import {
   AnimatedPressable,
@@ -24,49 +23,30 @@ import {
   usePressScale,
 } from "./motion"
 import { keyboardInput, recordPress } from "./motion-input"
-import { useControlRadii } from "./radius"
 
 type ActionProps = Omit<PressableProps, "children" | "style"> & {
   children: React.ReactNode
-  ref?: React.Ref<View>
-  active?: boolean
-  pressFeedback?: boolean
-  highlightDuration?: number
-  /** A disabled action that can still take keyboard focus, like a disabled tab: it never fires `onPress`. */
-  focusableWhenDisabled?: boolean
-  /** On macOS, a press also focuses the action, as a click does on web, so the keyboard can carry on from it. */
-  focusOnPress?: boolean
+  ref?: React.RefCallback<View>
+  /**
+   * A card: framed, lit and moving under the pointer. On macOS a press also focuses it, as a click does on web, so the
+   * keyboard can carry on from it.
+   */
+  card?: boolean
   onFocusVisibleChange?: (visible: boolean) => void
-  framed?: boolean
-  restingBackgroundColor?: string
-  /** The fill while hovered, pressed or active. */
-  hotBackgroundColor?: string
-  /** A framed action's border while hovered, pressed or active; it stays as it was without one. */
-  hotBorderColor?: string
   style?: ViewStyle
 }
 export function Action({
   children,
   ref,
-  active = false,
-  framed,
-  pressFeedback = false,
-  highlightDuration = motion.snap,
-  restingBackgroundColor = "transparent",
-  hotBackgroundColor,
-  hotBorderColor,
+  card = false,
   style,
   onFocus,
   onBlur,
   disabled,
-  focusableWhenDisabled = false,
-  focusOnPress = false,
   onFocusVisibleChange,
   onPress,
   ...props
 }: ActionProps) {
-  const palette = usePalette()
-  const radii = useControlRadii()
   const [focus, setFocus] = useState(false)
   // A click can hand over the keyboard too, at once or a frame later. Any other way here is the keyboard's own.
   const clicked = useRef(false)
@@ -76,37 +56,35 @@ export function Action({
   }
   const { hovered, pressed, handlers } = usePressFeedback(props)
   const tint = useMotionValue(
-    Number(!disabled && (hovered || pressed || active)),
-    highlightDuration
+    Number(!disabled && (hovered || pressed)),
+    motion.snap
   )
   const scale = usePressScale(
-    pressFeedback && !disabled && pressed,
-    pressFeedback && !disabled && hovered,
-    props.accessibilityState
+    card && !disabled && pressed,
+    card && !disabled && hovered
   )
-  const focusTint = useMotionValue(Number(focus), highlightDuration)
+  const focusTint = useMotionValue(Number(focus), motion.snap)
   const own = useRef<View | null>(null)
-  const focusRef = useFocusStop(ref, !!disabled && !focusableWhenDisabled)
-  const setRef = useCallback(
+  const attach = useCallback(
     (node: View | null) => {
       own.current = node
-      return focusRef(node)
+      ref?.(node)
     },
-    [focusRef]
+    [ref]
   )
   return (
     <AnimatedPressable
       accessibilityRole="button"
       {...props}
       {...vegaFocusProps}
-      ref={setRef}
-      disabled={disabled && !focusableWhenDisabled}
+      ref={attach}
+      disabled={disabled}
       onPress={
         disabled
           ? undefined
           : (event) => {
               clicked.current = !recordPress(event)
-              if (focusOnPress && pressFocuses) {
+              if (card && pressFocuses) {
                 showFocus(keyboardInput())
                 focusControl(own.current)
               }
@@ -131,50 +109,31 @@ export function Action({
       }}
       style={[
         styles.action,
-        { borderRadius: radii.sm },
         macCursor(disabled ? "default" : "pointer"),
-        {
+        card && {
+          borderWidth: 1,
           backgroundColor: tint.interpolate({
             inputRange: [0, 1],
-            outputRange: [
-              restingBackgroundColor,
-              hotBackgroundColor ?? palette.accent,
-            ],
+            outputRange: ["transparent", palette.accent],
           }),
-          borderColor: (hotBorderColor && !focus
-            ? tint
-            : focusTint
-          ).interpolate({
+          borderColor: (focus ? focusTint : tint).interpolate({
             inputRange: [0, 1],
-            outputRange: [
-              framed ? palette.input : "transparent",
-              (!focus && hotBorderColor) || palette.ring,
-            ],
+            outputRange: [palette.input, palette.ring],
           }),
-          ...(pressFeedback ? { transform: [{ scale }] } : {}),
-          opacity: disabled ? 0.5 : 1,
+          transform: [{ scale }],
         },
-        macFocusOutline(
-          focus && (!disabled || focusableWhenDisabled),
-          palette.ring
-        ),
+        { opacity: disabled ? 0.5 : 1 },
+        macFocusOutline(focus && !disabled),
         style,
       ]}
     >
-      {typeof children === "string" ? (
-        <Text accessible={false} type="label">
-          {children}
-        </Text>
-      ) : (
-        children
-      )}
+      {children}
     </AnimatedPressable>
   )
 }
 const styles = StyleSheet.create({
   action: {
     minHeight: Platform.OS === "macos" ? 32 : 48,
-    borderWidth: 1,
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 10,

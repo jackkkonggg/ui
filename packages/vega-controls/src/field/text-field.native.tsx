@@ -1,6 +1,6 @@
 import { useState } from "react"
-import { Input } from "@jackkkonggg/vega-native/controls"
-import { Platform } from "react-native"
+import { colors, textStyle } from "@jackkkonggg/vega-tokens"
+import { Platform, StyleSheet, TextInput } from "react-native"
 
 import { useHeld } from "../framework/use-held"
 import type { TextFieldProps } from "./text-field.types"
@@ -38,18 +38,20 @@ export function TextField({
   useHeld(edit, () => setEdit(null))
   const [editing, setEditing] = useState(false)
   return (
-    <Input
+    <TextInput
+      {...NO_SYSTEM_RING}
       ref={handle}
       maxLength={maxLength}
-      variant="ghost"
       testID={testId}
-      aria-label={label}
+      accessibilityLabel={label}
+      placeholderTextColor={colors.dark["muted-foreground"]}
+      selectionColor={colors.dark.ring}
       value={edit?.before === value ? edit.text : value}
       placeholder={placeholder}
       autoFocus={autoFocus}
       autoComplete="off"
       spellCheck={false}
-      onValueChange={(text) => {
+      onChangeText={(text) => {
         setEdit({ before: value, text })
         onChange(text)
       }}
@@ -71,12 +73,26 @@ export function TextField({
               if (event.nativeEvent.key === ESCAPE_KEY) onEscape()
             }
       }
-      style={{
-        flexGrow: 1,
-        flexShrink: 1,
-        minWidth: 0,
-        marginHorizontal: Platform.OS === "macos" ? -APPKIT_TEXT_INSET : 0,
-      }}
+      style={styles.input}
     />
   )
 }
+
+/** The box around the field draws its ring. React Native macOS takes the prop; its types do not list it. */
+const NO_SYSTEM_RING =
+  Platform.OS === "macos" ? { enableFocusRing: false } : undefined
+
+const styles = StyleSheet.create({
+  input: {
+    ...textStyle(Platform.OS === "macos" ? "body-sm" : "body"),
+    // An Apple editor places one line of text and its selection by the font's own metrics.
+    lineHeight: undefined,
+    color: colors.dark.foreground,
+    flexGrow: 1,
+    flexShrink: 1,
+    minWidth: 0,
+    minHeight: 0,
+    padding: 0,
+    marginHorizontal: Platform.OS === "macos" ? -APPKIT_TEXT_INSET : 0,
+  },
+})

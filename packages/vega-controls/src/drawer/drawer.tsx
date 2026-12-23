@@ -3,6 +3,7 @@
 import { Drawer as DrawerPrimitive } from "@base-ui/react/drawer"
 import { css, html } from "react-strict-dom"
 
+import { away, drawerParts } from "../drawer-parts"
 import { useOpenState } from "../open-state"
 import { useOverlayLayer } from "../use-overlay-layer"
 import { sizes } from "../values.css"
@@ -11,13 +12,6 @@ import { drawerFace, drawerScrim } from "./drawer-face"
 import type { DrawerProps } from "./drawer.types"
 
 export type { DrawerProps }
-
-type State = {
-  transitionStatus?: "starting" | "ending" | "idle" | undefined
-  swiping?: boolean
-}
-const away = ({ transitionStatus }: State) =>
-  transitionStatus === "starting" || transitionStatus === "ending"
 
 /** Web: Base UI's drawer owns the swipe, focus and dismissal; the scrim and panel wear the shared face. */
 export function Drawer({
@@ -45,14 +39,14 @@ export function Drawer({
                 <div
                   {...props}
                   {...resolveStyles([
-                    placement.fill,
-                    placement.overPlayer,
+                    drawerParts.window,
+                    drawerParts.overPlayer,
                     drawerFace.scrim,
                     drawerScrim,
                     away(state)
                       ? drawerFace.scrimHidden
                       : drawerFace.scrimShown,
-                    state.transitionStatus === "ending" && placement.inert,
+                    state.transitionStatus === "ending" && drawerParts.inert,
                   ])}
                 />
               )}
@@ -62,9 +56,9 @@ export function Drawer({
             render={
               <div
                 {...resolveStyles([
-                  placement.fill,
-                  placement.inert,
-                  player && placement.overPlayer,
+                  drawerParts.window,
+                  drawerParts.inert,
+                  player && drawerParts.overPlayer,
                 ])}
               />
             }
@@ -90,13 +84,13 @@ export function Drawer({
                       ? drawerFace.leaving
                       : drawerFace.entering,
                     state.swiping && drawerFace.dragged,
-                    state.transitionStatus === "ending" && placement.inert,
+                    state.transitionStatus === "ending" && drawerParts.inert,
                   ])}
                 />
               )}
             >
               <DrawerPrimitive.Title
-                render={<h2 {...resolveStyles([placement.unseen])} />}
+                render={<h2 {...resolveStyles([drawerParts.unseen])} />}
               >
                 <html.span>{title}</html.span>
               </DrawerPrimitive.Title>
@@ -110,9 +104,6 @@ export function Drawer({
 }
 
 const placement = css.create({
-  fill: { position: "fixed", inset: 0, zIndex: 50 },
-  overPlayer: { zIndex: 100 },
-  inert: { pointerEvents: "none" },
   panel: {
     position: "absolute",
     top: 0,
@@ -126,13 +117,4 @@ const placement = css.create({
   hidden: { transform: "translateX(100%)" },
   // Base UI's variable follows the finger.
   shown: { transform: "translateX(var(--drawer-swipe-movement-x, 0px))" },
-  unseen: {
-    position: "absolute",
-    width: 1,
-    height: 1,
-    margin: 0,
-    overflow: "hidden",
-    clipPath: "inset(50%)",
-    whiteSpace: "nowrap",
-  },
 })

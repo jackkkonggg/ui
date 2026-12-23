@@ -10,7 +10,6 @@ it("keeps inline bullet separators out of Vega UI and examples", () => {
     "apps/v4/examples",
     "apps/v4/registry/bases/ui-sdk",
     "apps/v4/public/r/vega",
-    "apps/native-catalog/src",
     "packages/vega-web/src",
     "packages/vega-native/src",
     "packages/vega-ui/src",

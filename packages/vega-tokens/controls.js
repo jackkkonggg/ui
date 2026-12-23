@@ -175,9 +175,11 @@ export const controls = {
     },
     tabs: {
       /** Underlined names over a rule. */
-      height: 46,
+      height: 32,
+      panelHeight: 46,
       touchHeight: 48,
       lineHeight: 2,
+      /** Over the names in a panel and under a finger; along a page the bar fits its names. */
       top: 14,
       /** Under a name, where its line runs. */
       foot: 4,
@@ -578,14 +580,6 @@ export const controls = {
     buttonOverlayHoverFill: {
       color: "{color.background}",
       alpha: "{recipes.button.overlay.hoverFillOpacity}",
-    },
-    buttonOverlayBorder: {
-      color: "{color.white}",
-      alpha: "{recipes.button.overlay.borderOpacity}",
-    },
-    buttonOverlayHoverBorder: {
-      color: "{color.white}",
-      alpha: "{recipes.button.overlay.hoverBorderOpacity}",
     },
     buttonGhostLabel: {
       color: "{color.foreground}",

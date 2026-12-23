@@ -34,7 +34,6 @@ export function Tooltip({
   facts,
   side = "top",
   fill = false,
-  shrink = false,
   wrap = false,
   children,
 }: TooltipProps) {
@@ -54,7 +53,7 @@ export function Tooltip({
     <InputArea
       ref={anchor}
       collapsable={false}
-      style={fill ? styles.fill : shrink ? styles.shrink : styles.slot}
+      style={fill ? styles.fill : styles.slot}
       onEnter={() => {
         // An empty note shows nothing: a control that needs one only sometimes (a breadcrumb cut short).
         if (content === "") return
@@ -202,7 +201,6 @@ const face = css.create({
 
 const styles = StyleSheet.create({
   slot: { alignSelf: "flex-start" },
-  shrink: { alignSelf: "flex-start", flexShrink: 1, minWidth: 0 },
   fill: { alignSelf: "stretch", flexGrow: 1 },
   tip: { position: "absolute" },
   measuring: { left: 0, top: 0, opacity: 0 },

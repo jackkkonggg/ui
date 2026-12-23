@@ -12,7 +12,8 @@ implementations, and the two copies drift.
 Vega uses this library through two renderers. Many components still have separate implementations.
 
 - **Web:** shadcn on `@ui-sdk/react` with Tailwind (`apps/v4/registry/bases/ui-sdk/ui/*`).
-- **Native:** a separate React Native rewrite (`packages/vega-native/src/*`).
+- **Native:** the shared controls (`packages/vega-controls`) and their native parts (`packages/vega-native/src/*`). The
+  separate React Native rewrite of the registry was removed on 23 December 2026.
 
 The hosts share interaction models, tokens, icon paths and a settings model. The contract tests below track
 which interactions already agree across platforms.
@@ -27,8 +28,8 @@ Vega keeps its product views (title, player, downloads, settings sections) in `v
 ## Architecture rules
 
 Share what a component _is_ and _decides_. Let each platform own how it _draws_ and _plumbs_. Drift in the first
-half goes unnoticed, so it is shared. Mistakes in the second half break visibly on one platform, and the pixel
-comparison and XCUITests catch them there.
+half goes unnoticed, so it is shared. Mistakes in the second half break visibly on one platform, where
+Vega's control page (`vega/scripts/face-check`) pictures every control on web beside the Mac.
 
 1. **Each component has one shape.**
 
@@ -266,7 +267,7 @@ Check the first and last visible frames at rest, hover, press and release, inclu
 Compare desktop and tablet layouts across wrap points. Check both axes for accidental clipping. Exercise pointer,
 touch, keyboard, right-to-left navigation and reduced motion. Check the start, a real intermediate frame,
 reversal and the final shape for new icon pairs. Run the web package browser tests, the shared contract suite
-and both native catalog UI suites after changing common controls.
+and Vega's control page after changing common controls.
 
 ### Motion review
 
@@ -374,10 +375,8 @@ first three close gaps Vega needs now.
 
 ## Tests
 
-- The catalog generator, the web-versus-native pixel comparison (`apps/native-catalog/scripts/compare-pixels.py`) and
-  the XCUITests (`apps/native-catalog/tests/CatalogUITests.swift`) become the library's tests. The catalog and
-  model freshness checks already run in CI; the pixel comparison and XCUITests run only locally today and move to a
-  macOS runner.
+- Vega's control page (`vega/scripts/face-check/README.md`) pictures every control in every state on web and the Mac and
+  measures the differences.
 - Each component has keyboard, focus, typeahead and dismissal tests, written once against its `.types.ts` and run on
   every host (architecture rule 5).
 - Each behaviour rule has one test in its base piece: press scale, interrupted button resizing, presence and interruption.
@@ -389,7 +388,7 @@ first three close gaps Vega needs now.
 2. **Web integration.** Keep product views in `vega/packages/universal-ui`. Use the web host for the registry
    controls and test navigation, account and player flows at phone and desktop widths.
 3. **React Native for macOS.** Reuse each agreed contract and the shared tokens. Verify the native host
-   against the catalog and the web behaviour tests before retiring an existing implementation.
+   against the control page and the web behaviour tests before retiring an existing implementation.
 
 ## Pilot: keyboard contracts
 
@@ -415,12 +414,8 @@ web component:
 
 - **Web:** `apps/v4/registry/<component>.contract.test.tsx` runs every case against the registry component in jsdom.
   A failing case after a ui-sdk upgrade means web behaviour changed; update the cases, the model and native together.
-- **Native:** the host calls the model. `ContractHarnessUITests` launches the macOS catalog with `--contract-harness`,
-  which mounts one case at a time (`apps/native-catalog/src/contract-harness.tsx`) and publishes it as JSON. The test
-  reads each case from the app, clicks `start`, presses the keys and checks focus and selection, so native runs the
-  same tables as web with no copy to drift. Right-to-left cases run inside the existing `Direction` component, which
-  the hosts now read for arrow keys as well as layout. The older `test<Component>KeyboardMeetsSharedContract` tests
-  stay for what the tables don't cover: the catalog demos, and clicking a radio that doesn't hold the tab stop.
+- **Native:** the host calls the model, so it runs the same rules as web with no copy to drift. The demo app that replayed
+  the case tables on macOS was removed on 23 December 2026.
 
 Measuring web changed native behaviour, which existing callers will notice:
 
@@ -455,8 +450,8 @@ open):
   including disabled ones, and wrap. With a menu open, the arrows on a plain item open the neighbouring menu at its
   first item, or close and focus the neighbour if it's disabled.
 
-The cases are pure data with pauses as `{ wait: ms }`, so the model replays them on a clock it is given, web on fake
-timers, and the macOS harness with real pauses.
+The cases are pure data with pauses as `{ wait: ms }`, so the model replays them on a clock it is given and web on fake
+timers.
 
 ### Option lists
 
@@ -574,87 +569,26 @@ prop, retypes one, or requires a prop the contract doesn't have. The error names
 
 - **Web:** `apps/v4/registry/simple-components.contract.test.tsx` checks every registry module, and replays the Checkbox,
   Switch and Toggle key cases.
-- **Native:** `apps/native-catalog/src/contract-conformance.ts` checks the whole package except NavigationMenu
-  (decision 41), and Slider once for a single value and once for a range. The harness also
-  replays the activation cases on macOS, skipping
-  indeterminate and disabled starts, which a click can't set up.
+- **Native:** nothing checks it since the demo app was removed on 23 December 2026.
 
 ### Gaps to resolve
 
-- **Prop contracts (rule 2).** RadioGroup and ToggleGroup have no `.types.ts` yet. They still take data props
-  (`options`) on native and compound parts on web.
 - **One import path (rule 1).** Registry users copy the web host's source, so it can't import an unpublished package.
   The hosts stay in their current packages until publishing is decided.
 - **Shared code (rule 2).** The model restates ui-sdk's unexported helpers (`stepFor`, `moveIndex`, `radioStep`). If
   ui-sdk exports `foundation/focus/collection`, the model can call them and keep the case tables as regression tests.
-  The native Tabs indicator still carries raw colours and sizes.
 - **iPad and tvOS keys (rule 4).** Native keyboard handling goes through `keyboardProps` (`keys.ts`), which speaks web
   key names; only `keys.macos.ts` wires it to the platform. iPad hardware keyboards and a tvOS remote (select as
   "Enter", menu as "Escape") need their own `keys.<platform>.ts`.
-- **Menus (rules 1, 2 and 5).**
-  - Native composes the contract's parts and is type-checked against it (decision 13).
-  - The native harness replays the dropdown and menubar cases but not the context menu, which opens from a secondary
-    click or the context menu key.
-  - The web ContextMenu cases that end with Tab check only that the menu closed, not where focus went.
-  - On macOS, Enter and Space go to the focused row's `Pressable`, so Space doesn't extend a running typeahead query
-    as it does on web. Typeahead claims only `a`–`z` and `0`–`9`.
-  - Submenus open to the right in right-to-left too; the keys follow the direction, the placement doesn't.
-  - `PanelMenu` keeps its own keyboard handling.
-  - The native menu cases pass on macOS. Cases with a typeahead pause within 100 ms of the 500 ms timeout are left
-    out there (`nativeTypeaheadSkip`), because XCUITest's own key timing is coarser than that margin. Each case starts
-    by opening the first menu with a click and closing it with Escape, which leaves focus on its trigger.
-- **Option lists (rules 1, 2 and 5).**
-  - The contracts are web's compound parts; native Select takes `options` and native Combobox and Command take
-    `options` and `actions`, so they aren't type-checked against the contracts (decision 19).
-  - The native harness replays the Select cases. Combobox and Command keep focus in the text field and native doesn't
-    expose the list highlight to accessibility, so their cases don't run on native yet.
-  - On macOS, Enter and Space go to the focused Select row, so Space doesn't extend a running typeahead query in the
-    open list, as with menus. Typeahead claims only `a`–`z` and `0`–`9`.
-  - Native Combobox doesn't claim Tab, so whether Tab puts back the selected label depends on the field losing
-    focus; unverified.
-  - On the closed native Select trigger, Space arrives as a press. While a typeahead query is running (500 ms after
-    the last letter) the press extends the query instead of opening, as on web; a mouse click in that half second
-    does the same, because the two can't be told apart (decision 45).
-  - The web tests don't check that Select returns focus to its trigger, and the Combobox and Command fixtures use
-    each option's label as its value (web's Combobox takes a list of strings), so a filter on the wrong field would
-    pass. Native callers do have labels that differ from values.
-  - Multiple selection with chips, Command pages and Select's multiple mode are outside the contracts.
-  - The native Select cases pass on macOS, with the same typeahead-timing exception. The open list is modal and
-    hides the page from accessibility, so the test reads the value after Escape closes it.
-- **Overlays (rules 1, 2 and 5).**
-  - Native overlays are the contracts' compound parts and pass the conformance check (decision 26).
-  - Tab inside a native Dialog, Sheet, Drawer or Popover is AppKit's key-view loop, not the model's, so the harness
-    skips the Tab cases for them. `nativeOverlaySkip` in `apps/native-catalog/src/contract-harness.tsx` gives the
-    reason for each case it skips: hover timing XCUITest can't hold, sub-100 ms boundaries and Tab.
-  - Native has no tooltip warm-up; at the default delay of 0 nothing differs.
-  - The cases that Tab from the page onto a Tooltip or HoverCard trigger are skipped at run time when the Mac's Full
-    Keyboard Access is off, since AppKit then leaves these views out of the Tab loop.
-  - The cases that start focus inside the content (decision 27), press a Close part or pass `modal`, `dismissible`
-    or a delay are new to the native harness and haven't run on a Mac yet.
-- **Disclosures, sliders and codes (rules 1, 2 and 5).**
-  - Native Accordion, Collapsible and InputOTP are the contracts' compound parts and pass the conformance check
-    (decision 32).
-  - The native harness replays the Slider cases, skipping the disabled one, which a click can't start. It doesn't
-    replay Accordion or Collapsible, since the click that focuses a header also presses it, nor InputOTP, whose slot
-    selection native doesn't expose to accessibility.
-  - Native InputOTP's model-driven selection (decision 38) hasn't been tried with a Mac keyboard yet.
-  - The native Slider cases pass on macOS. The stacked-thumbs case is left out (`nativeSliderSkip`): a click lands on
-    the top thumb, so it can't pick the case's thumb.
-- **Calendars, navigation menus, carousels and panels (rules 1, 2 and 5).**
-  - Native Calendar, Carousel and Resizable take their contracts and pass the conformance check (decisions 39, 42 and
-    43).
-  - The native harness replays the single-date Calendar cases, `readOnly` and picking the selected date again included.
-    `nativeCalendarSkip` leaves out the multiple and range cases and a deselectable start date, since the click that
-    focuses the start day also picks it. The newly enabled cases haven't run on a Mac yet. It doesn't replay
-    Carousel, whose keys go to the row rather than a focused control, or Resizable, which publishes no layout.
-  - Native has no NavigationMenu, so the harness doesn't replay those cases (decision 41).
-  - A Persian native calendar's Page keys still turn Persian months, which the model doesn't know.
-  - The native Calendar cases pass on macOS.
-- **Contract tests on every host (rule 5).** The harness covers macOS only; iOS has no hardware-keyboard path to
-  test yet (see iPad keys). The harness's horizontal Tabs use `stretch`, so the scrolling strip isn't exercised under
-  right-to-left.
+- **What the web cases leave out (rule 5).** The ContextMenu cases that end with Tab check only that the menu closed. No
+  test checks that Select returns focus to its trigger. The Combobox and Command fixtures use each option's label as its
+  value, so a filter on the wrong field would pass. Multiple selection with chips, Command pages and Select's multiple
+  mode are outside the contracts.
+- **Contract tests on every host (rule 5).** Nothing replays the case tables on a native host.
 
 ## Open decisions
+
+Decisions that describe a native component other than those in `vega-controls` record what the removed rewrite did.
 
 - Package names and publishing (today `@jackkkonggg/vega-web`, `@jackkkonggg/vega-native`,
   `@jackkkonggg/vega-ui` and `@jackkkonggg/vega-tokens`, packed locally and unpublished).
@@ -757,7 +691,7 @@ decision before more components follow.
 26. **Overlay parts (done).** Native Dialog, Sheet, Drawer, Popover and AlertDialog are web's compound parts
     (`DialogTrigger`, `DialogContent`, `DialogHeader`, `DialogTitle`, `DialogDescription`, `DialogFooter`, `DialogClose`,
     `AlertDialogAction`, `AlertDialogCancel` and so on), built on one set of parts in
-    `packages/vega-native/src/dialogs.tsx`, and Tooltip and HoverCard are `Trigger` and `Content` parts. They take
+    the removed native dialogs, and Tooltip and HoverCard are `Trigger` and `Content` parts. They take
     `open`/`defaultOpen`/`onOpenChange`, `modal` and `dismissible`, and are type-checked against the contracts. The
     `(close) => …` function child is gone: a Close part closes, and a caller that closes after async work controls
     `open`. Native keeps a few presentation props web sets with classes: `preferredWidth`, `panelStyle` and a

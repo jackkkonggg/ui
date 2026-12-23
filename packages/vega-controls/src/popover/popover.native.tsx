@@ -4,7 +4,7 @@ import { Pressable, StyleSheet, View } from "react-native"
 import { FocusPanel } from "../focus-panel.native"
 import { useControlsHost } from "../host.native"
 import { notePress } from "../key-press.native"
-import { measureInLayer } from "../measure.native"
+import { useLayerClose, useMeasureInArea } from "../layer-host.native"
 import { useOpenState } from "../open-state"
 import { placeAnchored, type Size } from "../placement"
 import {
@@ -93,18 +93,15 @@ function PopoverLayer({
     onPressOutside: () => void
     onClose: () => void
   }) {
-  const { useOverlay, useCloseOnNavigation } = useControlsHost()
-  const { frame, area, log } = useOverlay()
+  const { log } = useControlsHost().useOverlay()
+  const measure = useMeasureInArea()
+  const { close, root } = useLayerClose(`popover ${label}`, leaving, onClose)
   const [place, setPlace] = useState<PopupPlace | null>(null)
   // A set width narrows only to the window, so the panel waits for the window's.
   const [room, setRoom] = useState<number | null>(null)
 
   async function placePanel(panel: Size) {
-    const measured = await measureInLayer(
-      anchor.current,
-      frame.current,
-      area.current ?? frame.current
-    )
+    const measured = await measure(anchor.current)
     if (measured === null) return
     const placed = placeAnchored({
       ...measured,
@@ -118,17 +115,9 @@ function PopoverLayer({
     log(`popover ${label} placed ${placed.side}`)
   }
 
-  function close(how: string) {
-    if (leaving) return
-    log(`popover ${label} close ${how}`)
-    onClose()
-  }
-  const closeOnNavigation = useCloseOnNavigation(() => close("navigation"))
-
   return (
     <View
-      ref={closeOnNavigation}
-      style={StyleSheet.absoluteFill}
+      {...root}
       pointerEvents={leaving ? "none" : "auto"}
       onLayout={(event) =>
         setRoom(event.nativeEvent.layout.width - 2 * popup.margin)

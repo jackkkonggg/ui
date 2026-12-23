@@ -5,7 +5,6 @@ import { Animated, StyleSheet, View, type ViewStyle } from "react-native"
 import { hoverEvents } from "./focus"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
 import { recordPointer } from "./motion-input"
-import { useControlRadii } from "./radius"
 
 type PosterVariant = "landscape" | "portrait"
 const growth = 0.02
@@ -55,7 +54,6 @@ export function PosterFrame({
   variant?: PosterVariant
   style?: ViewStyle
 }) {
-  const radii = useControlRadii()
   const [hovered, setHovered] = React.useState(false)
   const [pressed, setPressed] = React.useState(false)
   const reduced = useReducedMotion()
@@ -74,7 +72,6 @@ export function PosterFrame({
     pressed ? motion.press : motion.release,
     motion.spring
   )
-  const borderRadius = style?.borderRadius ?? radii.lg
   return (
     <Animated.View
       {...hoverEvents(
@@ -96,13 +93,12 @@ export function PosterFrame({
       style={[
         style,
         {
-          borderRadius,
           overflow: "visible",
           transform: [{ translateY }, { scale }],
         },
       ]}
     >
-      <View style={{ flex: 1, overflow: "hidden", borderRadius }}>
+      <View style={{ flex: 1, overflow: "hidden" }}>
         <Zoom.Provider value={portrait ? null : zoom}>{children}</Zoom.Provider>
       </View>
       {portrait && (
@@ -112,7 +108,6 @@ export function PosterFrame({
           style={[
             StyleSheet.absoluteFill,
             {
-              borderRadius,
               borderWidth: 1,
               borderColor: "rgba(255, 255, 255, 0.1)",
             },

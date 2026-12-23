@@ -7,7 +7,7 @@ import {
 } from "@jackkkonggg/vega-tokens"
 import Svg, { Path } from "react-native-svg"
 
-import { useForeground, usePalette } from "./foundations"
+import { palette } from "./foundations"
 import { motion, useReducedMotion } from "./motion"
 import { keyboardInput } from "./motion-input"
 
@@ -20,19 +20,20 @@ export type MorphIconProps = {
 }
 
 /** Keep the icon mounted. Its parent control supplies the accessible name and state. */
-export function MorphIcon({ name, active, color, size }: MorphIconProps) {
-  const palette = usePalette()
-  const foreground = useForeground()
-  const tint = color ?? foreground?.color ?? palette.foreground
-  const side = size ?? foreground?.iconSize ?? 18
+export function MorphIcon({
+  name,
+  active,
+  color = palette.foreground,
+  size = 18,
+}: MorphIconProps) {
   return (
     <Svg
       accessible={false}
       pointerEvents="none"
-      width={side}
-      height={side}
+      width={size}
+      height={size}
       viewBox="0 0 24 24"
-      {...morphPaint(name, tint)}
+      {...morphPaint(name, color)}
       strokeLinecap="round"
       strokeLinejoin="round"
     >

@@ -3,8 +3,9 @@ import { Pressable, StyleSheet, View } from "react-native"
 
 import { useControlsHost, type PanelKey } from "../host.native"
 import { notePress } from "../key-press.native"
+import { useLayerClose, useMeasureInArea } from "../layer-host.native"
 import { createTypeahead } from "../list-keys"
-import { createTimer, measureInLayer } from "../measure.native"
+import { createTimer } from "../measure.native"
 import { useOpenState } from "../open-state"
 import type { OverlayAlign, OverlaySide } from "../overlay.types"
 import { placeAnchored, placeBeside, type Size } from "../placement"
@@ -48,10 +49,9 @@ export function Menu({
   align = "start",
   ...openState
 }: MenuProps) {
-  const { useCompact, useOverlay, OverlayPortal } = useControlsHost()
+  const { useCompact, OverlayPortal } = useControlsHost()
   const [open, setOpen] = useOpenState(openState)
   const compact = useCompact()
-  const { area } = useOverlay()
   const presence = usePresence(open && !compact)
   const anchor = useRef<View>(null)
   return (
@@ -69,7 +69,7 @@ export function Menu({
         presence.mounted && (
           <OverlayPortal>
             <MenuLayer
-              {...{ label, items, anchor, area, side, align }}
+              {...{ label, items, anchor, side, align }}
               leaving={presence.leaving}
               onExited={presence.exited}
               onClose={() => setOpen(false)}
@@ -95,7 +95,6 @@ function MenuLayer({
   label,
   items,
   anchor,
-  area,
   side,
   align,
   leaving,
@@ -105,13 +104,13 @@ function MenuLayer({
   label: string
   items: readonly MenuEntry[]
   anchor: RefObject<View | null>
-  area: RefObject<View | null>
   side: OverlaySide
   align: OverlayAlign
   onClose: () => void
 }) {
-  const { useOverlay, useNavigate, useCloseOnNavigation } = useControlsHost()
-  const { frame, log, claimFocus } = useOverlay()
+  const { useOverlay, useNavigate } = useControlsHost()
+  const { log, claimFocus } = useOverlay()
+  const measure = useMeasureInArea()
   const navigate = useNavigate()
   const [path, setPath] = useState<MenuPath>([null])
   const [place, setPlace] = useState<PopupPlace | null>(null)
@@ -122,11 +121,7 @@ function MenuLayer({
   const [rows] = useState(() => new Map<string, View>())
 
   async function placeMenu(panel: Size) {
-    const measured = await measureInLayer(
-      anchor.current,
-      frame.current,
-      area.current ?? frame.current
-    )
+    const measured = await measure(anchor.current)
     if (measured === null) return
     const placed = placeAnchored({
       ...measured,
@@ -155,20 +150,17 @@ function MenuLayer({
     setPath(next)
   }
 
-  function leave(how: string) {
+  function leave() {
     hover.cancel()
     claim.release()
-    log(`menu ${label} ${how}`)
     onClose()
   }
-  function close(how: string) {
-    if (!leaving) leave(`close ${how}`)
-  }
-  const closeOnNavigation = useCloseOnNavigation(() => close("navigation"))
+  const { close, root } = useLayerClose(`menu ${label}`, leaving, leave)
 
   function choose(entry: MenuItemEntry) {
     if (leaving || entry.disabled === true) return
-    leave(`chose ${entry.label}`)
+    log(`menu ${label} chose ${entry.label}`)
+    leave()
     if (entry.href === undefined) entry.onSelect()
     else {
       entry.beforeNavigate?.()
@@ -212,11 +204,7 @@ function MenuLayer({
   }
 
   return (
-    <View
-      ref={closeOnNavigation}
-      style={StyleSheet.absoluteFill}
-      pointerEvents={leaving ? "none" : "auto"}
-    >
+    <View {...root} pointerEvents={leaving ? "none" : "auto"}>
       <ListPanel
         look="edged"
         claim={claim}
@@ -244,7 +232,6 @@ function MenuLayer({
             row={() =>
               rows.get(`${depth - 1}:${path[depth - 1] ?? -1}`) ?? null
             }
-            area={area}
             depth={depth}
             closing={leaving}
             {...level}
@@ -270,7 +257,6 @@ type LevelProps = {
 }
 type SubmenuProps = LevelProps & {
   row: () => View | null
-  area: RefObject<View | null>
   depth: number
 }
 
@@ -298,21 +284,16 @@ function SubmenuSlot({
 function SubmenuPanel({
   entry,
   row,
-  area,
   depth,
   leaving,
   onExited,
   ...level
 }: SubmenuProps & PopupExit & { entry: MenuSubmenuEntry }) {
-  const { frame } = useControlsHost().useOverlay()
+  const measure = useMeasureInArea()
   const [place, setPlace] = useState<PopupPlace | null>(null)
 
   async function placeSubmenu(panel: Size) {
-    const measured = await measureInLayer(
-      row(),
-      frame.current,
-      area.current ?? frame.current
-    )
+    const measured = await measure(row())
     if (measured === null) return
     setPlace(
       placeBeside({

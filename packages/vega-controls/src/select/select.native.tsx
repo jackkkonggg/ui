@@ -12,8 +12,8 @@ import { answer } from "../button/button-face.native"
 import { FocusRing } from "../focus-ring"
 import { useControlsHost, type PanelKey } from "../host.native"
 import { notePointer, notePress } from "../key-press.native"
+import { useLayerClose, useMeasureInArea } from "../layer-host.native"
 import { createTypeahead } from "../list-keys"
-import { measureInLayer } from "../measure.native"
 import { useOpenState } from "../open-state"
 import type { OverlayAlign } from "../overlay.types"
 import { clamp, placeAnchored, type Size } from "../placement"
@@ -64,7 +64,7 @@ export function Select({
   const byKeyboard = useRef(false)
   const touch = useTouch()
   const compact = useCompact()
-  const { area, log } = useOverlay()
+  const { log } = useOverlay()
   const presence = usePresence(open && !compact)
   const anchor = useRef<View>(null)
   const lit = hovered && !disabled
@@ -154,7 +154,6 @@ export function Select({
                 options,
                 value,
                 anchor,
-                area,
                 align,
                 fullWidth,
               }}
@@ -175,7 +174,6 @@ function SelectLayer({
   options,
   value,
   anchor,
-  area,
   align,
   fullWidth,
   leaving,
@@ -187,15 +185,14 @@ function SelectLayer({
   options: readonly SelectOption[]
   value: string
   anchor: RefObject<View | null>
-  area: RefObject<View | null>
   align: OverlayAlign
   /** The list is as wide as its trigger, which fills its container. */
   fullWidth: boolean
   onChoose: (value: string) => void
   onClose: () => void
 }) {
-  const { useOverlay, useCloseOnNavigation } = useControlsHost()
-  const { frame, log, claimFocus } = useOverlay()
+  const { log, claimFocus } = useControlsHost().useOverlay()
+  const measure = useMeasureInArea()
   const [highlighted, setHighlighted] = useState(() =>
     selectOpened(options, value)
   )
@@ -206,6 +203,10 @@ function SelectLayer({
   const [layer, setLayer] = useState<Size | null>(null)
   const [typeahead] = useState(() => createTypeahead())
   const [claim] = useState(() => createListClaim(claimFocus))
+  const { close, root } = useLayerClose(`select ${label}`, leaving, () => {
+    claim.release()
+    onClose()
+  })
   const list = useRef<ScrollView>(null)
   // Each row's frame in the list, the list's natural size and how far it is scrolled: read to keep a row in view.
   const rows = useRef(new Map<number, LayoutRectangle>())
@@ -213,11 +214,7 @@ function SelectLayer({
   const offset = useRef(0)
 
   async function placeList(panel: Size) {
-    const measured = await measureInLayer(
-      anchor.current,
-      frame.current,
-      area.current ?? frame.current
-    )
+    const measured = await measure(anchor.current)
     if (measured === null) return
     if (fullWidth && Math.abs(measured.anchor.width - width) > 0.5)
       // Its rows may take another height at this width, so it is placed once they are laid out.
@@ -255,14 +252,6 @@ function SelectLayer({
     if (target !== top) list.current?.scrollTo({ y: target, animated: false })
   }
 
-  function close(how: string) {
-    if (leaving) return
-    claim.release()
-    log(`select ${label} close ${how}`)
-    onClose()
-  }
-  const closeOnNavigation = useCloseOnNavigation(() => close("navigation"))
-
   function choose(next: string) {
     if (leaving) return
     claim.release()
@@ -292,8 +281,7 @@ function SelectLayer({
 
   return (
     <View
-      ref={closeOnNavigation}
-      style={StyleSheet.absoluteFill}
+      {...root}
       pointerEvents={leaving ? "none" : "auto"}
       onLayout={({ nativeEvent: { layout } }) => {
         const { width, height } = layout

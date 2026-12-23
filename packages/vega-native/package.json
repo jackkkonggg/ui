@@ -1,7 +1,7 @@
 {
   "name": "@jackkkonggg/vega-native",
   "version": "0.5.0",
-  "description": "Vega components for React Native on iOS and macOS.",
+  "description": "The React Native parts of Vega's controls, its Apple sources and renderer patch.",
   "license": "MIT",
   "publishConfig": {
     "registry": "https://npm.pkg.github.com",
@@ -12,15 +12,10 @@
     "url": "https://github.com/jackkkonggg/ui.git",
     "directory": "packages/vega-native"
   },
-  "types": "./src/index.ts",
-  "main": "./src/index.ts",
   "exports": {
-    ".": "./src/index.ts",
     "./chart-plot": "./src/galleries/chart-plot.tsx",
     "./controls": "./src/native-controls.ts",
     "./apple/VegaRailPaging.swift": "./apple/VegaRailPaging.swift",
-    "./fonts/*": "./assets/fonts/*",
-    "./provider-settings": "./src/provider-settings.tsx",
     "./transition": "./src/transition/TransitionViewNativeComponent.ts",
     "./package.json": "./package.json"
   },
@@ -28,7 +23,6 @@
     "src",
     "!src/**/*.test.ts",
     "!src/**/*.test.tsx",
-    "assets",
     "VegaNative.podspec",
     "VegaNativeTransition.podspec",
     "apple",
@@ -41,11 +35,7 @@
   ],
   "dependencies": {
     "@jackkkonggg/vega-tokens": "workspace:*",
-    "@jackkkonggg/vega-ui": "workspace:*",
-    "@types/d3-shape": "3.1.7",
-    "@ui-sdk/core": "0.1.0-beta.23",
-    "d3-shape": "3.2.0",
-    "weekstart": "2.0.0"
+    "@jackkkonggg/vega-ui": "workspace:*"
   },
   "peerDependencies": {
     "react": "^19.2.0",
@@ -62,9 +52,6 @@
     "react-native-svg": "15.16.2"
   },
   "scripts": {
-    "generate:model": "node scripts/sync-settings-model.mjs",
-    "check:model": "node scripts/sync-settings-model.mjs --check",
-    "prepack": "node scripts/sync-settings-model.mjs --check",
     "format:write": "oxfmt --write \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\"",
     "format:check": "oxfmt --check \"**/*.{js,jsx,cjs,mjs,ts,cts,mts,tsx,mdx}\""
   },

@@ -73,6 +73,7 @@ export function TabFace({
         roles.label,
         tab.root,
         line ? tab.onLine : tab.onPlate,
+        line && (touch || look === "panel") && tab.lowered,
         look === "rail" && tab.inRail,
         touch &&
           !line &&
@@ -222,6 +223,10 @@ const lists = css.create({
   /** Fingers, where no media query says so. */
   lineTouch: { height: sizes.tabsTouchHeight },
   panel: {
+    height: {
+      default: sizes.tabsPanelHeight,
+      [media.coarse]: sizes.tabsTouchHeight,
+    },
     minWidth: "100%",
     paddingInlineStart: sizes.tabsPanelInset,
     paddingInlineEnd: sizes.tabsPanelInset,
@@ -260,10 +265,11 @@ const tab = css.create({
   },
   lit: { color: colors.foreground },
   onLine: {
-    paddingTop: sizes.tabsTop,
+    paddingTop: { default: 0, [media.coarse]: sizes.tabsTop },
     paddingInlineStart: sizes.tabsPaddingX,
     paddingInlineEnd: sizes.tabsPaddingX,
   },
+  lowered: { paddingTop: sizes.tabsTop },
   onPlate: {
     minHeight: {
       default: sizes.tabsPlateTabHeight,

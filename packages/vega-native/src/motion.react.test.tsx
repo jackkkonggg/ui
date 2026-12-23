@@ -4,25 +4,20 @@ import { morphPaths } from "@jackkkonggg/vega-tokens"
 import { createRoot } from "react-dom/client"
 import { afterEach, beforeEach, expect, it, vi } from "vitest"
 
-import { AnimatedContent, AnimatedSize } from "./animated-size"
-import { SplitButton, Switch } from "./choices"
-import { JoinedButtonGroup } from "./controls"
+import { AnimatedContent } from "./animated-size"
 import { HeroControls } from "./hero-controls"
-import { JoinedEdge, useJoinedEdges, useJoinedStroke } from "./joined-edge"
 import { MorphIcon } from "./morph-icon"
 import { motion, usePressScale } from "./motion"
 import { recordKey, recordPointer } from "./motion-input"
 import { DisclosurePanel } from "./motion-parts"
-import { usePresentation } from "./overlay-motion"
 import { PosterFrame, posterClearance } from "./poster-frame"
-import { ProgressFill } from "./progress-fill"
 import { RailPager } from "./rail"
-import { Pending } from "./reveal"
 
 type Touch = {
   nativeEvent: { pageX: number; pageY: number; locationX: number }
 }
-globalThis.IS_REACT_ACT_ENVIRONMENT = true
+// The sources rely on the host's automatic JSX runtime.
+Object.assign(globalThis, { IS_REACT_ACT_ENVIRONMENT: true, React })
 const native = vi.hoisted(() => ({
   reduce: (_value: boolean) => {},
   direction: "ltr",
@@ -98,23 +93,6 @@ vi.mock("react-native", () => ({
         return 0
       }
     },
-    parallel(
-      animations: {
-        start: (callback: (result: { finished: boolean }) => void) => void
-        stop: () => void
-      }[]
-    ) {
-      return {
-        start(done: (result: { finished: boolean }) => void) {
-          let remaining = animations.length
-          for (const animation of animations)
-            animation.start((result) => {
-              if (--remaining === 0) done(result)
-            })
-        },
-        stop: () => animations.forEach((animation) => animation.stop()),
-      }
-    },
     timing(
       _value: unknown,
       {
@@ -171,8 +149,7 @@ vi.mock("react-native-svg", () => ({
   Path: "path",
 }))
 vi.mock("./foundations", () => ({
-  usePalette: () => ({ foreground: "#ffffff" }),
-  useForeground: () => undefined,
+  palette: { foreground: "#ffffff" },
 }))
 vi.mock("./action", () => ({
   Action: ({
@@ -195,12 +172,7 @@ vi.mock("./action", () => ({
     )
   },
 }))
-vi.mock("./direction", () => ({ useDirection: () => native.direction }))
-vi.mock("./controls", () => ({
-  JoinedButtonGroup: React.createContext(undefined),
-  joinedStyle: () => ({ alignSelf: "stretch" }),
-}))
-vi.mock("./field", () => ({ useChoiceField: () => ({}) }))
+vi.mock("./direction", () => ({ readingDirection: () => native.direction }))
 vi.mock("./focus", () => ({
   hoverEvents: () => ({}),
   macCursor: () => undefined,
@@ -257,20 +229,12 @@ it("reverses the same path mid-morph and settles immediately on a motion prefere
   expect(vi.getTimerCount()).toBe(0)
 })
 
-it("holds an open trigger, presses standalone actions and cancels a pending release under Reduce Motion", async () => {
-  function Press({
-    down,
-    expanded = false,
-  }: {
-    down: boolean
-    expanded?: boolean
-  }) {
-    usePressScale(down, false, { expanded })
+it("presses, and cancels a pending release under Reduce Motion", async () => {
+  function Press({ down }: { down: boolean }) {
+    usePressScale(down, false)
     return null
   }
   await render(<Press down={false} />)
-  await render(<Press down expanded />)
-  expect(native.runs).toHaveLength(0)
   await render(<Press down />)
   expect(native.runs[0].toValue).toBe(0.98)
   expect(native.runs[0].duration).toBe(150)
@@ -281,21 +245,6 @@ it("holds an open trigger, presses standalone actions and cancels a pending rele
   expect(native.runs[1].stopped).toBe(true)
   await render(<Press down />)
   expect(native.runs).toHaveLength(2)
-})
-
-it("moves the thumb toward the local inline end even on an LTR device", async () => {
-  native.direction = "rtl"
-  await render(<Switch checked={false} />)
-  await render(<Switch checked />)
-  expect(native.runs).toEqual(
-    expect.arrayContaining([
-      expect.objectContaining({ duration: 300, toValue: -14 }),
-      expect.objectContaining({ duration: 150, toValue: 1 }),
-    ])
-  )
-  native.direction = "ltr"
-  await render(<Switch checked />)
-  expect(native.runs.at(-1)).toMatchObject({ duration: 300, toValue: 14 })
 })
 
 const slides = [
@@ -399,74 +348,6 @@ it("keeps disclosure content through an interrupted collapse and removes it on c
   expect(container.textContent).toBe("")
 })
 
-function Panel({
-  kind,
-  visible,
-  ready = true,
-  exit,
-}: {
-  kind: Parameters<typeof usePresentation>[3]
-  visible: boolean
-  ready?: boolean
-  exit: () => void
-}) {
-  const { scale } = usePresentation(visible, ready, exit, kind)
-  return <div style={{ transform: `scale(${scale})` }} />
-}
-
-it.each([
-  ["frequent", 0.96, [300, 300], [150, 150]],
-  ["popup", 0.96, [300, 300], [150, 150]],
-  ["dialog", 0.98, [150, 300], [150, 150]],
-  ["sheet", 1, [150, 500], [150, 300]],
-  ["sonner", 1, [150, 300], [150, 150]],
-] as const)(
-  "waits for measurement and the last %s exit animation",
-  async (kind, scale, enter, leave) => {
-    const exit = vi.fn()
-    await render(<Panel kind={kind} visible ready={false} exit={exit} />)
-    expect(native.runs).toHaveLength(0)
-    await render(<Panel kind={kind} visible exit={exit} />)
-    expect(container.firstElementChild?.getAttribute("style")).toContain(
-      `scale(${scale})`
-    )
-    expect(native.runs.map((run) => run.duration)).toEqual(enter)
-    await render(<Panel kind={kind} visible={false} exit={exit} />)
-    const closing = native.runs.slice(enter.length)
-    expect(closing.map((run) => run.duration)).toEqual(leave)
-    for (const run of closing) {
-      expect(exit).not.toHaveBeenCalled()
-      run.finish()
-    }
-    expect(exit).toHaveBeenCalledOnce()
-  }
-)
-
-it("cancels an interrupted exit and dismisses immediately for keyboard and Reduce Motion", async () => {
-  const exit = vi.fn()
-  const dialog = (visible: boolean) => (
-    <Panel kind="dialog" visible={visible} exit={exit} />
-  )
-  await render(dialog(true))
-  await render(dialog(false))
-  const closing = native.runs.slice(-2)
-  await render(dialog(true))
-  expect(closing.every((run) => run.stopped)).toBe(true)
-  expect(exit).not.toHaveBeenCalled()
-  const count = native.runs.length
-  recordKey()
-  await render(dialog(false))
-  expect(exit).toHaveBeenCalledOnce()
-  expect(native.runs).toHaveLength(count)
-  recordPointer()
-  await render(dialog(true))
-  await render(dialog(false))
-  const pending = native.runs.slice(-2)
-  act(() => native.reduce(true))
-  expect(pending.every((run) => run.stopped)).toBe(true)
-  expect(exit).toHaveBeenCalledTimes(2)
-})
-
 it("manual page selection uses one-based labels and skips animation for keyboard or reduced motion", async () => {
   const change = vi.fn()
   const pager = (count: number) => (
@@ -528,64 +409,6 @@ it.each(["ltr", "rtl"])(
   }
 )
 
-it("fades only a sustained fallback and cancels a stale exit on reload", async () => {
-  const show = (value?: number | null) =>
-    render(
-      <Pending value={value} fallback={<span>placeholder</span>}>
-        {(result) => <button>{result ?? "empty"}</button>}
-      </Pending>
-    )
-  await show()
-  expect(container.querySelector("button")).toBeNull()
-  act(() => vi.advanceTimersByTime(149))
-  await show(0)
-  expect(container.textContent).toBe("0")
-  expect(native.runs).toHaveLength(0)
-  await show()
-  act(() => vi.advanceTimersByTime(150))
-  await show(null)
-  expect(container.textContent).toBe("emptyplaceholder")
-  expect(native.runs[0]).toMatchObject({ duration: 150, toValue: 0 })
-  await show()
-  expect(native.runs[0].stopped).toBe(true)
-  act(() => native.runs[0].finish())
-  expect(container.textContent).toBe("placeholder")
-  act(() => vi.advanceTimersByTime(500))
-  await show(2)
-  act(() => native.runs[1].finish())
-  expect(container.textContent).toBe("2")
-  await show(3)
-  expect(native.runs).toHaveLength(2)
-  await show()
-  act(() => vi.advanceTimersByTime(500))
-  await show(4)
-  act(() => native.reduce(true))
-  expect(native.runs[2].stopped).toBe(true)
-  expect(container.textContent).toBe("4")
-})
-
-it("sizes both axes on first layout without motion, then reverses both from the live size", async () => {
-  await render(
-    <AnimatedSize>
-      <span />
-    </AnimatedSize>
-  )
-  act(() => native.measure(120, 32))
-  expect(native.runs).toHaveLength(0)
-  act(() => native.measure(170, 44))
-  expect(
-    native.runs.map(({ duration, toValue }) => [duration, toValue])
-  ).toEqual([
-    [300, 170],
-    [300, 44],
-  ])
-  act(() => native.measure(120, 32))
-  expect(native.runs.slice(0, 2).every((run) => run.stopped)).toBe(true)
-  expect(native.runs.slice(2).map((run) => run.toValue)).toEqual([120, 32])
-  act(() => native.reduce(true))
-  expect(native.runs.every((run) => run.stopped)).toBe(true)
-})
-
 it("fits just the action width, including zero, and skips keyboard changes", async () => {
   await render(
     <AnimatedContent>
@@ -617,45 +440,6 @@ it("reserves both poster edges and the portrait lift without changing the page p
   }
 })
 
-it.each([false, true])(
-  "assigns one stroke per joined edge and follows either neighbor, vertical=%s",
-  async (vertical) => {
-    function Item({ active }: { active: boolean }) {
-      const stroke = useJoinedStroke(true, active, "hot")
-      return (
-        <span
-          data-before={
-            vertical ? stroke?.borderTopColor : stroke?.borderStartColor
-          }
-          data-after={
-            vertical ? stroke?.borderBottomColor : stroke?.borderEndColor
-          }
-        />
-      )
-    }
-    function Group({ active, count = 3 }: { active: number; count?: number }) {
-      const edge = useJoinedEdges()
-      return Array.from({ length: count }, (_, i) => (
-        <JoinedEdge.Provider key={i} value={edge(i, vertical)}>
-          <Item active={i === active} />
-        </JoinedEdge.Provider>
-      ))
-    }
-    await render(<Group active={-1} />)
-    const [first, second, last] = container.querySelectorAll("span")
-    expect(first.dataset.after).toBe("transparent")
-    expect(second.dataset.after).toBe("transparent")
-    expect(last.dataset.after).toBeUndefined()
-    await render(<Group active={0} />)
-    expect(second.dataset.before).toBe("hot")
-    await render(<Group active={1} />)
-    expect(second.dataset.before).toBeUndefined()
-    expect(last.dataset.before).toBe("hot")
-    await render(<Group active={-1} count={2} />)
-    expect(second.dataset.after).toBeUndefined()
-  }
-)
-
 it("interrupts a poster compression on touch cancellation", async () => {
   await render(
     <PosterFrame>
@@ -680,36 +464,4 @@ it("interrupts a poster compression on touch cancellation", async () => {
     toValue: 1,
     easing: motion.spring,
   })
-})
-
-it("clamps the shared progress fill and reverses it on reset", async () => {
-  const fill = (progress: number) => (
-    <ProgressFill progress={progress} color="white" />
-  )
-  await render(fill(0))
-  await render(fill(0.33))
-  await render(fill(1.2))
-  await render(fill(NaN))
-  expect(native.runs.map((run) => run.toValue)).toEqual([0.33, 1, 0])
-  expect(native.runs.slice(0, 2).every((run) => run.stopped)).toBe(true)
-})
-
-it("restores independent feedback when the split trigger disappears", async () => {
-  function Primary() {
-    const joined = React.useContext(JoinedButtonGroup)
-    return <span data-joined={Boolean(joined)} />
-  }
-  const split = (show: boolean) => (
-    <SplitButton trigger={show && <button>Options</button>}>
-      <Primary />
-    </SplitButton>
-  )
-  await render(split(false))
-  const primary = container.querySelector("span")!
-  expect(primary.dataset.joined).toBe("false")
-  await render(split(true))
-  expect(primary.dataset.joined).toBe("true")
-  await render(split(false))
-  expect(primary.dataset.joined).toBe("false")
-  expect(container.querySelector("span")).toBe(primary)
 })

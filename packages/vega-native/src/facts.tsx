@@ -1,7 +1,7 @@
 import { Children, type ReactNode } from "react"
 import { View } from "react-native"
 
-import { Text, textRuns, usePalette } from "./foundations"
+import { palette, Text, textRuns } from "./foundations"
 
 /** A line of short facts. Clip the leading separator on every wrapped row. */
 export function Facts({
@@ -15,7 +15,6 @@ export function Facts({
   ruleColor?: string
   fill?: boolean
 }) {
-  const palette = usePalette()
   const shown = Children.toArray(items).filter((item) => item !== "")
   if (!shown.length) return null
   const inset = fontSize * 1.4 + 1

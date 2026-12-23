@@ -52,7 +52,7 @@ in, and holds no sizes, colours, durations or curves.
 | `/host`                                                                   | What the app supplies: its icon set, links and, on Apple platforms, its overlay layer        |
 | `/icon-context`                                                           | The size and colour an icon takes inside a control                                           |
 | `/register-transitions`                                                   | Apple platforms: import once, before anything renders                                        |
-| `/open-state`, `/presence`, `/placement`, `/measure`, `/fullscreen-layer` | Parts an app's own overlays share                                                            |
+| `/presence`                                                               | Keeps what is closing mounted until its exit motion ends                                     |
 
 Values come from `controls` in [vega-tokens](../vega-tokens/controls.js). After changing one, run
 `pnpm --filter @jackkkonggg/vega-tokens generate` and `pnpm --filter @jackkkonggg/vega-controls generate`.

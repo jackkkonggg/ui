@@ -7,9 +7,9 @@ import {
 } from "react-native"
 
 import { Action } from "./action"
-import { useDirection } from "./direction"
+import { readingDirection } from "./direction"
 import { macFocusOutline } from "./focus"
-import { usePalette } from "./foundations"
+import { palette } from "./foundations"
 import { motion, useMotionValue, useReducedMotion } from "./motion"
 import { keyboardInput, recordPointer } from "./motion-input"
 
@@ -31,16 +31,14 @@ export function RailPager({
   page,
   label,
   onPageChange,
-  align = "end",
 }: {
   count: number
   page: number
   label: (page: number) => string
   onPageChange: (page: number, animated: boolean) => void
-  align?: "center" | "end"
 }) {
   const reduce = useReducedMotion()
-  const rtl = useDirection() === "rtl"
+  const rtl = readingDirection() === "rtl"
   const start = React.useRef<{
     x: number
     y: number
@@ -83,7 +81,7 @@ export function RailPager({
       style={{
         flexDirection: "row",
         alignItems: "center",
-        justifyContent: align === "end" ? "flex-end" : "center",
+        justifyContent: "flex-end",
         flexWrap: "wrap",
         flexShrink: 1,
       }}
@@ -120,7 +118,6 @@ function CarouselDash({
   label: string
   onPress: () => void
 }) {
-  const palette = usePalette()
   const [hover, setHover] = React.useState(false)
   const [focused, setFocused] = React.useState(false)
   const opacity = useMotionValue(
@@ -141,14 +138,12 @@ function CarouselDash({
         minHeight: 48,
         width: pitch,
         paddingHorizontal: 0,
-        borderWidth: 0,
-        backgroundColor: "transparent",
         justifyContent: "center",
         // The dash itself rings, not the room a finger has round it.
         outlineWidth: 0,
       }}
     >
-      <View style={macFocusOutline(focused, palette.ring)}>
+      <View style={macFocusOutline(focused)}>
         <Animated.View
           pointerEvents="none"
           style={{

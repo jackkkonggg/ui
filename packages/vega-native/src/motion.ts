@@ -1,10 +1,4 @@
-import {
-  useEffect,
-  useLayoutEffect,
-  useRef,
-  useState,
-  useSyncExternalStore,
-} from "react"
+import { useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import {
   motionCurve,
   motionDuration,
@@ -98,12 +92,11 @@ export function useMotionValue(
   target: number,
   duration: number,
   easing = motion.ease,
-  useNativeDriver = true,
-  initial = target
+  useNativeDriver = true
 ) {
   const reduced = useReducedMotion()
-  const [value] = useState(() => new Animated.Value(reduced ? target : initial))
-  const settled = useRef<number | null>(reduced ? target : initial)
+  const [value] = useState(() => new Animated.Value(target))
+  const settled = useRef<number | null>(target)
   useLayoutEffect(() => {
     if (reduced || !duration || keyboardInput()) {
       value.setValue(target)
@@ -157,38 +150,13 @@ export function usePressFeedback(callbacks: PressHandlers) {
   return { hovered, pressed, handlers }
 }
 
-/** An open popup holds its trigger still, and so does work in progress. The caller decides which controls move at all. */
-export function usePressScale(
-  pressed: boolean,
-  hovered: boolean,
-  state?: PressableProps["accessibilityState"]
-) {
-  const still = useReducedMotion() || !!state?.expanded || !!state?.busy
+/** The caller decides which controls move at all. */
+export function usePressScale(pressed: boolean, hovered: boolean) {
+  const still = useReducedMotion()
   const shrink = !still && pressed
   return useMotionValue(
     shrink ? pressScale.press : !still && hovered ? pressScale.hover : 1,
     shrink ? motion.press : motion.release,
     motion.spring
   )
-}
-
-export function useMotionLoop(duration: number, easing = Easing.linear) {
-  const reduced = useReducedMotion()
-  const [value] = useState(() => new Animated.Value(0))
-  useEffect(() => {
-    value.setValue(0)
-    if (reduced) return
-    const run = Animated.loop(
-      Animated.timing(value, {
-        toValue: 1,
-        duration,
-        easing,
-        useNativeDriver: nativeMotionDriver,
-        isInteraction: false,
-      })
-    )
-    run.start()
-    return () => run.stop()
-  }, [duration, easing, reduced, value])
-  return value
 }
