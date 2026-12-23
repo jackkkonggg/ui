@@ -1,6 +1,6 @@
 import { css, html } from "react-strict-dom"
 
-import { Button } from "../button/button"
+import { TextLink } from "../link/text-link"
 import { breaks, roles } from "../text"
 import { colors, sizes } from "../values.css"
 import { FADE_IMAGE } from "./expandable-text.types"
@@ -45,15 +45,15 @@ export function Toggle({
   onPress: () => void
 }) {
   return (
-    <Button
-      size="sm"
-      variant="quiet"
-      expanded={expanded}
-      testId={testId && `${testId}-toggle`}
-      onPress={onPress}
-    >
-      {expanded ? "Read less" : "Read more"}
-    </Button>
+    <html.div style={styles.toggle}>
+      <TextLink
+        expanded={expanded}
+        testId={testId && `${testId}-toggle`}
+        onPress={onPress}
+      >
+        {expanded ? "Read less" : "Read more"}
+      </TextLink>
+    </html.div>
   )
 }
 
@@ -62,6 +62,12 @@ const styles = css.create({
     margin: 0,
     color: colors.mutedForeground,
     userSelect: "text",
+  },
+  toggle: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    height: sizes.buttonSmHeight,
   },
   lg: { lineHeight: sizes.expandableTextLgLineHeight },
   md: { lineHeight: sizes.expandableTextMdLineHeight },

@@ -13,7 +13,7 @@ import { roles } from "../text"
 import { colors, sizes } from "../values.css"
 
 /**
- * The one text link: small words beside a heading that go on to more ("See all") or put something back ("Reset"),
+ * The one text link: small words beside a heading that go on to more ("See all", "Read more") or put something back ("Reset"),
  * muted until the pointer is on them.
  */
 export function TextLink({
@@ -21,6 +21,7 @@ export function TextLink({
   external,
   arrow = false,
   among,
+  expanded,
   onPress,
   testId,
   children,
@@ -31,6 +32,8 @@ export function TextLink({
   arrow?: boolean
   /** Among plain words, in their size and underlined: nothing else there says that these open something. */
   among?: "caption" | "bodySm"
+  /** Whether what it opens in place is open. */
+  expanded?: boolean
   onPress?: () => void
   testId?: string
   children: string
@@ -41,6 +44,7 @@ export function TextLink({
     <PressTarget
       href={href}
       external={external}
+      expanded={expanded}
       onPress={onPress}
       testId={testId}
       onHover={setHovered}
@@ -50,8 +54,8 @@ export function TextLink({
         <>
           <html.span
             style={[
-              roles[among ?? "eyebrowSm"],
-              among !== undefined && styles.underlined,
+              roles[among ?? "label"],
+              among === undefined ? styles.words : styles.underlined,
             ]}
           >
             {children}
@@ -101,6 +105,7 @@ const styles = css.create({
     transitionTimingFunction: motion.easeOut,
   },
   arrowOn: { transform: `translateX(${sizes.textLinkArrowTravel})` },
+  words: { lineHeight: sizes.tabsFontLineHeight },
   lit: { color: colors.foreground },
   underlined: { textDecorationLine: "underline" },
 })
