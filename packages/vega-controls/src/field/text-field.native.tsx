@@ -27,6 +27,8 @@ export function TextField({
   onSubmit,
   onEscape,
   onFocusChange,
+  handle,
+  maxLength,
 }: TextFieldProps) {
   // OverlayPortal forwards props one commit later. Echo native edits for that commit only,
   // then let the owner clear, transform or reject the input.
@@ -36,6 +38,8 @@ export function TextField({
   useHeld(edit, () => setEdit(null))
   return (
     <Input
+      ref={handle}
+      maxLength={maxLength}
       variant="ghost"
       testID={testId}
       aria-label={label}

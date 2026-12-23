@@ -1,6 +1,6 @@
 import { css, type StaticStyles } from "react-strict-dom"
 
-import { text } from "./values.css"
+import { media, sizes, text } from "./values.css"
 
 /** React Native: the type roles the controls use, by the PostScript names the app registers. */
 export const roles = css.create({
@@ -63,10 +63,45 @@ export const roles = css.create({
     position: "relative",
     top: text.metadataShift,
   },
+  heading: {
+    fontFamily: text.headingNativeFamily,
+    fontWeight: text.headingNativeWeight,
+    fontSize: { default: text.headingSize, [media.smUp]: text.headingSmUpSize },
+    lineHeight: {
+      default: text.headingLineHeight,
+      [media.smUp]: text.headingSmUpLineHeight,
+    },
+    letterSpacing: {
+      default: text.headingTracking,
+      [media.smUp]: text.headingSmUpTracking,
+    },
+    position: "relative",
+    top: { default: text.headingShift, [media.smUp]: text.headingSmUpShift },
+  },
+  tag: {
+    fontFamily: text.tagNativeFamily,
+    fontWeight: text.tagNativeWeight,
+    fontSize: text.tagSize,
+    lineHeight: text.tagLineHeight,
+    letterSpacing: text.tagTracking,
+    textTransform: "uppercase",
+    position: "relative",
+    top: text.tagShift,
+  },
 })
 
-/** React Native breaks lines its own way and has neither property. */
-export const breaks = { wholeWords: undefined, pretty: undefined } as const
+/** A tag's letters in a line no taller than they are. React Native hangs them from its top, so they come down to the middle. */
+export const tightTag = css.create({
+  line: { lineHeight: sizes.tagArtLineHeight, top: text.tagTightShift },
+}).line
+
+/** React Native breaks lines its own way and has none of these properties. */
+export const breaks = {
+  wholeWords: undefined,
+  pretty: undefined,
+  balance: undefined,
+  ownLines: undefined,
+} as const
 
 /**
  * One line, cut with an ellipsis: React Native's `numberOfLines`, which strict-dom draws and its types leave out of a

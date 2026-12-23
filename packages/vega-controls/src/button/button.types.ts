@@ -54,6 +54,8 @@ export type ButtonProps = ButtonStyleProps & {
   /** Secondary information after the main label, such as a release date. */
   trailingText?: string
   disabled?: boolean
+  /** Web: it sends the form it stands in. */
+  submit?: boolean
   /** The button is waiting on what it does: it draws its bone instead, its own box with the content drawn invisibly. */
   pending?: boolean
   onPress?: () => void

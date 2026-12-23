@@ -20,6 +20,7 @@ export function TextLink({
   href,
   external,
   arrow = false,
+  among,
   onPress,
   testId,
   children,
@@ -28,6 +29,8 @@ export function TextLink({
   external?: boolean
   /** An arrow after the words, which leans on as the pointer comes: it goes to another page. */
   arrow?: boolean
+  /** Among plain words, in their size and underlined: nothing else there says that these open something. */
+  among?: "caption" | "bodySm"
   onPress?: () => void
   testId?: string
   children: string
@@ -45,7 +48,14 @@ export function TextLink({
     >
       {({ focused }) => (
         <>
-          <html.span style={roles.eyebrowSm}>{children}</html.span>
+          <html.span
+            style={[
+              roles[among ?? "eyebrowSm"],
+              among !== undefined && styles.underlined,
+            ]}
+          >
+            {children}
+          </html.span>
           {arrow && (
             <html.div style={[styles.arrow, hovered && styles.arrowOn]}>
               <IconContext
@@ -92,4 +102,5 @@ const styles = css.create({
   },
   arrowOn: { transform: `translateX(${sizes.textLinkArrowTravel})` },
   lit: { color: colors.foreground },
+  underlined: { textDecorationLine: "underline" },
 })

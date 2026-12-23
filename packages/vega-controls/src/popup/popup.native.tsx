@@ -67,7 +67,8 @@ export function PopupPanel({
           : { left: place.left, top: place.top },
         style,
       ]}
-      pointerEvents={leaving ? "none" : "box-none"}
+      // Until it is placed it stands unseen at the layer's corner, where a click is for what lies behind it.
+      pointerEvents={leaving || place === null ? "none" : "box-none"}
       onLayout={(event) => {
         if (place === null) onLayout?.(event)
         else setEntered(true)

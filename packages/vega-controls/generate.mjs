@@ -28,9 +28,15 @@ function color(name) {
   if (name === "signal-degraded") return [199, 139, 40, 1]
   // The red of something that failed.
   if (name === "signal-unavailable") return [200, 99, 93, 1]
+  // The green of something in order, and of something that is ready to play.
+  if (name === "status-ok") return [133, 191, 134, 1]
+  if (name === "signal-ready") return [83, 206, 159, 1]
   // The near blacks of a surface over video, and of the dimmed video behind it.
   if (name === "player-panel") return [13, 13, 16, 1]
+  if (name === "player-overlay") return [9, 9, 11, 1]
   if (name === "player-scrim") return [5, 5, 7, 1]
+  // A plate inside a card, a shade under it.
+  if (name === "nested") return [16, 16, 20, 1]
   const channels = convert.colorToRgb(`var(--${name})`, {
     customProperty: properties,
   })
@@ -96,6 +102,20 @@ function role(name, native) {
   ]
 }
 
+/** The heading's larger size, from the first breakpoint. */
+function headingFromMedium() {
+  const { fontSizeMedium, lineHeightRatio, trackingEm } = typography.heading
+  return [
+    ["headingSmUpSize", `${fontSizeMedium}px`],
+    [
+      "headingSmUpLineHeight",
+      `${round(fontSizeMedium * lineHeightRatio, 3)}px`,
+    ],
+    ["headingSmUpTracking", `${round(fontSizeMedium * trackingEm, 3)}px`],
+    ["headingSmUpShift", "0.28px"],
+  ]
+}
+
 function popupPose(x, y, scale = controls.recipes.popup.closeScale) {
   const { travel } = controls.recipes.popup
   return `translateX(${x * travel}px) translateY(${y * travel}px) scale(${scale})`
@@ -152,6 +172,12 @@ const values =
       "selectDetailMaxWidth",
       `${controls.recipes.select.detailMaxFraction * 100}%`,
     ],
+    // Its own widths a piece of a progress line moves by to be past the line's end.
+    ["progressSweepWidth", `${controls.recipes.progress.sweepFraction * 100}%`],
+    [
+      "progressSweepEnd",
+      `${round(100 / controls.recipes.progress.sweepFraction, 2)}%`,
+    ],
   ]) +
   // Ranges apart from each other: a property may use several, and none overrides another.
   consts("media", [
@@ -180,6 +206,12 @@ const values =
     ...role("eyebrow-sm", { family: "Onest", weight: "500" }),
     ...role("metadata", { family: "IBMPlexMono-Medium", weight: "normal" }),
     ["metadataShift", "0.33px"],
+    ...role("tag", { family: "IBMPlexMono-Medium", weight: "normal" }),
+    ["tagShift", "0.25px"],
+    ["tagTightShift", "1px"],
+    ...role("heading", { family: "Onest", weight: "600" }),
+    ["headingShift", "0.25px"],
+    ...headingFromMedium(),
   ])
 
 const motion =

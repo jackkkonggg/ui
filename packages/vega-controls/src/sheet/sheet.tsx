@@ -1,11 +1,11 @@
 "use client"
 
-import { useRef, useState } from "react"
+import { useRef } from "react"
 import { Drawer } from "@base-ui/react/drawer"
 import { css, html } from "react-strict-dom"
 
 import { useOpenState } from "../open-state"
-import { overlayLayer } from "../overlay-layer"
+import { useOverlayLayer } from "../use-overlay-layer"
 import { sizes, tints } from "../values.css"
 import { resolveStyles } from "../web-classes"
 import {
@@ -42,19 +42,12 @@ export function Sheet({
 }: SheetProps) {
   const [open, setOpen] = useOpenState(openState)
   const popup = useRef<HTMLDivElement>(null)
-  // The sheet's place in the page, from which it finds its layer each time it opens; the layer stays through the fall.
-  const [anchor, setAnchor] = useState<HTMLElement | null>(null)
-  const [layer, setLayer] = useState<HTMLElement | null>(null)
-  const [shown, setShown] = useState(open)
-  if (open !== shown) {
-    setShown(open)
-    if (open) setLayer(overlayLayer(anchor))
-  }
+  const [layer, setAnchor] = useOverlayLayer(open)
   return (
     <>
       <span ref={setAnchor} hidden />
       <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="down">
-        <Drawer.Portal container={layer ?? undefined}>
+        <Drawer.Portal container={layer}>
           <Drawer.Backdrop
             render={(props, state) => (
               <div

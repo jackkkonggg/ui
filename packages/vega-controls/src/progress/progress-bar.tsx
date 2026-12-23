@@ -3,35 +3,49 @@ import { css, html } from "react-strict-dom"
 import { progress as recipe } from "../recipes"
 import { colors, sizes } from "../values.css"
 import { Meter } from "./meter"
+import { Sweep } from "./sweep"
 
 /**
  * How far something is, along the foot of the box it is placed in: a light fill on artwork (`card`), or a dark one on
- * a primary button's plate (`onPrimary`), and a light one on the page itself (`page`). `percent` is 0 to 100; absent draws nothing.
+ * a primary button's plate (`onPrimary`), and a light one on the page itself (`page`). `percent` is 0 to 100; absent
+ * draws nothing, unless the work is `indeterminate`: under way, for nobody knows how long.
  */
 export function ProgressBar({
   percent,
+  indeterminate = false,
   tone = "card",
+  color,
+  label,
 }: {
   percent?: number
+  indeterminate?: boolean
   tone?: "card" | "onPrimary" | "page"
+  /** A fill that says what state the work is in. */
+  color?: string
+  /** Its accessible name. */
+  label?: string
 }) {
-  if (percent === undefined) return null
+  if (percent === undefined && !indeterminate) return null
   const look = LOOKS[tone]
   return (
     <html.div
       role="progressbar"
       aria-valuemin={0}
       aria-valuemax={100}
-      aria-valuenow={Math.round(percent)}
-      style={styles.bar}
+      aria-valuenow={
+        indeterminate || percent === undefined ? undefined : Math.round(percent)
+      }
+      aria-label={label}
+      style={[styles.bar, indeterminate && styles.clip]}
     >
       <Meter
-        fraction={percent / 100}
+        fraction={indeterminate ? 0 : (percent ?? 0) / 100}
         trackColor={look.track}
         trackOpacity={look.trackOpacity}
-        fillColor={look.fill}
+        fillColor={color ?? look.fill}
         fillOpacity={look.fillOpacity}
       />
+      {indeterminate && <Sweep color={color ?? look.fill} />}
     </html.div>
   )
 }
@@ -67,4 +81,6 @@ const styles = css.create({
     pointerEvents: "none",
     zIndex: 20,
   },
+  /** The crossing piece starts and ends outside the line. */
+  clip: { overflow: "hidden" },
 })

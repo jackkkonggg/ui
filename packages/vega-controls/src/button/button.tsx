@@ -92,6 +92,7 @@ export function Button(props: ButtonProps) {
       aria-pressed={props.pressed}
       aria-current={props.current}
       aria-expanded={props.expanded}
+      type={props.submit ? "submit" : "button"}
       onClick={props.onPress}
       onFocus={() => onFocusChange?.(true)}
       onBlur={() => onFocusChange?.(false)}

@@ -16,6 +16,8 @@
     "src/button/button.tsx",
     "src/button/button-element.tsx",
     "src/dialog/dialog.tsx",
+    "src/drawer/drawer.tsx",
+    "src/progress/sweep.tsx",
     "src/loader/loader.tsx",
     "src/loader/shutter-pulse.tsx",
     "src/switch/switch.tsx",
@@ -39,6 +41,7 @@
     "src/sheet/sheet.tsx",
     "src/toast/toast-stack.tsx",
     "src/overlay-layer.ts",
+    "src/use-overlay-layer.ts",
     "src/popup/popup-marks.ts",
     "src/select/select-popup.tsx",
     "src/select/select.tsx",
@@ -49,6 +52,10 @@
     "src/tooltip/tooltip.tsx",
     "src/fullscreen-layer.ts",
     "src/host.ts",
-    "src/text.ts"
+    "src/text.ts",
+    "src/frosted.ts",
+    "src/compact-touch.ts",
+    "src/expandable-text/expandable-text.tsx",
+    "src/search-picker/options-list.tsx"
   ]
 }

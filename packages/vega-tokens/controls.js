@@ -236,7 +236,6 @@ export const controls = {
         titleShift: 0.3,
         closeSize: 44,
         closeGlyph: 18,
-        pressedOpacity: 0.55,
       },
       riseDuration: 0.5,
       fallDuration: 0.3,
@@ -264,6 +263,7 @@ export const controls = {
       endInset: 12,
       /** A button leading the line has room of its own round its glyph. */
       startActionGap: 8,
+      disabledOpacity: 0.5,
     },
     playerButton: {
       height: 48,
@@ -323,6 +323,10 @@ export const controls = {
       pageTrackOpacity: 0.12,
       /** On a primary button's plate. */
       plateTrackOpacity: 0.2,
+      /** Of unknown length: a piece of the line crosses it, over and over. */
+      sweepFraction: 0.34,
+      sweepDuration: 1.4,
+      sweepEasing: [0.42, 0, 0.58, 1],
     },
     skeleton: { opacity: 0.15 },
     /** The Vega mark at work: two slits which fill in turn, or draw in and dim (`pulse`). */
@@ -365,10 +369,163 @@ export const controls = {
       glyph: 20,
       gap: 12,
       wordsWidth: 150,
+      actionGap: 8,
       paddingY: 6,
       paddingStart: 16,
       paddingEnd: 8,
     },
+    /** A word in mono capitals. */
+    tag: {
+      borderWidth: 1,
+      /** In a line of text. */
+      paddingX: 6,
+      paddingY: 2,
+      /** Over artwork it stands alone and has to be found: a larger plate in a line as tall as its letters. */
+      art: { paddingX: 8, paddingY: 6, lineHeight: 10, blur: 8 },
+    },
+    retryLine: {
+      gap: 12,
+      /** Boxed, above content that stays: the two ends of the box, and the lines it breaks into. */
+      boxGapX: 16,
+      boxGapY: 8,
+      boxPaddingX: 16,
+      boxPaddingY: 10,
+      borderWidth: 1,
+    },
+    emptyPanel: {
+      borderWidth: 1,
+      mark: 14,
+      markOpacity: 0.35,
+      descriptionWidth: 440,
+      actionsGap: 12,
+      actionsTop: 4,
+      /** In place of a page's content. */
+      page: { paddingX: 32, paddingY: 56, gap: 16 },
+      /** In a list or panel that is itself small. */
+      panel: { paddingX: 20, paddingY: 26, gap: 10 },
+      /** One line in a section that has nothing. */
+      line: { padding: 28, gap: 14 },
+      /** On a phone's native app, straight on the page. */
+      phone: { paddingX: 28, paddingY: 24, gap: 12 },
+    },
+    statusDot: {
+      size: 8,
+      borderWidth: 1,
+      /** On a button's glyph, which has no room for more. */
+      small: 6,
+    },
+    settingRow: { height: 48, gap: 16, textGap: 4 },
+    searchPicker: {
+      width: 400,
+      listHeight: 256,
+      paddingX: 16,
+      fieldTop: 16,
+      fieldBottom: 8,
+      quickGap: 8,
+      quickTop: 2,
+      quickBottom: 16,
+      listTop: 6,
+      listBottom: 10,
+      optionHeight: 40,
+      optionTouchHeight: 48,
+      optionPaddingY: 8,
+      optionGap: 8,
+      tick: 14,
+      /** The ring stands inside the row, whose edges are the panel's. */
+      ringInset: 3,
+      emptyPaddingY: 12,
+      countEnd: 12,
+      addedOpacity: 0.55,
+    },
+    /** Text cut to a height of whole lines. */
+    expandableText: {
+      /** A page's own text: five lines. */
+      lg: { lineHeight: 28, clampHeight: 140, gap: 4 },
+      /** One of many in a list: four lines. */
+      md: { lineHeight: 24, clampHeight: 96, gap: 0 },
+      /** The share of the cut text its fade covers, and the fade's shoulder, exponent and stops. */
+      fadeFraction: 0.45,
+      fadeCurve: [1.8, 2.2, 28],
+      openDuration: 0.3,
+      fadeDuration: 0.15,
+    },
+    /** A panel from the window's side. */
+    drawer: {
+      width: 600,
+      borderWidth: 1,
+      /** Over video: the dimming beside the panel, easing to clear at the far side. Shoulder, exponent and stops. */
+      scrimOpacity: 0.72,
+      scrimFade: [1.8, 2.2, 28],
+      enterDuration: 0.5,
+      exitDuration: 0.3,
+      scrimDuration: 0.15,
+    },
+    segmentBar: { height: 8, slit: 2, swatch: 8 },
+    checkbox: {
+      size: 20,
+      glyph: 12,
+      borderWidth: 1,
+      /** The square a finger or pointer finds it in, where it has a place of its own. */
+      cell: 48,
+      disabledOpacity: 0.5,
+    },
+    /** How long the tick stands before the button offers the copy again. */
+    copyButton: { doneDuration: 1.6 },
+    selectionBar: {
+      gapX: 16,
+      gapY: 12,
+      paddingY: 12,
+      paddingStart: 20,
+      paddingEnd: 12,
+      borderWidth: 1,
+    },
+    /** A row that opens something. It grows with its second line, and again to hold a poster. */
+    listRow: {
+      height: 56,
+      detailHeight: 66,
+      pictureHeight: 86,
+      pictureWidth: 44,
+      pictureArtHeight: 66,
+      gap: 14,
+      titleSize: 16,
+      titleLineHeight: 21,
+      textGap: 2,
+      endGap: 8,
+      glyph: 20,
+      caret: 14,
+      ruleWidth: 1,
+    },
+    monogram: {
+      borderWidth: 1,
+      fontSize: 15,
+      lineHeight: 20,
+      small: 32,
+      medium: 36,
+      header: 40,
+      headerTouch: 48,
+      large: 56,
+      badgeOffset: 4,
+    },
+    card: { padding: 16, gap: 12, edgeWidth: 1 },
+    keycap: {
+      height: 24,
+      paddingX: 6,
+      borderWidth: 1,
+      fontSize: 12,
+      lineHeight: 16,
+    },
+    countBadge: { height: 16, paddingX: 4 },
+    dataTable: {
+      paddingX: 12,
+      paddingY: 12,
+      /** Round a cell that is itself a control, which brings its own padding. */
+      controlPadding: 6,
+      /** A row without a plate or rules, in a page's small print. */
+      plainPaddingY: 6,
+      ruleWidth: 1,
+    },
+    /** What a finger holds down, a row, a poster or a link, fades. Buttons draw in instead (`pressable`). */
+    touchPress: { opacity: 0.65 },
     fade: { duration: 0.15 },
     /** The keyboard's ring round any control; its colour follows the control's tone. */
     focusRing: {
@@ -484,6 +641,20 @@ export const controls = {
     noticeDegraded: { color: "{color.signal-degraded}", alpha: 0.14 },
     noticeUnavailable: { color: "{color.signal-unavailable}", alpha: 0.14 },
     noticeShadow: { color: "{color.black}", alpha: 0.6 },
+    tagPlate: { color: "{color.background}", alpha: 0.65 },
+    tagPlateEdge: { color: "{color.white}", alpha: 0.15 },
+    tagShadowEdge: { color: "{color.black}", alpha: 0.22 },
+    tagShadow: { color: "{color.black}", alpha: 0.3 },
+    tagSoftShadow: { color: "{color.black}", alpha: 0.25 },
+    emptyPanelEdge: { color: "{color.white}", alpha: 0.12 },
+    statusDotOk: { color: "{color.status-ok}", alpha: 1 },
+    statusDotReady: { color: "{color.signal-ready}", alpha: 1 },
+    statusDotIdle: { color: "{color.foreground}", alpha: 0.35 },
+    statusDotNone: { color: "{color.foreground}", alpha: 0.38 },
+    searchPickerHover: { color: "{color.white}", alpha: 0.06 },
+    searchPickerLabel: { color: "{color.foreground}", alpha: 0.88 },
+    searchPickerDetail: { color: "{color.foreground}", alpha: 0.55 },
+    searchPickerTick: { color: "{color.foreground}", alpha: 0.5 },
     skeleton: {
       color: "{color.foreground}",
       alpha: "{recipes.skeleton.opacity}",
@@ -501,5 +672,25 @@ export const controls = {
     selectHighlight: { color: "{color.foreground}", alpha: 0.04 },
     selectChosen: { color: "{color.foreground}", alpha: 0.06 },
     selectNote: { color: "{color.foreground}", alpha: 0.5 },
+    drawerPlayerPanel: { color: "{color.player-overlay}", alpha: 0.96 },
+    drawerPlayerEdge: { color: "{color.white}", alpha: 0.14 },
+    drawerShadow: { color: "{color.black}", alpha: 0.25 },
+    segmentSoft: { color: "{color.foreground}", alpha: 0.7 },
+    segmentSubtle: { color: "{color.foreground}", alpha: 0.55 },
+    segmentFaint: { color: "{color.foreground}", alpha: 0.45 },
+    segmentGhost: { color: "{color.foreground}", alpha: 0.35 },
+    segmentFree: { color: "{color.white}", alpha: 0.1 },
+    checkboxEdge: { color: "{color.foreground}", alpha: 0.3 },
+    selectionBarEdge: { color: "{color.white}", alpha: 0.07 },
+    keycapFill: { color: "{color.white}", alpha: 0.07 },
+    dataTablePlate: { color: "{color.nested}", alpha: 1 },
+    dataTableRule: { color: "{color.white}", alpha: 0.08 },
+    listRowRule: { color: "{color.white}", alpha: 0.1 },
+    listRowCaret: { color: "{color.foreground}", alpha: 0.6 },
+    monogramEdge: { color: "{color.white}", alpha: 0.15 },
+    monogramEdgeLit: { color: "{color.white}", alpha: 0.45 },
+    monogramFill: { color: "{color.white}", alpha: 0.05 },
+    monogramFillLit: { color: "{color.white}", alpha: 0.1 },
+    monogramFillActive: { color: "{color.foreground}", alpha: 0.08 },
   },
 }

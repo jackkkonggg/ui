@@ -17,6 +17,7 @@ export function FieldBox({
   startAction,
   end,
   invalid = false,
+  disabled = false,
   focused,
   children,
 }: {
@@ -29,6 +30,8 @@ export function FieldBox({
   /** A small button, or a few quiet words. */
   end?: ReactNode
   invalid?: boolean
+  /** The field inside takes no typing. */
+  disabled?: boolean
   /** The field inside has the keyboard. Left out in a browser, which knows. */
   focused?: boolean
   /** The field itself, with no box of its own (`TextField`). */
@@ -42,6 +45,7 @@ export function FieldBox({
         size === "lg" ? styles.lg : styles.md,
         focused && styles.focused,
         invalid && styles.invalid,
+        disabled && styles.disabled,
       ]}
     >
       {start !== undefined && (
@@ -99,6 +103,7 @@ const styles = css.create({
   lg: { height: sizes.fieldTouchHeight },
   focused: { borderColor: colors.ring, backgroundColor: tints.fieldFocusFill },
   invalid: { borderColor: tints.fieldInvalidBorder },
+  disabled: { opacity: sizes.fieldDisabledOpacity },
   startAction: {
     display: "flex",
     flexShrink: 0,

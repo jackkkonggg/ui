@@ -1,7 +1,7 @@
 import type { ReactNode } from "react"
 import { css, html } from "react-strict-dom"
 
-import { Button } from "../button/button"
+import { Button, ButtonLink } from "../button/button"
 import { useControlsHost } from "../host"
 import { IconContext } from "../icon-context"
 import { notice as recipe } from "../recipes"
@@ -11,13 +11,23 @@ import { colors, sizes, tints } from "../values.css"
 /** News, something missing that the viewer can carry on without, or something that failed. */
 export type NoticeTone = "info" | "degraded" | "unavailable"
 
+/** What a notice offers: something it does, or an address it opens. */
+export type NoticeAction = Readonly<
+  { label: string } & (
+    | { onPress: () => void; disabled?: boolean; href?: undefined }
+    | { href: string; onPress?: () => void; disabled?: undefined }
+  )
+>
+
 /** What a notice says and offers, wherever it shows: in a page, as a toast, or over the player. */
 export type NoticeContent = Readonly<{
   tone: NoticeTone
   /** What it is about, over the message. A one-sentence notice has none. */
   title?: string
   message: string
-  action?: Readonly<{ label: string; onPress: () => void; disabled?: boolean }>
+  action?: NoticeAction
+  /** The other answer to a notice that asks ("Keep as is"), before `action`, which then leads. */
+  secondaryAction?: NoticeAction
   /** The close button's name; "Dismiss" without one. */
   dismissLabel?: string
 }>
@@ -31,6 +41,7 @@ export function Notice({
   title,
   message,
   action,
+  secondaryAction,
   dismissLabel = "Dismiss",
   onDismiss,
   poster,
@@ -96,15 +107,14 @@ export function Notice({
           </html.p>
         </html.div>
         {action !== undefined && (
-          <html.div style={styles.action}>
-            <Button
-              variant="secondary"
-              size="sm"
-              disabled={action.disabled}
-              onPress={action.onPress}
-            >
-              {action.label}
-            </Button>
+          <html.div style={styles.actions}>
+            {secondaryAction !== undefined && (
+              <Action action={secondaryAction} variant="secondary" />
+            )}
+            <Action
+              action={action}
+              variant={secondaryAction === undefined ? "secondary" : "primary"}
+            />
           </html.div>
         )}
       </html.div>
@@ -122,6 +132,26 @@ export function Notice({
         </html.div>
       )}
     </html.div>
+  )
+}
+
+function Action({
+  action: { label, href, onPress, disabled },
+  variant,
+}: {
+  action: NoticeAction
+  variant: "primary" | "secondary"
+}) {
+  if (href !== undefined)
+    return (
+      <ButtonLink variant={variant} size="sm" href={href} onNavigate={onPress}>
+        {label}
+      </ButtonLink>
+    )
+  return (
+    <Button variant={variant} size="sm" disabled={disabled} onPress={onPress}>
+      {label}
+    </Button>
   )
 }
 
@@ -185,7 +215,13 @@ const styles = css.create({
   },
   muted: { color: colors.mutedForeground },
   selectable: { userSelect: "text" },
-  action: { paddingBlock: sizes.noticePaddingY },
+  actions: {
+    display: "flex",
+    flexDirection: "row",
+    flexWrap: "wrap",
+    gap: sizes.noticeActionGap,
+    paddingBlock: sizes.noticePaddingY,
+  },
   close: {
     display: "flex",
     alignItems: "center",

@@ -1,6 +1,6 @@
 import { css } from "react-strict-dom"
 
-import { text } from "./values.css"
+import { media, sizes, text } from "./values.css"
 
 /** Web: the type roles the controls use, in the faces the host page loads. */
 export const roles = css.create({
@@ -61,7 +61,33 @@ export const roles = css.create({
     letterSpacing: text.metadataTracking,
     fontVariant: "tabular-nums",
   },
+  heading: {
+    fontFamily: text.sans,
+    fontWeight: text.headingWeight,
+    fontSize: { default: text.headingSize, [media.smUp]: text.headingSmUpSize },
+    lineHeight: {
+      default: text.headingLineHeight,
+      [media.smUp]: text.headingSmUpLineHeight,
+    },
+    letterSpacing: {
+      default: text.headingTracking,
+      [media.smUp]: text.headingSmUpTracking,
+    },
+  },
+  tag: {
+    fontFamily: text.mono,
+    fontWeight: text.tagWeight,
+    fontSize: text.tagSize,
+    lineHeight: text.tagLineHeight,
+    letterSpacing: text.tagTracking,
+    textTransform: "uppercase",
+  },
 })
+
+/** A tag's letters in a line no taller than they are, where they are centred in it. */
+export const tightTag = css.create({
+  line: { lineHeight: sizes.tagArtLineHeight, whiteSpace: "nowrap" },
+}).line
 
 /** How prose breaks, which only a browser chooses. */
 export const breaks = css.create({
@@ -69,6 +95,10 @@ export const breaks = css.create({
   wholeWords: { wordWrap: "normal" },
   /** No lone last word. SAFETY: StyleX compiles the literal it reads through the cast. */
   pretty: { textWrap: "pretty" as "wrap" },
+  /** A heading's lines as long as each other. */
+  balance: { textWrap: "balance" },
+  /** Keeps the line breaks the text itself has. */
+  ownLines: { whiteSpace: "pre-line" },
 })
 
 /** One line, cut with an ellipsis. */

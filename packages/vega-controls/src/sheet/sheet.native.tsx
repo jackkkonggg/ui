@@ -20,6 +20,7 @@ import { layers } from "../layers"
 import { useOpenState } from "../open-state"
 import { usePresence } from "../presence"
 import { easeOut, sheet as recipe } from "../recipes"
+import { touchPressed } from "../touch-press"
 import { colors } from "../values.css"
 import { createSheetDrag, sheetDragStarts, sheetGeometry } from "./sheet-drag"
 import {
@@ -210,7 +211,7 @@ function SheetLayer({
                       onPress={() => close("button")}
                       style={({ pressed }) => [
                         styles.close,
-                        pressed && styles.pressed,
+                        pressed && touchPressed,
                       ]}
                     >
                       <IconContext
@@ -294,5 +295,4 @@ const styles = StyleSheet.create({
     alignItems: "center",
     justifyContent: "center",
   },
-  pressed: { opacity: phone.pressedOpacity },
 })

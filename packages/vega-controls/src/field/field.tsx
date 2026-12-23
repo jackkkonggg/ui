@@ -6,6 +6,8 @@ import { FieldBox } from "./field-box"
 import { TextField } from "./text-field"
 import type { TextFieldProps } from "./text-field.types"
 
+export type { FieldHandle } from "./text-field.types"
+
 export type FieldProps = Omit<TextFieldProps, "onFocusChange"> &
   Pick<
     ComponentProps<typeof FieldBox>,

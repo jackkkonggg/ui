@@ -1,4 +1,13 @@
+import type { RefCallback } from "react"
+
+/** A field an app gives the keyboard to itself. */
+export type FieldHandle = { focus: () => void }
+
 export type TextFieldProps = {
+  /** Hands over the field as it appears, for an app that moves the keyboard to it later. */
+  handle?: RefCallback<FieldHandle>
+  /** The most characters it takes. */
+  maxLength?: number
   value: string
   onChange: (value: string) => void
   placeholder?: string

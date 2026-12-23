@@ -107,6 +107,7 @@
     },
     "./text-link": "./src/link/text-link.tsx",
     "./ring-button": "./src/ring-button.tsx",
+    "./touch-press": "./src/touch-press.ts",
     "./use-focus-ring": {
       "react-native": "./src/use-focus-ring.native.tsx",
       "default": "./src/use-focus-ring.tsx"
@@ -129,7 +130,31 @@
     "./tooltip": {
       "react-native": "./src/tooltip/tooltip.native.tsx",
       "default": "./src/tooltip/tooltip.tsx"
-    }
+    },
+    "./tag": "./src/tag/tag.tsx",
+    "./retry-line": "./src/retry-line/retry-line.tsx",
+    "./empty-panel": "./src/empty-panel/empty-panel.tsx",
+    "./status-dot": "./src/status-dot/status-dot.tsx",
+    "./setting-row": "./src/setting-row/setting-row.tsx",
+    "./search-picker": "./src/search-picker/search-picker.tsx",
+    "./expandable-text": {
+      "react-native": "./src/expandable-text/expandable-text.native.tsx",
+      "default": "./src/expandable-text/expandable-text.tsx"
+    },
+    "./drawer": {
+      "react-native": "./src/drawer/drawer.native.tsx",
+      "default": "./src/drawer/drawer.tsx"
+    },
+    "./segment-bar": "./src/segment-bar/segment-bar.tsx",
+    "./checkbox": "./src/checkbox/checkbox.tsx",
+    "./copy-button": "./src/copy-button/copy-button.tsx",
+    "./selection-bar": "./src/selection-bar/selection-bar.tsx",
+    "./list-row": "./src/list-row/list-row.tsx",
+    "./monogram": "./src/monogram/monogram.tsx",
+    "./card": "./src/card/card.tsx",
+    "./keycap": "./src/keycap/keycap.tsx",
+    "./count-badge": "./src/count-badge/count-badge.tsx",
+    "./data-table": "./src/data-table/data-table.tsx"
   },
   "files": [
     "src",

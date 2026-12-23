@@ -241,7 +241,6 @@ export const sheet = {
     titleShift: 0.3,
     closeSize: 44,
     closeGlyph: 18,
-    pressedOpacity: 0.55,
   },
   riseDuration: 0.5,
   fallDuration: 0.3,
@@ -274,6 +273,7 @@ export const field = {
   glyph: 16,
   endInset: 12,
   startActionGap: 8,
+  disabledOpacity: 0.5,
 } as const
 
 export const playerButton = {
@@ -335,6 +335,14 @@ export const progress = {
   fillOpacity: 0.9,
   pageTrackOpacity: 0.12,
   plateTrackOpacity: 0.2,
+  sweepFraction: 0.34,
+  sweepDuration: 1.4,
+  sweepEasing: [
+    0.42,
+    0,
+    0.58,
+    1
+  ],
 } as const
 
 export const skeleton = {
@@ -422,9 +430,214 @@ export const notice = {
   glyph: 20,
   gap: 12,
   wordsWidth: 150,
+  actionGap: 8,
   paddingY: 6,
   paddingStart: 16,
   paddingEnd: 8,
+} as const
+
+export const tag = {
+  borderWidth: 1,
+  paddingX: 6,
+  paddingY: 2,
+  art: {
+    paddingX: 8,
+    paddingY: 6,
+    lineHeight: 10,
+    blur: 8,
+  },
+} as const
+
+export const retryLine = {
+  gap: 12,
+  boxGapX: 16,
+  boxGapY: 8,
+  boxPaddingX: 16,
+  boxPaddingY: 10,
+  borderWidth: 1,
+} as const
+
+export const emptyPanel = {
+  borderWidth: 1,
+  mark: 14,
+  markOpacity: 0.35,
+  descriptionWidth: 440,
+  actionsGap: 12,
+  actionsTop: 4,
+  page: {
+    paddingX: 32,
+    paddingY: 56,
+    gap: 16,
+  },
+  panel: {
+    paddingX: 20,
+    paddingY: 26,
+    gap: 10,
+  },
+  line: {
+    padding: 28,
+    gap: 14,
+  },
+  phone: {
+    paddingX: 28,
+    paddingY: 24,
+    gap: 12,
+  },
+} as const
+
+export const statusDot = {
+  size: 8,
+  borderWidth: 1,
+  small: 6,
+} as const
+
+export const settingRow = {
+  height: 48,
+  gap: 16,
+  textGap: 4,
+} as const
+
+export const searchPicker = {
+  width: 400,
+  listHeight: 256,
+  paddingX: 16,
+  fieldTop: 16,
+  fieldBottom: 8,
+  quickGap: 8,
+  quickTop: 2,
+  quickBottom: 16,
+  listTop: 6,
+  listBottom: 10,
+  optionHeight: 40,
+  optionTouchHeight: 48,
+  optionPaddingY: 8,
+  optionGap: 8,
+  tick: 14,
+  ringInset: 3,
+  emptyPaddingY: 12,
+  countEnd: 12,
+  addedOpacity: 0.55,
+} as const
+
+export const expandableText = {
+  lg: {
+    lineHeight: 28,
+    clampHeight: 140,
+    gap: 4,
+  },
+  md: {
+    lineHeight: 24,
+    clampHeight: 96,
+    gap: 0,
+  },
+  fadeFraction: 0.45,
+  fadeCurve: [
+    1.8,
+    2.2,
+    28
+  ],
+  openDuration: 0.3,
+  fadeDuration: 0.15,
+} as const
+
+export const drawer = {
+  width: 600,
+  borderWidth: 1,
+  scrimOpacity: 0.72,
+  scrimFade: [
+    1.8,
+    2.2,
+    28
+  ],
+  enterDuration: 0.5,
+  exitDuration: 0.3,
+  scrimDuration: 0.15,
+} as const
+
+export const segmentBar = {
+  height: 8,
+  slit: 2,
+  swatch: 8,
+} as const
+
+export const checkbox = {
+  size: 20,
+  glyph: 12,
+  borderWidth: 1,
+  cell: 48,
+  disabledOpacity: 0.5,
+} as const
+
+export const copyButton = {
+  doneDuration: 1.6,
+} as const
+
+export const selectionBar = {
+  gapX: 16,
+  gapY: 12,
+  paddingY: 12,
+  paddingStart: 20,
+  paddingEnd: 12,
+  borderWidth: 1,
+} as const
+
+export const listRow = {
+  height: 56,
+  detailHeight: 66,
+  pictureHeight: 86,
+  pictureWidth: 44,
+  pictureArtHeight: 66,
+  gap: 14,
+  titleSize: 16,
+  titleLineHeight: 21,
+  textGap: 2,
+  endGap: 8,
+  glyph: 20,
+  caret: 14,
+  ruleWidth: 1,
+} as const
+
+export const monogram = {
+  borderWidth: 1,
+  fontSize: 15,
+  lineHeight: 20,
+  small: 32,
+  medium: 36,
+  header: 40,
+  headerTouch: 48,
+  large: 56,
+  badgeOffset: 4,
+} as const
+
+export const card = {
+  padding: 16,
+  gap: 12,
+  edgeWidth: 1,
+} as const
+
+export const keycap = {
+  height: 24,
+  paddingX: 6,
+  borderWidth: 1,
+  fontSize: 12,
+  lineHeight: 16,
+} as const
+
+export const countBadge = {
+  height: 16,
+  paddingX: 4,
+} as const
+
+export const dataTable = {
+  paddingX: 12,
+  paddingY: 12,
+  controlPadding: 6,
+  plainPaddingY: 6,
+  ruleWidth: 1,
+} as const
+
+export const touchPress = {
+  opacity: 0.65,
 } as const
 
 export const fade = {

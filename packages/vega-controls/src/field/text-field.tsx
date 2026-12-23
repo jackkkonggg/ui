@@ -18,9 +18,13 @@ export function TextField({
   autoFocus = false,
   onSubmit,
   onFocusChange,
+  handle,
+  maxLength,
 }: TextFieldProps) {
   return (
     <FieldInput
+      ref={handle}
+      maxLength={maxLength}
       id={id}
       type={type}
       min={range?.min}

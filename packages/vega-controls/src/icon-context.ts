@@ -14,7 +14,9 @@ export type ControlIcons = Readonly<
   Record<
     | "close"
     | "check"
+    | "copy"
     | "chosen"
+    | "search"
     | "submenu"
     | "back"
     | "info"
