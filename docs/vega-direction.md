@@ -132,7 +132,7 @@ alone does not establish parity.
   or video. Never add a glow or halo to a button.
 - Marks over artwork use a square, grey, translucent plate that stays legible on a white frame.
   Scrims ease smoothly to nothing. The player's top and bottom scrims are symmetric.
-- In the iPhone design, the floating top and bottom bars and the player use Liquid Glass. Buttons, artwork and sheets stay `sharp`.
+- On the iPhone, the floating top and bottom bars and the player use Liquid Glass. Buttons, artwork and sheets stay `sharp`.
 - Apply the [type guide](../apps/v4/content/docs/%28root%29/typography-rules.mdx). Use Onest for names,
   choices and sentences, including diagnostic explanations. Use IBM Plex Mono for standalone
   measurements, codes, durations, years, counts and stamps. A headline figure uses `panel-title`.
@@ -171,7 +171,7 @@ alone does not establish parity.
    popup. A wide row that is itself a button, such as a source, uses 1.01 and 0.99. Each half of a split button
    answers alone, growing away from the seam and compressing toward it, so the halves never part. Keep tabs, navigation, flush list rows and the trigger of an open popup stationary.
    An episode row only draws in, to 0.99 of its width at a constant height, controls included.
-   Keyboard focus draws one ring that follows the control's corners. Suppress the browser's outline beneath it.
+   Keyboard focus draws one ring that follows the control's corners and takes its tone, red for danger. Suppress the browser's outline beneath it.
    Paint the shared edge once at the same strength as the outline. Keep the full edge visible on hover and when open. Keep glyphs at the control's scale.
    Text links can nudge their arrow by two units. Keep disabled controls and structural navigation still.
    Leave room for the largest visual bounds at every scroll, clip and layout boundary. Allow for the
@@ -202,7 +202,7 @@ alone does not establish parity.
    and dismissal under the overlay primitive's control. Disclosures open to measured height on
    `ui` and close on `snap`. Reverse the chevron with the panel. Leave room for expanded children’s rings and hover movement.
 6. **Distinguish artwork from its controls.** Compress the card to 0.98 on press and return on release. On hover, zoom landscape artwork
-   to 1.04 inside its clip and add a shadow. Lift portrait covers two units and brighten their outer ring.
+   to 1.04 inside its clip and add a shadow. Lift portrait covers two units. Cards keep one faint edge in every state.
    Captions and overlay actions retain their size during hover. Keep placeholders still. Fade hero artwork
    on gentle and keep the action row mounted. Avoid routine page transitions and staggered entrances.
    Update counts in place. Roll only a value the viewer is adjusting or watching, such as a subtitle delay.

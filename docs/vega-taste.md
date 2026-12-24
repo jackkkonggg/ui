@@ -27,6 +27,8 @@ away in a menu, a tab or a tooltip.
 
 - Leave out counts, sizes and technical details that change nothing for the viewer.
   A download's size belongs in its menu.
+- Leave out a fact Vega does not know, with its label. No “Created by” without a name.
+- Answer the question asked. For the file that is playing, show its own folders, not the whole release.
 - Offer a choice only when it applies. A video without HDR has no HDR control.
   A feature that is off has no place in the navigation.
 - Give one action one entry point on a screen. Never repeat a title already in view.
@@ -53,6 +55,9 @@ screen. Debug details appear only when something failed; a search that worked do
 | An action always has an icon | Keep one glyph mounted through the change. Morph related states in the same box. |
 | The answer has yet to arrive | Match the real layout with a static skeleton. Preserve known content on refresh. |
 | A grid, table or aligned menu column | Align comparable values down the column. Use this exception only when the alignment is visible. |
+| The window gets narrow | Keep the layout and the words. Move a secondary action into the more menu, then show fewer columns. A label never wraps inside its button. |
+| A phone row has an action | Make the row the action: a tap does the main thing, a hold opens the rest. Do not squeeze a button in beside a title. |
+| A button can appear beside another | Place it so the one already there never moves. |
 | A count changes in navigation | Keep the target stable. Use tabular figures or a corner badge. Avoid widening unrelated actions. |
 
 A group on one line shares its height. Each independent action earns its own
@@ -95,13 +100,27 @@ Content fades in where its skeleton stood, in the same way on every screen. A
 cached answer crosses in too. An image never appears, goes and appears again. Pages have
 no transition of their own, and nothing pulls towards the pointer or shimmers.
 
+## Does it look like its siblings?
+
+The same control has one look everywhere in Vega. Two versions of one thing are a fault, even when
+each is fine alone: tabs in the player and tabs on a title page, or two kinds of “See all”. Where
+versions differ, keep the one used in most places unless the other has a real reason.
+
+Never restyle a control in an app. If its default is wrong, change it in this library, so every
+place gets the fix. A control that moves here keeps the look it has today. Question every older copy
+that stays behind.
+
+Refine what already works. When a layout is liked, fix the details inside it and leave the rest.
+
 ## Which client leads?
 
 The website is the reference for the Mac app: its looks, wording, errors and
 motion, adjusted for the sidebar. Build both from one component. The Mac app
-draws Vega's own controls. Only the traffic lights are the system's.
+draws Vega's own controls. Only the traffic lights are the system's. Its own buttons stand
+together at the end of the sidebar's top row: Back, then the button that hides the sidebar. Where the Mac
+has a habit of its own, follow it: Tab in a dialog obeys the system's keyboard setting.
 
-In the iPhone design, which is not built yet, the floating top and bottom bars and
+On the iPhone, the floating top and bottom bars and
 the player are Liquid Glass. The main buttons, artwork and sheets stay Vega's, with
 square corners. The Mac app and the website use no Liquid Glass.
 

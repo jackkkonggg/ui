@@ -193,7 +193,7 @@ import { MorphIcon } from "@jackkkonggg/vega-web/morph-icon"
 
 Use `<MorphIcon name="chevron" active={open} />` on the playback trigger. Keep playback quality choices in the menu. The package’s `hero.fixture.tsx` demonstrates a single autoplay control and a Watchlist action that keeps one morphing icon at every width.
 
-Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption children and a `variant` (default `portrait`). For custom markup set `data-poster="landscape"` or `data-poster="portrait"` on the artwork clip inside a `data-artwork-frame` wrapper. Landscape images zoom to 104% on hover and portraits lift two pixels with a brighter ring. The link or button enclosing the card compresses to 98% on press. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
+Use `MediaCard` from `/media-card` with `href`, `artwork`, optional caption children and a `variant` (default `portrait`). For custom markup set `data-poster="landscape"` or `data-poster="portrait"` on the artwork clip inside a `data-artwork-frame` wrapper. Landscape images zoom to 104% on hover and portraits lift two pixels. Both keep one faint edge. The link or button enclosing the card compresses to 98% on press. For an ordinary SDK carousel, import `Carousel` and its parts from `/carousel`. Its default `CarouselPlayToggle` morphs between play and pause. Use a single clock per carousel.
 
 ## Choosing controls
 

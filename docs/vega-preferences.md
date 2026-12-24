@@ -22,6 +22,9 @@ for exact recipes. These examples explain how to apply them in a screen.
   their own, tighter gaps.
 - Give a page one biggest thing. A second level never outgrows the page's title: a person's name
   and an account's section stay at or under it. Put no line under a page title.
+- Line a floating panel up with what it belongs to. The player's settings end at the timeline's right edge.
+- Centre what stands in a row: a name, its state and its menu beside an avatar share one middle line.
+- Give one wait one loading mark: the same size, in the same place, through all its stages.
 - Never write a page's name twice on one screen. The Mac's bar names the page only once its own
   title has scrolled away.
 - Keep Play and the next heading in view: a top picture stops 80 above the window's bottom.
@@ -85,8 +88,9 @@ for exact recipes. These examples explain how to apply them in a screen.
   source rows and the trigger of a closed menu. Each grows and draws in. An open menu's
   trigger, tabs and flush list rows keep still. An episode row draws in from both ends
   at the same height, with its controls.
-- Focus each control with the keyboard. It shows one square ring, with no browser
-  outline under it. On a Mac, everything clickable shows the pointing hand.
+- Focus each control with the keyboard. It shows one square ring, whole on every side, with no browser
+  outline under it and no system blue. The ring takes the control's tone: red on a danger button, white on a plain one.
+  On a Mac, everything clickable shows the pointing hand.
 - Inspect both sides of a joined control on hover, press and open. Paint the
   seam once. Only the half of a split button under the pointer grows, away from the seam: Play grows
   to the left. A press compresses that half toward the seam, and the halves never part. A press
@@ -114,8 +118,10 @@ for exact recipes. These examples explain how to apply them in a screen.
 - Swipe a rail sideways on a trackpad, then scroll down across it. It pages by a
   full page and never catches the vertical scroll. Compare its feel with the
   version it replaces.
+- Press slowly and watch the first frames. The control must be seen to move, not jump.
 - Rest the pointer on an icon-only action and on a name that is cut short. The first
-  names itself. The second shows the whole name, and a file its whole path.
+  names itself. The second shows that name in full, inside its box. A name that fits has no tooltip.
+  Keep a name on one line, and keep a file's extension when its name is cut.
 - Hover a countdown such as Up next, or tiles that rotate together. Their timing
   does not change.
 - Exercise entry, dismissal and immediate reopening in the actual host.
@@ -130,11 +136,17 @@ for exact recipes. These examples explain how to apply them in a screen.
 - Before building a new screen or replacing a disliked one, offer several real options in
   one HTML file and open it in the owner's browser. Do not publish it. Build the options from Vega's own
   components and tokens, with realistic data, and draw every menu and state.
+- Number the options, say which one you would pick and what it costs. Ask about a look with its picture, and
+  show where on the screen it is.
 - Match the chosen option exactly. Compare the build with it before showing it.
 - Find alignment, height, clipping and state problems before the owner does. Look at
-  every affected screen with real data.
-- Show a change to the interface as annotated before and after pictures in the reply. Show
-  motion as a recording.
+  every affected screen with real data: hovered, pressed, focused and disabled, in the narrowest window and a wide
+  one, with facts missing and work half done. A passing test does not say that two things look alike.
+- Show a change to the interface as annotated before and after pictures in the reply, before replacing a look
+  the owner likes. Take them from the running website and the running Mac app, both. Show motion as a recording.
+- When a request seems to reverse an earlier decision, say in one sentence what would change and show it first.
+- Fix an obvious mismatch without asking, and say so. Ask when two looks are both defensible.
+- Keep test windows out of the owner's way: silent, unfocused and never over their screen.
 - A fault in one place is a fault in its family. Check the sibling screens and both
   web and Mac, fix the shared component, and say what was checked.
 - Assistive technology is outside the scope of the Vega apps. Leave what these packages
@@ -151,7 +163,8 @@ for exact recipes. These examples explain how to apply them in a screen.
    the shared requirements or tokens. The latest explicit decision wins in
    its stated scope. Keep experiments and inferred preferences local until confirmed.
 3. Reproduce measurable failures in the relevant test. Confirm the check
-   catches the broken state and passes after the fix. Use the
+   catches the broken state and passes after the fix. A settled correction keeps its check, so a later
+   clean-up cannot bring the fault back. Use the
    [web layout audit](../packages/vega-web/README.md#layout-checks) for geometry.
    Run `pnpm test:vega` from the UI root. Verify host-specific cases in the
    consuming app, including narrow layouts and interrupted transitions.
