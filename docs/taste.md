@@ -53,6 +53,7 @@ Show what helps someone decide or act. Leave the rest out, or put it one step aw
 - When something is dismissed, it fades, then what was under it slides up into its place.
 - Hold the finished layout while data loads, then fade the content in where its placeholder stood, the same way everywhere.
 - Never show one thing and swap it for another: text for a logo, an image that appears, goes and appears again.
+- Numbers that change while someone watches keep their width, so nothing beside them moves.
 - Give one wait one loading mark, the same size in the same place through all its stages.
 - What is already on screen stays when a refresh fails.
 - Going back returns to the same place.
@@ -66,6 +67,7 @@ Show what helps someone decide or act. Leave the rest out, or put it one step aw
 - Technical details go in a report that can be copied, and only appear when something failed.
 - Never write “Loading…”. Never separate facts with a dot; use space or a thin line.
 - Round numbers to what matters, and mark a guess as a guess.
+- One line has one font, numbers included.
 
 ## Working with the owner
 
