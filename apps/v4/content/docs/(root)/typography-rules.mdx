@@ -3,7 +3,7 @@ title: Typography rules
 description: Choose a Vega web type role for titles, controls, measurements, and stamps. See which words take capitals and when to preserve the case of a value.
 ---
 
-Use Onest for what a person would say, including titles, names, sentences, buttons, and field labels. Use IBM Plex Mono for what a system reports, including measurements, codes and file names. A line has one font. “TrueHD Atmos 7.1” is all Onest because it has words, while “5.1” alone in a column is a measurement.
+Use Onest for what a person would say, including titles, names, sentences, buttons, and field labels. Use IBM Plex Mono for what a system reports, including measurements, codes and file names. A line has one font, except that an episode’s code is mono wherever it stands. “TrueHD Atmos 7.1” is all Onest because it has words, while “5.1” alone in a column is a measurement.
 
 ## Choose a role
 
@@ -50,7 +50,7 @@ Apply the role to its semantic element. A caption stamped on artwork uses the sa
 ## Mixed labels and changing controls
 
 - Keep action labels and selected names in Onest. “Download season”, “Season 1” and “Recommended” remain labels even when they contain a number. A separate episode count or duration uses `data`.
-- Put an episode code such as `S01E04` and its title on the same baseline. Centre the hairline on their shared line. Set both in the title’s role, so the line has one font, and keep the code’s original case.
+- Put an episode code such as `S01E04` and its title on the same baseline. Centre the hairline on their shared line. Set the code in `data` and the title in its own role, and keep the code’s original case. A headline that includes the code sets both in the headline’s role.
 - Use `caption` for a diagnostic sentence. Use `data` for the adjacent count or timing. A short technical state uses `note`. Show a successful check only when the viewer needs that feedback.
 - Keep the same type role and line height when a control changes state. Fit the current label. A neutral chip has equal inline insets. Include a check and its gap only while the check is visible.
 - Compare the visible edges of a Play triangle and its label after fonts load. Keep brand corrections with the logo. A local change to a row’s padding will move its other contents too.
