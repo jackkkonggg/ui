@@ -1,7 +1,7 @@
 # Vega UI work
 
 For Vega components, registry examples, tokens, motion and catalogs, read
-[Vega taste](docs/vega-taste.md),
+[taste](docs/taste.md), [Vega taste](docs/vega-taste.md),
 [the design preferences](docs/vega-preferences.md) and
 [the shared requirements](docs/vega-direction.md#design-and-motion-requirements)
 before editing. For typography, consult the

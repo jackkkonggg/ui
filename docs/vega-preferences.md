@@ -1,6 +1,6 @@
 # Vega design preferences
 
-Start with [Vega taste](vega-taste.md) when choosing a design. Use this checklist to review it.
+Start with [taste](taste.md) and [Vega taste](vega-taste.md) when choosing a design. Use this checklist to review it.
 
 Keep the artwork prominent and the controls compact. Make the result of an
 interaction easy to see. Preserve the small details that already work when
@@ -133,22 +133,11 @@ for exact recipes. These examples explain how to apply them in a screen.
 
 ## Present the work
 
-- Before building a new screen or replacing a disliked one, offer several real options in
-  one HTML file and open it in the owner's browser. Do not publish it. Build the options from Vega's own
+Follow [working with the owner](taste.md#working-with-the-owner). For Vega:
+
+- Put the options in one HTML file and open it in the owner's browser. Do not publish it. Build them from Vega's own
   components and tokens, with realistic data, and draw every menu and state.
-- Number the options, say which one you would pick and what it costs. Ask about a look with its picture, and
-  show where on the screen it is.
-- Match the chosen option exactly. Compare the build with it before showing it.
-- Find alignment, height, clipping and state problems before the owner does. Look at
-  every affected screen with real data: hovered, pressed, focused and disabled, in the narrowest window and a wide
-  one, with facts missing and work half done. A passing test does not say that two things look alike.
-- Show a change to the interface as annotated before and after pictures in the reply, before replacing a look
-  the owner likes. Take them from the running website and the running Mac app, both. Show motion as a recording.
-- When a request seems to reverse an earlier decision, say in one sentence what would change and show it first.
-- Fix an obvious mismatch without asking, and say so. Ask when two looks are both defensible.
-- Keep test windows out of the owner's way: silent, unfocused and never over their screen.
-- A fault in one place is a fault in its family. Check the sibling screens and both
-  web and Mac, fix the shared component, and say what was checked.
+- Show the website and the Mac app, both, before and after.
 - Assistive technology is outside the scope of the Vega apps. Leave what these packages
   already do in place. Keyboard use, focus and pointer targets stay in scope.
 
@@ -158,7 +147,8 @@ for exact recipes. These examples explain how to apply them in a screen.
    affected family and the smallest shared owner. Keep product-specific
    decisions in the host. Check other callers before changing a default.
 2. For an explicit lasting preference, replace the superseded guidance in the
-   same change. Update [taste](vega-taste.md) if the decision changes a design preference.
+   same change. Update [taste](taste.md) if the decision would hold in any product, and
+   [Vega taste](vega-taste.md) if it is about Vega.
    Keep one concrete acceptance example here and exact values in
    the shared requirements or tokens. The latest explicit decision wins in
    its stated scope. Keep experiments and inferred preferences local until confirmed.
