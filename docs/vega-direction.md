@@ -134,7 +134,7 @@ alone does not establish parity.
   Scrims ease smoothly to nothing. The player's top and bottom scrims are symmetric.
 - On the iPhone, the floating top and bottom bars and the player use Liquid Glass. Buttons, artwork and sheets stay `sharp`.
 - Apply the [type guide](../apps/v4/content/docs/%28root%29/typography-rules.mdx). Use Onest for names,
-  choices and sentences, including diagnostic explanations. Use IBM Plex Mono for episode codes and standalone
+  choices and sentences, including diagnostic explanations. Use IBM Plex Mono for episode codes, sizes, speeds, percentages and standalone
   measurements, durations, years, counts and stamps. A headline figure uses `panel-title`.
   Use sentence case. Only `stamp` transforms words to capitals. Preserve authored identifiers.
 - Align adjacent text on a common baseline. Centre a single icon against its accompanying line.

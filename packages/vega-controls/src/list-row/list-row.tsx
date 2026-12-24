@@ -21,8 +21,8 @@ export type ListRowProps = Pick<
   title: string
   /** How many lines the title may take. */
   lines?: 1 | 2
-  /** A second line: what the row leads to, or its state. */
-  detail?: string
+  /** A second line: what the row leads to, or its state. Text, or text with a part in another face. */
+  detail?: ReactNode
   /** `data` for a date, a code or a measurement. */
   detailRole?: "caption" | "data"
   /** A glyph, a logo or initials before the words. */

@@ -60,8 +60,9 @@ Logos are the exception to the baseline. Centre them on the line and match their
 visible heights by eye. A streaming service's logo may be slightly larger.
 
 Use Onest for what the viewer reads or chooses. Use IBM Plex Mono for compact
-measurements that stand alone, and for an episode's code wherever it stands: in “S01E04 | The Gathering”
-the code is mono and the title is Onest. Any other line has one font: “TV-MA | 2h 3min” is all Onest.
+measurements that stand alone, and inside a line of Onest for sizes, speeds, percentages and episode codes:
+“1.42 GB of 4.00 GB”, “Paused 42%”, “S01E04 | The Gathering”. Counts, dates and lengths of time are words, so
+“TV-MA | 2h 3min” is all Onest. Mono in a line has the line's size, so its capitals are as tall as the words'.
 The divider belongs to the line.
 File and release names are in Plex Mono capitals, except where the name is the row's title in the
 source picker, and in the file tree.

@@ -67,7 +67,8 @@ Show what helps someone decide or act. Leave the rest out, or put it one step aw
 - Technical details go in a report that can be copied, and only appear when something failed.
 - Never write “Loading…”. Never separate facts with a dot; use space or a thin line.
 - Round numbers to what matters, and mark a guess as a guess.
-- One line has one font, numbers included. An identifier such as an episode code may be mono beside words.
+- Words are in the sans font. Measurements and codes may be mono on the same line; their capitals must be as tall as the
+  words beside them.
 
 ## Working with the owner
 
