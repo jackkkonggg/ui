@@ -86,7 +86,7 @@ export function QuestionnaireDemo() {
     }
 
     toast("Agent plan saved", {
-      description: `Direction: ${answers.direction ?? "None"} · Progress signals: ${answers.signals.join(", ") || "None"} · Timing: ${answers.timing ?? "None"}`,
+      description: `Direction: ${answers.direction ?? "None"}, Progress signals: ${answers.signals.join(", ") || "None"}, Timing: ${answers.timing ?? "None"}`,
     })
   }
 

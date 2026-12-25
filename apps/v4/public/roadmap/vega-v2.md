@@ -2,13 +2,13 @@
 
 Ship the web catalog first. Use the public shadcn fork to test Vega in a browser and in an app that installs its components. Use the Apple catalog to test native behavior against the approved web experience.
 
-> **Web release candidate · December 10, 2026**
+> **Web release candidate, December 10, 2026**
 >
 > The fork uses our Vega restyle, Phosphor icons, original Onest, and IBM Plex Mono. The catalog includes 70 upstream charts in seven families, 27 upstream application blocks, and a Vega provider settings block. The new settings example is the first end-to-end workflow to try.
 >
 > The Apple catalog now includes 67 component pages, 70 chart examples, 28 categorized blocks, six application examples, and shared foundations. Use the live previews and native source to compare the iPhone and macOS implementations with the web reference.
 
-## Web reference · Install and use settings
+## Web reference: Install and use settings
 
 1. **Try the settings example**
 
@@ -22,7 +22,7 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
    **Done when** the installed page works with the consumer’s aliases, keyboard and touch. Check that focus starts on Cancel in the confirmation, Escape dismisses it, and focus returns to Save. When persistence fails, keep the edits available to retry.
 
-## Foundations · Share design values
+## Foundations: Share design values
 
 3. **Keep a portable source for theme values**
 
@@ -36,7 +36,7 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
    **Done when** the fixed fonts and corner sizes hold after reload, and changing a playground feature affects only its specimen. Test at phone width and with a desktop keyboard.
 
-## Catalog · Components, charts, and blocks
+## Catalog: Components, charts, and blocks
 
 5. **Check the default interactive controls**
 
@@ -62,7 +62,7 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
    **Done when** each block has a working preview and installable page target. Exercise one installed member of each family and verify its supporting components, assets, and imports resolve.
 
-## Web release · Acceptance and adoption
+## Web release: Acceptance and adoption
 
 9. **Reproduce a consumer install**
 
@@ -82,7 +82,7 @@ Ship the web catalog first. Use the public shadcn fork to test Vega in a browser
 
     **Done when** the product owner accepts that surface and a second consumer can reproduce its install. Re-run registry, consumer, and interaction checks on subsequent upstream updates.
 
-## After web sign-off · React Native
+## After web sign-off: React Native
 
 12. **Pilot one native settings screen**
 

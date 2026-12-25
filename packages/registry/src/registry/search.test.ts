@@ -1018,7 +1018,7 @@ describe("printSearchResults", () => {
 
     expect(log).toHaveBeenCalledWith(
       expect.stringMatching(
-        /- @custom\/header \(component\) · @custom — A header component/
+        /- @custom\/header \(component\), @custom — A header component/
       )
     )
 

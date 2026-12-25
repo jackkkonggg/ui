@@ -1,6 +1,6 @@
 export const NOTES_HTML = `
 <h1>Platform sync: week 27</h1>
-<p><em>July 3, 2026 · 25 min · recording available</em></p>
+<p><em>July 3, 2026, 25 min, recording available</em></p>
 <h2>Decisions</h2>
 <ul>
   <li>Ship the streaming endpoint behind a flag on Tuesday; full rollout gated on the p95 latency holding under 800ms for 48 hours.</li>

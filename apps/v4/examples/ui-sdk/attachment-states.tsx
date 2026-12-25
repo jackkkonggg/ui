@@ -28,7 +28,7 @@ const files = [
   {
     name: "design-system.zip",
     state: "uploading",
-    description: "Uploading · 64%",
+    description: "Uploading, 64%",
   },
   {
     name: "market-research.pdf",
@@ -43,7 +43,7 @@ const files = [
   {
     name: "uploaded-report.pdf",
     state: "done",
-    description: "Uploaded · 1.8 MB",
+    description: "Uploaded, 1.8 MB",
   },
 ] satisfies { name: string; state: FileState; description: string }[]
 

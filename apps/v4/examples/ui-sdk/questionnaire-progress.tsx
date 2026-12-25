@@ -31,7 +31,7 @@ export function QuestionnaireProgressExample() {
     const formData = new FormData(event.currentTarget)
 
     toast("Pull request plan ready", {
-      description: `Scope: ${formData.get("scope") ?? "None"} · Commits: ${formData.get("strategy") ?? "None"} · Tests: ${formData.get("tests") ?? "None"} · Delivery: ${formData.get("delivery") ?? "None"}`,
+      description: `Scope: ${formData.get("scope") ?? "None"}, Commits: ${formData.get("strategy") ?? "None"}, Tests: ${formData.get("tests") ?? "None"}, Delivery: ${formData.get("delivery") ?? "None"}`,
     })
   }
 

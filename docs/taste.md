@@ -11,6 +11,7 @@ A product's own look, such as its colours, corners and type, lives in its own gu
 - Where versions differ, keep the one used in most places unless the other has a real reason.
 - Never restyle a shared control in one place. If its default is wrong, change the default, so every place gets the fix.
 - A fault in one place is a fault in its family. Check its siblings, and every platform.
+  Fix all of them in the same change. A list of the places you left is not a fix.
 - Question every older copy that a clean-up leaves behind.
 - Refine what already works. When a layout is liked, fix the details inside it and leave the rest.
 
@@ -66,6 +67,10 @@ Show what helps someone decide or act. Leave the rest out, or put it one step aw
   someone might worry. Leave out “please”, blame, and the names of internal services.
 - Technical details go in a report that can be copied, and only appear when something failed.
 - Never write “Loading…”. Never separate facts with a dot; use space or a thin line.
+  In plain text, such as a window title, a chart legend or an alert, use a comma, a colon or “ | ”.
+- The rule on dots has no exempt places. It covers everything we write: screens, tooltips, window titles, dashboards,
+  legends, alerts and messages, sample data, prototypes, retired apps, code comments and documents. Only text we quote, such as a log
+  line or a person's own words, stays as it was.
 - Round numbers to what matters, and mark a guess as a guess.
 - Words are in the sans font. Measurements and codes may be mono on the same line; their capitals must be as tall as the
   words beside them.

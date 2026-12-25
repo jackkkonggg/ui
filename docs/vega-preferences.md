@@ -78,7 +78,7 @@ for exact recipes. These examples explain how to apply them in a screen.
   such as a date behind the title.
 - Write in sentence case with short labels: “Season paused”, not how to resume it.
   Write episodes as S01E04. Never write “Loading…”. Separate facts with space or a
-  hairline, never with “•” or “·”.
+  hairline, never with “•” or “·”. Search the whole repository, not only the screen in front of you.
 - Show at most three significant figures for a size, speed or bitrate, and update a
   live one at most twice a second.
 

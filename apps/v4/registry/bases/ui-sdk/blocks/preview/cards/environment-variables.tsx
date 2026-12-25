@@ -15,7 +15,7 @@ export function EnvironmentVariables() {
     <Card>
       <CardHeader>
         <CardTitle>Environment Variables</CardTitle>
-        <CardDescription>Production · 8 variables</CardDescription>
+        <CardDescription>Production, 8 variables</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-2">
         {[

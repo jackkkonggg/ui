@@ -30,7 +30,7 @@ const deliveryTimes = [
     value: "asap",
     id: "delivery-asap",
     label: "Standard delivery",
-    description: "25–35 min · Driver assigned now",
+    description: "25–35 min, Driver assigned now",
     badge: "Fastest",
   },
   {
@@ -49,7 +49,7 @@ const deliveryTimes = [
     value: "6-00",
     id: "delivery-6-00",
     label: "6:00 PM – 6:15 PM",
-    description: "Most popular · High demand",
+    description: "Most popular, High demand",
   },
   {
     value: "6-30",

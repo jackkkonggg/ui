@@ -76,7 +76,7 @@ Use `ColorPair` from the helpers. It measures contrast live and re-measures when
 
 ### Palette
 
-Swatches grouped the way the DESIGN.md groups them (brand, surfaces, text, status, accents). Label each with its DESIGN.md name and token, for example "Warm Stone · `surface-warm`". Show `border`, `input`, `ring`, `chart-1…5` and `sidebar-*` here too.
+Swatches grouped the way the DESIGN.md groups them (brand, surfaces, text, status, accents). Label each with its DESIGN.md name and token, for example "Warm Stone, `surface-warm`". Show `border`, `input`, `ring`, `chart-1…5` and `sidebar-*` here too.
 
 ### Typography
 
@@ -97,7 +97,7 @@ The base unit and the scale as labeled horizontal bars (Carbon, Atlassian), then
 
 ### Radius
 
-The same box at every step, labeled with the token, the value and what uses it (Material 3). Example: `md · 8px · buttons, inputs`.
+The same box at every step, labeled with the token, the value and what uses it (Material 3). Example: `md | 8px | buttons, inputs`.
 
 ### Elevation
 

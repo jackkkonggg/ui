@@ -45,7 +45,7 @@ export const textFeatures = [
     name: "Superscript digits",
     description:
       "Raises and shrinks the digits 2 and 3 for square and cubic units. Other digits stay on the baseline.",
-    sample: "m2 · m3",
+    sample: "m2 m3",
     defaultOn: false,
   },
   {
@@ -53,7 +53,7 @@ export const textFeatures = [
     name: "Ordinal letters",
     description:
       "Raises an a or o after a number, as in Spanish ordinal abbreviations.",
-    sample: "1a · 2o",
+    sample: "1a 2o",
     defaultOn: false,
   },
   {
@@ -61,7 +61,7 @@ export const textFeatures = [
     name: "Compact fractions",
     description:
       "Replaces common fractions like 1/2 and 3/4 with a single, compact character.",
-    sample: "1/2 · 3/4",
+    sample: "1/2 3/4",
     defaultOn: false,
   },
 ] as const

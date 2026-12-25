@@ -155,7 +155,7 @@ function AssetGridItem({
       <div className="flex flex-col gap-0.5 px-0.5">
         <p className="line-clamp-1 text-sm font-medium">{asset.name}</p>
         <p className="text-[0.625rem] font-semibold tracking-wider text-muted-foreground uppercase">
-          {asset.date} · {asset.size}
+          {asset.date}, {asset.size}
         </p>
       </div>
     </Button>

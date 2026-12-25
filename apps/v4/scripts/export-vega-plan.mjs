@@ -47,7 +47,7 @@ const html = `<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Vega design system v2 · Implementation plan</title>
+<title>Vega design system v2: Implementation plan</title>
 <style>
 /* ${onestLicense.replace(/[ \t\r]+$/gm, "")} */
 /* ${monoLicense.replace(/[ \t\r]+$/gm, "")} */

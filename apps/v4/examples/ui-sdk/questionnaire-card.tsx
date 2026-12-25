@@ -50,7 +50,7 @@ export function QuestionnaireCard() {
     const formData = new FormData(event.currentTarget)
 
     toast("Agent task created", {
-      description: `Task: ${formData.get("task") ?? "None"} · Handoff: ${formData.get("output") ?? "None"}`,
+      description: `Task: ${formData.get("task") ?? "None"}, Handoff: ${formData.get("output") ?? "None"}`,
     })
   }
 

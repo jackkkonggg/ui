@@ -49,7 +49,7 @@ export function SleepReport() {
     <Card>
       <CardHeader>
         <CardTitle>Sleep Report</CardTitle>
-        <CardDescription>Last night · 7h 24m</CardDescription>
+        <CardDescription>Last night, 7h 24m</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <ChartContainer config={sleepChartConfig} className="h-32 w-full">

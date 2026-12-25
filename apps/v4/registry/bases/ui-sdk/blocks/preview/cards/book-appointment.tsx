@@ -25,7 +25,7 @@ export function BookAppointment() {
     <Card>
       <CardHeader>
         <CardTitle>Book Appointment</CardTitle>
-        <CardDescription>Dr. Sarah Chen · Cardiology</CardDescription>
+        <CardDescription>Dr. Sarah Chen, Cardiology</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <FieldGroup>

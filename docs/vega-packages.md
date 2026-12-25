@@ -70,6 +70,21 @@ react-strict-dom patch. Run `pnpm install` in the app afterwards. A production b
 files changed in place, so clear its cache first (`.next/cache` in a Next.js app). Restore or install before committing the app: the
 lockfile describes the archives, not linked files.
 
+## Check the whole repository
+
+An app's repository holds more than the app. After installing or upgrading Vega, search all of it for what the change
+affects: other apps and prototypes that import the app's source, dashboards, alert templates, sample data and documents.
+Build and open each one, because a page without `data-vega-theme` still builds but loses its colours.
+
+Then look for banned separators. This prints nothing when the repository is clean:
+
+```sh
+git grep -nIP '\x{00B7}|\x{2022}|\\u(00b7|2022)|&(middot|bull);'
+```
+
+Fix every line it prints, except quoted text and terminal output. Add the search to the repository's own checks, so the
+dots cannot come back.
+
 ## Prepare a release
 
 Use Node 24, the pinned pnpm and an up-to-date main checkout with tags. Run one version command for the packages you changed.

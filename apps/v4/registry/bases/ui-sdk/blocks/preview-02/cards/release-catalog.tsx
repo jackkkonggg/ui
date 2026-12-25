@@ -90,7 +90,7 @@ export function ReleaseCatalog() {
                   data-vega-type="stamp"
                   className="text-xs tracking-wider"
                 >
-                  {holding.shares} Shares · {holding.added}
+                  {holding.shares} Shares, {holding.added}
                 </ItemDescription>
               </ItemContent>
               <div className="flex shrink-0 items-center gap-6">

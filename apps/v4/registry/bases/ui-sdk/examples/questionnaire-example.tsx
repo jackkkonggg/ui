@@ -469,6 +469,6 @@ function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
   }
 
   toast("Questionnaire submitted", {
-    description: `Direction: ${values.direction ?? "None"} · Progress signals: ${values.signals.join(", ") || "None"} · Timing: ${values.timing ?? "None"}`,
+    description: `Direction: ${values.direction ?? "None"}, Progress signals: ${values.signals.join(", ") || "None"}, Timing: ${values.timing ?? "None"}`,
   })
 }

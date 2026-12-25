@@ -38,7 +38,7 @@ export function QuestionnaireResume() {
     }
 
     toast("Draft updated", {
-      description: `Migration: ${answers.change ?? "None"} · Verification: ${answers.verification.join(", ") || "None"} · Notes: ${answers.notes || "None"}`,
+      description: `Migration: ${answers.change ?? "None"}, Verification: ${answers.verification.join(", ") || "None"}, Notes: ${answers.notes || "None"}`,
     })
   }
 

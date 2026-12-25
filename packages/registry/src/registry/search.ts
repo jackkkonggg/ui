@@ -436,7 +436,7 @@ function formatSearchResultItem(
   const type = formatSearchResultType(item.type)
   const typeSuffix = type ? ` (${type})` : ""
   const registrySuffix =
-    options.showRegistry && item.registry ? ` · ${item.registry}` : ""
+    options.showRegistry && item.registry ? `, ${item.registry}` : ""
   const descriptionSuffix = item.description
     ? ` — ${formatSearchResultDescription(item.description)}`
     : ""

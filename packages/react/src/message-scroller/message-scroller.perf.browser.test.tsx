@@ -758,7 +758,7 @@ test("Layer 1 (heavy markdown) — commit cost over full markdown subtrees", asy
   }
 
   console.log(
-    "\n[Layer 1 · heavy markdown] getMessageScrollerScrollable cost per commit:\n" +
+    "\n[Layer 1: heavy markdown] getMessageScrollerScrollable cost per commit:\n" +
       rows
         .map(
           (r) =>
@@ -821,7 +821,7 @@ test("Layer 2 (heavy markdown) — real scroll over 300 markdown turns", async (
   }
 
   console.log(
-    `\n[Layer 2 · heavy markdown] scrolling ${TURNS} turns (${
+    `\n[Layer 2: heavy markdown] scrolling ${TURNS} turns (${
       TURNS * 2
     } messages, ${nodeCount} DOM nodes) top-to-bottom:\n` +
       `  scroll handler   median ${stats.handlerMedianMs}ms  p95 ${stats.handlerP95Ms}ms  max ${stats.handlerMaxMs}ms\n` +

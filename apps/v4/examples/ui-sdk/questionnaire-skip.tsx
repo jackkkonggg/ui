@@ -43,11 +43,11 @@ export function QuestionnaireSkipExample() {
     }
 
     toast("Agent brief submitted", {
-      description: `Task: ${answers.task ?? "None"} · Constraints: ${
+      description: `Task: ${answers.task ?? "None"}, Constraints: ${
         answers.constraintStatus === "skipped"
           ? "Skipped"
           : (answers.constraints ?? "None")
-      } · Review: ${answers.review ?? "None"}`,
+      }, Review: ${answers.review ?? "None"}`,
     })
   }
 
