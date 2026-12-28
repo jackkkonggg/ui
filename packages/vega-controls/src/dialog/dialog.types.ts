@@ -32,6 +32,8 @@ export type DialogProps = OpenStateProps & {
   dismissible?: boolean
   /** The corner close button drawn by default. */
   showCloseButton?: boolean
+  /** Open a workflow in a compact sheet with one scrolling body. A list keeps its height through filtering. */
+  compactSheet?: "list" | "content"
   /** The panel's width in points; default 384. */
   width?: number
   /** The children draw the whole panel, their own heading and Close button included, and scroll inside it. */

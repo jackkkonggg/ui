@@ -8,6 +8,12 @@ import type { OpenStateProps } from "../overlay.types"
  * closes. Content taller than the sheet scrolls in it.
  */
 export type SheetProps = OpenStateProps & {
+  /** Wait for an action to finish before accepting Escape, Close, a drag or an outside press. */
+  dismissible?: boolean
+  /** Called only after a completed exit, including when the caller closed the sheet. */
+  onExited?: () => void
+  /** Show the header action on web as well. Compact native sheets show it by default. */
+  showCloseButton?: boolean
   /** Web: false when the body places its own first focus, also while its controls load. */
   autoFocus?: boolean
   /** Names the sheet, and is its heading unless `hideHeading`. */
@@ -15,10 +21,10 @@ export type SheetProps = OpenStateProps & {
   description?: string
   hideHeading?: boolean
   /**
-   * `content`: as tall as its content. `tall`: always at the cap, for a whole page or a list that a shorter sheet would
-   * cut short.
+   * `content` fits its body. `list` stays tall while its scrollable content changes.
+   * `tall` is for a full page that owns scrolling itself on native.
    */
-  rest?: "content" | "tall"
+  rest?: "content" | "list" | "tall"
   /** `page`: over a page. `player`: darker, over video. */
   tone?: "page" | "player"
   children: ReactNode

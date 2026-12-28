@@ -4,7 +4,9 @@ import { useRef } from "react"
 import { Drawer } from "@base-ui/react/drawer"
 import { css, html } from "react-strict-dom"
 
+import { Button } from "../button/button"
 import { away, drawerParts } from "../drawer-parts"
+import { useControlsHost } from "../host"
 import { useOpenState } from "../open-state"
 import { useOverlayLayer } from "../use-overlay-layer"
 import { sizes } from "../values.css"
@@ -28,6 +30,9 @@ export function Sheet({
   description,
   hideHeading = false,
   autoFocus = true,
+  showCloseButton = false,
+  dismissible = true,
+  onExited,
   rest = "content",
   tone = "page",
   children,
@@ -40,7 +45,18 @@ export function Sheet({
   return (
     <>
       <span ref={setAnchor} hidden />
-      <Drawer.Root open={open} onOpenChange={setOpen} swipeDirection="down">
+      <Drawer.Root
+        open={open}
+        onOpenChange={(next, event) => {
+          if (!next && !dismissible) event.cancel()
+          else setOpen(next)
+        }}
+        onOpenChangeComplete={(shown) => {
+          if (!shown) onExited?.()
+        }}
+        disablePointerDismissal={!dismissible}
+        swipeDirection="down"
+      >
         <Drawer.Portal container={layer}>
           <Drawer.Backdrop
             render={(props, state) => (
@@ -83,7 +99,7 @@ export function Sheet({
                   style={undefined}
                   {...resolveStyles([
                     placement.panel,
-                    rest === "tall" && placement.tall,
+                    rest !== "content" && placement.tall,
                     sheetFace.panel,
                     sheetFace[tone],
                     sheetFace.motion,
@@ -99,16 +115,26 @@ export function Sheet({
             >
               <html.div style={placement.header}>
                 <SheetHandle />
-                <html.div
-                  style={hideHeading ? drawerParts.unseen : placement.heading}
-                >
-                  <Drawer.Title render={<h2 {...plain} />}>
-                    <SheetTitleFace>{title}</SheetTitleFace>
-                  </Drawer.Title>
-                  {Boolean(description) && (
-                    <Drawer.Description render={<p {...plain} />}>
-                      <SheetDescriptionFace>{description}</SheetDescriptionFace>
-                    </Drawer.Description>
+                <html.div style={placement.titleRow}>
+                  <html.div
+                    style={hideHeading ? drawerParts.unseen : placement.heading}
+                  >
+                    <Drawer.Title render={<h2 {...plain} />}>
+                      <SheetTitleFace>{title}</SheetTitleFace>
+                    </Drawer.Title>
+                    {Boolean(description) && (
+                      <Drawer.Description render={<p {...plain} />}>
+                        <SheetDescriptionFace>
+                          {description}
+                        </SheetDescriptionFace>
+                      </Drawer.Description>
+                    )}
+                  </html.div>
+                  {showCloseButton && (
+                    <CloseButton
+                      disabled={!dismissible}
+                      close={() => setOpen(false)}
+                    />
                   )}
                 </html.div>
               </html.div>
@@ -125,6 +151,28 @@ export function Sheet({
   )
 }
 
+function CloseButton({
+  disabled,
+  close,
+}: {
+  disabled: boolean
+  close: () => void
+}) {
+  const { icons } = useControlsHost()
+  return (
+    <Button
+      icon
+      size="lg"
+      variant="ghost"
+      label="Close"
+      onPress={close}
+      disabled={disabled}
+    >
+      {icons.close}
+    </Button>
+  )
+}
+
 const placement = css.create({
   panel: {
     position: "absolute",
@@ -133,11 +181,13 @@ const placement = css.create({
     marginInline: "auto",
     width: "100%",
     maxWidth: sizes.sheetMaxWidth,
-    maxHeight: `calc(${sizes.sheetCapFraction} * 100svh)`,
+    maxHeight: `min(calc(${sizes.sheetCapFraction} * 100dvh), calc(100dvh - env(safe-area-inset-top, 0px)))`,
+    paddingLeft: "env(safe-area-inset-left, 0px)",
+    paddingRight: "env(safe-area-inset-right, 0px)",
     pointerEvents: "auto",
     outline: "none",
   },
-  tall: { height: `calc(${sizes.sheetCapFraction} * 100svh)` },
+  tall: { height: `calc(${sizes.sheetCapFraction} * 100dvh)` },
   hidden: { transform: "translateY(100%)" },
   // Base UI's variable follows the finger.
   shown: { transform: "translateY(var(--drawer-swipe-movement-y, 0px))" },
@@ -150,7 +200,16 @@ const placement = css.create({
     paddingInline: sizes.sheetHeaderPaddingX,
     paddingBottom: sizes.sheetHeaderPaddingBottom,
   },
+  titleRow: {
+    display: "flex",
+    flexDirection: "row",
+    alignItems: "center",
+    justifyContent: "space-between",
+    gap: sizes.sheetHeaderPaddingBottom,
+  },
   heading: {
+    minWidth: 0,
+    overflowWrap: "anywhere",
     display: "flex",
     flexDirection: "column",
     gap: sizes.sheetHeadingGap,

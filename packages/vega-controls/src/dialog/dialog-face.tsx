@@ -102,21 +102,36 @@ export function DialogBody({
   children,
 }: {
   /** The title and description, wrapped in whatever the host needs to tie them to the dialog. */
-  heading: ReactNode
+  heading?: ReactNode
   actions?: readonly DialogAction[]
   /** The action that takes the keyboard as the dialog opens, for a host that does not find it through `footer`. */
   autoFocusAction?: number
   footer?: Ref<HTMLDivElement>
-  /** Draws the corner close button, which calls it. */
+  /** Draws the close button beside the heading, which calls it. */
   onClose?: () => void
   children?: ReactNode
 }) {
   const { icons } = useControlsHost()
   return (
     <>
-      <html.div data-slot="dialog-header" style={styles.header}>
-        {heading}
-      </html.div>
+      {heading !== undefined && (
+        <html.div data-slot="dialog-header" style={styles.header}>
+          <html.div style={styles.words}>{heading}</html.div>
+          {onClose !== undefined && (
+            <html.div style={styles.close}>
+              <Button
+                variant="ghost"
+                size="sm"
+                icon
+                label="Close"
+                onPress={onClose}
+              >
+                {icons.close}
+              </Button>
+            </html.div>
+          )}
+        </html.div>
+      )}
       {children}
       {actions !== undefined && actions.length > 0 && (
         <html.div
@@ -138,19 +153,6 @@ export function DialogBody({
           ))}
         </html.div>
       )}
-      {onClose !== undefined && (
-        <html.div style={styles.close}>
-          <Button
-            variant="ghost"
-            size="sm"
-            icon
-            label="Close"
-            onPress={onClose}
-          >
-            {icons.close}
-          </Button>
-        </html.div>
-      )}
     </>
   )
 }
@@ -158,6 +160,17 @@ export function DialogBody({
 const styles = css.create({
   header: {
     display: "flex",
+    flexDirection: "row",
+    alignItems: "flex-start",
+    gap: sizes.dialogHeaderGap,
+    minWidth: 0,
+  },
+  words: {
+    display: "flex",
+    minWidth: 0,
+    flexGrow: 1,
+    flexShrink: 1,
+    overflowWrap: "anywhere",
     flexDirection: "column",
     gap: sizes.dialogHeaderGap,
   },
@@ -174,8 +187,8 @@ const styles = css.create({
     gap: sizes.dialogFooterGap,
   },
   close: {
-    position: "absolute",
-    top: sizes.dialogCloseInset,
-    right: sizes.dialogCloseInset,
+    flexShrink: 0,
+    marginTop: `-${sizes.dialogHeaderGap}`,
+    marginInlineEnd: `-${sizes.dialogHeaderGap}`,
   },
 })

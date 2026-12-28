@@ -16,6 +16,7 @@ import {
   dialogFace,
   DialogTitleFace,
 } from "./dialog-face"
+import { DialogSheet } from "./dialog-sheet"
 import type { DialogAction, DialogProps } from "./dialog.types"
 
 export type { DialogProps }
@@ -27,8 +28,35 @@ export type { DialogProps }
  */
 export function Dialog({ trigger, ...props }: DialogProps) {
   const [open, setOpen] = useOpenState(props)
-  const presence = usePresence(open)
+  const { useCompact } = useControlsHost()
+  const compact = useCompact()
+  if (compact && props.compactSheet && !props.bare)
+    return (
+      <DialogSheet
+        {...props}
+        trigger={trigger}
+        open={open}
+        onOpenChange={setOpen}
+      />
+    )
+  return (
+    <CenteredDialog
+      {...props}
+      trigger={trigger}
+      open={open}
+      onOpenChange={setOpen}
+    />
+  )
+}
+
+function CenteredDialog({
+  trigger,
+  open,
+  onOpenChange: setOpen,
+  ...props
+}: DialogProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
   const { OverlayPortal } = useControlsHost()
+  const presence = usePresence(open)
   return (
     <>
       {trigger?.({ open, onPress: () => setOpen(true) })}
@@ -69,7 +97,7 @@ function DialogLayer({
   children?: ReactNode
 }) {
   const { useOverlay, useCloseOnNavigation } = useControlsHost()
-  const { log } = useOverlay()
+  const { log, insets } = useOverlay()
   // A change a key press made shows at once: the press that opened it, then the one that closed it.
   const [keyed, setKeyed] = useState(lastPressWasKey)
   useAfter(leaving, recipe.exitDuration * 1000, onExited)
@@ -117,7 +145,16 @@ function DialogLayer({
         />
       </html.div>
       <View
-        style={[styles.centre, bare && styles.fullHeight]}
+        style={[
+          styles.centre,
+          {
+            top: insets.top,
+            bottom: Math.max(insets.bottom, insets.keyboard),
+            left: insets.left,
+            right: insets.right,
+          },
+          bare && styles.fullHeight,
+        ]}
         pointerEvents="box-none"
       >
         <html.div
@@ -140,7 +177,10 @@ function DialogLayer({
             {bare ? (
               children
             ) : (
-              <ScrollView style={styles.scroll}>
+              <ScrollView
+                style={styles.scroll}
+                keyboardShouldPersistTaps="handled"
+              >
                 <html.div style={[layers.column, dialogFace.body]}>
                   <DialogBody
                     heading={
@@ -159,7 +199,7 @@ function DialogLayer({
                     }))}
                     autoFocusAction={initialAction}
                     onClose={
-                      showCloseButton
+                      showCloseButton && dismissible
                         ? () => dismiss("close button")
                         : undefined
                     }

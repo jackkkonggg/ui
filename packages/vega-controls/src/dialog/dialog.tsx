@@ -11,9 +11,10 @@ import {
 import { css } from "react-strict-dom"
 
 import { fullscreenLayer } from "../fullscreen-layer"
+import { useControlsHost } from "../host"
 import { useOpenState } from "../open-state"
 import { dialog as recipe } from "../recipes"
-import { colors, media, sizes } from "../values.css"
+import { colors, sizes } from "../values.css"
 import { classesOf } from "../web-classes"
 import {
   DialogBody,
@@ -21,12 +22,22 @@ import {
   dialogFace,
   DialogTitleFace,
 } from "./dialog-face"
+import { DialogSheet } from "./dialog-sheet"
 import type { DialogProps } from "./dialog.types"
 
 export type { DialogProps }
 
 /** Web: the SDK owns the layer, focus and dismissal; the scrim and panel wear the shared face. */
-export function Dialog({
+export function Dialog(props: DialogProps) {
+  const [open, setOpen] = useOpenState(props)
+  const { useCompact } = useControlsHost()
+  const compact = useCompact()
+  if (compact && props.compactSheet && !props.bare)
+    return <DialogSheet {...props} open={open} onOpenChange={setOpen} />
+  return <CenteredDialog {...props} open={open} onOpenChange={setOpen} />
+}
+
+function CenteredDialog({
   title,
   description,
   onExited,
@@ -38,9 +49,9 @@ export function Dialog({
   showCloseButton = true,
   width = recipe.width,
   bare = false,
-  ...openState
-}: DialogProps) {
-  const [open, setOpen] = useOpenState(openState)
+  open,
+  onOpenChange: setOpen,
+}: DialogProps & { open: boolean; onOpenChange: (open: boolean) => void }) {
   const footer = useRef<HTMLDivElement>(null)
   const panel = useRef<HTMLDivElement>(null)
   return (
@@ -114,7 +125,9 @@ export function Dialog({
             }
             actions={actions}
             footer={footer}
-            onClose={showCloseButton ? () => setOpen(false) : undefined}
+            onClose={
+              showCloseButton && dismissible ? () => setOpen(false) : undefined
+            }
           >
             {children}
           </DialogBody>
@@ -136,12 +149,10 @@ const placement = css.create({
     outline: "none",
     fontSize: "14px",
     lineHeight: "20px",
-    maxWidth: {
-      default: `calc(100% - 2 * ${sizes.dialogMargin})`,
-      [media.smUp]: "none",
-    },
+    maxWidth: `calc(100% - 2 * ${sizes.dialogMargin})`,
     maxHeight: `calc(100dvh - 2 * ${sizes.dialogMargin})`,
     overflowY: "auto",
+    overscrollBehavior: "contain",
   },
   /** The children scroll inside it, under a heading that stays. */
   reading: {

@@ -43,15 +43,21 @@ export function Sheet({ children, ...props }: SheetProps) {
   const [open, setOpen] = useOpenState(props)
   const presence = usePresence(open)
   const compact = useCompact()
+  const dismiss = () => {
+    if (props.dismissible !== false && !presence.leaving) setOpen(false)
+  }
   if (!presence.mounted) return null
   return (
-    <OverlayPortal closeSheet={compact ? () => setOpen(false) : undefined}>
+    <OverlayPortal closeSheet={compact ? dismiss : undefined}>
       <SheetLayer
         {...props}
         compact={compact}
         leaving={presence.leaving}
-        onExited={presence.exited}
-        onClose={() => setOpen(false)}
+        onExited={() => {
+          presence.exited()
+          props.onExited?.()
+        }}
+        onClose={dismiss}
       >
         {children}
       </SheetLayer>
@@ -64,6 +70,8 @@ function SheetLayer({
   description,
   hideHeading = false,
   rest = "content",
+  dismissible = true,
+  showCloseButton = true,
   tone = "page",
   testId,
   compact,
@@ -112,9 +120,9 @@ function SheetLayer({
     onStartShouldSetPanResponderCapture: (event) =>
       drag.start(event.nativeEvent.pageX),
     onMoveShouldSetPanResponderCapture: (_, { dx, dy }) =>
-      compact && !leaving && drag.capture(dx, dy),
+      compact && dismissible && !leaving && drag.capture(dx, dy),
     onMoveShouldSetPanResponder: (_, { dx, dy }) =>
-      !compact && !leaving && sheetDragStarts(dx, dy),
+      !compact && dismissible && !leaving && sheetDragStarts(dx, dy),
     onPanResponderMove: (_, { dx, dy }) => offset.setValue(drag.offset(dx, dy)),
     onPanResponderRelease: (_, { dx, dy, vx, vy }) => {
       const outcome = drag.release(dx, dy, vx, vy, window.width, height)
@@ -163,7 +171,7 @@ function SheetLayer({
           style={[
             styles.place,
             { maxHeight: cap },
-            rest === "tall" && { height: cap },
+            rest !== "content" && { height: cap },
             { transform: [{ translateY: offset }] },
           ]}
         >
@@ -174,7 +182,7 @@ function SheetLayer({
               active={!leaving}
               onKey={() => close("Escape")}
               style={[
-                rest === "tall" ? styles.tall : styles.fitted,
+                rest !== "content" ? styles.tall : styles.fitted,
                 {
                   paddingBottom: padding,
                   paddingLeft: insets.left,
@@ -198,8 +206,9 @@ function SheetLayer({
                       )}
                     </View>
                   )}
-                  {compact && (
+                  {compact && showCloseButton && (
                     <Pressable
+                      disabled={!dismissible}
                       onPress={() => close("button")}
                       style={({ pressed }) => [
                         styles.close,
@@ -223,7 +232,7 @@ function SheetLayer({
                 <View style={styles.tall}>{children}</View>
               ) : (
                 <ScrollView
-                  style={styles.fitted}
+                  style={rest === "list" ? styles.tall : styles.fitted}
                   keyboardShouldPersistTaps="handled"
                   bounces={false}
                   scrollEventThrottle={16}
@@ -273,16 +282,19 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     justifyContent: "space-between",
+    gap: recipe.headerPaddingBottom,
   },
   heading: {
     marginTop: recipe.headingTop,
     gap: recipe.headingGap,
+    minWidth: 0,
     flexShrink: 1,
   },
   close: {
     width: phone.closeSize,
     height: phone.closeSize,
-    marginLeft: "auto",
+    marginStart: "auto",
+    flexShrink: 0,
     marginTop: recipe.headingTop,
     alignItems: "center",
     justifyContent: "center",
