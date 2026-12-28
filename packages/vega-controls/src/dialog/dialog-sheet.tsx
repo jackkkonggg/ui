@@ -2,6 +2,7 @@ import { css, html } from "react-strict-dom"
 
 import { layers } from "../layers"
 import { Sheet } from "../sheet/sheet"
+import { SheetTrigger } from "../sheet/sheet-trigger"
 import { sizes } from "../values.css"
 import { DialogBody, DialogDescriptionFace } from "./dialog-face"
 import type { DialogProps } from "./dialog.types"
@@ -23,7 +24,11 @@ export function DialogSheet({
 }: DialogProps & { open: boolean; onOpenChange: (next: boolean) => void }) {
   return (
     <>
-      {trigger?.({ open, onPress: () => onOpenChange(true) })}
+      {trigger && (
+        <SheetTrigger>
+          {trigger({ open, onPress: () => onOpenChange(true) })}
+        </SheetTrigger>
+      )}
       <Sheet
         open={open}
         onOpenChange={onOpenChange}

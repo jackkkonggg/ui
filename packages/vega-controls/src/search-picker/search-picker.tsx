@@ -16,6 +16,7 @@ import type { OpenStateProps, RenderTrigger } from "../overlay.types"
 import { Popover } from "../popover/popover"
 import { searchPicker as recipe } from "../recipes"
 import { Sheet } from "../sheet/sheet"
+import { SheetTrigger } from "../sheet/sheet-trigger"
 import { breaks, oneLine, roles } from "../text"
 import { useFocusRing } from "../use-focus-ring"
 import { colors, media, sizes, tints } from "../values.css"
@@ -146,7 +147,9 @@ export function SearchPicker<Value extends string>({
   if (phone)
     return (
       <>
-        {trigger({ open, onPress: () => change(!open) })}
+        <SheetTrigger>
+          {trigger({ open, onPress: () => change(!open) })}
+        </SheetTrigger>
         <Sheet title={title} rest="tall" open={open} onOpenChange={change}>
           {panel}
         </Sheet>

@@ -40,6 +40,8 @@
     "src/menu/menu.tsx",
     "src/popover/popover.tsx",
     "src/sheet/sheet.tsx",
+    "src/sheet/sheet-body.tsx",
+    "src/sheet/sheet-trigger.tsx",
     "src/toast/toast-stack.tsx",
     "src/overlay-layer.ts",
     "src/use-overlay-layer.ts",

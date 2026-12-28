@@ -20,6 +20,7 @@ import { useOpenState } from "../open-state"
 import { popupFace } from "../popup/popup-face"
 import { popupMarks } from "../popup/popup-marks"
 import { menu as recipe, popup } from "../recipes"
+import { SheetTrigger } from "../sheet/sheet-trigger"
 import { focusTarget, TriggerSlot } from "../trigger-slot"
 import { sizes } from "../values.css"
 import { classesOf, resolveStyles } from "../web-classes"
@@ -55,7 +56,9 @@ export function Menu({
     return (
       <>
         {/* The focused trigger stays mounted as the sheet's code arrives. */}
-        {trigger({ open, onPress: () => setOpen(!open) })}
+        <SheetTrigger>
+          {trigger({ open, onPress: () => setOpen(!open) })}
+        </SheetTrigger>
         <Suspense fallback={null}>
           <MenuSheet
             label={label}
