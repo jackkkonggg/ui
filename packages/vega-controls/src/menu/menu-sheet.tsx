@@ -5,8 +5,6 @@ import { css, html } from "react-strict-dom"
 
 import { followPlainClick } from "../follow-click"
 import { useControlsHost } from "../host"
-import { IconContext } from "../icon-context"
-import { menu as recipe } from "../recipes"
 import { Sheet } from "../sheet/sheet"
 import { colors, sizes, tints } from "../values.css"
 import { hasGlyphs, MenuRowFace, MenuStaticEntry } from "./menu-row"
@@ -30,6 +28,13 @@ export function MenuSheet({
   const { icons } = useControlsHost()
   const [path, setPath] = useState<readonly MenuSubmenuEntry[]>([])
   const submenu = path.at(-1)
+  const back = {
+    key: "back",
+    kind: "item",
+    label: "Back",
+    icon: icons.back,
+    onSelect: () => setPath(path.slice(0, -1)),
+  } satisfies MenuItemEntry
   const heading = headed && items[0]?.kind === "heading" ? items[0] : undefined
   const entries = submenu?.items ?? (heading ? items.slice(1) : items)
   const glyphs = hasGlyphs(entries)
@@ -59,16 +64,10 @@ export function MenuSheet({
             <html.button
               type="button"
               aria-label="Back"
-              style={styles.row}
-              onClick={() => setPath(path.slice(0, -1))}
+              style={[styles.row, answers.default]}
+              onClick={back.onSelect}
             >
-              <html.div style={styles.back}>
-                <IconContext
-                  value={{ size: recipe.glyph, color: colors.foreground }}
-                >
-                  {icons.back}
-                </IconContext>
-              </html.div>
+              <MenuRowFace entry={back} glyphs />
             </html.button>
             <html.div style={styles.rule} />
           </>
@@ -204,11 +203,6 @@ const styles = css.create({
   },
   /** On the rows' text edge, which this moves in. */
   inset: { paddingInline: sizes.menuSheetRowPaddingX },
-  back: {
-    display: "flex",
-    paddingInline: sizes.menuPaddingX,
-    paddingBlock: sizes.menuPaddingY,
-  },
   link: { textDecoration: "none" },
   rule: {
     height: sizes.menuRuleWidth,
