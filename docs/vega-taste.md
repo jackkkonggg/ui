@@ -44,7 +44,9 @@ that worked does not report how it went.
 | A count changes in navigation | Keep the target stable. Use tabular figures or a corner badge. Avoid widening unrelated actions. |
 
 A group on one line shares its height. Each independent action earns its own
-width. When space runs out, wrap between actions and keep the end action at
+width. On phones, shorten a label when the nearby text already explains the
+choice. Keep any words that clarify what changes or how much gets removed.
+When space runs out, wrap between actions and keep the end action at
 the trailing edge. Protect the hit area even when the artwork is small.
 
 ## What should line up?
@@ -100,9 +102,12 @@ draws Vega's own controls. Only the traffic lights are the system's. Its own but
 together at the end of the sidebar's top row: Back, then the button that hides the sidebar. Where the Mac
 has a habit of its own, follow it: Tab in a dialog obeys the system's keyboard setting.
 
-On the iPhone, the floating top and bottom bars and
-the player are Liquid Glass. The main buttons, artwork and sheets stay Vega's, with
-square corners. The Mac app and the website use no Liquid Glass.
+On iPhone, only the floating navigation bars use Liquid Glass. The player controls,
+main buttons, artwork and sheets keep Vega's square corners. The Mac app and the
+website use no Liquid Glass.
+
+The iPhone player uses the same Phosphor icons, weights and morphs as the website and the Mac app, sized for touch.
+See [the player icon recipe](vega-direction.md#interactions).
 
 Design for desktop and tablet first. A phone browser must work, but comes last.
 

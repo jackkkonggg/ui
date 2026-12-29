@@ -132,7 +132,7 @@ alone does not establish parity.
   or video. Never add a glow or halo to a button.
 - Marks over artwork use a square, grey, translucent plate that stays legible on a white frame.
   Scrims ease smoothly to nothing. The player's top and bottom scrims are symmetric.
-- On the iPhone, the floating top and bottom bars and the player use Liquid Glass. Buttons, artwork and sheets stay `sharp`.
+- On iPhone, reserve Liquid Glass for the floating navigation bars. Player controls, artwork and sheets stay `sharp`.
 - Apply the [type guide](../apps/v4/content/docs/%28root%29/typography-rules.mdx). Use Onest for names,
   choices and sentences, including diagnostic explanations. Use IBM Plex Mono for episode codes, sizes, speeds, percentages and standalone
   measurements, durations, years, counts and stamps. A headline figure uses `panel-title`.
@@ -185,6 +185,12 @@ alone does not establish parity.
    selection and `plus-close` for an add menu that closes in place. Add new related pairs to [the shared path source](../apps/v4/registry/bases/ui-sdk/lib/morph-paths.ts).
    When two glyphs have no intelligible intermediate shape, crossfade them in the same slot. The parent
    exposes the accessible name and current state. Decorative paths are hidden from assistive technology.
+
+   **Player icons are shared by web, Mac and iPhone.** Draw them from Vega's Phosphor glyph modules through
+   the shared `Icon`. Transport and utility icons use `regular`, including the ten-second seeks. Play, Pause
+   and Skip use `fill`, and a selection check uses `bold`. Use `MorphIcon` for `play-pause`, `volume` through
+   muted, low and high, and `fullscreen` for the outward and inward corners, including the iPhone's Fit and
+   Fill control. Each host sets the icon's size and touch target. The glyph, weight and morph stay the same.
 4. **Keep repeated actions fast.** Inset the 14-unit switch thumb by 2 horizontally and 2.2 vertically. Travel on the release curve. The track changes colour on
    snap. Change selected content immediately and move only the measured tab indicator. Keyboard activation
    and Reduce Motion show the final state immediately. A preference change during animation must settle it.
