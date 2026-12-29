@@ -64,12 +64,18 @@ static BOOL MountedSinceLook;
     [PendingReveals removeAllObjects];
     NSMutableDictionary<NSString *, VegaTransitionComponentView *> *copies = [NSMutableDictionary new];
     for (VegaTransitionComponentView *view in pending) {
+        // A later mount may have finished the hand-over or detached the view before this block ran.
+        // Release every initial hold here, even when no fade will replace it.
+        [view.layer removeAnimationForKey:VegaRevealKey];
         if (view.revealPart == VegaRevealCopy && view.window != nil) {
             copies[view.revealPair] = view;
         }
     }
     for (VegaTransitionComponentView *view in pending) {
-        if (view.revealPart == VegaRevealArrival && view.window != nil) {
+        if (view.window == nil) {
+            continue;
+        }
+        if (view.revealPart == VegaRevealArrival) {
             [view arrive];
             continue;
         }
@@ -79,10 +85,7 @@ static BOOL MountedSinceLook;
         NSString *pair = view.revealPair;
         VegaTransitionComponentView *copy = copies[pair];
         [copies removeObjectForKey:pair];
-        [view.layer removeAnimationForKey:VegaRevealKey];
-        if (view.window != nil) {
-            [view revealWithCopy:copy];
-        }
+        [view revealWithCopy:copy];
     }
     // A copy whose content did not join the window with it fades whole.
     for (VegaTransitionComponentView *copy in copies.allValues) {
