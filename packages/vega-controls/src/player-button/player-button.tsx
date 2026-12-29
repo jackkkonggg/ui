@@ -90,7 +90,7 @@ export function PlayerButton({
             ? styles.bright
             : styles.soft,
         disabled && styles.disabled,
-        !open && pressable(hovered),
+        pressable(hovered, open ? "still" : "control"),
       ]}
     >
       {({ focused }) => (

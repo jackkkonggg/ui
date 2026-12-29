@@ -32,7 +32,7 @@ export function chipBox({
     size === "md" ? styles.md : styles.sm,
     touch && (size === "md" ? styles.touch : styles.smallTouch),
     selected ? styles.onPlate : styles.onPage,
-    !still && pressable(hovered),
+    pressable(hovered, still ? "still" : "control"),
   ]
 }
 

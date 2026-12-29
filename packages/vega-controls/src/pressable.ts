@@ -9,8 +9,11 @@ import { motion, scales } from "./motion.css"
  */
 export function pressable(
   hovered: boolean,
-  size: "control" | "wide" = "control"
+  size: "control" | "wide" | "still" = "control"
 ) {
+  // Keep the transitioning native host mounted through release. Switching hosts on a
+  // quick tap can cancel Pressability's delayed press-out and leave the link dimmed.
+  if (size === "still") return [styles.moves]
   if (size === "wide")
     return [styles.moves, hovered ? styles.wideHovered : styles.wide]
   return [styles.moves, hovered ? styles.controlHovered : styles.control]
