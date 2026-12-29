@@ -43,7 +43,12 @@ export function ToastStack<Content extends ToastContent>({
       ]}
     >
       {entries.map(({ id, open, content }) => (
-        <ToastSlot key={id} leaving={!open} onExited={() => store.remove(id)}>
+        <ToastSlot
+          key={id}
+          wide={compact}
+          leaving={!open}
+          onExited={() => store.remove(id)}
+        >
           {render(content, () => store.dismiss(id))}
         </ToastSlot>
       ))}
@@ -52,10 +57,13 @@ export function ToastStack<Content extends ToastContent>({
 }
 
 function ToastSlot({
+  wide,
   leaving,
   onExited,
   children,
 }: {
+  /** A phone's toast fills the width between the insets. */
+  wide: boolean
   leaving: boolean
   onExited: () => void
   children: ReactNode
@@ -66,7 +74,7 @@ function ToastSlot({
       layoutDuration={recipe.closeDuration * 1000}
       layoutEasing={easeOut}
       pointerEvents={leaving ? "none" : "box-none"}
-      style={styles.slot}
+      style={[styles.slot, !wide && styles.corner]}
     >
       <html.div
         style={[
@@ -88,5 +96,6 @@ const styles = StyleSheet.create({
     justifyContent: "flex-end",
     alignItems: "flex-end",
   },
-  slot: { width: "100%", maxWidth: recipe.width },
+  slot: { width: "100%" },
+  corner: { maxWidth: recipe.width },
 })

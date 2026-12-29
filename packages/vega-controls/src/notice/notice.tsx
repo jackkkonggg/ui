@@ -75,7 +75,7 @@ export function Notice({
         pictured && styles.pictured,
       ]}
     >
-      <html.div style={[styles.tile, tiles[tone], pictured && styles.pictured]}>
+      <html.div style={[styles.tile, tiles[tone], pictured && styles.poster]}>
         {poster ?? mark ?? (
           <IconContext value={{ size: recipe.glyph, color: SIGNS[tone] }}>
             {icons[tone === "info" ? "news" : tone]}
@@ -172,8 +172,10 @@ const styles = css.create({
     boxShadow: `0 16px 40px -8px ${tints.noticeShadow}`,
     pointerEvents: "auto",
   },
-  /** A poster fixes the height: a title's one line, two of the message, and their padding. */
-  pictured: { height: sizes.noticePosterHeight },
+  /** Room for a title's one line, two of the message, and their padding. The action's own line adds to it. */
+  pictured: { minHeight: sizes.noticePosterHeight },
+  /** The poster stays whole at 2:3 beside a taller body. */
+  poster: { height: sizes.noticePosterHeight, alignSelf: "flex-start" },
   tile: {
     position: "relative",
     display: "flex",
