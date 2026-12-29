@@ -56,8 +56,10 @@ export function TextField({
         onChange(text)
       }}
       onSubmitEditing={onSubmit}
-      // A long line ends in an ellipsis at rest. The editor scrolls it instead.
-      lineBreakModeIOS={editing ? "clip" : "tail"}
+      // AppKit needs to switch from truncation to scrolling. Let UIKit manage its paragraph while typing.
+      lineBreakModeIOS={
+        Platform.OS === "macos" ? (editing ? "clip" : "tail") : undefined
+      }
       onFocus={() => {
         setEditing(true)
         onFocusChange?.(true)
