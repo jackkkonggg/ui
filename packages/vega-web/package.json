@@ -73,7 +73,7 @@
     "build": "node generate.ts && tsc -p tsconfig.json",
     "prepack": "pnpm build",
     "typecheck": "pnpm build && tsc -p tsconfig.test.json",
-    "test": "pnpm typecheck && node --import tsx --test layout.test.ts"
+    "test": "pnpm typecheck && node --import tsx --test --test-concurrency=1 layout.test.ts restyle.test.ts"
   },
   "dependencies": {
     "@phosphor-icons/react": "^2.1.10",
