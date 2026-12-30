@@ -145,6 +145,7 @@ export function TabMarkInPlace({
 }) {
   return (
     <html.div
+      data-in-place=""
       style={[
         layers.inert,
         markLook(look),

@@ -170,8 +170,12 @@ function Face({
 
 /** Around the mark: the SDK's element, once it has measured the chosen tab. */
 const MEASURED = ":is([data-visible] > *)"
-/** A list whose own mark is on its way. */
-const TRAVELLING = ':is([role="tablist"]:has(> [data-visible]) *)'
+/**
+ * A list whose own mark is on its way. It ends in the attribute `TabMarkInPlace` carries: after `:has()`, a bare `*` here
+ * makes Chromium restyle everything below any element a `:has()` rule looks at.
+ */
+const TRAVELLING =
+  ':is([role="tablist"]:has(> [data-visible]) :where([data-in-place]))'
 
 const styles = css.create({
   fits: { flexShrink: 1, minHeight: 0 },

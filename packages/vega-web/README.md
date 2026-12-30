@@ -23,6 +23,8 @@ In a Tailwind CSS 4.3 app, import the SDK layer before Tailwind and the Vega the
 @custom-variant dark (&:is(.dark *));
 ```
 
+Never end a selector inside `:is()` or `:not()` in a bare `*` after `:has()`, as `:is(.list:has(> .mark) *)` does. While a page has one such rule, Chromium restyles everything below every element any `:has()` rule looks at. End it in a class or an attribute, or put the `:has()` outside. `restyle.test.ts` checks the packages. Tailwind's `group-has-*` utilities have this form too. The avatar group and the checkbox, radio and switch use some, so an app that draws no avatar group, `Field` or `FieldLabel` should leave those out with `@source not inline()`.
+
 Import `motion.css` once. It is required: it owns the shared motion timings, presses, labels, switches, tab indicators, overlays and feedback. Hosts with their own buttons or links can import `buttonVariants`, `buttonContent` and `SplitButton` from `@jackkkonggg/vega-web/button-layout` to use the same styling and sizing without loading a second set of event handlers.
 
 ## Corner styles
