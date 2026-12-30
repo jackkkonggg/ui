@@ -54,11 +54,7 @@ export function AccountAccess() {
                 Forgot?
               </a>
             </div>
-            <Input
-              id="current-password"
-              type="password"
-              placeholder="••••••••••••••••••••••••"
-            />
+            <Input id="current-password" type="password" />
           </Field>
         </FieldGroup>
       </CardContent>

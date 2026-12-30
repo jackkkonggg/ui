@@ -29,13 +29,13 @@ import {
 import { Separator } from "@/styles/ui-sdk-vega/ui/separator"
 
 const FROM_ACCOUNTS = [
-  { label: "Main Checking (··8402) — $12,450.00", value: "checking" },
-  { label: "Business (··7731) — $8,920.00", value: "business" },
+  { label: "Main Checking (8402) — $12,450.00", value: "checking" },
+  { label: "Business (7731) — $8,920.00", value: "business" },
 ]
 
 const TO_ACCOUNTS = [
-  { label: "High Yield Savings (··1192) — $42,100.00", value: "savings" },
-  { label: "Investment (··3349) — $18,200.00", value: "investment" },
+  { label: "High Yield Savings (1192) — $42,100.00", value: "savings" },
+  { label: "Investment (3349) — $18,200.00", value: "investment" },
 ]
 
 export function TransferFunds() {

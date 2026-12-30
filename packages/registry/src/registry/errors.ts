@@ -341,7 +341,7 @@ export class RegistryMissingEnvironmentVariablesError extends RegistryError {
   ) {
     const message =
       `Registry "${registryName}" requires the following environment variables:\n\n` +
-      missingVars.map((v) => `  • ${v}`).join("\n")
+      missingVars.map((v) => `  - ${v}`).join("\n")
 
     super(message, {
       code: RegistryErrorCode.MISSING_ENV_VARS,

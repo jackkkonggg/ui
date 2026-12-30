@@ -37,7 +37,8 @@
     "format:write": "turbo run format:write",
     "format:check": "turbo run format:check",
     "sync:templates": "./scripts/sync-templates.sh \"templates/*\"",
-    "check": "pnpm lint && turbo run typecheck format:check",
+    "check:ui-text": "vitest run apps/v4/registry/vega-separators.test.ts",
+    "check": "pnpm check:ui-text && pnpm lint && turbo run typecheck format:check",
     "release": "changeset version",
     "version:vega": "node scripts/vega-release.mjs version",
     "link:vega": "node scripts/vega-consumer.mjs link",
@@ -50,7 +51,7 @@
     "test:dev": "turbo run test --force --only",
     "test": "pnpm --filter=v4 test && vitest run apps/v4 packages/vega-ui packages/vega-native packages/vega-controls",
     "validate:registries": "pnpm --filter=v4 validate:registries",
-    "test:vega": "pnpm --filter @jackkkonggg/vega-web test && pnpm --filter @jackkkonggg/vega-controls check && vitest run packages/vega-native packages/vega-ui packages/vega-controls",
+    "test:vega": "pnpm check:ui-text && pnpm --filter @jackkkonggg/vega-web test && pnpm --filter @jackkkonggg/vega-controls check && vitest run packages/vega-native packages/vega-ui packages/vega-controls",
     "test:apps": "pnpm --filter=v4 test:apps",
     "start": "pnpm --filter=v4 start"
   },

@@ -66,8 +66,10 @@ Show what helps someone decide or act. Leave the rest out, or put it one step aw
 - An error says what did not happen, in plain words, then the one thing to do about it. Say what is still safe when
   someone might worry. Leave out “please”, blame, and the names of internal services.
 - Technical details go in a report that can be copied, and only appear when something failed.
-- Never write “Loading…”. Never separate facts with a dot; use space or a thin line.
-  In plain text, such as a window title, a chart legend or an alert, use a comma, a colon or “ | ”.
+- Never write “Loading…”. Never put a U+2022 bullet in UI text, even as a placeholder,
+  a mask or a list marker. Use semantic lists and let password fields mask typed values.
+- Separate facts with space or a thin line. In plain text, use a comma or “ | ”.
+  Never use a middle dot (U+00B7) as a separator.
 - The rule on dots has no exempt places. It covers everything we write: screens, tooltips, window titles, dashboards,
   legends, alerts and messages, sample data, prototypes, retired apps, code comments and documents. Only text we quote, such as a log
   line or a person's own words, stays as it was.

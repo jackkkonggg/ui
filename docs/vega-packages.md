@@ -76,14 +76,10 @@ An app's repository holds more than the app. After installing or upgrading Vega,
 affects: other apps and prototypes that import the app's source, dashboards, alert templates, sample data and documents.
 Build and open each one, because a page without `data-vega-theme` still builds but loses its colours.
 
-Then look for banned separators. This prints nothing when the repository is clean:
-
-```sh
-git grep -nIP '\x{00B7}|\x{2022}|\\u(00b7|2022)|&(middot|bull);'
-```
-
-Fix every line it prints, except quoted text and terminal output. Add the search to the repository's own checks, so the
-dots cannot come back.
+Run `pnpm check:ui-text` in the UI repository. It checks source files, examples,
+documentation and generated registry entries for bullets (U+2022) and middle dots (U+00B7),
+including escaped forms. Add an equivalent [copy check](../apps/v4/registry/vega-separators.test.ts)
+to each consuming repository. Preserve verbatim third-party output and user text.
 
 ## Prepare a release
 

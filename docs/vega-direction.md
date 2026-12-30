@@ -143,10 +143,10 @@ alone does not establish parity.
   Keep intentional brand offsets when migrating components. Compare visible ink after fonts load.
 - Use a surface or border change for selected controls, backed by a label or mark. Keep the meaning
   consistent across text, icon and background. Show diagnostic detail when it helps resolve a problem.
-- Never use a bullet (U+2022) or a middle dot (U+00B7) as an inline separator, in UI copy,
-  metadata or [anything else we write](taste.md#words). Lay out adjacent labels with spacing.
-  Use a hairline divider when the grouping needs a visible boundary. Keep list markers,
-  password masks and user-provided text intact.
+- Never put U+2022 bullets in [authored UI text](taste.md#words), including placeholders,
+  metadata, errors, examples and generated copy. Avoid U+00B7 separators. Use spacing or
+  a hairline between labels and a comma in plain text. Keep native list markers,
+  password masking and user-provided text intact. Run `pnpm check:ui-text` from the UI root.
 - Keep the hero title and synopsis legible over the artwork. Separate facts with hairline rules. Show quality
   and HDR choices in playback settings, and HDR only for a video that has it. Keep the Play split button, More info and Watchlist at the leading edge and
   place the timed controller at the trailing edge of that same row.

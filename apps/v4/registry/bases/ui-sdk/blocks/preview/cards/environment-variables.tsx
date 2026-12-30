@@ -29,7 +29,7 @@ export function EnvironmentVariables() {
           >
             <span className="font-medium">{env.key}</span>
             <span className="ml-auto text-muted-foreground">
-              {env.masked ? "••••••••" : "https://api.example.com"}
+              {env.masked ? "Hidden" : "https://api.example.com"}
             </span>
           </div>
         ))}
